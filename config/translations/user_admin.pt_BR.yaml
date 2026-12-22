@@ -138,3 +138,8 @@ Next: Próximo
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': 'Página %page%'
+'User delete not permitted for designated template or guest user.': 'Exclusão de usuário não permitida para o modelo designado ou usuário convidado.'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'
+'Done:': 'Done:'
+'Not done:': 'Not done:'
+'The action stopped before it was complete.': 'The action stopped before it was complete.'

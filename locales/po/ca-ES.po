@@ -84,11 +84,11 @@ msgstr "Ha de combinar majúscules i minúscules"
 msgid "New password"
 msgstr "Contrasenya nova"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "Contrasenya massa curta"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "La validació de la contrasenya és correcta"
 
@@ -96,11 +96,11 @@ msgstr "La validació de la contrasenya és correcta"
 msgid "Password requirements include:"
 msgstr "Els requisits de la contrasenya inclouen:"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "Les contrasenyes coincideixen"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "Les contrasenyes no coincideixen"
 
@@ -137,7 +137,7 @@ msgstr "Nom d'usuari"
 msgid "Version %s | %s"
 msgstr "Versió %s | %s"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "No podeu utilitzar una contrasenya introduïda anteriorment!"
 
@@ -188,7 +188,7 @@ msgstr "Mantén la sessió iniciada"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php lib/user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "Local"
 
@@ -204,7 +204,7 @@ msgstr "Inici de sessió a Kadupul"
 msgid "Password"
 msgstr "Contrasenya"
 
-#: auth_login.php lib/user_admin.php lib/user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "Domini"
 
@@ -225,24 +225,12 @@ msgid "You do not have access to any area of Kadupul.  Contact your administrato
 msgstr "No teniu accés a cap àrea de Kadupul.  Poseu-vos en contacte amb l'administrador."
 
 #: bin/legacy-account-profile.php include/global_settings.php lib/html.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "General"
 msgstr "General"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "Vista de llista"
-
-#: bin/legacy-account-profile.php bin/legacy-data-source-editor.php
-#: bin/legacy-data-template-editor.php bin/legacy-graph-create.php
-#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "Cap"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
@@ -304,6 +292,15 @@ msgstr "Extern"
 msgid "Leave dependent Graphs untouched."
 msgstr ""
 
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-identity.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "Cap"
+
 #: bin/legacy-data-source-editor.php include/global_form.php
 #: lib/html_utility.php
 msgid "Not Selected"
@@ -314,7 +311,7 @@ msgid "Added manually through device automation interface."
 msgstr "S'ha afegit manualment mitjançant la interfície d'automatització de dispositius."
 
 #: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 msgid "All"
 msgstr "Tot"
 
@@ -326,8 +323,7 @@ msgstr "Nom de la font de dades"
 msgid "Graph Template Based"
 msgstr "Basat en plantilla de gràfic"
 
-#: bin/legacy-graph-create.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: bin/legacy-graph-create.php lib/api_automation.php
 msgid "Graph Title"
 msgstr "Títol del gràfic"
 
@@ -362,7 +358,6 @@ msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Qualsevol"
 
@@ -409,26 +404,6 @@ msgstr "Sense plantilla"
 #: bin/legacy-graph-editor.php
 msgid "[Root]"
 msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Granted"
-msgstr "Concedit"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/user_admin.php
-msgid "Member"
-msgstr "Membre"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Non-Member"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Other Realms"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Restricted"
-msgstr "Restringit"
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -589,6 +564,57 @@ msgstr "Quan s'utilitzen diversos recol·lectors de dades a Kadupul, Kadupul int
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Quan suprimiu fonts de dades de Kadupul, els RRDfiles corresponents no s'eliminen automàticament.  Utilitzeu aquesta utilitat per facilitar l'eliminació d'aquests fitxers antics."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "Consola inferior"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "Consola"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "Permisos d'enllaços externs"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "Enllaços externs"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "Concedit"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "Membre"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "Restringit"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "Consola superior"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "Pestanya superior"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "Desconegut"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1028,25 +1054,22 @@ msgid "All Graphs & Templates"
 msgstr "Tots els gràfics i plantilles"
 
 #: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_reports.php
 msgid "Cancel"
 msgstr "Cancel·la"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Clear"
 msgstr "Neteja"
 
-#: graph_view.php lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php lib/html_tree.php
 msgid "Clear Filters"
 msgstr "Neteja els filtres"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_reports.php
 msgid "Default"
 msgstr "Per defecte"
 
@@ -1057,7 +1080,7 @@ msgstr "Dispositiu"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Go"
 msgstr "Vés"
 
@@ -1074,8 +1097,7 @@ msgid "Graph Preview Filters"
 msgstr "Filtres de previsualització de gràfics"
 
 #: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html_graph.php lib/html_tree.php
 msgid "Graphs"
 msgstr "Gràfics"
 
@@ -1097,8 +1119,7 @@ msgstr "Nom de l'informe"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php
 msgid "Search"
 msgstr "Cerca"
 
@@ -1106,9 +1127,7 @@ msgstr "Cerca"
 msgid "Select the Report to add the selected Graphs to."
 msgstr "Seleccioneu l'informe al qual afegir els gràfics seleccionats."
 
-#: graph_view.php lib/html_graph.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php
 msgid "Set/Refresh Filters"
 msgstr "Defineix/actualitza els filtres"
 
@@ -1122,7 +1141,6 @@ msgstr "Tipus d'origen"
 
 #: graph_view.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Plantilla"
 
@@ -1563,7 +1581,7 @@ msgstr "Totes les fonts de dades similars (incloent-hi duplicats)"
 msgid "All User Settings have been returned to their default values."
 msgstr "Tots els paràmetres d'usuari s'han restablert als valors per defecte."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "Permet"
 
@@ -1712,11 +1730,6 @@ msgstr "Colors"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "Configuració"
-
-#: include/global_arrays.php lib/functions.php lib/html.php lib/user_admin.php
-#: lib/user_group_admin.php
-msgid "Console"
-msgstr "Consola"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -1919,8 +1932,7 @@ msgstr "La font de dades no existeix."
 msgid "Data Source, Graph"
 msgstr "Font de dades, gràfic"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Data Sources"
 msgstr "Fonts de dades"
 
@@ -1974,8 +1986,7 @@ msgid "December"
 msgstr "desembre"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
 msgid "Delete"
 msgstr "Suprimeix"
 
@@ -2003,18 +2014,17 @@ msgstr "S'ha actualitzat la plantilla de dispositiu.  Recordeu sincronitzar els 
 msgid "Device Templates"
 msgstr "Plantilles de dispositiu"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "Dispositius"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Disable"
 msgstr "Desactiva"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
-#: lib/html_utility.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_utility.php
 msgid "Disabled"
 msgstr "Desactivat"
 
@@ -2042,14 +2052,12 @@ msgstr "Neerlandès"
 msgid "East"
 msgstr "Est"
 
-#: include/global_arrays.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Enable"
 msgstr "Activa"
 
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Enabled"
 msgstr "Activat"
 
@@ -2125,10 +2133,6 @@ msgstr "Exporta plantilles"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "Enllaç extern"
-
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
-msgid "External Links"
-msgstr "Enllaços externs"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -2240,8 +2244,7 @@ msgstr "La plantilla de gràfic inclou un prefix GPrint suprimit.  Executeu l'sc
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "No s'ha trobat la plantilla de gràfic durant l'exportació.  Executeu l'script de reparació de la base de dades per identificar-la."
 
-#: include/global_arrays.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/html_tree.php
 msgid "Graph Templates"
 msgstr "Plantilles de gràfic"
 
@@ -2669,7 +2672,6 @@ msgid "Networks"
 msgstr "Xarxes"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: lib/user_admin.php
 msgid "Never"
 msgstr "Mai"
 
@@ -3147,8 +3149,7 @@ msgstr "Relacionat amb telecomunicacions"
 msgid "Template Editor"
 msgstr "Editor de plantilles"
 
-#: include/global_arrays.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "Plantilles"
 
@@ -3233,7 +3234,7 @@ msgstr "Elements de regla d'arbre"
 msgid "Tree Rules"
 msgstr "Regles d'arbre"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "Arbres"
 
@@ -3370,7 +3371,7 @@ msgstr "El nom d'usuari ja està en ús."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "El canvi de nom d'usuari no està permès per a la plantilla designada o l'usuari convidat."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "Usuaris"
 
@@ -4011,7 +4012,6 @@ msgid "Default Timespan"
 msgstr "Interval de temps per defecte"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Description"
 msgstr "Descripció"
 
@@ -4019,7 +4019,7 @@ msgstr "Descripció"
 msgid "Determines if the user account is locked."
 msgstr "Determina si el compte d'usuari està bloquejat."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "Determina si l'usuari pot iniciar la sessió."
 
@@ -4145,8 +4145,7 @@ msgstr "Força la llegenda a passar a la línia següent després d'aquest eleme
 msgid "Friendly Name"
 msgstr "Nom descriptiu"
 
-#: include/global_form.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php include/global_settings.php
 msgid "Full Name"
 msgstr "Nom complet"
 
@@ -4226,8 +4225,7 @@ msgstr "Alçada (--height)"
 msgid "Hex Value"
 msgstr "Valor hexadecimal"
 
-#: include/global_form.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "Nom d'amfitrió"
 
@@ -4372,7 +4370,7 @@ msgstr "Escalat logarítmic (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "Operació lògica per combinar les regles."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "Opcions d'inici de sessió"
 
@@ -4408,7 +4406,7 @@ msgstr "Instàncies múltiples"
 msgid "Must Change Password at Next Login"
 msgstr "Ha de canviar la contrasenya en el proper inici de sessió"
 
-#: include/global_form.php lib/installer.php lib/user_admin.php lib/vdef.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "Nom"
 
@@ -5037,7 +5035,7 @@ msgstr "L'usuari té drets sobre la vista de previsualització"
 msgid "User Has Rights to Tree View"
 msgstr "L'usuari té drets sobre la vista d'arbre"
 
-#: include/global_form.php lib/user_admin.php
+#: include/global_form.php
 msgid "User Name"
 msgstr "Nom d'usuari"
 
@@ -6503,7 +6501,7 @@ msgid "New Window"
 msgstr "Finestra nova"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/user_admin.php lib/user_group_admin.php
+#: lib/automation_rule_preview.php
 msgid "No"
 msgstr "No"
 
@@ -7949,8 +7947,7 @@ msgid "Word Wrap"
 msgstr "Ajust de línia"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/automation_rule_preview.php lib/installer.php
 msgid "Yes"
 msgstr "Sí"
 
@@ -8099,7 +8096,7 @@ msgstr "Regla de coincidència de gràfics"
 msgid "Graph Template Name"
 msgstr "Nom de la plantilla de gràfic"
 
-#: lib/api_automation.php lib/user_admin.php lib/user_group_admin.php
+#: lib/api_automation.php
 msgid "ID"
 msgstr "ID"
 
@@ -8208,7 +8205,6 @@ msgid "Search Pattern"
 msgstr "Patró de cerca"
 
 #: lib/api_automation.php lib/html_reports.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Status"
 msgstr "Estat"
 
@@ -8219,13 +8215,6 @@ msgstr "No hi ha cap objecte que coincideixi amb aquesta regla."
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "Tipus"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: lib/api_automation.php lib/auth.php lib/automation_rule_preview.php
-#: lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php
-#: lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "Desconegut"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -8478,8 +8467,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Feu clic a «Continua» per purgar el fitxer de registre.<br><br><br>Nota: si el registre està configurat tant a Kadupul com a Syslog, la informació del registre es mantindrà a Syslog."
 
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
 msgid "Continue"
 msgstr "Continua"
 
@@ -9079,7 +9067,7 @@ msgstr "Omès"
 msgid "Checking Configuration...<br>"
 msgstr "S'està comprovant la configuració...<br>"
 
-#: lib/functions.php lib/user_admin.php lib/user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "Copia"
 
@@ -9165,7 +9153,6 @@ msgid "Method: SMTP"
 msgstr "Mètode: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: lib/user_admin.php
 msgid "N/A"
 msgstr "N/D"
 
@@ -9708,7 +9695,7 @@ msgstr "Informa d'un error"
 msgid "Save graph"
 msgstr "Desa el gràfic"
 
-#: lib/html.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html.php
 msgid "Select All"
 msgstr "Selecciona-ho tot"
 
@@ -9720,7 +9707,7 @@ msgstr "Selecciona totes les files"
 msgid "Shortcuts"
 msgstr "Dreceres"
 
-#: lib/html.php lib/user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "Mostra-ho tot"
 
@@ -10460,12 +10447,12 @@ msgstr "Nivell d'usuari"
 msgid "Using CSS"
 msgstr "Amb CSS"
 
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 #, php-format
 msgid "[edit: %s]"
 msgstr "[edita: %s]"
 
-#: lib/html_reports.php lib/import.php lib/user_admin.php
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[nou]"
 
@@ -12666,616 +12653,9 @@ msgstr "No s'ha creat el gràfic per a %s a causa de dades incorrectes"
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "NOTA: no s'ha afegit el gràfic per a la consulta de dades %s i l'índex %s a causa d'un error de verificació de la font de dades"
 
-#: lib/user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< fa 1 mes"
-
-#: lib/user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< fa 1 setmana"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>Nota:</b> la política de gràfics del sistema és «Dispositiu», cosa que vol dir que l'usuari ha de tenir accés al gràfic o al dispositiu per accedir al gràfic"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>Nota:</b> la política de gràfics del sistema és «Plantilla de gràfic», cosa que vol dir que l'usuari ha de tenir accés al gràfic o a la plantilla de gràfic per accedir al gràfic"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>Nota:</b> la política de gràfics del sistema és «Permissiva», cosa que vol dir que l'usuari ha de tenir accés com a mínim a un dels gràfics, dispositius o plantilles de gràfic per accedir al gràfic"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>Nota:</b> la política de gràfics del sistema és «Restrictiva», cosa que vol dir que l'usuari ha de tenir accés al gràfic o bé al dispositiu i a la plantilla de gràfic per accedir al gràfic"
-
-#: lib/user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> fa 1 mes"
-
-#: lib/user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> fa 2 mesos"
-
-#: lib/user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> fa 4 mesos"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "ALLOW"
-msgstr "PERMET"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Granted"
-msgstr "Accés concedit"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Restricted"
-msgstr "Accés restringit"
-
-#: lib/user_admin.php
-msgid "Assign Membership"
-msgstr "Assigna la pertinença"
-
-#: lib/user_admin.php
-msgid "Basic"
-msgstr "Bàsic"
-
-#: lib/user_admin.php
-msgid "Batch Copy"
-msgstr "Còpia per lots"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Bottom Console"
-msgstr "Consola inferior"
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "Feu clic a «Continua» per copiar l'usuari seleccionat a un usuari nou a continuació."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "Feu clic a «Continua» per suprimir els usuaris seleccionats."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "Feu clic a «Continua» per desactivar els usuaris seleccionats."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "Feu clic a «Continua» per activar els usuaris seleccionats."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "Feu clic a «Continua» per sobreescriure els paràmetres dels usuaris amb els paràmetres i permisos de l'usuari de la plantilla seleccionat.  Es conservaran el nom complet, la contrasenya, l'àmbit i l'estat d'activació de l'usuari original; tots els altres camps se sobreescriuran des de l'usuari de la plantilla."
-
-#: lib/user_admin.php
-msgid "Copy User"
-msgstr "Copia l'usuari"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "DENY"
-msgstr "DENEGA"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Device Policy"
-msgstr "Política de dispositius per defecte"
-
-#: lib/user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "Política de dispositius per defecte per a aquest usuari"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "Política de gràfics per defecte"
-
-#: lib/user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "Política de gràfics per defecte per a aquest usuari"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "Política de plantilles de gràfic per defecte"
-
-#: lib/user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "Política de plantilles de gràfic per defecte per a aquest usuari"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "Política d'arbres per defecte"
-
-#: lib/user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "Política d'arbres per defecte per a aquest usuari"
-
-#: lib/user_admin.php
-msgid "Delete User(s)"
-msgstr "Suprimeix usuaris"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Deny"
-msgstr "Denega"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Perms"
-msgstr "Perm. de dispositius"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Policy"
-msgstr "Política de dispositius"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "Permís de dispositius %s"
-
-#: lib/user_admin.php
-msgid "Disable User(s)"
-msgstr "Desactiva usuaris"
-
-#: lib/user_admin.php
-msgid "Domain"
-msgstr "Domini"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Effective Policy"
-msgstr "Política efectiva"
-
-#: lib/user_admin.php
-msgid "Enable User(s)"
-msgstr "Activa usuaris"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "External Link Permissions"
-msgstr "Permisos d'enllaços externs"
-
-#: lib/user_admin.php
-msgid "Full Name:"
-msgstr "Nom complet:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Grant Access"
-msgstr "Concedeix l'accés"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "Permisos de gràfics %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Perms"
-msgstr "Perm. de gràfics"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Policy"
-msgstr "Política de gràfics"
-
-#: lib/user_admin.php
-msgid "Group"
-msgstr "Grup"
-
-#: lib/user_admin.php
-msgid "Group Membership"
-msgstr "Pertinença a grups"
-
-#: lib/user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "Pertinença a grups %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Groups"
-msgstr "Grups"
-
-#: lib/user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: lib/user_admin.php
-msgid "Last Login"
-msgstr "Últim inici de sessió"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "Permisos heretats"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "No s'ha trobat cap dispositiu coincident"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "No s'ha trobat cap plantilla de gràfic coincident"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "No s'ha trobat cap gràfic coincident"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "No s'ha trobat cap arbre coincident"
-
-#: lib/user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "No s'ha trobat cap grup d'usuaris coincident"
-
-#: lib/user_admin.php
-msgid "No Users Found"
-msgstr "No s'ha trobat cap usuari"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Non Member"
-msgstr "No membre"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "Mostra només les excepcions"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Permissions"
-msgstr "Permisos"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "Permisos de connectors"
-
-#: lib/user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "Polítiques (gràfic/dispositiu/plantilla)"
-
-#: lib/user_admin.php
-msgid "Realm:"
-msgstr "Àmbit:"
-
-#: lib/user_admin.php
-msgid "Remove Membership"
-msgstr "Elimina la pertinença"
-
-#: lib/user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "Restableix els paràmetres dels usuaris"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Revoke Access"
-msgstr "Revoca l'accés"
-
-#: lib/user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "Definiu una contrasenya nova per moure aquest compte a l'àmbit local."
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Name"
-msgstr "Nom de la plantilla"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "Permís de plantilles %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Perms"
-msgstr "Perm. de plantilles"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Policy"
-msgstr "Política de plantilles"
-
-#: lib/user_admin.php
-msgid "Template User:"
-msgstr "Usuari de la plantilla:"
-
-#: lib/user_admin.php
-msgid "Template Username:"
-msgstr "Nom d'usuari de la plantilla:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Console"
-msgstr "Consola superior"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Tab"
-msgstr "Pestanya superior"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Total Graphs"
-msgstr "Total de gràfics"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Name"
-msgstr "Nom de l'arbre"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "Permís d'arbres %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Perms"
-msgstr "Perm. d'arbres"
-
-#: lib/user_admin.php
-msgid "Unavailable"
-msgstr "No disponible"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Update"
-msgstr "Actualitza"
-
-#: lib/user_admin.php
-msgid "User ID"
-msgstr "ID d'usuari"
-
-#: lib/user_admin.php
-msgid "User Management"
-msgstr "Gestió d'usuaris"
-
-#: lib/user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "Gestió d'usuaris %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Permissions"
-msgstr "Permisos de l'usuari"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Settings"
-msgstr "Configuració d'usuari"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "Paràmetres d'usuari %s"
-
-#: lib/user_admin.php
-msgid "User not found."
-msgstr "No s'ha trobat l'usuari."
-
-#: lib/user_admin.php
-msgid "User(s) to update:"
-msgstr "Usuaris a actualitzar:"
-
-#: lib/user_admin.php
-msgid "Username:"
-msgstr "Nom d'usuari:"
-
-#: lib/user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "No teniu permís per suprimir el compte d'inici de sessió actual"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "No teniu permís per desactivar el compte d'inici de sessió actual"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "No teniu permís per desactivar el compte de l'administrador principal"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "No teniu permís per sobreescriure el compte d'inici de sessió actual"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "No teniu permís per sobreescriure el compte de l'administrador principal"
-
-#: lib/user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "Un nom més descriptiu per a aquest grup, que pot incloure espais o caràcters especials."
-
-#: lib/user_group_admin.php
-msgid "Add to Group"
-msgstr "Afegeix al grup"
-
-#: lib/user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "Permet als usuaris d'aquest grup conservar paràmetres d'usuari personalitzats"
-
-#: lib/user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "Esborra"
-
-#: lib/user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Esborra"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "Feu clic a «Continua» per copiar el grup d'usuaris següent a un grup d'usuaris nou."
-msgstr[1] "Feu clic a «Continua» per copiar els grups d'usuaris següents a grups d'usuaris nous."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "Feu clic a «Continua» per suprimir el grup d'usuaris següent"
-msgstr[1] "Feu clic a «Continua» per suprimir els grups d'usuaris següents"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "Feu clic a «Continua» per desactivar el grup d'usuaris següent."
-msgstr[1] "Feu clic a «Continua» per desactivar els grups d'usuaris següents."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "Feu clic a «Continua» per activar el grup d'usuaris següent."
-msgstr[1] "Feu clic a «Continua» per activar els grups d'usuaris següents."
-
-#: lib/user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "Copia el grup d'usuaris"
-msgstr[1] "Copia els grups d'usuaris"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "Política de gràfics per defecte per a aquest grup d'usuaris"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "Política de plantilles de gràfic per defecte per a aquest grup d'usuaris"
-
-#: lib/user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "Política d'arbres per defecte per a aquest grup d'usuaris"
-
-#: lib/user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "Deixa-ho a la configuració de l'usuari"
-
-#: lib/user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "Suprimeix el grup d'usuaris"
-msgstr[1] "Suprimeix els grups d'usuaris"
-
-#: lib/user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "Desactiva el grup d'usuaris"
-msgstr[1] "Desactiva els grups d'usuaris"
-
-#: lib/user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "Activa el grup d'usuaris"
-msgstr[1] "Activa els grups d'usuaris"
-
-#: lib/user_group_admin.php
-msgid "General Group Options"
-msgstr "Opcions generals del grup"
-
-#: lib/user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Vés-hi"
-
-#: lib/user_group_admin.php
-msgid "Graph List Rights"
-msgstr "Drets de la llista de gràfics"
-
-#: lib/user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "Drets de la previsualització de gràfics"
-
-#: lib/user_group_admin.php
-msgid "Group Description"
-msgstr "Descripció del grup"
-
-#: lib/user_group_admin.php
-msgid "Group Member"
-msgstr "Membre del grup"
-
-#: lib/user_group_admin.php
-msgid "Group Name"
-msgstr "Nom del grup"
-
-#: lib/user_group_admin.php
-msgid "Group Prefix:"
-msgstr "Prefix del grup:"
-
-#: lib/user_group_admin.php
-msgid "Login Name"
-msgstr "Nom d'inici de sessió"
-
-#: lib/user_group_admin.php
-msgid "Members"
-msgstr "Membres"
-
-#: lib/user_group_admin.php
-msgid "Membership"
-msgstr "Pertinença"
-
-#: lib/user_group_admin.php
-msgid "New Group"
-msgstr "Grup nou"
-
-#: lib/user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "No s'ha trobat cap membre de grup coincident"
-
-#: lib/user_group_admin.php
-msgid "No User Groups Found"
-msgstr "No s'ha trobat cap grup d'usuaris"
-
-#: lib/user_group_admin.php
-msgid "Remove from Group"
-msgstr "Elimina del grup"
-
-#: lib/user_group_admin.php
-msgid "Restrict Access"
-msgstr "Restringeix l'accés"
-
-#: lib/user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "Definiu aquí qualsevol opció específica del compte d'usuari."
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "Els usuaris d'aquest grup haurien de tenir accés a la llista de gràfics?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "Els usuaris d'aquest grup haurien de tenir accés a la previsualització de gràfics?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "Els usuaris d'aquest grup haurien de tenir accés a l'arbre?"
-
-#: lib/user_group_admin.php
-msgid "Show Members"
-msgstr "Mostra els membres"
-
-#: lib/user_group_admin.php
-msgid "Show the Console"
-msgstr "Mostra la consola"
-
-#: lib/user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "Mostra la pàgina a la qual l'usuari ha dirigit el navegador"
-
-#: lib/user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "Mostra la pantalla de gràfics per defecte"
-
-#: lib/user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "El prefix del grup només pot contenir lletres, números, espais i els caràcters . _ \\ @ -"
-
 #: lib/user_group_admin.php
 msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
 msgstr "El nom de grup copiat no ha de superar els 20 caràcters, inclòs el sufix numèric."
-
-#: lib/user_group_admin.php
-msgid "The name of this Group."
-msgstr "El nom d'aquest grup."
-
-#: lib/user_group_admin.php
-msgid "Tree Rights"
-msgstr "Drets d'arbre"
-
-#: lib/user_group_admin.php
-msgid "User Group Management"
-msgstr "Gestió de grups d'usuaris"
-
-#: lib/user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "Gestió de grups d'usuaris [edita: %s]"
-
-#: lib/user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "Gestió de grups d'usuaris [nou]"
-
-#: lib/user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "Què cal fer quan un usuari d'aquest grup d'usuaris inicia la sessió."
 
 #: lib/utility.php
 #, php-format

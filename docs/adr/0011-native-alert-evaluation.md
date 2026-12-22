@@ -2,8 +2,8 @@
 
 ## Status
 
-Proposed. The decisions are implemented on the feat/native-alerting branch
-and are not released.
+Proposed. The decisions are implemented on main (#1474) and are not
+released.
 
 ## Context
 

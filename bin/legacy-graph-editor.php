@@ -234,7 +234,7 @@ try {
         throw new InvalidArgumentException('Invalid command.');
     }
 
-    $db = \Kadupul\LegacyWorker\database_connection();
+    $db = \Kadupul\LegacyWorker\database_connection($database_sessions, "$database_hostname:$database_port:$database_default", $config['poller_id'] ?? 0);
     \Kadupul\LegacyWorker\begin_repeatable_read($db);
     dataInputWorkerAuthorize($db, $command['actor'], [8, 5]);
     $payload = $command['payload'];
@@ -1027,8 +1027,8 @@ try {
             $_REQUEST['hard_return'] = 'on';
         }
 
-        $savedId = graph_item_editor_save_local();
-        if (is_error_message() || $savedId < 1) {
+        $savedIds = graph_item_editor_save_local();
+        if (is_error_message() || $savedIds === [] || min($savedIds) < 1) {
             $errFields = array_keys($_SESSION['sess_error_fields'] ?? []);
             $firstField = $errFields !== [] ? (string) $errFields[0] : null;
             throw new GraphRejected('Enter valid Graph item parameters.', $firstField);
@@ -1036,7 +1036,7 @@ try {
 
         $db->commit();
         $status = 'ok';
-        $result = ['item_id' => $savedId];
+        $result = ['item_ids' => $savedIds];
     } elseif ($command['action'] === 'move_item') {
         $itemId = (int) ($payload['item_id'] ?? 0);
         $direction = is_string($payload['direction'] ?? null) ? $payload['direction'] : '';

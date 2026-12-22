@@ -184,7 +184,7 @@ final class UserGroupAdminWorkerNativeTest extends TestCase
         $this->db->exec("INSERT INTO user_auth_group_perms (group_id, item_id, type) VALUES (5, 10, 1);
             CREATE TRIGGER refuse_copy BEFORE INSERT ON user_auth_group_perms FOR EACH ROW
                 IF NEW.group_id > 6 AND NEW.item_id = 10 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'; END IF");
-        self::assertSame('failed', $this->applyTo('copy', [6, 5], ['group_prefix' => 'Copy'])['status']);
+        self::assertSame(['status' => 'failed', 'changed' => [6], 'skipped' => []], $this->applyTo('copy', [6, 5], ['group_prefix' => 'Copy']));
         self::assertSame(['Copy 1:Second'], $this->column("SELECT CONCAT(name, ':', description) FROM user_auth_group WHERE id > 6"));
         $copy = $this->column('SELECT id FROM user_auth_group WHERE id > 6');
         self::assertSame($copy, $this->column('SELECT DISTINCT group_id FROM user_auth_group_perms WHERE group_id > 6'));
@@ -259,5 +259,45 @@ final class UserGroupAdminWorkerNativeTest extends TestCase
         self::assertContains(8, $offered);
         self::assertNotContains(1, $offered);
         self::assertSame([8], array_values($checked));
+    }
+
+    /** A plugin refuses a save by raising an error field, as the old page allowed. */
+    public function testAPluginCanRefuseASave(): void
+    {
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('identityprobe_refuses', 'on')");
+        $before = $this->state();
+        self::assertSame('rejected', $this->change('save_general', 5, self::changes()['save_general'])['status']);
+        self::assertSame($before, $this->state());
+    }
+
+    public function testARefusedMembershipChangeIsNotReportedAsDone(): void
+    {
+        $before = $this->state();
+        self::assertSame('failed', $this->change('change_permissions', 5, ['perm_kind' => 'members', 'operation' => 'add', 'item_ids' => [1, 999]])['status']);
+        self::assertSame($before, $this->state());
+    }
+
+    /** Refused settings must not leave the fields before the bad one stored for members whose cache was kept. */
+    public function testRefusedSettingsStoreNothing(): void
+    {
+        $before = $this->state();
+        $settings = ['default_view_mode' => '2', 'min_tree_width' => '200', 'title_size' => 'large'];
+        $answer = $this->change('save_settings', 5, ['settings' => $settings]);
+        self::assertSame(['rejected', 'title_size'], [$answer['status'], $answer['field']]);
+        self::assertSame($before, $this->state());
+    }
+
+    /** The fonts of a user or group stay editable; the old form drew them with the font method. */
+    public function testFontNamesAreOffered(): void
+    {
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('font_method', '0')");
+        $names = [];
+        foreach ($this->ask('find', ['id' => 5, 'tab' => 'settings'])['setting_sections'] as $section) {
+            $names = [...$names, ...array_column($section['fields'], 'name')];
+        }
+        self::assertSame(['title_font', 'legend_font', 'axis_font', 'unit_font'], array_values(array_intersect($names, ['title_font', 'legend_font', 'axis_font', 'unit_font'])));
+        self::assertSame('ok', $this->change('save_settings', 5, ['settings' => ['title_font' => '', 'title_size' => '10']])['status']);
+        $refused = $this->change('save_settings', 5, ['settings' => ['title_font' => "bad\\font'name"]]);
+        self::assertSame('rejected', $refused['status']);
     }
 }

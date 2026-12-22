@@ -34,8 +34,8 @@ final class AdministrationCatalogWiringTest extends TestCase
             $console->method('consoleActor')->willReturn(new Actor(42, 'operator'));
             $container->set(ConsoleAccess::class, $console);
             $database = $this->createMock(Connection::class);
-            // One read per list, plus the graph template choices of the device template filter.
-            $database->expects(self::exactly(count(ListScreen::cases()) + 1))->method('fetchAllAssociative')->willReturn([]);
+            // One read per list, plus the choices of the device template list's graph template filter and the users list's group filter.
+            $database->expects(self::exactly(count(ListScreen::cases()) + 2))->method('fetchAllAssociative')->willReturn([]);
             $container->set('doctrine.dbal.web_connection', $database);
             $view = $container->get(ViewAdministrationList::class);
             foreach (ListScreen::cases() as $screen) {

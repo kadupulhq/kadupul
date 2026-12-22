@@ -62,7 +62,7 @@ final readonly class UserGroupAdminController extends PrincipalEditorController
     }
 
     #[\Override]
-    protected function submittedValues(array $post): array
+    protected function submittedValues(array $post, array $stored): array
     {
         return [
             'name' => trim(SubmittedValue::string($post['name'] ?? null)),

@@ -9,6 +9,9 @@ ports and explicit request inputs. Existing PHP pages retain account, report and
 template changes. No directory lookup, report generation or expression evaluation
 runs in these views. LTS is unchanged.
 
+Current state at `44e2f7071d`: report changes and several template editors have
+since moved to Symfony. Account administration is still PHP.
+
 | Path under `app.php/references/` | Owner | Feature realms |
 | --- | --- | --- |
 | `domain-directory-settings/{id}` | Authentication domain | 1 |

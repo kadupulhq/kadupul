@@ -38,7 +38,11 @@ final readonly class UserGroupAdminActionController extends PrincipalActionContr
             $request,
             $operation,
             static fn(int $actorId, array $ids): array => ['items' => $gateway->select($actorId, $operation, $ids)],
-            static fn(int $actorId, array $revisions, array $options) => $gateway->apply($actorId, $operation, $revisions, $options['group_prefix']),
+            static function (int $actorId, array $revisions, array $options) use ($gateway, $operation): array {
+                $gateway->apply($actorId, $operation, $revisions, $options['group_prefix']);
+
+                return [];
+            },
         );
     }
 

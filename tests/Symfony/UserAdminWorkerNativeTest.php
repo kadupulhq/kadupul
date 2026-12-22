@@ -11,6 +11,7 @@ namespace Kadupul\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Process\Process;
 
 /** The rules of User Management, asserted on the worker that applies them. */
 final class UserAdminWorkerNativeTest extends TestCase
@@ -128,6 +129,34 @@ final class UserAdminWorkerNativeTest extends TestCase
         }
         self::assertSame('ok', $this->savePassword(1, 'short')['status']);
         self::assertSame('3', $this->record(1)['realm']);
+    }
+
+    /** The realm of a removed domain: an account may stay in it, but none may move to it. */
+    public function testAnAccountIsSavedWhenItsRealmIsNoLongerOffered(): void
+    {
+        $this->setting('user_template', '43');
+        $this->db->exec('UPDATE user_auth SET realm = 1001 WHERE id IN (1, 42, 43)');
+        $data = static fn(string $name, string $password = ''): array => ['data' => [
+            'username' => $name, 'full_name' => 'Renamed', 'password' => $password, 'password_confirm' => $password, 'enabled' => true, 'password_change' => true, 'login_opts' => 1,
+        ]];
+        foreach ([1, 42] as $id) {
+            self::assertSame('ok', $this->change('save_general', $id, $data((string) $this->record($id)['username']))['status']);
+            self::assertSame(['1001', 'Renamed'], [$this->record($id)['realm'], $this->record($id)['full_name']]);
+        }
+        self::assertSame('ok', $this->save(42, ['realm' => 1001])['status']);
+
+        // A template account is always local, which needs a password that meets the local rules.
+        $answer = $this->change('save_general', 43, $data('bob'));
+        self::assertSame(['rejected', 'password'], [$answer['status'], $answer['field']]);
+        self::assertSame('1001', $this->record(43)['realm']);
+        self::assertSame('ok', $this->change('save_general', 43, $data('bob', self::STRONG))['status']);
+        self::assertSame(['0', 'Renamed'], [$this->record(43)['realm'], $this->record(43)['full_name']]);
+
+        foreach ([[42, 1002], [0, 1001]] as [$id, $realm]) {
+            $answer = $this->ask('save_general', ['id' => $id, 'expected_revision' => $id === 0 ? null : $this->revision($id)]
+                + ['data' => ['realm' => $realm] + $data('another', self::STRONG)['data']]);
+            self::assertSame(['rejected', 'realm'], [$answer['status'], $answer['field']]);
+        }
     }
 
     public function testAUserNameIsUniqueWithinItsRealm(): void
@@ -253,19 +282,29 @@ final class UserAdminWorkerNativeTest extends TestCase
         yield 'disable the acting account' => ['disable', 7, 'current login'];
         yield 'overwrite the primary administrator' => ['batch-copy', 1, 'primary administrator'];
         yield 'overwrite the acting account' => ['batch-copy', 7, 'current login'];
+        yield 'delete the guest account' => ['delete', 3, 'template or guest'];
+        yield 'delete the template account' => ['delete', 43, 'template or guest'];
     }
 
-    /** A protected account refuses the whole selection, in either order, before anything is written. */
+    /** A protected account stays as it is and is named, and the rest of the selection is changed. On its own it is refused. */
     #[DataProvider('protectedAccounts')]
     public function testABulkActionSparesProtectedAccounts(string $operation, int $protected, string $reason): void
     {
+        $this->setting('user_template', $operation === 'delete' ? '43' : '0');
+        $this->db->exec("UPDATE user_auth SET show_tree = '' WHERE id = 43");
+        $options = ['options' => ['template_user' => 43]];
         $before = $this->state();
-        foreach ([[$protected, 42], [42, $protected]] as $selection) {
-            $answer = $this->applyTo($operation, $selection, ['options' => ['template_user' => 43]]);
-            self::assertSame('rejected', $answer['status']);
-            self::assertStringContainsString($reason, $answer['message']);
-        }
+        $refused = $this->applyTo($operation, [$protected], $options);
+        self::assertSame('rejected', $refused['status']);
+        self::assertStringContainsString($reason, $refused['message']);
         self::assertSame($before, $this->state());
+
+        $kept = $this->record($protected);
+        $answer = $this->applyTo($operation, [$protected, 42], $options);
+        self::assertSame(['ok', [['id' => $protected, 'name' => $kept['username'], 'message' => $refused['message']]]], [$answer['status'], $answer['skipped']]);
+        self::assertSame($kept, $this->record($protected));
+        $changed = $this->record(42);
+        self::assertSame(['delete' => null, 'disable' => '', 'batch-copy' => ''][$operation], $changed[$operation === 'disable' ? 'enabled' : 'show_tree'] ?? null);
     }
 
     public function testABulkActionChangesOrdinaryAccounts(): void
@@ -393,15 +432,22 @@ final class UserAdminWorkerNativeTest extends TestCase
         self::assertSame(['2'], $this->column("SELECT value FROM settings_user WHERE user_id = 42 AND name = 'default_view_mode'"));
     }
 
+    /** @return array<string, array<string, mixed>> one valid payload for every change of one user */
+    private static function changes(): array
+    {
+        return [
+            'save_general' => ['data' => ['username' => 'renamed', 'realm' => 0, 'enabled' => true, 'password_change' => true, 'login_opts' => 1]],
+            'save_realms' => ['realm_ids' => [8, 12]],
+            'save_settings' => ['settings' => ['default_view_mode' => '2']],
+            'update_policy' => ['policy_column' => 'policy_trees', 'policy_value' => 2],
+            'change_permissions' => ['perm_kind' => 'groups', 'operation' => 'add', 'item_ids' => [6]],
+        ];
+    }
+
     public function testAMissingUserIsNotFoundByAnyChange(): void
     {
         $before = $this->state();
-        $changes = [
-            'save_general' => ['data' => ['username' => 'ghost']], 'save_realms' => ['realm_ids' => [7]], 'save_settings' => ['settings' => []],
-            'update_policy' => ['policy_column' => 'policy_trees', 'policy_value' => 2],
-            'change_permissions' => ['perm_kind' => 'groups', 'operation' => 'add', 'item_ids' => [5]],
-        ];
-        foreach ($changes as $action => $payload) {
+        foreach (self::changes() as $action => $payload) {
             self::assertSame('not_found', $this->ask($action, ['id' => 99, 'expected_revision' => str_repeat('a', 64)] + $payload)['status'], $action);
         }
         self::assertSame('not_found', $this->ask('apply', ['operation' => 'enable', 'revisions' => [99 => str_repeat('a', 64)]])['status']);
@@ -420,5 +466,104 @@ final class UserAdminWorkerNativeTest extends TestCase
         $this->db->exec("UPDATE user_auth SET locked = '' WHERE id = 7");
         self::assertSame('ok', $this->ask('find', ['id' => 42])['status']);
         self::assertSame($before, $this->state());
+    }
+
+    /** A plugin refuses a save by raising an error field, as the old page allowed. */
+    public function testAPluginCanRefuseASave(): void
+    {
+        $this->setting('identityprobe_refuses', 'on');
+        $before = $this->state();
+        self::assertSame('rejected', $this->save(42, ['full_name' => 'Alice Renamed'])['status']);
+        self::assertSame($before, $this->state());
+    }
+
+    public function testARefusedMembershipChangeIsNotReportedAsDone(): void
+    {
+        $before = $this->state();
+        self::assertSame('failed', $this->change('change_permissions', 42, ['perm_kind' => 'groups', 'operation' => 'add', 'item_ids' => [6, 999]])['status']);
+        self::assertSame($before, $this->state());
+    }
+
+    public function testAnAccountSavedWithoutARealmKeepsTheStoredOne(): void
+    {
+        $this->db->exec('UPDATE user_auth SET realm = 3 WHERE id IN (42, 43)');
+        $data = ['username' => 'alice', 'password' => self::STRONG, 'password_confirm' => self::STRONG, 'enabled' => true, 'password_change' => true, 'login_opts' => 1];
+        self::assertSame('ok', $this->change('save_general', 42, ['data' => $data])['status']);
+        self::assertSame('3', $this->record(42)['realm']);
+        $answer = $this->change('save_general', 42, ['data' => ['username' => 'bob'] + $data]);
+        self::assertSame(['rejected', 'username'], [$answer['status'], $answer['field']]);
+    }
+
+    /** The fonts of a user or group stay editable; the old form drew them with the font method. */
+    public function testFontNamesAreOffered(): void
+    {
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('font_method', '0')");
+        $names = [];
+        foreach ($this->ask('find', ['id' => 42, 'tab' => 'settings'])['setting_sections'] as $section) {
+            $names = [...$names, ...array_column($section['fields'], 'name')];
+        }
+        self::assertSame(['title_font', 'legend_font', 'axis_font', 'unit_font'], array_values(array_intersect($names, ['title_font', 'legend_font', 'axis_font', 'unit_font'])));
+        self::assertSame('ok', $this->change('save_settings', 42, ['settings' => ['title_font' => '', 'title_size' => '10']])['status']);
+        $refused = $this->change('save_settings', 42, ['settings' => ['title_font' => "bad\\font'name"]]);
+        self::assertSame('rejected', $refused['status']);
+    }
+
+    /** Plugins hear of a copy once it is committed too: it counts as done, and only a copy the database refused does not. */
+    public function testAListenerThatFailsAfterACopyLeavesItDone(): void
+    {
+        $this->db->exec("INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES ('identityprobe', 'copy_user', 'setup.php', 'identityprobe_copied', 1);
+            REPLACE INTO settings (name, value) VALUES ('identityprobe_breaks', 'on');
+            INSERT INTO user_auth (id, username, password, realm, enabled) VALUES (50, 'template', '', 0, 'on');
+            INSERT INTO user_auth_realm (user_id, realm_id) VALUES (50, 9)");
+        $realms = fn(): array => $this->column('SELECT CONCAT(user_id, ":", realm_id) FROM user_auth_realm WHERE user_id IN (42, 43) ORDER BY user_id, realm_id');
+
+        self::assertSame('ok', $this->applyTo('batch-copy', [42, 43], ['options' => ['template_user' => 50]])['status']);
+        self::assertSame(['42:9', '43:9'], $realms());
+        self::assertSame(['42', '43'], $this->column("SELECT value FROM probe_hooks WHERE hook = 'copied'"));
+
+        self::assertSame('ok', $this->applyTo('copy', [50], ['options' => ['new_username' => 'carol', 'new_fullname' => 'Carol', 'new_realm' => 0]])['status']);
+        self::assertSame(['9'], $this->column("SELECT realm_id FROM user_auth_realm JOIN user_auth ON user_auth.id = user_id WHERE username = 'carol'"));
+
+        $this->db->exec("UPDATE user_auth_realm SET realm_id = 8 WHERE user_id = 50;
+            CREATE TRIGGER refuse_copy BEFORE INSERT ON user_auth_realm FOR EACH ROW
+            IF NEW.user_id = 43 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'; END IF");
+        $answer = $this->applyTo('batch-copy', [42, 43], ['options' => ['template_user' => 50]]);
+        self::assertSame(['failed', [42]], [$answer['status'], $answer['changed']]);
+        self::assertSame(['42:8', '43:9'], $realms());
+    }
+
+    /** Another session's change of the same account is no sign that a refused copy was stored. */
+    public function testARefusedCopyIsNotTakenForDoneWhenTheAccountChangesMeanwhile(): void
+    {
+        $this->db->exec("INSERT INTO user_auth (id, username, password, realm, enabled) VALUES (50, 'template', '', 0, 'on');
+            INSERT INTO user_auth_realm (user_id, realm_id) VALUES (50, 9);
+            CREATE TRIGGER refuse_copy BEFORE INSERT ON user_auth_realm FOR EACH ROW
+            IF NEW.user_id = 43 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'; END IF");
+        $payload = ['operation' => 'batch-copy', 'revisions' => [43 => $this->revision(43)], 'options' => ['template_user' => 50]];
+        $process = new Process(
+            [PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/' . self::WORKER],
+            self::$candidate,
+            ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema],
+            json_encode(['actor' => 7, 'action' => 'apply', 'database' => 'main', 'payload' => $payload], JSON_THROW_ON_ERROR),
+            60
+        );
+        $waiting = self::$administrator?->prepare("SELECT COUNT(*) FROM information_schema.processlist WHERE db = ? AND command <> 'Sleep' AND info LIKE '%FOR UPDATE%'");
+        self::assertInstanceOf(\PDOStatement::class, $waiting);
+
+        $this->db->beginTransaction();
+        $this->db->exec('UPDATE user_auth SET reset_perms = 105 WHERE id = 43');
+        $process->start();
+        $seen = 0;
+        for ($try = 0; $try < 200 && $seen === 0 && $process->isRunning(); $try++) {
+            usleep(100_000);
+            $waiting->execute([$this->schema]);
+            $seen = (int) $waiting->fetchColumn();
+        }
+        $this->db->commit();
+        $process->wait();
+
+        self::assertSame(1, $seen, 'The copy never waited for the account: ' . $process->getOutput());
+        self::assertStringContainsString('"status":"failed"', $process->getOutput());
+        self::assertSame(['7'], $this->column('SELECT realm_id FROM user_auth_realm WHERE user_id = 43'));
     }
 }

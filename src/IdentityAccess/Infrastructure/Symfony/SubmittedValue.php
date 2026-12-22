@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Kadupul\IdentityAccess\Infrastructure\Symfony;
 
+use Symfony\Component\HttpFoundation\Request;
+
 /** Reads one submitted form value, which a client may send in any shape. */
 final class SubmittedValue
 {
@@ -20,6 +22,19 @@ final class SubmittedValue
     public static function int(mixed $value, int $default): int
     {
         return is_numeric($value) ? (int) $value : $default;
+    }
+
+    /** The page token of a legacy or plugin form: the header, then its field, then the deprecated field. */
+    public static function pageToken(Request $request): ?string
+    {
+        $post = $request->request->all();
+        foreach ([$request->headers->get('X-CSRF-Token'), $post['_csrf_token'] ?? null, $post['__csrf_magic'] ?? null] as $candidate) {
+            if ($candidate !== null) {
+                return is_string($candidate) && $candidate !== '' ? $candidate : null;
+            }
+        }
+
+        return null;
     }
 
     /**

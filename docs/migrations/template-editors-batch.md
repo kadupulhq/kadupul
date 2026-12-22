@@ -8,6 +8,15 @@ editor shipped in #1443 and the data query settings in #1470. LTS is unchanged.
 This is a plan, not a record of shipped behavior. Each section below becomes the
 `docs/migrations/` record of its slice (recipe step R10) when the slice merges.
 
+Status at `44e2f7071d`: T1 (`host_templates.php`), T2
+(`aggregate_templates.php`) and T3 (`graph_templates.php`) have merged, with
+routes under `/templates/devices`, `/templates/aggregates` and
+`/templates/graphs` instead of the names proposed under [Routes](#routes). T3
+includes graph item move and removal; the rest of T4
+(`graph_templates_items.php`), T5 (`data_templates.php`) and T6 have not. Of the
+[automation follow-on](#follow-on-batch-automation-rules), only the graph rule
+[Device Selection criteria](automation-rule-criteria.md) have moved.
+
 | Page | Lines | Realm | Writers to move | Plan slice |
 | --- | --- | --- | --- | --- |
 | `host_templates.php` | 1015 | 12 | save (name, class); add and remove graph template and data query; bulk delete, duplicate, sync | T1 |

@@ -11,6 +11,7 @@ use ShipMonk\ComposerDependencyAnalyser\Config\ErrorType;
 // These native-session and legacy-included classes load outside PSR-4 autoloading.
 require_once dirname(__DIR__) . '/lib/session_store.php';
 require_once dirname(__DIR__) . '/lib/graph_data_removal.php';
+require_once dirname(__DIR__) . '/lib/data_input_worker.php';
 require_once dirname(__DIR__) . '/src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php';
 
 // The legacy application is most of the code and the only user of several

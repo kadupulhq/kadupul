@@ -239,7 +239,7 @@ try {
         throw new InvalidArgumentException('Invalid command.');
     }
     // Reads are served on a collector too; a change needs the primary, below.
-    $db = \Kadupul\LegacyWorker\database_connection(false, 'Database unavailable.');
+    $db = \Kadupul\LegacyWorker\database_connection($database_sessions, "$database_hostname:$database_port:$database_default", $config['poller_id'] ?? 0, false, 'Database unavailable.');
 
     $actor = $command['actor'];
     $action = $command['action'];

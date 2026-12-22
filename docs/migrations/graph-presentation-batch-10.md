@@ -9,6 +9,8 @@ stored settings and flags from the legacy editors' scaling, grid, axis, legend
 and unit controls. Existing editors retain validation, writes and propagation.
 This slice does not retire `graph_templates.php` or `aggregate_templates.php`.
 
+Both pages have since become forwarding shims to the Symfony template editors.
+
 ## Routes and access
 
 Each path starts with `app.php/graph-presentation/` and ends with `/{id}`.

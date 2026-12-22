@@ -96,8 +96,6 @@ lib/snmp.php	9	15
 lib/snmpagent.php	4	7
 lib/template.php	10	12
 lib/timespan_settings.php	1	2
-lib/user_admin.php	6	13
-lib/user_group_admin.php	8	14
 lib/utility.php	14	20
 lib/variables.php	1	1
 lib/vdef.php	1	2

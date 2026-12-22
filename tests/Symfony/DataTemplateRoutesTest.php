@@ -22,6 +22,7 @@ use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Kernel;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -332,6 +333,45 @@ final class DataTemplateRoutesTest extends TestCase
         self::assertSame('/templates/data-sources', $this->get('/templates/data-sources/legacy')->headers->get('Location'));
         self::assertSame('/templates/data-sources/new', $this->get('/templates/data-sources/legacy?action=template_edit')->headers->get('Location'));
         self::assertSame('/templates/data-sources/4/edit?view_rrd=71', $this->get('/templates/data-sources/legacy?action=template_edit&id=4&view_rrd=71')->headers->get('Location'));
+    }
+
+    /** @return iterable<string, array{string, string, array<string, string>}> the path, the form's name and the fields without the token */
+    public static function changes(): iterable
+    {
+        $revision = ['revision' => self::REVISION];
+        $template = [
+            'template_name' => 'Updated Template',
+            'name' => '|host_description| - Traffic',
+            'data_input_id' => '2',
+            'data_source_profile_id' => '1',
+            'active' => '1',
+            'data_source_name' => 'traffic_in',
+            'rrd_minimum' => '0',
+            'rrd_maximum' => '|query_ifSpeed|',
+            'data_source_type_id' => '2',
+            'data_input_field_id' => '5',
+        ];
+        yield 'create' => ['/templates/data-sources/new', 'data_template_edit', $template + ['data_template_data_id' => '0', 'data_template_rrd_id' => '0', 'revision' => '']];
+        yield 'edit' => ['/templates/data-sources/4/edit', 'data_template_edit', $template + ['t_custom_snmp_password' => '1', 'custom_snmp_password' => '', 'data_template_data_id' => '30', 'data_template_rrd_id' => '70'] + $revision];
+        yield 'item add' => ['/templates/data-sources/4/items/new', 'data_template_rrd_action', $revision];
+        yield 'item remove' => ['/templates/data-sources/4/items/71/remove', 'data_template_rrd_action', $revision];
+        yield 'bulk action' => ['/templates/data-sources/actions/delete?ids[]=4', 'data_template_action', [
+            'selection' => '[4]',
+            'revisions' => '{"4":"' . self::REVISION . '"}',
+        ]];
+    }
+
+    /** @param array<string, string> $fields */
+    #[DataProvider('changes')]
+    public function testAChangeWithAMissingOrWrongTokenIsRefused(string $path, string $form, array $fields): void
+    {
+        foreach (['missing' => [], 'wrong' => ['_token' => 'forged']] as $case => $token) {
+            self::assertSame(422, $this->post($path, [$form => $fields + $token])->getStatusCode(), $case);
+            self::assertSame(0, count($this->saves) + count($this->operations), $case);
+        }
+        // With its token the same request is a change, so the token alone was refused above.
+        self::assertSame(303, $this->post($path, [$form => $fields + ['_token' => 'csrf-token']])->getStatusCode());
+        self::assertSame(1, count($this->saves) + count($this->operations));
     }
 
     private function get(string $uri): Response

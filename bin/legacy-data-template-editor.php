@@ -208,7 +208,7 @@ try {
         throw new InvalidArgumentException('Invalid command.');
     }
 
-    $db = \Kadupul\LegacyWorker\database_connection();
+    $db = \Kadupul\LegacyWorker\database_connection($database_sessions, "$database_hostname:$database_port:$database_default", $config['poller_id'] ?? 0);
     \Kadupul\LegacyWorker\begin_repeatable_read($db);
     dataInputWorkerAuthorize($db, $command['actor'], [8, 11]);
     $payload = $command['payload'];

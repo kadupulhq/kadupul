@@ -14,6 +14,7 @@ use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Domain\EditConflict;
 use Kadupul\IdentityAccess\Domain\EditRejected;
 use Kadupul\IdentityAccess\Domain\EditTargetNotFound;
+use Kadupul\IdentityAccess\Domain\SelectionPartlyChanged;
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -45,15 +46,17 @@ final readonly class LegacyIdentityWorker
         /** @var array<string, mixed> $result */
         $result = $run['result'];
         $status = is_string($result['status'] ?? null) ? $result['status'] : '';
-        $refused = $refusal($status, $result);
-        if ($refused !== null) {
-            throw $refused;
+        $error = $refusal($status, $result);
+        if ($error === null && (!$run['ok'] || $status !== 'ok')) {
+            $error = new \RuntimeException($failed);
         }
-        if (!$run['ok'] || $status !== 'ok') {
-            throw new \RuntimeException($failed);
+        if ($error === null) {
+            return $result;
         }
+        $changed = array_values(array_filter(is_array($result['changed'] ?? null) ? $result['changed'] : [], is_int(...)));
+        $skipped = self::skipped($result);
 
-        return $result;
+        throw $changed === [] && $skipped === [] ? $error : new SelectionPartlyChanged($changed, $skipped, $error);
     }
 
     /** @param array<string, mixed> $result */
@@ -84,6 +87,24 @@ final readonly class LegacyIdentityWorker
         }
 
         return $parameters;
+    }
+
+    /**
+     * The records of a selection that the worker left as they were, each with the reason.
+     *
+     * @param array<string, mixed> $result
+     * @return list<array{id: int, name: string, message: string}>
+     */
+    public static function skipped(array $result): array
+    {
+        $skipped = [];
+        foreach (is_array($result['skipped'] ?? null) ? $result['skipped'] : [] as $record) {
+            if (is_array($record) && is_int($record['id'] ?? null) && is_string($record['name'] ?? null) && is_string($record['message'] ?? null)) {
+                $skipped[] = ['id' => $record['id'], 'name' => $record['name'], 'message' => $record['message']];
+            }
+        }
+
+        return $skipped;
     }
 
     /**
@@ -130,29 +151,47 @@ final readonly class LegacyIdentityWorker
     }
 
     /**
-     * Runs one write and records its outcome. A created record is audited under
-     * the id the worker saved.
+     * Runs one write and records its outcome for every record it is for. A
+     * created record is audited under the id the worker saved, and one that the
+     * worker skipped as denied. When a bulk action stops, the records it had
+     * already changed are still audited as changed.
      *
+     * @param string|list<string> $targetIds
      * @param \Closure(): array<string, mixed> $write
      * @return array<string, mixed>
      */
-    public function audited(int $actorId, string $action, string $targetType, string $targetId, \Closure $write): array
+    public function audited(int $actorId, string $action, string $targetType, string|array $targetIds, \Closure $write): array
     {
         $correlationId = bin2hex(random_bytes(16));
+        $record = function (string $targetId, string $decision, string $outcome) use ($correlationId, $actorId, $action, $targetType): void {
+            $this->record($correlationId, $actorId, $action, $targetType, $targetId, $decision, $outcome);
+        };
+        $targetIds = (array) $targetIds;
         try {
             $result = $write();
-            $savedId = $result['saved_id'] ?? null;
-            $actualTarget = is_int($savedId) && $savedId > 0 ? (string) $savedId : $targetId;
-            $this->record($correlationId, $actorId, $action, $targetType, $actualTarget, AuditEvent::ALLOWED, AuditEvent::SUCCEEDED);
-
-            return $result;
-        } catch (EditTargetNotFound|EditConflict|EditRejected $error) {
-            $this->record($correlationId, $actorId, $action, $targetType, $targetId, AuditEvent::DENIED, AuditEvent::DENIED);
-            throw $error;
         } catch (\Throwable $error) {
-            $this->record($correlationId, $actorId, $action, $targetType, $targetId, AuditEvent::ALLOWED, AuditEvent::FAILED);
+            [$changed, $skipped, $reason] = $error instanceof SelectionPartlyChanged
+                ? [$error->changed, array_column($error->skipped, 'id'), $error->reason]
+                : [[], [], $error];
+            $refused = $reason instanceof EditTargetNotFound || $reason instanceof EditConflict || $reason instanceof EditRejected;
+            foreach ($targetIds as $targetId) {
+                match (true) {
+                    in_array((int) $targetId, $changed, true) => $record($targetId, AuditEvent::ALLOWED, AuditEvent::SUCCEEDED),
+                    $refused || in_array((int) $targetId, $skipped, true) => $record($targetId, AuditEvent::DENIED, AuditEvent::DENIED),
+                    default => $record($targetId, AuditEvent::ALLOWED, AuditEvent::FAILED),
+                };
+            }
             throw $error;
         }
+        $savedId = $result['saved_id'] ?? null;
+        $skipped = array_column(self::skipped($result), 'id');
+        foreach (is_int($savedId) && $savedId > 0 ? [(string) $savedId] : $targetIds as $targetId) {
+            in_array((int) $targetId, $skipped, true)
+                ? $record($targetId, AuditEvent::DENIED, AuditEvent::DENIED)
+                : $record($targetId, AuditEvent::ALLOWED, AuditEvent::SUCCEEDED);
+        }
+
+        return $result;
     }
 
     /** Neither an unavailable audit trail nor an event it refuses changes the outcome of the write. */

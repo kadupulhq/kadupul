@@ -22,6 +22,7 @@ use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Kernel;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -36,6 +37,8 @@ final class GraphRoutesTest extends TestCase
     private bool $untemplatedStep = false;
     private int $stepHost = 0;
     private bool $conflict = false;
+    /** @var list<string> */
+    private array $rowChanges = [];
     /** @var list<array{int, GraphEdit, string}> */
     private array $saves = [];
     /** @var list<array{int, int, array<string, mixed>, string}> */
@@ -154,6 +157,12 @@ final class GraphRoutesTest extends TestCase
             $this->itemSaves[] = [$graphId, $itemId, $itemPayload, $revision];
 
             return $itemId === 0 ? 78 : $itemId;
+        });
+        $gateway->method('moveItem')->willReturnCallback(function (): void {
+            $this->rowChanges[] = 'move';
+        });
+        $gateway->method('removeItem')->willReturnCallback(function (): void {
+            $this->rowChanges[] = 'remove';
         });
         $gateway->method('itemDataSources')->willReturn([
             ['id' => 0, 'label' => 'None'],
@@ -371,6 +380,72 @@ final class GraphRoutesTest extends TestCase
 
         self::assertSame(409, $this->request('POST', '/management/graphs/legacy')->getStatusCode());
         self::assertSame(409, $this->request('POST', '/management/graphs/items/legacy')->getStatusCode());
+    }
+
+    /** @return iterable<string, array{string, ?string, array<string, string>, int}> the path, the form's name, the fields without the token and the changes it makes */
+    public static function changes(): iterable
+    {
+        $revision = ['revision' => self::REVISION];
+        $graph = [
+            'template_spec' => '0',
+            'host_id' => '12',
+            'g_title' => 'Updated Graph',
+            'g_height' => '150',
+            'g_width' => '600',
+            'g_base_value' => '1000',
+            'g_image_format_id' => '1',
+        ] + $revision;
+        $item = [
+            'host_id' => '12',
+            'data_template_id' => '-1',
+            'graph_type_id' => '20',
+            'task_item_id' => '31',
+            'color_id' => '5',
+            'alpha' => 'FF',
+            'consolidation_function_id' => '1',
+            'cdef_id' => '0',
+            'vdef_id' => '0',
+            'value' => '',
+            'gprint_id' => '2',
+            'textalign' => '',
+            'text_format' => 'Inbound',
+            'line_width' => '2.50',
+            'dashes' => '',
+            'dash_offset' => '',
+        ] + $revision;
+        yield 'create' => ['/graphing/graphs/new?untemplated=1', 'graph_edit', $graph, 1];
+        yield 'edit' => ['/graphing/graphs/101/edit', 'graph_edit', $graph, 1];
+        // The lock is a state of the page: it redirects and writes nothing.
+        yield 'lock' => ['/graphing/graphs/101/lock', null, ['locked' => '1'], 0];
+        yield 'item create' => ['/graphing/graphs/101/items/new', 'graph_item_edit', $item, 1];
+        yield 'item edit' => ['/graphing/graphs/101/items/77/edit', 'graph_item_edit', $item, 1];
+        yield 'item move' => ['/graphing/graphs/101/items/77/move/up', null, $revision, 1];
+        yield 'item remove' => ['/graphing/graphs/101/items/77/remove', null, $revision, 1];
+        yield 'bulk action' => ['/graphing/graphs/actions/change-device', 'graph_action', [
+            'selection' => '101',
+            'revisions' => '{"101":"' . self::REVISION . '"}',
+            'host_id' => '12',
+        ], 1];
+    }
+
+    /** @param array<string, string> $fields */
+    #[DataProvider('changes')]
+    public function testAChangeWithAMissingOrWrongTokenIsRefused(string $path, ?string $form, array $fields, int $changes): void
+    {
+        foreach (['missing' => [], 'wrong' => ['_token' => 'forged']] as $case => $token) {
+            $post = $form === null ? $fields + $token : [$form => $fields + $token];
+            self::assertSame(422, $this->request('POST', $path, $post)->getStatusCode(), $case);
+            self::assertSame(0, $this->changeCount(), $case);
+        }
+        // With its token the same request succeeds, so the token alone was refused above.
+        $fields['_token'] = 'csrf-token';
+        self::assertSame(303, $this->request('POST', $path, $form === null ? $fields : [$form => $fields])->getStatusCode());
+        self::assertSame($changes, $this->changeCount());
+    }
+
+    private function changeCount(): int
+    {
+        return count($this->saves) + count($this->itemSaves) + count($this->applied) + count($this->rowChanges);
     }
 
     /** @param array<string, mixed> $post */

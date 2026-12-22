@@ -122,8 +122,9 @@ trait NativeLegacyInstallation
      * Requests a worker through PHP's built-in web server, as a browser
      * would reach it if the web server served bin/, and returns the raw
      * HTTP response. The worker must answer before it reads input or loads Cacti.
+     * Only a worker that RrdCleanerWorkerCoverageRegistration names can be measured.
      */
-    private function requestWorkerOverHttp(string $script): string
+    private function requestWorkerOverHttp(string $script, bool $measured = true): string
     {
         $worker = 'bin/' . $script;
         $scenario = hash('sha256', 'cli-server ' . $worker);
@@ -132,7 +133,7 @@ trait NativeLegacyInstallation
         $address = stream_socket_get_name($socket, false);
         self::assertIsString($address);
         fclose($socket);
-        [$options, $environment] = $this->workerCoverageOptions($worker, $scenario);
+        [$options, $environment] = $measured ? $this->workerCoverageOptions($worker, $scenario) : [['-d', 'auto_prepend_file='], []];
         $server = new Process([PHP_BINARY, ...$options, '-S', $address, '-t', $this->directory], $this->directory, $environment);
         $server->start();
         $response = false;
@@ -154,7 +155,9 @@ trait NativeLegacyInstallation
         }
         self::assertIsString($response, $server->getErrorOutput());
         self::assertStringContainsString("\r\n\r\n", $response, $server->getErrorOutput());
-        $this->admitWorkerCoverage($worker, $scenario, $server->getErrorOutput());
+        if ($measured) {
+            $this->admitWorkerCoverage($worker, $scenario, $server->getErrorOutput());
+        }
 
         return $response;
     }

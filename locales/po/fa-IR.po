@@ -84,11 +84,11 @@ msgstr "باید شامل حروف بزرگ و کوچک باشد"
 msgid "New password"
 msgstr "رمز عبور جدید"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "رمز عبور بیش از حد کوتاه است"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "اعتبارسنجی رمز عبور موفق بود"
 
@@ -96,11 +96,11 @@ msgstr "اعتبارسنجی رمز عبور موفق بود"
 msgid "Password requirements include:"
 msgstr "الزامات رمز عبور شامل موارد زیر است:"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "رمزهای عبور مطابقت دارند"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "رمزهای عبور مطابقت ندارند"
 
@@ -137,7 +137,7 @@ msgstr "نام کاربری"
 msgid "Version %s | %s"
 msgstr "نسخه %s | %s"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "نمی‌توانید از رمز عبوری که پیش‌تر وارد کرده‌اید استفاده کنید!"
 
@@ -188,7 +188,7 @@ msgstr "مرا در سیستم نگه دار"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php lib/user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "محلی"
 
@@ -204,7 +204,7 @@ msgstr "ورود به Kadupul"
 msgid "Password"
 msgstr "رمز عبور"
 
-#: auth_login.php lib/user_admin.php lib/user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "قلمرو"
 
@@ -225,24 +225,12 @@ msgid "You do not have access to any area of Kadupul.  Contact your administrato
 msgstr "شما به هیچ بخشی از Kadupul دسترسی ندارید. با مدیر خود تماس بگیرید."
 
 #: bin/legacy-account-profile.php include/global_settings.php lib/html.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "General"
 msgstr "عمومی"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "نمای فهرست"
-
-#: bin/legacy-account-profile.php bin/legacy-data-source-editor.php
-#: bin/legacy-data-template-editor.php bin/legacy-graph-create.php
-#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "هیچ‌کدام"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
@@ -304,6 +292,15 @@ msgstr "خارجی"
 msgid "Leave dependent Graphs untouched."
 msgstr ""
 
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-identity.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "هیچ‌کدام"
+
 #: bin/legacy-data-source-editor.php include/global_form.php
 #: lib/html_utility.php
 msgid "Not Selected"
@@ -314,7 +311,7 @@ msgid "Added manually through device automation interface."
 msgstr "به‌صورت دستی از طریق رابط خودکارسازی دستگاه افزوده شده است."
 
 #: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 msgid "All"
 msgstr "همه"
 
@@ -326,8 +323,7 @@ msgstr "نام منبع داده"
 msgid "Graph Template Based"
 msgstr "مبتنی بر الگوی نمودار"
 
-#: bin/legacy-graph-create.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: bin/legacy-graph-create.php lib/api_automation.php
 msgid "Graph Title"
 msgstr "عنوان نمودار"
 
@@ -362,7 +358,6 @@ msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "هرکدام"
 
@@ -409,26 +404,6 @@ msgstr "مبتنی بر قالب نیست"
 #: bin/legacy-graph-editor.php
 msgid "[Root]"
 msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Granted"
-msgstr "اعطا شد"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/user_admin.php
-msgid "Member"
-msgstr "عضو"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Non-Member"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Other Realms"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Restricted"
-msgstr "محدودشده"
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -589,6 +564,57 @@ msgstr "هنگام کار با چندین جمع‌آورنده داده در Ka
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "وقتی منابع داده را از Kadupul حذف می‌کنید، فایل‌های RRD متناظر به صورت خودکار حذف نمی‌شوند. از این ابزار برای تسهیل حذف این فایل‌های قدیمی استفاده کنید."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "کنسول پایین"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "کنسول"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "مجوزهای پیوند خارجی"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "پیوندهای خارجی"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "اعطا شد"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "عضو"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "محدودشده"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "کنسول بالا"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "زبانه بالا"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "نامشخص"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1028,25 +1054,22 @@ msgid "All Graphs & Templates"
 msgstr "همه نمودارها و الگوها"
 
 #: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_reports.php
 msgid "Cancel"
 msgstr "انصراف"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Clear"
 msgstr "پاک کردن"
 
-#: graph_view.php lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php lib/html_tree.php
 msgid "Clear Filters"
 msgstr "پاک کردن فیلترها"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_reports.php
 msgid "Default"
 msgstr "پیش‌فرض"
 
@@ -1057,7 +1080,7 @@ msgstr "دستگاه"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Go"
 msgstr "برو"
 
@@ -1074,8 +1097,7 @@ msgid "Graph Preview Filters"
 msgstr "فیلترهای پیش‌نمایش نمودار"
 
 #: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html_graph.php lib/html_tree.php
 msgid "Graphs"
 msgstr "نمودارها"
 
@@ -1097,8 +1119,7 @@ msgstr "نام گزارش"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php
 msgid "Search"
 msgstr "جستجو"
 
@@ -1106,9 +1127,7 @@ msgstr "جستجو"
 msgid "Select the Report to add the selected Graphs to."
 msgstr "انتخاب گزارش برای افزودن نمودارهای انتخاب‌شده به آن."
 
-#: graph_view.php lib/html_graph.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php
 msgid "Set/Refresh Filters"
 msgstr "تنظیم/تازه‌سازی فیلترها"
 
@@ -1122,7 +1141,6 @@ msgstr "نوع مبدأ"
 
 #: graph_view.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "الگو"
 
@@ -1563,7 +1581,7 @@ msgstr "همه منابع داده مشابه (با احتساب موارد تک
 msgid "All User Settings have been returned to their default values."
 msgstr "همه تنظیمات کاربر به مقادیر پیش‌فرض خود بازگردانده شدند."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "اجازه"
 
@@ -1712,11 +1730,6 @@ msgstr "رنگ‌ها"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "پیکربندی"
-
-#: include/global_arrays.php lib/functions.php lib/html.php lib/user_admin.php
-#: lib/user_group_admin.php
-msgid "Console"
-msgstr "کنسول"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -1919,8 +1932,7 @@ msgstr "منبع داده وجود ندارد."
 msgid "Data Source, Graph"
 msgstr "منبع داده، نمودار"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Data Sources"
 msgstr "منابع داده"
 
@@ -1974,8 +1986,7 @@ msgid "December"
 msgstr "دسامبر"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
 msgid "Delete"
 msgstr "حذف"
 
@@ -2003,18 +2014,17 @@ msgstr "الگوی دستگاه به‌روزرسانی شد. به یاد داش
 msgid "Device Templates"
 msgstr "الگوهای دستگاه"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "دستگاه‌ها"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Disable"
 msgstr "غیرفعال کردن"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
-#: lib/html_utility.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_utility.php
 msgid "Disabled"
 msgstr "غیرفعال"
 
@@ -2042,14 +2052,12 @@ msgstr "هلندی"
 msgid "East"
 msgstr "شرق"
 
-#: include/global_arrays.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Enable"
 msgstr "فعال کردن"
 
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Enabled"
 msgstr "فعال"
 
@@ -2125,10 +2133,6 @@ msgstr "خروجی گرفتن از الگوها"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "پیوند خارجی"
-
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
-msgid "External Links"
-msgstr "پیوندهای خارجی"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -2240,8 +2244,7 @@ msgstr "الگوی نمودار شامل پیشوند GPrint حذف‌شده ا�
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "الگوی نمودار هنگام برون‌بری یافت نشد. لطفاً اسکریپت تعمیر پایگاه داده را برای شناسایی اجرا کنید."
 
-#: include/global_arrays.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/html_tree.php
 msgid "Graph Templates"
 msgstr "الگوهای نمودار"
 
@@ -2669,7 +2672,6 @@ msgid "Networks"
 msgstr "شبکه‌ها"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: lib/user_admin.php
 msgid "Never"
 msgstr "هرگز"
 
@@ -3147,8 +3149,7 @@ msgstr "مرتبط با مخابرات"
 msgid "Template Editor"
 msgstr "ویرایشگر قالب"
 
-#: include/global_arrays.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "الگوها"
 
@@ -3233,7 +3234,7 @@ msgstr "آیتم‌های قانون درخت"
 msgid "Tree Rules"
 msgstr "قوانین درخت"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "درخت‌ها"
 
@@ -3370,7 +3371,7 @@ msgstr "نام کاربری در حال حاضر استفاده می‌شود."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "تغییر نام کاربری برای کاربر قالب یا مهمان تعیین‌شده مجاز نیست."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "کاربران"
 
@@ -4011,7 +4012,6 @@ msgid "Default Timespan"
 msgstr "بازه زمانی پیش‌فرض"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Description"
 msgstr "توضیحات"
 
@@ -4019,7 +4019,7 @@ msgstr "توضیحات"
 msgid "Determines if the user account is locked."
 msgstr "تعیین می‌کند که آیا حساب کاربری قفل شده است یا خیر."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "تعیین می‌کند که آیا کاربر قادر به ورود هست یا خیر."
 
@@ -4145,8 +4145,7 @@ msgstr "راهنما را پس از این مورد به خط بعدی می‌ب
 msgid "Friendly Name"
 msgstr "نام کاربرپسند"
 
-#: include/global_form.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php include/global_settings.php
 msgid "Full Name"
 msgstr "نام کامل"
 
@@ -4226,8 +4225,7 @@ msgstr "ارتفاع (--height)"
 msgid "Hex Value"
 msgstr "مقدار هگز"
 
-#: include/global_form.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "نام میزبان"
 
@@ -4372,7 +4370,7 @@ msgstr "مقیاس‌بندی لگاریتمی (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "عملگر منطقی برای ترکیب قوانین."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "گزینه‌های ورود"
 
@@ -4408,7 +4406,7 @@ msgstr "چند نمونه"
 msgid "Must Change Password at Next Login"
 msgstr "باید در ورود بعدی رمز عبور را تغییر دهد"
 
-#: include/global_form.php lib/installer.php lib/user_admin.php lib/vdef.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "نام"
 
@@ -5037,7 +5035,7 @@ msgstr "کاربر مجوز نمای پیش‌نمایش را دارد"
 msgid "User Has Rights to Tree View"
 msgstr "کاربر مجوز نمای درختی را دارد"
 
-#: include/global_form.php lib/user_admin.php
+#: include/global_form.php
 msgid "User Name"
 msgstr "نام کاربر"
 
@@ -6503,7 +6501,7 @@ msgid "New Window"
 msgstr "پنجره جدید"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/user_admin.php lib/user_group_admin.php
+#: lib/automation_rule_preview.php
 msgid "No"
 msgstr "خیر"
 
@@ -7949,8 +7947,7 @@ msgid "Word Wrap"
 msgstr "شکستن خودکار خط"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/automation_rule_preview.php lib/installer.php
 msgid "Yes"
 msgstr "بله"
 
@@ -8099,7 +8096,7 @@ msgstr "قانون تطبیق نمودار"
 msgid "Graph Template Name"
 msgstr "نام الگوی نمودار"
 
-#: lib/api_automation.php lib/user_admin.php lib/user_group_admin.php
+#: lib/api_automation.php
 msgid "ID"
 msgstr "شناسه"
 
@@ -8208,7 +8205,6 @@ msgid "Search Pattern"
 msgstr "الگوی جستجو"
 
 #: lib/api_automation.php lib/html_reports.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Status"
 msgstr "وضعیت"
 
@@ -8219,13 +8215,6 @@ msgstr "هیچ شیئی با این قانون مطابقت ندارد."
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "نوع"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: lib/api_automation.php lib/auth.php lib/automation_rule_preview.php
-#: lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php
-#: lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "نامشخص"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -8478,8 +8467,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "برای پاک‌سازی فایل لاگ روی «ادامه» کلیک کنید.<br><br><br>توجه: اگر ثبت لاگ روی هر دو Kadupul و Syslog تنظیم شده باشد، اطلاعات لاگ در Syslog باقی خواهد ماند."
 
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
 msgid "Continue"
 msgstr "ادامه"
 
@@ -9079,7 +9067,7 @@ msgstr "دور زده شده"
 msgid "Checking Configuration...<br>"
 msgstr "در حال بررسی پیکربندی...<br>"
 
-#: lib/functions.php lib/user_admin.php lib/user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "کپی"
 
@@ -9165,7 +9153,6 @@ msgid "Method: SMTP"
 msgstr "روش: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: lib/user_admin.php
 msgid "N/A"
 msgstr "نامشخص"
 
@@ -9708,7 +9695,7 @@ msgstr "گزارش یک اشکال"
 msgid "Save graph"
 msgstr "ذخیره نمودار"
 
-#: lib/html.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html.php
 msgid "Select All"
 msgstr "انتخاب همه"
 
@@ -9720,7 +9707,7 @@ msgstr "انتخاب همه ردیف‌ها"
 msgid "Shortcuts"
 msgstr "میان‌برها"
 
-#: lib/html.php lib/user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "نمایش همه"
 
@@ -10460,12 +10447,12 @@ msgstr "سطح کاربر"
 msgid "Using CSS"
 msgstr "استفاده از CSS"
 
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 #, php-format
 msgid "[edit: %s]"
 msgstr "[ویرایش: %s]"
 
-#: lib/html_reports.php lib/import.php lib/user_admin.php
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[جدید]"
 
@@ -12666,616 +12653,9 @@ msgstr "نمودار برای %s به دلیل داده خراب ایجاد نش
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "توجه: نمودار برای پرس‌وجوی داده %s و ایندکس %s به دلیل خطای اعتبارسنجی منبع داده اضافه نشد"
 
-#: lib/user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1 ماه پیش"
-
-#: lib/user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1 هفته پیش"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>توجه:</b> سیاست نمودار سیستم «دستگاه» (Device) است به این معنی که کاربر برای دسترسی به نمودار باید به نمودار یا دستگاه دسترسی داشته باشد"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>توجه:</b> سیاست نمودار سیستم «الگوی نمودار» (Graph Template) است به این معنی که کاربر برای دسترسی به نمودار باید به نمودار یا الگوی نمودار دسترسی داشته باشد"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>توجه:</b> سیاست نمودار سیستم «آسان‌گیر» (Permissive) است به این معنی که کاربر برای دسترسی به نمودار باید حداقل به یکی از نمودار، دستگاه یا الگوی نمودار دسترسی داشته باشد"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>توجه:</b> سیاست نمودار سیستم «سخت‌گیرانه» (Restrictive) است به این معنی که کاربر برای دسترسی به نمودار باید به نمودار یا به هر دو دستگاه و الگوی نمودار دسترسی داشته باشد"
-
-#: lib/user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1 ماه پیش"
-
-#: lib/user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2 ماه پیش"
-
-#: lib/user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4 ماه پیش"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "ALLOW"
-msgstr "اجازه"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Granted"
-msgstr "دسترسی اعطا شد"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Restricted"
-msgstr "دسترسی محدود شده است"
-
-#: lib/user_admin.php
-msgid "Assign Membership"
-msgstr "تخصیص عضویت"
-
-#: lib/user_admin.php
-msgid "Basic"
-msgstr "پایه"
-
-#: lib/user_admin.php
-msgid "Batch Copy"
-msgstr "کپی دسته‌ای"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Bottom Console"
-msgstr "کنسول پایین"
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "برای کپی کردن کاربر انتخاب‌شده به یک کاربر جدید در زیر روی «ادامه» کلیک کنید."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "برای حذف کاربر(ان) انتخاب‌شده روی «ادامه» کلیک کنید."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "برای غیرفعال کردن کاربر(ان) انتخاب‌شده روی «ادامه» کلیک کنید."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "برای فعال کردن کاربر(ان) انتخاب‌شده روی «ادامه» کلیک کنید."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "برای بازنویسی تنظیمات کاربر(ان) با تنظیمات و مجوزهای کاربر الگوی انتخاب‌شده روی «ادامه» کلیک کنید. نام کامل، رمز عبور، قلمرو و وضعیت فعال بودن کاربران اصلی حفظ خواهد شد و سایر فیلدها از کاربر الگو بازنویسی می‌شوند."
-
-#: lib/user_admin.php
-msgid "Copy User"
-msgstr "کپی کاربر"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "DENY"
-msgstr "رد"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Device Policy"
-msgstr "سیاست پیش‌فرض دستگاه"
-
-#: lib/user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "سیاست پیش‌فرض دستگاه برای این کاربر"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "سیاست پیش‌فرض نمودار"
-
-#: lib/user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "سیاست پیش‌فرض نمودار برای این کاربر"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "سیاست پیش‌فرض الگوی نمودار"
-
-#: lib/user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "سیاست پیش‌فرض الگوی نمودار برای این کاربر"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "سیاست پیش‌فرض درخت"
-
-#: lib/user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "سیاست پیش‌فرض درخت برای این کاربر"
-
-#: lib/user_admin.php
-msgid "Delete User(s)"
-msgstr "حذف کاربر(ان)"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Deny"
-msgstr "رد"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Perms"
-msgstr "مجوزهای دستگاه"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Policy"
-msgstr "سیاست دستگاه"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "مجوز دستگاه‌ها %s"
-
-#: lib/user_admin.php
-msgid "Disable User(s)"
-msgstr "غیرفعال کردن کاربر(ان)"
-
-#: lib/user_admin.php
-msgid "Domain"
-msgstr "دامنه"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Effective Policy"
-msgstr "سیاست مؤثر"
-
-#: lib/user_admin.php
-msgid "Enable User(s)"
-msgstr "فعال کردن کاربر(ان)"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "External Link Permissions"
-msgstr "مجوزهای پیوند خارجی"
-
-#: lib/user_admin.php
-msgid "Full Name:"
-msgstr "نام کامل:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Grant Access"
-msgstr "اعطای دسترسی"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "مجوزهای نمودار %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Perms"
-msgstr "مجوزهای نمودار"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Policy"
-msgstr "سیاست نمودار"
-
-#: lib/user_admin.php
-msgid "Group"
-msgstr "گروه"
-
-#: lib/user_admin.php
-msgid "Group Membership"
-msgstr "عضویت گروه"
-
-#: lib/user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "عضویت گروه %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Groups"
-msgstr "گروه‌ها"
-
-#: lib/user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: lib/user_admin.php
-msgid "Last Login"
-msgstr "آخرین ورود"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "مجوزهای قدیمی"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "هیچ دستگاه منطبقی یافت نشد"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "هیچ الگوی نمودار منطبقی یافت نشد"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "هیچ نمودار منطبقی یافت نشد"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "هیچ درخت مطابقی یافت نشد"
-
-#: lib/user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "هیچ گروه کاربری مطابقی یافت نشد"
-
-#: lib/user_admin.php
-msgid "No Users Found"
-msgstr "هیچ کاربری یافت نشد"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Non Member"
-msgstr "غیرعضو"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "فقط نمایش استثناها"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Permissions"
-msgstr "مجوزها"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "مجوزهای افزونه"
-
-#: lib/user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "سیاست‌ها (نمودار/دستگاه/قالب)"
-
-#: lib/user_admin.php
-msgid "Realm:"
-msgstr "حوزه:"
-
-#: lib/user_admin.php
-msgid "Remove Membership"
-msgstr "حذف عضویت"
-
-#: lib/user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "بازنشانی تنظیمات کاربر(ان)"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Revoke Access"
-msgstr "لغو دسترسی"
-
-#: lib/user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "تنظیم رمز عبور جدید برای انتقال این حساب به حوزه محلی."
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Name"
-msgstr "نام الگو"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "مجوز قالب %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Perms"
-msgstr "مجوزهای قالب"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Policy"
-msgstr "سیاست الگو"
-
-#: lib/user_admin.php
-msgid "Template User:"
-msgstr "کاربر قالب:"
-
-#: lib/user_admin.php
-msgid "Template Username:"
-msgstr "نام کاربری قالب:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Console"
-msgstr "کنسول بالا"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Tab"
-msgstr "زبانه بالا"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Total Graphs"
-msgstr "مجموع نمودارها"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Name"
-msgstr "نام درخت"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "مجوز درخت %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Perms"
-msgstr "مجوزهای درخت"
-
-#: lib/user_admin.php
-msgid "Unavailable"
-msgstr "در دسترس نیست"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Update"
-msgstr "به‌روزرسانی"
-
-#: lib/user_admin.php
-msgid "User ID"
-msgstr "شناسه کاربر"
-
-#: lib/user_admin.php
-msgid "User Management"
-msgstr "مدیریت کاربران"
-
-#: lib/user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "مدیریت کاربران %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Permissions"
-msgstr "مجوزهای کاربر"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Settings"
-msgstr "تنظیمات کاربر"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "تنظیمات کاربر %s"
-
-#: lib/user_admin.php
-msgid "User not found."
-msgstr "کاربر یافت نشد."
-
-#: lib/user_admin.php
-msgid "User(s) to update:"
-msgstr "کاربر(ان) برای به‌روزرسانی:"
-
-#: lib/user_admin.php
-msgid "Username:"
-msgstr "نام کاربری:"
-
-#: lib/user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "شما مجاز به حذف حساب کاربری فعلی واردشده نیستید"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "شما مجاز به غیرفعال کردن حساب کاربری فعلی واردشده نیستید"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "شما مجاز به غیرفعال کردن حساب مدیر اصلی نیستید"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "شما مجاز به بازنویسی حساب کاربری فعلی واردشده نیستید"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "شما مجاز به بازنویسی حساب مدیر اصلی نیستید"
-
-#: lib/user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "یک نام توصیفی‌تر برای این گروه، که می‌تواند شامل فاصله یا نویسه‌های ویژه باشد."
-
-#: lib/user_group_admin.php
-msgid "Add to Group"
-msgstr "افزودن به گروه"
-
-#: lib/user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "اجازه به کاربران این گروه برای نگه‌داری تنظیمات سفارشی کاربر"
-
-#: lib/user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "پاک کردن"
-
-#: lib/user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "پاک کردن"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "برای کپی کردن گروه کاربری زیر به یک گروه کاربری جدید روی «ادامه» کلیک کنید."
-msgstr[1] "برای کپی کردن گروه‌های کاربری زیر به گروه‌های کاربری جدید روی «ادامه» کلیک کنید."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "برای حذف گروه کاربری زیر روی «ادامه» کلیک کنید"
-msgstr[1] "برای حذف گروه‌های کاربری زیر روی «ادامه» کلیک کنید"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "برای غیرفعال کردن گروه کاربری زیر روی «ادامه» کلیک کنید."
-msgstr[1] "برای غیرفعال کردن گروه‌های کاربری زیر روی «ادامه» کلیک کنید."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "برای فعال کردن گروه کاربری زیر روی «ادامه» کلیک کنید."
-msgstr[1] "برای فعال کردن گروه‌های کاربری زیر روی «ادامه» کلیک کنید."
-
-#: lib/user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "کپی گروه کاربری"
-msgstr[1] "کپی گروه‌های کاربری"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "سیاست پیش‌فرض نمودار برای این گروه کاربری"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "سیاست پیش‌فرض الگوی نمودار برای این گروه کاربری"
-
-#: lib/user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "سیاست پیش‌فرض درخت برای این گروه کاربری"
-
-#: lib/user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "واگذاری به تنظیم کاربر"
-
-#: lib/user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "حذف گروه کاربری"
-msgstr[1] "حذف گروه‌های کاربری"
-
-#: lib/user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "غیرفعال کردن گروه کاربری"
-msgstr[1] "غیرفعال کردن گروه‌های کاربری"
-
-#: lib/user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "فعال کردن گروه کاربری"
-msgstr[1] "فعال کردن گروه‌های کاربری"
-
-#: lib/user_group_admin.php
-msgid "General Group Options"
-msgstr "گزینه‌های عمومی گروه"
-
-#: lib/user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "برو"
-
-#: lib/user_group_admin.php
-msgid "Graph List Rights"
-msgstr "حقوق فهرست نمودار"
-
-#: lib/user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "حقوق پیش‌نمایش نمودار"
-
-#: lib/user_group_admin.php
-msgid "Group Description"
-msgstr "توضیحات گروه"
-
-#: lib/user_group_admin.php
-msgid "Group Member"
-msgstr "عضو گروه"
-
-#: lib/user_group_admin.php
-msgid "Group Name"
-msgstr "نام گروه"
-
-#: lib/user_group_admin.php
-msgid "Group Prefix:"
-msgstr "پیشوند گروه:"
-
-#: lib/user_group_admin.php
-msgid "Login Name"
-msgstr "نام ورود"
-
-#: lib/user_group_admin.php
-msgid "Members"
-msgstr "اعضا"
-
-#: lib/user_group_admin.php
-msgid "Membership"
-msgstr "عضویت"
-
-#: lib/user_group_admin.php
-msgid "New Group"
-msgstr "گروه جدید"
-
-#: lib/user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "هیچ عضو گروه مطابقی یافت نشد"
-
-#: lib/user_group_admin.php
-msgid "No User Groups Found"
-msgstr "هیچ گروه کاربری یافت نشد"
-
-#: lib/user_group_admin.php
-msgid "Remove from Group"
-msgstr "حذف از گروه"
-
-#: lib/user_group_admin.php
-msgid "Restrict Access"
-msgstr "محدود کردن دسترسی"
-
-#: lib/user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "هرگونه گزینه مخصوص حساب کاربری را در اینجا تنظیم کنید."
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "آیا کاربران این گروه باید به فهرست نمودارها دسترسی داشته باشند؟"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "آیا کاربران این گروه باید به پیش‌نمایش نمودار دسترسی داشته باشند؟"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "آیا کاربران این گروه باید به درخت دسترسی داشته باشند؟"
-
-#: lib/user_group_admin.php
-msgid "Show Members"
-msgstr "نمایش اعضا"
-
-#: lib/user_group_admin.php
-msgid "Show the Console"
-msgstr "نمایش کنسول"
-
-#: lib/user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "نمایش صفحه‌ای که کاربر مرورگر خود را به آن هدایت کرده است"
-
-#: lib/user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "نمایش صفحه نمودار پیش‌فرض"
-
-#: lib/user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "پیشوند گروه فقط می‌تواند شامل حروف، اعداد، فاصله و نویسه‌های . _ \\ @ - باشد"
-
 #: lib/user_group_admin.php
 msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
 msgstr "نام گروه کپی‌شده نباید از 20 نویسه، شامل پسوند عددی، بیشتر شود."
-
-#: lib/user_group_admin.php
-msgid "The name of this Group."
-msgstr "نام این گروه."
-
-#: lib/user_group_admin.php
-msgid "Tree Rights"
-msgstr "حقوق درخت"
-
-#: lib/user_group_admin.php
-msgid "User Group Management"
-msgstr "مدیریت گروه کاربری"
-
-#: lib/user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "مدیریت گروه کاربری [ویرایش: %s]"
-
-#: lib/user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "مدیریت گروه کاربری [جدید]"
-
-#: lib/user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "هنگامی که کاربری از این گروه کاربری وارد می‌شود چه اقدامی انجام شود."
 
 #: lib/utility.php
 #, php-format

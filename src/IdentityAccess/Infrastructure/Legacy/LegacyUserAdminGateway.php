@@ -109,7 +109,7 @@ final readonly class LegacyUserAdminGateway extends LegacyPrincipalGateway imple
     }
 
     #[\Override]
-    public function apply(int $actorId, string $operation, array $revisions, array $options = []): void
+    public function apply(int $actorId, string $operation, array $revisions, array $options = []): array
     {
         if (!in_array($operation, UserAdminEdit::OPERATIONS, true) || $revisions === [] || count($revisions) > UserAdminEdit::MAX_SELECTION) {
             throw new UserAdminRejected('Invalid User selection.');
@@ -118,7 +118,7 @@ final readonly class LegacyUserAdminGateway extends LegacyPrincipalGateway imple
             throw new UserAdminRejected('Select a single User to copy.');
         }
 
-        $this->applyToSelection($actorId, $operation, $revisions, ['options' => $options]);
+        return $this->applyToSelection($actorId, $operation, $revisions, ['options' => $options]);
     }
 
     /**

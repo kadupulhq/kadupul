@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Controller;
 
+use Kadupul\IdentityAccess\Application\Port\UserGroupGateway;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\PrincipalKind;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -19,9 +20,9 @@ final readonly class LegacyUserGroupAdminController extends LegacyPrincipalContr
 {
     #[Route('/administration/user-groups/legacy', name: 'user_group_legacy', defaults: ['_native_session' => 'console'], methods: ['GET', 'HEAD', 'POST'])]
     #[IsGranted('KADUPUL_REALM_1')]
-    public function __invoke(Request $request): Response
+    public function __invoke(Request $request, UserGroupGateway $gateway): Response
     {
-        return $this->forward($request, PrincipalKind::Group, 'edit', [
+        return $this->forward($request, $gateway, PrincipalKind::Group, 'edit', [
             'policy_graphs' => 'graph_policy',
             'policy_hosts' => 'device_policy',
             'policy_graph_templates' => 'template_policy',

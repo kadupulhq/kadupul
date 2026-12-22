@@ -23,18 +23,14 @@ const USER_GROUP_MARKER = 'KADUPUL_USER_GROUP_RESULT';
 
 require_once __DIR__ . '/worker-identity.php';
 
-$command = \Kadupul\LegacyWorker\read_identity_command(USER_GROUP_MARKER, ['find', 'save_general', 'save_realms', 'save_settings', 'update_policy', 'change_permissions', 'select', 'apply']);
+$command = \Kadupul\LegacyWorker\read_identity_command(USER_GROUP_MARKER, ['find', 'save_general', 'save_realms', 'save_settings', 'update_policy', 'change_permissions', 'select', 'apply', 'plugin_save']);
 $useMain = \Kadupul\LegacyWorker\uses_main_database($command);
-define('KADUPUL_USER_GROUP_ADMIN_LIBRARY_ONLY', true);
 
 $no_http_headers = true;
 ob_start();
 require __DIR__ . '/../include/global.php';
 require_once __DIR__ . '/../lib/auth.php';
 require_once __DIR__ . '/../lib/user_group_admin.php';
-require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php';
-require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php';
-require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php';
 
 if ($useMain && !require __DIR__ . '/worker-main-database.php') {
     \Kadupul\LegacyWorker\fail_identity_command(USER_GROUP_MARKER);
@@ -53,15 +49,7 @@ function kadupul_user_group_revision(array $row): string
         'name' => (string) ($row['name'] ?? ''),
         'description' => (string) ($row['description'] ?? ''),
         'enabled' => (string) ($row['enabled'] ?? ''),
-        'graph_settings' => (string) ($row['graph_settings'] ?? ''),
-        'show_tree' => (string) ($row['show_tree'] ?? '1'),
-        'show_list' => (string) ($row['show_list'] ?? '1'),
-        'show_preview' => (string) ($row['show_preview'] ?? '1'),
-        'login_opts' => (int) ($row['login_opts'] ?? 1),
-        'policy_graphs' => (int) ($row['policy_graphs'] ?? 1),
-        'policy_trees' => (int) ($row['policy_trees'] ?? 1),
-        'policy_hosts' => (int) ($row['policy_hosts'] ?? 1),
-        'policy_graph_templates' => (int) ($row['policy_graph_templates'] ?? 1),
+        ...\Kadupul\LegacyWorker\access_revision_fields($row, '1'),
         'realms' => $realms,
         'members' => $members,
         'perms' => $perms,
@@ -109,6 +97,7 @@ $_SESSION['sess_user_id'] = $actorId;
 
 $status = 'failed';
 $result = [];
+$changed = [];
 
 try {
     \Kadupul\LegacyWorker\require_user_administrator($actorId);
@@ -209,7 +198,7 @@ try {
             'show_preview' => $showPreview,
             'login_opts' => $loginOpts,
         ];
-        $save = api_plugin_hook_function('user_group_admin_setup_sql_save', $save);
+        $save = \Kadupul\LegacyWorker\plugin_changed_row('user_group_admin_setup_sql_save', $save) ?? throw new UserGroupRejected('Invalid User Group submission.');
         $savedId = (int) sql_save($save, 'user_auth_group');
         if ($savedId < 1) {
             throw new RuntimeException('Failed to persist User Group.');
@@ -230,65 +219,57 @@ try {
                 }
             }
         }
-        db_execute_prepared('DELETE FROM user_auth_group_realm WHERE group_id = ?', [$id]);
-        foreach ($realmIds as $rid) {
-            db_execute_prepared(
-                'REPLACE INTO user_auth_group_realm (group_id, realm_id) SELECT id, ? FROM user_auth_group WHERE id = ?',
-                [$rid, $id],
-            );
-        }
+        \Kadupul\LegacyWorker\replace_realms(true, $id, $realmIds);
         reset_group_perms($id);
         $status = 'ok';
     } elseif ($command['action'] === 'save_settings') {
         $id = is_int($payload['id'] ?? null) ? $payload['id'] : 0;
         kadupul_user_group_unchanged($id, $payload);
 
-        $settings_user = $GLOBALS['settings_user'] ?? null;
+        $settings_user = \Kadupul\LegacyWorker\saved_settings($GLOBALS['settings_user'] ?? null, $payload['settings'] ?? null);
         $submitted = is_array($payload['settings'] ?? null) ? $payload['settings'] : [];
-        if (is_array($settings_user ?? null)) {
-            foreach ($settings_user as $tabFields) {
-                if (!is_array($tabFields)) {
+        // Every value is checked before the first is stored.
+        $writes = [];
+        foreach ($settings_user as $tabFields) {
+            if (!is_array($tabFields)) {
+                continue;
+            }
+            foreach ($tabFields as $fName => $fDef) {
+                if (!is_string($fName) || $fName === 'auth_credential_generation' || !is_array($fDef)) {
                     continue;
                 }
-                foreach ($tabFields as $fName => $fDef) {
-                    if (!is_string($fName) || $fName === 'auth_credential_generation' || !is_array($fDef)) {
-                        continue;
-                    }
-                    $method = is_string($fDef['method'] ?? null) ? $fDef['method'] : 'textbox';
-                    if (in_array($method, ['spacer', 'hidden', 'textbox_password'], true)) {
-                        continue;
-                    }
-                    if ($method === 'checkbox_group' && is_array($fDef['items'] ?? null)) {
-                        foreach ($fDef['items'] as $subName => $subDef) {
-                            if (!is_string($subName) || $subName === 'auth_credential_generation' || !is_array($subDef)) {
-                                continue;
-                            }
-                            $subVal = ($submitted[$subName] ?? '') === 'on' ? 'on' : '';
-                            user_group_execute_child(
-                                $id,
-                                'REPLACE INTO settings_user_group (group_id, name, value) VALUES (?, ?, ?)',
-                                [$id, $subName, $subVal],
-                            );
-                        }
-                        continue;
-                    }
-                    if ($method === 'checkbox') {
-                        $val = ($submitted[$fName] ?? '') === 'on' ? 'on' : '';
-                    } elseif (array_key_exists($fName, $submitted) && is_scalar($submitted[$fName])) {
-                        $val = (string) $submitted[$fName];
-                        if (!settings_value_passes_filter($fName, $val, true)) {
-                            throw new UserGroupRejected('One or more Group Settings contain invalid values.', $fName);
-                        }
-                    } else {
-                        continue;
-                    }
-                    user_group_execute_child(
-                        $id,
-                        'REPLACE INTO settings_user_group (group_id, name, value) VALUES (?, ?, ?)',
-                        [$id, $fName, $val],
-                    );
+                $method = is_string($fDef['method'] ?? null) ? $fDef['method'] : 'textbox';
+                if (in_array($method, ['spacer', 'hidden', 'textbox_password'], true)) {
+                    continue;
                 }
+                if ($method === 'checkbox_group' && is_array($fDef['items'] ?? null)) {
+                    foreach ($fDef['items'] as $subName => $subDef) {
+                        if (!is_string($subName) || $subName === 'auth_credential_generation' || !is_array($subDef)) {
+                            continue;
+                        }
+                        $writes[$subName] = ($submitted[$subName] ?? '') === 'on' ? 'on' : '';
+                    }
+                    continue;
+                }
+                if ($method === 'checkbox') {
+                    $val = ($submitted[$fName] ?? '') === 'on' ? 'on' : '';
+                } elseif (array_key_exists($fName, $submitted) && is_scalar($submitted[$fName])) {
+                    $val = (string) $submitted[$fName];
+                    if (!settings_value_passes_filter($fName, $val, true)) {
+                        throw new UserGroupRejected('One or more Group Settings contain invalid values.', $fName);
+                    }
+                } else {
+                    continue;
+                }
+                $writes[$fName] = $val;
             }
+        }
+        foreach ($writes as $name => $value) {
+            user_group_execute_child(
+                $id,
+                'REPLACE INTO settings_user_group (group_id, name, value) VALUES (?, ?, ?)',
+                [$id, $name, $value],
+            );
         }
         reset_group_perms($id);
         $status = 'ok';
@@ -321,6 +302,11 @@ try {
             default => throw new UserGroupRejected('Invalid permission type.'),
         };
         \Kadupul\LegacyWorker\change_associations(true, $id, $flag, $op, $itemIds);
+        $status = 'ok';
+    } elseif ($command['action'] === 'plugin_save') {
+        if (!\Kadupul\LegacyWorker\submit_plugin_form('user_group_admin_save', $payload)) {
+            throw new UserGroupRejected('Invalid User Group submission.');
+        }
         $status = 'ok';
     } elseif ($command['action'] === 'select') {
         $ids = is_array($payload['ids'] ?? null) ? $payload['ids'] : [];
@@ -363,20 +349,14 @@ try {
         }
 
         if ($op === 'delete') {
-            foreach (array_keys($rows) as $gid) {
+            \Kadupul\LegacyWorker\change_each($rows, static fn(int $gid) => \Kadupul\LegacyWorker\remove_principal(true, $gid, static function () use ($gid): void {
                 user_group_remove($gid);
                 api_plugin_hook_function('user_group_remove', $gid);
-            }
-        } elseif ($op === 'enable') {
-            foreach (array_keys($rows) as $gid) {
-                user_group_enable($gid);
-            }
-        } elseif ($op === 'disable') {
-            foreach (array_keys($rows) as $gid) {
-                user_group_disable($gid);
-            }
+            }), $changed);
+        } elseif ($op === 'enable' || $op === 'disable') {
+            \Kadupul\LegacyWorker\change_each($rows, static fn(int $gid) => \Kadupul\LegacyWorker\set_enabled(true, $gid, $op === 'enable'), $changed);
         } elseif ($op === 'copy') {
-            foreach (array_keys($rows) as $gid) {
+            \Kadupul\LegacyWorker\change_each($rows, static function (int $gid) use ($groupPrefix): void {
                 $validationError = null;
                 if (!user_group_copy($gid, $groupPrefix, $validationError)) {
                     if ($validationError !== null) {
@@ -384,7 +364,7 @@ try {
                     }
                     throw new RuntimeException('User Group copy failed.');
                 }
-            }
+            }, $changed);
         } else {
             throw new UserGroupRejected('Unsupported User Group operation.');
         }
@@ -402,5 +382,6 @@ try {
 } catch (Throwable) {
     $status = 'failed';
 }
+$result += \Kadupul\LegacyWorker\unfinished_selection($status, $changed, []);
 
 \Kadupul\LegacyWorker\finish_identity_command(USER_GROUP_MARKER, $status, $result);

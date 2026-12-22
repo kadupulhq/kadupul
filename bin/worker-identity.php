@@ -25,6 +25,9 @@ if (PHP_SAPI !== 'cli') {
 }
 
 require_once __DIR__ . '/worker-io.php';
+require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php';
+require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php';
+require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php';
 
 /**
  * Reads the command and checks its shape, or ends the worker as failed. A
@@ -187,6 +190,25 @@ function end_browser_session(array $session, bool $succeeded, \Closure $beforeWr
 }
 
 /**
+ * The view and policy columns that users and user groups share, as their revisions record them.
+ *
+ * @param array<string, mixed> $row
+ * @return array<string, int|string>
+ */
+function access_revision_fields(array $row, string $shownDefault): array
+{
+    $fields = ['graph_settings' => (string) ($row['graph_settings'] ?? '')];
+    foreach (['show_tree', 'show_list', 'show_preview'] as $view) {
+        $fields[$view] = (string) ($row[$view] ?? $shownDefault);
+    }
+    foreach (['login_opts', 'policy_graphs', 'policy_trees', 'policy_hosts', 'policy_graph_templates'] as $option) {
+        $fields[$option] = (int) ($row[$option] ?? 1);
+    }
+
+    return $fields;
+}
+
+/**
  * User and user group administration needs an enabled, unlocked account with
  * console access that holds realm 1 itself: a group cannot grant realm 1.
  */
@@ -251,8 +273,37 @@ function realm_sections(bool $group, int $id): array
     if ($others !== []) {
         $sections[] = ['title' => __('Other Realms'), 'items' => $others];
     }
+    $links = external_link_realms($selected);
+    if ($links !== []) {
+        $sections[] = ['title' => __('External Link Permissions'), 'items' => $links];
+    }
 
     return $sections;
+}
+
+/**
+ * Every external link has a realm of its own, 10000 above its id. Saving the
+ * realms of a user or group replaces all of them, so each link has to be offered.
+ *
+ * @param array<int|string, mixed> $selected by realm that the user or group holds
+ * @return list<array{id: int, label: string, checked: bool}>
+ */
+function external_link_realms(array $selected): array
+{
+    $places = ['CONSOLE' => __('Console'), 'TAB' => __('Top Tab'), 'FRONT' => __('Bottom Console'), 'FRONTTOP' => __('Top Console')];
+    $items = [];
+    foreach (db_fetch_assoc('SELECT id, title, style, extendedstyle FROM external_links ORDER BY sortorder') as $link) {
+        $realm = (int) $link['id'] + 10000;
+        $title = (string) $link['title'];
+        if ($link['style'] === 'CONSOLE') {
+            $title = ((string) $link['extendedstyle'] === '' ? __('External Links') : $link['extendedstyle']) . '/' . $title;
+        } else {
+            $title = ucfirst($title);
+        }
+        $items[] = ['id' => $realm, 'label' => ($places[$link['style']] ?? $link['style']) . ': ' . $title, 'checked' => isset($selected[$realm])];
+    }
+
+    return $items;
 }
 
 /**
@@ -413,7 +464,175 @@ function change_associations(bool $group, int $id, string $flag, string $operati
         }
     }
     $_REQUEST = $_POST;
+    // It undoes a refused change and reports it only as message 2.
+    unset($_SESSION['sess_messages'][2]);
     PermissionAssociations::apply($group, array_keys($_POST));
+    if (isset($_SESSION['sess_messages'][2])) {
+        throw new \RuntimeException('Permission change could not be persisted.');
+    }
+}
+
+/**
+ * Lets plugins change the row about to be saved, or refuse it by raising an error field.
+ *
+ * @param array<string, mixed> $save
+ * @return array<string, mixed>|null null when a plugin refused
+ */
+function plugin_changed_row(string $hook, array $save): ?array
+{
+    unset($_SESSION['sess_error_fields']);
+    $save = api_plugin_hook_function($hook, $save);
+
+    return is_error_message() ? null : $save;
+}
+
+/**
+ * Gives a plugin the form that it posted to the old page, as the request it was.
+ *
+ * @param array<mixed> $payload
+ * @return bool false when the plugin raised an error field
+ */
+function submit_plugin_form(string $hook, array $payload): bool
+{
+    $_GET = is_array($payload['query'] ?? null) ? $payload['query'] : [];
+    $_POST = is_array($payload['post'] ?? null) ? $payload['post'] : [];
+    $_REQUEST = array_replace($_GET, $_POST);
+    $_SERVER['REQUEST_METHOD'] = 'POST';
+    unset($_SESSION['sess_error_fields']);
+    api_plugin_hook($hook);
+
+    return !is_error_message();
+}
+
+/**
+ * Applies a bulk action to one record after another. A failure ends it, and
+ * $changed then holds the records that were already changed.
+ *
+ * @param array<int, array<string, mixed>> $rows by id
+ * @param \Closure(int, array<string, mixed>): mixed $change
+ * @param list<int> $changed
+ */
+function change_each(array $rows, \Closure $change, array &$changed): void
+{
+    foreach ($rows as $id => $row) {
+        $change($id, $row);
+        $changed[] = $id;
+    }
+}
+
+/**
+ * What a bulk action that did not succeed had done before it stopped.
+ *
+ * @param list<int> $changed
+ * @param list<array{id: int, name: string, message: string}> $skipped
+ * @return array{changed?: list<int>, skipped?: list<array{id: int, name: string, message: string}>}
+ */
+function unfinished_selection(string $status, array $changed, array $skipped): array
+{
+    return $status === 'ok' || ($changed === [] && $skipped === []) ? [] : ['changed' => $changed, 'skipped' => $skipped];
+}
+
+/** Enables or disables a user or user group, and fails when the database did not store it. */
+function set_enabled(bool $group, int $id, bool $enabled): void
+{
+    match (true) {
+        $group && $enabled => user_group_enable($id),
+        $group => user_group_disable($id),
+        $enabled => user_enable($id),
+        default => user_disable($id),
+    };
+    if ((string) db_fetch_cell_prepared('SELECT enabled FROM ' . ($group ? 'user_auth_group' : 'user_auth') . ' WHERE id = ?', [$id]) !== ($enabled ? 'on' : '')) {
+        throw new \RuntimeException('The database did not store the change.');
+    }
+}
+
+/**
+ * Replaces the realms of a user or user group, all or none, while the record is locked against its removal.
+ *
+ * @param array<int, int> $realmIds
+ */
+function replace_realms(bool $group, int $id, array $realmIds): void
+{
+    [$parent, $table, $owner] = $group
+        ? ['user_auth_group', 'user_auth_group_realm', 'group_id']
+        : ['user_auth', 'user_auth_realm', 'user_id'];
+    $unit = auth_membership_begin([$parent, $table]);
+    try {
+        if ($group) {
+            isset(auth_membership_lock_groups([$id], $unit['db'])[$id]) || throw new \RuntimeException('The User Group was removed.');
+        } else {
+            auth_membership_lock_users([$id], true, $unit['db']);
+        }
+        auth_membership_execute($unit['db'], "DELETE FROM $table WHERE $owner = ?", [$id]);
+        foreach ($realmIds as $realmId) {
+            auth_membership_execute($unit['db'], "REPLACE INTO $table ($owner, realm_id) VALUES (?, ?)", [$id, $realmId]);
+        }
+        auth_membership_finish($unit, true);
+    } catch (\Throwable $error) {
+        auth_membership_finish($unit, false);
+        throw $error;
+    }
+}
+
+/**
+ * Runs a change that plugins hear of once it is committed: a listener that
+ * fails must not report the change as failed.
+ *
+ * @param \Closure(): mixed $change the change and its listeners
+ * @param \Closure(): bool $stored whether the database holds the change
+ */
+function survive_listeners(string $what, \Closure $change, \Closure $stored): void
+{
+    try {
+        $change();
+    } catch (\Throwable $error) {
+        if (!$stored()) {
+            throw $error;
+        }
+        cacti_log('WARNING: A plugin listener failed after a ' . $what . ' (' . $error::class . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ').', false, 'AUTH');
+    }
+}
+
+/** @param \Closure(): mixed $remove the removal of a user or user group, and its listeners */
+function remove_principal(bool $group, int $id, \Closure $remove): void
+{
+    survive_listeners(
+        ($group ? 'User Group' : 'User') . ' was removed',
+        $remove,
+        static fn(): bool => (string) db_fetch_cell_prepared('SELECT COUNT(*) FROM ' . ($group ? 'user_auth_group' : 'user_auth') . ' WHERE id = ?', [$id]) === '0',
+    );
+}
+
+/** The permission epoch of an account, which every copy onto it advances; '' without the account. */
+function account_epoch(string $username, int $realm): string
+{
+    return (string) db_fetch_cell_prepared('SELECT reset_perms FROM user_auth WHERE username = ? AND realm = ?', [$username, $realm]);
+}
+
+/**
+ * Copies an account onto a new or an existing one.
+ *
+ * @param array<string, string> $overrides
+ */
+function copy_account(string $source, int $sourceRealm, string $target, int $targetRealm, bool $overwrite, array $overrides = []): void
+{
+    $before = account_epoch($target, $targetRealm);
+    $copied = null;
+    survive_listeners(
+        'User was copied',
+        static function () use ($source, $sourceRealm, $target, $targetRealm, $overwrite, $overrides, &$copied): void {
+            $copied = user_copy($source, $target, $sourceRealm, $targetRealm, $overwrite, $overrides);
+        },
+        static function () use ($target, $targetRealm, $before): bool {
+            // An account that cannot be read is not known to be copied.
+            $after = account_epoch($target, $targetRealm);
+
+            return $after !== '' && $after !== $before;
+        },
+    );
+    if ($copied === false) {
+        throw new \RuntimeException('User copy failed.');
+    }
 }
 
 /** @return array<string, string> an account's own settings, without its session binding */
@@ -439,7 +658,7 @@ function principal_setting_sections(array $stored): array
 {
     return setting_sections($GLOBALS['settings_user'] ?? null, static function (string $name, string $method, array $field) use ($stored): ?array {
         $control = setting_control($method, $field, $stored);
-        if ($method === 'textbox_password' || ($control === null && $method !== 'textbox')) {
+        if ($method === 'textbox_password' || ($control === null && !in_array($method, ['textbox', 'font'], true))) {
             return null;
         }
         $control ??= ['kind' => 'text', 'choices' => [], 'items' => []];
@@ -457,6 +676,40 @@ function principal_setting_sections(array $stored): array
 }
 
 /**
+ * The user settings that a form offers: the fonts only while the system does not set them.
+ *
+ * @param mixed $settings the settings_user definitions
+ * @return array<mixed>
+ */
+function offered_settings(mixed $settings): array
+{
+    $settings = is_array($settings) ? $settings : [];
+    if ((int) read_config_option('font_method') === 1) {
+        unset($settings['fonts']);
+    }
+
+    return $settings;
+}
+
+/**
+ * The user settings that a save writes. Of a section that the form leaves out
+ * it takes only what was submitted: the rest was not cleared, but never shown.
+ *
+ * @param mixed $settings the settings_user definitions
+ * @param mixed $submitted
+ * @return array<mixed>
+ */
+function saved_settings(mixed $settings, mixed $submitted): array
+{
+    $settings = is_array($settings) ? $settings : [];
+    foreach (array_diff_key($settings, offered_settings($settings)) as $section => $definitions) {
+        $settings[$section] = array_intersect_key(is_array($definitions) ? $definitions : [], is_array($submitted) ? $submitted : []);
+    }
+
+    return $settings;
+}
+
+/**
  * User settings by section, without empty sections, spacers, hidden fields and the session binding.
  *
  * @param mixed $settings the settings_user definitions
@@ -466,10 +719,9 @@ function principal_setting_sections(array $stored): array
 function setting_sections(mixed $settings, \Closure $draw): array
 {
     $titles = $GLOBALS['tabs_graphs'] ?? null;
-    $systemFonts = (int) read_config_option('font_method') === 1;
     $sections = [];
-    foreach (is_array($settings) ? $settings : [] as $key => $definitions) {
-        if (!is_string($key) || !is_array($definitions) || ($key === 'fonts' && $systemFonts)) {
+    foreach (offered_settings($settings) as $key => $definitions) {
+        if (!is_string($key) || !is_array($definitions)) {
             continue;
         }
         $fields = [];

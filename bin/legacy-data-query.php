@@ -64,7 +64,7 @@ try {
     if (!\Kadupul\LegacyWorker\is_command_envelope($command, ['find', 'save'], DataQuerySettings::ID_MAX)) {
         throw new InvalidArgumentException('Invalid command.');
     }
-    $db = \Kadupul\LegacyWorker\database_connection();
+    $db = \Kadupul\LegacyWorker\database_connection($database_sessions, "$database_hostname:$database_port:$database_default", $config['poller_id'] ?? 0);
     \Kadupul\LegacyWorker\begin_repeatable_read($db);
     // The grant is read with shared locks inside the transaction that writes.
     dataInputWorkerAuthorize($db, $command['actor'], [8, 13]);

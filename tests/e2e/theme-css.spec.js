@@ -234,3 +234,72 @@ test.describe('theme about link logo', () => {
     });
   }
 });
+
+// Pages of templates/base.html.twig load a theme's style sheet but not its
+// script, so no theme may wait for its script before it shows them.
+test.describe('pages served without the theme script', () => {
+  const template = fs.readFileSync(path.resolve(__dirname, '../../templates/base.html.twig'), 'utf8');
+  const shared = /asset\('(include\/[^']+\.css)', 'legacy'\)/.exec(template)[1];
+  const open = async (page, theme, columns, rows = 200) => {
+    await page.route('**/static-page', route => route.fulfill({ contentType: 'text/html', body: `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Sites</title><link href="/include/themes/${theme}/main.css" type="text/css" rel="stylesheet"><link href="/${shared}" type="text/css" rel="stylesheet"></head>
+<body><header id="cactiPageHead" class="cactiPageHead"><div id="tabs"></div></header>
+<div id="cactiContent" class="cactiContent"><nav id="navigation" class="cactiConsoleNavigationArea"><ul class="menu"><li class="menuitem"><span class="menu_parent">Create</span><ul>${'<li><a class="pic" href="#">Devices</a></li>'.repeat(20)}</ul></li></ul></nav>
+<div id="navigation_right" class="cactiConsoleContentArea">
+<h1>Sites</h1><table class="cactiTable"><tbody>${`<tr>${'<td>Unbreakable_column_text</td>'.repeat(columns)}<td class="end">End</td></tr>`.repeat(rows)}</tbody></table><p id="last">Last row</p></div></div></body></html>` }));
+    const sheet = page.waitForResponse(response => response.url().endsWith(`/${theme}/main.css`));
+    await page.goto('/static-page');
+    expect((await sheet).status()).toBe(200);
+    await expect(page.locator('body')).toHaveCSS('opacity', '1');
+  };
+  for (const theme of allThemes) {
+    test(`${theme} shows the page beside the menu and scrolls to its end`, async ({ page }) => {
+      await open(page, theme, 1);
+      await expect(page.getByRole('heading', { name: 'Sites' })).toBeInViewport();
+      const menu = await page.locator('#navigation').boundingBox();
+      const table = await page.locator('table').boundingBox();
+      expect(table.x, 'the table sits beside the menu').toBeGreaterThanOrEqual(menu.x + menu.width);
+      expect(table.y, 'the table starts below the heading, not below the menu').toBeLessThan(menu.y + 200);
+      expect(table.x + table.width).toBeLessThanOrEqual(page.viewportSize().width);
+      await page.mouse.move(700, 500);
+      await page.mouse.wheel(0, 10000);
+      await expect(page.locator('#last')).toBeInViewport();
+    });
+
+    test(`${theme} scrolls sideways to the last column of a wide table`, async ({ page }) => {
+      await open(page, theme, 30);
+      await expect(page.locator('.end').first()).not.toBeInViewport();
+      await page.mouse.move(700, 500);
+      await page.mouse.wheel(20000, 0);
+      await expect(page.locator('.end').first()).toBeInViewport();
+    });
+
+    test(`${theme} keeps the menu off the content on a narrow screen`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 720 });
+      await open(page, theme, 1);
+      const heading = page.getByRole('heading', { name: 'Sites' });
+      await heading.scrollIntoViewIfNeeded();
+      expect(await heading.evaluate(element => {
+        const box = element.getBoundingClientRect();
+        return element.contains(document.elementFromPoint(box.left + 5, box.top + box.height / 2));
+      }), 'nothing covers the heading').toBe(true);
+    });
+
+    test(`${theme} prints all rows, without the menu`, async ({ page }) => {
+      const pages = async rows => {
+        await page.unrouteAll();
+        await open(page, theme, 1, rows);
+        return (await page.pdf()).toString('latin1').match(/\/Type\s*\/Page\b/g).length;
+      };
+      // Four times the rows need about four times the pages; a clipped pane prints the same number.
+      const short = await pages(200);
+      const long = await pages(800);
+      expect(short).toBeGreaterThan(2);
+      expect(long).toBeGreaterThanOrEqual(4 * (short - 1));
+      await page.emulateMedia({ media: 'print' });
+      await expect(page.locator('#navigation')).toBeHidden();
+      await expect(page.locator('#cactiPageHead')).toBeHidden();
+      await expect(page.locator('#last')).toBeVisible();
+    });
+  }
+});

@@ -113,6 +113,7 @@ final class IdentityWorkersNativeTest extends TestCase
 
         self::assertTrue(unlink($this->sessionFile()));
         self::assertSame(['status' => 'failed'], $this->command($worker, 1, $action, $payload, 'main', self::SESSION));
+        self::assertContains(glob($this->directory . '/sessions/*'), [[], [$this->sessionFile()]], 'a session that is gone is not replaced by a new one');
         self::assertSame(['status' => 'failed'], $this->command($worker, 1, $action, $payload, 'main', '../session'));
         self::assertSame('2', $this->viewMode());
 
@@ -122,10 +123,200 @@ final class IdentityWorkersNativeTest extends TestCase
         self::assertSame($own, $this->storedSession());
         self::assertSame('2', $this->viewMode());
 
+        // PHP itself would open this one: it exists, belongs to the actor and has a valid but too short id.
+        $short = substr(self::SESSION, 0, 21);
+        self::assertTrue(copy($this->sessionFile(), $this->directory . '/sessions/sess_' . $short));
+        self::assertSame(['status' => 'failed'], $this->command($worker, 1, $action, $payload, 'main', $short));
+        self::assertSame('2', $this->viewMode());
+
         self::assertSame(['status' => 'ok'], $this->command($worker, 1, $action, $payload, 'main', self::SESSION));
         self::assertSame($saved, $this->viewMode());
         self::assertStringContainsString('sess_user_id|i:1;', $this->storedSession());
         self::assertStringNotContainsString('sess_user_language', $this->storedSession());
+    }
+
+    /** @return iterable<string, array{string, array<string, array<string, mixed>>}> */
+    public static function actionsWithoutASession(): iterable
+    {
+        yield 'users' => ['legacy-user-admin.php', [
+            'find' => ['id' => 1, 'tab' => 'general'],
+            'save_realms' => ['id' => 1, 'realm_ids' => [1, 8]],
+            'update_policy' => ['id' => 1, 'policy_column' => 'policy_trees', 'policy_value' => 2],
+            'change_permissions' => ['id' => 1, 'perm_kind' => 'groups', 'operation' => 'add', 'item_ids' => [1]],
+            'select' => ['operation' => 'enable', 'ids' => [2]],
+            'apply' => ['operation' => 'enable', 'revisions' => [2 => '']],
+            'plugin_save' => ['id' => 1, 'query' => [], 'post' => ['action' => 'save', 'id' => '1']],
+        ]];
+        yield 'account profile' => ['legacy-account-profile.php', ['logout_everywhere' => ['credential' => null]]];
+    }
+
+    /**
+     * The other actions have no use for the browser's session, so a command that names one is refused, even for the actor's own.
+     *
+     * @param array<string, array<string, mixed>> $actions
+     */
+    #[DataProvider('actionsWithoutASession')]
+    public function testOtherActionsNeverOpenTheSession(string $worker, array $actions): void
+    {
+        $own = $this->sessionOf(1);
+        foreach ($actions as $action => $payload) {
+            if (in_array($action, ['save_realms', 'update_policy', 'change_permissions'], true)) {
+                $payload['expected_revision'] = $this->revision($worker);
+            } elseif ($action === 'apply') {
+                $payload['revisions'][2] = $this->command($worker, 1, 'select', ['operation' => 'enable', 'ids' => [2]])['items'][0]['revision'];
+            }
+            self::assertSame(['status' => 'failed'], $this->command($worker, 1, $action, $payload, 'main', self::SESSION), $action);
+            self::assertSame($own, $this->storedSession(), $action);
+            self::assertSame('ok', $this->command($worker, 1, $action, $payload)['status'], $action);
+        }
+    }
+
+    /** What a refused command did to the session is dropped, not written when the worker ends. */
+    public function testARefusedWriteLeavesTheSessionAsItWas(): void
+    {
+        $own = $this->sessionOf(1);
+        $payload = ['id' => 1, 'settings' => ['default_view_mode' => 'x'], 'expected_revision' => $this->revision('legacy-user-admin.php')];
+        self::assertSame('rejected', $this->command('legacy-user-admin.php', 1, 'save_settings', $payload, 'main', self::SESSION)['status']);
+        self::assertSame($own, $this->storedSession());
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function lostSessionWrites(): iterable
+    {
+        yield 'refused by the database' => ["SIGNAL SQLSTATE '45000'"];
+        yield 'not stored without an error' => ['SET NEW.data = OLD.data'];
+    }
+
+    /** With sessions in the database a write counts only once the row holds it, and a failed one is not tried again. */
+    #[DataProvider('lostSessionWrites')]
+    public function testADatabaseSessionMustBeStored(string $loss): void
+    {
+        $this->addConfiguration('$cacti_db_session = true;');
+        $own = $this->sessionOf(1);
+        $this->database->prepare("INSERT INTO sessions (id, remote_addr, access, data, user_id, user_agent) VALUES (?, '192.0.2.1', 1, ?, 1, 'Fixture')")->execute([self::SESSION, $own]);
+        $stored = fn(): string => (string) $this->database->query('SELECT data FROM sessions')->fetchColumn();
+        $payload = ['tab' => 'general', 'name' => 'default_view_mode'];
+
+        $this->database->exec('CREATE TRIGGER lose_session BEFORE UPDATE ON sessions FOR EACH ROW BEGIN IF NOT (NEW.data <=> OLD.data) THEN ' . $loss . '; END IF; END');
+        self::assertSame(['status' => 'failed'], $this->command('legacy-account-profile.php', 1, 'reset_setting', $payload, 'main', self::SESSION));
+        self::assertSame($own, $stored());
+
+        $this->database->exec('DROP TRIGGER lose_session');
+        self::assertSame(['status' => 'ok'], $this->command('legacy-account-profile.php', 1, 'reset_setting', $payload, 'main', self::SESSION));
+        self::assertStringContainsString('sess_user_id|i:1;', $stored());
+        self::assertStringNotContainsString('sess_user_language', $stored());
+        self::assertSame(1, (int) $this->database->query('SELECT COUNT(*) FROM sessions')->fetchColumn());
+    }
+
+    /** A write inside a transaction that a plugin left open could still be rolled back, so it is not reported as done. */
+    public function testADatabaseSessionInAnOpenTransactionIsNotConfirmed(): void
+    {
+        $this->database->prepare('INSERT INTO sessions (id, data, user_id) VALUES (?, ?, 1)')->execute([self::SESSION, $this->sessionOf(1)]);
+        foreach (['' => true, 'db_begin_transaction();' => false] as $transaction => $confirmed) {
+            self::assertSame($confirmed, $this->probe("(static function (): bool {
+                \$session = \\Kadupul\\LegacyWorker\\resume_browser_session(['session_id' => '" . self::SESSION . "'], 1, true, 'Cacti', true, true);
+                $transaction
+
+                return \\Kadupul\\LegacyWorker\\end_browser_session(\$session, true, static function (): void {});
+            })()"));
+        }
+    }
+
+    /** While the main server is away its sessions cannot be read, and the collector's own copy must not stand in for them. */
+    public function testADatabaseSessionNeedsTheMainServer(): void
+    {
+        $this->database->prepare("INSERT INTO sessions (id, data, user_id) VALUES (?, ?, 1)")->execute([self::SESSION, $this->sessionOf(1)]);
+        foreach (['true' => true, 'false' => false] as $online => $open) {
+            $session = $this->probe("\\Kadupul\\LegacyWorker\\resume_browser_session(['session_id' => '" . self::SESSION . "'], 1, true, 'Cacti', true, $online)");
+            self::assertSame(['id' => self::SESSION, 'open' => $open, 'database' => $open], $session);
+        }
+    }
+
+    /** A worker that cannot reach the main database must not go on with the connection it has. */
+    public function testAFailedMainConnectionKeepsTheOldOneAndIsReported(): void
+    {
+        $connect = <<<'PHP'
+            (static function (): array {
+                [$rdatabase_type, $rdatabase_default, $rdatabase_hostname, $rdatabase_username, $rdatabase_password, $rdatabase_port] = ['mysql', 'missing', '127.0.0.1', 'nobody', '', '1'];
+                $rdatabase_ssl = $rdatabase_ssl_key = $rdatabase_ssl_cert = $rdatabase_ssl_ca = false;
+                $rdatabase_retries = 1;
+                $database_default = 'collector';
+                $config = ['poller_id' => POLLER, 'connection' => 'online'];
+                $connected = require __DIR__ . '/worker-main-database.php';
+
+                return [$connected, $database_default];
+            })()
+            PHP;
+        self::assertSame([false, 'collector'], $this->probe(str_replace('POLLER', '2', $connect)));
+        self::assertSame([true, 'collector'], $this->probe(str_replace('POLLER', '1', $connect)), 'the main server has no other database to reach');
+    }
+
+    /** auth_credential_generation binds the sessions of an account. No form shows it or changes it, even when a plugin defines a setting of that name. */
+    public function testTheSessionBindingAndPasswordsAreNeitherShownNorSaved(): void
+    {
+        self::assertNotFalse(file_put_contents($this->directory . '/include/global_settings.php', <<<'PHP'
+
+            $settings_user['general'] += [
+                'auth_credential_generation' => ['method' => 'textbox', 'friendly_name' => 'Binding', 'max_length' => 64],
+                'probe_secret' => ['method' => 'textbox_password', 'friendly_name' => 'Secret', 'max_length' => 64],
+                'probe_hidden' => ['method' => 'hidden', 'friendly_name' => 'Hidden'],
+                'probe_shown' => ['method' => 'textbox', 'friendly_name' => 'Shown', 'max_length' => 64],
+                'probe_group' => ['method' => 'checkbox_group', 'friendly_name' => 'Group', 'items' => ['auth_credential_generation' => ['friendly_name' => 'Binding']]],
+            ];
+            PHP, FILE_APPEND));
+        $rows = ['auth_credential_generation' => 'stored-binding', 'probe_hidden' => 'stored-hidden', 'probe_secret' => 'stored-secret', 'probe_shown' => 'stored-shown'];
+        foreach ($rows as $name => $value) {
+            $this->database->prepare('INSERT INTO settings_user (user_id, name, value) VALUES (1, ?, ?)')->execute([$name, $value]);
+            $this->database->prepare('INSERT INTO settings_user_group (group_id, name, value) VALUES (1, ?, ?)')->execute([$name, $value]);
+        }
+        $this->database->exec("UPDATE user_auth SET graph_settings = 'on' WHERE id = 1");
+        foreach (['legacy-user-admin.php' => 'settings', 'legacy-user-group-admin.php' => 'settings', 'legacy-account-profile.php' => 'general'] as $worker => $tab) {
+            $answer = $this->command($worker, 1, 'find', ['id' => 1, 'tab' => $tab], $tab === 'general' ? 'main' : 'web');
+            $fields = array_column(array_merge(...array_column($answer['sections'] ?? $answer['setting_sections'], 'fields')), 'value', 'name');
+            self::assertSame('stored-shown', $fields['probe_shown'], $worker);
+            self::assertArrayNotHasKey('auth_credential_generation', $fields, $worker);
+            self::assertArrayNotHasKey('probe_hidden', $fields, $worker);
+            if ($tab === 'settings') {
+                self::assertArrayNotHasKey('probe_secret', $fields, $worker);
+            }
+        }
+        $stored = $this->probe('\Kadupul\LegacyWorker\stored_user_settings(1)');
+        self::assertSame('stored-shown', $stored['probe_shown']);
+        self::assertArrayNotHasKey('auth_credential_generation', $stored);
+
+        $write = ['id' => 1, 'settings' => array_fill_keys(array_keys($rows), 'on'), 'expected_revision' => $this->revision('legacy-user-group-admin.php')];
+        self::assertSame(['status' => 'ok'], $this->command('legacy-user-group-admin.php', 1, 'save_settings', $write));
+        $saved = $this->database->query("SELECT name, value FROM settings_user_group WHERE group_id = 1 AND name IN ('" . implode("', '", array_keys($rows)) . "') ORDER BY name");
+        self::assertSame(['probe_shown' => 'on'] + $rows, ['probe_shown' => 'on'] + $saved->fetchAll(\PDO::FETCH_KEY_PAIR));
+    }
+
+    /** The profile leaves out the fonts while the system sets them, so a save keeps the stored choice. */
+    public function testAProfileSaveKeepsTheFontsItsFormLeavesOut(): void
+    {
+        $this->database->exec("UPDATE user_auth SET graph_settings = 'on' WHERE id = 1; REPLACE INTO settings_user (user_id, name, value) VALUES (1, 'custom_fonts', 'on')");
+        foreach (['1' => 'on', '0' => ''] as $method => $stored) {
+            $this->database->exec("REPLACE INTO settings (name, value) VALUES ('font_method', '$method')");
+            $save = ['tab' => 'general', 'full_name' => 'Administrator', 'email_address' => '', 'settings' => ['default_view_mode' => '1']];
+            self::assertSame(['status' => 'ok'], $this->command('legacy-account-profile.php', 1, 'save', $save));
+            self::assertSame(['1', $stored], [$this->viewMode(), $this->database->query("SELECT value FROM settings_user WHERE user_id = 1 AND name = 'custom_fonts'")->fetchColumn()]);
+        }
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function sharedFiles(): iterable
+    {
+        yield 'identity steps' => ['worker-identity.php'];
+        yield 'main database' => ['worker-main-database.php'];
+    }
+
+    /** The file answers before it loads anything, so the guard of the next file cannot stand in for its own. */
+    #[DataProvider('sharedFiles')]
+    public function testASharedFileIsNotServedToTheWeb(string $file): void
+    {
+        self::assertNotFalse(file_put_contents($this->directory . '/bin/worker-io.php', '<?php exit("loaded");'));
+        [$head, $body] = explode("\r\n\r\n", $this->requestWorkerOverHttp($file, false), 2);
+        self::assertStringStartsWith('HTTP/1.0 404 Not Found', $head);
+        self::assertSame('', $body);
     }
 
     public function testOnlyTheGroupWorkerIgnoresASession(): void
@@ -205,6 +396,30 @@ final class IdentityWorkersNativeTest extends TestCase
         self::assertSame($result['status'] === 'ok' ? 0 : 1, $process->getExitCode());
 
         return $result;
+    }
+
+    private function addConfiguration(string $code): void
+    {
+        self::assertNotFalse(file_put_contents($this->directory . '/include/config.php', $code . "\n", FILE_APPEND));
+    }
+
+    /** The value of an expression inside a bootstrapped worker, for a step that no command reaches on its own. */
+    private function probe(string $expression): mixed
+    {
+        self::assertNotFalse(file_put_contents($this->directory . '/bin/probe.php', <<<PHP
+            <?php
+            require __DIR__ . '/worker-identity.php';
+            \$no_http_headers = true;
+            ob_start();
+            require __DIR__ . '/../include/global.php';
+            \$value = $expression;
+            ob_end_clean();
+            echo 'PROBE=' . json_encode(\$value, JSON_THROW_ON_ERROR) . "\n";
+            PHP));
+        $process = $this->runLegacyScript('probe.php', '');
+        self::assertSame(1, preg_match('/^PROBE=(.*)$/m', $process->getOutput(), $match), $process->getOutput() . $process->getErrorOutput());
+
+        return json_decode($match[1], true, 32, JSON_THROW_ON_ERROR);
     }
 
     private function revision(string $worker): string

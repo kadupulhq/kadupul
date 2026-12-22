@@ -414,7 +414,7 @@ try {
     if (!\Kadupul\LegacyWorker\is_command_envelope($command, ['list', 'find', 'save', 'select', 'apply'], AggregateGraphEdit::ID_MAX)) {
         throw new InvalidArgumentException('Invalid command.');
     }
-    $db = \Kadupul\LegacyWorker\database_connection(in_array($command['action'], ['save', 'apply'], true));
+    $db = \Kadupul\LegacyWorker\database_connection($database_sessions, "$database_hostname:$database_port:$database_default", $config['poller_id'] ?? 0, in_array($command['action'], ['save', 'apply'], true));
     \Kadupul\LegacyWorker\begin_repeatable_read($db);
 
     $actor = $command['actor'];

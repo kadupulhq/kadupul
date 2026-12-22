@@ -32,7 +32,7 @@ final class TranslationExtractionTest extends TestCase
      * Shared templates that translate with a domain variable. The extractor files
      * their keys under "_undefined"; each caller's domain must hold them.
      */
-    private const SHARED_TEMPLATES = ['_action_confirm.html.twig', '_item_delete.html.twig', '_list.html.twig'];
+    private const SHARED_TEMPLATES = ['_action_confirm.html.twig', '_item_delete.html.twig', '_list.html.twig', 'identity_access/_partly_changed.html.twig'];
 
     /** @var array<string, array<string, string>>|null domain => key => key, as the extractor found them */
     private static ?array $extracted = null;
@@ -277,7 +277,7 @@ final class TranslationExtractionTest extends TestCase
     }
 
     /**
-     * Each template that extends or imports the shared template, with the domains it
+     * Each template that extends, includes or imports the shared template, with the domains it
      * gives it and the keys that domain must then hold.
      *
      * @return iterable<string, list<array{string, list<string>}>>
@@ -308,6 +308,12 @@ final class TranslationExtractionTest extends TestCase
             if (preg_match('/\{%\s*extends\s+\'' . $quoted . '\'/', $template) === 1) {
                 self::assertSame(1, preg_match("/\\{%\\s*set\\s+domain\\s*=\\s*'([a-z_]+)'\\s*%\\}/", $template, $domain), $name . ' extends ' . $shared . ' without setting domain to a literal');
                 preg_match_all("/'((?:[^'\\\\]|\\\\.)+)'\\|trans\\(\\{[^}]*\\},\\s*domain\\)/", (string) file_get_contents(self::ROOT . '/templates/' . $shared), $found);
+                $uses[] = [$domain[1], $found[1]];
+            }
+            $includes = preg_match_all('/\binclude\(\'' . $quoted . '\'\s*,\s*\{([^}]*)\}/', $template, $included);
+            foreach ($includes > 0 ? $included[1] : [] as $variables) {
+                self::assertSame(1, preg_match("/\\bdomain:\\s*'([a-z_]+)'/", $variables, $domain), $name . ' includes ' . $shared . ' without a literal domain');
+                preg_match_all("/'((?:[^'\\\\]|\\\\.)+)'\\|trans\\(\\{[^}]*\\},\\s*domain\\)/", $source, $found);
                 $uses[] = [$domain[1], $found[1]];
             }
             if (preg_match_all('/\{%\s*import\s+\'' . $quoted . '\'\s+as\s+(\w+)\s*%\}/', $template, $aliases) > 0) {

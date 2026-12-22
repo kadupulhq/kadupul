@@ -138,3 +138,8 @@ Next: Berikutnya
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': 'Halaman %page%'
+'User delete not permitted for designated template or guest user.': 'Penghapusan pengguna tidak diizinkan untuk pengguna templat atau tamu yang ditetapkan.'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'
+'Done:': 'Done:'
+'Not done:': 'Not done:'
+'The action stopped before it was complete.': 'The action stopped before it was complete.'

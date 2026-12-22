@@ -23,12 +23,11 @@ compatibility. LTS remains unchanged. Plugin-owned pages are outside this queue.
 | Device data-query associations and reindex settings | Implemented in PR #307 |
 | Device reindex, poller-cache/debug and connectivity actions | Implemented in PR #309 |
 | Device placement in trees/reports | Implemented in PR #314 with owning-module contracts |
-| Legacy `host.php` compatibility entry and menu cutover | Implemented in PR #316; final validation and review pending |
+| Legacy `host.php` compatibility entry and menu cutover | Implemented in PR #316; on main, where `host.php` forwards to `/inventory/devices/legacy` |
 
-The device editor is currently migrating in focused PRs because credentials,
-collector replication, and template association changes have different failure
-and authorization requirements. The presence of a Symfony device page does not
-mean all legacy device operations have moved.
+The device editor migrated in focused PRs because credentials, collector
+replication, and template association changes have different failure and
+authorization requirements. Every workflow in the table is now on main.
 
 Collector administration, template authoring, graph/data-source administration,
 automation and identity administration belong to subsequent module migrations.

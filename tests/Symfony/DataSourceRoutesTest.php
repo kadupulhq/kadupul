@@ -23,6 +23,7 @@ use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Kernel;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -37,6 +38,10 @@ final class DataSourceRoutesTest extends TestCase
     private bool $untemplatedStep = false;
     private int $stepHost = 0;
     private bool $conflict = false;
+    private bool $expired = false;
+    private bool $broken = false;
+    /** @var list<string> */
+    private array $rowChanges = [];
     private ?DataSourceRejected $refusal = null;
     /** @var list<array{int, DataSourceEdit, string}> */
     private array $saves = [];
@@ -72,7 +77,7 @@ final class DataSourceRoutesTest extends TestCase
 
         $access = $this->createMock(DataSourceEditorAccess::class);
         $access->method('authorize')->willReturnCallback(fn(): Actor => match (true) {
-            $this->actor === null => throw new DataSourceAccessDenied(true),
+            $this->actor === null, $this->expired => throw new DataSourceAccessDenied(true),
             $this->denied => throw new DataSourceAccessDenied(false),
             default => $this->actor,
         });
@@ -184,6 +189,9 @@ final class DataSourceRoutesTest extends TestCase
             if ($this->conflict) {
                 throw new DataSourceConflict('Stale.');
             }
+            if ($this->broken) {
+                throw new \RuntimeException('Operation outcome is unknown.');
+            }
             if ($this->refusal !== null) {
                 throw $this->refusal;
             }
@@ -191,7 +199,17 @@ final class DataSourceRoutesTest extends TestCase
 
             return ['id' => $id === 0 ? 55 : $id, 'changed' => true, 'untemplated_step' => $this->untemplatedStep, 'host_id' => $this->untemplatedStep ? $this->stepHost : $edit->hostId];
         });
-        $gateway->method('addRrdItem')->willReturn(33);
+        $gateway->method('addRrdItem')->willReturnCallback(function (): int {
+            $this->rowChanges[] = 'rrd_add';
+
+            return 33;
+        });
+        $gateway->method('removeRrdItem')->willReturnCallback(function (): void {
+            $this->rowChanges[] = 'rrd_remove';
+        });
+        $gateway->method('toggleActive')->willReturnCallback(function (): void {
+            $this->rowChanges[] = 'toggle';
+        });
         $gateway->method('select')->willReturn([
             'items' => [['id' => 21, 'name' => 'Core Traffic <script>', 'revision' => self::REVISION]],
             'devices' => [0 => 'None', 12 => 'Core (10.0.0.1)'],
@@ -394,6 +412,126 @@ final class DataSourceRoutesTest extends TestCase
 
         $this->denied = true;
         self::assertSame(403, $this->request('GET', '/graphing/data-sources')->getStatusCode());
+    }
+
+    /** @return iterable<string, array{string, ?string, array<string, string>}> the path, the form's name and the fields without the token */
+    public static function changes(): iterable
+    {
+        $revision = ['revision' => self::REVISION];
+        yield 'create' => ['/graphing/data-sources/new?untemplated=1', 'data_source_edit', [
+            'data_template_id' => '0',
+            'host_id' => '0',
+            'ds_name' => 'New Traffic',
+            'ds_data_source_path' => '',
+            'ds_data_input_id' => '1',
+            'ds_data_source_profile_id' => '1',
+            'ds_rrd_step' => '300',
+            'ds_active' => '1',
+            'rrd_0_data_source_name' => 'ds',
+            'rrd_0_rrd_minimum' => '0',
+            'rrd_0_rrd_maximum' => '100',
+            'rrd_0_data_source_type_id' => '1',
+            'rrd_0_rrd_heartbeat' => '600',
+            'revision' => '',
+        ]];
+        yield 'edit' => ['/graphing/data-sources/21/edit', 'data_source_edit', self::editFields()];
+        yield 'RRD item add' => ['/graphing/data-sources/21/rrd/add', null, $revision];
+        yield 'RRD item remove' => ['/graphing/data-sources/21/rrd/31/remove', null, $revision];
+        yield 'toggle' => ['/graphing/data-sources/21/toggle', null, $revision + ['enable' => '0']];
+        yield 'bulk action' => ['/graphing/data-sources/actions/delete', 'data_source_action', [
+            'selection' => '21',
+            'revisions' => '{"21":"' . self::REVISION . '"}',
+            'delete_type' => '2',
+        ]];
+    }
+
+    /** @param array<string, string> $fields */
+    #[DataProvider('changes')]
+    public function testAChangeWithAMissingOrWrongTokenIsRefused(string $path, ?string $form, array $fields): void
+    {
+        foreach (['missing' => [], 'wrong' => ['_token' => 'forged']] as $case => $token) {
+            $post = $form === null ? $fields + $token : [$form => $fields + $token];
+            self::assertSame(422, $this->request('POST', $path, $post)->getStatusCode(), $case);
+            self::assertSame(0, $this->changeCount(), $case);
+        }
+        // With its token the same request is a change, so the token alone was refused above.
+        $fields['_token'] = 'csrf-token';
+        self::assertSame(303, $this->request('POST', $path, $form === null ? $fields : [$form => $fields])->getStatusCode());
+        self::assertSame(1, $this->changeCount());
+    }
+
+    public function testASignInTheAccessCheckNoLongerAcceptsAnswers401(): void
+    {
+        $this->expired = true;
+        foreach (['/graphing/data-sources', '/graphing/data-sources/21/edit'] as $path) {
+            $response = $this->request('GET', $path);
+            self::assertSame(401, $response->getStatusCode(), $path);
+            self::assertSame('Access denied.', $response->getContent(), $path);
+        }
+    }
+
+    public function testAnUncertainSaveAnswers502(): void
+    {
+        $this->broken = true;
+        $response = $this->request('POST', '/graphing/data-sources/21/edit', ['data_source_edit' => self::editFields() + ['_token' => 'csrf-token']]);
+
+        self::assertSame(502, $response->getStatusCode());
+        self::assertStringContainsString('Save outcome is uncertain. Reload before retrying.', (string) $response->getContent());
+    }
+
+    public function testAFieldTheFormDoesNotOfferIsRefused(): void
+    {
+        $extra = ['_token' => 'csrf-token', 'surprise' => '1'];
+        foreach ([
+            '/graphing/data-sources/21/edit' => ['data_source_edit' => self::editFields() + $extra],
+            '/graphing/data-sources/actions/delete' => ['data_source_action' => ['selection' => '21', 'revisions' => '{"21":"' . self::REVISION . '"}', 'delete_type' => '2'] + $extra],
+        ] as $path => $post) {
+            $response = $this->request('POST', $path, $post);
+            self::assertSame(422, $response->getStatusCode(), $path);
+            self::assertStringContainsString('Unexpected fields were submitted.', (string) $response->getContent(), $path);
+        }
+        self::assertSame(0, $this->changeCount());
+    }
+
+    public function testABulkSubmissionWithoutARevisionForEachSelectedRowSaysSo(): void
+    {
+        $response = $this->request('POST', '/graphing/data-sources/actions/delete', ['data_source_action' => [
+            '_token' => 'csrf-token',
+            'selection' => '21',
+            'revisions' => '{}',
+            'delete_type' => '2',
+        ]]);
+
+        self::assertSame(422, $response->getStatusCode());
+        self::assertStringContainsString('Invalid Data Source selection.', (string) $response->getContent());
+        self::assertSame(0, $this->changeCount());
+    }
+
+    private function changeCount(): int
+    {
+        return count($this->saves) + count($this->applied) + count($this->rowChanges);
+    }
+
+    /** @return array<string, string> the fields of the editor of Data Source 21, without the token */
+    private static function editFields(): array
+    {
+        return [
+            'data_template_id' => '0',
+            'host_id' => '12',
+            'ds_name' => 'Core Traffic',
+            'ds_data_source_path' => '<path_rra>/core_21.rrd',
+            'ds_data_input_id' => '1',
+            'ds_data_source_profile_id' => '1',
+            'ds_rrd_step' => '300',
+            'ds_active' => '1',
+            'rrd_31_data_source_name' => 'traffic_in',
+            'rrd_31_rrd_minimum' => '0',
+            'rrd_31_rrd_maximum' => '1000',
+            'rrd_31_data_source_type_id' => '2',
+            'rrd_31_rrd_heartbeat' => '600',
+            'custom_9' => '',
+            'revision' => self::REVISION,
+        ];
     }
 
     /** @param array<string, mixed> $post */

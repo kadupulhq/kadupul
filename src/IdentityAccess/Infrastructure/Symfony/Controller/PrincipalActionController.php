@@ -10,9 +10,9 @@ declare(strict_types=1);
 namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Controller;
 
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
-use Kadupul\IdentityAccess\Domain\EditConflict;
 use Kadupul\IdentityAccess\Domain\EditRejected;
 use Kadupul\IdentityAccess\Domain\EditTargetNotFound;
+use Kadupul\IdentityAccess\Domain\SelectionPartlyChanged;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\PrincipalKind;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\PrincipalResponses;
 use Kadupul\Navigation\Contract\Administration\ListSelection;
@@ -48,7 +48,7 @@ abstract readonly class PrincipalActionController
 
     /**
      * @param \Closure(int, list<int>): TSelection $select what the page shows of the selected rows
-     * @param \Closure(int, array<int, string>, TOptions): void $apply
+     * @param \Closure(int, array<int, string>, TOptions): list<array{id: int, name: string, message: string}> $apply returns the rows it skipped, which the page then names
      * @param string|null $single the refusal of a selection of several rows, for an action on one
      */
     protected function confirm(Request $request, string $operation, \Closure $select, \Closure $apply, ?string $single = null): Response
@@ -86,6 +86,8 @@ abstract readonly class PrincipalActionController
 
         $status = 200;
         $errorMessage = null;
+        $skipped = [];
+        $changed = null;
         $options = $this->defaultOptions($selection);
 
         if ($request->isMethod('POST')) {
@@ -104,19 +106,22 @@ abstract readonly class PrincipalActionController
                     return $this->responses->text($kind, $kind->message('invalid_revision_map'), 400);
                 }
                 try {
-                    $apply($actor->id, $revisions, $options);
-
-                    return $this->responses->redirect($kind->listRoute(), [], 303);
-                } catch (EditRejected $error) {
-                    $errorMessage = $this->responses->translate($kind, $error->getMessage(), $error->parameters);
-                } catch (EditConflict) {
-                    $status = 409;
-                    $errorMessage = $this->responses->translate($kind, $kind->message('selected_stale'));
-                } catch (EditTargetNotFound) {
-                    return $this->responses->text($kind, $kind->message('selected_not_found'), 404);
-                } catch (\Throwable) {
-                    $status = 502;
-                    $errorMessage = $this->responses->translate($kind, 'Action outcome is uncertain. Reload before retrying.');
+                    $skipped = $apply($actor->id, $revisions, $options);
+                    if ($skipped === []) {
+                        return $this->responses->redirect($kind->listRoute(), [], 303);
+                    }
+                    $status = 200;
+                } catch (\Throwable $error) {
+                    if ($error instanceof SelectionPartlyChanged) {
+                        [$changed, $skipped, $error] = [$error->changed, $error->skipped, $error->reason];
+                    }
+                    $refusal = $this->responses->refusal($kind, $error, 'selected_stale', 'selected_not_found', $changed === null
+                        ? 'Action outcome is uncertain. Reload before retrying.'
+                        : 'The action stopped before it was complete.');
+                    if ($refusal instanceof Response) {
+                        return $refusal;
+                    }
+                    [$status, $errorMessage] = $refusal;
                 }
             }
         }
@@ -125,6 +130,9 @@ abstract readonly class PrincipalActionController
             'operation' => $operation,
             'options' => $options,
             'error_message' => $errorMessage,
+            'skipped' => $skipped,
+            // Set only when the action stopped partway: the ids that it had changed by then.
+            'changed' => $changed,
         ] + $selection, $status);
     }
 }

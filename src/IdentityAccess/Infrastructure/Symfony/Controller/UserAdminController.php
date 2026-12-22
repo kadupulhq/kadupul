@@ -67,13 +67,13 @@ final readonly class UserAdminController extends PrincipalEditorController
     }
 
     #[\Override]
-    protected function submittedValues(array $post): array
+    protected function submittedValues(array $post, array $stored): array
     {
         return [
             'username' => trim(SubmittedValue::string($post['username'] ?? null)),
             'full_name' => trim(SubmittedValue::string($post['full_name'] ?? null)),
             'email_address' => trim(SubmittedValue::string($post['email_address'] ?? null)),
-            'realm' => SubmittedValue::int($post['realm'] ?? null, 0),
+            'realm' => SubmittedValue::int($post['realm'] ?? null, (int) $stored['realm']),
             'enabled' => ($post['enabled'] ?? '') === 'on',
             'locked' => ($post['locked'] ?? '') === 'on',
             'must_change_password' => ($post['must_change_password'] ?? '') === 'on',

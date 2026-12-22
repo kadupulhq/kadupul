@@ -255,7 +255,7 @@ final class UserGroupAdminRoutesTest extends TestCase
         self::assertSame('/administration/user-groups/5/edit?tab=members', $this->request('GET', '/administration/user-groups/legacy?action=edit&id=5&tab=members')->headers->get('Location'));
         self::assertSame(405, $this->request('GET', '/administration/user-groups/legacy?update_policy=1&id=5')->getStatusCode());
         self::assertSame(405, $this->request('GET', '/administration/user-groups/legacy?action=perm_remove')->getStatusCode());
-        self::assertSame(409, $this->request('POST', '/administration/user-groups/legacy', ['action' => 'save'])->getStatusCode());
+        self::assertSame(409, $this->request('POST', '/administration/user-groups/legacy', ['action' => 'save', 'save_component_group' => '1'])->getStatusCode());
 
         $this->preferredLocale = 'fr-FR';
         $fr = $this->request('GET', '/administration/user-groups/new', [], ['Cacti' => 'test-session-cookie-value-123456']);

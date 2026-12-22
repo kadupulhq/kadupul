@@ -16,8 +16,8 @@ locales are covered, how the request locale is chosen and what CI checks.
 ## How a Symfony page's text is translated
 
 Each feature has a domain in `config/translations/`: `<domain>.en.yaml`, a
-complete file for each of 40 locales, such as `<domain>.fr.yaml` or
-`<domain>.de_DE.yaml`, and a few partial files (below).
+complete file for each of 70 locales, such as `<domain>.fr.yaml` or
+`<domain>.de_DE.yaml`, and partial `en_GB` files (below).
 Message keys are the English text, with named placeholders
 such as `%count%`:
 
@@ -50,10 +50,11 @@ contain does not reach a Symfony page.
 Files are named with the Symfony locale (`de_DE`, `pt_BR`, `zh_CN`; see
 [Locale names](#locale-names)). Two kinds exist:
 
-- **Complete files.** `TranslationCatalogTest` requires every locale in its
-  `TRANSLATED_LOCALES` list to define exactly the keys of `<domain>.en.yaml`.
-- **Partial files** for `ar_EG`, `ar_MA`, `en_GB`, `es_MX`, `fr_CA`, `fr_MA`,
-  `mg_MG`, `rw_RW` and `so_SO`. They hold only the messages that differ from
+- **Complete files.** `TranslationCatalogTest` requires every locale in
+  `translated_locales` of `locales/catalogs.json`, apart from those in
+  `sparse_yaml_overrides`, to define exactly the keys of `<domain>.en.yaml`.
+- **Partial files** for the `sparse_yaml_overrides` locales, today only
+  `en_GB`. They hold only the messages that differ from
   the fallback above and may be missing for a domain. A key they omit shows
   the fallback's text. `TranslationCatalogTest` checks that they add no keys
   and no placeholders and leave no blank text.
@@ -147,13 +148,13 @@ The same language has several spellings, depending on the layer:
 | Symfony locale and YAML file name | `de_DE`, `<domain>.de_DE.yaml` | `ConsoleTranslations::normalize()` |
 | English and French in Symfony | `en`, `fr` | `ConsoleTranslations::normalize()` |
 
-`KnownLocales` lists 50 locales; `locales/catalogs.json` lists the 23 that
+`KnownLocales` lists 82 locales; `locales/catalogs.json` lists the 71 that
 ship a catalog. A known locale without a catalog, such as `zh-HK`, is shown in
 English. Its order matters: a bare language picks the first listed region,
 so `pt` means `pt-PT`. In Symfony, every English or French locale becomes `en`
 or `fr`. Another region of a language with one shipped catalog uses that
-catalog. For Portuguese and Chinese, which ship two each, a bare `pt` or `zh`
-picks `pt_PT` or `zh_CN`, and an unshipped region such as `zh-HK` is shown in
+catalog. For languages that ship several, a bare `ar`, `es`, `pt` or `zh`
+picks `ar_SA`, `es_ES`, `pt_PT` or `zh_CN`, and an unshipped region such as `zh-HK` is shown in
 English.
 
 ## How the locale is selected
@@ -200,6 +201,9 @@ The subscriber leaves these routes untouched, so they use the default locale,
 | `inventory_devices_json` | `/inventory/devices.json` | Values are data |
 | `inventory_devices_csv` | `/inventory/devices.csv` | Values and headers are data |
 | `inventory_sites_json` | `/inventory/sites.json` | Values are data |
+| `platform_csp_report` | `/csp-report` | Anonymous browser reports; the reply has no text |
+| `platform_logout_message` | `/logout/message` | Shows text the logout page already translated |
+| `graphing_browser`, `graphing_display_detail`, `graphing_display_export`, `graphing_viewer_realtime` | `/graphing/browser`, `/graphing/display/detail`, `/graphing/display/export`, `/graphing/viewer/realtime` | The native graph bootstrap keeps its own session locale |
 
 The list is `LOCALE_NEUTRAL_ROUTES` in `LocaleSubscriber`. Add a route to it
 only when its response must not depend on the viewer's language.
@@ -259,7 +263,7 @@ the domain's `+intl-icu` catalog, `<domain>+intl-icu.<locale>.yaml`, next to
 `<domain>.<locale>.yaml`. Symfony formats a key found there with `MessageFormatter`
 for the request locale, so each language chooses its own plural forms. The
 catalog files follow the same rules as any domain: `<domain>+intl-icu.en.yaml`,
-a complete file for each locale in `TRANSLATED_LOCALES` and partial files for
+a complete file for each complete locale above and partial files for
 the others. Code asks for the domain without the suffix.
 
 The key is the English message, and the English file repeats it as the value:

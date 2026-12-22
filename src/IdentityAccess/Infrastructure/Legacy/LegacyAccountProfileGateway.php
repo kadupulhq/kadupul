@@ -14,11 +14,6 @@ use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Domain\AccountProfileRejected;
 use Kadupul\IdentityAccess\Domain\AccountProfileState;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
-use Symfony\Component\Security\Csrf\CsrfToken;
-use Symfony\Component\Security\Csrf\CsrfTokenManager;
-use Symfony\Component\Security\Csrf\Exception\TokenNotFoundException;
-use Symfony\Component\Security\Csrf\TokenGenerator\UriSafeTokenGenerator;
-use Symfony\Component\Security\Csrf\TokenStorage\TokenStorageInterface;
 
 #[AsAlias(AccountProfileGateway::class)]
 final readonly class LegacyAccountProfileGateway implements AccountProfileGateway
@@ -26,7 +21,6 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
     private const string SCRIPT = 'legacy-account-profile.php';
     private const string MARKER = 'KADUPUL_ACCOUNT_PROFILE_RESULT';
     private const string TARGET_TYPE = 'identity_access.account_profile';
-    private const string PAGE_CSRF_ID = 'kadupul_page';
 
     public function __construct(
         private LegacyIdentityWorker $worker,
@@ -44,60 +38,7 @@ final readonly class LegacyAccountProfileGateway implements AccountProfileGatewa
     #[\Override]
     public function verifyPageToken(string $token, bool $https = false): bool
     {
-        if ($token === '') {
-            return false;
-        }
-        $snapshot = $this->session->read();
-        $rawBag = is_array($snapshot['_csrf'] ?? null) ? $snapshot['_csrf'] : [];
-        $tokens = [];
-        foreach ($rawBag as $key => $val) {
-            if (is_string($key) && is_string($val) && $val !== '') {
-                $tokens[$key] = $val;
-            }
-        }
-        if ($tokens === []) {
-            return false;
-        }
-
-        $storage = new class ($tokens) implements TokenStorageInterface {
-            /** @param array<string, string> $tokens */
-            public function __construct(private array $tokens) {}
-
-            #[\Override]
-            public function getToken(string $tokenId): string
-            {
-                if (!isset($this->tokens[$tokenId])) {
-                    throw new TokenNotFoundException();
-                }
-
-                return $this->tokens[$tokenId];
-            }
-
-            #[\Override]
-            public function setToken(string $tokenId, #[\SensitiveParameter] string $token): void
-            {
-                $this->tokens[$tokenId] = $token;
-            }
-
-            #[\Override]
-            public function removeToken(string $tokenId): ?string
-            {
-                $removed = $this->tokens[$tokenId] ?? null;
-                unset($this->tokens[$tokenId]);
-
-                return $removed;
-            }
-
-            #[\Override]
-            public function hasToken(string $tokenId): bool
-            {
-                return isset($this->tokens[$tokenId]);
-            }
-        };
-
-        $manager = new CsrfTokenManager(new UriSafeTokenGenerator(), $storage, $https ? 'https-' : '');
-
-        return $manager->isTokenValid(new CsrfToken(self::PAGE_CSRF_ID, $token));
+        return new SharedSessionPageTokens($this->session)->isValid($token, $https);
     }
 
     #[\Override]

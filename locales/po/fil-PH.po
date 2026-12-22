@@ -84,11 +84,11 @@ msgstr "Dapat may halong malalaki at maliliit na titik"
 msgid "New password"
 msgstr "Bagong password"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "Masyadong Maikli ang Password"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "Pumasa ang Pag-validate ng Password"
 
@@ -96,11 +96,11 @@ msgstr "Pumasa ang Pag-validate ng Password"
 msgid "Password requirements include:"
 msgstr "Ang mga kinakailangan sa password ay:"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "Magkatugma ang mga Password"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "Hindi Magkatugma ang mga Password"
 
@@ -137,7 +137,7 @@ msgstr "Pangalan ng Gumagamit"
 msgid "Version %s | %s"
 msgstr "Bersyon %s | %s"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "Hindi mo magagamit ang dating ipinasok na password!"
 
@@ -188,7 +188,7 @@ msgstr "Panatilihin akong naka-sign in"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php lib/user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "Lokal"
 
@@ -204,7 +204,7 @@ msgstr "Mag-login sa Kadupul"
 msgid "Password"
 msgstr "Password"
 
-#: auth_login.php lib/user_admin.php lib/user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "Realm"
 
@@ -225,24 +225,12 @@ msgid "You do not have access to any area of Kadupul.  Contact your administrato
 msgstr "Wala kang access sa anumang bahagi ng Kadupul.  Makipag-ugnayan sa iyong administrator."
 
 #: bin/legacy-account-profile.php include/global_settings.php lib/html.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "General"
 msgstr "Pangkalahatan"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "Tanaw na Listahan"
-
-#: bin/legacy-account-profile.php bin/legacy-data-source-editor.php
-#: bin/legacy-data-template-editor.php bin/legacy-graph-create.php
-#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "Wala"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
@@ -304,6 +292,15 @@ msgstr "Panlabas"
 msgid "Leave dependent Graphs untouched."
 msgstr ""
 
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-identity.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "Wala"
+
 #: bin/legacy-data-source-editor.php include/global_form.php
 #: lib/html_utility.php
 msgid "Not Selected"
@@ -314,7 +311,7 @@ msgid "Added manually through device automation interface."
 msgstr "Idinagdag nang mano-mano sa pamamagitan ng device automation interface."
 
 #: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 msgid "All"
 msgstr "Lahat"
 
@@ -326,8 +323,7 @@ msgstr "Pangalan ng Data Source"
 msgid "Graph Template Based"
 msgstr "Batay sa Graph Template"
 
-#: bin/legacy-graph-create.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: bin/legacy-graph-create.php lib/api_automation.php
 msgid "Graph Title"
 msgstr "Pamagat ng Graph"
 
@@ -362,7 +358,6 @@ msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Alinman"
 
@@ -409,26 +404,6 @@ msgstr "Hindi Naka-template"
 #: bin/legacy-graph-editor.php
 msgid "[Root]"
 msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Granted"
-msgstr "Ipinagkaloob"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/user_admin.php
-msgid "Member"
-msgstr "Miyembro"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Non-Member"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Other Realms"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Restricted"
-msgstr "Pinaghigpitan"
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -589,6 +564,57 @@ msgstr "Kapag nagpapatakbo ng maraming Data Collector sa Kadupul, susubukan ng K
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Kapag binura mo ang mga Data Source mula sa Kadupul, hindi awtomatikong inaalis ang kaukulang mga RRDfile.  Gamitin ang utility na ito upang mapadali ang pag-alis ng mga lumang file na ito."
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "Console sa Ibaba"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "Console"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "Mga Pahintulot sa External Link"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "Mga External Link"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "Ipinagkaloob"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "Miyembro"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "Pinaghigpitan"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "Console sa Itaas"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "Tab sa Itaas"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "Hindi Alam"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1028,25 +1054,22 @@ msgid "All Graphs & Templates"
 msgstr "Lahat ng Graph at Template"
 
 #: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_reports.php
 msgid "Cancel"
 msgstr "Kanselahin"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Clear"
 msgstr "I-clear"
 
-#: graph_view.php lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php lib/html_tree.php
 msgid "Clear Filters"
 msgstr "I-clear ang mga Filter"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_reports.php
 msgid "Default"
 msgstr "Karaniwan"
 
@@ -1057,7 +1080,7 @@ msgstr "Device"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Go"
 msgstr "Pumunta"
 
@@ -1074,8 +1097,7 @@ msgid "Graph Preview Filters"
 msgstr "Mga Graph Preview Filter"
 
 #: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html_graph.php lib/html_tree.php
 msgid "Graphs"
 msgstr "Mga Graph"
 
@@ -1097,8 +1119,7 @@ msgstr "Pangalan ng Report"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php
 msgid "Search"
 msgstr "Maghanap"
 
@@ -1106,9 +1127,7 @@ msgstr "Maghanap"
 msgid "Select the Report to add the selected Graphs to."
 msgstr "Piliin ang Report na pagdaragdagan ng mga napiling Graph."
 
-#: graph_view.php lib/html_graph.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php
 msgid "Set/Refresh Filters"
 msgstr "I-set/I-refresh ang mga Filter"
 
@@ -1122,7 +1141,6 @@ msgstr "Uri ng Source"
 
 #: graph_view.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Template"
 
@@ -1563,7 +1581,7 @@ msgstr "Lahat ng Magkakatulad na Data Source (Isama ang mga Duplicate)"
 msgid "All User Settings have been returned to their default values."
 msgstr "Naibalik na sa kanilang mga default na halaga ang lahat ng User Setting."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "Payagan"
 
@@ -1712,11 +1730,6 @@ msgstr "Mga Kulay"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "Konpigurasyon"
-
-#: include/global_arrays.php lib/functions.php lib/html.php lib/user_admin.php
-#: lib/user_group_admin.php
-msgid "Console"
-msgstr "Console"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -1919,8 +1932,7 @@ msgstr "Hindi umiiral ang Data Source."
 msgid "Data Source, Graph"
 msgstr "Data Source, Graph"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Data Sources"
 msgstr "Mga Data Source"
 
@@ -1974,8 +1986,7 @@ msgid "December"
 msgstr "Disyembre"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
 msgid "Delete"
 msgstr "Burahin"
 
@@ -2003,18 +2014,17 @@ msgstr "Na-update ang Device Template.  Tandaang I-sync ang mga Device para maip
 msgid "Device Templates"
 msgstr "Mga Device Template"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "Mga Device"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Disable"
 msgstr "I-disable"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
-#: lib/html_utility.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_utility.php
 msgid "Disabled"
 msgstr "Naka-disable"
 
@@ -2042,14 +2052,12 @@ msgstr "Olandes"
 msgid "East"
 msgstr "Silangan"
 
-#: include/global_arrays.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Enable"
 msgstr "I-enable"
 
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Enabled"
 msgstr "Naka-enable"
 
@@ -2125,10 +2133,6 @@ msgstr "Mag-export ng mga Template"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "Panlabas na Link"
-
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
-msgid "External Links"
-msgstr "Mga External Link"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -2240,8 +2244,7 @@ msgstr "May kasamang nabura nang GPrint Prefix ang Graph Template.  Patakbuhin a
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "Hindi nakita ang Graph Template habang nag-e-export.  Patakbuhin ang database repair script para tukuyin."
 
-#: include/global_arrays.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/html_tree.php
 msgid "Graph Templates"
 msgstr "Mga Graph Template"
 
@@ -2669,7 +2672,6 @@ msgid "Networks"
 msgstr "Mga Network"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: lib/user_admin.php
 msgid "Never"
 msgstr "Hindi Pa Kailanman"
 
@@ -3147,8 +3149,7 @@ msgstr "May Kaugnayan sa Telco"
 msgid "Template Editor"
 msgstr "Editor ng Template"
 
-#: include/global_arrays.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "Mga Template"
 
@@ -3233,7 +3234,7 @@ msgstr "Mga Tree Rule Item"
 msgid "Tree Rules"
 msgstr "Mga Tree Rule"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "Mga Tree"
 
@@ -3370,7 +3371,7 @@ msgstr "Ginagamit na ang username."
 msgid "Username change not permitted for designated template or guest user."
 msgstr "Hindi pinapayagan ang pagpapalit ng username para sa itinalagang template o guest user."
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "Mga User"
 
@@ -4011,7 +4012,6 @@ msgid "Default Timespan"
 msgstr "Default na Timespan"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Description"
 msgstr "Paglalarawan"
 
@@ -4019,7 +4019,7 @@ msgstr "Paglalarawan"
 msgid "Determines if the user account is locked."
 msgstr "Tinutukoy kung naka-lock ang user account."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "Tinutukoy kung makakapag-log in ang user."
 
@@ -4145,8 +4145,7 @@ msgstr "Pinipilit ang legend na lumipat sa susunod na linya pagkatapos ng item n
 msgid "Friendly Name"
 msgstr "Madaling Pangalan"
 
-#: include/global_form.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php include/global_settings.php
 msgid "Full Name"
 msgstr "Buong Pangalan"
 
@@ -4226,8 +4225,7 @@ msgstr "Taas (--height)"
 msgid "Hex Value"
 msgstr "Halagang Hex"
 
-#: include/global_form.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "Pangalan ng Host"
 
@@ -4372,7 +4370,7 @@ msgstr "Logaritmikong Pag-scale (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "Lohikal na operasyon upang pagsamahin ang mga panuntunan."
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "Mga Opsyon sa Login"
 
@@ -4408,7 +4406,7 @@ msgstr "Maramihang Instance"
 msgid "Must Change Password at Next Login"
 msgstr "Dapat Palitan ang Password sa Susunod na Pag-login"
 
-#: include/global_form.php lib/installer.php lib/user_admin.php lib/vdef.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "Pangalan"
 
@@ -5037,7 +5035,7 @@ msgstr "May Karapatan ang User sa Preview View"
 msgid "User Has Rights to Tree View"
 msgstr "May Karapatan ang User sa Tree View"
 
-#: include/global_form.php lib/user_admin.php
+#: include/global_form.php
 msgid "User Name"
 msgstr "Pangalan ng User"
 
@@ -6503,7 +6501,7 @@ msgid "New Window"
 msgstr "Bagong Window"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/user_admin.php lib/user_group_admin.php
+#: lib/automation_rule_preview.php
 msgid "No"
 msgstr "Hindi"
 
@@ -7949,8 +7947,7 @@ msgid "Word Wrap"
 msgstr "Pagbabalot ng Salita"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/automation_rule_preview.php lib/installer.php
 msgid "Yes"
 msgstr "Oo"
 
@@ -8099,7 +8096,7 @@ msgstr "Panuntunan sa Pagtutugma ng Graph"
 msgid "Graph Template Name"
 msgstr "Pangalan ng Graph Template"
 
-#: lib/api_automation.php lib/user_admin.php lib/user_group_admin.php
+#: lib/api_automation.php
 msgid "ID"
 msgstr "ID"
 
@@ -8208,7 +8205,6 @@ msgid "Search Pattern"
 msgstr "Pattern ng Paghahanap"
 
 #: lib/api_automation.php lib/html_reports.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Status"
 msgstr "Katayuan"
 
@@ -8219,13 +8215,6 @@ msgstr "Walang mga Object na tumutugma sa panuntunang ito."
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "Uri"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: lib/api_automation.php lib/auth.php lib/automation_rule_preview.php
-#: lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php
-#: lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "Hindi Alam"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -8478,8 +8467,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "I-click ang 'Magpatuloy' upang i-purge ang Log File.<br><br><br>Tandaan: Kung nakatakda ang logging sa parehong Kadupul at Syslog, mananatili ang impormasyon ng log sa Syslog."
 
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
 msgid "Continue"
 msgstr "Magpatuloy"
 
@@ -9079,7 +9067,7 @@ msgstr "Nilaktawan"
 msgid "Checking Configuration...<br>"
 msgstr "Sinusuri ang Configuration...<br>"
 
-#: lib/functions.php lib/user_admin.php lib/user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "Kopyahin"
 
@@ -9165,7 +9153,6 @@ msgid "Method: SMTP"
 msgstr "Paraan: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: lib/user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -9708,7 +9695,7 @@ msgstr "Mag-ulat ng bug"
 msgid "Save graph"
 msgstr "I-save ang graph"
 
-#: lib/html.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html.php
 msgid "Select All"
 msgstr "Piliin Lahat"
 
@@ -9720,7 +9707,7 @@ msgstr "Piliin ang Lahat ng Row"
 msgid "Shortcuts"
 msgstr "Mga Shortcut"
 
-#: lib/html.php lib/user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "Ipakita Lahat"
 
@@ -10460,12 +10447,12 @@ msgstr "Antas ng User"
 msgid "Using CSS"
 msgstr "Gumagamit ng CSS"
 
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 #, php-format
 msgid "[edit: %s]"
 msgstr "[i-edit: %s]"
 
-#: lib/html_reports.php lib/import.php lib/user_admin.php
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[bago]"
 
@@ -12666,616 +12653,9 @@ msgstr "Hindi nalikha ang Graph para sa %s dahil sa masamang data"
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "TANDAAN: Hindi naidagdag ang graph para sa Data Query na %s at index na %s dahil sa pagkabigo ng beripikasyon ng Data Source"
 
-#: lib/user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1 Buwan ang Nakalipas"
-
-#: lib/user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1 Linggo ang Nakalipas"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>Tandaan:</b> Ang System Graph Policy ay 'Device' na nangangahulugang dapat may access ang User sa Graph o Device upang magkaroon ng access sa Graph"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>Tandaan:</b> Ang System Graph Policy ay 'Graph Template' na nangangahulugang dapat may access ang User sa Graph o Graph Template upang magkaroon ng access sa Graph"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>Tandaan:</b> Ang System Graph Policy ay 'Maluwag' na nangangahulugang dapat may access ang User sa kahit isa sa Graph, Device, o Graph Template upang magkaroon ng access sa Graph"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>Tandaan:</b> Ang System Graph Policy ay 'Mahigpit' na nangangahulugang dapat may access ang User sa alinman sa Graph o sa Device at Graph Template upang magkaroon ng access sa Graph"
-
-#: lib/user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1 Buwan ang Nakalipas"
-
-#: lib/user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2 Buwan ang Nakalipas"
-
-#: lib/user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4 na Buwan ang Nakalipas"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "ALLOW"
-msgstr "PAYAGAN"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Granted"
-msgstr "Ibinigay ang Access"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Restricted"
-msgstr "Pinaghigpitan ang Access"
-
-#: lib/user_admin.php
-msgid "Assign Membership"
-msgstr "Magtalaga ng Pagiging Miyembro"
-
-#: lib/user_admin.php
-msgid "Basic"
-msgstr "Pangunahin"
-
-#: lib/user_admin.php
-msgid "Batch Copy"
-msgstr "Pangkatang Pagkopya"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Bottom Console"
-msgstr "Console sa Ibaba"
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "I-click ang 'Magpatuloy' upang kopyahin ang napiling User sa bagong User sa ibaba."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "I-click ang 'Magpatuloy' upang burahin ang napiling User."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "I-click ang 'Magpatuloy' upang i-disable ang napiling User."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "I-click ang 'Magpatuloy' upang i-enable ang napiling User."
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "I-click ang 'Magpatuloy' upang i-overwrite ang mga setting ng User gamit ang mga setting at pahintulot ng napiling template User.  Mananatili ang Buong Pangalan, Password, Realm at Enable status ng orihinal na user, at io-overwrite mula sa Template User ang lahat ng ibang field."
-
-#: lib/user_admin.php
-msgid "Copy User"
-msgstr "Kopyahin ang User"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "DENY"
-msgstr "TANGGIHAN"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Device Policy"
-msgstr "Default na Device Policy"
-
-#: lib/user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "Default na Device Policy para sa User na ito"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "Default na Graph Policy"
-
-#: lib/user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "Default na Graph Policy para sa User na ito"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "Default na Graph Template Policy"
-
-#: lib/user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "Default na Graph Template Policy para sa User na ito"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "Default na Tree Policy"
-
-#: lib/user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "Default na Tree Policy para sa User na ito"
-
-#: lib/user_admin.php
-msgid "Delete User(s)"
-msgstr "Burahin ang User"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Deny"
-msgstr "Tanggihan"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Perms"
-msgstr "Pahintulot sa Device"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Policy"
-msgstr "Patakaran sa Device"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "Mga Pahintulot sa Device %s"
-
-#: lib/user_admin.php
-msgid "Disable User(s)"
-msgstr "I-disable ang User"
-
-#: lib/user_admin.php
-msgid "Domain"
-msgstr "Dominyo"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Effective Policy"
-msgstr "Epektibong Policy"
-
-#: lib/user_admin.php
-msgid "Enable User(s)"
-msgstr "I-enable ang User"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "External Link Permissions"
-msgstr "Mga Pahintulot sa External Link"
-
-#: lib/user_admin.php
-msgid "Full Name:"
-msgstr "Buong Pangalan:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Grant Access"
-msgstr "Magbigay ng Access"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "Mga Pahintulot sa Graph %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Perms"
-msgstr "Pahintulot sa Graph"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Policy"
-msgstr "Patakaran sa Graph"
-
-#: lib/user_admin.php
-msgid "Group"
-msgstr "Grupo"
-
-#: lib/user_admin.php
-msgid "Group Membership"
-msgstr "Pagiging Miyembro ng Group"
-
-#: lib/user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "Pagiging Miyembro ng Group %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Groups"
-msgstr "Mga Group"
-
-#: lib/user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: lib/user_admin.php
-msgid "Last Login"
-msgstr "Huling Login"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "Mga Legacy na Pahintulot"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "Walang Nahanap na Katugmang Device"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "Walang Nahanap na Katugmang Graph Template"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "Walang Nahanap na Katugmang Graph"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "Walang Nahanap na Katugmang Tree"
-
-#: lib/user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "Walang Nahanap na Katugmang User Group"
-
-#: lib/user_admin.php
-msgid "No Users Found"
-msgstr "Walang Nahanap na User"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Non Member"
-msgstr "Hindi Miyembro"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "Ipakita Lamang ang mga Exception"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Permissions"
-msgstr "Mga Pahintulot"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "Mga Pahintulot sa Plugin"
-
-#: lib/user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "Mga Policy (Graph/Device/Template)"
-
-#: lib/user_admin.php
-msgid "Realm:"
-msgstr "Saklaw:"
-
-#: lib/user_admin.php
-msgid "Remove Membership"
-msgstr "Alisin ang Pagiging Miyembro"
-
-#: lib/user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "I-reset ang mga Setting ng User"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Revoke Access"
-msgstr "Bawiin ang Access"
-
-#: lib/user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "Magtakda ng bagong password upang ilipat ang account na ito sa Local realm."
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Name"
-msgstr "Pangalan ng Template"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "Pahintulot sa Template %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Perms"
-msgstr "Pahintulot sa Template"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Policy"
-msgstr "Patakaran sa Template"
-
-#: lib/user_admin.php
-msgid "Template User:"
-msgstr "Gumagamit ng Template:"
-
-#: lib/user_admin.php
-msgid "Template Username:"
-msgstr "Template na Username:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Console"
-msgstr "Console sa Itaas"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Tab"
-msgstr "Tab sa Itaas"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Total Graphs"
-msgstr "Kabuuang mga Graph"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Name"
-msgstr "Pangalan ng Tree"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "Pahintulot sa Tree %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Perms"
-msgstr "Pahintulot sa Tree"
-
-#: lib/user_admin.php
-msgid "Unavailable"
-msgstr "Hindi Available"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Update"
-msgstr "I-update"
-
-#: lib/user_admin.php
-msgid "User ID"
-msgstr "ID ng Gumagamit"
-
-#: lib/user_admin.php
-msgid "User Management"
-msgstr "Pamamahala ng User"
-
-#: lib/user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "Pamamahala ng User %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Permissions"
-msgstr "Mga Pahintulot ng User"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Settings"
-msgstr "Mga User Setting"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "Mga Setting ng User %s"
-
-#: lib/user_admin.php
-msgid "User not found."
-msgstr "Hindi nahanap ang user."
-
-#: lib/user_admin.php
-msgid "User(s) to update:"
-msgstr "User na ia-update:"
-
-#: lib/user_admin.php
-msgid "Username:"
-msgstr "Pangalan ng Gumagamit:"
-
-#: lib/user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "Hindi mo maaaring burahin ang kasalukuyang login account"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "Hindi mo maaaring i-disable ang kasalukuyang login account"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "Hindi mo maaaring i-disable ang pangunahing administrator account"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "Hindi mo maaaring i-overwrite ang kasalukuyang login account"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "Hindi mo maaaring i-overwrite ang pangunahing administrator account"
-
-#: lib/user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "Isang mas naglalarawang pangalan para sa group na ito, na maaaring maglaman ng mga espasyo o espesyal na character."
-
-#: lib/user_group_admin.php
-msgid "Add to Group"
-msgstr "Idagdag sa Group"
-
-#: lib/user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "Payagan ang mga User ng Group na ito na panatilihin ang custom na Setting ng User"
-
-#: lib/user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "I-clear"
-
-#: lib/user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "I-clear"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "I-click ang 'Magpatuloy' upang Kopyahin ang sumusunod na User Group sa bagong User Group."
-msgstr[1] "I-click ang 'Magpatuloy' upang Kopyahin ang mga sumusunod na User Group sa mga bagong User Group."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "I-click ang 'Magpatuloy' upang burahin ang sumusunod na User Group"
-msgstr[1] "I-click ang 'Magpatuloy' upang burahin ang mga sumusunod na User Group"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "I-click ang 'Magpatuloy' upang i-disable ang sumusunod na User Group."
-msgstr[1] "I-click ang 'Magpatuloy' upang i-disable ang mga sumusunod na User Group."
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "I-click ang 'Magpatuloy' upang i-enable ang sumusunod na User Group."
-msgstr[1] "I-click ang 'Magpatuloy' upang i-enable ang mga sumusunod na User Group."
-
-#: lib/user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "Kopyahin ang User Group"
-msgstr[1] "Kopyahin ang mga User Group"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "Default na Graph Policy para sa User Group na ito"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "Default na Graph Template Policy para sa User Group na ito"
-
-#: lib/user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "Default na Tree Policy para sa User Group na ito"
-
-#: lib/user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "Ipaubaya sa Setting ng User"
-
-#: lib/user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "Burahin ang User Group"
-msgstr[1] "Burahin ang mga User Group"
-
-#: lib/user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "I-disable ang User Group"
-msgstr[1] "I-disable ang mga User Group"
-
-#: lib/user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "I-enable ang User Group"
-msgstr[1] "I-enable ang mga User Group"
-
-#: lib/user_group_admin.php
-msgid "General Group Options"
-msgstr "Mga Pangkalahatang Opsyon ng Group"
-
-#: lib/user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Pumunta"
-
-#: lib/user_group_admin.php
-msgid "Graph List Rights"
-msgstr "Karapatan sa Graph List"
-
-#: lib/user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "Karapatan sa Graph Preview"
-
-#: lib/user_group_admin.php
-msgid "Group Description"
-msgstr "Paglalarawan ng Group"
-
-#: lib/user_group_admin.php
-msgid "Group Member"
-msgstr "Miyembro ng Group"
-
-#: lib/user_group_admin.php
-msgid "Group Name"
-msgstr "Pangalan ng Group"
-
-#: lib/user_group_admin.php
-msgid "Group Prefix:"
-msgstr "Unlapi ng Grupo:"
-
-#: lib/user_group_admin.php
-msgid "Login Name"
-msgstr "Pangalan sa Pag-login"
-
-#: lib/user_group_admin.php
-msgid "Members"
-msgstr "Mga Miyembro"
-
-#: lib/user_group_admin.php
-msgid "Membership"
-msgstr "Pagiging Miyembro"
-
-#: lib/user_group_admin.php
-msgid "New Group"
-msgstr "Bagong Group"
-
-#: lib/user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "Walang Nahanap na Katugmang Miyembro ng Group"
-
-#: lib/user_group_admin.php
-msgid "No User Groups Found"
-msgstr "Walang Nahanap na User Group"
-
-#: lib/user_group_admin.php
-msgid "Remove from Group"
-msgstr "Alisin sa Group"
-
-#: lib/user_group_admin.php
-msgid "Restrict Access"
-msgstr "Higpitan ang Access"
-
-#: lib/user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "Itakda dito ang anumang opsyong tiyak sa user account."
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "Dapat bang magkaroon ng access sa Graph List ang mga User ng Group na ito?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "Dapat bang magkaroon ng access sa Graph Preview ang mga User ng Group na ito?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "Dapat bang magkaroon ng access sa Tree ang mga User ng Group na ito?"
-
-#: lib/user_group_admin.php
-msgid "Show Members"
-msgstr "Ipakita ang mga Miyembro"
-
-#: lib/user_group_admin.php
-msgid "Show the Console"
-msgstr "Ipakita ang Console"
-
-#: lib/user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "Ipakita ang Pahinang pinuntahan ng user sa kanilang browser"
-
-#: lib/user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "Ipakita ang default na Graph Screen"
-
-#: lib/user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "Ang Group Prefix ay maaari lamang maglaman ng mga letra, numero, espasyo at ang mga character na . _ \\ @ -"
-
 #: lib/user_group_admin.php
 msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
 msgstr "Hindi dapat lumampas sa 20 character ang kinopyang Pangalan ng Group, kasama ang numerong suffix."
-
-#: lib/user_group_admin.php
-msgid "The name of this Group."
-msgstr "Ang pangalan ng Group na ito."
-
-#: lib/user_group_admin.php
-msgid "Tree Rights"
-msgstr "Karapatan sa Tree"
-
-#: lib/user_group_admin.php
-msgid "User Group Management"
-msgstr "Pamamahala ng User Group"
-
-#: lib/user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "Pamamahala ng User Group [i-edit: %s]"
-
-#: lib/user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "Pamamahala ng User Group [bago]"
-
-#: lib/user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "Ang gagawin kapag nag-login ang isang User mula sa User Group na ito."
 
 #: lib/utility.php
 #, php-format

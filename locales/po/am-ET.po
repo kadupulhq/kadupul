@@ -84,11 +84,11 @@ msgstr "የተቀላቀሉ አቢይ እና ንዑስ ፊደላትን ማካተ�
 msgid "New password"
 msgstr "አዲስ የይለፍ ቃል"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Too Short"
 msgstr "የይለፍ ቃል በጣም አጭር ነው"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Password Validation Passes"
 msgstr "የይለፍ ቃል ማረጋገጫ አልፏል"
 
@@ -96,11 +96,11 @@ msgstr "የይለፍ ቃል ማረጋገጫ አልፏል"
 msgid "Password requirements include:"
 msgstr "የይለፍ ቃል መስፈርቶች የሚከተሉትን ያካትታሉ:"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords Match"
 msgstr "የይለፍ ቃሎች ይዛመዳሉ"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "Passwords do Not Match"
 msgstr "የይለፍ ቃሎች አይዛመዱም"
 
@@ -137,7 +137,7 @@ msgstr "የተጠቃሚ ስም"
 msgid "Version %s | %s"
 msgstr "ስሪት %s | %s"
 
-#: auth_changepassword.php lib/user_admin.php
+#: auth_changepassword.php
 msgid "You cannot use a previously entered password!"
 msgstr "ቀደም ብለው ያስገቡትን የይለፍ ቃል መጠቀም አይችሉም!"
 
@@ -188,7 +188,7 @@ msgstr "ገብቼ እንድቆይ አድርገኝ"
 msgid "LDAP"
 msgstr "LDAP"
 
-#: auth_login.php include/global_settings.php lib/auth.php lib/user_admin.php
+#: auth_login.php include/global_settings.php lib/auth.php
 msgid "Local"
 msgstr "አካባቢያዊ"
 
@@ -204,7 +204,7 @@ msgstr "ወደ Kadupul ግባ"
 msgid "Password"
 msgstr "የይለፍ ቃል"
 
-#: auth_login.php lib/user_admin.php lib/user_group_admin.php
+#: auth_login.php
 msgid "Realm"
 msgstr "Realm"
 
@@ -225,24 +225,12 @@ msgid "You do not have access to any area of Kadupul.  Contact your administrato
 msgstr "የማንኛውም የKadupul አካባቢ መዳረሻ የለዎትም። አስተዳዳሪዎን ያግኙ።"
 
 #: bin/legacy-account-profile.php include/global_settings.php lib/html.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "General"
 msgstr "አጠቃላይ"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "List View"
 msgstr "የዝርዝር እይታ"
-
-#: bin/legacy-account-profile.php bin/legacy-data-source-editor.php
-#: bin/legacy-data-template-editor.php bin/legacy-graph-create.php
-#: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-msgid "None"
-msgstr "ምንም"
 
 #: bin/legacy-account-profile.php include/global_arrays.php lib/html.php
 msgid "Preview View"
@@ -304,6 +292,15 @@ msgstr "ውጫዊ"
 msgid "Leave dependent Graphs untouched."
 msgstr ""
 
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: bin/legacy-graph-create.php bin/legacy-graph-editor.php
+#: bin/legacy-graph-template-editor.php bin/worker-identity.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php
+msgid "None"
+msgstr "ምንም"
+
 #: bin/legacy-data-source-editor.php include/global_form.php
 #: lib/html_utility.php
 msgid "Not Selected"
@@ -314,7 +311,7 @@ msgid "Added manually through device automation interface."
 msgstr "በመሣሪያ አውቶሜሽን በይነገጽ በኩል በእጅ የታከለ።"
 
 #: bin/legacy-graph-create.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 msgid "All"
 msgstr "ሁሉም"
 
@@ -326,8 +323,7 @@ msgstr "የውሂብ ምንጭ ስም"
 msgid "Graph Template Based"
 msgstr "በግራፍ አብነት ላይ የተመሠረተ"
 
-#: bin/legacy-graph-create.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: bin/legacy-graph-create.php lib/api_automation.php
 msgid "Graph Title"
 msgstr "የግራፍ ርዕስ"
 
@@ -362,7 +358,6 @@ msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "ማንኛውም"
 
@@ -409,26 +404,6 @@ msgstr "በአብነት ያልተሠራ"
 #: bin/legacy-graph-editor.php
 msgid "[Root]"
 msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Granted"
-msgstr "ተሰጥቷል"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/user_admin.php
-msgid "Member"
-msgstr "አባል"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Non-Member"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-msgid "Other Realms"
-msgstr ""
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php lib/auth.php
-msgid "Restricted"
-msgstr "የተገደበ"
 
 #: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
@@ -589,6 +564,57 @@ msgstr "በKadupul ውስጥ ብዙ የውሂብ ሰብሳቢዎችን ሲያን
 #: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "የውሂብ ምንጮችን ከKadupul ሲሰርዙ፣ ተጓዳኝ RRDfiles በራስ-ሰር አይወገዱም። እነዚህን የቆዩ ፋይሎች ማስወገድን ለማመቻቸት ይህን መገልገያ ይጠቀሙ።"
+
+#: bin/worker-identity.php
+msgid "Bottom Console"
+msgstr "የታችኛው ኮንሶል"
+
+#: bin/worker-identity.php include/global_arrays.php lib/functions.php
+#: lib/html.php
+msgid "Console"
+msgstr "ኮንሶል"
+
+#: bin/worker-identity.php
+msgid "External Link Permissions"
+msgstr "የውጫዊ አገናኝ ፈቃዶች"
+
+#: bin/worker-identity.php include/global_arrays.php
+msgid "External Links"
+msgstr "ውጫዊ አገናኞች"
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Granted"
+msgstr "ተሰጥቷል"
+
+#: bin/worker-identity.php
+msgid "Member"
+msgstr "አባል"
+
+#: bin/worker-identity.php
+msgid "Non-Member"
+msgstr ""
+
+#: bin/worker-identity.php
+msgid "Other Realms"
+msgstr ""
+
+#: bin/worker-identity.php lib/auth.php
+msgid "Restricted"
+msgstr "የተገደበ"
+
+#: bin/worker-identity.php
+msgid "Top Console"
+msgstr "ከፍተኛ ኮንሶል"
+
+#: bin/worker-identity.php
+msgid "Top Tab"
+msgstr "የላይኛው ትር"
+
+#: bin/worker-identity.php lib/api_automation.php lib/auth.php
+#: lib/automation_rule_preview.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+msgid "Unknown"
+msgstr "ያልታወቀ"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1028,25 +1054,22 @@ msgid "All Graphs & Templates"
 msgstr "ሁሉም ግራፎች እና አብነቶች"
 
 #: graph_view.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_reports.php
 msgid "Cancel"
 msgstr "ይቅር"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Clear"
 msgstr "አጽዳ"
 
-#: graph_view.php lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php lib/html_tree.php
 msgid "Clear Filters"
 msgstr "ማጣሪያዎችን አጽዳ"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_reports.php
 msgid "Default"
 msgstr "ነባሪ"
 
@@ -1057,7 +1080,7 @@ msgstr "መሣሪያ"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php
+#: lib/html_tree.php
 msgid "Go"
 msgstr "ሂድ"
 
@@ -1074,8 +1097,7 @@ msgid "Graph Preview Filters"
 msgstr "የግራፍ ቅድመ እይታ ማጣሪያዎች"
 
 #: graph_view.php include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html_graph.php lib/html_tree.php
 msgid "Graphs"
 msgstr "ግራፎች"
 
@@ -1097,8 +1119,7 @@ msgstr "የሪፖርት ስም"
 
 #: graph_view.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php lib/user_admin.php lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php
 msgid "Search"
 msgstr "ፈልግ"
 
@@ -1106,9 +1127,7 @@ msgstr "ፈልግ"
 msgid "Select the Report to add the selected Graphs to."
 msgstr "የተመረጡት ግራፎች የሚታከሉበትን ሪፖርት ይምረጡ።"
 
-#: graph_view.php lib/html_graph.php lib/user_admin.php
-#: lib/user_group_admin.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graph_view.php lib/html_graph.php
 msgid "Set/Refresh Filters"
 msgstr "ማጣሪያዎችን አዘጋጅ/አድስ"
 
@@ -1122,7 +1141,6 @@ msgstr "የምንጭ ዓይነት"
 
 #: graph_view.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "አብነት"
 
@@ -1563,7 +1581,7 @@ msgstr "ሁሉም ተመሳሳይ የውሂብ ምንጮች (ድግግሞሾች�
 msgid "All User Settings have been returned to their default values."
 msgstr "ሁሉም የተጠቃሚ ቅንብሮች ወደ ነባሪ እሴቶቻቸው ተመልሰዋል።"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Allow"
 msgstr "ፍቀድ"
 
@@ -1712,11 +1730,6 @@ msgstr "ቀለሞች"
 #: include/global_arrays.php lib/plugins.php
 msgid "Configuration"
 msgstr "ውቅር"
-
-#: include/global_arrays.php lib/functions.php lib/html.php lib/user_admin.php
-#: lib/user_group_admin.php
-msgid "Console"
-msgstr "ኮንሶል"
 
 #: include/global_arrays.php
 msgid "Console Access"
@@ -1919,8 +1932,7 @@ msgstr "የውሂብ ምንጭ የለም።"
 msgid "Data Source, Graph"
 msgstr "የውሂብ ምንጭ፣ ግራፍ"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Data Sources"
 msgstr "የውሂብ ምንጮች"
 
@@ -1974,8 +1986,7 @@ msgid "December"
 msgstr "ታኅሣሥ"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/html.php lib/html_form.php lib/html_reports.php
 msgid "Delete"
 msgstr "ሰርዝ"
 
@@ -2003,18 +2014,17 @@ msgstr "የመሣሪያ አብነት ተዘምኗል። ይህንን የመሣ�
 msgid "Device Templates"
 msgstr "የመሣሪያ አብነቶች"
 
-#: include/global_arrays.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Devices"
 msgstr "መሣሪያዎች"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Disable"
 msgstr "አቦዝን"
 
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
 #: lib/automation_rule_preview.php lib/html.php lib/html_reports.php
-#: lib/html_utility.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html_utility.php
 msgid "Disabled"
 msgstr "የቦዘነ"
 
@@ -2042,14 +2052,12 @@ msgstr "ደች"
 msgid "East"
 msgstr "ምስራቅ"
 
-#: include/global_arrays.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Enable"
 msgstr "አንቃ"
 
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Enabled"
 msgstr "የነቃ"
 
@@ -2125,10 +2133,6 @@ msgstr "አብነቶችን ወደ ውጭ ላክ"
 #: include/global_arrays.php
 msgid "External Link"
 msgstr "ውጫዊ አገናኝ"
-
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
-msgid "External Links"
-msgstr "ውጫዊ አገናኞች"
 
 #: include/global_arrays.php
 msgid "Facilities Related"
@@ -2240,8 +2244,7 @@ msgstr "የግራፍ አብነት የተሰረዘ GPrint ቅድመ-ቅጥያን 
 msgid "Graph Template not found during Export.  Please run database repair script to identify."
 msgstr "በመላክ ጊዜ የግራፍ አብነት አልተገኘም። እባክዎ ለመለየት የውሂብ ጎታ መጠገኛ ስክሪፕት ያሂዱ።"
 
-#: include/global_arrays.php lib/html_tree.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/html_tree.php
 msgid "Graph Templates"
 msgstr "የግራፍ አብነቶች"
 
@@ -2669,7 +2672,6 @@ msgid "Networks"
 msgstr "አውታረ መረቦች"
 
 #: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: lib/user_admin.php
 msgid "Never"
 msgstr "በፍጹም"
 
@@ -3147,8 +3149,7 @@ msgstr "ከቴሌኮም ጋር የተያያዘ"
 msgid "Template Editor"
 msgstr "የአብነት አርታኢ"
 
-#: include/global_arrays.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_arrays.php lib/installer.php
 msgid "Templates"
 msgstr "አብነቶች"
 
@@ -3233,7 +3234,7 @@ msgstr "የዛፍ ደንብ ንጥሎች"
 msgid "Tree Rules"
 msgstr "የዛፍ ደንቦች"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Trees"
 msgstr "ዛፎች"
 
@@ -3370,7 +3371,7 @@ msgstr "የተጠቃሚ ስሙ ቀድሞውኑ በጥቅም ላይ ነው።"
 msgid "Username change not permitted for designated template or guest user."
 msgstr "ለተሰየመ አብነት ወይም እንግዳ ተጠቃሚ የተጠቃሚ ስም ለውጥ አይፈቀድም።"
 
-#: include/global_arrays.php lib/user_admin.php lib/user_group_admin.php
+#: include/global_arrays.php
 msgid "Users"
 msgstr "ተጠቃሚዎች"
 
@@ -4011,7 +4012,6 @@ msgid "Default Timespan"
 msgstr "ነባሪ የጊዜ ገደብ"
 
 #: include/global_form.php lib/api_automation.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Description"
 msgstr "መግለጫ"
 
@@ -4019,7 +4019,7 @@ msgstr "መግለጫ"
 msgid "Determines if the user account is locked."
 msgstr "የተጠቃሚ መለያው የተቆለፈ መሆኑን ይወስናል።"
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Determines if user is able to log in."
 msgstr "ተጠቃሚው መግባት የሚችል መሆኑን ይወስናል።"
 
@@ -4145,8 +4145,7 @@ msgstr "ከዚህ ንጥል በኋላ መግለጫውን ወደ ቀጣዩ መስ
 msgid "Friendly Name"
 msgstr "ተስማሚ ስም"
 
-#: include/global_form.php include/global_settings.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php include/global_settings.php
 msgid "Full Name"
 msgstr "ሙሉ ስም"
 
@@ -4226,8 +4225,7 @@ msgstr "ቁመት (--height)"
 msgid "Hex Value"
 msgstr "የሄክስ እሴት"
 
-#: include/global_form.php lib/api_automation.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: include/global_form.php lib/api_automation.php
 msgid "Hostname"
 msgstr "የአስተናጋጅ ስም"
 
@@ -4372,7 +4370,7 @@ msgstr "ሎጋሪዝሚክ ልኬት (--logarithmic)"
 msgid "Logical operation to combine rules."
 msgstr "ደንቦችን ለማጣመር የሎጂክ ክንውን።"
 
-#: include/global_form.php lib/user_group_admin.php
+#: include/global_form.php
 msgid "Login Options"
 msgstr "የመግቢያ አማራጮች"
 
@@ -4408,7 +4406,7 @@ msgstr "ብዙ አጋጣሚዎች"
 msgid "Must Change Password at Next Login"
 msgstr "በሚቀጥለው መግቢያ ላይ የይለፍ ቃል መቀየር አለበት"
 
-#: include/global_form.php lib/installer.php lib/user_admin.php lib/vdef.php
+#: include/global_form.php lib/installer.php lib/vdef.php
 msgid "Name"
 msgstr "ስም"
 
@@ -5037,7 +5035,7 @@ msgstr "ተጠቃሚው የቅድመ-እይታ መብቶች አሉት"
 msgid "User Has Rights to Tree View"
 msgstr "ተጠቃሚው የዛፍ እይታ መብቶች አሉት"
 
-#: include/global_form.php lib/user_admin.php
+#: include/global_form.php
 msgid "User Name"
 msgstr "የተጠቃሚ ስም"
 
@@ -6503,7 +6501,7 @@ msgid "New Window"
 msgstr "አዲስ መስኮት"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/user_admin.php lib/user_group_admin.php
+#: lib/automation_rule_preview.php
 msgid "No"
 msgstr "አይ"
 
@@ -7949,8 +7947,7 @@ msgid "Word Wrap"
 msgstr "የቃላት መጠቅለያ"
 
 #: include/global_settings.php lib/api_automation.php
-#: lib/automation_rule_preview.php lib/installer.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/automation_rule_preview.php lib/installer.php
 msgid "Yes"
 msgstr "አዎ"
 
@@ -8099,7 +8096,7 @@ msgstr "የግራፍ ማዛመጃ ደንብ"
 msgid "Graph Template Name"
 msgstr "የግራፍ አብነት ስም"
 
-#: lib/api_automation.php lib/user_admin.php lib/user_group_admin.php
+#: lib/api_automation.php
 msgid "ID"
 msgstr "ID"
 
@@ -8208,7 +8205,6 @@ msgid "Search Pattern"
 msgstr "የፍለጋ ንድፍ"
 
 #: lib/api_automation.php lib/html_reports.php lib/installer.php
-#: lib/user_admin.php lib/user_group_admin.php
 msgid "Status"
 msgstr "ሁኔታ"
 
@@ -8219,13 +8215,6 @@ msgstr "ከዚህ ደንብ ጋር የሚዛመዱ ነገሮች የሉም።"
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
 msgid "Type"
 msgstr "ዓይነት"
-
-#: bin/legacy-user-admin.php bin/legacy-user-group-admin.php
-#: lib/api_automation.php lib/auth.php lib/automation_rule_preview.php
-#: lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php
-#: lib/rrd.php lib/spikekill.php
-msgid "Unknown"
-msgstr "ያልታወቀ"
 
 #: lib/api_automation.php lib/html_utility.php
 msgid "Up"
@@ -8478,8 +8467,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "የመዝገብ ፋይሉን ለማጽዳት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።<br><br><br>ማስታወሻ: መመዝገብ ወደ ሁለቱም Kadupul እና Syslog ከተዋቀረ፣ የመዝገብ መረጃው በ Syslog ውስጥ ይቆያል።"
 
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php lib/user_admin.php
-#: lib/user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
 msgid "Continue"
 msgstr "ቀጥል"
 
@@ -9079,7 +9067,7 @@ msgstr "ታልፏል"
 msgid "Checking Configuration...<br>"
 msgstr "ውቅር በመፈተሽ ላይ...<br>"
 
-#: lib/functions.php lib/user_admin.php lib/user_group_admin.php
+#: lib/functions.php
 msgid "Copy"
 msgstr "ቅዳ"
 
@@ -9165,7 +9153,6 @@ msgid "Method: SMTP"
 msgstr "ዘዴ: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: lib/user_admin.php
 msgid "N/A"
 msgstr "የማይገኝ"
 
@@ -9708,7 +9695,7 @@ msgstr "ስህተት ሪፖርት አድርግ"
 msgid "Save graph"
 msgstr "ግራፍ አስቀምጥ"
 
-#: lib/html.php lib/user_admin.php lib/user_group_admin.php
+#: lib/html.php
 msgid "Select All"
 msgstr "ሁሉንም ምረጥ"
 
@@ -9720,7 +9707,7 @@ msgstr "ሁሉንም ረድፎች ምረጥ"
 msgid "Shortcuts"
 msgstr "አቋራጮች"
 
-#: lib/html.php lib/user_admin.php
+#: lib/html.php
 msgid "Show All"
 msgstr "ሁሉንም አሳይ"
 
@@ -10460,12 +10447,12 @@ msgstr "የተጠቃሚ ደረጃ"
 msgid "Using CSS"
 msgstr "CSS መጠቀም"
 
-#: lib/html_reports.php lib/user_admin.php
+#: lib/html_reports.php
 #, php-format
 msgid "[edit: %s]"
 msgstr "[አርትዕ: %s]"
 
-#: lib/html_reports.php lib/import.php lib/user_admin.php
+#: lib/html_reports.php lib/import.php
 msgid "[new]"
 msgstr "[አዲስ]"
 
@@ -12666,616 +12653,9 @@ msgstr "በተበላሸ ውሂብ ምክንያት ለ%s ግራፍ አልተፈ�
 msgid "NOTE: Graph not added for Data Query %s and index %s due to Data Source verification failure"
 msgstr "ማስታወሻ: በውሂብ ምንጭ ማረጋገጫ ውድቀት ምክንያት ለውሂብ መጠይቅ %s እና ማውጫ %s ግራፍ አልታከለም"
 
-#: lib/user_admin.php
-msgid "< 1 Month Ago"
-msgstr "< 1 ወር በፊት"
-
-#: lib/user_admin.php
-msgid "< 1 Week Ago"
-msgstr "< 1 ሳምንት በፊት"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Device' meaning the User must have access to the Graph or Device to gain access to the Graph"
-msgstr "<b>ማስታወሻ:</b> የስርዓት ግራፍ ፖሊሲ 'Device' ነው፤ ይህም ማለት ተጠቃሚው ግራፉን ለማግኘት የግራፉ ወይም የመሣሪያው መዳረሻ ሊኖረው ይገባል"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Graph Template' meaning the User must have access to the Graph or Graph Template to gain access to the Graph"
-msgstr "<b>ማስታወሻ:</b> የስርዓት ግራፍ ፖሊሲ 'Graph Template' ነው፤ ይህም ማለት ተጠቃሚው ግራፉን ለማግኘት የግራፉ ወይም የግራፍ አብነቱ መዳረሻ ሊኖረው ይገባል"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Permissive' meaning the User must have access to at least one of Graph, Device, or Graph Template to gain access to the Graph"
-msgstr "<b>ማስታወሻ:</b> የስርዓት ግራፍ ፖሊሲ 'Permissive' ነው፤ ይህም ማለት ተጠቃሚው ግራፉን ለማግኘት ቢያንስ ከግራፍ፣ ከመሣሪያ ወይም ከግራፍ አብነት አንዱን መዳረሻ ሊኖረው ይገባል"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "<b>Note:</b> System Graph Policy is 'Restrictive' meaning the User must have access to either the Graph or the Device and Graph Template to gain access to the Graph"
-msgstr "<b>ማስታወሻ:</b> የስርዓት ግራፍ ፖሊሲ 'Restrictive' ነው፤ ይህም ማለት ተጠቃሚው ግራፉን ለማግኘት የግራፉ ወይም የመሣሪያው እና የግራፍ አብነቱ መዳረሻ ሊኖረው ይገባል"
-
-#: lib/user_admin.php
-msgid "> 1 Month Ago"
-msgstr "> 1 ወር በፊት"
-
-#: lib/user_admin.php
-msgid "> 2 Months Ago"
-msgstr "> 2 ወራት በፊት"
-
-#: lib/user_admin.php
-msgid "> 4 Months Ago"
-msgstr "> 4 ወራት በፊት"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "ALLOW"
-msgstr "ፍቀድ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Granted"
-msgstr "መዳረሻ ተፈቅዷል"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Access Restricted"
-msgstr "መዳረሻ የተገደበ"
-
-#: lib/user_admin.php
-msgid "Assign Membership"
-msgstr "አባልነት መድብ"
-
-#: lib/user_admin.php
-msgid "Basic"
-msgstr "መሰረታዊ"
-
-#: lib/user_admin.php
-msgid "Batch Copy"
-msgstr "በቡድን ቅጂ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Bottom Console"
-msgstr "የታችኛው ኮንሶል"
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to copy the selected User to a new User below."
-msgstr "የተመረጠውን ተጠቃሚ ከታች ወዳለ አዲስ ተጠቃሚ ለመቅዳት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to delete the selected User(s)."
-msgstr "የተመረጡትን ተጠቃሚ(ዎች) ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to disable the selected User(s)."
-msgstr "የተመረጡትን ተጠቃሚ(ዎች) ለማቦዘን 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to enable the selected User(s)."
-msgstr "የተመረጡትን ተጠቃሚ(ዎች) ለማንቃት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: lib/user_admin.php
-msgid "Click 'Continue' to overwrite the User(s) settings with the selected template User settings and permissions.  The original user's Full Name, Password, Realm and Enable status will be retained, all other fields will be overwritten from Template User."
-msgstr "የተጠቃሚ(ዎች) ቅንብሮችን በተመረጠው አብነት የተጠቃሚ ቅንብሮች እና ፈቃዶች ለመተካት 'ቀጥል' የሚለውን ጠቅ ያድርጉ። የመጀመሪያዎቹ ተጠቃሚዎች ሙሉ ስም፣ የይለፍ ቃል፣ ግዛት እና የነቃ ሁኔታ ይቀመጣሉ፣ ሌሎች ሁሉም መስኮች ከአብነት ተጠቃሚው ይተካሉ።"
-
-#: lib/user_admin.php
-msgid "Copy User"
-msgstr "ተጠቃሚ ቅዳ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "DENY"
-msgstr "ከልክል"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Device Policy"
-msgstr "ነባሪ የመሣሪያ ፖሊሲ"
-
-#: lib/user_admin.php
-msgid "Default Device Policy for this User"
-msgstr "ለዚህ ተጠቃሚ ነባሪ የመሣሪያ ፖሊሲ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Policy"
-msgstr "ነባሪ የግራፍ ፖሊሲ"
-
-#: lib/user_admin.php
-msgid "Default Graph Policy for this User"
-msgstr "ለዚህ ተጠቃሚ ነባሪ የግራፍ ፖሊሲ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Graph Template Policy"
-msgstr "ነባሪ የግራፍ አብነት ፖሊሲ"
-
-#: lib/user_admin.php
-msgid "Default Graph Template Policy for this User"
-msgstr "ለዚህ ተጠቃሚ ነባሪ የግራፍ አብነት ፖሊሲ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Default Tree Policy"
-msgstr "ነባሪ የዛፍ ፖሊሲ"
-
-#: lib/user_admin.php
-msgid "Default Tree Policy for this User"
-msgstr "ለዚህ ተጠቃሚ ነባሪ የዛፍ ፖሊሲ"
-
-#: lib/user_admin.php
-msgid "Delete User(s)"
-msgstr "ተጠቃሚ(ዎች) ሰርዝ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Deny"
-msgstr "ከልክል"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Perms"
-msgstr "የመሣሪያ ፈቃዶች"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Device Policy"
-msgstr "የመሣሪያ ፖሊሲ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Devices Permission %s"
-msgstr "የመሣሪያዎች ፈቃድ %s"
-
-#: lib/user_admin.php
-msgid "Disable User(s)"
-msgstr "ተጠቃሚ(ዎች) አቦዝን"
-
-#: lib/user_admin.php
-msgid "Domain"
-msgstr "ጎራ (Domain)"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Effective Policy"
-msgstr "ውጤታማ ፖሊሲ"
-
-#: lib/user_admin.php
-msgid "Enable User(s)"
-msgstr "ተጠቃሚ(ዎች) አንቃ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "External Link Permissions"
-msgstr "የውጫዊ አገናኝ ፈቃዶች"
-
-#: lib/user_admin.php
-msgid "Full Name:"
-msgstr "ሙሉ ስም:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Grant Access"
-msgstr "መዳረሻ ስጥ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Graph Permissions %s"
-msgstr "የግራፍ ፈቃዶች %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Perms"
-msgstr "የግራፍ ፈቃዶች"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Graph Policy"
-msgstr "የግራፍ መመሪያ"
-
-#: lib/user_admin.php
-msgid "Group"
-msgstr "ቡድን"
-
-#: lib/user_admin.php
-msgid "Group Membership"
-msgstr "የቡድን አባልነት"
-
-#: lib/user_admin.php
-#, php-format
-msgid "Group Membership %s"
-msgstr "የቡድን አባልነት %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Groups"
-msgstr "ቡድኖች"
-
-#: lib/user_admin.php
-msgid "LDAP/AD"
-msgstr "LDAP/AD"
-
-#: lib/user_admin.php
-msgid "Last Login"
-msgstr "የመጨረሻ መግቢያ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Legacy Permissions"
-msgstr "የቆዩ ፈቃዶች"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Devices Found"
-msgstr "ምንም የሚዛመዱ መሣሪያዎች አልተገኙም"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graph Templates Found"
-msgstr "ምንም የሚዛመዱ የግራፍ አብነቶች አልተገኙም"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Graphs Found"
-msgstr "ምንም የሚዛመዱ ግራፎች አልተገኙም"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "No Matching Trees Found"
-msgstr "ምንም የሚዛመዱ ዛፎች አልተገኙም"
-
-#: lib/user_admin.php
-msgid "No Matching User Groups Found"
-msgstr "ምንም የሚዛመዱ የተጠቃሚ ቡድኖች አልተገኙም"
-
-#: lib/user_admin.php
-msgid "No Users Found"
-msgstr "ምንም ተጠቃሚዎች አልተገኙም"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Non Member"
-msgstr "አባል ያልሆነ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Only Show Exceptions"
-msgstr "ልዩ ሁኔታዎችን ብቻ አሳይ"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Permissions"
-msgstr "ፈቃዶች"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Plugin Permissions"
-msgstr "የተሰኪ ፈቃዶች"
-
-#: lib/user_admin.php
-msgid "Policies (Graph/Device/Template)"
-msgstr "መመሪያዎች (ግራፍ/መሣሪያ/አብነት)"
-
-#: lib/user_admin.php
-msgid "Realm:"
-msgstr "Realm:"
-
-#: lib/user_admin.php
-msgid "Remove Membership"
-msgstr "አባልነትን አስወግድ"
-
-#: lib/user_admin.php
-msgid "Reset User(s) Settings"
-msgstr "የተጠቃሚ(ዎች) ቅንብሮችን ዳግም አስጀምር"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Revoke Access"
-msgstr "መዳረሻ ሰርዝ"
-
-#: lib/user_admin.php
-msgid "Set a new password to move this account to the Local realm."
-msgstr "ይህን መለያ ወደ አካባቢያዊ ግዛት ለማዛወር አዲስ የይለፍ ቃል ያዘጋጁ።"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Name"
-msgstr "የአብነት ስም"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Template Permission %s"
-msgstr "የአብነት ፈቃድ %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Perms"
-msgstr "የአብነት ፈቃዶች"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Template Policy"
-msgstr "የአብነት መመሪያ"
-
-#: lib/user_admin.php
-msgid "Template User:"
-msgstr "የአብነት ተጠቃሚ:"
-
-#: lib/user_admin.php
-msgid "Template Username:"
-msgstr "የአብነት የተጠቃሚ ስም:"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Console"
-msgstr "ከፍተኛ ኮንሶል"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Top Tab"
-msgstr "የላይኛው ትር"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Total Graphs"
-msgstr "ጠቅላላ ግራፎች"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Name"
-msgstr "የዛፍ ስም"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "Tree Permission %s"
-msgstr "የዛፍ ፈቃድ %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Tree Perms"
-msgstr "የዛፍ ፈቃዶች"
-
-#: lib/user_admin.php
-msgid "Unavailable"
-msgstr "አይገኝም"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "Update"
-msgstr "አዘምን"
-
-#: lib/user_admin.php
-msgid "User ID"
-msgstr "የተጠቃሚ መለያ"
-
-#: lib/user_admin.php
-msgid "User Management"
-msgstr "የተጠቃሚ አስተዳደር"
-
-#: lib/user_admin.php
-#, php-format
-msgid "User Management %s"
-msgstr "የተጠቃሚ አስተዳደር %s"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Permissions"
-msgstr "የተጠቃሚ ፈቃዶች"
-
-#: lib/user_admin.php lib/user_group_admin.php
-msgid "User Settings"
-msgstr "የተጠቃሚ ቅንብሮች"
-
-#: lib/user_admin.php lib/user_group_admin.php
-#, php-format
-msgid "User Settings %s"
-msgstr "የተጠቃሚ ቅንብሮች %s"
-
-#: lib/user_admin.php
-msgid "User not found."
-msgstr "ተጠቃሚው አልተገኘም።"
-
-#: lib/user_admin.php
-msgid "User(s) to update:"
-msgstr "የሚዘመን ተጠቃሚ(ዎች):"
-
-#: lib/user_admin.php
-msgid "Username:"
-msgstr "የተጠቃሚ ስም:"
-
-#: lib/user_admin.php
-msgid "You are not allowed to delete the current login account"
-msgstr "የአሁኑን የመግቢያ መለያ መሰረዝ አይፈቀድልዎትም"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the current login account"
-msgstr "የአሁኑን የመግቢያ መለያ ማሰናከል አይፈቀድልዎትም"
-
-#: lib/user_admin.php
-msgid "You are not allowed to disable the primary administrator account"
-msgstr "ዋናውን የአስተዳዳሪ መለያ ማሰናከል አይፈቀድልዎትም"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the current login account"
-msgstr "የአሁኑን የመግቢያ መለያ መተካት አይፈቀድልዎትም"
-
-#: lib/user_admin.php
-msgid "You are not allowed to overwrite the primary administrator account"
-msgstr "ዋናውን የአስተዳዳሪ መለያ መተካት አይፈቀድልዎትም"
-
-#: lib/user_group_admin.php
-msgid "A more descriptive name for this group, that can include spaces or special characters."
-msgstr "ክፍተቶችን ወይም ልዩ ቁምፊዎችን ሊያካትት የሚችል ለዚህ ቡድን ይበልጥ ገላጭ ስም።"
-
-#: lib/user_group_admin.php
-msgid "Add to Group"
-msgstr "ወደ ቡድን አክል"
-
-#: lib/user_group_admin.php
-msgid "Allow Users of this Group to keep custom User Settings"
-msgstr "የዚህ ቡድን ተጠቃሚዎች ብጁ የተጠቃሚ ቅንብሮችን እንዲያስቀምጡ ፍቀድ"
-
-#: lib/user_group_admin.php
-msgctxt "filter reset"
-msgid "Clear"
-msgstr "አጽዳ"
-
-#: lib/user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "አጽዳ"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to Copy the following User Group to a new User Group."
-msgid_plural "Click 'Continue' to Copy the following User Groups to new User Groups."
-msgstr[0] "የሚከተለውን የተጠቃሚ ቡድን ወደ አዲስ የተጠቃሚ ቡድን ለመቅዳት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን የተጠቃሚ ቡድኖች ወደ አዲስ የተጠቃሚ ቡድኖች ለመቅዳት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to delete the following User Group"
-msgid_plural "Click 'Continue' to delete the following User Groups"
-msgstr[0] "የሚከተለውን የተጠቃሚ ቡድን ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ"
-msgstr[1] "የሚከተሉትን የተጠቃሚ ቡድኖች ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to disable the following User Group."
-msgid_plural "Click 'Continue' to disable the following User Groups."
-msgstr[0] "የሚከተለውን የተጠቃሚ ቡድን ለማቦዘን 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን የተጠቃሚ ቡድኖች ለማቦዘን 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: lib/user_group_admin.php
-msgid "Click 'Continue' to enable the following User Group."
-msgid_plural "Click 'Continue' to enable the following User Groups."
-msgstr[0] "የሚከተለውን የተጠቃሚ ቡድን ለማንቃት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን የተጠቃሚ ቡድኖች ለማንቃት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: lib/user_group_admin.php
-msgid "Copy User Group"
-msgid_plural "Copy User Groups"
-msgstr[0] "የተጠቃሚ ቡድን ቅዳ"
-msgstr[1] "የተጠቃሚ ቡድኖችን ቅዳ"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Policy for this User Group"
-msgstr "ለዚህ የተጠቃሚ ቡድን ነባሪ የግራፍ ፖሊሲ"
-
-#: lib/user_group_admin.php
-msgid "Default Graph Template Policy for this User Group"
-msgstr "ለዚህ የተጠቃሚ ቡድን ነባሪ የግራፍ አብነት ፖሊሲ"
-
-#: lib/user_group_admin.php
-msgid "Default Tree Policy for this User Group"
-msgstr "ለዚህ የተጠቃሚ ቡድን ነባሪ የዛፍ ፖሊሲ"
-
-#: lib/user_group_admin.php
-msgid "Defer to the User's Setting"
-msgstr "ወደ ተጠቃሚው ቅንብር አስተላልፍ"
-
-#: lib/user_group_admin.php
-msgid "Delete User Group"
-msgid_plural "Delete User Groups"
-msgstr[0] "የተጠቃሚ ቡድን ሰርዝ"
-msgstr[1] "የተጠቃሚ ቡድኖችን ሰርዝ"
-
-#: lib/user_group_admin.php
-msgid "Disable User Group"
-msgid_plural "Disable User Groups"
-msgstr[0] "የተጠቃሚ ቡድን አቦዝን"
-msgstr[1] "የተጠቃሚ ቡድኖችን አቦዝን"
-
-#: lib/user_group_admin.php
-msgid "Enable User Group"
-msgid_plural "Enable User Groups"
-msgstr[0] "የተጠቃሚ ቡድን አንቃ"
-msgstr[1] "የተጠቃሚ ቡድኖችን አንቃ"
-
-#: lib/user_group_admin.php
-msgid "General Group Options"
-msgstr "አጠቃላይ የቡድን አማራጮች"
-
-#: lib/user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "ሂድ"
-
-#: lib/user_group_admin.php
-msgid "Graph List Rights"
-msgstr "የግራፍ ዝርዝር መብቶች"
-
-#: lib/user_group_admin.php
-msgid "Graph Preview Rights"
-msgstr "የግራፍ ቅድመ እይታ መብቶች"
-
-#: lib/user_group_admin.php
-msgid "Group Description"
-msgstr "የቡድን መግለጫ"
-
-#: lib/user_group_admin.php
-msgid "Group Member"
-msgstr "የቡድን አባል"
-
-#: lib/user_group_admin.php
-msgid "Group Name"
-msgstr "የቡድን ስም"
-
-#: lib/user_group_admin.php
-msgid "Group Prefix:"
-msgstr "የቡድን ቅድመ-ቅጥያ:"
-
-#: lib/user_group_admin.php
-msgid "Login Name"
-msgstr "የመግቢያ ስም"
-
-#: lib/user_group_admin.php
-msgid "Members"
-msgstr "አባላት"
-
-#: lib/user_group_admin.php
-msgid "Membership"
-msgstr "አባልነት"
-
-#: lib/user_group_admin.php
-msgid "New Group"
-msgstr "አዲስ ቡድን"
-
-#: lib/user_group_admin.php
-msgid "No Matching Group Members Found"
-msgstr "ምንም የሚዛመዱ የቡድን አባላት አልተገኙም"
-
-#: lib/user_group_admin.php
-msgid "No User Groups Found"
-msgstr "ምንም የተጠቃሚ ቡድኖች አልተገኙም"
-
-#: lib/user_group_admin.php
-msgid "Remove from Group"
-msgstr "ከቡድን አስወግድ"
-
-#: lib/user_group_admin.php
-msgid "Restrict Access"
-msgstr "መዳረሻ ገድብ"
-
-#: lib/user_group_admin.php
-msgid "Set any user account-specific options here."
-msgstr "ማንኛውንም የተጠቃሚ መለያ-ተኮር አማራጮች እዚህ ያዘጋጁ።"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph List?"
-msgstr "የዚህ ቡድን ተጠቃሚዎች የግራፍ ዝርዝሩን መዳረሻ ሊኖራቸው ይገባል?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Graph Preview?"
-msgstr "የዚህ ቡድን ተጠቃሚዎች የግራፍ ቅድመ-እይታውን መዳረሻ ሊኖራቸው ይገባል?"
-
-#: lib/user_group_admin.php
-msgid "Should Users of this Group have access to the Tree?"
-msgstr "የዚህ ቡድን ተጠቃሚዎች የዛፉን መዳረሻ ሊኖራቸው ይገባል?"
-
-#: lib/user_group_admin.php
-msgid "Show Members"
-msgstr "አባላትን አሳይ"
-
-#: lib/user_group_admin.php
-msgid "Show the Console"
-msgstr "ኮንሶሉን አሳይ"
-
-#: lib/user_group_admin.php
-msgid "Show the Page that the User pointed their browser to"
-msgstr "ተጠቃሚው አሳሹን የጠቆመበትን ገጽ አሳይ"
-
-#: lib/user_group_admin.php
-msgid "Show the default Graph Screen"
-msgstr "ነባሪውን የግራፍ ማያ ገጽ አሳይ"
-
-#: lib/user_group_admin.php
-msgid "The Group Prefix may only contain letters, numbers, spaces and the characters . _ \\ @ -"
-msgstr "የቡድን ቅድመ-ቅጥያው ፊደላትን፣ ቁጥሮችን፣ ክፍተቶችን እና . _ \\ @ - ቁምፊዎችን ብቻ ሊይዝ ይችላል"
-
 #: lib/user_group_admin.php
 msgid "The copied Group Name must not exceed 20 characters, including the numeric suffix."
 msgstr "የተቀዳው የቡድን ስም የቁጥር ቅጥያውን ጨምሮ ከ20 ቁምፊዎች መብለጥ የለበትም።"
-
-#: lib/user_group_admin.php
-msgid "The name of this Group."
-msgstr "የዚህ ቡድን ስም።"
-
-#: lib/user_group_admin.php
-msgid "Tree Rights"
-msgstr "የዛፍ መብቶች"
-
-#: lib/user_group_admin.php
-msgid "User Group Management"
-msgstr "የተጠቃሚ ቡድን አስተዳደር"
-
-#: lib/user_group_admin.php
-#, php-format
-msgid "User Group Management [edit: %s]"
-msgstr "የተጠቃሚ ቡድን አስተዳደር [አርትዕ: %s]"
-
-#: lib/user_group_admin.php
-msgid "User Group Management [new]"
-msgstr "የተጠቃሚ ቡድን አስተዳደር [አዲስ]"
-
-#: lib/user_group_admin.php
-msgid "What to do when a User from this User Group logs in."
-msgstr "ከዚህ የተጠቃሚ ቡድን አንድ ተጠቃሚ ሲገባ ምን ማድረግ እንዳለበት።"
 
 #: lib/utility.php
 #, php-format

@@ -147,9 +147,10 @@ message changed, and the refused root is now emptied as well as detached.
 
 ## Remaining upgrade work (2026-09-19)
 
-DOMPurify is pinned to 3.4.17 and Playwright to 1.64.0. The manifest verifies
+DOMPurify is pinned in the root `package.json` and Playwright in
+`tests/e2e/package.json`. The manifest verifies
 the original source and map checksums before applying the local compatibility
-recipes. The DOMPurify refresh preserves the existing protections and incorporates
+recipes. The earlier 3.4.17 refresh preserved the existing protections and incorporates
 upstream tracking of original nodes moved during in-place sanitization, the XHTML
 SMIL attribute-value guard, and the per-fragment template-expression scrub.
 The new traversal passes carry the local in-place flag, cached normalization,
@@ -163,7 +164,7 @@ D3 7.8.2 → 7.9.0, jQuery UI 1.14.0 → 1.14.2, and tablesorter core/widgets/pa
 to 2.32.0. It synchronizes the bundled HTML Purifier 4.19.0 with the already
 locked 4.19.1 and updates compatible test dependency patches.
 
-- Main uses phpseclib 4 with PHP >=8.4; LTS retains phpseclib 3 and PHP >=8.1.
+- Main uses phpseclib 4 with PHP >=8.4; LTS also uses phpseclib 4 and keeps PHP >=8.1.
   See [phpseclib.md](phpseclib.md) for migration scope and remaining legacy proxy code.
 - Pest remained on 1.23.1 for this batch. #463 later moved `tests/composer.lock`
   to Pest 4.7.8 on PHPUnit 12.5; the root `composer.lock` keeps PHPUnit 10.5 for
@@ -176,16 +177,16 @@ locked 4.19.1 and updates compatible test dependency patches.
   call-site migration and dedicated regression tests. screenfull is no longer
   bundled: `include/js/screenfull.js` is an application-owned shim over the native
   Fullscreen API that keeps the screenfull 3.x global API for plugins (screenfull 6
-  is ESM-only and was not adopted). jQuery 4.0.0 now ships with
+  is ESM-only and was not adopted). jQuery 4.1.0 now ships with
   the call-site fixes from #834, and Font Awesome 7.3.1 is installed from
   `package.json` (#152).
-- billboard.js is pinned to 4.1.3 in `package.json` and `assets.json`, replacing
+- billboard.js is pinned to 4.1.5 in `package.json` and `assets.json`, replacing
   the tracked 3.18.0 copy, which matched upstream byte for byte. Its 4.0 breaking
   change applies only to ESM imports: the UMD `dist/billboard.js` that
   `lib/html.php` loads still installs `export`, `flow`, grid, region and category
   APIs, and every option the intropage, flowview, syslog, servcheck, reportit and
   evidence plugins pass exists in the 4.x schema.
-  `billboard.spec.js` renders each plugin chart pattern under D3 7.9.0 and checks
+  `billboard.spec.js` renders each plugin chart pattern under the pinned D3 and checks
   hostile names, titles, formatter output, tooltip contents and legend templates.
   Those sanitization cases pass on both versions except a `javascript:` link
   spelled with a semicolonless numeric character reference, which 3.18.0 left in
