@@ -156,8 +156,6 @@ function get_graph_title($id)
     return 'Graph ' . $id;
 }
 
-function add_tree_names_to_actions_array() {}
-
 function top_header() {}
 
 function bottom_footer() {}

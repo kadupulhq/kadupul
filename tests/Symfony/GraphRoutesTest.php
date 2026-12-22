@@ -325,6 +325,36 @@ final class GraphRoutesTest extends TestCase
         self::assertStringContainsString('Core &lt;x&gt; (traffic_in)', (string) $ajax->getContent());
     }
 
+    /** @return iterable<string, array{string, bool}> template filter, valid */
+    public static function templateFilters(): iterable
+    {
+        yield 'all templates' => ['-1', true];
+        yield 'no template' => ['0', true];
+        yield 'template id' => ['12', true];
+        yield 'graph template' => ['cg_5', true];
+        yield 'data query graph' => ['dq_17', true];
+        yield 'trailing text' => ['5 OR 1=1', false];
+        yield 'trailing line end' => ["cg_5\n", false];
+        yield 'leading text' => ['x-1', false];
+        yield 'graph template with text' => ["cg_5'; DROP TABLE host", false];
+        yield 'embedded digit' => ['abc1', false];
+        yield 'empty' => ['', false];
+    }
+
+    #[DataProvider('templateFilters')]
+    public function testTheTemplateFilterAcceptsOnlyAWholeTemplateReference(string $filter, bool $valid): void
+    {
+        $query = '?' . http_build_query(['template_id' => $filter]);
+        $list = $this->request('GET', '/graphing/graphs' . $query);
+        self::assertSame($valid ? 200 : 400, $list->getStatusCode());
+        self::assertSame($valid ? [$filter] : [], array_column($this->listFilters, 'template_id'));
+
+        // An old link keeps a filter the list accepts, and leaves out the default and anything else.
+        $legacy = $this->request('GET', '/management/graphs/legacy' . $query);
+        self::assertSame(302, $legacy->getStatusCode());
+        self::assertSame('/graphing/graphs' . ($valid && $filter !== '-1' ? $query : ''), $legacy->headers->get('Location'));
+    }
+
     public function testASaveThatOnlyChoseTheTemplateGoesOnToTheSecondStep(): void
     {
         $token = $this->extractToken((string) $this->request('GET', '/graphing/graphs/101/edit')->getContent(), 'graph_edit[_token]');

@@ -284,9 +284,6 @@ if (defined('DEBUG_FILE_NATIVE_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/database.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/utility.php');
 }
-if (defined('LDAP_SEARCH_PASSWORD_NATIVE_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/lib/user_domains.php');
-}
 if (defined('IMPORT_PREVIEW_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/import.php');
 }

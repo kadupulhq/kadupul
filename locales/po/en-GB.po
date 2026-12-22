@@ -242,19 +242,19 @@ msgid "Tree View"
 msgstr "Tree View"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d Minutes"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d Seconds"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 msgid "1 Minute"
 msgstr "1 Minute"
 
@@ -284,7 +284,6 @@ msgid "Delete all Graphs referencing the selected Data Sources."
 msgstr ""
 
 #: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/api_data_source.php
 msgid "External"
 msgstr "External"
 
@@ -9266,46 +9265,16 @@ msgid "Line Width"
 msgstr "Line Width"
 
 #: lib/graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "A Graph Item Input contains an invalid value."
-
-#: lib/graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-
-#: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "Aggregated Device"
-
-#: lib/graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "Created graph: %s"
 
 #: lib/graphs.php
 msgid "Damaged Graph"
 msgstr "Damaged Graph"
 
-#: lib/graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "ERROR: No Data Source associated. Check Template"
-
-#: lib/graphs.php
-msgid "Graph access denied"
-msgstr "Graph access denied"
-
 #: lib/graphs.php
 msgid "Not Applicable"
 msgstr "Not Applicable"
-
-#: lib/graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "Place on a Tree (%s)"
-
-#: lib/graphs.php
-msgid "The selected Tree is not available."
-msgstr "The selected Tree is not available."
 
 #: lib/html.php
 msgid "#"
@@ -9960,10 +9929,6 @@ msgstr "Start Date Selector"
 #: lib/html_graph.php lib/html_tree.php
 msgid "Stop"
 msgstr "Stop"
-
-#: lib/html_graph.php
-msgid "The requested device is not available."
-msgstr "The requested device is not available."
 
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "To"
@@ -12638,6 +12603,10 @@ msgstr "Attempting to Create Graph from Removed Graph Template"
 #, php-format
 msgid "Created: %s"
 msgstr "Created: %s"
+
+#: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "ERROR: No Data Source associated. Check Template"
 
 #: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"
