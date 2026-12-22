@@ -191,6 +191,9 @@ final class AggregateGraphEditorWorkerNativeTest extends TestCase
         foreach ([
             'an expression' => [['rfilter' => '^mem.*r$'], 27, [21]],
             'an escaped apostrophe' => [['rfilter' => "b\\'r"], 27, []],
+            'an escaped slash' => [['rfilter' => 'a\/b'], 27, []],
+            'a dot' => [['rfilter' => 'Mem.er'], 27, [21]],
+            'an escaped dot, whose backslash the query has to keep' => [['rfilter' => 'Mem\.er'], 27, []],
             'a pipe, which db_qstr_rlike() drops' => [['rfilter' => 'mem|ber'], 27, [21]],
             'by id' => [['sort_column' => 'id', 'sort_direction' => 'DESC'], 27, [22, 21]],
             'by size' => [['sort_column' => 'size', 'matching' => false], 20, [23, 21, 22]],
@@ -201,8 +204,8 @@ final class AggregateGraphEditorWorkerNativeTest extends TestCase
         }
         self::assertSame([[21], true], $ids(['rows' => 1], 27));
 
-        // validate_is_regex() refused these on the old page, which then emptied the search. The last
-        // one is an expression only until db_qstr_rlike() drops its brace.
+        // validate_is_regex() refuses all but the last, and the old page then emptied the search. The
+        // last is an expression only until db_qstr_rlike() drops its brace, which made that page fail.
         foreach (['foo (', '*', "x' OR '1'='1", 'a;b', str_repeat('a', 51), 'a*{*'] as $search) {
             $this->refused('invalid', 'find', ['tab' => 'items', 'item_filters' => ['rfilter' => $search]], $search, 20, ['message' => 'Invalid list filters.', 'parameters' => [], 'field' => null]);
         }

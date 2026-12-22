@@ -230,6 +230,8 @@ final class AggregateGraphRoutesTest extends TestCase
         self::assertSame($hostileFilter, $xpath->query('//input[@id="rfilter"]')->item(0)?->attributes?->getNamedItem('value')?->nodeValue);
         self::assertSame(0, $xpath->query('//script[not(@src)] | //@*[starts-with(name(), "on")]')->length);
 
+        // The worker decides which expression it can search for, so an escaped slash gets there.
+        self::assertSame(200, $this->get('/graphing/aggregates/42/edit?tab=items&rfilter=' . rawurlencode('a\/b'))->getStatusCode());
         // The worker refuses the first; the page refuses the second without asking it.
         foreach (['a*{*', "a\0"] as $search) {
             $refused = $this->get('/graphing/aggregates/42/edit?tab=items&rfilter=' . rawurlencode($search));

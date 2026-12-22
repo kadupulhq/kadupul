@@ -177,7 +177,7 @@ final readonly class AggregateGraphController
      */
     private static function parseItemFilters(array $query): ?array
     {
-        $rfilter = ListQuery::pattern($query['rfilter'] ?? '');
+        $rfilter = ListQuery::search($query['rfilter'] ?? '');
         $matching = ListQuery::flag($query['matching'] ?? '1');
         $view = ListQuery::view($query, self::ITEM_SORTS, 'title_cache');
 
