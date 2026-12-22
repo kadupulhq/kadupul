@@ -91,7 +91,9 @@ final class MigratedWorkersFramingTest extends TestCase
         ] as $folder) {
             self::assertTrue(mkdir($this->directory . $folder, 0700));
         }
-        self::assertTrue(copy($this->root . '/bin/worker-io.php', $this->directory . '/bin/worker-io.php'));
+        foreach (['worker-io.php', 'worker-identity.php', 'worker-main-database.php'] as $shared) {
+            self::assertTrue(copy($this->root . '/bin/' . $shared, $this->directory . '/bin/' . $shared));
+        }
         self::assertNotFalse(file_put_contents(
             $this->directory . '/src/Platform/Infrastructure/Legacy/BrowserWorkerSession.php',
             '<?php require_once ' . var_export($this->root . '/src/Platform/Infrastructure/Legacy/BrowserWorkerSession.php', true) . ';',

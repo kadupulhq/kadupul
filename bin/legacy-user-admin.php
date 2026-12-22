@@ -12,9 +12,7 @@ use Kadupul\IdentityAccess\Domain\UserAdminConflict;
 use Kadupul\IdentityAccess\Domain\UserAdminEdit;
 use Kadupul\IdentityAccess\Domain\UserAdminNotFound;
 use Kadupul\IdentityAccess\Domain\UserAdminRejected;
-use Kadupul\IdentityAccess\Infrastructure\Legacy\PermissionAssociations;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\PermissionMutation;
-use Kadupul\IdentityAccess\Infrastructure\Legacy\PermissionRealms;
 
 if (PHP_SAPI !== 'cli') {
     http_response_code(403);
@@ -23,38 +21,13 @@ if (PHP_SAPI !== 'cli') {
 
 const USER_ADMIN_MARKER = 'KADUPUL_USER_ADMIN_RESULT';
 
-require_once __DIR__ . '/worker-io.php';
+require_once __DIR__ . '/worker-identity.php';
 
-try {
-    $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 131_072, 16);
-} catch (Throwable) {
-    echo USER_ADMIN_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
-    exit(1);
-}
-
-$allowedActions = ['find', 'save_general', 'save_realms', 'save_settings', 'update_policy', 'change_permissions', 'select', 'apply'];
-if (!is_array($command)
-    || !is_int($command['actor'] ?? null)
-    || $command['actor'] < 1
-    || !is_string($command['action'] ?? null)
-    || !in_array($command['action'], $allowedActions, true)
-    || !is_array($command['payload'] ?? null)) {
-    echo USER_ADMIN_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
-    exit(1);
-}
-
-$useMain = ($command['database'] ?? 'web') === 'main';
-if ($useMain) {
-    define('KADUPUL_WORKER_USE_REMOTE_MAIN_DB', true);
-}
+$command = \Kadupul\LegacyWorker\read_identity_command(USER_ADMIN_MARKER, ['find', 'save_general', 'save_realms', 'save_settings', 'update_policy', 'change_permissions', 'select', 'apply']);
+$useMain = \Kadupul\LegacyWorker\uses_main_database($command);
 define('KADUPUL_USER_ADMIN_LIBRARY_ONLY', true);
 
-$forwardedServer = is_array($command['server'] ?? null) ? $command['server'] : [];
-foreach (['HTTPS', 'REMOTE_ADDR', 'HTTP_USER_AGENT'] as $serverKey) {
-    if (is_string($forwardedServer[$serverKey] ?? null) && !str_contains($forwardedServer[$serverKey], "\0")) {
-        $_SERVER[$serverKey] = $forwardedServer[$serverKey];
-    }
-}
+\Kadupul\LegacyWorker\forward_browser_request($command);
 
 $no_http_headers = true;
 ob_start();
@@ -65,42 +38,8 @@ require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionM
 require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php';
 require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php';
 
-if ($useMain && isset($rdatabase_hostname) && $rdatabase_hostname !== '' && ($config['poller_id'] ?? 1) > 1) {
-    if (($config['connection'] ?? 'online') !== 'online') {
-        \Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...));
-        echo USER_ADMIN_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
-        exit(1);
-    }
-    $remote = is_object($remote_db_cnn_id ?? null)
-        ? $remote_db_cnn_id
-        : db_connect_real(
-            $rdatabase_hostname,
-            $rdatabase_username,
-            $rdatabase_password,
-            $rdatabase_default,
-            $rdatabase_type,
-            $rdatabase_port,
-            $rdatabase_retries ?? 2,
-            $rdatabase_ssl,
-            $rdatabase_ssl_key,
-            $rdatabase_ssl_cert,
-            $rdatabase_ssl_ca,
-        );
-    if (!is_object($remote)) {
-        \Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...));
-        echo USER_ADMIN_MARKER . '=' . json_encode(['status' => 'failed'], JSON_THROW_ON_ERROR) . "\n";
-        exit(1);
-    }
-    $database_default = $rdatabase_default;
-    $database_hostname = $rdatabase_hostname;
-    $database_username = $rdatabase_username;
-    $database_password = $rdatabase_password;
-    $database_port = $rdatabase_port;
-    $database_ssl = $rdatabase_ssl;
-    $database_ssl_key = $rdatabase_ssl_key;
-    $database_ssl_cert = $rdatabase_ssl_cert;
-    $database_ssl_ca = $rdatabase_ssl_ca;
-    $database_sessions["$database_hostname:$database_port:$database_default"] = $remote;
+if ($useMain && !require __DIR__ . '/worker-main-database.php') {
+    \Kadupul\LegacyWorker\fail_identity_command(USER_ADMIN_MARKER);
 }
 
 /** @param array<string, mixed> $row */
@@ -160,67 +99,46 @@ function kadupul_user_admin_auth_realms(): array
     return $choices;
 }
 
+/**
+ * The record a write is for, if it still has the revision its page was opened with.
+ *
+ * @param array<mixed> $payload
+ * @return array<string, mixed>
+ */
+function kadupul_user_admin_unchanged(int $id, array $payload): array
+{
+    $row = db_fetch_row_prepared('SELECT * FROM user_auth WHERE id = ?', [$id]);
+    if (!cacti_sizeof($row)) {
+        throw new UserAdminNotFound('User not found.');
+    }
+    $expected = is_string($payload['expected_revision'] ?? null) ? $payload['expected_revision'] : '';
+    if (!hash_equals(kadupul_user_admin_revision($row), $expected)) {
+        throw new UserAdminConflict('The User changed since you opened this page. Reload before retrying.');
+    }
+
+    return $row;
+}
+
 $actorId = $command['actor'];
 $payload = $command['payload'];
-$workerSessionOpen = false;
-$workerDbSession = false;
-$workerSessionId = is_string($command['session_id'] ?? null) ? $command['session_id'] : '';
-if ($useMain
-    && in_array($command['action'], ['save_general', 'save_settings'], true)
-    && $workerSessionId !== ''
-    && preg_match('/\A[a-zA-Z0-9,-]{22,256}\z/D', $workerSessionId) === 1
-    && session_status() === PHP_SESSION_NONE) {
-    $sessionBackendReady = true;
-    if (!empty($cacti_db_session)) {
-        if (db_table_exists('sessions') && ($config['connection'] ?? 'online') === 'online') {
-            defined('KADUPUL_BROWSER_COMPATIBILITY') || define('KADUPUL_BROWSER_COMPATIBILITY', true);
-            require_once __DIR__ . '/../include/session.php';
-            $workerDbSession = true;
-            if (!isset($_SERVER['HTTP_USER_AGENT']) || !isset($_SERVER['REMOTE_ADDR'])) {
-                $existingSessionMeta = db_fetch_row_prepared('SELECT user_agent, remote_addr FROM sessions WHERE id = ?', [$workerSessionId]);
-                if (!isset($_SERVER['HTTP_USER_AGENT']) && is_string($existingSessionMeta['user_agent'] ?? null) && $existingSessionMeta['user_agent'] !== '') {
-                    $_SERVER['HTTP_USER_AGENT'] = $existingSessionMeta['user_agent'];
-                }
-                if (!isset($_SERVER['REMOTE_ADDR']) && is_string($existingSessionMeta['remote_addr'] ?? null) && $existingSessionMeta['remote_addr'] !== '') {
-                    $_SERVER['REMOTE_ADDR'] = $existingSessionMeta['remote_addr'];
-                }
-            }
-        } else {
-            $sessionBackendReady = false;
-        }
-    } elseif (is_string($command['session_path'] ?? null) && $command['session_path'] !== '') {
-        session_save_path($command['session_path']);
-    }
-    if ($sessionBackendReady) {
-        session_name($cacti_session_name ?? 'Cacti');
-        session_id($workerSessionId);
-        if (@session_start(['use_strict_mode' => false, 'use_cookies' => false])) {
-            if ((int) ($_SESSION['sess_user_id'] ?? 0) === $actorId) {
-                $workerSessionOpen = true;
-            } else {
-                session_abort();
-            }
-        }
-    }
-}
+$workerSession = \Kadupul\LegacyWorker\resume_browser_session(
+    $command,
+    $actorId,
+    allowed: $useMain && in_array($command['action'], ['save_general', 'save_settings'], true),
+    name: $cacti_session_name ?? 'Cacti',
+    database: !empty($cacti_db_session),
+    online: ($config['connection'] ?? 'online') === 'online',
+);
 $_SESSION['sess_user_id'] = $actorId;
 
 $status = 'failed';
 $result = [];
 
 try {
-    if ($workerSessionId !== '' && !$workerSessionOpen) {
+    if ($workerSession['id'] !== '' && !$workerSession['open']) {
         throw new RuntimeException('Administrator session could not be resumed.');
     }
-    $actorRow = db_fetch_row_prepared('SELECT id, enabled, locked FROM user_auth WHERE id = ?', [$actorId]);
-    $directRealm1 = db_fetch_cell_prepared('SELECT 1 FROM user_auth_realm WHERE user_id = ? AND realm_id = 1', [$actorId]);
-    if (!cacti_sizeof($actorRow)
-        || ($actorRow['enabled'] ?? '') !== 'on'
-        || ($actorRow['locked'] ?? '') === 'on'
-        || !$directRealm1
-        || !is_realm_allowed(8, $actorId)) {
-        throw new RuntimeException('Access denied.');
-    }
+    \Kadupul\LegacyWorker\require_user_administrator($actorId);
 
     $adminUserId = (int) read_config_option('admin_user');
 
@@ -229,12 +147,6 @@ try {
         $requestedTab = is_string($payload['tab'] ?? null) && in_array($payload['tab'], UserAdminEdit::TABS, true)
             ? $payload['tab']
             : 'general';
-        $filters = is_array($payload['filters'] ?? null) ? $payload['filters'] : [];
-        $search = is_string($filters['filter'] ?? null) ? trim($filters['filter']) : '';
-        $page = is_int($filters['page'] ?? null) && $filters['page'] >= 1 ? $filters['page'] : 1;
-        $associatedOnly = ($filters['associated'] ?? '') === 'true';
-        $limit = 30;
-        $offset = ($page - 1) * $limit;
 
         $authRealms = kadupul_user_admin_auth_realms();
 
@@ -278,297 +190,6 @@ try {
             $isTemplate = !$isPrimaryAdmin && (bool) is_template_account($id);
             $revision = kadupul_user_admin_revision($row);
 
-            $realmSections = [];
-            if ($requestedTab === 'realms') {
-                $user_auth_realms = $GLOBALS['user_auth_realms'] ?? null;
-                $user_auth_roles = $GLOBALS['user_auth_roles'] ?? null;
-                $selectedRealms = PermissionRealms::selected(false, $id);
-                $categorized = [];
-                if (is_array($user_auth_roles ?? null) && is_array($user_auth_realms ?? null)) {
-                    foreach ($user_auth_roles as $roleName => $roleRealmIds) {
-                        if (!is_string($roleName) || !is_array($roleRealmIds)) {
-                            continue;
-                        }
-                        $items = [];
-                        foreach ($roleRealmIds as $rid) {
-                            $ridInt = (int) $rid;
-                            if (isset($user_auth_realms[$ridInt])) {
-                                $categorized[$ridInt] = true;
-                                $items[] = [
-                                    'id' => $ridInt,
-                                    'label' => (string) $user_auth_realms[$ridInt],
-                                    'checked' => isset($selectedRealms[$ridInt]) || isset($selectedRealms[(string) $ridInt]),
-                                ];
-                            }
-                        }
-                        if ($items !== []) {
-                            $realmSections[] = ['title' => $roleName, 'items' => $items];
-                        }
-                    }
-                    $otherItems = [];
-                    foreach ($user_auth_realms as $rid => $rLabel) {
-                        $ridInt = (int) $rid;
-                        if (!isset($categorized[$ridInt])) {
-                            $otherItems[] = [
-                                'id' => $ridInt,
-                                'label' => (string) $rLabel,
-                                'checked' => isset($selectedRealms[$ridInt]) || isset($selectedRealms[(string) $ridInt]),
-                            ];
-                        }
-                    }
-                    if ($otherItems !== []) {
-                        $realmSections[] = ['title' => __('Other Realms'), 'items' => $otherItems];
-                    }
-                }
-            }
-
-            $permissionItems = [];
-            $hasNextItems = false;
-            $policyColumn = '';
-            $policyValue = 1;
-
-            if ($requestedTab === 'permsgr') {
-                $params = [$id];
-                $where = 'WHERE 1 = 1';
-                if ($search !== '') {
-                    $where .= ' AND (g.name LIKE ? OR g.description LIKE ?)';
-                    $params[] = '%' . $search . '%';
-                    $params[] = '%' . $search . '%';
-                }
-                if ($associatedOnly) {
-                    $where .= ' AND m.user_id IS NOT NULL';
-                }
-                $rows = db_fetch_assoc_prepared(
-                    "SELECT g.id, g.name, g.description, g.enabled, m.user_id AS member_user
-                     FROM user_auth_group AS g
-                     LEFT JOIN user_auth_group_members AS m ON m.group_id = g.id AND m.user_id = ?
-                     $where
-                     ORDER BY g.name, g.id
-                     LIMIT " . ($limit + 1) . ' OFFSET ' . $offset,
-                    $params,
-                );
-                if (count($rows) > $limit) {
-                    $hasNextItems = true;
-                    $rows = array_slice($rows, 0, $limit);
-                }
-                foreach ($rows as $gr) {
-                    $permissionItems[] = [
-                        'id' => (int) $gr['id'],
-                        'name' => (string) ($gr['name'] ?? ''),
-                        'detail' => (string) ($gr['description'] ?? ''),
-                        'associated' => $gr['member_user'] !== null,
-                        'effective' => $gr['member_user'] !== null ? __('Member') : __('Non-Member'),
-                    ];
-                }
-            } elseif (in_array($requestedTab, ['permsg', 'permsd', 'permste', 'permstr'], true)) {
-                [$permType, $policyColumn] = match ($requestedTab) {
-                    'permsg' => [1, 'policy_graphs'],
-                    'permstr' => [2, 'policy_trees'],
-                    'permsd' => [3, 'policy_hosts'],
-                    'permste' => [4, 'policy_graph_templates'],
-                };
-                $policyValue = (int) ($row[$policyColumn] ?? 1);
-                $params = [$id, $permType];
-                if ($requestedTab === 'permsg') {
-                    $where = 'WHERE gtg.local_graph_id > 0';
-                    if ($search !== '') {
-                        $where .= ' AND gtg.title_cache LIKE ?';
-                        $params[] = '%' . $search . '%';
-                    }
-                    if ($associatedOnly) {
-                        $where .= ' AND p.item_id IS NOT NULL';
-                    }
-                    $sql = "SELECT gtg.local_graph_id AS id, gtg.title_cache AS name, COALESCE(gt.name, '') AS detail, p.item_id AS exception_id
-                            FROM graph_templates_graph AS gtg
-                            INNER JOIN graph_local AS gl ON gl.id = gtg.local_graph_id
-                            LEFT JOIN graph_templates AS gt ON gt.id = gl.graph_template_id
-                            LEFT JOIN user_auth_perms AS p ON p.user_id = ? AND p.type = ? AND p.item_id = gtg.local_graph_id
-                            $where
-                            ORDER BY gtg.title_cache, gtg.local_graph_id
-                            LIMIT " . ($limit + 1) . ' OFFSET ' . $offset;
-                } elseif ($requestedTab === 'permsd') {
-                    $where = "WHERE h.deleted = ''";
-                    if ($search !== '') {
-                        $where .= ' AND (h.description LIKE ? OR h.hostname LIKE ?)';
-                        $params[] = '%' . $search . '%';
-                        $params[] = '%' . $search . '%';
-                    }
-                    if ($associatedOnly) {
-                        $where .= ' AND p.item_id IS NOT NULL';
-                    }
-                    $sql = "SELECT h.id, h.description AS name, h.hostname AS detail, p.item_id AS exception_id
-                            FROM host AS h
-                            LEFT JOIN user_auth_perms AS p ON p.user_id = ? AND p.type = ? AND p.item_id = h.id
-                            $where
-                            ORDER BY h.description, h.id
-                            LIMIT " . ($limit + 1) . ' OFFSET ' . $offset;
-                } elseif ($requestedTab === 'permste') {
-                    $where = 'WHERE 1 = 1';
-                    if ($search !== '') {
-                        $where .= ' AND gt.name LIKE ?';
-                        $params[] = '%' . $search . '%';
-                    }
-                    if ($associatedOnly) {
-                        $where .= ' AND p.item_id IS NOT NULL';
-                    }
-                    $sql = "SELECT gt.id, gt.name, '' AS detail, p.item_id AS exception_id
-                            FROM graph_templates AS gt
-                            LEFT JOIN user_auth_perms AS p ON p.user_id = ? AND p.type = ? AND p.item_id = gt.id
-                            $where
-                            ORDER BY gt.name, gt.id
-                            LIMIT " . ($limit + 1) . ' OFFSET ' . $offset;
-                } else {
-                    $where = 'WHERE 1 = 1';
-                    if ($search !== '') {
-                        $where .= ' AND tr.name LIKE ?';
-                        $params[] = '%' . $search . '%';
-                    }
-                    if ($associatedOnly) {
-                        $where .= ' AND p.item_id IS NOT NULL';
-                    }
-                    $sql = "SELECT tr.id, tr.name, '' AS detail, p.item_id AS exception_id
-                            FROM graph_tree AS tr
-                            LEFT JOIN user_auth_perms AS p ON p.user_id = ? AND p.type = ? AND p.item_id = tr.id
-                            $where
-                            ORDER BY tr.name, tr.id
-                            LIMIT " . ($limit + 1) . ' OFFSET ' . $offset;
-                }
-
-                $rows = db_fetch_assoc_prepared($sql, $params);
-                if (count($rows) > $limit) {
-                    $hasNextItems = true;
-                    $rows = array_slice($rows, 0, $limit);
-                }
-                $graphAccess = [];
-                if ($requestedTab === 'permsg') {
-                    require_once __DIR__ . '/worker-graph-access.php';
-                    $graphAccess = \Kadupul\LegacyWorker\user_graph_access($id, array_map(static fn(array $pr): int => (int) $pr['id'], $rows));
-                }
-                foreach ($rows as $pr) {
-                    $hasException = $pr['exception_id'] !== null;
-                    $granted = $policyValue === 1 ? !$hasException : $hasException;
-                    $access = $requestedTab === 'permsg'
-                        ? $graphAccess[(int) $pr['id']] ?? ['effective' => __('Unknown'), 'reason' => '']
-                        : ['effective' => $granted ? __('Granted') : __('Restricted'), 'reason' => ''];
-                    $permissionItems[] = [
-                        'id' => (int) $pr['id'],
-                        'name' => (string) ($pr['name'] ?? ''),
-                        'detail' => (string) ($pr['detail'] ?? ''),
-                        'associated' => $hasException,
-                        'effective' => $access['effective'],
-                        'reason' => $access['reason'],
-                    ];
-                }
-            }
-
-            $settingSections = [];
-            if ($requestedTab === 'settings') {
-                $settings_user = $GLOBALS['settings_user'] ?? null;
-                $tabs_graphs = $GLOBALS['tabs_graphs'] ?? null;
-                $fontMethod = (int) read_config_option('font_method');
-                $stored = [];
-                foreach (db_fetch_assoc_prepared('SELECT name, value FROM settings_user WHERE user_id = ?', [$id]) as $sr) {
-                    if (is_string($sr['name'] ?? null) && $sr['name'] !== 'auth_credential_generation') {
-                        $stored[$sr['name']] = (string) ($sr['value'] ?? '');
-                    }
-                }
-                if (is_array($settings_user ?? null)) {
-                    foreach ($settings_user as $secKey => $secFields) {
-                        if (!is_string($secKey) || !is_array($secFields)) {
-                            continue;
-                        }
-                        if ($secKey === 'fonts' && $fontMethod === 1) {
-                            continue;
-                        }
-                        $fieldsOut = [];
-                        foreach ($secFields as $fName => $fDef) {
-                            if (!is_string($fName) || $fName === 'auth_credential_generation' || !is_array($fDef)) {
-                                continue;
-                            }
-                            $method = is_string($fDef['method'] ?? null) ? $fDef['method'] : 'textbox';
-                            if (in_array($method, ['spacer', 'hidden', 'textbox_password'], true)) {
-                                continue;
-                            }
-                            $defaultVal = is_scalar($fDef['default'] ?? null) ? (string) $fDef['default'] : '';
-                            $curVal = $stored[$fName] ?? $defaultVal;
-                            $kind = 'text';
-                            $choices = [];
-                            $items = [];
-                            if ($method === 'checkbox') {
-                                $kind = 'checkbox';
-                            } elseif ($method === 'checkbox_group' && is_array($fDef['items'] ?? null)) {
-                                $kind = 'checkbox_group';
-                                foreach ($fDef['items'] as $subName => $subDef) {
-                                    if (!is_string($subName) || !is_array($subDef)) {
-                                        continue;
-                                    }
-                                    $subDefault = is_scalar($subDef['default'] ?? null) ? (string) $subDef['default'] : '';
-                                    $subVal = $stored[$subName] ?? $subDefault;
-                                    $items[] = [
-                                        'name' => $subName,
-                                        'label' => is_scalar($subDef['friendly_name'] ?? null) ? (string) $subDef['friendly_name'] : $subName,
-                                        'checked' => $subVal === 'on',
-                                    ];
-                                }
-                            } elseif ($method === 'drop_array' && is_array($fDef['array'] ?? null)) {
-                                $kind = 'select';
-                                if (isset($fDef['none_value']) && is_scalar($fDef['none_value'])) {
-                                    $choices['0'] = (string) $fDef['none_value'];
-                                }
-                                foreach ($fDef['array'] as $ck => $cv) {
-                                    if (is_scalar($cv)) {
-                                        $choices[(string) $ck] = (string) $cv;
-                                    }
-                                }
-                            } elseif ($method === 'drop_language') {
-                                $kind = 'select';
-                                foreach (get_installed_locales() as $lk => $lv) {
-                                    if (is_scalar($lv)) {
-                                        $choices[(string) $lk] = (string) $lv;
-                                    }
-                                }
-                            } elseif ($method === 'drop_sql' && is_string($fDef['sql'] ?? null) && $fDef['sql'] !== '') {
-                                $kind = 'select';
-                                if (isset($fDef['none_value']) && is_scalar($fDef['none_value'])) {
-                                    $choices['0'] = (string) $fDef['none_value'];
-                                }
-                                foreach (db_fetch_assoc($fDef['sql']) as $optRow) {
-                                    if (isset($optRow['id'], $optRow['name']) && is_scalar($optRow['id']) && is_scalar($optRow['name'])) {
-                                        $choices[(string) $optRow['id']] = (string) $optRow['name'];
-                                    }
-                                }
-                            } elseif ($method === 'drop_color') {
-                                $kind = 'select';
-                                $choices['0'] = __('None');
-                                foreach (db_fetch_assoc('SELECT id, name, hex FROM colors ORDER BY hex') as $cRow) {
-                                    $cLabel = trim((string) ($cRow['name'] ?? '')) !== ''
-                                        ? (string) $cRow['name'] . ' (#' . (string) $cRow['hex'] . ')'
-                                        : '#' . (string) ($cRow['hex'] ?? '');
-                                    $choices[(string) $cRow['id']] = $cLabel;
-                                }
-                            } elseif ($method !== 'textbox') {
-                                continue;
-                            }
-                            $fieldsOut[] = [
-                                'name' => $fName,
-                                'label' => is_scalar($fDef['friendly_name'] ?? null) ? (string) $fDef['friendly_name'] : $fName,
-                                'kind' => $kind,
-                                'value' => $curVal,
-                                'max_length' => is_numeric($fDef['max_length'] ?? null) && (int) $fDef['max_length'] > 0 ? (int) $fDef['max_length'] : 255,
-                                'choices' => $choices,
-                                'items' => $items,
-                            ];
-                        }
-                        if ($fieldsOut !== []) {
-                            $secTitle = is_array($tabs_graphs ?? null) && is_scalar($tabs_graphs[$secKey] ?? null)
-                                ? (string) $tabs_graphs[$secKey]
-                                : ucfirst($secKey);
-                            $settingSections[] = ['key' => $secKey, 'title' => $secTitle, 'fields' => $fieldsOut];
-                        }
-                    }
-                }
-            }
-
             $status = 'ok';
             $result = [
                 'id' => $id,
@@ -591,30 +212,22 @@ try {
                 'is_template_account' => $isTemplate,
                 'auth_realms' => $authRealms,
                 'revision' => $revision,
-                'realm_sections' => $realmSections,
-                'permission_items' => $permissionItems,
-                'has_next_items' => $hasNextItems,
-                'policy_column' => $policyColumn,
-                'policy_value' => $policyValue,
-                'setting_sections' => $settingSections,
+                'realm_sections' => $requestedTab === 'realms' ? \Kadupul\LegacyWorker\realm_sections(false, $id) : [],
+                ...\Kadupul\LegacyWorker\permission_tab(false, $row, $requestedTab, $payload['filters'] ?? null),
+                'setting_sections' => $requestedTab === 'settings'
+                    ? \Kadupul\LegacyWorker\principal_setting_sections(\Kadupul\LegacyWorker\stored_user_settings($id))
+                    : [],
             ];
         }
     } elseif ($command['action'] === 'save_general') {
         $id = is_int($payload['id'] ?? null) ? $payload['id'] : 0;
         $data = is_array($payload['data'] ?? null) ? $payload['data'] : [];
-        $expectedRevision = is_string($payload['expected_revision'] ?? null) ? $payload['expected_revision'] : null;
 
         $oldPassword = '';
         $oldRealm = 0;
         $history = '-1';
         if ($id > 0) {
-            $current = db_fetch_row_prepared('SELECT * FROM user_auth WHERE id = ?', [$id]);
-            if (!cacti_sizeof($current)) {
-                throw new UserAdminNotFound('User not found.');
-            }
-            if ($expectedRevision === null || !hash_equals(kadupul_user_admin_revision($current), $expectedRevision)) {
-                throw new UserAdminConflict('The User changed since you opened this page. Reload before retrying.');
-            }
+            $current = kadupul_user_admin_unchanged($id, $payload);
             $oldPassword = (string) ($current['password'] ?? '');
             $oldRealm = (int) ($current['realm'] ?? 0);
             $history = (string) ($current['password_history'] ?? '-1');
@@ -727,7 +340,7 @@ try {
         if (($save['enabled'] ?? '') !== 'on' || ($save['must_change_password'] ?? '') === 'on' || ($save['locked'] ?? '') === 'on') {
             cacti_auth_revoke_user_credentials($savedId);
         } elseif ($save['password'] !== $oldPassword) {
-            if ($workerSessionOpen && $savedId === $actorId) {
+            if ($workerSession['open'] && $savedId === $actorId) {
                 auth_session_bind_credentials($savedId);
             }
             db_execute_prepared('DELETE FROM user_auth_cache WHERE user_id = ?', [$savedId]);
@@ -737,14 +350,7 @@ try {
         $result = ['saved_id' => $savedId];
     } elseif ($command['action'] === 'save_realms') {
         $id = is_int($payload['id'] ?? null) ? $payload['id'] : 0;
-        $expectedRevision = is_string($payload['expected_revision'] ?? null) ? $payload['expected_revision'] : '';
-        $current = db_fetch_row_prepared('SELECT * FROM user_auth WHERE id = ?', [$id]);
-        if (!cacti_sizeof($current)) {
-            throw new UserAdminNotFound('User not found.');
-        }
-        if (!hash_equals(kadupul_user_admin_revision($current), $expectedRevision)) {
-            throw new UserAdminConflict('The User changed since you opened this page. Reload before retrying.');
-        }
+        kadupul_user_admin_unchanged($id, $payload);
 
         $realmIds = [];
         if (is_array($payload['realm_ids'] ?? null)) {
@@ -766,55 +372,12 @@ try {
         $status = 'ok';
     } elseif ($command['action'] === 'save_settings') {
         $id = is_int($payload['id'] ?? null) ? $payload['id'] : 0;
-        $expectedRevision = is_string($payload['expected_revision'] ?? null) ? $payload['expected_revision'] : '';
-        $current = db_fetch_row_prepared('SELECT * FROM user_auth WHERE id = ?', [$id]);
-        if (!cacti_sizeof($current)) {
-            throw new UserAdminNotFound('User not found.');
-        }
-        if (!hash_equals(kadupul_user_admin_revision($current), $expectedRevision)) {
-            throw new UserAdminConflict('The User changed since you opened this page. Reload before retrying.');
-        }
+        kadupul_user_admin_unchanged($id, $payload);
 
-        $settings_user = $GLOBALS['settings_user'] ?? null;
-        $checkboxNames = [];
-        if (is_array($settings_user ?? null)) {
-            foreach ($settings_user as $tabFields) {
-                if (!is_array($tabFields)) {
-                    continue;
-                }
-                foreach ($tabFields as $fName => $fDef) {
-                    if (!is_string($fName) || !is_array($fDef)) {
-                        continue;
-                    }
-                    $fMethod = $fDef['method'] ?? '';
-                    if ($fMethod === 'checkbox') {
-                        $checkboxNames[$fName] = true;
-                    } elseif ($fMethod === 'checkbox_group' && is_array($fDef['items'] ?? null)) {
-                        foreach (array_keys($fDef['items']) as $subKey) {
-                            if (is_string($subKey)) {
-                                $checkboxNames[$subKey] = true;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        $_POST = ['id' => (string) $id];
-        if (is_array($payload['settings'] ?? null)) {
-            foreach ($payload['settings'] as $sk => $sv) {
-                if (!is_string($sk) || $sk === 'auth_credential_generation' || !is_scalar($sv)) {
-                    continue;
-                }
-                $svStr = (string) $sv;
-                if (isset($checkboxNames[$sk])) {
-                    if ($svStr === 'on') {
-                        $_POST[$sk] = 'on';
-                    }
-                } else {
-                    $_POST[$sk] = $svStr;
-                }
-            }
-        }
+        $_POST = array_replace(
+            ['id' => (string) $id],
+            \Kadupul\LegacyWorker\posted_settings($GLOBALS['settings_user'] ?? null, $payload['settings'] ?? null),
+        );
         $_REQUEST = $_POST;
         $_SESSION['sess_error_fields'] = [];
         save_user_settings($id);
@@ -825,37 +388,23 @@ try {
         $status = 'ok';
     } elseif ($command['action'] === 'update_policy') {
         $id = is_int($payload['id'] ?? null) ? $payload['id'] : 0;
-        $expectedRevision = is_string($payload['expected_revision'] ?? null) ? $payload['expected_revision'] : '';
         $col = is_string($payload['policy_column'] ?? null) ? $payload['policy_column'] : '';
         $val = is_int($payload['policy_value'] ?? null) ? $payload['policy_value'] : 0;
         if (!in_array($col, ['policy_graphs', 'policy_trees', 'policy_hosts', 'policy_graph_templates'], true) || !in_array($val, [1, 2], true)) {
             throw new UserAdminRejected('Select a valid default policy.');
         }
-        $current = db_fetch_row_prepared('SELECT * FROM user_auth WHERE id = ?', [$id]);
-        if (!cacti_sizeof($current)) {
-            throw new UserAdminNotFound('User not found.');
-        }
-        if (!hash_equals(kadupul_user_admin_revision($current), $expectedRevision)) {
-            throw new UserAdminConflict('The User changed since you opened this page. Reload before retrying.');
-        }
+        kadupul_user_admin_unchanged($id, $payload);
         if (!PermissionMutation::write("UPDATE `user_auth` SET `$col` = ? WHERE `id` = ?", [$val, $id], false, $id)) {
             throw new RuntimeException('Policy update could not be persisted.');
         }
         $status = 'ok';
     } elseif ($command['action'] === 'change_permissions') {
         $id = is_int($payload['id'] ?? null) ? $payload['id'] : 0;
-        $expectedRevision = is_string($payload['expected_revision'] ?? null) ? $payload['expected_revision'] : '';
         $kind = is_string($payload['perm_kind'] ?? null) ? $payload['perm_kind'] : '';
         $op = is_string($payload['operation'] ?? null) ? $payload['operation'] : '';
         $itemIds = is_array($payload['item_ids'] ?? null) ? $payload['item_ids'] : [];
 
-        $current = db_fetch_row_prepared('SELECT * FROM user_auth WHERE id = ?', [$id]);
-        if (!cacti_sizeof($current)) {
-            throw new UserAdminNotFound('User not found.');
-        }
-        if (!hash_equals(kadupul_user_admin_revision($current), $expectedRevision)) {
-            throw new UserAdminConflict('The User changed since you opened this page. Reload before retrying.');
-        }
+        kadupul_user_admin_unchanged($id, $payload);
 
         $flag = match ($kind) {
             'groups' => 'associate_groups',
@@ -865,18 +414,7 @@ try {
             'trees' => 'associate_tree',
             default => throw new UserAdminRejected('Invalid permission type.'),
         };
-        $_POST = [
-            'id' => (string) $id,
-            $flag => '1',
-            'drp_action' => $op === 'add' ? '1' : '2',
-        ];
-        foreach ($itemIds as $iid) {
-            if (is_int($iid) && $iid > 0) {
-                $_POST['chk_' . $iid] = 'on';
-            }
-        }
-        $_REQUEST = $_POST;
-        PermissionAssociations::apply(false, array_keys($_POST));
+        \Kadupul\LegacyWorker\change_associations(false, $id, $flag, $op, $itemIds);
         $status = 'ok';
     } elseif ($command['action'] === 'select') {
         $ids = is_array($payload['ids'] ?? null) ? $payload['ids'] : [];
@@ -1016,31 +554,14 @@ try {
     $status = 'failed';
 }
 
-if ($workerSessionOpen && session_status() === PHP_SESSION_ACTIVE) {
-    if ($status === 'ok') {
-        try {
-            if ($command['action'] === 'save_settings' && (int) ($payload['id'] ?? 0) === $actorId) {
-                unset($_SESSION['sess_user_language'], $_SESSION['sess_user_config_array'], $_SESSION['selected_theme']);
-            }
-            if (!class_exists(\Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerSession::class)) {
-                require_once __DIR__ . '/../src/Platform/Infrastructure/Legacy/BrowserWorkerSession.php';
-            }
-            \Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerSession::close();
-            if ($workerDbSession && !cacti_db_session_write_confirmed($workerSessionId)) {
-                throw new RuntimeException('Database session write was not confirmed.');
-            }
-        } catch (Throwable) {
-            $status = 'failed';
-            $result = [];
-        }
-    } else {
-        @session_abort();
+$ended = \Kadupul\LegacyWorker\end_browser_session($workerSession, $status === 'ok', static function () use ($command, $payload, $actorId): void {
+    if ($command['action'] === 'save_settings' && (int) ($payload['id'] ?? 0) === $actorId) {
+        unset($_SESSION['sess_user_language'], $_SESSION['sess_user_config_array'], $_SESSION['selected_theme']);
     }
-}
-
-if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+});
+if (!$ended) {
     $status = 'failed';
     $result = [];
 }
-echo USER_ADMIN_MARKER . '=' . json_encode(['status' => $status] + $result, JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
-exit($status === 'ok' ? 0 : 1);
+
+\Kadupul\LegacyWorker\finish_identity_command(USER_ADMIN_MARKER, $status, $result);
