@@ -111,9 +111,6 @@ function user_group_copy($id, $prefix = 'New Group', ?string &$validation_error 
         $lock = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '';
         $fields = array('description', 'graph_settings', 'login_opts', 'show_tree', 'show_list', 'show_preview', 'policy_graphs', 'policy_trees', 'policy_hosts', 'policy_graph_templates', 'enabled');
         $source = auth_membership_rows($db, 'SELECT ' . implode(', ', $fields) . ' FROM user_auth_group WHERE id = ?' . $lock, array($id));
-        if (count($source) !== 1) {
-            throw new RuntimeException('Copy source group is unavailable');
-        }
         $perms = auth_membership_rows($db, 'SELECT item_id, type FROM user_auth_group_perms WHERE group_id = ? ORDER BY item_id, type' . $lock, array($id));
         $realms = auth_membership_rows($db, 'SELECT realm_id FROM user_auth_group_realm WHERE group_id = ? ORDER BY realm_id' . $lock, array($id));
         $values = array_merge(array($name), array_values($source[0]));

@@ -59,7 +59,8 @@ final class GraphActionType extends AbstractType
         } elseif ($operation === 'change-template') {
             $builder->add('template_spec', ChoiceType::class, [
                 'label' => 'New Graph Template',
-                'choices' => RecordChoices::labelled($templates),
+                // PHP keys a numeric template as an int; the worker is sent the chosen one as a string.
+                'choices' => array_map(strval(...), RecordChoices::labelled($templates)),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
             ]);

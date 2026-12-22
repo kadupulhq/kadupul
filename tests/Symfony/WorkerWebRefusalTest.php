@@ -21,6 +21,9 @@ use Symfony\Component\Filesystem\Filesystem;
  */
 final class WorkerWebRefusalTest extends TestCase
 {
+    /** The workers of the account pages say that access is denied; the others do not exist for a browser. */
+    private const array FORBIDDEN = ['bin/legacy-account-profile.php', 'bin/legacy-user-admin.php', 'bin/legacy-user-group-admin.php'];
+
     private static string $application = '';
 
     public static function setUpBeforeClass(): void
@@ -48,7 +51,7 @@ final class WorkerWebRefusalTest extends TestCase
     {
         [$head, $body] = explode("\r\n\r\n", (new ApplicationWorker(self::$application, $worker))->request(), 2);
 
-        self::assertMatchesRegularExpression('~\AHTTP/1\.0 40[34] ~', $head);
+        self::assertStringStartsWith(in_array($worker, self::FORBIDDEN, true) ? 'HTTP/1.0 403 ' : 'HTTP/1.0 404 ', $head);
         self::assertSame('', $body);
     }
 }

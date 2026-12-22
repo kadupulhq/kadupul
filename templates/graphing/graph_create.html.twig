@@ -11,13 +11,13 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <h1>{{ catalog.header }}</h1>
 
     {% if createdCount is not null %}
-        <p role="status">{{ 'Created %count% Graph(s).'|trans({'%count%': createdCount}) }}</p>
+        <p><output>{{ 'Created %count% Graph(s).'|trans({'%count%': createdCount}) }}</output></p>
     {% endif %}
     {% if reloaded %}
-        <p role="status">{{ 'Data Query reloaded.'|trans }}</p>
+        <p><output>{{ 'Data Query reloaded.'|trans }}</output></p>
     {% endif %}
     {% if prefSaved %}
-        <p role="status">{{ 'Default Settings Saved'|trans }}</p>
+        <p><output>{{ 'Default Settings Saved'|trans }}</output></p>
     {% endif %}
     {% if errorMessage %}
         <p role="alert">{{ errorMessage }}</p>

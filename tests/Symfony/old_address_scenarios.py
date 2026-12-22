@@ -41,7 +41,7 @@ def verify_old_addresses(harness, session, user_id, check):
             harness.sql(f'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},{realm})')
             check(fetch(address, client=Session(harness.base))[0] == 401, name + ' refuses an anonymous visitor')
             check(fetch(address) == (200, page), name + ' leads to the page that replaced it')
-            check(fetch(name, {'action': 'save', 'id': '1'})[0] == 409, name + ' refuses a form of the old page')
+            check(fetch(name, {'action': 'actions', 'drp_action': '1', 'selected_items': 'a:1:{i:0;s:1:"1";}'})[0] == 409, name + ' refuses a form of the old page')
             harness.sql(f'DELETE FROM user_auth_realm WHERE user_id={user_id} AND realm_id={realm}')
             check(fetch(address)[0] == 403, name + ' needs the realm of its page')
             if realm in before:

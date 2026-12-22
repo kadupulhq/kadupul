@@ -90,13 +90,9 @@ final class MigratedWorkersFramingTest extends TestCase
         ] as $folder) {
             self::assertTrue(mkdir($this->directory . $folder, 0700));
         }
-        foreach (['worker-io.php', 'worker-identity.php', 'worker-main-database.php'] as $shared) {
-            self::assertTrue(copy($this->root . '/bin/' . $shared, $this->directory . '/bin/' . $shared));
+        foreach (glob($this->root . '/bin/worker-*.php') ?: [] as $shared) {
+            self::assertTrue(copy($shared, $this->directory . '/bin/' . basename($shared)));
         }
-        self::assertNotFalse(file_put_contents(
-            $this->directory . '/src/Platform/Infrastructure/Legacy/BrowserWorkerSession.php',
-            '<?php require_once ' . var_export($this->root . '/src/Platform/Infrastructure/Legacy/BrowserWorkerSession.php', true) . ';',
-        ));
         self::assertNotFalse(file_put_contents(
             $this->directory . '/src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php',
             '<?php require_once ' . var_export($this->root . '/src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php', true) . ';',
@@ -544,6 +540,9 @@ function is_view_allowed(string $view): bool { return false; }
 function api_auth_clear_user_settings(): void { $_SESSION['sess_messages'][37] = ['message' => 'Settings reset', 'level' => 1]; }
 function save_user_settings(int $id): void {}
 function reset_user_perms(int $id): void {}
+function auth_membership_begin(array $tables): array { return ['db' => \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::select(null)]; }
+function auth_membership_finish(array $unit, bool $commit): void {}
+function auth_membership_lock_users(array $ids, bool $required, \PDO $db): void {}
 function api_plugin_hook_function(string $hook, mixed $parm): mixed {
     global $bootstrapHttpsObserved;
     if ($hook === 'auth_profile_tabs' && is_array($parm)) {

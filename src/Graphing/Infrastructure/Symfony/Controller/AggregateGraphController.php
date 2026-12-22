@@ -112,6 +112,7 @@ final readonly class AggregateGraphController
         $state = $page->read(
             fn(): AggregateGraphEditorState => AggregateGraphEditorState::fromArray($gateway->find($actor->id, $id, $tab, $itemFilters, $debug)),
             missing: self::NOT_FOUND,
+            rejected: 400,
         );
         if ($state instanceof Response) {
             return $state;

@@ -195,6 +195,7 @@ final class UserGroupAdminRoutesTest extends TestCase
         ]);
         self::assertSame(303, $saved->getStatusCode());
         self::assertSame('/administration/user-groups/5/edit?tab=general&saved=1', $saved->headers->get('Location'));
+        self::assertStringContainsString('<div class="messageBox"><output>User Group saved.</output></div>', (string) $this->request('GET', '/administration/user-groups/5/edit?tab=general&saved=1')->getContent());
 
         $this->conflict = true;
         self::assertSame(409, $this->request('POST', '/administration/user-groups/5/edit', [

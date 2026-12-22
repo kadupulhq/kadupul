@@ -22,6 +22,7 @@ use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Kernel;
 use Kadupul\Platform\Contract\LegacyConfiguration;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -38,6 +39,15 @@ final class TreeItemsRoutesTest extends TestCase
     private array $hiddenTrees = [];
     /** @var list<TreeNodeOperation> */
     private array $operations = [];
+    /** Thrown by the page's own permission check, after the route's realm check has passed. */
+    private ?\Throwable $accessFailure = null;
+    private ?\Throwable $storeFailure = null;
+    public ?\Throwable $readFailure = null;
+    public ?\Throwable $writeFailure = null;
+    /** Replaces what the editor answers to an operation. */
+    public ?string $answer = null;
+    /** How many more times the session answers with its actor. */
+    private int $sessionReads = PHP_INT_MAX;
 
     protected function setUp(): void
     {
@@ -46,7 +56,7 @@ final class TreeItemsRoutesTest extends TestCase
         $container = $this->kernel->getContainer()->get('test.service_container');
         $this->actor = new Actor(42, 'operator');
 
-        $console = new class (fn(): ?Actor => $this->actor) implements AuthenticatedSession, ConsoleAccess {
+        $console = new class (fn(): ?Actor => $this->sessionReads-- > 0 ? $this->actor : null) implements AuthenticatedSession, ConsoleAccess {
             /** @param \Closure(): ?Actor $actor */
             public function __construct(private readonly \Closure $actor) {}
 
@@ -68,6 +78,7 @@ final class TreeItemsRoutesTest extends TestCase
 
         $access = $this->createMock(TreeAccess::class);
         $access->method('authorize')->willReturnCallback(fn(): Actor => match (true) {
+            $this->accessFailure !== null => throw $this->accessFailure,
             $this->actor === null => throw new TreeAccessDenied(true),
             $this->denied, $this->revoked => throw new TreeAccessDenied(false),
             default => $this->actor,
@@ -83,7 +94,7 @@ final class TreeItemsRoutesTest extends TestCase
         ];
 
         $store = $this->createMock(TreeStore::class);
-        $store->method('find')->willReturnCallback(static fn(int $id): ?GraphTree => $trees[$id] ?? null);
+        $store->method('find')->willReturnCallback(fn(int $id): ?GraphTree => $this->storeFailure !== null ? throw $this->storeFailure : $trees[$id] ?? null);
         $store->method('canManage')->willReturnCallback(static fn(int $actor, GraphTree $tree): bool => $tree->ownerId === $actor);
         $container->set(TreeStore::class, $store);
 
@@ -124,7 +135,13 @@ final class TreeItemsRoutesTest extends TestCase
 
             public function perform(int $actorId, TreeNodeOperation $operation): string
             {
+                if ($this->test->writeFailure !== null) {
+                    throw $this->test->writeFailure;
+                }
                 $this->test->record($operation);
+                if ($this->test->answer !== null) {
+                    return $this->test->answer;
+                }
 
                 return match ($operation->action) {
                     TreeNodeAction::Children => "<ul><li id='tbranch:21'>Core &amp; Edge</li></ul>",
@@ -139,6 +156,10 @@ final class TreeItemsRoutesTest extends TestCase
 
             public function items(int $actorId, int $tree): array
             {
+                if ($this->test->readFailure !== null) {
+                    throw $this->test->readFailure;
+                }
+
                 return [
                     [
                         'id' => '21',
@@ -167,6 +188,10 @@ final class TreeItemsRoutesTest extends TestCase
 
             public function available(int $actorId, string $kind, string $filter, string $siteIds = '', string $hostIds = ''): array
             {
+                if ($this->test->readFailure !== null) {
+                    throw $this->test->readFailure;
+                }
+
                 return match ($kind) {
                     'sites' => [
                         'html' => "<ul><li id='tsite:1' data-jstree='{ \"type\" : \"site\"}'>North &amp; HQ</li></ul>\n",
@@ -246,7 +271,7 @@ final class TreeItemsRoutesTest extends TestCase
         self::assertSame(200, $locked->getStatusCode());
         $html = (string) $locked->getContent();
         self::assertStringContainsString('Trees [edit: Locked By Actor &lt;b&gt;]', $html);
-        self::assertStringContainsString('Save Successful.', $html);
+        self::assertStringContainsString('<output>Save Successful.</output>', $html);
         self::assertStringContainsString('Branch &lt;img src=x&gt;', $html);
         self::assertStringNotContainsString('<img src=x>', $html);
         self::assertStringContainsString('Add Branch', $html);
@@ -356,6 +381,188 @@ final class TreeItemsRoutesTest extends TestCase
         self::assertSame(409, $this->post('/graphing/trees/legacy', ['action' => 'delete_node'])->getStatusCode());
         self::assertSame(405, $this->get('/graphing/trees/legacy?action=delete_node&id=tbranch:21')->getStatusCode());
         self::assertSame(400, $this->get('/graphing/trees/legacy?action=edit&id=bad')->getStatusCode());
+    }
+
+    /** @return iterable<string, array{?\Throwable, int, int, int}> the refusal, how often the session answers and the statuses */
+    public static function pageRefusals(): iterable
+    {
+        yield 'session ended' => [new TreeAccessDenied(true), PHP_INT_MAX, 401, 401];
+        yield 'not permitted' => [new TreeAccessDenied(false), PHP_INT_MAX, 403, 403];
+        yield 'permission check unavailable' => [new \RuntimeException('private database detail'), PHP_INT_MAX, 502, 502];
+        // The route's realm check saw the session; the page no longer does.
+        yield 'session gone after the route check' => [null, 1, 401, 401];
+    }
+
+    #[DataProvider('pageRefusals')]
+    public function testThePagesOwnPermissionCheckStopsEveryEndpoint(?\Throwable $refusal, int $sessionReads, int $items, int $endpoints): void
+    {
+        $this->accessFailure = $refusal;
+
+        foreach ([
+            '/graphing/trees/2/items' => $items,
+            '/graphing/trees/nodes/get_node?tree_id=2&id=%23' => $endpoints,
+            '/graphing/trees/available/sites' => $endpoints,
+        ] as $path => $status) {
+            $this->sessionReads = $sessionReads;
+            $response = $this->get($path);
+            self::assertSame($status, $response->getStatusCode(), $path);
+            self::assertStringNotContainsString('private database detail', (string) $response->getContent(), $path);
+            self::assertStringNotContainsString('North', (string) $response->getContent(), $path);
+        }
+        self::assertSame([], $this->operations);
+    }
+
+    /** @return iterable<string, array{string, int, string}> */
+    public static function refusedRequests(): iterable
+    {
+        $filter = 'Invalid tree item filter.';
+        yield 'tree beyond the column' => ['/graphing/trees/65536/items', 404, 'Tree not found.'];
+        yield 'search as a list' => ['/graphing/trees/2/items?sfilter[]=x', 400, $filter];
+        yield 'site ids' => ['/graphing/trees/2/items?site_id=abc', 400, $filter];
+        yield 'device id beyond the column' => ['/graphing/trees/2/items?host_id=1,16777216', 400, $filter];
+        yield 'available: search as a list' => ['/graphing/trees/available/graphs?filter[]=x', 400, ''];
+    }
+
+    #[DataProvider('refusedRequests')]
+    public function testARequestForSomethingThePageDoesNotOfferIsRefused(string $path, int $status, string $message): void
+    {
+        $response = $this->get($path);
+
+        self::assertSame($status, $response->getStatusCode());
+        self::assertSame($message, $response->getContent());
+    }
+
+    /** @return iterable<string, array{string, \Throwable, int, string}> */
+    public static function failedReads(): iterable
+    {
+        $broken = new \RuntimeException('private database detail');
+        $unavailable = 'Unable to load the tree. Reload before retrying.';
+        yield 'items: not permitted' => ['/graphing/trees/2/items', new TreeAccessDenied(false), 403, 'Access denied.'];
+        yield 'items: filter' => ['/graphing/trees/2/items', new \InvalidArgumentException(), 400, 'Invalid tree item filter.'];
+        yield 'items: unavailable' => ['/graphing/trees/2/items', $broken, 502, $unavailable];
+        yield 'available: session ended' => ['/graphing/trees/available/sites', new TreeAccessDenied(true), 401, 'Access denied.'];
+        yield 'available: filter' => ['/graphing/trees/available/sites', new \InvalidArgumentException(), 400, ''];
+        yield 'available: unavailable' => ['/graphing/trees/available/sites', $broken, 502, ''];
+    }
+
+    #[DataProvider('failedReads')]
+    public function testAReadThatFailsIsReportedWithoutItsDetail(string $path, \Throwable $failure, int $status, string $message): void
+    {
+        $this->readFailure = $failure;
+
+        $response = $this->get($path);
+
+        self::assertSame($status, $response->getStatusCode());
+        self::assertSame($message, $response->getContent());
+    }
+
+    public function testATreeThatCannotBeReadIsNotShown(): void
+    {
+        $this->storeFailure = new \RuntimeException('private database detail');
+
+        $response = $this->get('/graphing/trees/2/items');
+
+        self::assertSame(502, $response->getStatusCode());
+        self::assertSame('Unable to load the tree. Reload before retrying.', $response->getContent());
+    }
+
+    /** @return iterable<string, array{int, array<string, string>, ?\Throwable, int, string}> */
+    public static function refusedItemChanges(): iterable
+    {
+        $rename = ['operation' => 'rename_node', 'id' => 'tbranch:21', 'text' => 'Renamed'];
+        yield 'unknown action' => [2, ['operation' => 'explode'], null, 422, 'Choose a valid tree item action.'];
+        yield 'read action' => [2, ['operation' => 'get_node'] + $rename, null, 422, 'Choose a valid tree item action.'];
+        yield "another owner's tree" => [5, $rename, null, 403, 'Access denied.'];
+        yield 'locked by someone else' => [3, $rename, null, 409, 'Another user has locked this tree. Unlock it before editing.'];
+        yield 'not permitted' => [2, $rename, new TreeAccessDenied(false), 403, 'Access denied.'];
+        yield 'invalid' => [2, $rename, new \InvalidArgumentException('Enter a valid branch title.'), 422, 'Enter a valid branch title.'];
+        yield 'invalid without a reason' => [2, $rename, new \InvalidArgumentException(), 422, 'Invalid tree item request.'];
+        yield 'unknown outcome' => [2, $rename, new \RuntimeException('private database detail'), 502, 'Save outcome is uncertain. Reload before retrying.'];
+    }
+
+    /** @param array<string, string> $fields */
+    #[DataProvider('refusedItemChanges')]
+    public function testARefusedItemChangeSaysWhy(int $tree, array $fields, ?\Throwable $failure, int $status, string $message): void
+    {
+        $this->writeFailure = $failure;
+
+        $response = $this->post('/graphing/trees/' . $tree . '/items', $fields + ['_token' => 'csrf-token']);
+
+        self::assertSame($status, $response->getStatusCode());
+        self::assertStringContainsString($message, (string) $response->getContent());
+        self::assertStringNotContainsString('private database detail', (string) $response->getContent());
+        self::assertNull($response->headers->get('Location'));
+        self::assertSame([], $this->operations);
+    }
+
+    public function testASavedItemChangeKeepsTheSearchPanesFilters(): void
+    {
+        $response = $this->post('/graphing/trees/2/items?sfilter=north&site_id=1,2&gfilter=', [
+            'operation' => 'rename_node',
+            'id' => 'tbranch:21',
+            'text' => 'Renamed',
+            '_token' => 'csrf-token',
+        ]);
+
+        self::assertSame(303, $response->getStatusCode());
+        self::assertSame('/graphing/trees/2/items?saved=1&sfilter=north&site_id=1,2', str_replace('%2C', ',', (string) $response->headers->get('Location')));
+    }
+
+    /** @return iterable<string, array{\Throwable, int}> */
+    public static function failedNodeOperations(): iterable
+    {
+        yield 'not permitted' => [new TreeAccessDenied(false), 403];
+        yield 'session ended' => [new TreeAccessDenied(true), 401];
+        yield 'invalid' => [new \InvalidArgumentException('private detail'), 400];
+        yield 'unknown outcome' => [new \RuntimeException('private detail'), 502];
+    }
+
+    #[DataProvider('failedNodeOperations')]
+    public function testAFailedNodeOperationAnswersWithItsStatusAlone(\Throwable $failure, int $status): void
+    {
+        $this->writeFailure = $failure;
+
+        $response = $this->node('rename_node', ['id' => 'tbranch:21', 'text' => 'Renamed']);
+
+        self::assertSame($status, $response->getStatusCode());
+        self::assertSame($status === 400 || $status === 502 ? '' : 'Access denied.', $response->getContent());
+    }
+
+    /** @return iterable<string, array{string, array<string, string>, string}> */
+    public static function unusableAnswers(): iterable
+    {
+        yield 'not a result' => ['create_node', ['id' => '#', 'position' => '0', 'text' => 'Root'], 'saved'];
+        yield 'another node renamed' => ['rename_node', ['id' => 'tbranch:21', 'text' => 'Renamed'], '{"id":"tbranch:99","result":"true"}'];
+        yield 'rename not confirmed' => ['rename_node', ['id' => 'tbranch:21', 'text' => 'Renamed'], '{"id":"tbranch:21","result":"false"}'];
+        yield 'created without its title' => ['create_node', ['id' => '#', 'position' => '0', 'text' => 'Root'], '{"id":"tbranch:25"}'];
+    }
+
+    /** @param array<string, string> $fields */
+    #[DataProvider('unusableAnswers')]
+    public function testAnAnswerThatDoesNotConfirmTheChangeIsAFailure(string $action, array $fields, string $answer): void
+    {
+        $this->answer = $answer;
+
+        $response = $this->node($action, $fields);
+
+        self::assertSame(502, $response->getStatusCode());
+        self::assertSame('', $response->getContent());
+    }
+
+    public function testACopyAndAChildListAnswerInTheirOwnForms(): void
+    {
+        $this->answer = 'tbranch:26';
+        $copy = $this->node('copy_node', ['id' => 'tbranch:21', 'parent' => '#', 'position' => '0']);
+        self::assertSame(['tbranch:26', 'text/plain; charset=UTF-8'], [$copy->getContent(), $copy->headers->get('Content-Type')]);
+
+        $head = $this->kernel->handle(Request::create('/graphing/trees/nodes/get_node?tree_id=2&id=%23', 'HEAD'));
+        self::assertSame([200, ''], [$head->getStatusCode(), $head->getContent()]);
+    }
+
+    /** @param array<string, string> $fields */
+    private function node(string $action, array $fields): Response
+    {
+        return $this->post('/graphing/trees/nodes/' . $action, $fields + ['tree_id' => '2', '_token' => 'csrf-token']);
     }
 
     private function get(string $uri): Response

@@ -65,6 +65,30 @@ function end_output_buffers(\Closure $end): bool
 }
 
 /**
+ * The RRDtool command of a graph ("print_source" in $options), or what RRDtool
+ * answers to it ("get_error"), as text. rrdtool_function_graph() prints the
+ * command, as HTML, and an error of RRDtool; it returns only "OK", or why it did
+ * not build the command.
+ *
+ * @param array<string, mixed> $options
+ */
+function rrdtool_graph_text(int $graph, int $actor, array $options): string
+{
+    $meta = [];
+    ob_start();
+    try {
+        $answer = @\rrdtool_function_graph($graph, 1, $options + ['output_flag' => RRDTOOL_OUTPUT_STDERR], '', $meta, $actor);
+    } finally {
+        $printed = (string) ob_get_clean();
+    }
+    if (isset($options['print_source'])) {
+        $printed = html_entity_decode(strip_tags(str_replace('</pre>', PHP_EOL, $printed)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
+
+    return trim($printed . (is_string($answer) ? $answer : ''));
+}
+
+/**
  * Lets legacy output through unchanged and returns the function that prints the
  * result marker, on a line of its own, after that output.
  *
@@ -150,6 +174,17 @@ function roll_back(?\PDO $db): void
 function editor_session(int $actor): array
 {
     return ['sess_user_id' => $actor, 'sess_error_fields' => [], 'sess_field_values' => [], 'sess_messages' => []];
+}
+
+/**
+ * Whether a list can search for this regular expression. validate_is_regex()
+ * compiles it under its own match limits. db_qstr_rlike() then drops "|", "{"
+ * and "}", so what is left has to be an expression too, and in UTF-8, as the
+ * database reads it: "[ü-é]" is a range of bytes, but not of characters.
+ */
+function is_list_search(string $search): bool
+{
+    return \is_usable_regex($search) && \is_usable_regex(str_replace(['|', '{', '}'], '', $search), "\x01(*UTF)", "\x01");
 }
 
 /**

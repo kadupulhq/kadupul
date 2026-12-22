@@ -183,8 +183,7 @@ rebase on main before regenerating baselines.
 - The delete action detaches children (`graph_template_id = 0`,
   `local_graph_template_graph_id = 0`) instead of deleting graphs or data sources.
 - `aggregate_templates.php` runs `push_out_aggregates()` after a save and reports
-  its failure; `tests/Fixtures/aggregate-caller-save-refusal.php` is the existing
-  reference for that refusal.
+  its failure.
 
 Recorded for the device template slices (T1, T1b):
 

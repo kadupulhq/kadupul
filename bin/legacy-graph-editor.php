@@ -248,6 +248,9 @@ try {
         $source = (int) ($payload['source'] ?? -1);
         $orphans = (bool) ($payload['orphans'] ?? false);
         $rfilter = is_string($payload['rfilter'] ?? null) ? $payload['rfilter'] : '';
+        if (!\Kadupul\LegacyWorker\is_list_search($rfilter)) {
+            throw new GraphRejected('Invalid list filters.');
+        }
         $localIds = is_string($payload['local_graph_ids'] ?? null) ? $payload['local_graph_ids'] : '';
         $rows = max(1, min(100, (int) ($payload['rows'] ?? 25)));
         $page = max(1, (int) ($payload['page'] ?? 1));
@@ -606,7 +609,9 @@ try {
             $debugCommand = null;
             $debugOutput = null;
             if ($debug) {
-                [$debugCommand, $debugOutput] = \Kadupul\LegacyWorker\rrdtool_debug($id, ['graph_start' => -86400, 'graph_end' => '-' . (int) read_config_option('poller_interval')], $command['actor']);
+                $window = ['graph_start' => -86400, 'graph_end' => '-' . (int) read_config_option('poller_interval')];
+                $debugCommand = \Kadupul\LegacyWorker\rrdtool_graph_text($id, $command['actor'], ['print_source' => 1] + $window);
+                $debugOutput = \Kadupul\LegacyWorker\rrdtool_graph_text($id, $command['actor'], ['get_error' => 1] + $window);
             }
 
             $revision = graphWorkerRevision($db, $id, false);

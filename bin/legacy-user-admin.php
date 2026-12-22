@@ -256,11 +256,13 @@ try {
 
         $oldPassword = '';
         $oldRealm = 0;
+        $oldLocked = '';
         $history = '-1';
         if ($id > 0) {
             $current = kadupul_user_admin_unchanged($id, $payload);
             $oldPassword = (string) ($current['password'] ?? '');
             $oldRealm = (int) ($current['realm'] ?? 0);
+            $oldLocked = (string) ($current['locked'] ?? '');
             $history = (string) ($current['password_history'] ?? '-1');
         }
 
@@ -336,7 +338,9 @@ try {
             $enabled = !empty($data['enabled']) ? 'on' : '';
         }
 
-        $locked = ($id > 0 && $id !== $actorId && $id !== $adminUserId && !empty($data['locked'])) ? 'on' : '';
+        // Nobody locks the primary administrator here, but a lock that it has stays until it is cleared.
+        $lockable = $id > 0 && $id !== $actorId && ($id !== $adminUserId || $oldLocked === 'on');
+        $locked = $lockable && !empty($data['locked']) ? 'on' : '';
 
         $save = [
             'id' => $id,
@@ -409,11 +413,13 @@ try {
         );
         $_REQUEST = $_POST;
         $_SESSION['sess_error_fields'] = [];
-        save_user_settings($id);
-        reset_user_perms($id);
-        if (!empty($_SESSION['sess_error_fields'])) {
-            throw new UserAdminRejected('One or more User Settings contain invalid values.');
-        }
+        \Kadupul\LegacyWorker\store_account_settings($id, static function () use ($id): void {
+            save_user_settings($id);
+            if (!empty($_SESSION['sess_error_fields'])) {
+                throw new UserAdminRejected('One or more User Settings contain invalid values.');
+            }
+            reset_user_perms($id);
+        });
         $status = 'ok';
     } elseif ($command['action'] === 'update_policy') {
         $id = is_int($payload['id'] ?? null) ? $payload['id'] : 0;

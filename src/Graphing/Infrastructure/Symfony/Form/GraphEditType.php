@@ -70,7 +70,8 @@ final class GraphEditType extends AbstractType
         if ($state->canChangeTemplate) {
             $builder->add('template_spec', ChoiceType::class, [
                 'label' => 'Selected Graph Template',
-                'choices' => RecordChoices::labelled($state->templates),
+                // PHP keys a numeric template as an int; the Graph editor reads the chosen one as a string.
+                'choices' => array_map(strval(...), RecordChoices::labelled($state->templates)),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
                 'disabled' => $state->locked,

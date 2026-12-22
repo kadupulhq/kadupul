@@ -163,27 +163,28 @@ final readonly class LegacyDataTemplateEditorGateway implements DataTemplateEdit
     #[\Override]
     public function delete(int $actorId, DataTemplateSelection $selection): void
     {
-        $this->change($actorId, 'delete', $selection, ['revisions' => $selection->revisions]);
+        $this->change($actorId, 'delete', $selection, ['revisions' => $selection->revisions], static fn(array $result): array => $result);
     }
 
     #[\Override]
     public function duplicate(int $actorId, DataTemplateSelection $selection, string $titleFormat): array
     {
-        $result = $this->change($actorId, 'duplicate', $selection, [
+        return $this->change($actorId, 'duplicate', $selection, [
             'revisions' => $selection->revisions,
             'title_format' => $titleFormat,
-        ]);
-        $created = $result['ids'] ?? null;
-        if (!is_array($created) || !array_is_list($created) || count($created) !== count($selection->ids())) {
-            throw new \RuntimeException('Duplicate outcome is unknown. Reload before retrying.');
-        }
-        foreach ($created as $newId) {
-            if (!is_int($newId) || $newId < 1) {
+        ], static function (array $result) use ($selection): array {
+            $created = $result['ids'] ?? null;
+            if (!is_array($created) || !array_is_list($created) || count($created) !== count($selection->ids())) {
                 throw new \RuntimeException('Duplicate outcome is unknown. Reload before retrying.');
             }
-        }
+            foreach ($created as $newId) {
+                if (!is_int($newId) || $newId < 1) {
+                    throw new \RuntimeException('Duplicate outcome is unknown. Reload before retrying.');
+                }
+            }
 
-        return $created;
+            return $created;
+        });
     }
 
     #[\Override]
@@ -192,19 +193,21 @@ final readonly class LegacyDataTemplateEditorGateway implements DataTemplateEdit
         $this->change($actorId, 'change_profile', $selection, [
             'revisions' => $selection->revisions,
             'profile_id' => $profileId,
-        ]);
+        ], static fn(array $result): array => $result);
     }
 
     /**
+     * @template T of array<mixed>
      * @param array<string, mixed> $payload
-     * @return array<mixed>
+     * @param \Closure(array<mixed>): T $verify reads the answer, and throws when it does not prove the change
+     * @return T
      */
-    private function change(int $actorId, string $action, DataTemplateSelection $selection, array $payload): array
+    private function change(int $actorId, string $action, DataTemplateSelection $selection, array $payload, \Closure $verify): array
     {
         $nonce = bin2hex(random_bytes(16));
         $outcome = [AuditEvent::ALLOWED, AuditEvent::FAILED];
         try {
-            $result = $this->run($actorId, $action, 0, $payload, $nonce, self::LONG_TIMEOUT);
+            $result = $verify($this->run($actorId, $action, 0, $payload, $nonce, self::LONG_TIMEOUT));
             $outcome[1] = AuditEvent::SUCCEEDED;
 
             return $result;

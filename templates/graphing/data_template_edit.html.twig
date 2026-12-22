@@ -30,10 +30,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
             {% for tab in state.rrdTabs %}
                 <li>
                     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer ids. #}
-                    <a{% if tab.id == state.viewRrd %} aria-current="page"{% endif %} href="{{ path('data_template_edit', {id: template.id, view_rrd: tab.id}) }}">{{ loop.index }}: {{ tab.name is same as('') ? 'Unnamed'|trans : tab.name }}</a>
+                    <a id="data-source-item-{{ tab.id }}"{% if tab.id == state.viewRrd %} aria-current="page"{% endif %} href="{{ path('data_template_edit', {id: template.id, view_rrd: tab.id}) }}">{{ loop.index }}: {{ tab.name is same as('') ? 'Unnamed'|trans : tab.name }}</a>
                     {% if not state.inUse %}
                         {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer ids. #}
-                        · <a href="{{ path('data_template_item_remove', {id: template.id, item: tab.id}) }}" aria-label="{{ 'Remove Data Source Item %name%'|trans({'%name%': tab.name}) }}">{{ 'Remove'|trans }}</a>
+                        · <a href="{{ path('data_template_item_remove', {id: template.id, item: tab.id}) }}" id="data-source-item-remove-{{ tab.id }}" aria-labelledby="data-source-item-remove-{{ tab.id }} data-source-item-{{ tab.id }}">{{ 'Remove'|trans }}</a>
                     {% endif %}
                 </li>
             {% endfor %}

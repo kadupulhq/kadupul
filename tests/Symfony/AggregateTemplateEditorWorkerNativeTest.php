@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 require_once __DIR__ . '/ApplicationWorker.php';
+require_once __DIR__ . '/UnremovableWorkerBuffer.php';
 
 use Kadupul\Graphing\Domain\AggregateTemplateEdit;
 use Kadupul\Graphing\Domain\AggregateTemplateEditorState;
@@ -25,6 +26,8 @@ use Symfony\Component\Yaml\Yaml;
  */
 final class AggregateTemplateEditorWorkerNativeTest extends TestCase
 {
+    use UnremovableWorkerBuffer;
+
     private const array TABLES = ['aggregate_graph_templates', 'aggregate_graph_templates_item', 'aggregate_graph_templates_graph', 'aggregate_graphs', 'aggregate_graphs_items', 'graph_templates_item'];
     private static ?\PDO $administrator = null;
     private static string $candidate = '';
@@ -523,6 +526,12 @@ final class AggregateTemplateEditorWorkerNativeTest extends TestCase
             self::assertSame([1, 'failed'], [$status, $answer['status']], $action);
         }
         self::assertSame($before, $this->state());
+    }
+
+    public function testOutputThatCannotBeDroppedFailsTheCommand(): void
+    {
+        [$status, $answer] = self::withUnremovableBuffer(fn(): array => $this->worker(9, 'find', [], '1', 1));
+        self::assertSame([1, 'failed', []], [$status, $answer['status'], $answer['result']]);
     }
 
     public function testAMalformedCommandIsRefusedBeforeTheDatabaseIsTouched(): void

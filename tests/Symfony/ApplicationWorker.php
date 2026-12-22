@@ -27,10 +27,10 @@ final class ApplicationWorker
     public const array MARKERS = ['native-application-worker-completed'];
     /** Measured besides the worker: what the migrated pages reach through their workers alone. */
     public const array LIBRARIES = [
-        'bin/worker-graph-access.php', 'bin/worker-graph-parameters.php', 'bin/worker-identity.php', 'bin/worker-io.php',
+        'bin/automation-rule-preview.php', 'bin/worker-graph-access.php', 'bin/worker-graph-parameters.php', 'bin/worker-identity.php', 'bin/worker-io.php',
         'bin/worker-main-database.php', 'lib/aggregate.php', 'lib/api_data_source.php', 'lib/api_tree.php', 'lib/auth_profile.php',
         'lib/automation_rule_preview.php', 'lib/graph_item_editor.php', 'lib/graphs.php', 'lib/html_graph.php',
-        'lib/user_domains.php', 'lib/user_group_admin.php',
+        'lib/user_group_admin.php',
     ];
     private const array SOURCES = [
         'composer.lock', 'tests/composer.lock', 'cacti.sql', 'include/cacti_version', 'include/cli_check.php', 'include/global.php',
@@ -43,8 +43,11 @@ final class ApplicationWorker
     private string $reports = '';
     private string $scenario = '';
 
-    /** @param string $worker path below the application, such as bin/legacy-graph-editor.php */
-    public function __construct(private readonly string $application, private readonly string $worker) {}
+    /**
+     * @param string $worker path below the application, such as bin/legacy-graph-editor.php
+     * @param list<string> $reduced libraries of which the application holds only some functions: their lines are not those of the original, so they are not measured
+     */
+    public function __construct(private readonly string $application, private readonly string $worker, private readonly array $reduced = []) {}
 
     /** @return list<string> */
     public static function sources(string $worker): array
@@ -170,7 +173,8 @@ final class ApplicationWorker
             [...(self::$childPcovLoaded ? [] : ['-d', 'extension=pcov.so']), '-d', 'pcov.enabled=1', '-d', 'pcov.directory=/',
                 '-d', 'pcov.exclude=~/(include/vendor|tests)/~', '-d', 'auto_prepend_file=' . dirname(__DIR__, 2) . '/' . self::PRODUCER],
             ['KADUPUL_WORKER_COVERAGE_APPLICATION' => $this->application, 'KADUPUL_WORKER_COVERAGE_REPORTS' => $this->reports,
-                'KADUPUL_WORKER_COVERAGE_WORKER' => $this->worker, 'KADUPUL_WORKER_COVERAGE_SCENARIO' => $this->scenario],
+                'KADUPUL_WORKER_COVERAGE_WORKER' => $this->worker, 'KADUPUL_WORKER_COVERAGE_SCENARIO' => $this->scenario,
+                'KADUPUL_WORKER_COVERAGE_REDUCED' => json_encode($this->reduced, JSON_THROW_ON_ERROR)],
         ];
     }
 }

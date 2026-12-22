@@ -12,9 +12,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <h1>{{ state.id > 0 ? 'Graph [edit: %name%]'|trans({'%name%': state.title}) : 'Graph [new]'|trans }}</h1>
 
     {% if saved == '1' or saved == 'item' %}
-        <p role="status">{{ 'Record Updated'|trans }}</p>
+        <p><output>{{ 'Record Updated'|trans }}</output></p>
     {% elseif saved == 'unchanged' %}
-        <p role="status">{{ 'No changes were necessary.'|trans }}</p>
+        <p><output>{{ 'No changes were necessary.'|trans }}</output></p>
     {% endif %}
 
     {% if state.id > 0 %}
