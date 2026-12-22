@@ -268,6 +268,27 @@ trait IdentityWorkerCandidate
         self::assertSame(array_map(strval(...), $ids), $this->column("SELECT value FROM probe_hooks WHERE hook = 'removed'"));
     }
 
+    /** Each form is written only over the record it was opened for; a missing revision counts as an old one. */
+    public function testAChangeNeedsTheCurrentRevision(): void
+    {
+        $id = self::TABLE === 'user_auth' ? 42 : 5;
+        $changes = self::changes() + ['apply' => ['operation' => 'disable']];
+        foreach ($changes as $action => $payload) {
+            $stale = $this->revision($id);
+            $this->db->exec('UPDATE ' . self::TABLE . ' SET policy_hosts = 3 - policy_hosts WHERE id = ' . $id);
+            $before = $this->state();
+            $named = static fn(string $revision): array => $payload + ($action === 'apply' ? ['revisions' => [$id => $revision]] : ['id' => $id, 'expected_revision' => $revision]);
+            foreach ([$stale, '', str_repeat('0', 64)] as $revision) {
+                self::assertSame('conflict', $this->ask($action, $named($revision))['status'], $action);
+            }
+            if ($action !== 'apply') {
+                self::assertSame('conflict', $this->ask($action, ['id' => $id] + $payload)['status'], $action);
+            }
+            self::assertSame($before, $this->state(), $action);
+            self::assertSame('ok', $this->ask($action, $named($this->revision($id)))['status'], $action);
+        }
+    }
+
     public function testAnUnknownPermissionTypeOrPolicyIsRefused(): void
     {
         $id = self::TABLE === 'user_auth' ? 42 : 5;

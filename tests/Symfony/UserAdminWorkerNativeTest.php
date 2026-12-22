@@ -403,15 +403,22 @@ final class UserAdminWorkerNativeTest extends TestCase
         self::assertSame(['2'], $this->column("SELECT value FROM settings_user WHERE user_id = 42 AND name = 'default_view_mode'"));
     }
 
+    /** @return array<string, array<string, mixed>> one valid payload for every change of one user */
+    private static function changes(): array
+    {
+        return [
+            'save_general' => ['data' => ['username' => 'renamed', 'realm' => 0, 'enabled' => true, 'password_change' => true, 'login_opts' => 1]],
+            'save_realms' => ['realm_ids' => [8, 12]],
+            'save_settings' => ['settings' => ['default_view_mode' => '2']],
+            'update_policy' => ['policy_column' => 'policy_trees', 'policy_value' => 2],
+            'change_permissions' => ['perm_kind' => 'groups', 'operation' => 'add', 'item_ids' => [6]],
+        ];
+    }
+
     public function testAMissingUserIsNotFoundByAnyChange(): void
     {
         $before = $this->state();
-        $changes = [
-            'save_general' => ['data' => ['username' => 'ghost']], 'save_realms' => ['realm_ids' => [7]], 'save_settings' => ['settings' => []],
-            'update_policy' => ['policy_column' => 'policy_trees', 'policy_value' => 2],
-            'change_permissions' => ['perm_kind' => 'groups', 'operation' => 'add', 'item_ids' => [5]],
-        ];
-        foreach ($changes as $action => $payload) {
+        foreach (self::changes() as $action => $payload) {
             self::assertSame('not_found', $this->ask($action, ['id' => 99, 'expected_revision' => str_repeat('a', 64)] + $payload)['status'], $action);
         }
         self::assertSame('not_found', $this->ask('apply', ['operation' => 'enable', 'revisions' => [99 => str_repeat('a', 64)]])['status']);
