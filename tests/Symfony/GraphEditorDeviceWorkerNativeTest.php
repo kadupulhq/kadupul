@@ -956,6 +956,53 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         self::assertSame([[], []], [($page = $this->confirmation('delete', [107]))['delete_modes'], $page['referenced_data_sources']]);
     }
 
+    /** The caches are MEMORY tables, which a server may refuse to change together with the removal itself. */
+    public function testAStatisticsCacheThatCannotBeClearedDoesNotFailASavedRemoval(): void
+    {
+        $this->templated();
+        $this->db->exec("INSERT INTO user_auth_realm (user_id, realm_id) VALUES (9, 3);
+            INSERT INTO data_source_stats_hourly_cache (local_data_id, rrd_name, time, value) VALUES (301, 'traffic', NOW(), 1), (302, 'traffic', NOW(), 1);
+            INSERT INTO data_source_stats_hourly_last (local_data_id, rrd_name, value, calculated) VALUES (301, 'traffic', 1, 1), (302, 'traffic', 1, 1)");
+        $this->db->exec("CREATE TRIGGER probe_cache BEFORE DELETE ON data_source_stats_hourly_cache FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'private cache detail'");
+        $cached = fn(string $table): array => array_map(intval(...), $this->db->query("SELECT local_data_id FROM data_source_stats_hourly_$table ORDER BY 1")->fetchAll(\PDO::FETCH_COLUMN));
+
+        self::assertSame(['ok', ['applied' => 1]], $this->apply('delete', [101], ['delete_type' => 2]));
+
+        self::assertNotContains('301', array_column($this->state()['data_local'], 'id'));
+        self::assertSame(['1:101'], $this->told());
+        // The other cache is still cleared.
+        self::assertSame([[301, 302], [302]], [$cached('cache'), $cached('last')]);
+        self::assertStringContainsString('Data sources were removed, but their rows in data_source_stats_hourly_cache could not be cleared', (string) file_get_contents(self::$candidate . '/log/cacti.log'));
+    }
+
+    public function testARemovalThatFailsOnACollectorIsUndoneHereAndLogged(): void
+    {
+        $this->templated();
+        // poller.dbdefault holds 20 characters. This collector has one of the tables that a removal clears, so the next one fails.
+        $collector = 'gc_' . bin2hex(random_bytes(6));
+        $this->db->exec("CREATE DATABASE `$collector`");
+        try {
+            $this->db->exec("CREATE TABLE `$collector`.data_input_data LIKE data_input_data;
+                INSERT INTO user_auth_realm (user_id, realm_id) VALUES (9, 3); UPDATE host SET poller_id = 2 WHERE id = 12");
+            $source = (int) $this->db->query('SELECT id FROM data_template_data WHERE local_data_id = 301')->fetchColumn();
+            $this->db->exec("INSERT INTO `$collector`.data_input_data (data_input_field_id, data_template_data_id, value) VALUES (1, $source, 'kept')");
+            preg_match('/host=([^;]+)/', self::$dsn, $host);
+            preg_match('/port=([0-9]+)/', self::$dsn, $port);
+            // 127.1 is this server under a name that is not taken for the primary itself.
+            $this->db->prepare("INSERT INTO poller (id, name, hostname, dbhost, dbuser, dbpass, dbdefault, dbport, dbretries) VALUES (2, 'Remote', 'collector.invalid', ?, ?, ?, ?, ?, 1)")
+                ->execute([in_array($host[1], ['127.0.0.1', 'localhost'], true) ? '127.1' : $host[1], getenv('KADUPUL_TEST_MYSQL_USER') ?: 'root', getenv('KADUPUL_TEST_MYSQL_PASSWORD') ?: '', $collector, $port[1] ?? '3306']);
+            $before = $this->state();
+
+            self::assertSame('failed', $this->apply('delete', [101], ['delete_type' => 2])[0]);
+
+            self::assertSame($before, $this->state());
+            self::assertSame(0, (int) $this->db->query("SELECT COUNT(*) FROM `$collector`.data_input_data")->fetchColumn());
+            self::assertStringContainsString('Collector changes may be partial; reconcile collectors before retrying.', (string) file_get_contents(self::$candidate . '/log/cacti.log'));
+        } finally {
+            $this->db->exec("DROP DATABASE IF EXISTS `$collector`");
+        }
+    }
+
     public function testADataSourceOfAnotherOwnerOrTooManyGraphsAreNotDeleted(): void
     {
         $this->catalog();

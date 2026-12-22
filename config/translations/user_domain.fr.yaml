@@ -61,7 +61,7 @@ Next: Suivant
 'Access denied.': 'Accès refusé.'
 'Select at least one User Domain.': 'Select at least one User Domain.'
 'Unexpected fields were submitted.': 'Des champs inattendus ont été soumis.'
-'Action outcome is uncertain. Reload before retrying.': 'Action outcome is uncertain. Reload before retrying.'
+'Action outcome is uncertain. Reload before retrying.': 'Le résultat de l’action est incertain. Rechargez avant de réessayer.'
 'Unable to load User Domains. Reload before retrying.': 'Unable to load User Domains. Reload before retrying.'
 'One or more selected User Domains changed since you opened this page. Reload before retrying.': 'One or more selected User Domains changed since you opened this page. Reload before retrying.'
 'This User Domain form has expired. Open User Domains again and use the editor.': 'This User Domain form has expired. Open User Domains again and use the editor.'

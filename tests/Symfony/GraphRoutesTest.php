@@ -41,6 +41,7 @@ final class GraphRoutesTest extends TestCase
     /** Thrown by the page's own permission check, after the route's realm check has passed. */
     private ?\Throwable $accessFailure = null;
     private ?\Throwable $readFailure = null;
+    private ?\Throwable $applyFailure = null;
     /** @var list<array<string, mixed>> */
     private array $listFilters = [];
     /** @var list<int> */
@@ -221,6 +222,9 @@ final class GraphRoutesTest extends TestCase
         });
         $gateway->method('apply')->willReturnCallback(function (int $actorId, string $operation, array $revisions, array $options): array {
             $this->applied[] = [$operation, $revisions, $options];
+            if ($this->applyFailure !== null) {
+                throw $this->applyFailure;
+            }
 
             return $operation === 'create-aggregate' ? ['aggregate_graph_id' => 300] : [];
         });
@@ -473,6 +477,25 @@ final class GraphRoutesTest extends TestCase
         self::assertSame('/graphing/aggregates/300/edit', $post->headers->get('Location'));
         $options = $this->applied[0][2];
         self::assertSame([8, 2, 1, 3], [$options['aggregate_graph_type'], $options['aggregate_total'], $options['aggregate_total_type'], $options['aggregate_order_type']]);
+    }
+
+    public function testAnAggregateThatCouldNotBeCreatedIsReportedOnItsForm(): void
+    {
+        $get = $this->request('GET', '/graphing/graphs/actions/create-aggregate?id[]=101');
+        $this->applyFailure = new \RuntimeException('private database detail');
+
+        $post = $this->request('POST', '/graphing/graphs/actions/create-aggregate', ['graph_action' => [
+            '_token' => $this->extractToken((string) $get->getContent(), 'graph_action[_token]'),
+            'selection' => '101', 'revisions' => json_encode([101 => self::REVISION], JSON_THROW_ON_ERROR),
+            'title_format' => 'Combined Traffic', 'gprint_prefix' => '|host_description|', 'aggregate_graph_type' => '8',
+            'aggregate_total' => '2', 'aggregate_total_type' => '1', 'aggregate_total_prefix' => 'Total', 'aggregate_order_type' => '3',
+        ]]);
+
+        self::assertSame(502, $post->getStatusCode());
+        self::assertCount(1, $this->applied);
+        self::assertStringContainsString('Action outcome is uncertain. Reload before retrying.', (string) $post->getContent());
+        self::assertStringContainsString('value="Combined Traffic"', (string) $post->getContent());
+        self::assertStringNotContainsString('private database detail', (string) $post->getContent());
     }
 
     public function testAReportIsOfferedTheTimespanOfTheUserAndACentredGraph(): void
