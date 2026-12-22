@@ -362,6 +362,7 @@ final class UserAdminRoutesTest extends TestCase
         // Legacy URL forwarding & refusals.
         self::assertSame('/administration/users', $this->request('GET', '/administration/users/legacy')->headers->get('Location'));
         self::assertSame('/administration/users?rows=50&page=2&sort_column=name&sort_direction=DESC', $this->request('GET', '/administration/users/legacy?page=2&rows=50&sort_column=username&sort_direction=DESC')->headers->get('Location'));
+        self::assertSame('/administration/users?filter=bob&group=5&login=6&realm=3', $this->request('GET', '/administration/users/legacy?filter=bob&group=5&realm=3&login=6&header=false')->headers->get('Location'));
         self::assertSame('/administration/users/new', $this->request('GET', '/administration/users/legacy?action=user_edit')->headers->get('Location'));
         self::assertSame('/administration/users/7/edit?tab=realms', $this->request('GET', '/administration/users/legacy?action=user_edit&id=7&tab=realms')->headers->get('Location'));
         self::assertSame(405, $this->request('GET', '/administration/users/legacy?update_policy=1&id=7')->getStatusCode());

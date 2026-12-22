@@ -361,6 +361,41 @@ final class AdministrationCatalogNativeTest extends TestCase
         return $this->catalog($screen)->read($screen, ListFilters::fromQuery($screen, []));
     }
 
+    public function testUserFiltersUseTheOldPagesRules(): void
+    {
+        $screen = ListScreen::Users;
+        $catalog = $this->catalog($screen);
+        self::assertInstanceOf(AdministrationFilterChoices::class, $catalog);
+        // Realm, days since the last login or null for none.
+        foreach ([1 => [0, 1], 2 => [2, 20], 3 => [3, 45], 4 => [1001, 100], 5 => [1002, 200], 6 => [0, null]] as $id => [$realm, $days]) {
+            $this->insert('user_auth', ['id' => $id, 'username' => 'user' . $id, 'realm' => $realm]);
+            if ($days !== null) {
+                $this->database->executeStatement("INSERT INTO user_log (username, user_id, time, result, ip) VALUES (?, ?, DATE_SUB(NOW(), INTERVAL $days DAY), 1, ''), (?, ?, DATE_SUB(NOW(), INTERVAL 300 DAY), 1, '')", ['user' . $id, $id, 'user' . $id, $id]);
+            }
+        }
+        foreach ([[7, 'Alpha', 'Second'], [8, 'Beta', 'First'], [9, 'Gamma', '']] as [$id, $name, $description]) {
+            $this->insert('user_auth_group', ['id' => $id, 'name' => $name, 'description' => $description]);
+        }
+        foreach ([[7, 1], [7, 4], [8, 1]] as [$group, $user]) {
+            $this->insert('user_auth_group_members', ['group_id' => $group, 'user_id' => $user]);
+        }
+        $shown = static fn(array $query): array => array_map('intval', array_column($catalog->read($screen, ListFilters::fromQuery($screen, $query + ['sort_column' => 'id'])), 'id'));
+        foreach (['-1' => [1, 2, 3, 4, 5, 6], '0' => [1, 6], '2' => [2], '3' => [3], '4' => [4, 5]] as $realm => $ids) {
+            self::assertSame($ids, $shown(['realm' => (string) $realm]), 'realm ' . $realm);
+        }
+        foreach (['-1' => [1, 2, 3, 4, 5, 6], '7' => [1, 4], '8' => [1], '99' => []] as $group => $ids) {
+            self::assertSame($ids, $shown(['group' => (string) $group]), 'group ' . $group);
+        }
+        foreach ([[1, 2, 3, 4, 5, 6], [1], [1, 2], [3, 4, 5], [4, 5], [5], [6]] as $login => $ids) {
+            self::assertSame($ids, $shown(['login' => (string) $login]), 'login ' . $login);
+        }
+        // Every filter narrows the others and the search, whose own alternatives stay together.
+        self::assertSame([4], $shown(['filter' => 'user', 'group' => '7', 'realm' => '4', 'login' => '4']));
+        self::assertSame([], $shown(['filter' => 'user1', 'realm' => '4']));
+        self::assertSame(['group' => [8 => 'First', 9 => 'Gamma', 7 => 'Second']], $catalog->choices($screen, ListFilters::fromQuery($screen, [])));
+        self::assertSame([], $catalog->choices(ListScreen::UserGroups, ListFilters::fromQuery(ListScreen::UserGroups, [])));
+    }
+
     public function testDeviceTemplateFiltersUseTheOldPagesRules(): void
     {
         $screen = ListScreen::DeviceTemplates;

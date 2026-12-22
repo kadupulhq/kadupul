@@ -59,7 +59,7 @@ abstract readonly class LegacyPrincipalController
 
         try {
             return match ($query['action'] ?? '') {
-                '', 'list' => $this->responses->redirect($kind->listRoute(), LegacyListLinks::listQuery($kind->listScreen(), $query, self::LIST_KEYS, $sortAliases), 302),
+                '', 'list' => $this->responses->redirect($kind->listRoute(), LegacyListLinks::listQuery($kind->listScreen(), $query, [...self::LIST_KEYS, ...array_keys($kind->listScreen()->extraFilters())], $sortAliases), 302),
                 $editAction => $this->editor($kind, $query),
                 default => is_string($query['action'])
                     ? $this->responses->text($kind, $kind->message('use_current_forms'), 405, headers: ['Allow' => 'GET, HEAD'])

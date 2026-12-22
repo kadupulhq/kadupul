@@ -13,13 +13,14 @@ namespace Kadupul\IdentityAccess\Infrastructure\Persistence;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Kadupul\Navigation\Contract\AdministrationCatalog;
+use Kadupul\Navigation\Contract\AdministrationFilterChoices;
 use Kadupul\Navigation\Contract\Administration\ListFilters;
 use Kadupul\Navigation\Contract\Administration\ListScreen;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
 #[AutoconfigureTag('kadupul.administration_catalog')]
-final readonly class DbalIdentityAccessAdministrationCatalog implements AdministrationCatalog
+final readonly class DbalIdentityAccessAdministrationCatalog implements AdministrationCatalog, AdministrationFilterChoices
 {
     public function __construct(
         #[Autowire(service: 'doctrine.dbal.web_connection')]
@@ -78,11 +79,12 @@ SQL,
         $where = implode(' OR ', array_map(static fn(string $column): string => 'listing.' . $column . ' LIKE ?', $search));
         $params = array_fill(0, count($search), '%' . $filters->filter . '%');
         $types = array_fill(0, count($search), ParameterType::STRING);
+        [$narrowed, $group] = $screen === ListScreen::Users ? self::narrowed($filters->extra) : ['', []];
         $rawRows = $this->database->fetchAllAssociative(
-            'SELECT listing.* FROM (' . $source . ') listing WHERE (' . $where . ') ORDER BY listing.'
+            'SELECT listing.* FROM (' . $source . ') listing WHERE (' . $where . ')' . $narrowed . ' ORDER BY listing.'
                 . $filters->sortColumn . ' ' . $filters->sortDirection . ', listing.id ASC LIMIT ? OFFSET ?',
-            [...$params, $filters->rows + 1, ($filters->page - 1) * $filters->rows],
-            [...$types, ParameterType::INTEGER, ParameterType::INTEGER],
+            [...$params, ...$group, $filters->rows + 1, ($filters->page - 1) * $filters->rows],
+            [...$types, ...array_fill(0, count($group), ParameterType::INTEGER), ParameterType::INTEGER, ParameterType::INTEGER],
         );
         $rows = [];
         foreach ($rawRows as $row) {
@@ -93,5 +95,48 @@ SQL,
             $rows[] = $clean;
         }
         return $rows;
+    }
+
+    #[\Override]
+    public function choices(ListScreen $screen, ListFilters $filters): array
+    {
+        if ($screen !== ListScreen::Users) {
+            return [];
+        }
+        $groups = [];
+        foreach ($this->database->fetchAllAssociative("SELECT id, COALESCE(NULLIF(description, ''), name) AS label FROM user_auth_group ORDER BY label, id") as $row) {
+            if (is_numeric($row['id']) && is_string($row['label'])) {
+                $groups[(string) $row['id']] = $row['label'];
+            }
+        }
+
+        return ['group' => $groups];
+    }
+
+    /**
+     * The conditions of the Users list's own filters.
+     *
+     * @param array<string, string> $chosen the validated filters
+     * @return array{string, list<int>}
+     */
+    private static function narrowed(array $chosen): array
+    {
+        $realm = (int) $chosen['realm'];
+        $group = (int) $chosen['group'];
+        $conditions = [
+            $realm < 0 ? '' : ' AND listing.auth_realm ' . ($realm === 4 ? '> 3' : '= ' . $realm),
+            match ($chosen['login']) {
+                '1' => ' AND listing.last_attempt > DATE_SUB(NOW(), INTERVAL 1 WEEK)',
+                '2' => ' AND listing.last_attempt > DATE_SUB(NOW(), INTERVAL 1 MONTH)',
+                '3' => ' AND listing.last_attempt < DATE_SUB(NOW(), INTERVAL 1 MONTH)',
+                '4' => ' AND listing.last_attempt < DATE_SUB(NOW(), INTERVAL 2 MONTH)',
+                '5' => ' AND listing.last_attempt < DATE_SUB(NOW(), INTERVAL 4 MONTH)',
+                '6' => ' AND listing.last_attempt IS NULL',
+                default => '',
+            },
+            $group < 1 ? '' : ' AND EXISTS (SELECT 1 FROM user_auth_group_members gm WHERE gm.user_id = listing.id AND gm.group_id = ?)',
+        ];
+
+        return [implode('', $conditions), $group < 1 ? [] : [$group]];
     }
 }
