@@ -242,19 +242,19 @@ msgid "Tree View"
 msgstr "العرض الشجري"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d دقائق"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d ثوانٍ"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 msgid "1 Minute"
 msgstr "دقيقة واحدة"
 
@@ -284,7 +284,6 @@ msgid "Delete all Graphs referencing the selected Data Sources."
 msgstr ""
 
 #: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/api_data_source.php
 msgid "External"
 msgstr "خارجي"
 
@@ -9282,46 +9281,16 @@ msgid "Line Width"
 msgstr "عرض الخط"
 
 #: lib/graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "يحتوي إدخال عنصر المبيان على قيمة غير صالحة."
-
-#: lib/graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "تعذر تأكيد إنشاء المبيان المجمّع. راجع إعدادات المبيان قبل إعادة المحاولة."
-
-#: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "جهاز مُجمَّع"
-
-#: lib/graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "تم إنشاء المبيان: %s"
 
 #: lib/graphs.php
 msgid "Damaged Graph"
 msgstr "مبيان معطوب"
 
-#: lib/graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "خطأ: لا يوجد مصدر معطيات مقترن. تحقق من القالب"
-
-#: lib/graphs.php
-msgid "Graph access denied"
-msgstr "تم رفض الولوج إلى المبيان"
-
 #: lib/graphs.php
 msgid "Not Applicable"
 msgstr "غير منطبق"
-
-#: lib/graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "وضع في شجرة (%s)"
-
-#: lib/graphs.php
-msgid "The selected Tree is not available."
-msgstr "الشجرة المحددة غير متاحة."
 
 #: lib/html.php
 msgid "#"
@@ -9976,10 +9945,6 @@ msgstr "محدد تاريخ البدء"
 #: lib/html_graph.php lib/html_tree.php
 msgid "Stop"
 msgstr "إيقاف"
-
-#: lib/html_graph.php
-msgid "The requested device is not available."
-msgstr "الجهاز المطلوب غير متاح."
 
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "To"
@@ -12654,6 +12619,10 @@ msgstr "محاولة إنشاء مبيان من قالب مبيان تمت إز�
 #, php-format
 msgid "Created: %s"
 msgstr "تاريخ الإنشاء: %s"
+
+#: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "خطأ: لا يوجد مصدر معطيات مقترن. تحقق من القالب"
 
 #: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"

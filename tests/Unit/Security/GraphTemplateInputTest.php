@@ -7,8 +7,7 @@ function runGraphInputProbe($program, array $arguments = array(), $coverage = nu
 {
     $root = dirname(__DIR__, 3);
     $directory = sys_get_temp_dir() . '/graph-input-' . bin2hex(random_bytes(8));
-    mkdir($directory . '/include', 0700, true);
-    file_put_contents($directory . '/include/auth.php', '<?php require_once ' . var_export($root . '/tests/Helpers/PhpSource.php', true) . ';eval(test_php_function_source(file_get_contents(' . var_export($root . '/lib/auth.php', true) . '), ' . var_export('auth_resource_id', true) . '));');
+    mkdir($directory, 0700);
     symlink($root . '/lib', $directory . '/lib');
     if ($coverage !== null) {
         $program = 'define("GRAPH_INPUT_TEST_COVERAGE",true);'
@@ -34,8 +33,6 @@ function runGraphInputProbe($program, array $arguments = array(), $coverage = nu
         return $stdout;
     } finally {
         unlink($directory . '/lib');
-        unlink($directory . '/include/auth.php');
-        rmdir($directory . '/include');
         foreach (glob($directory . '/*.coverage') as $report) {
             unlink($report);
         }
@@ -45,7 +42,9 @@ function runGraphInputProbe($program, array $arguments = array(), $coverage = nu
 
 // The page-level method, CSRF, shape and ownership checks of graph_templates_inputs.php
 // moved with the page; tests/Symfony/GraphTemplateInputRoutesTest.php and
-// GraphTemplateInputEditorTest.php exercise them on the Symfony routes.
+// GraphTemplateInputEditorTest.php exercise them on the Symfony routes. The graph save
+// moved to bin/legacy-graph-editor.php; tests/Symfony/GraphEditorWorkerAccessTest.php
+// exercises its input columns and values and the graphs and devices it refuses.
 
 test('graph input SQL rejects untrusted stored columns before further queries', function ($column) {
     $program = <<<'PHP'
@@ -139,94 +138,3 @@ draw_nontemplated_fields_graph_item(2, 0);
 PHP;
     expect(runGraphInputProbe($program, array($column), $this->getTestResultObject()->getCodeCoverage()))->toBe($valid ? 'BOUNDSTATUS:200' : 'STATUS:400');
 })->with(array(array('text_format', true), array('text_format, unapproved()', false), array('local_graph_id', false)));
-
-test('graph save rejects stored identifiers before persistence and binds approved input values', function ($column, $valid, $mode) {
-    $program = <<<'PHP'
-require $argv[1] . '/include/global_constants.php';
-require $argv[1] . '/lib/html_utility.php';
-function read_config_option($key) { return '0'; }
-function is_graph_allowed($id) { return (int) $id === 1; }
-function is_device_allowed($id) { return (int) $id === 1; }
-function cacti_log(...$args) {}
-function cacti_sizeof($value) { return is_array($value) ? count($value) : 0; }
-function __($text, ...$args) { return $text; }
-function api_plugin_hook_function($name, $value) { return $value; }
-function form_input_validate($value, ...$args) { return $value; }
-function is_error_message() { return false; }
-function sql_save(...$args) { throw new Exception('Persistence before input validation'); }
-function db_fetch_cell_prepared($sql, ...$args) { return strpos($sql, 'SELECT host_id FROM graph_local') !== false ? 1 : 2; }
-function db_fetch_assoc_prepared($sql, $params) {
-    return strpos($sql, 'SELECT id, column_name') !== false ? array(array('id' => 7, 'column_name' => $GLOBALS['argv'][2])) : array(array('id' => 88));
-}
-function db_execute_prepared($sql, $params) {
-    if (strpos($sql, 'SET `text_format` = ?') === false || $params !== array("safe' quoted", 88)) throw new Exception('Unsafe graph input UPDATE');
-    echo 'BOUND'; exit;
-}
-$_REQUEST = array('action' => 'save', 'save_component_input' => '1', 'local_graph_id' => '1', 'host_id_prev' => '1', 'host_id' => '1', 'graph_template_graph_id' => '0', 'local_graph_template_graph_id' => '0', 'graph_template_id' => '0', 'graph_template_id_prev' => '0', 'text_format_7' => "safe' quoted");
-if ($argv[3] !== 'input') {
-    $_REQUEST[$argv[3]] = '1';
-    $_REQUEST['graph_template_id'] = '2';
-}
-require './include/auth.php';
-require $argv[1] . '/lib/graph_template_input.php';
-require $argv[1] . '/lib/graphs.php';
-register_shutdown_function(function () { echo 'STATUS:' . (http_response_code() ?: 200); });
-api_graph_form_save();
-PHP;
-    expect(runGraphInputProbe($program, array($column, $mode), $this->getTestResultObject()->getCodeCoverage()))->toBe($valid ? 'BOUNDSTATUS:200' : 'STATUS:400');
-})->with(array(
-    array('text_format', true, 'input'),
-    array('text_format, unapproved()', false, 'input'),
-    array('local_graph_id', false, 'input'),
-    array('text_format, unapproved()', false, 'save_component_graph'),
-    array('local_graph_id', false, 'save_component_graph'),
-    array('text_format, unapproved()', false, 'save_component_graph_new'),
-));
-
-test('graph edits outside the user\'s graph or device scope are refused before any write', function ($request) {
-    $program = <<<'PHP'
-require $argv[1] . '/include/global_constants.php';
-require './include/auth.php';
-require $argv[1] . '/lib/html_utility.php';
-require $argv[1] . '/lib/graph_template_input.php';
-require $argv[1] . '/lib/graphs.php';
-function read_config_option($key) { return '0'; }
-function is_graph_allowed($id) { return (int) $id === 1; }
-function is_device_allowed($id) { return (int) $id === 1; }
-function api_graph_device_change_scope($graphId, $hostId) { return is_device_allowed($hostId); }
-function cacti_log(...$args) { $GLOBALS['denied'] = true; }
-function raise_message(...$args) { $GLOBALS['denied'] = true; }
-register_shutdown_function(function () { echo empty($GLOBALS['denied']) ? 'ALLOWED' : 'DENIED'; });
-function cacti_sizeof($value) { return is_array($value) ? count($value) : 0; }
-function cacti_count($value) { return cacti_sizeof($value); }
-function __($text, ...$args) { return $text; }
-function api_plugin_hook_function($name, $value) { return $value; }
-function form_input_validate($value, ...$args) { return $value; }
-function is_error_message() { return false; }
-function sql_save(...$args) { throw new Exception('Persisted'); }
-function db_execute_prepared(...$args) { throw new Exception('Persisted'); }
-function db_fetch_cell_prepared($sql, $params = array()) {
-    if (strpos($sql, 'SELECT host_id FROM graph_local') !== false) return 1;
-    if (strpos($sql, 'FROM graph_templates_graph') !== false) return (int) $params[0] === 10 ? 1 : 2;
-    return 0;
-}
-function db_fetch_assoc_prepared(...$args) { return array(); }
-$_REQUEST = json_decode($argv[2], true) + array('local_graph_id' => '1', 'host_id_prev' => '1', 'host_id' => '1', 'graph_template_graph_id' => '10', 'local_graph_template_graph_id' => '0', 'graph_template_id' => '0', 'graph_template_id_prev' => '0');
-$_POST = $_REQUEST;
-if (($_REQUEST['action'] ?? '') === 'graph_edit' || ($_REQUEST['action'] ?? '') === 'item') {
-    if (!graph_edit_graph_is_allowed((int) ($_REQUEST['id'] ?? 0))) {
-        graph_edit_access_denied();
-    }
-    exit;
-}
-api_graph_form_save();
-PHP;
-    expect(runGraphInputProbe($program, array(json_encode($request))))->toBe('DENIED');
-})->with(array(
-    'foreign graph' => array(array('action' => 'save', 'save_component_graph' => '1', 'local_graph_id' => '3')),
-    'negative target device' => array(array('action' => 'save', 'save_component_graph' => '1', 'host_id' => '-1')),
-    'foreign target device' => array(array('action' => 'save', 'save_component_graph' => '1', 'host_id' => '5')),
-    'foreign graph row' => array(array('action' => 'save', 'save_component_graph' => '1', 'graph_template_graph_id' => '11')),
-    'graph editor for a foreign graph' => array(array('action' => 'graph_edit', 'id' => '3')),
-    'item list for a foreign graph' => array(array('action' => 'item', 'id' => '3')),
-));

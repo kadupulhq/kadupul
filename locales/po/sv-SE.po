@@ -240,19 +240,19 @@ msgid "Tree View"
 msgstr "Trädvy"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d minuter"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d Sekunder"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 msgid "1 Minute"
 msgstr "1 minut"
 
@@ -282,7 +282,6 @@ msgid "Delete all Graphs referencing the selected Data Sources."
 msgstr ""
 
 #: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/api_data_source.php
 msgid "External"
 msgstr "Extern"
 
@@ -9264,46 +9263,16 @@ msgid "Line Width"
 msgstr "Linjebredd"
 
 #: lib/graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "En grafobjektsindata innehåller ett ogiltigt värde."
-
-#: lib/graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "Skapandet av den aggregerade grafen kunde inte bekräftas. Kontrollera grafinställningarna innan du försöker igen."
-
-#: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "Aggregerad enhet"
-
-#: lib/graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "Skapad graf: %s"
 
 #: lib/graphs.php
 msgid "Damaged Graph"
 msgstr "Skadad graf"
 
-#: lib/graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "ERROR: Ingen datakälla associerad. Kontrollera mall"
-
-#: lib/graphs.php
-msgid "Graph access denied"
-msgstr "Grafåtkomst nekad"
-
 #: lib/graphs.php
 msgid "Not Applicable"
 msgstr "Ej tillämpligt"
-
-#: lib/graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "Plats på ett träd (%s)"
-
-#: lib/graphs.php
-msgid "The selected Tree is not available."
-msgstr "Det valda trädet är inte tillgängligt."
 
 #: lib/html.php
 msgid "#"
@@ -9958,10 +9927,6 @@ msgstr "Välj startdatum"
 #: lib/html_graph.php lib/html_tree.php
 msgid "Stop"
 msgstr "Stoppa"
-
-#: lib/html_graph.php
-msgid "The requested device is not available."
-msgstr "Den begärda enheten är inte tillgänglig."
 
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "To"
@@ -12636,6 +12601,10 @@ msgstr "Försök att skapa en graf från en borttagen grafmall"
 #, php-format
 msgid "Created: %s"
 msgstr "Skapad: %s"
+
+#: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "ERROR: Ingen datakälla associerad. Kontrollera mall"
 
 #: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"

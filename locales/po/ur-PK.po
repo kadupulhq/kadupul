@@ -242,19 +242,19 @@ msgid "Tree View"
 msgstr "ٹری منظر"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d منٹ"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d سیکنڈ"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 msgid "1 Minute"
 msgstr "1 منٹ"
 
@@ -284,7 +284,6 @@ msgid "Delete all Graphs referencing the selected Data Sources."
 msgstr ""
 
 #: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/api_data_source.php
 msgid "External"
 msgstr "بیرونی"
 
@@ -9266,46 +9265,16 @@ msgid "Line Width"
 msgstr "لائن کی چوڑائی"
 
 #: lib/graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "گراف آئٹم ان پٹ میں ایک غلط قدر شامل ہے۔"
-
-#: lib/graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "ایگریگیٹ گراف کی تخلیق کی تصدیق نہیں ہو سکی۔ دوبارہ کوشش کرنے سے پہلے گراف کی ترتیبات کا جائزہ لیں۔"
-
-#: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "ایگریگیٹ شدہ ڈیوائس"
-
-#: lib/graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "گراف بنایا گیا: %s"
 
 #: lib/graphs.php
 msgid "Damaged Graph"
 msgstr "نقصان زدہ گراف"
 
-#: lib/graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "خرابی: کوئی ڈیٹا سورس منسلک نہیں ہے۔ ٹیمپلیٹ چیک کریں"
-
-#: lib/graphs.php
-msgid "Graph access denied"
-msgstr "گراف تک رسائی مسترد کر دی گئی"
-
 #: lib/graphs.php
 msgid "Not Applicable"
 msgstr "قابل اطلاق نہیں"
-
-#: lib/graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "ٹری پر شامل کریں (%s)"
-
-#: lib/graphs.php
-msgid "The selected Tree is not available."
-msgstr "منتخب کردہ ٹری دستیاب نہیں ہے۔"
 
 #: lib/html.php
 msgid "#"
@@ -9960,10 +9929,6 @@ msgstr "آغاز کی تاریخ منتخب کنندہ"
 #: lib/html_graph.php lib/html_tree.php
 msgid "Stop"
 msgstr "روکیں"
-
-#: lib/html_graph.php
-msgid "The requested device is not available."
-msgstr "مطلوبہ ڈیوائس دستیاب نہیں ہے۔"
 
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "To"
@@ -12638,6 +12603,10 @@ msgstr "ہٹائے گئے گراف ٹیمپلیٹ سے گراف بنانے کی 
 #, php-format
 msgid "Created: %s"
 msgstr "تخلیق شدہ: %s"
+
+#: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "خرابی: کوئی ڈیٹا سورس منسلک نہیں ہے۔ ٹیمپلیٹ چیک کریں"
 
 #: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"

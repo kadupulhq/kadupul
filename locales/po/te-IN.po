@@ -242,19 +242,19 @@ msgid "Tree View"
 msgstr "ట్రీ వీక్షణ"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d నిమిషాలు"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d సెకన్లు"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 msgid "1 Minute"
 msgstr "1 నిమిషం"
 
@@ -284,7 +284,6 @@ msgid "Delete all Graphs referencing the selected Data Sources."
 msgstr ""
 
 #: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/api_data_source.php
 msgid "External"
 msgstr "బాహ్యమైనది"
 
@@ -9266,46 +9265,16 @@ msgid "Line Width"
 msgstr "లైన్ వెడల్పు"
 
 #: lib/graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "గ్రాఫ్ అంశం ఇన్‌పుట్‌లో చెల్లని విలువ ఉంది."
-
-#: lib/graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "అగ్రిగేట్ గ్రాఫ్ సృష్టిని నిర్ధారించలేకపోయాము. మళ్లీ ప్రయత్నించే ముందు గ్రాఫ్ సెట్టింగ్‌లను సమీక్షించండి."
-
-#: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "అగ్రిగేటెడ్ పరికరం"
-
-#: lib/graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "గ్రాఫ్ సృష్టించబడింది: %s"
 
 #: lib/graphs.php
 msgid "Damaged Graph"
 msgstr "దెబ్బతిన్న గ్రాఫ్"
 
-#: lib/graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "లోపం: ఏ డేటా సోర్స్ అనుబంధించబడలేదు. టెంప్లేట్‌ను తనిఖీ చేయండి"
-
-#: lib/graphs.php
-msgid "Graph access denied"
-msgstr "గ్రాఫ్ యాక్సెస్ నిరాకరించబడింది"
-
 #: lib/graphs.php
 msgid "Not Applicable"
 msgstr "వర్తించదు"
-
-#: lib/graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "ట్రీలో ఉంచు (%s)"
-
-#: lib/graphs.php
-msgid "The selected Tree is not available."
-msgstr "ఎంచుకున్న ట్రీ అందుబాటులో లేదు."
 
 #: lib/html.php
 msgid "#"
@@ -9960,10 +9929,6 @@ msgstr "ప్రారంభ తేదీ ఎంపిక"
 #: lib/html_graph.php lib/html_tree.php
 msgid "Stop"
 msgstr "ఆపు"
-
-#: lib/html_graph.php
-msgid "The requested device is not available."
-msgstr "అభ్యర్థించిన పరికరం అందుబాటులో లేదు."
 
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "To"
@@ -12638,6 +12603,10 @@ msgstr "తీసివేయబడిన గ్రాఫ్ టెంప్ల�
 #, php-format
 msgid "Created: %s"
 msgstr "సృష్టించబడింది: %s"
+
+#: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "లోపం: ఏ డేటా సోర్స్ అనుబంధించబడలేదు. టెంప్లేట్‌ను తనిఖీ చేయండి"
 
 #: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"

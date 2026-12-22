@@ -242,19 +242,19 @@ msgid "Tree View"
 msgstr "Imigaragarire y'igiti"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "Iminota %d"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "Amasegonda %d"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 msgid "1 Minute"
 msgstr "Umunota 1"
 
@@ -284,7 +284,6 @@ msgid "Delete all Graphs referencing the selected Data Sources."
 msgstr ""
 
 #: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/api_data_source.php
 msgid "External"
 msgstr "Hanze"
 
@@ -9266,46 +9265,16 @@ msgid "Line Width"
 msgstr "Ubugari bw'umurongo"
 
 #: lib/graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "Icyinjizwa mu kigize igishushanyo kirimo agaciro katemewe."
-
-#: lib/graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "Ikorwa ry'igishushanyo giteranyije ntiryashoboye kwemezwa. Suzuma amagenamiterere y'igishushanyo mbere yo kongera kugerageza."
-
-#: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "Igikoresho cyahurijwe hamwe"
-
-#: lib/graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "Igishushanyo cyakozwe: %s"
 
 #: lib/graphs.php
 msgid "Damaged Graph"
 msgstr "Igishushanyo cyangiritse"
 
-#: lib/graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "IKOSA: Nta nkomoko y'amakuru ijyanye ihari. Genzura inyandikorugero"
-
-#: lib/graphs.php
-msgid "Graph access denied"
-msgstr "Uburenganzira ku gishushanyo bwanzwe"
-
 #: lib/graphs.php
 msgid "Not Applicable"
 msgstr "Ntibikoreshwa"
-
-#: lib/graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "Shyira ku Giti (%s)"
-
-#: lib/graphs.php
-msgid "The selected Tree is not available."
-msgstr "Igiti cyahiswemo ntigihari."
 
 #: lib/html.php
 msgid "#"
@@ -9960,10 +9929,6 @@ msgstr "Ihitamo ry'itariki itangira"
 #: lib/html_graph.php lib/html_tree.php
 msgid "Stop"
 msgstr "Hagarika"
-
-#: lib/html_graph.php
-msgid "The requested device is not available."
-msgstr "Igikoresho cyasabwe ntigihari."
 
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "To"
@@ -12638,6 +12603,10 @@ msgstr "Kugerageza gukora Igishushanyo biturutse ku Nyandikorugero y'Igishushany
 #, php-format
 msgid "Created: %s"
 msgstr "Byakozwe: %s"
+
+#: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "IKOSA: Nta nkomoko y'amakuru ijyanye ihari. Genzura inyandikorugero"
 
 #: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"

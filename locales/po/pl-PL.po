@@ -243,19 +243,19 @@ msgid "Tree View"
 msgstr "Drzewko widoku plików"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d minut"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d sekund"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 msgid "1 Minute"
 msgstr "1 minuta"
 
@@ -285,7 +285,6 @@ msgid "Delete all Graphs referencing the selected Data Sources."
 msgstr ""
 
 #: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/api_data_source.php
 msgid "External"
 msgstr "Zewnętrzny"
 
@@ -9271,46 +9270,16 @@ msgid "Line Width"
 msgstr "Szerokość linii"
 
 #: lib/graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "Pole wejściowe elementu wykresu zawiera nieprawidłową wartość."
-
-#: lib/graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "Nie można potwierdzić utworzenia wykresu zagregowanego. Sprawdź ustawienia wykresu przed ponowną próbą."
-
-#: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "Urządzenie zagregowane"
-
-#: lib/graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "Utworzony wykres: %s"
 
 #: lib/graphs.php
 msgid "Damaged Graph"
 msgstr "Uszkodzony wykres"
 
-#: lib/graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "ERROR: Brak źródła danych. Szablon kontrolny"
-
-#: lib/graphs.php
-msgid "Graph access denied"
-msgstr "Odmowa dostępu do wykresu"
-
 #: lib/graphs.php
 msgid "Not Applicable"
 msgstr "Nie dotyczy"
-
-#: lib/graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "Umieść w drzewie (%s)"
-
-#: lib/graphs.php
-msgid "The selected Tree is not available."
-msgstr "Wybrane drzewo jest niedostępne."
 
 #: lib/html.php
 msgid "#"
@@ -9965,10 +9934,6 @@ msgstr "Wybór daty rozpoczęcia"
 #: lib/html_graph.php lib/html_tree.php
 msgid "Stop"
 msgstr "Zatrzymaj"
-
-#: lib/html_graph.php
-msgid "The requested device is not available."
-msgstr "Żądane urządzenie jest niedostępne."
 
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "To"
@@ -12643,6 +12608,10 @@ msgstr "Próba stworzenia Wykresu z usuniętego szablonu Wykresu"
 #, php-format
 msgid "Created: %s"
 msgstr "Utworzono: %s"
+
+#: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "ERROR: Brak źródła danych. Szablon kontrolny"
 
 #: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"

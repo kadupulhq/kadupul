@@ -242,19 +242,19 @@ msgid "Tree View"
 msgstr "Ìwòye Igi"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "Ìṣẹ́jú %d"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "Ìṣẹ́jú-àáyá %d"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 msgid "1 Minute"
 msgstr "Ìṣẹ́jú 1"
 
@@ -284,7 +284,6 @@ msgid "Delete all Graphs referencing the selected Data Sources."
 msgstr ""
 
 #: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/api_data_source.php
 msgid "External"
 msgstr "Ti Ìta"
 
@@ -9262,46 +9261,16 @@ msgid "Line Width"
 msgstr "Ìbú Ìlà"
 
 #: lib/graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "Ìfisínú Ohun Àwòrán ìtọ́ka kan ní iye tí kò tọ́."
-
-#: lib/graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "A kò lè fìdí ìdásílẹ̀ àwòrán ìtọ́ka àkójọpọ̀ múlẹ̀. Ṣàyẹ̀wò àwọn ètò àwòrán ìtọ́ka kí o tó tún gbìyànjú."
-
-#: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "Ẹ̀rọ Tí A Kójọpọ̀"
-
-#: lib/graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "A dá àwòrán ìtọ́ka sílẹ̀: %s"
 
 #: lib/graphs.php
 msgid "Damaged Graph"
 msgstr "Àwòrán ìtọ́ka Tó Bàjẹ́"
 
-#: lib/graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "ÀṢÌṢE: Kò sí Orísun Dátà tí ó somọ́. Ṣàyẹ̀wò Àdàkọ"
-
-#: lib/graphs.php
-msgid "Graph access denied"
-msgstr "A kọ àǹfààní àtẹ àwòrán"
-
 #: lib/graphs.php
 msgid "Not Applicable"
 msgstr "Kò Wúlò"
-
-#: lib/graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "Fi sí Orí Igi kan (%s)"
-
-#: lib/graphs.php
-msgid "The selected Tree is not available."
-msgstr "Igi tí a yàn kò sí."
 
 #: lib/html.php
 msgid "#"
@@ -9956,10 +9925,6 @@ msgstr "Olùyàn Ọjọ́ Ìbẹ̀rẹ̀"
 #: lib/html_graph.php lib/html_tree.php
 msgid "Stop"
 msgstr "Dúró"
-
-#: lib/html_graph.php
-msgid "The requested device is not available."
-msgstr "Ẹ̀rọ tí a béèrè fún kò sí."
 
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "To"
@@ -12634,6 +12599,10 @@ msgstr "Ń gbìyànjú láti Dá Àwòrán ìtọ́ka sílẹ̀ láti Àdàkọ 
 #, php-format
 msgid "Created: %s"
 msgstr "Ti dá sílẹ̀: %s"
+
+#: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "ÀṢÌṢE: Kò sí Orísun Dátà tí ó somọ́. Ṣàyẹ̀wò Àdàkọ"
 
 #: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"

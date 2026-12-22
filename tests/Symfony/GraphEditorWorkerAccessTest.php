@@ -27,7 +27,7 @@ final class GraphEditorWorkerAccessTest extends TestCase
     private const string STAND_INS = <<<'PHP'
 
         function is_graph_allowed(mixed $id): bool { return fixture_is_allowed('graph', $id); }
-        function get_allowed_management_selection(string $kind, array $ids): array { return array_values(array_filter($ids, fn(int $id): bool => fixture_is_allowed($kind, $id))); }
+        function get_allowed_management_graph_ids_sql(): string { return "SELECT id FROM graph_local WHERE id NOT IN (SELECT id FROM refused WHERE kind = 'graph')"; }
         function get_allowed_management_device_ids_sql(): string { return "SELECT id FROM host WHERE id NOT IN (SELECT id FROM refused WHERE kind = 'device')"; }
         function auth_perm_cache_check_reset(mixed $id): void {}
         function get_graph_title(int $id): string { return "Graph $id"; }
@@ -54,8 +54,8 @@ final class GraphEditorWorkerAccessTest extends TestCase
     private const string SCHEMA = <<<'SQL'
         CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT);
         INSERT INTO settings VALUES ('auth_method', '1'), ('grds_creation_method', '1');
-        CREATE TABLE user_auth (id INTEGER, username TEXT, enabled TEXT, locked TEXT, must_change_password TEXT, password_change TEXT, policy_trees INTEGER);
-        INSERT INTO user_auth VALUES (9, 'operator', 'on', '', '', '', 2);
+        CREATE TABLE user_auth (id INTEGER, username TEXT, enabled TEXT, locked TEXT, must_change_password TEXT, password_change TEXT, policy_trees INTEGER, reset_perms INTEGER);
+        INSERT INTO user_auth VALUES (9, 'operator', 'on', '', '', '', 2, 0);
         CREATE TABLE user_auth_realm (user_id INTEGER, realm_id INTEGER);
         INSERT INTO user_auth_realm VALUES (9, 8), (9, 5);
         CREATE TABLE user_auth_perms (user_id INTEGER, item_id INTEGER, type INTEGER);
@@ -101,7 +101,7 @@ final class GraphEditorWorkerAccessTest extends TestCase
                 'graph_template_input' => ['graph_template_input_column', 'graph_template_input_value_is_allowed', 'graph_template_input_storage_value'],
             ] + array_fill_keys(['api_aggregate', 'api_automation', 'api_data_source', 'api_device', 'api_graph', 'graph_data_removal', 'data_query',
                 'graph_item_editor', 'html_tree', 'poller', 'reports', 'rrd', 'template', 'utility'], []),
-            ['lib/auth.php' => ['auth_check_perms', 'is_tree_allowed']],
+            ['lib/auth.php' => ['auth_resource_id', 'auth_check_perms', 'is_tree_allowed', 'get_allowed_management_selection']],
             self::STAND_INS,
         );
     }
@@ -172,6 +172,7 @@ final class GraphEditorWorkerAccessTest extends TestCase
             yield "save $name" => ['save', $graph, ['settings' => $settings], $status];
             yield "open an item of $name" => ['find_item', $graph, ['item_id' => $graph + 100], $status];
             yield "save an item of $name" => ['save_item', $graph, ['item_id' => $graph + 100, 'item' => ['text_format' => 'After']], $status];
+            yield "review an action on $name" => ['select', 0, ['operation' => 'place-on-tree', 'ids' => [11, $graph]], $status];
             yield "act on $name" => ['apply', 0, ['operation' => 'place-on-tree', 'options' => ['tree_id' => 1], 'revisions' => [11 => null, $graph => '']], $status];
         }
         foreach ([13 => 'a refused Graph', 14 => 'a Graph of a refused device'] as $graph => $name) {
@@ -187,7 +188,7 @@ final class GraphEditorWorkerAccessTest extends TestCase
         // A correct revision, so the scope is what refuses the request.
         if (isset($payload['revisions'])) {
             $payload['revisions'] = [11 => $this->revision(11)] + array_fill_keys(array_keys($payload['revisions']), $this->revision(14));
-        } else {
+        } elseif ($graph > 0) {
             $payload['revision'] = $graph === 99 ? '' : $this->revision($graph);
         }
         $before = $this->state();
