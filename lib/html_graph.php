@@ -667,21 +667,6 @@ function graphs_new_host_is_allowed($host_id, bool $requires_device = false)
     return $host_id !== null && ($host_id === 0 ? !$requires_device : is_device_allowed($host_id));
 }
 
-function host_reload_query()
-{
-    get_filter_request_var('id');
-    get_filter_request_var('host_id');
-
-    $host_id = get_request_var('host_id');
-    if (!graphs_new_host_is_allowed($host_id, true)) {
-        raise_message('new_graph_access_denied', __('The requested device is not available.'), MESSAGE_LEVEL_ERROR);
-        return false;
-    }
-
-    run_data_query($host_id, get_request_var('id'));
-    return true;
-}
-
 function host_new_graphs_save($host_id)
 {
     if (!graphs_new_host_is_allowed($host_id)) {

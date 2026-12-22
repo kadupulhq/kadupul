@@ -20,6 +20,7 @@ use Doctrine\DBAL\Driver\Middleware\AbstractStatementMiddleware;
 use Doctrine\DBAL\Driver\Result;
 use Doctrine\DBAL\Driver\Statement;
 use Doctrine\DBAL\DriverManager;
+use Doctrine\DBAL\Exception\TableNotFoundException;
 use Kadupul\Graphing\Application\Port\GraphTemplateInputEditor;
 use Kadupul\Graphing\Application\Query\GraphTemplateAccessDenied;
 use Kadupul\Graphing\Infrastructure\Persistence\DbalGraphTemplateAccess;
@@ -41,7 +42,8 @@ use Psr\Log\NullLogger;
 final class GraphTemplateInputEditorDatabaseTest extends TestCase
 {
     private const array TABLES = ['graph_templates', 'graph_template_input', 'graph_template_input_defs', 'graph_templates_item',
-        'settings', 'user_auth', 'user_auth_realm', 'user_auth_group', 'user_auth_group_members', 'user_auth_group_realm'];
+        'settings', 'user_auth', 'user_auth_realm', 'user_auth_group', 'user_auth_group_members', 'user_auth_group_realm',
+        'data_template', 'data_template_rrd'];
 
     private ?PDO $administrator = null;
     private string $schema = '';
@@ -318,6 +320,25 @@ final class GraphTemplateInputEditorDatabaseTest extends TestCase
                 };
             }
         };
+    }
+
+    public function testTheDataSourcesOfferedAreTheTemplatesOwnAndTheOneTheItemAlreadyHas(): void
+    {
+        $this->database->executeStatement("INSERT INTO data_template (id, name) VALUES (1, 'Traffic'), (2, 'Errors'), (3, 'Traffic')");
+        // Items 73 and 74 belong to a Data Source made from template 1, not to the template.
+        $this->database->executeStatement("INSERT INTO data_template_rrd (id, local_data_id, data_template_id, data_source_name) VALUES
+            (70, 0, 1, 'traffic_out'), (71, 0, 1, 'traffic_in'), (72, 0, 2, 'errors'), (73, 9, 1, 'traffic_in'), (74, 9, 1, 'traffic_out'), (69, 0, 3, 'traffic_in')");
+        $own = [['id' => 71, 'template' => 'Traffic', 'source' => 'traffic_in'], ['id' => 70, 'template' => 'Traffic', 'source' => 'traffic_out']];
+        self::assertSame($own, $this->catalog->dataSources(1, 0));
+        self::assertSame($own, $this->catalog->dataSources(1, 70));
+        self::assertSame($own, $this->catalog->dataSources(1, 73));
+        self::assertSame([['id' => 72, 'template' => 'Errors', 'source' => 'errors'], ...$own], $this->catalog->dataSources(1, 72));
+        self::assertSame([['id' => 69, 'template' => 'Traffic', 'source' => 'traffic_in'], ...$own], $this->catalog->dataSources(1, 69));
+        self::assertSame([], $this->catalog->dataSources(9, 0));
+        // A list that cannot be read is not an empty one.
+        $this->database->executeStatement('DROP TABLE data_template');
+        $this->expectException(TableNotFoundException::class);
+        $this->catalog->dataSources(1, 0);
     }
 
     private function revision(): string

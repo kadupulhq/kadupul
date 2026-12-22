@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Graphing\Infrastructure\Symfony\Controller;
 
 use Kadupul\Graphing\Domain\DataSourceDebug\DebugFilters;
+use Kadupul\Graphing\Infrastructure\Symfony\LegacyListParams;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -62,7 +63,7 @@ final readonly class LegacyDataSourceDebugController
                 }
             }
             if (isset($filters['rfilter'])) {
-                $filters['rfilter'] = self::decodeSearch($filters['rfilter']);
+                $filters['rfilter'] = LegacyListParams::decodedSearch($filters['rfilter']);
             }
             // The legacy table offered unsortable headers; they sorted by name.
             if (isset($filters['sort_column']) && !in_array($filters['sort_column'], DebugFilters::SORTS, true)) {
@@ -79,19 +80,5 @@ final readonly class LegacyDataSourceDebugController
         }
 
         return new RedirectResponse($urls->generate('data_source_debug_list', $filters), 302, $headers);
-    }
-
-    /** The legacy filter script base64-encoded the search; a plain value passes through. */
-    private static function decodeSearch(string $search): string
-    {
-        if (preg_match('/\A[a-zA-Z0-9\/+]*={0,2}\z/D', $search) !== 1) {
-            return $search;
-        }
-        $decoded = base64_decode($search, true);
-        if ($decoded === false || base64_encode($decoded) !== $search || preg_match('//u', $decoded) !== 1) {
-            return $search;
-        }
-
-        return $decoded;
     }
 }

@@ -35,7 +35,9 @@ final class AutomationRulePreviewGatewayTest extends TestCase
         $override = ['page' => null];
         self::assertNull($read());
         foreach ([['actor' => 9], ['rule' => 4], ['panel' => 'devices'], ['nonce' => 'old'], ['page' => ['rows' => [['wrong', 'width']]] + $page],
-            ['page' => ['links' => [['device' => '8', 'graph' => 0]]] + $page], ['page' => ['per_page' => 5000] + $page], ['page' => ['choices' => ['host_id' => [4 => ['not a label']]]] + $page]] as $override) {
+            ['page' => ['links' => [['device' => '8', 'graph' => 0]]] + $page], ['page' => ['per_page' => 5000] + $page], ['page' => ['choices' => ['host_id' => [4 => ['not a label']]]] + $page],
+            ['page' => ['links' => null] + $page], ['page' => ['links' => []] + $page], ['page' => ['links' => ['a' => $page['links'][0]]] + $page], ['page' => ['links' => [['device' => 8, 'graph' => -1]]] + $page],
+            ['page' => ['choices' => null] + $page], ['page' => ['choices' => ['user_id' => [4 => 'Router']]] + $page], ['page' => ['choices' => ['host_id' => 'Router']] + $page], ['page' => ['choices' => ['host_id' => ['x' => 'Router']]] + $page]] as $override) {
             try {
                 $read();
                 self::fail('An invalid worker response reached the preview.');
@@ -43,5 +45,25 @@ final class AutomationRulePreviewGatewayTest extends TestCase
                 self::assertMatchesRegularExpression('/could not be confirmed|Invalid preview/', $error->getMessage());
             }
         }
+    }
+
+    public function testATreeRuleHasItsOwnWorkerAndAnotherFamilyHasNone(): void
+    {
+        $asked = [];
+        $runner = $this->createStub(BrowserWorkerRunner::class);
+        $runner->method('run')->willReturnCallback(static function (string $script, array $command, int $actor) use (&$asked): array {
+            $asked[] = [$script, $command['page_path'], $command['panel'], $command['options']['item'] ?? null];
+
+            return ['actor' => $actor, 'page' => null] + $command;
+        });
+        $gateway = new LegacyAutomationRulePreview($runner, $this->createStub(LegacyConfiguration::class));
+        self::assertNull($gateway->read(8, 'tree', 3, 'trees', RulePreviewFilters::from(['item' => '9'])));
+        try {
+            $gateway->read(8, 'device', 3, 'devices', RulePreviewFilters::from([]));
+            self::fail('A worker was started for a family that has none.');
+        } catch (\InvalidArgumentException $error) {
+            self::assertSame('Unknown rule family.', $error->getMessage());
+        }
+        self::assertSame([['legacy-tree-rule-preview.php', '/automation_tree_rules.php', 'trees', 9]], $asked);
     }
 }

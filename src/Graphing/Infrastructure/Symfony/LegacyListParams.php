@@ -94,6 +94,31 @@ final class LegacyListParams
     }
 
     /**
+     * A search that the list reads as a regular expression.
+     *
+     * @param array<mixed> $query
+     * @return array<string, string>
+     */
+    public static function pattern(array $query, string $key): array
+    {
+        $value = $query[$key] ?? null;
+        $value = ListQuery::pattern(is_string($value) ? self::decodedSearch($value) : null);
+
+        return $value === null || $value === '' ? [] : [$key => $value];
+    }
+
+    /** The old filter scripts sent the search in base64; a plain value passes through. */
+    public static function decodedSearch(string $search): string
+    {
+        if (preg_match('/\A[a-zA-Z0-9\/+]*={0,2}\z/', $search) !== 1) {
+            return $search;
+        }
+        $decoded = base64_decode($search, true);
+
+        return $decoded !== false && base64_encode($decoded) === $search && mb_check_encoding($decoded, 'UTF-8') ? $decoded : $search;
+    }
+
+    /**
      * The paging and sorting.
      *
      * @param array<mixed> $query

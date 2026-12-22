@@ -240,19 +240,19 @@ msgid "Tree View"
 msgstr "Дървовиден изглед"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d минути"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d Секунди"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 msgid "1 Minute"
 msgstr "1 минута"
 
@@ -282,7 +282,6 @@ msgid "Delete all Graphs referencing the selected Data Sources."
 msgstr ""
 
 #: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/api_data_source.php
 msgid "External"
 msgstr "Външни"
 
@@ -292,15 +291,15 @@ msgstr ""
 
 #: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
 #: bin/legacy-graph-create.php bin/legacy-graph-editor.php
-#: bin/legacy-graph-template-editor.php bin/worker-identity.php
-#: include/global_arrays.php include/global_form.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php
 msgid "None"
 msgstr "Няма"
 
-#: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/html_utility.php
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
 msgid "Not Selected"
 msgstr "Не е избран"
 
@@ -359,6 +358,10 @@ msgstr ""
 msgid "Any"
 msgstr "Всички"
 
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "Повредена графика"
+
 #: bin/legacy-graph-editor.php include/global_arrays.php
 #: include/global_form.php
 msgid "Data Query"
@@ -393,6 +396,10 @@ msgstr "Шаблони за елементи на графиката"
 #: bin/legacy-graph-editor.php
 msgid "Leave referenced Data Sources untouched."
 msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "Не е намерен"
 
 #: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
 #: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
@@ -8156,10 +8163,6 @@ msgstr "Няма съвпадащи устройства"
 msgid "No Tree Creation Criteria"
 msgstr "Няма критерии за създаване на дърво"
 
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "Не е намерен"
-
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Не е горе"
@@ -9264,46 +9267,12 @@ msgid "Line Width"
 msgstr "Ширина на линията"
 
 #: lib/graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "Входът на елемент на графика съдържа невалидна стойност."
-
-#: lib/graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "Създаването на агрегираната графика не можа да бъде потвърдено. Прегледайте настройките на графиката, преди да опитате отново."
-
-#: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "Агрегирано устройство"
 
 #: lib/graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "Създадена графика: %s"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "Повредена графика"
-
-#: lib/graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "ГРЕШКА: Няма асоцииран източник на данни. Проверка на шаблона"
-
-#: lib/graphs.php
-msgid "Graph access denied"
-msgstr "Отказан достъп до графиката"
-
-#: lib/graphs.php
 msgid "Not Applicable"
 msgstr "Не е приложимо"
-
-#: lib/graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "Място на дърво ( %s)"
-
-#: lib/graphs.php
-msgid "The selected Tree is not available."
-msgstr "Избраното дърво не е налично."
 
 #: lib/html.php
 msgid "#"
@@ -9958,10 +9927,6 @@ msgstr "Стартирайте Селектора за дата"
 #: lib/html_graph.php lib/html_tree.php
 msgid "Stop"
 msgstr "Спри"
-
-#: lib/html_graph.php
-msgid "The requested device is not available."
-msgstr "Заявеното устройство не е налично."
 
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "To"
@@ -12636,6 +12601,10 @@ msgstr "Опит за създаване на графика от премахн
 #, php-format
 msgid "Created: %s"
 msgstr "Създадено: %s"
+
+#: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "ГРЕШКА: Няма асоцииран източник на данни. Проверка на шаблона"
 
 #: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"

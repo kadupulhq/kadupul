@@ -284,9 +284,6 @@ if (defined('DEBUG_FILE_NATIVE_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/database.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/utility.php');
 }
-if (defined('LDAP_SEARCH_PASSWORD_NATIVE_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/lib/user_domains.php');
-}
 if (defined('IMPORT_PREVIEW_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/import.php');
 }
@@ -312,10 +309,6 @@ if (defined('GRAPH_INPUT_TEST_COVERAGE')) {
 }
 if (defined('INSTALLER_CSRF_BOOTSTRAP_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/include/csrf.php');
-}
-if (defined('DATA_SOURCE_LIMIT_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/lib/api_data_source.php');
-    $coverageFilter->includeFile($coverageRoot . '/lib/functions.php');
 }
 if (defined('DOMAINS_LOGIN_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/src/IdentityAccess/Infrastructure/Symfony/LoginPageRenderer.php');

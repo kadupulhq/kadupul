@@ -25,15 +25,16 @@ SPDX-License-Identifier: GPL-2.0-or-later
 {% endif %}
 
 {% if saved %}
-<div class="messageBox" role="status">{{ 'Profile settings saved.'|trans }}</div>
+{{ include('identity_access/_status.html.twig', {message: 'Profile settings saved.'|trans}, with_context = false) }}
 {% endif %}
 {% if reset %}
-<div class="messageBox" role="status">{{ 'User settings reset to default values.'|trans }}</div>
+{{ include('identity_access/_status.html.twig', {message: 'User settings reset to default values.'|trans}, with_context = false) }}
 {% endif %}
 {% if error_message is not null %}
 <div class="messageBox error" role="alert">{{ error_message }}</div>
 {% endif %}
-<div id="private-data-cleared" class="messageBox" role="status" hidden>{{ 'Your Private Data has been cleared.'|trans }}</div>
+{# Not a div: some themes give every div a display, which would show it from the start. #}
+<p id="private-data-cleared" class="messageBox" hidden><output>{{ 'Your Private Data has been cleared.'|trans }}</output></p>
 
 {% if state.currentTab == 'general' %}
 {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
@@ -160,12 +161,14 @@ SPDX-License-Identifier: GPL-2.0-or-later
         and open in the whole window, and include/csrf.js adds the page token to the plugin's same-origin POST forms.
     #}
     {% set locale = app.request.locale|replace({'_': '-'}) %}
+    {% set tabName = state.tabs[state.currentTab]|default(state.currentTab) %}
     {% set document = '<!DOCTYPE html><html lang="' ~ locale|e ~ '" dir="' ~ locale_direction(locale)|e ~ '"><head><meta charset="UTF-8">'
+        ~ '<title>' ~ tabName|e ~ '</title>'
         ~ '<base href="' ~ installation_path('')|e ~ '" target="_top">'
         ~ '<meta name="csrf-token" content="' ~ state.pluginCsrfToken|e ~ '">'
         ~ '<link rel="stylesheet" href="' ~ asset(theme_stylesheet(), 'legacy')|e ~ '">'
         ~ '<script src="' ~ asset('include/csrf.js', 'legacy')|e ~ '"></script>'
         ~ '</head><body>' ~ state.pluginHtml ~ '</body></html>' %}
-    <iframe id="profile-plugin-tab" title="{{ state.tabs[state.currentTab]|default(state.currentTab) }}" width="100%" height="600" srcdoc="{{ document }}"></iframe>
+    <iframe id="profile-plugin-tab" title="{{ tabName }}" width="100%" height="600" srcdoc="{{ document }}"></iframe>
 {% endif %}
 {% endblock %}

@@ -15,3 +15,6 @@
 - The permission lists of a user or group show 30 rows a page, without the graph
   count and the template selector, and no longer start with "Show Exceptions"
   ticked. Passwords are checked when the form is saved, not while typing.
+- When a setting of a user, a user group or the account profile has an invalid
+  value, the form stores none of its settings. The old pages stored the valid
+  ones.

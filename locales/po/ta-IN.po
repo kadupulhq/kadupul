@@ -242,19 +242,19 @@ msgid "Tree View"
 msgstr "மரக் காட்சி"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d நிமிடங்கள்"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d விநாடிகள்"
 
 #: bin/legacy-data-source-editor.php include/global_arrays.php
-#: include/global_settings.php lib/api_data_source.php
+#: include/global_settings.php
 msgid "1 Minute"
 msgstr "1 நிமிடம்"
 
@@ -284,7 +284,6 @@ msgid "Delete all Graphs referencing the selected Data Sources."
 msgstr ""
 
 #: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/api_data_source.php
 msgid "External"
 msgstr "வெளிப்புறம்"
 
@@ -294,15 +293,15 @@ msgstr ""
 
 #: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
 #: bin/legacy-graph-create.php bin/legacy-graph-editor.php
-#: bin/legacy-graph-template-editor.php bin/worker-identity.php
-#: include/global_arrays.php include/global_form.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php
 msgid "None"
 msgstr "ஏதுமில்லை"
 
-#: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/html_utility.php
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
 msgid "Not Selected"
 msgstr "தேர்ந்தெடுக்கப்படவில்லை"
 
@@ -361,6 +360,10 @@ msgstr ""
 msgid "Any"
 msgstr "ஏதேனும்"
 
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "சேதமடைந்த வரைபடம்"
+
 #: bin/legacy-graph-editor.php include/global_arrays.php
 #: include/global_form.php
 msgid "Data Query"
@@ -395,6 +398,10 @@ msgstr "வரைபட வார்ப்புரு"
 #: bin/legacy-graph-editor.php
 msgid "Leave referenced Data Sources untouched."
 msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "காணப்படவில்லை"
 
 #: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
 #: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
@@ -8158,10 +8165,6 @@ msgstr "பொருந்தும் சாதனங்கள் எதுவ�
 msgid "No Tree Creation Criteria"
 msgstr "மரம் உருவாக்க நிபந்தனைகள் இல்லை"
 
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "காணப்படவில்லை"
-
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "இயங்கவில்லை"
@@ -9266,46 +9269,12 @@ msgid "Line Width"
 msgstr "கோட்டின் அகலம்"
 
 #: lib/graphs.php
-msgid "A Graph Item Input contains an invalid value."
-msgstr "வரைபட உருப்படி உள்ளீட்டில் தவறான மதிப்பு உள்ளது."
-
-#: lib/graphs.php
-msgid "Aggregate graph creation could not be confirmed. Review the graph settings before retrying."
-msgstr "ஒருங்கிணைந்த வரைபட உருவாக்கத்தை உறுதிப்படுத்த முடியவில்லை. மீண்டும் முயற்சிப்பதற்கு முன் வரைபட அமைப்புகளை மதிப்பாய்வு செய்யவும்."
-
-#: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "ஒருங்கிணைக்கப்பட்ட சாதனம்"
 
 #: lib/graphs.php
-#, php-format
-msgid "Created graph: %s"
-msgstr "உருவாக்கப்பட்ட வரைபடம்: %s"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "சேதமடைந்த வரைபடம்"
-
-#: lib/graphs.php lib/template.php
-msgid "ERROR: No Data Source associated. Check Template"
-msgstr "பிழை: தரவு மூலம் எதுவும் தொடர்புபடுத்தப்படவில்லை. வார்ப்புருவைச் சரிபார்க்கவும்"
-
-#: lib/graphs.php
-msgid "Graph access denied"
-msgstr "வரைபட அணுகல் மறுக்கப்பட்டது"
-
-#: lib/graphs.php
 msgid "Not Applicable"
 msgstr "பொருந்தாது"
-
-#: lib/graphs.php
-#, php-format
-msgid "Place on a Tree (%s)"
-msgstr "ஒரு மரத்தில் வை (%s)"
-
-#: lib/graphs.php
-msgid "The selected Tree is not available."
-msgstr "தேர்ந்தெடுக்கப்பட்ட மரம் கிடைக்கவில்லை."
 
 #: lib/html.php
 msgid "#"
@@ -9960,10 +9929,6 @@ msgstr "தொடக்கத் தேதி தேர்வி"
 #: lib/html_graph.php lib/html_tree.php
 msgid "Stop"
 msgstr "நிறுத்து"
-
-#: lib/html_graph.php
-msgid "The requested device is not available."
-msgstr "கோரப்பட்ட சாதனம் கிடைக்கவில்லை."
 
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "To"
@@ -12638,6 +12603,10 @@ msgstr "அகற்றப்பட்ட வரைபட வார்ப்ப�
 #, php-format
 msgid "Created: %s"
 msgstr "உருவாக்கப்பட்டது: %s"
+
+#: lib/template.php
+msgid "ERROR: No Data Source associated. Check Template"
+msgstr "பிழை: தரவு மூலம் எதுவும் தொடர்புபடுத்தப்படவில்லை. வார்ப்புருவைச் சரிபார்க்கவும்"
 
 #: lib/template.php
 msgid "ERROR: Whitelist Validation Failed. Check Data Input Method"

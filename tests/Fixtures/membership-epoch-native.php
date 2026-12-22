@@ -30,6 +30,19 @@ eval(test_php_function_source(file_get_contents($root . '/lib/functions.php'), '
 class MembershipEpochStatement extends PDOStatement
 {
     private bool $readCompleted = false;
+    private bool $stale = false;
+    public function execute(?array $params = null): bool
+    {
+        $owner = $GLOBALS['db'];
+        if ($owner->driver === 'stale' && str_starts_with($this->queryString, $owner->report === 'write' ? 'DELETE FROM user_auth_group_realm' : 'SELECT user_id FROM user_auth_group_members')) {
+            // From here on the connection answers like the one of a server that
+            // reports this. The application's connection raises no exception.
+            $owner->driver = 'mysql';
+            $this->stale = true;
+            return false;
+        }
+        return parent::execute($params);
+    }
     public function fetch(int $mode = PDO::FETCH_DEFAULT, int $cursorOrientation = PDO::FETCH_ORI_NEXT, int $cursorOffset = 0): mixed
     {
         $row = parent::fetch($mode, $cursorOrientation, $cursorOffset);
@@ -81,6 +94,9 @@ class MembershipEpochStatement extends PDOStatement
     }
     public function errorInfo(): array
     {
+        if ($this->stale) {
+            return array('HY000', 1020, 'Record has changed since last read');
+        }
         if (str_starts_with($GLOBALS['db']->fault, 'write-')) {
             return parent::errorInfo();
         }
@@ -96,8 +112,43 @@ class MembershipEpochPdo extends MembershipEpochPdoBase
     public int $epochUpdates = 0;
     public ?int $faultValue = null;
     public ?PDO $swap = null;
+    /** @var list<int> users who join the group between the two reads of its members, one for each attempt */
+    public array $joins = array();
+    /** @var string what tells of that: '' the rows of the second read, 'stale' or 'lost' its error, 'write' that of a later delete */
+    public string $report = '';
+    public string $driver = '';
+    private int $memberReads = 0;
+    public function getAttribute(int $attribute): mixed
+    {
+        return $attribute === PDO::ATTR_DRIVER_NAME && $this->driver === 'mysql' ? 'mysql' : parent::getAttribute($attribute);
+    }
+    public function query(string $query, ?int $fetchMode = null, mixed ...$fetchModeArgs): PDOStatement|false
+    {
+        if ($this->report === 'lost' && $query === 'SELECT 1') {
+            parent::rollBack();
+            return false;
+        }
+        return parent::query($query, $fetchMode, ...$fetchModeArgs);
+    }
+    public function rollBack(): bool
+    {
+        $done = parent::rollBack();
+        $this->driver = '';
+        if ($this->joins !== array()) {
+            // The join was committed by another session, so it outlives the attempt.
+            parent::exec('INSERT INTO user_auth_group_members VALUES(1,' . array_shift($this->joins) . ')');
+        }
+        return $done;
+    }
     public function prepare(string $query, array $options = []): PDOStatement|false
     {
+        if ($this->joins !== array() && str_starts_with($query, 'SELECT user_id FROM user_auth_group_members') && ++$this->memberReads % 2 === 0) {
+            if ($this->report === '') {
+                parent::exec('INSERT INTO user_auth_group_members VALUES(1,' . $this->joins[0] . ')');
+            } else {
+                $this->driver = 'stale';
+            }
+        }
         if ($this->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite') {
             $query = str_replace(' FOR UPDATE', '', $query);
         }
@@ -246,12 +297,17 @@ try {
     if (str_contains($scenario, 'pool-swap')) {
         $db->swap = new \Pdo\Sqlite('sqlite::memory:');
     }
+    if (str_contains($scenario, 'joined')) {
+        $db->joins = str_contains($scenario, 'repeatedly') ? range(200, 207) : array(44);
+        $db->report = preg_match('/stale|lost|write/', $scenario, $report) === 1 ? $report[0] : '';
+    }
     $nested = str_contains($scenario, 'caller');
     if ($nested) {
         $db->beginTransaction();
         $db->exec('INSERT INTO caller_work VALUES(77)');
     }
     $status = 'complete';
+    $cause = null;
     try {
         if (str_starts_with($scenario, 'remove')) {
             user_group_remove(1);
@@ -260,13 +316,16 @@ try {
         }
     } catch (Throwable $error) {
         $status = 'refused';
+        $cause = $error->getMessage();
     }
+    $db->joins = array();
     if ($mysql && str_contains($scenario, 'temporary')) {
         $db->exec('DROP TEMPORARY TABLE user_auth_group_members');
     }
     $read = static fn() => array('groups' => array_map('intval', $db->query('SELECT group_id FROM user_auth_group_members WHERE user_id=42 ORDER BY group_id')->fetchAll(PDO::FETCH_COLUMN)), 'parent' => (int) $db->query('SELECT COUNT(*) FROM user_auth_group WHERE id=1')->fetchColumn(), 'policy' => (int) $db->query('SELECT COUNT(*) FROM user_auth_two_factor_policy WHERE group_id=1')->fetchColumn(), 'epochs' => $db->query('SELECT id, reset_perms FROM user_auth ORDER BY id')->fetchAll(PDO::FETCH_KEY_PAIR), 'caller' => (int) $db->query('SELECT COUNT(*) FROM caller_work')->fetchColumn());
     $state = $read();
     $state['status'] = $status;
+    $state['cause'] = $cause;
     $state['transaction'] = $db->inTransaction();
     $state['cache_cleared'] = !isset($_SESSION['sess_user_realms']);
     $state['epoch_updates'] = $db->epochUpdates;

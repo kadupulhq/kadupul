@@ -14,6 +14,7 @@ use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
+use function Kadupul\LegacyWorker\begin_repeatable_read;
 use function Kadupul\LegacyWorker\command_result;
 use function Kadupul\LegacyWorker\data_query_columns;
 use function Kadupul\LegacyWorker\database_connection;
@@ -46,6 +47,38 @@ final class LegacyWorkerIoTest extends TestCase
         $json = '{"a":""}';
 
         return '{"a":"' . str_repeat('x', $bytes - strlen($json)) . '"}';
+    }
+
+    /** Without the transaction every statement of the worker would be stored on its own. */
+    public function testAWorkerDoesNotGoOnWithoutItsTransaction(): void
+    {
+        $database = new class ('sqlite::memory:') extends \PDO {
+            /** @var list<string> */
+            public array $statements = [];
+            public bool $refuses = true;
+
+            public function exec(string $statement): int|false
+            {
+                $this->statements[] = $statement;
+
+                return 0;
+            }
+
+            public function beginTransaction(): bool
+            {
+                return !$this->refuses && parent::beginTransaction();
+            }
+        };
+        try {
+            begin_repeatable_read($database);
+            self::fail('The worker went on without a transaction.');
+        } catch (\RuntimeException $error) {
+            self::assertSame('Transaction unavailable.', $error->getMessage());
+        }
+        $database->refuses = false;
+        begin_repeatable_read($database);
+        self::assertTrue($database->inTransaction());
+        self::assertSame(array_fill(0, 2, 'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ'), $database->statements);
     }
 
     public function testAPayloadAtTheCapIsDecoded(): void

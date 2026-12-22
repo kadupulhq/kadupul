@@ -8,20 +8,6 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-function api_auth_logout_everywhere(): void
-{
-    if (!auth_logout_everywhere($_SESSION['sess_user_id'] ?? 0, $_SESSION['sess_user_credential'] ?? null)) {
-        cacti_log('ERROR: Logout Everywhere could not be committed for user ' . (int) ($_SESSION['sess_user_id'] ?? 0), false, 'AUTH');
-        http_response_code(503);
-
-        return;
-    }
-    cacti_log('NOTE: All sessions revoked for user ' . (int) $_SESSION['sess_user_id'], false, 'AUTH');
-    cacti_cookie_session_logout();
-    unset($_COOKIE['cacti_remembers']);
-    cacti_session_destroy();
-}
-
 function api_auth_clear_user_settings(): void
 {
     $user = $_SESSION['sess_user_id'] ?? 0;

@@ -1337,81 +1337,9 @@ function api_aggregate_convert_to_graph($graphs)
     }
 }
 
-function aggregate_make_sql_where($sql_where, $items, $field)
-{
-    if ($sql_where != '') {
-        $sql_where .= ' AND (';
-    } else {
-        $sql_where = 'WHERE (';
-    }
-
-    $indentation = 0;
-    $termcount   = 0;
-
-    if (cacti_sizeof($items)) {
-        foreach ($items as $i) {
-            $i = trim($i);
-            while (substr($i, 0, 1) == '(') {
-                $indentation++;
-                $termcount = 0;
-                $sql_where .= '(';
-                $i = substr($i, 1);
-            }
-
-            $split = strpos($i, ')');
-            if ($split !== false) {
-                $end = trim(substr($i, $split));
-                $i   = substr($i, 0, $split);
-            } else {
-                $end = '';
-            }
-
-            if ($i != '') {
-                if (strtolower($i) == 'and') {
-                    $sql_where .= ' AND ';
-                } elseif (strtolower($i) == 'or') {
-                    $sql_where .= ' OR ';
-                } else {
-                    $sql_where .= ($termcount > 0 ? ' OR ' : '') . $field . ' LIKE ' . db_qstr('%' . db_like_escape(trim($i)) . '%');
-                    $termcount++;
-                }
-            }
-
-            if ($end != '') {
-                while (substr($end, 0, 1) == ')') {
-                    $indentation--;
-                    $termcount = 0;
-                    $sql_where .= ')';
-                    $end = trim(substr($end, 1));
-                }
-            }
-        }
-    }
-
-    $sql_where .= ')';
-
-    return trim($sql_where);
-}
-
-function aggregate_items_filter_sql($sql_where, $rfilter, $field)
-{
-    if ($rfilter == '') {
-        return $sql_where;
-    }
-
-    if (is_usable_regex($rfilter)) {
-        return ($sql_where != '' ? $sql_where . ' AND ' : 'WHERE ') . $field . ' ' . db_qstr_rlike($rfilter);
-    }
-
-    return aggregate_make_sql_where($sql_where, explode(' ', $rfilter), $field);
-}
-
+/** @param non-empty-array<int> $local_graph_ids */
 function aggregate_migration_graph_templates(array $local_graph_ids): array
 {
-    if (!cacti_sizeof($local_graph_ids)) {
-        return array();
-    }
-
     $task_items = array_rekey(db_fetch_assoc_prepared(
         'SELECT DISTINCT task_item_id
 		FROM graph_templates_item

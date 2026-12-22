@@ -96,20 +96,14 @@ function treeNodeWorkerAvailable(PDO $db, string $kind, string $filter, string $
         if ($siteIds !== []) {
             $sqlWhere .= ($sqlWhere !== '' ? ' AND ' : '') . 'h.site_id IN (' . implode(',', $siteIds) . ')';
         }
-        $hosts = get_allowed_devices($sqlWhere, 'description', $limit);
-        if (is_array($hosts)) {
-            foreach ($hosts as $host) {
-                $id = (int) ($host['id'] ?? 0);
-                if ($id < 1) {
-                    continue;
-                }
-                $description = (string) ($host['description'] ?? '');
-                $hostname = (string) ($host['hostname'] ?? '');
-                $nodeId = 'thost:' . $id;
-                $label = $description . ' (' . $hostname . ')';
-                $html .= "<ul><li id='" . $nodeId . "' data-jstree='{ \"type\" : \"device\"}'>" . html_escape($description) . ' (' . html_escape($hostname) . ")</li></ul>\n";
-                $items[] = ['node_id' => $nodeId, 'id' => $id, 'label' => $label];
-            }
+        foreach (get_allowed_devices($sqlWhere, 'description', $limit) as $host) {
+            $id = (int) $host['id'];
+            $description = (string) $host['description'];
+            $hostname = (string) $host['hostname'];
+            $nodeId = 'thost:' . $id;
+            $label = $description . ' (' . $hostname . ')';
+            $html .= "<ul><li id='" . $nodeId . "' data-jstree='{ \"type\" : \"device\"}'>" . html_escape($description) . ' (' . html_escape($hostname) . ")</li></ul>\n";
+            $items[] = ['node_id' => $nodeId, 'id' => $id, 'label' => $label];
         }
 
         return ['html' => $html, 'items' => $items];
@@ -164,6 +158,9 @@ function treeNodeWorkerAvailable(PDO $db, string $kind, string $filter, string $
  */
 function treeNodeWorkerItems(PDO $db, int $treeId): array
 {
+    // A device or graph that the actor may not see is left out, as get_allowed_tree_level() leaves it out of a level.
+    $devices = get_allowed_management_device_ids_sql();
+    $graphs = get_allowed_management_graph_ids_sql();
     $stmt = $db->prepare('SELECT gti.id, gti.parent, gti.position, gti.title, gti.local_graph_id, gti.host_id, gti.site_id,
             gti.host_grouping_type, gti.sort_children_type,
             h.description AS host_description, h.hostname AS host_hostname,
@@ -174,6 +171,8 @@ function treeNodeWorkerItems(PDO $db, int $treeId): array
         LEFT JOIN sites AS s ON s.id = gti.site_id
         LEFT JOIN graph_templates_graph AS gtg ON gtg.local_graph_id = gti.local_graph_id AND gti.local_graph_id > 0
         WHERE gti.graph_tree_id = ?
+        AND (gti.host_id = 0 OR gti.host_id IN (' . $devices . '))
+        AND (gti.host_id > 0 OR gti.local_graph_id = 0 OR gti.local_graph_id IN (' . $graphs . '))
         ORDER BY gti.parent, gti.position, gti.id');
     $stmt->execute([$treeId]);
     $byParent = [];

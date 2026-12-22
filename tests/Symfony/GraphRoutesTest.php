@@ -15,6 +15,7 @@ use Kadupul\Graphing\Application\Query\AggregateTemplateAccessDenied;
 use Kadupul\Graphing\Domain\GraphConflict;
 use Kadupul\Graphing\Domain\GraphEdit;
 use Kadupul\Graphing\Domain\GraphNotFound;
+use Kadupul\Graphing\Domain\GraphRejected;
 use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
 use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Contract\Actor;
@@ -47,6 +48,9 @@ final class GraphRoutesTest extends TestCase
     /** @var array<string, mixed> replaces parts of the Graph editor's state */
     private array $state = [];
     private string $itemAlpha = 'FF';
+    private int $templateId = 0;
+    /** What the worker answers for a graph nobody locked or unlocked. */
+    private bool $opensLocked = false;
     /** @var list<string> */
     private array $rowChanges = [];
     /** @var list<array{int, GraphEdit, string}> */
@@ -95,6 +99,9 @@ final class GraphRoutesTest extends TestCase
         $gateway = $this->createMock(GraphEditorGateway::class);
         $gateway->method('list')->willReturnCallback(function (int $actorId, array $filters): array {
             $this->listFilters[] = $filters;
+            if ($filters['rfilter'] === '[unterminated') {
+                throw new GraphRejected('Invalid list filters.');
+            }
 
             return $this->readFailure !== null ? throw $this->readFailure : [
                 'header' => 'Graph Management [ All Devices ]',
@@ -109,7 +116,7 @@ final class GraphRoutesTest extends TestCase
                 'trees' => [['id' => 2, 'name' => 'Main Tree']],
             ];
         });
-        $gateway->method('find')->willReturnCallback(function (int $actorId, int $id, int $hostId, bool $untemplated, bool $locked, bool $debug): array {
+        $gateway->method('find')->willReturnCallback(function (int $actorId, int $id, int $hostId, bool $untemplated, ?bool $locked, bool $debug): array {
             if ($id === 999) {
                 throw new GraphNotFound('Graph not found.');
             }
@@ -117,13 +124,13 @@ final class GraphRoutesTest extends TestCase
             return array_replace([
                 'id' => $id,
                 'title' => 'Traffic <script>',
-                'graph_template_id' => 0,
+                'graph_template_id' => $this->templateId,
                 'template_spec' => '0',
                 'graph_template_name' => '',
                 'host_id' => 12,
                 'host_label' => 'Core (10.0.0.1)',
                 'multi_device' => false,
-                'locked' => $locked,
+                'locked' => $locked ?? $this->opensLocked,
                 'untemplated' => true,
                 'can_change_template' => true,
                 'can_change_device' => true,
@@ -195,9 +202,19 @@ final class GraphRoutesTest extends TestCase
                 'devices' => [0 => 'None', 12 => 'Core (10.0.0.1)'],
                 'aggregate_templates' => [3 => 'Total Traffic'],
                 'default_title_format' => 'Aggregate Traffic',
+                'aggregate' => [
+                    'choices' => [
+                        'graph_type' => [0 => 'Keep Graph Types', 50 => 'Keep Type and STACK', 8 => 'Convert to AREA/STACK Graph'],
+                        'total' => [1 => 'No Totals', 2 => 'Print All Legend Items'],
+                        'total_type' => [1 => 'Total Similar Data Sources', 2 => 'Total All Data Sources'],
+                        'order_type' => [1 => 'No Reordering', 3 => 'Graph, Data Source'],
+                    ],
+                    'defaults' => ['graph_type' => 8, 'total' => 1, 'total_type' => 1, 'order_type' => 1],
+                ],
                 'reports' => [1 => 'Weekly Report'],
-                'timespans' => [7 => 'Last Day'],
-                'alignments' => [2 => 'Center'],
+                'timespans' => [5 => 'Last 6 Hours', 7 => 'Last Day'],
+                'default_timespan' => 7,
+                'alignments' => [1 => 'Left', 2 => 'Center'],
                 'trees' => [2 => 'Main Tree'],
                 'branches' => [0 => '[Root]', 21 => 'Core Routers'],
             ];
@@ -231,7 +248,15 @@ final class GraphRoutesTest extends TestCase
         $list = $this->request('GET', '/graphing/graphs?template_id=cg_4');
         self::assertSame(200, $list->getStatusCode());
         self::assertStringContainsString('Traffic &lt;script&gt;', (string) $list->getContent());
+        // The worker refuses the first; the page refuses the others without asking it.
+        foreach (['[unterminated', str_repeat('a', 51), 'a;b'] as $filter) {
+            $refused = $this->request('GET', '/graphing/graphs?rfilter=' . rawurlencode($filter));
+            self::assertSame([400, 'Invalid list filters.'], [$refused->getStatusCode(), $refused->getContent()], $filter);
+        }
 
+        foreach (['1' => 'Record Updated', 'unchanged' => 'No changes were necessary.'] as $saved => $message) {
+            self::assertStringContainsString('<p><output>' . $message . '</output></p>', (string) $this->request('GET', '/graphing/graphs/101/edit?saved=' . $saved)->getContent());
+        }
         $edit = $this->request('GET', '/graphing/graphs/101/edit?debug=1');
         self::assertSame(200, $edit->getStatusCode());
         $editHtml = (string) $edit->getContent();
@@ -313,6 +338,36 @@ final class GraphRoutesTest extends TestCase
         self::assertStringContainsString('Core &lt;x&gt; (traffic_in)', (string) $ajax->getContent());
     }
 
+    /** @return iterable<string, array{string, bool}> template filter, valid */
+    public static function templateFilters(): iterable
+    {
+        yield 'all templates' => ['-1', true];
+        yield 'no template' => ['0', true];
+        yield 'template id' => ['12', true];
+        yield 'graph template' => ['cg_5', true];
+        yield 'data query graph' => ['dq_17', true];
+        yield 'trailing text' => ['5 OR 1=1', false];
+        yield 'trailing line end' => ["cg_5\n", false];
+        yield 'leading text' => ['x-1', false];
+        yield 'graph template with text' => ["cg_5'; DROP TABLE host", false];
+        yield 'embedded digit' => ['abc1', false];
+        yield 'empty' => ['', false];
+    }
+
+    #[DataProvider('templateFilters')]
+    public function testTheTemplateFilterAcceptsOnlyAWholeTemplateReference(string $filter, bool $valid): void
+    {
+        $query = '?' . http_build_query(['template_id' => $filter]);
+        $list = $this->request('GET', '/graphing/graphs' . $query);
+        self::assertSame($valid ? 200 : 400, $list->getStatusCode());
+        self::assertSame($valid ? [$filter] : [], array_column($this->listFilters, 'template_id'));
+
+        // An old link keeps a filter the list accepts, and leaves out the default and anything else.
+        $legacy = $this->request('GET', '/management/graphs/legacy' . $query);
+        self::assertSame(302, $legacy->getStatusCode());
+        self::assertSame('/graphing/graphs' . ($valid && $filter !== '-1' ? $query : ''), $legacy->headers->get('Location'));
+    }
+
     public function testASaveThatOnlyChoseTheTemplateGoesOnToTheSecondStep(): void
     {
         $token = $this->extractToken((string) $this->request('GET', '/graphing/graphs/101/edit')->getContent(), 'graph_edit[_token]');
@@ -342,11 +397,63 @@ final class GraphRoutesTest extends TestCase
         self::assertCount(2, $this->saves);
     }
 
+    public function testAGraphOpensAsTheInstallationSaysAndStaysAsTheUserLeftIt(): void
+    {
+        $this->templateId = 4;
+        $this->opensLocked = true;
+        $submitted = [
+            'host_id' => '12',
+            'template_spec' => '0',
+            'g_title' => 'Updated Graph',
+            'g_height' => '150',
+            'g_width' => '600',
+            'g_base_value' => '1000',
+            'g_image_format_id' => '1',
+            'revision' => self::REVISION,
+        ];
+        $locked = (string) $this->request('GET', '/graphing/graphs/101/edit')->getContent();
+        self::assertStringContainsString('Unlock Graph', $locked);
+        $submitted['_token'] = $this->extractToken($locked, 'graph_edit[_token]');
+        self::assertSame(409, $this->request('POST', '/graphing/graphs/101/edit', ['graph_edit' => $submitted])->getStatusCode());
+        self::assertSame([], $this->saves);
+
+        $unlock = $this->request('POST', '/graphing/graphs/101/lock', ['_token' => $this->extractToken($locked, '_token'), 'locked' => '0']);
+        self::assertSame('/graphing/graphs/101/edit?locked=0', $unlock->headers->get('Location'));
+        $unlocked = (string) $this->request('GET', '/graphing/graphs/101/edit?locked=0')->getContent();
+        self::assertStringContainsString('Lock Graph', $unlocked);
+        // The form and the debug link keep the graph unlocked, and so does the page that a save goes to.
+        self::assertStringContainsString('action="/graphing/graphs/101/edit?locked=0"', $unlocked);
+        self::assertStringContainsString('href="/graphing/graphs/101/edit?debug=1&amp;locked=0"', $unlocked);
+        $save = $this->request('POST', '/graphing/graphs/101/edit?locked=0', ['graph_edit' => $submitted]);
+        self::assertSame([303, '/graphing/graphs/101/edit?saved=1&locked=0'], [$save->getStatusCode(), $save->headers->get('Location')]);
+        self::assertCount(1, $this->saves);
+
+        // Where graphs open unlocked, a user can still lock one.
+        $this->opensLocked = false;
+        self::assertSame(303, $this->request('POST', '/graphing/graphs/101/edit', ['graph_edit' => $submitted])->getStatusCode());
+        $lock = $this->request('POST', '/graphing/graphs/101/lock', ['_token' => $this->extractToken($locked, '_token'), 'locked' => '1']);
+        self::assertSame('/graphing/graphs/101/edit?locked=1', $lock->headers->get('Location'));
+        self::assertSame(409, $this->request('POST', '/graphing/graphs/101/edit?locked=1', ['graph_edit' => $submitted])->getStatusCode());
+        self::assertSame(400, $this->request('GET', '/graphing/graphs/101/edit?locked=2')->getStatusCode());
+
+        // Old addresses keep their meaning.
+        foreach (['lock' => '?locked=1', 'unlock' => '?locked=0', 'graph_edit' => ''] as $action => $query) {
+            self::assertSame('/graphing/graphs/101/edit' . $query, $this->request('GET', "/management/graphs/legacy?action=$action&id=101")->headers->get('Location'));
+        }
+    }
+
     public function testBulkAggregateCreationRedirectsToAggregateGraphEditor(): void
     {
         $get = $this->request('GET', '/graphing/graphs/actions/create-aggregate?id[]=101');
         self::assertSame(200, $get->getStatusCode());
         $token = $this->extractToken((string) $get->getContent(), 'graph_action[_token]');
+        // The settings are those the installation knows, with the ones the old page preselected.
+        self::assertSame([
+            'aggregate_graph_type' => ['0' => 'Keep Graph Types', '50' => 'Keep Type and STACK', '8*' => 'Convert to AREA/STACK Graph'],
+            'aggregate_total' => ['1*' => 'No Totals', '2' => 'Print All Legend Items'],
+            'aggregate_total_type' => ['1*' => 'Total Similar Data Sources', '2' => 'Total All Data Sources'],
+            'aggregate_order_type' => ['1*' => 'No Reordering', '3' => 'Graph, Data Source'],
+        ], self::selects((string) $get->getContent()));
 
         $post = $this->request('POST', '/graphing/graphs/actions/create-aggregate', [
             'graph_action' => [
@@ -355,15 +462,39 @@ final class GraphRoutesTest extends TestCase
                 'revisions' => json_encode([101 => self::REVISION], JSON_THROW_ON_ERROR),
                 'title_format' => 'Combined Traffic',
                 'gprint_prefix' => '|host_description|',
-                'aggregate_graph_type' => '0',
+                'aggregate_graph_type' => '8',
                 'aggregate_total' => '2',
                 'aggregate_total_type' => '1',
                 'aggregate_total_prefix' => 'Total',
-                'aggregate_order_type' => '1',
+                'aggregate_order_type' => '3',
             ],
         ]);
         self::assertSame(303, $post->getStatusCode());
         self::assertSame('/graphing/aggregates/300/edit', $post->headers->get('Location'));
+        $options = $this->applied[0][2];
+        self::assertSame([8, 2, 1, 3], [$options['aggregate_graph_type'], $options['aggregate_total'], $options['aggregate_total_type'], $options['aggregate_order_type']]);
+    }
+
+    public function testAReportIsOfferedTheTimespanOfTheUserAndACentredGraph(): void
+    {
+        $page = $this->request('GET', '/graphing/graphs/actions/place-on-report?id[]=101');
+        self::assertSame(200, $page->getStatusCode());
+        self::assertSame(['report_id' => ['1' => 'Weekly Report'], 'timespan' => ['5' => 'Last 6 Hours', '7*' => 'Last Day'], 'align' => ['1' => 'Left', '2*' => 'Center']], self::selects((string) $page->getContent()));
+    }
+
+    /** @return array<string, array<string, string>> the options of every list of the action form, the chosen ones marked with "*" */
+    private static function selects(string $html): array
+    {
+        $lists = [];
+        foreach (\Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR)->querySelectorAll('select[name^="graph_action["]') as $select) {
+            $options = [];
+            foreach ($select->querySelectorAll('option') as $option) {
+                $options[$option->getAttribute('value') . ($option->hasAttribute('selected') ? '*' : '')] = trim((string) $option->textContent);
+            }
+            $lists[substr((string) $select->getAttribute('name'), strlen('graph_action['), -1)] = $options;
+        }
+
+        return $lists;
     }
 
     public function testABulkDeviceChangeNeverReadsAMissingDeviceAsNone(): void
@@ -388,6 +519,13 @@ final class GraphRoutesTest extends TestCase
         $list = $this->request('GET', '/management/graphs/legacy?local_graph_ids=11,12');
         self::assertSame(302, $list->getStatusCode());
         self::assertSame('/graphing/graphs?local_graph_ids=11,12', $list->headers->get('Location'));
+        $searched = $this->request('GET', '/management/graphs/legacy?local_graph_ids=11,12&rfilter=' . str_repeat('a', 51));
+        self::assertSame('/graphing/graphs?local_graph_ids=11,12', $searched->headers->get('Location'));
+        // The old filter script sent the search in base64; a link typed by hand may hold it plainly.
+        foreach ([base64_encode('eth[0-9]'), 'eth[0-9]'] as $search) {
+            $encoded = $this->request('GET', '/management/graphs/legacy?host_id=12&rfilter=' . rawurlencode($search));
+            self::assertSame('/graphing/graphs?' . http_build_query(['host_id' => '12', 'rfilter' => 'eth[0-9]']), $encoded->headers->get('Location'));
+        }
 
         $edit = $this->request('GET', '/management/graphs/legacy?action=graph_edit&id=101');
         self::assertSame(302, $edit->getStatusCode());
@@ -612,7 +750,7 @@ final class GraphRoutesTest extends TestCase
         self::assertSame('9', $editor->evaluate('string(//select[@name="graph_edit[inp_5]"]/option[@selected]/@value)'));
         self::assertSame('Inbound', $editor->evaluate('string(//input[@name="graph_edit[inp_4]"]/@value)'));
         foreach (['g_auto_scale_opts' => '2', 'g_legend_position' => 'north', 'g_legend_direction' => ''] as $select => $selected) {
-            self::assertSame($selected, $editor->evaluate('string(//select[@name="graph_edit[' . $select . ']"]/option[@selected]/@value)'), $select);
+            self::assertSame(1, $editor->query('//select[@name="graph_edit[' . $select . ']"]/option[@selected and @value="' . $selected . '"]')->length, $select);
         }
 
         $saved = $this->request('POST', '/graphing/graphs/101/edit', ['graph_edit' => [

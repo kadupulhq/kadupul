@@ -11,7 +11,7 @@ const headers = fs.readFileSync(path.resolve(__dirname, '../../src/Platform/Infr
 const policy = /"(default-src 'self'; object-src[^"]+)"/.exec(headers)[1];
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
 const profile = (theme, markup) => {
-  const tab = `<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="UTF-8"><base href="/" target="_top">
+  const tab = `<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="UTF-8"><title>Plugin</title><base href="/" target="_top">
 <meta name="csrf-token" content="page-token"><link rel="stylesheet" href="/include/themes/${theme}/main.css">
 <script src="/include/csrf.js"></script></head><body>${markup}</body></html>`;
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Edit Profile</title>

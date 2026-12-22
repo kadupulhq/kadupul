@@ -25,6 +25,8 @@ trait NativeWorkerCandidate
     private static string $candidate = '';
     private static string $directory = '';
     private static string $dsn = '';
+    /** @var list<string> libraries the candidate holds only in part */
+    private static array $reducedLibraries = [];
     private ?\PDO $db = null;
     private string $schema = '';
 
@@ -130,7 +132,7 @@ trait NativeWorkerCandidate
     private function runWorker(string $worker, string $marker, int $actor, string $action, array $payload, int $id = 0, string $poller = '1'): array
     {
         $nonce = bin2hex(random_bytes(16));
-        $process = (new ApplicationWorker(self::$candidate, $worker))->run(
+        $process = (new ApplicationWorker(self::$candidate, $worker, self::$reducedLibraries))->run(
             json_encode(['actor' => $actor, 'action' => $action, 'id' => $id, 'nonce' => $nonce, 'payload' => $payload], JSON_THROW_ON_ERROR),
             ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema, 'KADUPUL_NATIVE_WORKER_TEST_POLLER' => $poller],
             300

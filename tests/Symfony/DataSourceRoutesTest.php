@@ -90,29 +90,35 @@ final class DataSourceRoutesTest extends TestCase
         $container->set(DataSourceEditorAccess::class, $access);
 
         $gateway = $this->createMock(DataSourceEditorGateway::class);
-        $gateway->method('list')->willReturnCallback(fn(): array => $this->readFailure !== null ? throw $this->readFailure : [
-            'header' => 'Data Sources [ All Devices ]',
-            'can_create' => true,
-            'records' => [
-                [
-                    'id' => 21,
-                    'name' => 'Core Traffic <script>',
-                    'graphs' => 2,
-                    'aggregates' => 1,
-                    'graph_ids' => '11,12',
-                    'aggregate_ids' => '30',
-                    'poller_interval' => '5 Minutes',
-                    'deletable' => true,
-                    'active' => true,
-                    'template_name' => 'Interface - Traffic',
+        $gateway->method('list')->willReturnCallback(function (int $actorId, array $filters): array {
+            if ($filters['rfilter'] === '[unterminated') {
+                throw new DataSourceRejected('Invalid list filters.');
+            }
+
+            return $this->readFailure !== null ? throw $this->readFailure : [
+                'header' => 'Data Sources [ All Devices ]',
+                'can_create' => true,
+                'records' => [
+                    [
+                        'id' => 21,
+                        'name' => 'Core Traffic <script>',
+                        'graphs' => 2,
+                        'aggregates' => 1,
+                        'graph_ids' => '11,12',
+                        'aggregate_ids' => '30',
+                        'poller_interval' => '5 Minutes',
+                        'deletable' => true,
+                        'active' => true,
+                        'template_name' => 'Interface - Traffic',
+                    ],
                 ],
-            ],
-            'has_next' => false,
-            'sites' => [['id' => 1, 'name' => 'HQ']],
-            'devices' => [['id' => 12, 'name' => 'Core (10.0.0.1)']],
-            'templates' => [['id' => 4, 'name' => 'Interface - Traffic']],
-            'profiles' => [['id' => 1, 'name' => '5 Minute Collection']],
-        ]);
+                'has_next' => false,
+                'sites' => [['id' => 1, 'name' => 'HQ']],
+                'devices' => [['id' => 12, 'name' => 'Core (10.0.0.1)']],
+                'templates' => [['id' => 4, 'name' => 'Interface - Traffic']],
+                'profiles' => [['id' => 1, 'name' => '5 Minute Collection']],
+            ];
+        });
         $gateway->method('find')->willReturnCallback(function (int $actorId, int $id, int $hostId, int $viewRrd, bool $untemplated, bool $debug, bool $info): array {
             if ($id === 999) {
                 throw new DataSourceNotFound('Data Source not found.');
@@ -260,11 +266,19 @@ final class DataSourceRoutesTest extends TestCase
         self::assertSame(200, $response->getStatusCode());
         self::assertStringContainsString('Core Traffic &lt;script&gt;', (string) $response->getContent());
 
-        self::assertSame(400, $this->request('GET', '/graphing/data-sources?rfilter=[' . rawurlencode('unterminated'))->getStatusCode());
+        // The worker refuses the first; the page refuses the others without asking it.
+        foreach (['[unterminated', str_repeat('a', 51), 'a;b'] as $filter) {
+            $refused = $this->request('GET', '/graphing/data-sources?rfilter=' . rawurlencode($filter));
+            self::assertSame([400, 'Invalid list filters.'], [$refused->getStatusCode(), $refused->getContent()], $filter);
+        }
     }
 
     public function testEditMasksStoredSecretsAndPreservesThemWhenBlank(): void
     {
+        foreach (['1' => 'Record Updated', 'unchanged' => 'No changes were necessary.'] as $saved => $message) {
+            self::assertStringContainsString('<p><output>' . $message . '</output></p>', (string) $this->request('GET', '/graphing/data-sources/21/edit?saved=' . $saved)->getContent());
+        }
+
         $get = $this->request('GET', '/graphing/data-sources/21/edit?debug=1');
         self::assertSame(200, $get->getStatusCode());
         $html = (string) $get->getContent();
@@ -411,6 +425,13 @@ final class DataSourceRoutesTest extends TestCase
         $list = $this->request('GET', '/management/data-sources/legacy?host_id=12');
         self::assertSame(302, $list->getStatusCode());
         self::assertSame('/graphing/data-sources?host_id=12', $list->headers->get('Location'));
+        $searched = $this->request('GET', '/management/data-sources/legacy?host_id=12&rfilter=' . str_repeat('a', 51));
+        self::assertSame('/graphing/data-sources?host_id=12', $searched->headers->get('Location'));
+        // The old filter script sent the search in base64, which may be longer than the search itself.
+        foreach (['eth[0-9]', str_repeat('é', 25)] as $search) {
+            $encoded = $this->request('GET', '/management/data-sources/legacy?host_id=12&rfilter=' . rawurlencode(base64_encode($search)));
+            self::assertSame('/graphing/data-sources?' . http_build_query(['host_id' => '12', 'rfilter' => $search]), $encoded->headers->get('Location'));
+        }
 
         $edit = $this->request('GET', '/management/data-sources/legacy?action=ds_edit&id=21&debug=1');
         self::assertSame(302, $edit->getStatusCode());

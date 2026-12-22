@@ -442,7 +442,10 @@ try {
         if ($associated === false || $associated === null) {
             throw new GraphNotFound('Data Query is not associated with the selected Device.');
         }
-        run_data_query($id, $queryId);
+        // The library catches a refused statement, logs it and answers false, as it does for a device that does not answer.
+        if (!run_data_query($id, $queryId)) {
+            throw new RuntimeException('Data Query run was not confirmed.');
+        }
         $db->commit();
         $status = 'ok';
         $result = ['reloaded' => $queryId];
