@@ -48,7 +48,7 @@ abstract readonly class PrincipalActionController
 
     /**
      * @param \Closure(int, list<int>): TSelection $select what the page shows of the selected rows
-     * @param \Closure(int, array<int, string>, TOptions): void $apply
+     * @param \Closure(int, array<int, string>, TOptions): list<array{id: int, name: string, message: string}> $apply returns the rows it skipped, which the page then names
      * @param string|null $single the refusal of a selection of several rows, for an action on one
      */
     protected function confirm(Request $request, string $operation, \Closure $select, \Closure $apply, ?string $single = null): Response
@@ -86,6 +86,7 @@ abstract readonly class PrincipalActionController
 
         $status = 200;
         $errorMessage = null;
+        $skipped = [];
         $options = $this->defaultOptions($selection);
 
         if ($request->isMethod('POST')) {
@@ -104,9 +105,11 @@ abstract readonly class PrincipalActionController
                     return $this->responses->text($kind, $kind->message('invalid_revision_map'), 400);
                 }
                 try {
-                    $apply($actor->id, $revisions, $options);
-
-                    return $this->responses->redirect($kind->listRoute(), [], 303);
+                    $skipped = $apply($actor->id, $revisions, $options);
+                    if ($skipped === []) {
+                        return $this->responses->redirect($kind->listRoute(), [], 303);
+                    }
+                    $status = 200;
                 } catch (EditRejected $error) {
                     $errorMessage = $this->responses->translate($kind, $error->getMessage(), $error->parameters);
                 } catch (EditConflict) {
@@ -125,6 +128,7 @@ abstract readonly class PrincipalActionController
             'operation' => $operation,
             'options' => $options,
             'error_message' => $errorMessage,
+            'skipped' => $skipped,
         ] + $selection, $status);
     }
 }

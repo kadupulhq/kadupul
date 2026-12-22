@@ -159,11 +159,13 @@ final class UserAdminRoutesTest extends TestCase
             'realms' => [0 => 'Local', 3 => 'LDAP'],
             'template_users' => [4 => 'guest_template'],
         ]);
-        $gateway->method('apply')->willReturnCallback(function (int $actorId, string $op, array $revs, array $opts): void {
+        $gateway->method('apply')->willReturnCallback(function (int $actorId, string $op, array $revs, array $opts): array {
             if ($op === 'delete' && isset($revs[1])) {
                 throw new UserAdminRejected('You are not allowed to delete the current login account.');
             }
             $this->applied[] = [$actorId, $op, $revs, $opts];
+
+            return $op === 'disable' ? [['id' => 7, 'name' => 'operator_<bob>', 'message' => 'You are not allowed to disable the current login account.']] : [];
         });
         $container->set(UserAdminGateway::class, $gateway);
 
@@ -344,6 +346,18 @@ final class UserAdminRoutesTest extends TestCase
         ]);
         self::assertSame(303, $copied->getStatusCode());
         self::assertSame('/administration/users', $copied->headers->get('Location'));
+
+        // Accounts that the action skipped are named, with the reason, instead of returning to the list.
+        $partial = $this->request('POST', '/administration/users/actions/disable', [
+            '_token' => $actionToken,
+            'ids' => ['7', '8'],
+            'revisions' => ['7' => self::REVISION, '8' => self::REVISION],
+        ]);
+        self::assertSame(200, $partial->getStatusCode());
+        $html = (string) $partial->getContent();
+        self::assertStringContainsString('operator_&lt;bob&gt; (#7): You are not allowed to disable the current login account.', $html);
+        self::assertStringNotContainsString('name="revisions[', $html);
+        self::assertSame(['copy', 'disable'], array_column($this->applied, 1));
 
         // Legacy URL forwarding & refusals.
         self::assertSame('/administration/users', $this->request('GET', '/administration/users/legacy')->headers->get('Location'));

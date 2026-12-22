@@ -92,7 +92,7 @@ if ($page === 'user') {
         public function updatePolicy(int $actorId, int $id, string $policyColumn, int $policyValue, string $expectedRevision): void { throw new LogicException('Rendering never saves.'); }
         public function changePermissions(int $actorId, int $id, string $permKind, string $operation, array $itemIds, string $expectedRevision): void { throw new LogicException('Rendering never saves.'); }
         public function select(int $actorId, string $operation, array $ids): array { throw new LogicException('Not read by the edit page.'); }
-        public function apply(int $actorId, string $operation, array $revisions, array $options = []): void { throw new LogicException('Rendering never applies.'); }
+        public function apply(int $actorId, string $operation, array $revisions, array $options = []): array { throw new LogicException('Rendering never applies.'); }
     });
 } elseif ($page === 'group') {
     $container->set(UserGroupGateway::class, new class ($permissions) implements UserGroupGateway {

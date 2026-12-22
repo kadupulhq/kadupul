@@ -147,26 +147,28 @@ abstract readonly class LegacyPrincipalGateway implements PrincipalEditorGateway
     /**
      * @param array<int, string> $revisions
      * @param array<string, mixed> $options what the operation needs besides the selection
+     * @return list<array{id: int, name: string, message: string}> the records that the worker left as they were
      */
-    protected function applyToSelection(int $actorId, string $operation, array $revisions, array $options): void
+    protected function applyToSelection(int $actorId, string $operation, array $revisions, array $options): array
     {
-        $this->audited($actorId, str_replace('-', '_', $operation), implode(',', array_map('strval', array_keys($revisions))), 'apply', [
+        return LegacyIdentityWorker::skipped($this->audited($actorId, str_replace('-', '_', $operation), array_map(strval(...), array_keys($revisions)), 'apply', [
             'operation' => $operation,
             'revisions' => $revisions,
-        ] + $options);
+        ] + $options));
     }
 
     /**
+     * @param string|list<string> $targetIds
      * @param array<string, mixed> $payload
      * @return array<string, mixed>
      */
-    private function audited(int $actorId, string $auditAction, string $targetId, string $workerAction, array $payload): array
+    private function audited(int $actorId, string $auditAction, string|array $targetIds, string $workerAction, array $payload): array
     {
         return $this->worker->audited(
             $actorId,
             $this->auditPrefix . '.' . $auditAction,
             'identity_access.' . $this->auditPrefix,
-            $targetId,
+            $targetIds,
             fn(): array => $this->runWorker($actorId, $workerAction, $payload, true),
         );
     }

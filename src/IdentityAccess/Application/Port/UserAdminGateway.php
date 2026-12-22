@@ -24,6 +24,7 @@ interface UserAdminGateway extends PrincipalEditorGateway
     /**
      * @param array<int, string> $revisions
      * @param array<string, mixed> $options
+     * @return list<array{id: int, name: string, message: string}> the protected accounts that were skipped, each with the reason
      */
-    public function apply(int $actorId, string $operation, array $revisions, array $options = []): void;
+    public function apply(int $actorId, string $operation, array $revisions, array $options = []): array;
 }

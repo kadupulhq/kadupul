@@ -138,3 +138,5 @@ Next: ถัดไป
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': 'หน้า %page%'
+'User delete not permitted for designated template or guest user.': 'ไม่อนุญาตให้ลบผู้ใช้เทมเพลตหรือผู้ใช้ชั่วคราว (guest) ที่กำหนดไว้'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'

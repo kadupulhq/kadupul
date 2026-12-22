@@ -138,3 +138,5 @@ Next: 'Na Gaba'
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': 'Shafi %page%'
+'User delete not permitted for designated template or guest user.': 'Ba a ba da izinin share mai amfani ba don samfuri ko baƙon mai amfani da aka keɓe.'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'

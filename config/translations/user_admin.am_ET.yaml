@@ -138,3 +138,5 @@ Next: ቀጣይ
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': 'ገጽ %page%'
+'User delete not permitted for designated template or guest user.': 'ለተሰየመ አብነት ወይም እንግዳ ተጠቃሚ የተጠቃሚ ስረዛ አይፈቀድም።'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'

@@ -138,3 +138,5 @@ Next: Kitas
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': '%page% puslapis'
+'User delete not permitted for designated template or guest user.': 'Naudotojo ištrinti negalima nurodytam šablono ar svečio naudotojui.'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'

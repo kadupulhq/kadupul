@@ -138,3 +138,5 @@ Next: Следващ
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': 'Страница %page%'
+'User delete not permitted for designated template or guest user.': 'Изтриването от потребителя не е разрешено за определен шаблон или гост-потребител.'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'

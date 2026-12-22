@@ -117,6 +117,48 @@ function kadupul_user_admin_unchanged(int $id, array $payload): array
     return $row;
 }
 
+/** Why a bulk action leaves an account as it is, or null when it does not. */
+function kadupul_user_admin_protection(string $operation, int $id, int $actorId, int $adminUserId): ?string
+{
+    [$ofActor, $ofAdministrator] = match ($operation) {
+        'delete' => ['You are not allowed to delete the current login account.', 'You are not allowed to delete the primary administrator account.'],
+        'disable' => ['You are not allowed to disable the current login account.', 'You are not allowed to disable the primary administrator account.'],
+        'batch-copy' => ['You are not allowed to overwrite the current login account.', 'You are not allowed to overwrite the primary administrator account.'],
+        default => [null, null],
+    };
+
+    return match (true) {
+        $id === $actorId => $ofActor,
+        $adminUserId > 0 && $id === $adminUserId => $ofAdministrator,
+        // user_remove() keeps these accounts and reports it only as message 21.
+        $operation === 'delete' && (is_template_account($id) || $id === (int) get_guest_account()) => 'User delete not permitted for designated template or guest user.',
+        default => null,
+    };
+}
+
+/**
+ * A bulk action skips protected accounts and changes the others. A selection of protected accounts alone is refused.
+ *
+ * @param array<int, array<string, mixed>> $rows by id
+ * @return array{array<int, array<string, mixed>>, list<array{id: int, name: string, message: string}>} the accounts to change, and those skipped
+ */
+function kadupul_user_admin_unprotected(string $operation, array $rows, int $actorId, int $adminUserId): array
+{
+    $skipped = [];
+    foreach ($rows as $id => $row) {
+        $message = kadupul_user_admin_protection($operation, $id, $actorId, $adminUserId);
+        if ($message !== null) {
+            $skipped[] = ['id' => $id, 'name' => (string) ($row['username'] ?? ''), 'message' => $message];
+            unset($rows[$id]);
+        }
+    }
+    if ($rows === [] && $skipped !== []) {
+        throw new UserAdminRejected($skipped[0]['message']);
+    }
+
+    return [$rows, $skipped];
+}
+
 $actorId = $command['actor'];
 $payload = $command['payload'];
 $workerSession = \Kadupul\LegacyWorker\resume_browser_session(
@@ -462,31 +504,18 @@ try {
             $rows[$uid] = $row;
         }
 
+        $skipped = [];
         if ($op === 'delete') {
+            [$rows, $skipped] = kadupul_user_admin_unprotected($op, $rows, $actorId, $adminUserId);
             foreach (array_keys($rows) as $uid) {
-                if ($uid === $actorId) {
-                    throw new UserAdminRejected('You are not allowed to delete the current login account.');
-                }
-                if ($adminUserId > 0 && $uid === $adminUserId) {
-                    throw new UserAdminRejected('You are not allowed to delete the primary administrator account.');
-                }
-            }
-            foreach (array_keys($rows) as $uid) {
-                user_remove($uid);
+                \Kadupul\LegacyWorker\remove_principal(false, $uid, static fn() => user_remove($uid));
             }
         } elseif ($op === 'enable') {
             foreach (array_keys($rows) as $uid) {
                 user_enable($uid);
             }
         } elseif ($op === 'disable') {
-            foreach (array_keys($rows) as $uid) {
-                if ($uid === $actorId) {
-                    throw new UserAdminRejected('You are not allowed to disable the current login account.');
-                }
-                if ($adminUserId > 0 && $uid === $adminUserId) {
-                    throw new UserAdminRejected('You are not allowed to disable the primary administrator account.');
-                }
-            }
+            [$rows, $skipped] = kadupul_user_admin_unprotected($op, $rows, $actorId, $adminUserId);
             foreach (array_keys($rows) as $uid) {
                 user_disable($uid);
             }
@@ -520,14 +549,7 @@ try {
             if (!cacti_sizeof($templateRow)) {
                 throw new UserAdminRejected('Select a valid local Template User.', 'template_user');
             }
-            foreach (array_keys($rows) as $uid) {
-                if ($uid === $actorId) {
-                    throw new UserAdminRejected('You are not allowed to overwrite the current login account.');
-                }
-                if ($adminUserId > 0 && $uid === $adminUserId) {
-                    throw new UserAdminRejected('You are not allowed to overwrite the primary administrator account.');
-                }
-            }
+            [$rows, $skipped] = kadupul_user_admin_unprotected($op, $rows, $actorId, $adminUserId);
             foreach ($rows as $uid => $targetRow) {
                 if (user_copy((string) $templateRow['username'], (string) $targetRow['username'], 0, (int) $targetRow['realm'], true) === false) {
                     throw new RuntimeException('Batch user copy failed.');
@@ -538,6 +560,7 @@ try {
             throw new UserAdminRejected('Unsupported User operation.');
         }
         $status = 'ok';
+        $result = ['skipped' => $skipped];
     }
 } catch (UserAdminNotFound $error) {
     $status = 'not_found';

@@ -253,19 +253,29 @@ final class UserAdminWorkerNativeTest extends TestCase
         yield 'disable the acting account' => ['disable', 7, 'current login'];
         yield 'overwrite the primary administrator' => ['batch-copy', 1, 'primary administrator'];
         yield 'overwrite the acting account' => ['batch-copy', 7, 'current login'];
+        yield 'delete the guest account' => ['delete', 3, 'template or guest'];
+        yield 'delete the template account' => ['delete', 43, 'template or guest'];
     }
 
-    /** A protected account refuses the whole selection, in either order, before anything is written. */
+    /** A protected account stays as it is and is named, and the rest of the selection is changed. On its own it is refused. */
     #[DataProvider('protectedAccounts')]
     public function testABulkActionSparesProtectedAccounts(string $operation, int $protected, string $reason): void
     {
+        $this->setting('user_template', $operation === 'delete' ? '43' : '0');
+        $this->db->exec("UPDATE user_auth SET show_tree = '' WHERE id = 43");
+        $options = ['options' => ['template_user' => 43]];
         $before = $this->state();
-        foreach ([[$protected, 42], [42, $protected]] as $selection) {
-            $answer = $this->applyTo($operation, $selection, ['options' => ['template_user' => 43]]);
-            self::assertSame('rejected', $answer['status']);
-            self::assertStringContainsString($reason, $answer['message']);
-        }
+        $refused = $this->applyTo($operation, [$protected], $options);
+        self::assertSame('rejected', $refused['status']);
+        self::assertStringContainsString($reason, $refused['message']);
         self::assertSame($before, $this->state());
+
+        $kept = $this->record($protected);
+        $answer = $this->applyTo($operation, [$protected, 42], $options);
+        self::assertSame(['ok', [['id' => $protected, 'name' => $kept['username'], 'message' => $refused['message']]]], [$answer['status'], $answer['skipped']]);
+        self::assertSame($kept, $this->record($protected));
+        $changed = $this->record(42);
+        self::assertSame(['delete' => null, 'disable' => '', 'batch-copy' => ''][$operation], $changed[$operation === 'disable' ? 'enabled' : 'show_tree'] ?? null);
     }
 
     public function testABulkActionChangesOrdinaryAccounts(): void

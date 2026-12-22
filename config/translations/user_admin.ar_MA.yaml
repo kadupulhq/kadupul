@@ -138,3 +138,5 @@ Next: التالي
 'Unsupported User operation.': 'Unsupported User operation.'
 Pagination: Pagination
 'Page %page%': 'الصفحة %page%'
+'User delete not permitted for designated template or guest user.': 'حذف المستخدم غير مسموح به لمستخدم القالب المعيّن أو المستخدم الضيف.'
+'The other selected Users were changed. These Users were skipped:': 'The other selected Users were changed. These Users were skipped:'

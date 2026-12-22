@@ -79,8 +79,10 @@ final class IdentityAdminPagesTest extends TestCase
                 return 7;
             });
             foreach (['saveRealms', 'saveSettings', 'updatePolicy', 'changePermissions', 'apply'] as $write) {
-                $gateway->method($write)->willReturnCallback(function () use ($write): void {
+                $gateway->method($write)->willReturnCallback(function () use ($write): ?array {
                     $this->writes[] = $write;
+
+                    return $write === 'apply' ? [] : null;
                 });
             }
         }

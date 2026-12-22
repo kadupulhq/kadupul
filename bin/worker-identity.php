@@ -464,6 +464,24 @@ function plugin_changed_row(string $hook, array $save): ?array
     return is_error_message() ? null : $save;
 }
 
+/**
+ * Removes a user or user group. Plugins hear of it once the removal is
+ * committed, so a listener that fails must not report the removal as failed.
+ *
+ * @param \Closure(): mixed $remove the removal and its listeners
+ */
+function remove_principal(bool $group, int $id, \Closure $remove): void
+{
+    try {
+        $remove();
+    } catch (\Throwable $error) {
+        if ((string) db_fetch_cell_prepared('SELECT COUNT(*) FROM ' . ($group ? 'user_auth_group' : 'user_auth') . ' WHERE id = ?', [$id]) !== '0') {
+            throw $error;
+        }
+        cacti_log('WARNING: A plugin listener failed after a ' . ($group ? 'User Group' : 'User') . ' was removed (' . $error::class . ' at ' . basename($error->getFile()) . ':' . $error->getLine() . ').', false, 'AUTH');
+    }
+}
+
 /** @return array<string, string> an account's own settings, without its session binding */
 function stored_user_settings(int $userId): array
 {

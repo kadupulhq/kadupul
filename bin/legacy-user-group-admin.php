@@ -363,8 +363,10 @@ try {
 
         if ($op === 'delete') {
             foreach (array_keys($rows) as $gid) {
-                user_group_remove($gid);
-                api_plugin_hook_function('user_group_remove', $gid);
+                \Kadupul\LegacyWorker\remove_principal(true, $gid, static function () use ($gid): void {
+                    user_group_remove($gid);
+                    api_plugin_hook_function('user_group_remove', $gid);
+                });
             }
         } elseif ($op === 'enable') {
             foreach (array_keys($rows) as $gid) {

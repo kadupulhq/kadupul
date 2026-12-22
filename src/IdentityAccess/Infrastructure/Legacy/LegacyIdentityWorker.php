@@ -87,6 +87,24 @@ final readonly class LegacyIdentityWorker
     }
 
     /**
+     * The records of a selection that the worker left as they were, each with the reason.
+     *
+     * @param array<string, mixed> $result
+     * @return list<array{id: int, name: string, message: string}>
+     */
+    public static function skipped(array $result): array
+    {
+        $skipped = [];
+        foreach (is_array($result['skipped'] ?? null) ? $result['skipped'] : [] as $record) {
+            if (is_array($record) && is_int($record['id'] ?? null) && is_string($record['name'] ?? null) && is_string($record['message'] ?? null)) {
+                $skipped[] = ['id' => $record['id'], 'name' => $record['name'], 'message' => $record['message']];
+            }
+        }
+
+        return $skipped;
+    }
+
+    /**
      * What a worker needs of the browser request to resume its session.
      *
      * @return array<string, string>
@@ -130,29 +148,39 @@ final readonly class LegacyIdentityWorker
     }
 
     /**
-     * Runs one write and records its outcome. A created record is audited under
-     * the id the worker saved.
+     * Runs one write and records its outcome for every record it is for. A
+     * created record is audited under the id the worker saved, and one that the
+     * worker skipped as denied.
      *
+     * @param string|list<string> $targetIds
      * @param \Closure(): array<string, mixed> $write
      * @return array<string, mixed>
      */
-    public function audited(int $actorId, string $action, string $targetType, string $targetId, \Closure $write): array
+    public function audited(int $actorId, string $action, string $targetType, string|array $targetIds, \Closure $write): array
     {
         $correlationId = bin2hex(random_bytes(16));
+        $record = function (string $targetId, string $decision, string $outcome) use ($correlationId, $actorId, $action, $targetType): void {
+            $this->record($correlationId, $actorId, $action, $targetType, $targetId, $decision, $outcome);
+        };
+        $targetIds = (array) $targetIds;
         try {
             $result = $write();
-            $savedId = $result['saved_id'] ?? null;
-            $actualTarget = is_int($savedId) && $savedId > 0 ? (string) $savedId : $targetId;
-            $this->record($correlationId, $actorId, $action, $targetType, $actualTarget, AuditEvent::ALLOWED, AuditEvent::SUCCEEDED);
-
-            return $result;
         } catch (EditTargetNotFound|EditConflict|EditRejected $error) {
-            $this->record($correlationId, $actorId, $action, $targetType, $targetId, AuditEvent::DENIED, AuditEvent::DENIED);
+            array_map(static fn(string $id) => $record($id, AuditEvent::DENIED, AuditEvent::DENIED), $targetIds);
             throw $error;
         } catch (\Throwable $error) {
-            $this->record($correlationId, $actorId, $action, $targetType, $targetId, AuditEvent::ALLOWED, AuditEvent::FAILED);
+            array_map(static fn(string $id) => $record($id, AuditEvent::ALLOWED, AuditEvent::FAILED), $targetIds);
             throw $error;
         }
+        $savedId = $result['saved_id'] ?? null;
+        $skipped = array_column(self::skipped($result), 'id');
+        foreach (is_int($savedId) && $savedId > 0 ? [(string) $savedId] : $targetIds as $targetId) {
+            in_array((int) $targetId, $skipped, true)
+                ? $record($targetId, AuditEvent::DENIED, AuditEvent::DENIED)
+                : $record($targetId, AuditEvent::ALLOWED, AuditEvent::SUCCEEDED);
+        }
+
+        return $result;
     }
 
     /** Neither an unavailable audit trail nor an event it refuses changes the outcome of the write. */

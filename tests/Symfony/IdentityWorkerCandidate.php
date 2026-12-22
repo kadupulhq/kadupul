@@ -47,6 +47,9 @@ trait IdentityWorkerCandidate
                 function identityprobe_removed($id)
                 {
                     db_execute_prepared('INSERT INTO probe_hooks (hook, value) VALUES (?, ?)', ['removed', (string) $id]);
+                    if (db_fetch_cell("SELECT value FROM settings WHERE name = 'identityprobe_breaks'") === 'on') {
+                        throw new RuntimeException('The fixture plugin failed.');
+                    }
 
                     return $id;
                 }
@@ -223,6 +226,16 @@ trait IdentityWorkerCandidate
         $checked = array_values(array_unique(array_column(array_filter($items, static fn(array $item): bool => $item['checked']), 'id')));
         self::assertSame('ok', $this->change('save_realms', $id, ['realm_ids' => $checked])['status']);
         self::assertContains('10002', $this->column("SELECT realm_id FROM $table WHERE $owner = $id"));
+    }
+
+    /** Plugins hear of a removal once it is committed, so their failure neither reports it as failed nor spares the rest. */
+    public function testAListenerThatFailsAfterARemovalLeavesItDone(): void
+    {
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('identityprobe_breaks', 'on')");
+        $ids = self::TABLE === 'user_auth' ? [42, 43] : [5, 6];
+        self::assertSame('ok', $this->applyTo('delete', $ids)['status']);
+        self::assertSame([[], []], array_map($this->record(...), $ids));
+        self::assertSame(array_map(strval(...), $ids), $this->column("SELECT value FROM probe_hooks WHERE hook = 'removed'"));
     }
 
     public function testAnUnknownPermissionTypeOrPolicyIsRefused(): void
