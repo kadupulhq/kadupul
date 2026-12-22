@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Infrastructure\Symfony;
 
+use Kadupul\Navigation\Contract\Administration\ListSelection;
 use Symfony\Component\HttpFoundation\Request;
 
 /** What the Graph and Data Source bulk actions read from the list, the confirmation and the worker. */
@@ -25,25 +26,8 @@ final class BulkSelection
         $raw = $request->isMethod('POST')
             ? (is_array($posted) ? ($posted['selection'] ?? null) : null)
             : ($request->query->all()['id'] ?? null);
-        if ($raw === null || $raw === '' || $raw === []) {
-            return [];
-        }
-        $parts = is_string($raw) ? explode(',', $raw) : (is_array($raw) && array_is_list($raw) ? $raw : null);
-        if ($parts === null) {
-            return null;
-        }
-        $ids = [];
-        foreach ($parts as $part) {
-            if (is_int($part)) {
-                $part = (string) $part;
-            }
-            if (!is_string($part) || preg_match('/\A[1-9][0-9]{0,9}\z/', $part) !== 1 || (int) $part > $max) {
-                return null;
-            }
-            $ids[(int) $part] = (int) $part;
-        }
 
-        return array_values($ids);
+        return ListSelection::idsFromText($raw, $max);
     }
 
     /**
@@ -54,27 +38,7 @@ final class BulkSelection
      */
     public static function revisions(mixed $raw, array $expectedIds): ?array
     {
-        if (!is_string($raw) || $raw === '') {
-            return null;
-        }
-        try {
-            $decoded = json_decode($raw, true, 4, JSON_THROW_ON_ERROR);
-        } catch (\JsonException) {
-            return null;
-        }
-        if (!is_array($decoded) || count($decoded) !== count($expectedIds)) {
-            return null;
-        }
-        $revisions = [];
-        foreach ($expectedIds as $id) {
-            $revision = $decoded[$id] ?? $decoded[(string) $id] ?? null;
-            if (!ConsolePage::isRevision($revision)) {
-                return null;
-            }
-            $revisions[$id] = $revision;
-        }
-
-        return $revisions;
+        return ListSelection::revisionsFromJson($raw, $expectedIds);
     }
 
     /**
