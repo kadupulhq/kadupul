@@ -584,6 +584,20 @@ final class DataSourceEditorWorkerNativeTest extends TestCase
         self::assertSame(['Fed', '0'], array_values($this->row("SELECT name, data_source_profile_id FROM data_template_data WHERE local_data_id = $id")));
     }
 
+    public function testAnEmptyFieldIsRefusedOnlyWhereATemplateAsksForIt(): void
+    {
+        // Data source 40 reads SNMP without a device; most of its SNMP fields are empty, and none may stay empty by itself.
+        self::assertSame([true], array_values(array_unique(array_column($this->ok('find', [], 40)['custom_fields'], 'allow_nulls'))));
+        $this->ok('save', $this->post(40, ['custom_2' => '']), 40);
+        self::assertSame(['', 'kept secret'], [$this->custom(40)['2'], $this->custom(40)['4']]);
+
+        self::assertSame([false], array_column($this->ok('find', [], 41)['custom_fields'], 'allow_nulls'));
+        self::assertSame('custom_15', $this->refused('rejected', 'save', $this->post(41, ['custom_15' => '']), 41)['field']);
+        $this->db->exec("UPDATE data_input_fields SET allow_nulls = 'on' WHERE id = 15");
+        $this->ok('save', $this->post(41, ['custom_15' => '']), 41);
+        self::assertSame('', $this->custom(41)['15']);
+    }
+
     public function testTheWorkerServesOnlyItsOwnActorsAndCommands(): void
     {
         $before = $this->state();

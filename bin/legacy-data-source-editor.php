@@ -555,7 +555,7 @@ try {
                         'host_label' => $hostHostname,
                         'secret' => $secret,
                         'has_stored_value' => $storedVal !== '',
-                        'allow_nulls' => ($cf['allow_nulls'] ?? '') === 'on',
+                        'allow_nulls' => $templateId === 0 || ($cf['allow_nulls'] ?? '') === 'on',
                         'value' => $secret ? '' : $storedVal,
                     ];
                 }
@@ -838,7 +838,7 @@ try {
             $customSaves = [];
             if ($customValues !== []) {
                 $inputDefs = [];
-                foreach (db_fetch_assoc_prepared("SELECT dif.id, dif.regexp_match, dif.allow_nulls FROM data_template_data AS dtd INNER JOIN data_input_fields AS dif ON dif.data_input_id = dtd.data_input_id WHERE dtd.id = ? AND dif.input_output = 'in'", [(int) $dataRow['id']]) as $idf) {
+                foreach (db_fetch_assoc_prepared("SELECT dif.id, dif.regexp_match, dif.allow_nulls, did.t_value FROM data_template_data AS dtd INNER JOIN data_input_fields AS dif ON dif.data_input_id = dtd.data_input_id LEFT JOIN data_input_data AS did ON did.data_input_field_id = dif.id AND did.data_template_data_id = dtd.local_data_template_data_id WHERE dtd.id = ? AND dif.input_output = 'in'", [(int) $dataRow['id']]) as $idf) {
                     $inputDefs[(int) $idf['id']] = $idf;
                 }
                 foreach ($customValues as $cfKey => $entry) {
@@ -851,8 +851,8 @@ try {
                     }
                     $val = (string) ($entry['value'] ?? '');
                     $def = $inputDefs[$cfId];
-                    $allowNulls = ($def['allow_nulls'] ?? '') === 'on';
-                    if (!$allowNulls && $val === '') {
+                    // Only a template can ask a data source for a value of its own.
+                    if ($val === '' && ($def['t_value'] ?? '') === 'on' && ($def['allow_nulls'] ?? '') !== 'on') {
                         throw new DataSourceRejected('This custom input field cannot be empty.', 'custom_' . $cfId);
                     }
                     $regexp = (string) ($def['regexp_match'] ?? '');
