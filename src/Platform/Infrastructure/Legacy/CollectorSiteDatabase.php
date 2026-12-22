@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Platform\Infrastructure\Legacy;
 
 use Kadupul\Platform\Contract\LegacyConfiguration;
+use Kadupul\Platform\Contract\RequiredValue;
 
 /** Preserve legacy online collector site administration without a local-write fallback. */
 final class CollectorSiteDatabase
@@ -22,35 +23,26 @@ final class CollectorSiteDatabase
     {
         try {
             $localDb = self::connect($local);
-            $version = self::column($localDb->query('SELECT cacti FROM version LIMIT 1'));
+            $version = RequiredValue::of($localDb->query('SELECT cacti FROM version LIMIT 1'));
             if (!is_string($version) || $version === '' || $version === 'new_install') {
                 throw new \RuntimeException('Collector recovery is pending.');
             }
             // Match global.php's online/recovery decision before any primary
             // lookup. An unreadable queue cannot establish an online collector.
             foreach (['poller_output_boost', 'poller_output'] as $queue) {
-                $pending = self::column($localDb->query('SELECT EXISTS(SELECT 1 FROM ' . $queue . ' LIMIT 1)'));
+                $pending = RequiredValue::of($localDb->query('SELECT EXISTS(SELECT 1 FROM ' . $queue . ' LIMIT 1)'));
                 if (!in_array($pending, [0, '0'], true)) {
                     throw new \RuntimeException('Collector recovery is pending.');
                 }
             }
             // The same connection factory enforces DSN and TLS rules for both endpoints.
-            $version = self::column(self::connect($primary)->query('SELECT cacti FROM version LIMIT 1'));
+            $version = RequiredValue::of(self::connect($primary)->query('SELECT cacti FROM version LIMIT 1'));
             if (!is_string($version) || $version === '' || $version === 'new_install') {
                 throw new \RuntimeException('Primary installation is incomplete.');
             }
         } catch (\Throwable) {
             throw new \RuntimeException('Sites administration requires an online collector with a reachable primary.');
         }
-    }
-
-    private static function column(\PDOStatement|false $statement): mixed
-    {
-        if ($statement === false) {
-            throw new \RuntimeException('Collector database query failed.');
-        }
-
-        return $statement->fetchColumn();
     }
 
     /** @param array<string,mixed> $values */

@@ -11,6 +11,7 @@ namespace Kadupul\IdentityAccess\Infrastructure\Legacy;
 
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Contract\DatabaseConnection;
+use Kadupul\Platform\Contract\RequiredValue;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 final class SharedSession
@@ -57,8 +58,7 @@ final class SharedSession
         if (($_COOKIE[$sessionName] ?? null) !== $id) {
             return [];
         }
-        $forceHttpsQuery = $this->database->get()->query("SELECT value FROM settings WHERE name = 'force_https'");
-        $forceHttps = $forceHttpsQuery === false ? false : $forceHttpsQuery->fetchColumn();
+        $forceHttps = RequiredValue::of($this->database->get()->query("SELECT value FROM settings WHERE name = 'force_https'"));
         if ($forceHttps === 'on' && !$request->isSecure()) {
             throw new \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException('HTTPS is required.');
         }

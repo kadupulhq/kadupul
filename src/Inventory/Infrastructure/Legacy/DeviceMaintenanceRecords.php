@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Inventory\Infrastructure\Legacy;
 
 use Kadupul\Inventory\Domain\DeviceMaintenanceState;
+use Kadupul\Platform\Contract\RequiredValue;
 use PDO;
 
 /**
@@ -28,7 +29,8 @@ final class DeviceMaintenanceRecords
     {
         $associations = (new DeviceAssociationRecords())->snapshot($db, $row, 'query', $lock);
         $query = $db->query("SELECT value FROM settings WHERE name = 'selective_device_debug'" . ($lock ? ' FOR UPDATE' : ''));
-        $ids = explode(',', $query === false ? '' : (string) $query->fetchColumn());
+        $debugged = RequiredValue::of($query);
+        $ids = explode(',', is_scalar($debugged) ? (string) $debugged : '');
         $deviceId = is_scalar($row['id'] ?? null) ? (string) $row['id'] : '';
         return new DeviceMaintenanceState(LegacyDeviceStates::state(array_replace(array_fill_keys(self::PUBLIC_FIELDS, ''), array_intersect_key($row, array_flip(self::PUBLIC_FIELDS)))), $associations->items, $associations->methods, in_array($deviceId, $ids, true));
     }

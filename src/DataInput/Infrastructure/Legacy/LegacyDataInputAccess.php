@@ -14,6 +14,7 @@ use Kadupul\DataInput\Application\DataInputDenied;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Platform\Contract\DatabaseConnection;
+use Kadupul\Platform\Contract\RequiredValue;
 
 final readonly class LegacyDataInputAccess implements DataInputAccess
 {
@@ -57,8 +58,7 @@ final readonly class LegacyDataInputAccess implements DataInputAccess
         if (!is_array($user) || ($user['enabled'] ?? null) !== 'on' || ($user['locked'] ?? null) === 'on') {
             return false;
         }
-        $authStmt = $db->query("SELECT value FROM settings WHERE name = 'auth_method'" . $suffix);
-        $auth = $authStmt === false ? false : $authStmt->fetchColumn();
+        $auth = RequiredValue::of($db->query("SELECT value FROM settings WHERE name = 'auth_method'" . $suffix));
         $authCode = self::int($auth);
         if ($auth !== false && !in_array($authCode, [1, 2, 3, 4], true)) {
             return false;
@@ -66,8 +66,7 @@ final readonly class LegacyDataInputAccess implements DataInputAccess
         if (($user['must_change_password'] ?? '') === 'on' && ($auth === false || $authCode === 1) && ($user['password_change'] ?? '') === 'on') {
             return false;
         }
-        $guestStmt = $db->query("SELECT value FROM settings WHERE name = 'guest_user'" . $suffix);
-        $guest = $guestStmt === false ? false : $guestStmt->fetchColumn();
+        $guest = RequiredValue::of($db->query("SELECT value FROM settings WHERE name = 'guest_user'" . $suffix));
         return $actorId !== self::int($guest) && ($user['username'] ?? null) !== $guest;
     }
 

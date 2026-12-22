@@ -17,6 +17,7 @@ use Kadupul\IdentityAccess\Contract\BindingApprovalPermission;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Contract\RealmGrants;
 use Kadupul\Platform\Contract\DatabaseConnection;
+use Kadupul\Platform\Contract\RequiredValue;
 
 final readonly class LegacyAuthenticatedSession implements AuthenticatedSession, ConsoleAccess, AuthenticatedAccess, RealmGrants, BindingApprovalPermission, AssetManagementPermission
 {
@@ -36,8 +37,7 @@ final readonly class LegacyAuthenticatedSession implements AuthenticatedSession,
         if ($id <= 0 || isset($snapshot['sess_change_password'])) {
             return null;
         }
-        $authMethodQuery = $this->database->get()->query("SELECT value FROM settings WHERE name = 'auth_method'" . $this->readLock());
-        $authMethod = $authMethodQuery === false ? false : $authMethodQuery->fetchColumn();
+        $authMethod = RequiredValue::of($this->database->get()->query("SELECT value FROM settings WHERE name = 'auth_method'" . $this->readLock()));
         if ($authMethod !== false && (!is_scalar($authMethod) || !in_array((int) $authMethod, [1, 2, 3, 4], true))) {
             return null;
         }
@@ -54,8 +54,7 @@ final readonly class LegacyAuthenticatedSession implements AuthenticatedSession,
             $this->session->revoke();
             return null;
         }
-        $guestQuery = $this->database->get()->query("SELECT value FROM settings WHERE name = 'guest_user'" . $this->readLock());
-        $guest = $guestQuery === false ? false : $guestQuery->fetchColumn();
+        $guest = RequiredValue::of($this->database->get()->query("SELECT value FROM settings WHERE name = 'guest_user'" . $this->readLock()));
         $guestId = is_scalar($guest) ? (int) $guest : 0;
         if ($id === $guestId || $user['username'] === $guest) {
             return null;

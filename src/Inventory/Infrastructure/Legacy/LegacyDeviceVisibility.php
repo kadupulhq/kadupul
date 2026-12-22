@@ -11,6 +11,7 @@ namespace Kadupul\Inventory\Infrastructure\Legacy;
 
 use Kadupul\Inventory\Infrastructure\Persistence\DeviceVisibilityRules;
 use Kadupul\Platform\Contract\DatabaseConnection;
+use Kadupul\Platform\Contract\RequiredValue;
 
 /**
  * Builds the SQL condition that limits devices to those a user may see, using the legacy connection.
@@ -27,6 +28,7 @@ final readonly class LegacyDeviceVisibility
      * The condition refers to the host table as "h" and the local graph table as "gl". With $lock, the policy rows and their exceptions are read in share mode so the condition reflects current committed state.
      *
      * @throws \LogicException When locking is requested outside a transaction.
+     * @throws \RuntimeException When the policies cannot be read.
      */
     public function predicate(int $userId, bool $lock = false): string
     {
@@ -35,8 +37,7 @@ final readonly class LegacyDeviceVisibility
             throw new \LogicException('Visibility locks require a transaction.');
         }
         $suffix = $lock ? ' LOCK IN SHARE MODE' : '';
-        $modeQuery = $db->query(DeviceVisibilityRules::MODE . $suffix);
-        $mode = DeviceVisibilityRules::mode($modeQuery === false ? false : $modeQuery->fetchColumn());
+        $mode = DeviceVisibilityRules::mode(RequiredValue::of($db->query(DeviceVisibilityRules::MODE . $suffix)));
         if (!$lock) {
             $query = $db->prepare(DeviceVisibilityRules::POLICIES);
             $query->execute([$userId, $userId]);
