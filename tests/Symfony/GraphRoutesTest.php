@@ -626,7 +626,7 @@ final class GraphRoutesTest extends TestCase
         self::assertSame('9', $editor->evaluate('string(//select[@name="graph_edit[inp_5]"]/option[@selected]/@value)'));
         self::assertSame('Inbound', $editor->evaluate('string(//input[@name="graph_edit[inp_4]"]/@value)'));
         foreach (['g_auto_scale_opts' => '2', 'g_legend_position' => 'north', 'g_legend_direction' => ''] as $select => $selected) {
-            self::assertSame($selected, $editor->evaluate('string(//select[@name="graph_edit[' . $select . ']"]/option[@selected]/@value)'), $select);
+            self::assertSame(1, $editor->query('//select[@name="graph_edit[' . $select . ']"]/option[@selected and @value="' . $selected . '"]')->length, $select);
         }
 
         $saved = $this->request('POST', '/graphing/graphs/101/edit', ['graph_edit' => [
