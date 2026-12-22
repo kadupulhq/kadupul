@@ -313,10 +313,15 @@ final class AlertEvaluatorRunDatabaseTest extends TestCase
         self::assertTrue((new DbalRunLock($holder))->acquire(RunLock::EVALUATE));
         self::assertFalse($this->free(RunLock::EVALUATE));
 
-        // A killed evaluator: its connection closes without releasing.
+        // A killed evaluator: its connection closes without releasing. The
+        // server drops the lock once it notices, which can be after the next query.
         $holder->close();
+        $deadline = hrtime(true) + 10_000_000_000;
+        while (!($free = $this->free(RunLock::EVALUATE)) && hrtime(true) < $deadline) {
+            usleep(10_000);
+        }
 
-        self::assertTrue($this->free(RunLock::EVALUATE));
+        self::assertTrue($free);
     }
 
     public function testTheTwoLocksAreIndependent(): void
