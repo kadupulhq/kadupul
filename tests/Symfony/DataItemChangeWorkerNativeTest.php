@@ -134,6 +134,8 @@ final class DataItemChangeWorkerNativeTest extends TestCase
         yield 'unterminated class' => ['[unterminated', null];
         yield 'nothing to repeat' => ['?', null];
         yield 'empty class once the bar is dropped' => ['[|]', null];
+        yield 'range of characters' => ['[é-ü]', []];
+        yield 'range of bytes that is none of characters' => ['[ü-é]', null];
         yield 'too long' => [str_repeat('(a+)+', 11), null];
         yield 'semicolon' => ['a;b', null];
         // validate_is_regex() ends the expression at a bare apostrophe.
