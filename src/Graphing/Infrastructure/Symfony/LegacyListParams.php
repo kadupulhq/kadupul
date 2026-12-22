@@ -94,6 +94,19 @@ final class LegacyListParams
     }
 
     /**
+     * A search that the list reads as a regular expression.
+     *
+     * @param array<mixed> $query
+     * @return array<string, string>
+     */
+    public static function pattern(array $query, string $key): array
+    {
+        $value = ListQuery::pattern($query[$key] ?? null);
+
+        return $value === null || $value === '' ? [] : [$key => $value];
+    }
+
+    /**
      * The paging and sorting.
      *
      * @param array<mixed> $query

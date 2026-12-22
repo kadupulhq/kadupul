@@ -98,7 +98,7 @@ final readonly class LegacyGraphsController
         }
         $params += LegacyListParams::oneOf($query, 'source', ['0', '1', '2'])
             + LegacyListParams::orphans($query)
-            + LegacyListParams::search($query, 'rfilter');
+            + LegacyListParams::pattern($query, 'rfilter');
         if (is_string($query['local_graph_ids'] ?? null) && preg_match('/\A[1-9][0-9]{0,9}(?:,[1-9][0-9]{0,9})*\z/', $query['local_graph_ids']) === 1) {
             $params['local_graph_ids'] = $query['local_graph_ids'];
         }

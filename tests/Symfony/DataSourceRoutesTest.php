@@ -84,7 +84,7 @@ final class DataSourceRoutesTest extends TestCase
         $container->set(DataSourceEditorAccess::class, $access);
 
         $gateway = $this->createMock(DataSourceEditorGateway::class);
-        $gateway->method('list')->willReturn([
+        $gateway->method('list')->willReturnCallback(static fn(int $actorId, array $filters): array => $filters['rfilter'] === '[unterminated' ? throw new DataSourceRejected('Invalid list filters.') : [
             'header' => 'Data Sources [ All Devices ]',
             'can_create' => true,
             'records' => [
@@ -248,7 +248,11 @@ final class DataSourceRoutesTest extends TestCase
         self::assertSame(200, $response->getStatusCode());
         self::assertStringContainsString('Core Traffic &lt;script&gt;', (string) $response->getContent());
 
-        self::assertSame(400, $this->request('GET', '/graphing/data-sources?rfilter=[' . rawurlencode('unterminated'))->getStatusCode());
+        // The worker refuses the first; the page refuses the others without asking it.
+        foreach (['[unterminated', str_repeat('a', 51), 'a;b'] as $filter) {
+            $refused = $this->request('GET', '/graphing/data-sources?rfilter=' . rawurlencode($filter));
+            self::assertSame([400, 'Invalid list filters.'], [$refused->getStatusCode(), $refused->getContent()], $filter);
+        }
     }
 
     public function testEditMasksStoredSecretsAndPreservesThemWhenBlank(): void
@@ -399,6 +403,8 @@ final class DataSourceRoutesTest extends TestCase
         $list = $this->request('GET', '/management/data-sources/legacy?host_id=12');
         self::assertSame(302, $list->getStatusCode());
         self::assertSame('/graphing/data-sources?host_id=12', $list->headers->get('Location'));
+        $searched = $this->request('GET', '/management/data-sources/legacy?host_id=12&rfilter=' . str_repeat('a', 51));
+        self::assertSame('/graphing/data-sources?host_id=12', $searched->headers->get('Location'));
 
         $edit = $this->request('GET', '/management/data-sources/legacy?action=ds_edit&id=21&debug=1');
         self::assertSame(302, $edit->getStatusCode());

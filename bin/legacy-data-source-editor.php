@@ -188,6 +188,9 @@ try {
         $statusFilter = (int) ($payload['status'] ?? -1);
         $orphans = (bool) ($payload['orphans'] ?? false);
         $rfilter = is_string($payload['rfilter'] ?? null) ? $payload['rfilter'] : '';
+        if (!\Kadupul\LegacyWorker\is_list_search($rfilter)) {
+            throw new DataSourceRejected('Invalid list filters.');
+        }
         $rows = max(1, min(100, (int) ($payload['rows'] ?? 25)));
         $page = max(1, (int) ($payload['page'] ?? 1));
         $sortCol = in_array($payload['sort_column'] ?? '', ['name_cache', 'local_data_id', 'active', 'data_template_name'], true)

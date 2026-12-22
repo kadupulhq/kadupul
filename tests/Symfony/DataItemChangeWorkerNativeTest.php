@@ -18,12 +18,14 @@ use PHPUnit\Framework\TestCase;
  * Adds and removes an item of a data source and of a data template through the
  * unchanged bin/legacy-data-source-editor.php and
  * bin/legacy-data-template-editor.php: a refused change stores nothing. Also
- * the site and device choices of the data source and graph lists, and the
- * defaults of a new graph without a template.
+ * the site and device choices and the search of the data source and graph
+ * lists, and the defaults of a new graph without a template.
  */
 final class DataItemChangeWorkerNativeTest extends TestCase
 {
     use NativeWorkerCandidate;
+
+    private const array LISTS = ['bin/legacy-data-source-editor.php' => 'KADUPUL_DATA_SOURCE_RESULT', 'bin/legacy-graph-editor.php' => 'KADUPUL_GRAPH_EDITOR_RESULT'];
 
     public static function setUpBeforeClass(): void
     {
@@ -108,13 +110,57 @@ final class DataItemChangeWorkerNativeTest extends TestCase
             INSERT INTO sites (id, name) VALUES (7, 'Depot'), (8, 'Annex');
             INSERT INTO host (id, description, hostname, site_id) VALUES (12, 'Elsewhere', 'b.invalid', 7), (13, 'Nowhere', 'c.invalid', 0)");
 
-        foreach (['bin/legacy-data-source-editor.php' => 'KADUPUL_DATA_SOURCE_RESULT', 'bin/legacy-graph-editor.php' => 'KADUPUL_GRAPH_EDITOR_RESULT'] as $worker => $marker) {
+        foreach (self::LISTS as $worker => $marker) {
             [$status, $answer] = $this->runWorker($worker, $marker, 9, 'list', ['site_id' => $site]);
 
             self::assertSame([0, 'ok'], [$status, $answer['status']], json_encode($answer, JSON_THROW_ON_ERROR));
             // Every site, the install's own among them.
             self::assertSame($this->db->query('SELECT name FROM sites ORDER BY name')->fetchAll(\PDO::FETCH_COLUMN), array_column($answer['result']['sites'], 'name'));
             self::assertSame($devices, array_column($answer['result']['devices'], 'name'));
+        }
+    }
+
+    /** @return iterable<string, array{string, ?list<int>}> the search and the records found, or null when it is refused */
+    public static function searches(): iterable
+    {
+        yield 'no search' => ['', [51, 50]];
+        yield 'character class' => ['eth[0-9]/1', [50]];
+        yield 'anchor' => ['^other', [51]];
+        yield 'escaped parenthesis' => ['\\(eth', [50]];
+        yield 'percent sign' => ['50%', [50]];
+        // db_qstr_rlike() drops the bar, so the search is for "PlainOther".
+        yield 'alternation' => ['Plain|Other', []];
+        yield 'nested repeats' => ['(((a+)+)+)+$', []];
+        yield 'unterminated class' => ['[unterminated', null];
+        yield 'nothing to repeat' => ['?', null];
+        yield 'empty class once the bar is dropped' => ['[|]', null];
+        yield 'too long' => [str_repeat('(a+)+', 11), null];
+        yield 'semicolon' => ['a;b', null];
+        // validate_is_regex() ends the expression at a bare apostrophe.
+        yield 'apostrophe' => ["it's", null];
+    }
+
+    /** @param ?list<int> $found */
+    #[DataProvider('searches')]
+    public function testBothListsSearchByAUsableExpressionOnly(string $search, ?array $found): void
+    {
+        $this->db->exec("INSERT INTO user_auth_realm (user_id, realm_id) VALUES (9, 5);
+            DELETE FROM data_template_data WHERE local_data_id > 0;
+            DELETE FROM data_local;
+            INSERT INTO data_local (id, host_id, data_template_id, snmp_query_id, snmp_index) VALUES (50, 0, 0, 0, ''), (51, 0, 0, 0, '');
+            INSERT INTO data_template_data (id, local_data_id, data_template_id, name, name_cache, data_input_id) VALUES (50, 50, 0, 'Plain', 'Plain (eth0/1) 50%', 0), (51, 51, 0, 'Other', 'Other', 0);
+            INSERT INTO graph_local (id, host_id, graph_template_id, snmp_query_id, snmp_index) VALUES (50, 0, 0, 0, ''), (51, 0, 0, 0, '');
+            INSERT INTO graph_templates_graph (id, local_graph_id, graph_template_id, title, title_cache) VALUES (50, 50, 0, 'Plain', 'Plain (eth0/1) 50%'), (51, 51, 0, 'Other', 'Other')");
+
+        foreach (self::LISTS as $worker => $marker) {
+            [$status, $answer] = $this->runWorker($worker, $marker, 9, 'list', ['rfilter' => $search]);
+            $said = $worker . ' ' . json_encode($answer, JSON_THROW_ON_ERROR);
+
+            if ($found === null) {
+                self::assertSame([1, 'rejected', 'Invalid list filters.'], [$status, $answer['status'], $answer['result']['message'] ?? null], $said);
+            } else {
+                self::assertSame([0, 'ok', $found], [$status, $answer['status'], array_map(intval(...), array_column($answer['result']['records'] ?? [], 'id'))], $said);
+            }
         }
     }
 

@@ -243,6 +243,9 @@ try {
         $source = (int) ($payload['source'] ?? -1);
         $orphans = (bool) ($payload['orphans'] ?? false);
         $rfilter = is_string($payload['rfilter'] ?? null) ? $payload['rfilter'] : '';
+        if (!\Kadupul\LegacyWorker\is_list_search($rfilter)) {
+            throw new GraphRejected('Invalid list filters.');
+        }
         $localIds = is_string($payload['local_graph_ids'] ?? null) ? $payload['local_graph_ids'] : '';
         $rows = max(1, min(100, (int) ($payload['rows'] ?? 25)));
         $page = max(1, (int) ($payload['page'] ?? 1));
