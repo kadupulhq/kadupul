@@ -106,7 +106,7 @@ final class TreeStructureWorkerNativeTest extends TestCase
             'a blank name' => ['rename_node', 'tbranch:10', '#', 'Enter a valid branch title.', " \t"],
             'the name of a device' => ['rename_node', 'tbranch:30_thost:50', '#', 'Invalid tree branch.', 'Core'],
         ] as $case => $change) {
-            self::assertSame([1, 'invalid', ['message' => $change[3]]], $this->attempt($change[0], $change[1], $change[2], $change[4] ?? 'New'), $case);
+            self::assertSame([1, 'invalid', ['message' => $change[3]]], $this->tryChange($change[0], $change[1], $change[2], $change[4] ?? 'New'), $case);
             self::assertSame($before, $this->items(), $case);
         }
         foreach ([
@@ -121,7 +121,7 @@ final class TreeStructureWorkerNativeTest extends TestCase
             'the name of a branch of another tree' => ['rename_node', 'tbranch:40', '#'],
             'the name of a missing branch' => ['rename_node', 'tbranch:99', '#'],
         ] as $case => [$action, $node, $parent]) {
-            self::assertSame([1, 'denied', ['unauthenticated' => false]], $this->attempt($action, $node, $parent), $case);
+            self::assertSame([1, 'denied', ['unauthenticated' => false]], $this->tryChange($action, $node, $parent), $case);
             self::assertSame($before, $this->items(), $case);
         }
     }
@@ -142,17 +142,17 @@ final class TreeStructureWorkerNativeTest extends TestCase
         $this->devicesAndGraphs();
         $before = $this->items();
         $this->db->exec('CREATE TRIGGER keep_parent BEFORE UPDATE ON graph_tree_items FOR EACH ROW SET NEW.parent = OLD.parent');
-        self::assertSame([1, 'failed', []], $this->attempt('move_node', 'tbranch:20', '#'), 'a move that is undone');
+        self::assertSame([1, 'failed', []], $this->tryChange('move_node', 'tbranch:20', '#'), 'a move that is undone');
         $this->db->exec("DROP TRIGGER keep_parent; CREATE TRIGGER refuse_all BEFORE UPDATE ON graph_tree_items FOR EACH ROW SIGNAL SQLSTATE '45000'");
-        self::assertSame([1, 'failed', []], $this->attempt('move_node', 'tbranch:20', '#'), 'a move that is refused');
-        self::assertSame([1, 'failed', []], $this->attempt('rename_node', 'tbranch:20', '#', 'Rows'), 'a name that is refused');
+        self::assertSame([1, 'failed', []], $this->tryChange('move_node', 'tbranch:20', '#'), 'a move that is refused');
+        self::assertSame([1, 'failed', []], $this->tryChange('rename_node', 'tbranch:20', '#', 'Rows'), 'a name that is refused');
         $this->db->exec('DROP TRIGGER refuse_all');
         // The library answers this node with "false" and changes nothing.
-        self::assertSame([1, 'failed', []], $this->attempt('rename_node', 'tbranch:20_x', '#', 'Rows'), 'a name for a node that cannot be read');
+        self::assertSame([1, 'failed', []], $this->tryChange('rename_node', 'tbranch:20_x', '#', 'Rows'), 'a name for a node that cannot be read');
         // The new row is stored, but its neighbours cannot be numbered.
         $this->db->exec("CREATE TRIGGER last_neighbour BEFORE UPDATE ON graph_tree_items FOR EACH ROW IF OLD.id = 12 THEN SIGNAL SQLSTATE '45000'; END IF");
-        self::assertSame([1, 'failed', []], $this->attempt('create_node', '#', '#'), 'a new branch');
-        self::assertSame([1, 'failed', []], $this->attempt('copy_node', 'thost:50', '#'), 'a copy');
+        self::assertSame([1, 'failed', []], $this->tryChange('create_node', '#', '#'), 'a new branch');
+        self::assertSame([1, 'failed', []], $this->tryChange('copy_node', 'thost:50', '#'), 'a copy');
         self::assertSame($before, $this->items());
     }
 
@@ -163,8 +163,8 @@ final class TreeStructureWorkerNativeTest extends TestCase
         $this->db->exec('ALTER TABLE graph_tree_items DROP COLUMN host_grouping_type');
         $before = $this->items();
 
-        self::assertSame([1, 'failed', []], $this->attempt('create_node', '#', '#'), 'a new branch');
-        self::assertSame([1, 'failed', []], $this->attempt('copy_node', 'thost:50', '#'), 'a copy');
+        self::assertSame([1, 'failed', []], $this->tryChange('create_node', '#', '#'), 'a new branch');
+        self::assertSame([1, 'failed', []], $this->tryChange('copy_node', 'thost:50', '#'), 'a copy');
         self::assertSame($before, $this->items());
     }
 
@@ -233,7 +233,7 @@ final class TreeStructureWorkerNativeTest extends TestCase
 
         self::assertSame([0, 3], $this->save(['kind' => 'resort', 'tree_id' => self::TREE]));
         self::assertSame(['a' => 1, 'b' => 2], $this->positions(1060));
-        self::assertSame([1, 'invalid'], array_slice($this->attempt('move_node', 'tbranch:1001', 'tbranch:1060'), 0, 2));
+        self::assertSame([1, 'invalid'], array_slice($this->tryChange('move_node', 'tbranch:1001', 'tbranch:1060'), 0, 2));
         $this->perform('move_node', ['node_id' => 'tbranch:1060', 'parent' => '#', 'position' => 0]);
         self::assertSame(['Level 1060' => 1, 'North' => 2, 'South' => 3, 'West' => 4], $this->positions(0));
 
@@ -261,7 +261,7 @@ final class TreeStructureWorkerNativeTest extends TestCase
         self::assertSame(['Self' => 1, 'site 1' => 2], $this->positions(32));
 
         $before = $this->items();
-        self::assertSame([1, 'invalid'], array_slice($this->attempt('move_node', 'tbranch:11', 'tbranch:33'), 0, 2), 'a place that never reaches the root');
+        self::assertSame([1, 'invalid'], array_slice($this->tryChange('move_node', 'tbranch:11', 'tbranch:33'), 0, 2), 'a place that never reaches the root');
         self::assertSame($before, $this->items());
 
         // A move to the root opens the ring, and its content is reachable again.
@@ -356,7 +356,7 @@ final class TreeStructureWorkerNativeTest extends TestCase
     }
 
     /** @return array{int, string, array<string, mixed>} */
-    private function attempt(string $action, string $node, string $parent, string $text = 'New'): array
+    private function tryChange(string $action, string $node, string $parent, string $text = 'New'): array
     {
         [$status, $answer] = $this->worker('perform', ['node_action' => $action, 'node_id' => $node, 'parent' => $parent, 'position' => 0, 'text' => $text]);
 
