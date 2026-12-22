@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+require_once __DIR__ . '/ConcurrentWorker.php';
 require_once __DIR__ . '/IdentityWorkerCandidate.php';
 
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -18,6 +19,7 @@ use PHPUnit\Framework\TestCase;
 final class UserGroupAdminWorkerNativeTest extends TestCase
 {
     use IdentityWorkerCandidate;
+    use ConcurrentWorker;
 
     private const string WORKER = 'bin/legacy-user-group-admin.php';
     private const string MARKER = 'KADUPUL_USER_GROUP_RESULT';
@@ -287,6 +289,32 @@ final class UserGroupAdminWorkerNativeTest extends TestCase
         $answer = $this->change('save_settings', 5, ['settings' => $settings]);
         self::assertSame(['rejected', 'title_size'], [$answer['status'], $answer['field']]);
         self::assertSame($before, $this->state());
+    }
+
+    /** The members of a removed group lose its rights at once. That holds for one who joins while the removal waits, too. */
+    public function testAMemberWhoJoinsDuringTheRemovalIsResetAsWell(): void
+    {
+        self::assertInstanceOf(\PDO::class, self::$administrator);
+        $command = ['actor' => 7, 'action' => 'apply', 'database' => 'main', 'payload' => ['operation' => 'delete', 'revisions' => [5 => $this->revision(5)]]];
+        $epoch = fn(): int => (int) $this->column('SELECT reset_perms FROM user_auth WHERE id = 3')[0];
+        $before = $epoch();
+
+        $this->db->beginTransaction();
+        self::assertSame(['42'], $this->column('SELECT id FROM user_auth WHERE id = 42 FOR UPDATE'));
+        $this->db->exec('INSERT INTO user_auth_group_members (group_id, user_id) VALUES (5, 3)');
+        $output = self::runIntoLock(
+            new ApplicationWorker(self::$candidate, self::WORKER),
+            $command,
+            ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema],
+            self::$administrator,
+            $this->schema,
+            'SELECT id FROM user_auth WHERE%FOR UPDATE',
+            $this->db->commit(...),
+        );
+
+        self::assertStringContainsString('"status":"ok"', $output);
+        self::assertSame([[], []], [$this->column('SELECT id FROM user_auth_group WHERE id = 5'), $this->column('SELECT user_id FROM user_auth_group_members WHERE group_id = 5')]);
+        self::assertSame($before + 1, $epoch());
     }
 
     /** The fonts of a user or group stay editable; the old form drew them with the font method. */
