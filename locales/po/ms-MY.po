@@ -301,8 +301,8 @@ msgstr ""
 msgid "None"
 msgstr "Tiada"
 
-#: bin/legacy-data-source-editor.php include/global_form.php
-#: lib/html_utility.php
+#: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
+#: include/global_form.php lib/html_utility.php
 msgid "Not Selected"
 msgstr "Tidak Dipilih"
 
