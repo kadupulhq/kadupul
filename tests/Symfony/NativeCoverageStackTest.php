@@ -100,6 +100,47 @@ final class NativeCoverageStackTest extends TestCase
         }
     }
 
+    /** @return iterable<string,array{string}> */
+    public static function libraryLoaders(): iterable
+    {
+        yield 'helper' => ['require $argv[1] . "/tests/Helpers/NativeChildCoverageEvidence.php"; NativeChildCoverageEvidence::loadLibrary($argv[1]);'];
+        yield 'bootstrap' => ['require $argv[1] . "/tests/Symfony/NativeCoverageStack.php"; Kadupul\Tests\NativeCoverageStack::bootstrap($argv[1], Kadupul\Tests\NativeCoverageStack::installed($argv[1], "tests"));'];
+    }
+
+    #[DataProvider('libraryLoaders')]
+    public function testAChildLoadsTheUnitLibraryWithoutTheApplication(string $load): void
+    {
+        $root = (string) realpath(dirname(__DIR__, 2));
+        self::assertDirectoryExists($root . '/tests/vendor/phpunit/php-code-coverage', 'Install the tests dependencies.');
+        $child = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', '-r', $load . ' '
+            . 'echo json_encode([(new ReflectionClass(SebastianBergmann\CodeCoverage\CodeCoverage::class))->getFileName(), '
+            . 'array_keys(Composer\Autoload\ClassLoader::getRegisteredLoaders()), class_exists("Kadupul\Kernel"), '
+            . 'array_values(array_filter(get_included_files(), static fn(string $file): bool => str_contains($file, "/include/")))]);', $root]);
+        $child->mustRun();
+        self::assertSame('', $child->getErrorOutput());
+        self::assertSame([
+            $root . '/tests/vendor/phpunit/php-code-coverage/src/CodeCoverage.php', [$root . '/tests/vendor'], false, [],
+        ], json_decode($child->getOutput(), true, 512, JSON_THROW_ON_ERROR));
+    }
+
+    public function testAnAlreadyRegisteredUnitLibraryKeepsItsLoaderOrder(): void
+    {
+        $root = (string) realpath(dirname(__DIR__, 2));
+        $child = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', '-r', 'require $argv[1] . "/include/vendor/autoload.php"; require $argv[1] . "/tests/vendor/autoload.php"; '
+            . '$loader = Composer\Autoload\ClassLoader::getRegisteredLoaders()[$argv[1] . "/tests/vendor"]; $loader->unregister(); $loader->register(false); $order = spl_autoload_functions(); '
+            . 'require $argv[1] . "/tests/Helpers/NativeChildCoverageEvidence.php"; '
+            . 'echo json_encode([NativeChildCoverageEvidence::loadLibrary($argv[1]) === $loader, spl_autoload_functions() === $order, '
+            . '(new ReflectionClass(Symfony\Contracts\Service\ResetInterface::class))->getFileName(), '
+            . '(new ReflectionClass(SebastianBergmann\CodeCoverage\CodeCoverage::class))->getFileName()]);', $root]);
+        $child->mustRun();
+        self::assertSame('', $child->getErrorOutput());
+        self::assertSame(
+            [true, true, $root . '/include/vendor/symfony/service-contracts/ResetInterface.php',
+                $root . '/tests/vendor/phpunit/php-code-coverage/src/CodeCoverage.php'],
+            json_decode($child->getOutput(), true, 512, JSON_THROW_ON_ERROR)
+        );
+    }
+
     public static function copyModes(): iterable
     {
         yield 'executed primary copy' => [false];

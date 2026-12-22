@@ -25,8 +25,8 @@ link_legacy_library($root, $directory . '/lib');
 IncludeNotificationNativeEvidence::verifyCopies($root, $directory);
 $snapshot = NativeChildCoverageEvidence::snapshot($root, IncludeNotificationNativeEvidence::PRODUCER, IncludeNotificationNativeEvidence::SCENARIO, IncludeNotificationNativeEvidence::SOURCES);
 if (isset($argv[2])) {
-    require $root . '/tests/vendor/autoload.php';
-    $testLoader = Composer\Autoload\ClassLoader::getRegisteredLoaders()[$root . '/tests/vendor'];
+    require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
+    $testLoader = NativeChildCoverageEvidence::loadLibrary($root);
     class_exists(SebastianBergmann\CodeCoverage\Data\RawCodeCoverageData::class);
     $coverage = IncludeNotificationNativeEvidence::start($root, $directory);
 }

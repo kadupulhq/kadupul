@@ -11,7 +11,7 @@ $case = json_decode($input, true, 512, JSON_THROW_ON_ERROR);
 require_once $root . '/tests/Helpers/NativeTreePresentation.php';
 require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
 if (getenv('TREE_PRESENTATION_COVERAGE') === '1') {
-    $testLoader = require $root . '/tests/vendor/autoload.php';
+    $testLoader = NativeChildCoverageEvidence::loadLibrary($root);
     $filter = new SebastianBergmann\CodeCoverage\Filter();
     foreach (['tree.php', 'lib/html_form.php', 'lib/html.php', 'lib/functions.php'] as $source) $filter->includeFile($root . '/' . $source);
     $coverage = new SebastianBergmann\CodeCoverage\CodeCoverage((new SebastianBergmann\CodeCoverage\Driver\Selector())->forLineCoverage($filter), $filter);

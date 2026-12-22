@@ -215,8 +215,8 @@ $GLOBALS['nativePresentationObserver'] = static function (array $rendered) use (
 };
 
 if (getenv('PRESENTATION_SETTINGS_COVERAGE') === '1') {
-    $testLoader = require $root . '/tests/vendor/autoload.php';
     require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
+    $testLoader = NativeChildCoverageEvidence::loadLibrary($root);
     $filter = new SebastianBergmann\CodeCoverage\Filter();
     foreach (array('lib/settings_worker.php', 'src/Platform/Domain/Settings/SettingsSubmission.php', 'src/Platform/Infrastructure/Legacy/SettingsRuntime.php', 'lib/database.php', 'lib/mib_cache.php', 'lib/functions.php', 'lib/graph_fonts.php', 'src/Graphing/Domain/Font/GraphFontResolver.php', 'src/Graphing/Infrastructure/Fontconfig/InstalledFontFamilies.php') as $source) {
         $filter->includeFile($root . '/' . $source);

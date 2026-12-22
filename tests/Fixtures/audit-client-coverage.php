@@ -15,8 +15,8 @@ $scenario = getenv('AUDIT_CLIENT_COVERAGE_SCENARIO');
 if (!is_string($directory) || $directory === '' || !is_string($scenario) || $scenario === '') {
     throw new RuntimeException('Missing native audit client coverage identity');
 }
-require $root . '/tests/vendor/autoload.php';
-$testLoader = Composer\Autoload\ClassLoader::getRegisteredLoaders()[$root . '/tests/vendor'];
+require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
+$testLoader = NativeChildCoverageEvidence::loadLibrary($root);
 class_exists(SebastianBergmann\CodeCoverage\Data\RawCodeCoverageData::class);
 require $root . '/tests/Helpers/AuditClientNativeEvidence.php';
 $snapshot = NativeChildCoverageEvidence::snapshot($root, AuditClientNativeEvidence::PRODUCER, $scenario, AuditClientNativeEvidence::SOURCES);

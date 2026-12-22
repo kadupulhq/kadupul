@@ -228,8 +228,8 @@ $GLOBALS['nativePresentationObserver'] = static function (array $rendered) use (
 };
 
 if (getenv('PRESENTATION_GRAPH_CREATION_COVERAGE') === '1') {
-    $testLoader = require $root . '/tests/vendor/autoload.php';
     require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
+    $testLoader = NativeChildCoverageEvidence::loadLibrary($root);
     $filter = new SebastianBergmann\CodeCoverage\Filter();
     foreach (array('graphs_new.php', 'lib/database.php', 'lib/auth.php', 'lib/html.php', 'lib/data_query.php', 'lib/xml.php', 'lib/path_helpers.php') as $source) {
         $filter->includeFile($root . '/' . $source);

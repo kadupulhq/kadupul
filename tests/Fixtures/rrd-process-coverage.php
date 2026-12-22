@@ -16,7 +16,8 @@ if (defined('RRD_TEST_PARENT_COVERAGE_STACK')) {
     // must use the same class versions instead of tests/' PHPUnit 12 stack.
     $testVendorPath = $coverageRoot . '/include/vendor';
 } else {
-    require_once $coverageRoot . '/tests/vendor/autoload.php';
+    require_once $coverageRoot . '/tests/Helpers/NativeChildCoverageEvidence.php';
+    NativeChildCoverageEvidence::loadLibrary($coverageRoot);
     $testVendorPath = $coverageRoot . '/tests/vendor';
 }
 $testLoader = Composer\Autoload\ClassLoader::getRegisteredLoaders()[$testVendorPath] ?? null;

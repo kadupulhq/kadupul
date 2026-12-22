@@ -15,7 +15,7 @@ $isPost = isset($case['post']);
 require_once $root . '/tests/Helpers/NativeAutomationPresentation.php';
 require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
 if (getenv('AUTOMATION_PRESENTATION_COVERAGE') === '1') {
-    $testLoader = require $root . '/tests/vendor/autoload.php';
+    $testLoader = NativeChildCoverageEvidence::loadLibrary($root);
     $filter = new SebastianBergmann\CodeCoverage\Filter();
     foreach (['automation_graph_rules.php', 'automation_tree_rules.php', 'lib/html_form.php', 'lib/html.php', 'lib/functions.php', 'lib/html_utility.php', 'include/csrf.php'] as $source) $filter->includeFile($root . '/' . $source);
     $coverage = new SebastianBergmann\CodeCoverage\CodeCoverage((new SebastianBergmann\CodeCoverage\Driver\Selector())->forLineCoverage($filter), $filter);
