@@ -323,6 +323,27 @@ final class DataSourceEditorWorkerNativeTest extends TestCase
         self::assertSame('1', $this->db->query("SELECT COUNT(*) FROM poller_item WHERE local_data_id = $id")->fetchColumn());
     }
 
+    public function testAPathMayNameTheRraFolderOrTheFolderItLinksTo(): void
+    {
+        $root = (string) realpath(self::$candidate);
+        [$folder, $disk] = [$root . '/rra', $root . '/rra-disk'];
+        self::assertTrue(rename($folder, $disk) && symlink($disk, $folder));
+        try {
+            foreach (['bare.rrd', $disk . '/linked.rrd', $folder . '/configured.rrd'] as $path) {
+                $id = $this->ok('save', $this->settings(0, 0, ['data_source_path' => $path, 'data_input_id' => '4'], [self::ITEM]))['id'];
+                self::assertSame($path, $this->db->query("SELECT data_source_path FROM data_template_data WHERE local_data_id = $id")->fetchColumn());
+            }
+            $before = $this->state();
+            foreach (['two\\folders.rrd', 'prefix<path_rra>/fresh.rrd', $root . '/beside.rrd'] as $path) {
+                self::assertSame('ds_data_source_path', $this->refused('rejected', 'save', $this->settings(0, 0, ['data_source_path' => $path], [self::ITEM]))['field'], $path);
+            }
+            self::assertSame($before, $this->state());
+        } finally {
+            unlink($folder);
+            rename($disk, $folder);
+        }
+    }
+
     public function testARefusedNewDataSourceStoresNothing(): void
     {
         $before = $this->state();
