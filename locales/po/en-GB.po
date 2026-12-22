@@ -293,8 +293,8 @@ msgstr ""
 
 #: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
 #: bin/legacy-graph-create.php bin/legacy-graph-editor.php
-#: bin/legacy-graph-template-editor.php bin/worker-identity.php
-#: include/global_arrays.php include/global_form.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php
 msgid "None"
@@ -360,6 +360,10 @@ msgstr ""
 msgid "Any"
 msgstr "Any"
 
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "Damaged Graph"
+
 #: bin/legacy-graph-editor.php include/global_arrays.php
 #: include/global_form.php
 msgid "Data Query"
@@ -394,6 +398,10 @@ msgstr "Graph Template"
 #: bin/legacy-graph-editor.php
 msgid "Leave referenced Data Sources untouched."
 msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "Not Found"
 
 #: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
 #: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
@@ -8157,10 +8165,6 @@ msgstr "No Matching Devices"
 msgid "No Tree Creation Criteria"
 msgstr "No Tree Creation Criteria"
 
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "Not Found"
-
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Not Up"
@@ -9267,10 +9271,6 @@ msgstr "Line Width"
 #: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "Aggregated Device"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "Damaged Graph"
 
 #: lib/graphs.php
 msgid "Not Applicable"

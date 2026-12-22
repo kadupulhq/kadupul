@@ -293,8 +293,8 @@ msgstr ""
 
 #: bin/legacy-data-source-editor.php bin/legacy-data-template-editor.php
 #: bin/legacy-graph-create.php bin/legacy-graph-editor.php
-#: bin/legacy-graph-template-editor.php bin/worker-identity.php
-#: include/global_arrays.php include/global_form.php
+#: bin/legacy-graph-template-editor.php bin/worker-graph-parameters.php
+#: bin/worker-identity.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php
 msgid "None"
@@ -360,6 +360,10 @@ msgstr ""
 msgid "Any"
 msgstr "कुनै पनि"
 
+#: bin/legacy-graph-editor.php lib/graphs.php
+msgid "Damaged Graph"
+msgstr "क्षतिग्रस्त ग्राफ"
+
 #: bin/legacy-graph-editor.php include/global_arrays.php
 #: include/global_form.php
 msgid "Data Query"
@@ -394,6 +398,10 @@ msgstr "ग्राफ टेम्प्लेट"
 #: bin/legacy-graph-editor.php
 msgid "Leave referenced Data Sources untouched."
 msgstr ""
+
+#: bin/legacy-graph-editor.php lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "फेला परेन"
 
 #: bin/legacy-graph-editor.php graph_view.php include/global_arrays.php
 #: lib/graphs.php lib/html.php lib/html_graph.php lib/html_tree.php
@@ -8157,10 +8165,6 @@ msgstr "मेल खाने उपकरण छैन"
 msgid "No Tree Creation Criteria"
 msgstr "ट्री सिर्जना मापदण्ड छैन"
 
-#: lib/api_automation.php lib/graphs.php
-msgid "Not Found"
-msgstr "फेला परेन"
-
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "अप छैन"
@@ -9267,10 +9271,6 @@ msgstr "रेखा चौडाइ"
 #: lib/graphs.php
 msgid "Aggregated Device"
 msgstr "समग्र उपकरण"
-
-#: lib/graphs.php
-msgid "Damaged Graph"
-msgstr "क्षतिग्रस्त ग्राफ"
 
 #: lib/graphs.php
 msgid "Not Applicable"
