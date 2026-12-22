@@ -62,8 +62,7 @@ final readonly class LegacyDeviceCatalog implements DeviceCatalog
                     'down' => 1,
                     'recovering' => 2,
                     'up' => 3,
-                    // DeviceListCriteria allows only "error" beyond the states named here.
-                    default => 4,
+                    'error' => 4,
                 };
             }
         }
@@ -82,8 +81,10 @@ final readonly class LegacyDeviceCatalog implements DeviceCatalog
             $parameters[] = $criteria->location;
         }
         $where .= ' AND (' . $this->visibility->predicate($userId) . ')';
-        // DeviceOrder allows only "name" and "hostname".
-        $column = $criteria->order->field === 'hostname' ? 'h.hostname' : 'h.description';
+        $column = match ($criteria->order->field) {
+            'name' => 'h.description',
+            'hostname' => 'h.hostname',
+        };
         $direction = $criteria->order->direction === 'desc' ? 'DESC' : 'ASC';
         $query = $db->prepare("SELECT DISTINCT h.id, h.description, h.hostname, h.disabled, h.status, h.location, h.external_id
             FROM host h LEFT JOIN graph_local gl ON gl.host_id = h.id

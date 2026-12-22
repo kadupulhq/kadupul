@@ -12,6 +12,9 @@ namespace Kadupul\Inventory\Domain;
  */
 final readonly class DeviceAssociationChange
 {
+    /** @var 'add'|'remove'|'change' */
+    public string $operation;
+
     /**
      * Validates the change.
      *
@@ -21,10 +24,11 @@ final readonly class DeviceAssociationChange
      * @param int $reindexMethod Reindex method 0 to 3; must be 0 for graphs.
      * @throws \InvalidArgumentException When the combination is not supported.
      */
-    public function __construct(public string $kind, public string $operation, public int $targetId, public int $reindexMethod = 0)
+    public function __construct(public string $kind, string $operation, public int $targetId, public int $reindexMethod = 0)
     {
         if (!in_array($kind, ['graph', 'query'], true) || !in_array($operation, $kind === 'query' ? ['add', 'remove', 'change'] : ['add', 'remove'], true) || $targetId < 1 || $targetId > 16777215 || $reindexMethod < 0 || $reindexMethod > 3 || ($kind === 'graph' && $reindexMethod !== 0)) {
             throw new \InvalidArgumentException('Select a valid association change.');
         }
+        $this->operation = $operation;
     }
 }

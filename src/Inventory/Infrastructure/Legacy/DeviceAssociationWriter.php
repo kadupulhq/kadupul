@@ -52,8 +52,7 @@ final class DeviceAssociationWriter
             match ($change->operation) {
                 'add' => api_device_dq_add($device->id, $change->targetId, $change->reindexMethod),
                 'remove' => api_device_dq_remove($device->id, $change->targetId),
-                // DeviceAssociationChange allows only "change" beyond these two.
-                default => api_device_dq_change($device->id, $change->targetId, $change->reindexMethod),
+                'change' => api_device_dq_change($device->id, $change->targetId, $change->reindexMethod),
             };
             return;
         }
