@@ -50,23 +50,17 @@ final readonly class PackageSigner
         if ($filesContainer === false || $files === false || $filesContainer->length !== 1 || $files->length === 0) {
             throw new PackageSigningFailed('The package must have one files element with at least one file.');
         }
-        foreach ($files as $file) {
-            if (!$file instanceof \DOMElement) {
-                throw new PackageSigningFailed('The package must have one files element with at least one file.');
-            }
+        // A name test on the child axis selects nothing but elements.
+        foreach (array_filter(iterator_to_array($files), static fn(mixed $node): bool => $node instanceof \DOMElement) as $file) {
             $this->signFile($document, $path, $file, $key);
         }
 
         $this->replace($document, $path, $root, 'publickey', base64_encode($details['key']));
         $signature = $this->replace($document, $path, $root, 'signature', '');
-        $this->placeOnOwnLine($document, $signature);
+        $this->placeOnOwnLine($document, $root, $signature);
 
-        $serialized = $document->saveXML($root, LIBXML_NOEMPTYTAG);
-        if ($serialized === false) {
-            throw new PackageSigningFailed('The package is not well-formed XML.');
-        }
-
-        return $this->signDocument($serialized, $key);
+        // A failed serialization leaves no signature line, which signDocument() refuses.
+        return $this->signDocument((string) $document->saveXML($root, LIBXML_NOEMPTYTAG), $key);
     }
 
     private function signFile(\DOMDocument $document, \DOMXPath $path, \DOMElement $file, \OpenSSLAsymmetricKey $key): void
@@ -89,11 +83,8 @@ final readonly class PackageSigner
         if ($existing === false || $existing->length > 1) {
             throw new PackageSigningFailed('The package has more than one ' . $name . ' element.');
         }
-        if ($existing->length === 1) {
-            $element = $existing->item(0);
-            if (!$element instanceof \DOMElement) {
-                throw new PackageSigningFailed('The package has more than one ' . $name . ' element.');
-            }
+        $element = $existing->item(0);
+        if ($element instanceof \DOMElement) {
             $element->textContent = $value;
 
             return $element;
@@ -101,17 +92,13 @@ final readonly class PackageSigner
         $element = $document->createElement($name);
         $element->textContent = $value;
         $parent->appendChild($element);
-        $this->placeOnOwnLine($document, $element);
+        $this->placeOnOwnLine($document, $parent, $element);
 
         return $element;
     }
 
-    private function placeOnOwnLine(\DOMDocument $document, \DOMElement $element): void
+    private function placeOnOwnLine(\DOMDocument $document, \DOMElement $parent, \DOMElement $element): void
     {
-        $parent = $element->parentNode;
-        if ($parent === null) {
-            return;
-        }
         $before = $element->previousSibling;
         if (!$before instanceof \DOMText || preg_match('/\n[ \t]*$/', $before->data) !== 1) {
             $parent->insertBefore($document->createTextNode("\n   "), $element);
