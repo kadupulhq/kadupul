@@ -294,3 +294,4 @@ Align: Align
 'Enter single-line text.': 'Enter single-line text.'
 "List pages": "列表页"
 "Page %page%": "第 %page% 页"
+"Leave blank to keep the stored value.": "留空以保留已存储的值。"

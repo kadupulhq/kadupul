@@ -37,7 +37,7 @@ const GRAPH_CREATE_MARKER = 'KADUPUL_GRAPH_CREATE_RESULT';
  * The values a Graph Template and its Data Templates leave to each graph, with what the templates say. A field that a
  * data query fills from its suggested values is not asked for, because the answer would replace them.
  *
- * @return list<array{key: string, label: string, kind: string, value: string, choices: array<int|string, string>, max_length: ?int}>
+ * @return list<array{key: string, label: string, kind: string, value: string, choices: array<int|string, string>, max_length: ?int, stored: bool}>
  */
 function graphCreatePrompts(PDO $db, int $graphTemplateId, int $snmpQueryId = 0, int $snmpQueryGraphId = 0): array
 {
@@ -53,8 +53,10 @@ function graphCreatePrompts(PDO $db, int $graphTemplateId, int $snmpQueryId = 0,
 
     $prompts = [];
     $ask = static function (string $key, string $label, string $of, string $value, array $field) use (&$prompts): void {
-        [$kind, $choices] = \Kadupul\LegacyWorker\field_control($field, $value);
-        $prompts[] = ['key' => $key, 'label' => sprintf('%s (%s)', $label, $of), 'kind' => $kind, 'value' => $value, 'choices' => $choices, 'max_length' => $field['max_length']];
+        [$kind, $choices] = $field['method'] === 'credential' ? ['credential', []] : \Kadupul\LegacyWorker\field_control($field, $value);
+        // A credential does not leave the worker; the page says only that the template has one.
+        $credential = $kind === 'credential';
+        $prompts[] = ['key' => $key, 'label' => sprintf('%s (%s)', $label, $of), 'kind' => $kind, 'value' => $credential ? '' : $value, 'choices' => $choices, 'max_length' => $field['max_length'], 'stored' => $credential && $value !== ''];
     };
     // The step and the heartbeat follow the data source profile, so the form never showed them.
     $askOpen = static function (string $prefix, string $of, array $fields, array $row, array $suggested) use ($ask): void {
@@ -106,11 +108,10 @@ function graphCreatePrompts(PDO $db, int $graphTemplateId, int $snmpQueryId = 0,
             $askOpen("di_$scope{$item['id']}_", (string) $item['data_source_name'], $itemFields, $item, $suggested);
         }
 
-        foreach (db_fetch_assoc_prepared("SELECT dif.id, dif.name, dif.type_code, did.value FROM data_input_fields AS dif INNER JOIN data_input_data AS did ON did.data_input_field_id = dif.id AND did.data_template_data_id = ? WHERE dif.data_input_id = ? AND dif.input_output = 'in' AND did.t_value = 'on' ORDER BY dif.sequence, dif.name, dif.id", [(int) $source['id'], (int) $source['data_input_id']]) as $field) {
-            $type = (string) $field['type_code'];
-            // The device answers its own fields and the data query the index.
-            if (preg_match('/^' . VALID_HOST_FIELDS . '$/i', $type) !== 1 && !($snmpQueryId > 0 && in_array($type, ['index_type', 'index_value', 'output_type'], true))) {
-                $ask("c_$scope{$field['id']}", (string) $field['name'], $sourceOf, (string) $field['value'], ['method' => 'textbox', 'options' => null, 'max_length' => null]);
+        foreach (db_fetch_assoc_prepared("SELECT dif.id, dif.name, dif.data_name, dif.type_code, did.value FROM data_input_fields AS dif INNER JOIN data_input_data AS did ON did.data_input_field_id = dif.id AND did.data_template_data_id = ? WHERE dif.data_input_id = ? AND dif.input_output = 'in' AND did.t_value = 'on' ORDER BY dif.sequence, dif.name, dif.id", [(int) $source['id'], (int) $source['data_input_id']]) as $field) {
+            // The data query supplies its index. A device supplies only the fields that the template does not leave open.
+            if ($snmpQueryId < 1 || preg_match('/\A(?:index_type|index_value|output_type)\z/i', (string) $field['type_code']) !== 1) {
+                $ask("c_$scope{$field['id']}", (string) $field['name'], $sourceOf, (string) $field['value'], ['method' => graphs_new_credential_field($field) ? 'credential' : 'textbox', 'options' => null, 'max_length' => null]);
             }
         }
     }
@@ -267,7 +268,9 @@ try {
                 if (!$xmlError) {
                     $matchedIndexes = [];
                     $indexWhere = graphs_new_snmp_index_filter_where($hostId, $qid, $filter, $matchedIndexes);
-                    if ($filter === '' || $matchedIndexes !== []) {
+                    if ($filter !== '' && $matchedIndexes === []) {
+                        $qPage = 1;
+                    } else {
                         $cachedFieldRows = db_fetch_assoc_prepared('SELECT DISTINCT field_name FROM host_snmp_cache WHERE host_id = ? AND snmp_query_id = ?', [$hostId, $qid]);
                         $cachedFields = [];
                         foreach ($cachedFieldRows as $cfr) {
@@ -294,14 +297,19 @@ try {
                             'natural' => 'ORDER BY INET_ATON(snmp_index)',
                             default => 'ORDER BY snmp_index',
                         };
-                        $offset = ($qPage - 1) * $effectiveRows;
                         $limit = $effectiveRows + 1;
-                        $fetchedRows = db_fetch_assoc("SELECT " . implode(', ', $selectCols) . "
+                        $fetch = static fn(int $page): array => db_fetch_assoc("SELECT " . implode(', ', $selectCols) . "
                             FROM host_snmp_cache
                             WHERE host_id = $hostId AND snmp_query_id = $qid $indexWhere
                             GROUP BY host_id, snmp_query_id, snmp_index
                             $orderSql
-                            LIMIT $offset, $limit");
+                            LIMIT " . ($page - 1) * $effectiveRows . ", $limit");
+                        $fetchedRows = $fetch($qPage);
+                        if ($fetchedRows === [] && $qPage > 1) {
+                            // A page past the end, for example after a reload with fewer rows.
+                            $qPage = 1;
+                            $fetchedRows = $fetch($qPage);
+                        }
                         $hasNext = count($fetchedRows) > $effectiveRows;
                         foreach (array_slice($fetchedRows, 0, $effectiveRows) as $fr) {
                             $encoded = (string) encode_data_query_index((string) $fr['snmp_index']);
@@ -411,6 +419,8 @@ try {
             $result = ['created' => 0, 'prompts' => array_values($prompts)];
         } else {
             $_POST = [];
+            // The page did not show the credential of the template, so a field left blank keeps it.
+            $overrides = array_filter($overrides, static fn(mixed $value, int|string $key): bool => $value !== '' || !($prompts[$key]['stored'] ?? false), ARRAY_FILTER_USE_BOTH);
             foreach ($overrides as $k => $v) {
                 if (is_string($k) && is_scalar($v)) {
                     $_POST[$k] = (string) $v;

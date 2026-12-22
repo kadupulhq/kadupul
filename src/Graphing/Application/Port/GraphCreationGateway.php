@@ -23,8 +23,9 @@ interface GraphCreationGateway
      * @param list<int> $templateIds
      * @param array<int, array{graph_type_id: int, indexes: list<string>}> $queries
      * @param array<string, string> $overrides
-     * @return array{created: int, prompts: list<array{key: string, label: string, kind: string, value: string, choices: array<int|string, string>, max_length: ?int}>}
-     *     the prompts are the values the templates leave open; their kind is text, checkbox or choice
+     * @return array{created: int, prompts: list<array{key: string, label: string, kind: string, value: string, choices: array<int|string, string>, max_length: ?int, stored: bool}>}
+     *     the prompts are the values the templates leave open; their kind is text, checkbox, choice or credential, and a
+     *     credential has no value but says whether the template stores one, which an empty answer keeps
      */
     public function create(int $actorId, int $hostId, array $templateIds, array $queries, array $overrides = [], bool $overridesSubmitted = false): array;
 

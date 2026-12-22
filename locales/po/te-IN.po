@@ -314,29 +314,9 @@ msgstr "పరికర ఆటోమేషన్ ఇంటర్‌ఫేస్ 
 msgid "All"
 msgstr "అన్నీ"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "డేటా మూలం పేరు"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "గ్రాఫ్ టెంప్లేట్ ఆధారిత"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "గ్రాఫ్ శీర్షిక"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "హోస్ట్ రకం లేని వాటి కోసం క�
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "[ %s ] (%s %s) కోసం కొత్త గ్రాఫ్‌లు"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "నిలువు లేబుల్"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1246,6 +1218,10 @@ msgstr "శీర్షిక"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "మొత్తం వరుసలు"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "నిలువు లేబుల్"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8102,6 +8078,10 @@ msgstr "గ్రాఫ్ సరిపోలిక నియమం"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "గ్రాఫ్ టెంప్లేట్ పేరు"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "గ్రాఫ్ శీర్షిక"
 
 #: lib/api_automation.php
 msgid "ID"

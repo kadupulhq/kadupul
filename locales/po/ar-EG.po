@@ -314,29 +314,9 @@ msgstr "تمت إضافته يدويًا عبر واجهة أتمتة الأجه
 msgid "All"
 msgstr "الكل"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "اسم مصدر البيانات"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "مستند إلى قالب الرسم البياني"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "عنوان الرسم البياني"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "رسوم بيانية جديدة لنوع المضيف None"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "رسوم بيانية جديدة ل [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "العلامة الرأسية"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1262,6 +1234,10 @@ msgstr "العنوان"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "إجمالي الصفوف"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "العلامة الرأسية"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8118,6 +8094,10 @@ msgstr "قاعدة مطابقة الرسم البياني"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "اسم قالب الرسم البياني"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "عنوان الرسم البياني"
 
 #: lib/api_automation.php
 msgid "ID"

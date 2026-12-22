@@ -314,29 +314,9 @@ msgstr "Adăugat manual prin interfața de automatizare a dispozitivelor."
 msgid "All"
 msgstr "Toate"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "Nume sursă de date"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Bazat pe șablon de grafic"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "Titlu grafic"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "Grafice noi pentru tipul de gazdă „niciuna”"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "Grafice noi pentru [ %s ] (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Etichetă verticală"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1250,6 +1222,10 @@ msgstr "Titlu"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Total rânduri"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Etichetă verticală"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8106,6 +8082,10 @@ msgstr "Regulă de potrivire grafic"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Nume șablon de grafic"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "Titlu grafic"
 
 #: lib/api_automation.php
 msgid "ID"

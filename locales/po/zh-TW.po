@@ -315,29 +315,9 @@ msgstr "透過裝置自動化介面手動新增。"
 msgid "All"
 msgstr "全部"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "資料來源名稱"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "依圖表範本"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "圖表標題"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -347,14 +327,6 @@ msgstr "無主機類型的新圖表"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "[ %s ] (%s %s) 的新圖表"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "垂直標籤"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1243,6 +1215,10 @@ msgstr "標題"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "總列數"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "垂直標籤"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8099,6 +8075,10 @@ msgstr "圖表比對規則"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "圖表範本名稱"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "圖表標題"
 
 #: lib/api_automation.php
 msgid "ID"

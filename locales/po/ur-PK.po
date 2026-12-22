@@ -314,29 +314,9 @@ msgstr "ڈیوائس آٹومیشن انٹرفیس کے ذریعے دستی طو
 msgid "All"
 msgstr "سب"
 
-#: bin/legacy-graph-create.php
-msgid "Data Source Name"
-msgstr "ڈیٹا سورس کا نام"
-
 #: bin/legacy-graph-create.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "گراف ٹیمپلیٹ پر مبنی"
-
-#: bin/legacy-graph-create.php lib/api_automation.php
-msgid "Graph Title"
-msgstr "گراف کا عنوان"
-
-#: bin/legacy-graph-create.php
-msgid "Height"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Maximum Value"
-msgstr ""
-
-#: bin/legacy-graph-create.php
-msgid "Minimum Value"
-msgstr ""
 
 #: bin/legacy-graph-create.php
 msgid "New Graphs for None Host Type"
@@ -346,14 +326,6 @@ msgstr "بغیر میزبان قسم کے لیے نئے گرافس"
 #, php-format
 msgid "New Graphs for [ %s ] (%s %s)"
 msgstr "[ %s ] کے لیے نئے گرافس (%s %s)"
-
-#: bin/legacy-graph-create.php graph_xport.php
-msgid "Vertical Label"
-msgstr "عمودی لیبل"
-
-#: bin/legacy-graph-create.php
-msgid "Width"
-msgstr ""
 
 #: bin/legacy-graph-editor.php bin/legacy-graph-template-editor.php
 #: lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php
@@ -1246,6 +1218,10 @@ msgstr "عنوان"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "کل قطاریں"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "عمودی لیبل"
 
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
@@ -8102,6 +8078,10 @@ msgstr "گراف میچ اصول"
 #: lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "گراف ٹیمپلیٹ کا نام"
+
+#: lib/api_automation.php
+msgid "Graph Title"
+msgstr "گراف کا عنوان"
 
 #: lib/api_automation.php
 msgid "ID"
