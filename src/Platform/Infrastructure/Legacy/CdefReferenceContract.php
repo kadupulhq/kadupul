@@ -16,8 +16,6 @@ namespace Kadupul\Platform\Infrastructure\Legacy;
  */
 final class CdefReferenceContract
 {
-    private const TABLES = ['cdef', 'cdef_items', 'graph_templates_item', 'aggregate_graph_templates_item', 'aggregate_graphs_graph_item'];
-
     public function __construct(private readonly \PDO $database, private readonly mixed $collectorId) {}
 
     public function ready(): bool
@@ -61,27 +59,12 @@ final class CdefReferenceContract
         if ($this->database->getAttribute(\PDO::ATTR_DRIVER_NAME) !== 'mysql') {
             throw new \RuntimeException('The CDEF reference contract requires native MySQL or MariaDB.');
         }
-        foreach (self::TABLES as $table) {
-            $rows = $this->read("SHOW CREATE TABLE `$table`");
-            $create = $rows[0]['Create Table'] ?? '';
-            $storage = $this->read("SHOW TABLE STATUS WHERE Name=" . $this->database->quote($table));
-            if (!is_string($create) || preg_match('/\ACREATE TABLE\s/i', $create) !== 1
-                || count($storage) !== 1 || ($storage[0]['Name'] ?? null) !== $table
-                || !is_string($storage[0]['Engine'] ?? null)
-                || strcasecmp($storage[0]['Engine'], 'InnoDB') !== 0) {
+        foreach (CdefReferenceSchema::TABLES as $table) {
+            if (!CdefReferenceSchema::persistentInnoDb($this->database, $this->read(...), $table)) {
                 throw new \RuntimeException('The CDEF reference contract requires persistent InnoDB tables.');
             }
-            $columns = [];
-            foreach ($this->read("SHOW COLUMNS FROM `$table`") as $column) {
-                if (is_string($column['Field'] ?? null)) {
-                    $columns[$column['Field']] = $column;
-                }
-            }
-            $identity = $columns[$table === 'cdef' ? 'id' : 'cdef_id'] ?? [];
-            $identityType = is_string($identity['Type'] ?? null) ? $identity['Type'] : '';
-            $identityExtra = is_string($identity['Extra'] ?? null) ? $identity['Extra'] : '';
-            if (preg_match('/^mediumint(?:\([0-9]+\))? unsigned$/D', $identityType) !== 1
-                || str_contains(strtoupper($identityExtra), 'GENERATED')) {
+            $columns = CdefReferenceSchema::columns($this->read(...), $table);
+            if (!CdefReferenceSchema::unsignedIdentity($columns, $table)) {
                 throw new \RuntimeException('The CDEF reference contract requires the existing unsigned mediumint identity schema.');
             }
             if ($table === 'cdef') {
@@ -130,7 +113,7 @@ final class CdefReferenceContract
             . ' FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=DATABASE()') as $row) {
             $name = is_string($row['TRIGGER_NAME'] ?? null) ? $row['TRIGGER_NAME'] : '';
             if (!isset($expected[$name])) {
-                if ($row['ACTION_TIMING'] === 'BEFORE' && in_array($row['EVENT_OBJECT_TABLE'], self::TABLES, true)) {
+                if ($row['ACTION_TIMING'] === 'BEFORE' && in_array($row['EVENT_OBJECT_TABLE'], CdefReferenceSchema::TABLES, true)) {
                     throw new \RuntimeException('An existing CDEF table trigger requires explicit operator review.');
                 }
                 continue;
@@ -227,25 +210,6 @@ final class CdefReferenceContract
     /** @return list<array<string, mixed>> */
     private function read(string $sql): array
     {
-        $statement = $this->database->query($sql);
-        if ($statement === false || $this->database->errorCode() !== '00000') {
-            throw new \RuntimeException('The CDEF schema or reference read could not be confirmed.');
-        }
-        $rows = $statement->fetchAll(\PDO::FETCH_ASSOC);
-        if ($statement->errorCode() !== '00000') {
-            throw new \RuntimeException('The CDEF schema or reference fetch could not be confirmed.');
-        }
-        $result = [];
-        foreach ($rows as $row) {
-            if (is_array($row)) {
-                $assoc = [];
-                foreach ($row as $key => $value) {
-                    $assoc[(string) $key] = $value;
-                }
-                $result[] = $assoc;
-            }
-        }
-
-        return $result;
+        return CdefReferenceSchema::rows($this->database, $this->database->query($sql), 'The CDEF schema or reference read could not be confirmed.', 'The CDEF schema or reference fetch could not be confirmed.');
     }
 }

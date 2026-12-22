@@ -74,7 +74,7 @@ final class CdefReferenceReadinessProcedure
                 . ' AND SHA2(BINARY ACTION_STATEMENT,256)=' . $quote(hash('sha256', $definition['body'])) . ')';
         }
         $schema = $quote($context['schema_name']);
-        $tables = implode(',', array_map($quote, ['cdef', 'cdef_items', 'graph_templates_item', 'aggregate_graph_templates_item', 'aggregate_graphs_graph_item']));
+        $tables = implode(',', array_map($quote, CdefReferenceSchema::TABLES));
         $serverVersion = is_string($context['server_version'] ?? null) ? $context['server_version'] : '';
         $visible = str_contains($serverVersion, 'MariaDB') ? "IGNORED='NO'" : "IS_VISIBLE='YES'";
 
@@ -99,25 +99,6 @@ final class CdefReferenceReadinessProcedure
     /** @return list<array<string, mixed>> */
     private function read(string $sql): array
     {
-        $statement = $this->database->query($sql);
-        if ($statement === false || $this->database->errorCode() !== '00000') {
-            throw new \RuntimeException('The native CDEF routine metadata read could not be confirmed.');
-        }
-        $rows = $statement->fetchAll(\PDO::FETCH_ASSOC);
-        if ($statement->errorCode() !== '00000') {
-            throw new \RuntimeException('The native CDEF routine metadata fetch could not be confirmed.');
-        }
-        $result = [];
-        foreach ($rows as $row) {
-            if (is_array($row)) {
-                $assoc = [];
-                foreach ($row as $key => $value) {
-                    $assoc[(string) $key] = $value;
-                }
-                $result[] = $assoc;
-            }
-        }
-
-        return $result;
+        return CdefReferenceSchema::rows($this->database, $this->database->query($sql), 'The native CDEF routine metadata read could not be confirmed.', 'The native CDEF routine metadata fetch could not be confirmed.');
     }
 }

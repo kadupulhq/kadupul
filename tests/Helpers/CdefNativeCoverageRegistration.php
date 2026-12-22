@@ -30,6 +30,7 @@ final class CdefNativeCoverageRegistration
             'src/Platform/Infrastructure/Legacy/CdefReferenceReadiness.php',
             'src/Platform/Infrastructure/Legacy/CdefReferenceTriggers.php',
             'src/Platform/Infrastructure/Legacy/CdefReferenceReadinessProcedure.php',
+            'src/Platform/Infrastructure/Legacy/CdefReferenceSchema.php',
             'src/GraphDefinition/Infrastructure/Legacy/LegacyCdefDeletion.php',
             'src/Platform/Infrastructure/Legacy/LegacyReferenceWriteTransaction.php'];
     }

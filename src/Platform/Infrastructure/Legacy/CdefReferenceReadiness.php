@@ -30,26 +30,9 @@ final class CdefReferenceReadiness implements \Kadupul\Platform\Contract\CdefRef
         if ($this->collectorId !== 1 || $this->database->getAttribute(\PDO::ATTR_DRIVER_NAME) !== 'mysql') {
             return false;
         }
-        foreach (['cdef', 'cdef_items', 'graph_templates_item', 'aggregate_graph_templates_item', 'aggregate_graphs_graph_item'] as $table) {
-            $create = $this->read("SHOW CREATE TABLE `$table`")[0]['Create Table'] ?? '';
-            $storage = $this->read("SHOW TABLE STATUS WHERE Name=" . $this->database->quote($table));
-            if (!is_string($create) || preg_match('/\ACREATE TABLE\s/i', $create) !== 1
-                || count($storage) !== 1 || ($storage[0]['Name'] ?? null) !== $table
-                || !is_string($storage[0]['Engine'] ?? null)
-                || strcasecmp($storage[0]['Engine'], 'InnoDB') !== 0) {
-                return false;
-            }
-            $columns = [];
-            foreach ($this->read("SHOW COLUMNS FROM `$table`") as $column) {
-                if (is_string($column['Field'] ?? null)) {
-                    $columns[$column['Field']] = $column;
-                }
-            }
-            $identity = $columns[$table === 'cdef' ? 'id' : 'cdef_id'] ?? [];
-            $identityType = is_string($identity['Type'] ?? null) ? $identity['Type'] : '';
-            $identityExtra = is_string($identity['Extra'] ?? null) ? $identity['Extra'] : '';
-            if (preg_match('/^mediumint(?:\([0-9]+\))? unsigned$/D', $identityType) !== 1
-                || str_contains(strtoupper($identityExtra), 'GENERATED')) {
+        foreach (CdefReferenceSchema::TABLES as $table) {
+            if (!CdefReferenceSchema::persistentInnoDb($this->database, $this->read(...), $table)
+                || !CdefReferenceSchema::unsignedIdentity(CdefReferenceSchema::columns($this->read(...), $table), $table)) {
                 return false;
             }
         }
@@ -111,25 +94,6 @@ final class CdefReferenceReadiness implements \Kadupul\Platform\Contract\CdefRef
     /** @return list<array<string, mixed>> */
     private function read(string $sql): array
     {
-        $statement = $this->database->query($sql);
-        if ($statement === false || $this->database->errorCode() !== '00000') {
-            throw new \RuntimeException('The native CDEF readiness metadata read could not be confirmed.');
-        }
-        $rows = $statement->fetchAll(\PDO::FETCH_ASSOC);
-        if ($statement->errorCode() !== '00000') {
-            throw new \RuntimeException('The native CDEF readiness metadata fetch could not be confirmed.');
-        }
-        $result = [];
-        foreach ($rows as $row) {
-            if (is_array($row)) {
-                $assoc = [];
-                foreach ($row as $key => $value) {
-                    $assoc[(string) $key] = $value;
-                }
-                $result[] = $assoc;
-            }
-        }
-
-        return $result;
+        return CdefReferenceSchema::rows($this->database, $this->database->query($sql), 'The native CDEF readiness metadata read could not be confirmed.', 'The native CDEF readiness metadata fetch could not be confirmed.');
     }
 }

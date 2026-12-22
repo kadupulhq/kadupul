@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 require dirname(__DIR__, 2) . '/src/Platform/Contract/CdefReferenceReadiness.php';
 require dirname(__DIR__, 2) . '/src/Platform/Infrastructure/Legacy/CdefReferenceTriggers.php';
+require dirname(__DIR__, 2) . '/src/Platform/Infrastructure/Legacy/CdefReferenceSchema.php';
 require dirname(__DIR__, 2) . '/src/Platform/Infrastructure/Legacy/CdefReferenceContract.php';
 require dirname(__DIR__, 2) . '/src/Platform/Infrastructure/Legacy/CdefReferenceReadinessProcedure.php';
 require dirname(__DIR__, 2) . '/src/Platform/Infrastructure/Legacy/CdefReferenceReadiness.php';
