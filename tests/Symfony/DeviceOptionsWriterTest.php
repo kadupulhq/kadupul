@@ -79,4 +79,18 @@ final class DeviceOptionsWriterTest extends TestCase
         $connection->rollBack();
         self::assertSame('Original', $connection->query('SELECT location FROM host')->fetchColumn());
     }
+
+
+    public function testAReadThatDidNotRunConfirmsNothing(): void
+    {
+        $statement = $this->createMock(\PDOStatement::class);
+        $statement->method('execute')->willReturn(false);
+        $statement->expects(self::never())->method('fetch');
+        $connection = $this->createMock(\PDO::class);
+        $connection->method('prepare')->willReturn($statement);
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Device options could not be confirmed.');
+        (new DeviceOptionsWriter())->verify($connection, new DeviceState(7, 'Device', 'device.invalid', true, 0, 1, 0), new DeviceOptionsChange(['location' => 'Rack']));
+    }
 }

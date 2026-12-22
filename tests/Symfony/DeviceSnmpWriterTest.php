@@ -196,4 +196,17 @@ final class DeviceSnmpWriterTest extends TestCase
         }
     }
 
+
+    public function testAReadThatDidNotRunConfirmsNoSetting(): void
+    {
+        $statement = $this->createMock(\PDOStatement::class);
+        $statement->method('execute')->willReturn(false);
+        $statement->expects(self::never())->method('fetch');
+        $connection = $this->createMock(\PDO::class);
+        $connection->method('prepare')->willReturn($statement);
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Device SNMP settings could not be confirmed.');
+        (new DeviceSnmpWriter())->verify($connection, new DeviceState(7, 'fixture', '192.0.2.1', true, 0, 2, 0), new DeviceSnmpConfiguration(DeviceSnmpConfiguration::PUBLIC_DEFAULTS + DeviceSnmpConfiguration::CREDENTIAL_DEFAULTS));
+    }
 }

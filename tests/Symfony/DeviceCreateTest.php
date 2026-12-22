@@ -39,6 +39,7 @@ final class DeviceCreateTest extends TestCase
                 yield $field . $index => [[$field => $value]];
             }
         }
+        yield 'credential choice as text' => [['use_default_credentials' => '1']];
         yield 'unexpected id' => [['id' => '42']];
         yield 'v3 needs user' => [['snmp_version' => '3', 'use_default_credentials' => false]];
         yield 'v3 privacy needs auth' => [['snmp_version' => '3', 'snmp_username' => 'x', 'snmp_priv_protocol' => 'AES']];
