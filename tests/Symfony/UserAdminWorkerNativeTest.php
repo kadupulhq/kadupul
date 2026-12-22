@@ -130,6 +130,34 @@ final class UserAdminWorkerNativeTest extends TestCase
         self::assertSame('3', $this->record(1)['realm']);
     }
 
+    /** The realm of a removed domain: an account may stay in it, but none may move to it. */
+    public function testAnAccountIsSavedWhenItsRealmIsNoLongerOffered(): void
+    {
+        $this->setting('user_template', '43');
+        $this->db->exec('UPDATE user_auth SET realm = 1001 WHERE id IN (1, 42, 43)');
+        $data = static fn(string $name, string $password = ''): array => ['data' => [
+            'username' => $name, 'full_name' => 'Renamed', 'password' => $password, 'password_confirm' => $password, 'enabled' => true, 'password_change' => true, 'login_opts' => 1,
+        ]];
+        foreach ([1, 42] as $id) {
+            self::assertSame('ok', $this->change('save_general', $id, $data((string) $this->record($id)['username']))['status']);
+            self::assertSame(['1001', 'Renamed'], [$this->record($id)['realm'], $this->record($id)['full_name']]);
+        }
+        self::assertSame('ok', $this->save(42, ['realm' => 1001])['status']);
+
+        // A template account is always local, which needs a password that meets the local rules.
+        $answer = $this->change('save_general', 43, $data('bob'));
+        self::assertSame(['rejected', 'password'], [$answer['status'], $answer['field']]);
+        self::assertSame('1001', $this->record(43)['realm']);
+        self::assertSame('ok', $this->change('save_general', 43, $data('bob', self::STRONG))['status']);
+        self::assertSame(['0', 'Renamed'], [$this->record(43)['realm'], $this->record(43)['full_name']]);
+
+        foreach ([[42, 1002], [0, 1001]] as [$id, $realm]) {
+            $answer = $this->ask('save_general', ['id' => $id, 'expected_revision' => $id === 0 ? null : $this->revision($id)]
+                + ['data' => ['realm' => $realm] + $data('another', self::STRONG)['data']]);
+            self::assertSame(['rejected', 'realm'], [$answer['status'], $answer['field']]);
+        }
+    }
+
     public function testAUserNameIsUniqueWithinItsRealm(): void
     {
         $answer = $this->save(42, ['username' => 'bob']);

@@ -262,18 +262,17 @@ try {
             $history = (string) ($current['password_history'] ?? '-1');
         }
 
-        $authRealms = kadupul_user_admin_auth_realms();
-        $submittedRealm = is_numeric($data['realm'] ?? null) ? (int) $data['realm'] : $oldRealm;
-        if (!isset($authRealms[$submittedRealm])) {
-            throw new UserAdminRejected('Select a valid Authentication Realm.', 'realm');
-        }
-
+        // As in user_admin.php: the primary administrator keeps any realm and a template is always local.
         if ($id > 0 && $adminUserId === $id) {
             $realm = $oldRealm;
         } elseif ($id > 0 && is_template_account($id)) {
             $realm = 0;
         } else {
-            $realm = $submittedRealm;
+            $realm = is_numeric($data['realm'] ?? null) ? (int) $data['realm'] : $oldRealm;
+            // An account may stay in a realm that is no longer offered, but not move to one.
+            if (($id === 0 || $realm !== $oldRealm) && !isset(kadupul_user_admin_auth_realms()[$realm])) {
+                throw new UserAdminRejected('Select a valid Authentication Realm.', 'realm');
+            }
         }
 
         $username = is_string($data['username'] ?? null) ? trim($data['username']) : '';
