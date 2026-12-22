@@ -12,6 +12,8 @@ namespace Kadupul\Tests;
 use Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry;
 use PHPUnit\Framework\TestCase;
 
+require_once __DIR__ . '/FailureTrace.php';
+
 /**
  * lib/database.php takes its connection state from LegacyConnectionRegistry
  * instead of declaring it global, and the registry reads the globals when it

@@ -19,6 +19,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 require_once __DIR__ . '/Fixtures/RealMariaDb.php';
 require_once __DIR__ . '/Fixtures/DatabaseTargetFaultPdo.php';
+require_once __DIR__ . '/FailureTrace.php';
 
 final class DatabaseTargetNativeTest extends TestCase
 {

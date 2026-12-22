@@ -20,6 +20,8 @@ use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
+require_once __DIR__ . '/FailureTrace.php';
+
 final class InstallationConnectionDriverTest extends TestCase
 {
     private string $root;
