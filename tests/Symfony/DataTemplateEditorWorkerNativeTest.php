@@ -74,9 +74,9 @@ final class DataTemplateEditorWorkerNativeTest extends TestCase
             't_data_source_name' => false, 'data_source_name' => 'kilobytes', 't_data_input_field_id' => false, 'data_input_field_id' => 16,
         ], $state['values']);
         self::assertSame([['partition', 'Disk Partition', '/', false, false]], $this->fields($state));
-        self::assertSame([16 => 'kilobytes - Kilobytes Free'], $state['choices']['output_fields']);
+        self::assertSame([0 => 'Not Selected', 16 => 'kilobytes - Kilobytes Free'], $state['choices']['output_fields']);
         self::assertSame([3 => '1 Minute Collection', 2 => '30 Second Collection', 1 => '5 Minute Collection'], $state['choices']['profiles']);
-        self::assertSame([[], 'Get Script Data (Indexed)'], [$state['missing_output_warnings'], reset($state['choices']['data_inputs'])]);
+        self::assertSame([], $state['missing_output_warnings']);
 
         // The first item by name, or the one that is asked for.
         self::assertSame([[['id' => 605, 'name' => 'five'], ['id' => 604, 'name' => 'one']], 605], [$this->ok('find', [], 4)['rrd_tabs'], $this->ok('find', [], 4)['data_template_rrd_id']]);
@@ -90,7 +90,7 @@ final class DataTemplateEditorWorkerNativeTest extends TestCase
     public function testTheFormTellsWhereAFieldOfTheInputMethodComesFrom(): void
     {
         $state = $this->ok('find', [], 5);
-        self::assertSame([true, 0, false, [0 => 'None']], [$state['is_snmp_get'], $state['nonsystem_data_input_id'], $state['has_output_field_selector'], $state['choices']['output_fields']]);
+        self::assertSame([true, 0, false, [0 => 'Not Selected']], [$state['is_snmp_get'], $state['nonsystem_data_input_id'], $state['has_output_field_selector'], $state['choices']['output_fields']]);
         $fields = array_column($state['custom_fields'], null, 'data_name');
         self::assertSame(['public', true, false], [$fields['snmp_community']['value'], $fields['snmp_community']['override'], $fields['snmp_community']['derived_hint']]);
         self::assertTrue($fields['management_ip']['derived_hint']);
@@ -111,7 +111,9 @@ final class DataTemplateEditorWorkerNativeTest extends TestCase
     {
         $state = $this->ok('find', []);
         self::assertSame([null, 0, 0, 0, false, 0, '', [], [], []], array_values(array_intersect_key($state, array_flip(['template', 'data_template_data_id', 'data_template_rrd_id', 'view_rrd', 'in_use', 'data_sources', 'revision', 'rrd_tabs', 'custom_fields', 'missing_output_warnings']))));
-        self::assertSame([true, 'ds', '0', 'U', 1], [$state['values']['active'], $state['values']['data_source_name'], $state['values']['rrd_minimum'], $state['values']['rrd_maximum'], $state['values']['data_source_type_id']]);
+        // No input method is chosen yet, and profile 1 is the one marked as the default.
+        self::assertSame([0, 1, true, 'ds', '0', 'U', 1], array_map(static fn(string $field): mixed => $state['values'][$field], ['data_input_id', 'data_source_profile_id', 'active', 'data_source_name', 'rrd_minimum', 'rrd_maximum', 'data_source_type_id']));
+        self::assertSame([0 => 'None', 11 => 'Get Script Data (Indexed)'], array_slice($state['choices']['data_inputs'], 0, 2, true));
         self::assertSame('GAUGE', $state['choices']['source_types'][1]);
     }
 
@@ -167,6 +169,19 @@ final class DataTemplateEditorWorkerNativeTest extends TestCase
         self::assertSame(['on', '', 'on', '', 'on'], array_values($this->row('SELECT t_rrd_maximum, rrd_maximum, t_rrd_minimum, rrd_minimum, t_data_input_field_id FROM data_template_rrd WHERE id = 603')));
         self::assertSame('700', $this->row('SELECT rrd_maximum FROM data_template_rrd WHERE id = 651')['rrd_maximum']);
         self::assertSame([['3', 'on', ''], ['41', '', '/'], ['44', '', '/']], array_map(array_values(...), $this->db->query('SELECT data_template_data_id, t_value, value FROM data_input_data WHERE data_input_field_id = 15 AND data_template_data_id IN (3, 41, 44) ORDER BY data_template_data_id')->fetchAll(\PDO::FETCH_ASSOC)));
+    }
+
+    public function testATemplateMayHaveNoInputMethodAndNoOutputField(): void
+    {
+        $id = $this->save(0, ['template_name' => 'Empty', 'name' => 'Empty'])['id'];
+        self::assertSame(['0', '1'], array_values($this->row("SELECT data_input_id, data_source_profile_id FROM data_template_data WHERE data_template_id = $id")));
+
+        // A save of something else chooses neither for the user.
+        $this->save($id, ['template_name' => 'Still empty']);
+        self::assertSame('0', $this->row("SELECT data_input_id FROM data_template_data WHERE data_template_id = $id")['data_input_id']);
+        $this->db->exec('UPDATE data_template_rrd SET data_input_field_id = 0 WHERE id = 605');
+        $this->save(4, ['template_name' => 'Renamed']);
+        self::assertSame('0', $this->row('SELECT data_input_field_id FROM data_template_rrd WHERE id = 605')['data_input_field_id']);
     }
 
     public function testACredentialIsKeptReplacedOrCleared(): void

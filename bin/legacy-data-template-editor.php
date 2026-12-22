@@ -260,19 +260,20 @@ try {
             return $map;
         };
 
-        $dataInputs = $pairMap($db->query('SELECT id, name FROM data_input ORDER BY name, id'));
+        $dataInputs = $pairMap($db->query('SELECT id, name FROM data_input ORDER BY name, id'), ['0' => __('None')]);
+        $defaultProfile = (int) $db->query('SELECT id FROM data_source_profiles ORDER BY `default` DESC, id LIMIT 1')->fetchColumn();
         $profiles = $pairMap($db->query('SELECT id, name FROM data_source_profiles ORDER BY name, id'));
         $sourceTypes = [];
         foreach ($data_source_types as $typeId => $label) {
             $sourceTypes[(string) $typeId] = (string) $label;
         }
 
-        $dataInputId = (int) ($dataRow['data_input_id'] ?? (array_key_first($dataInputs) ?? 0));
+        $dataInputId = (int) ($dataRow['data_input_id'] ?? 0);
         $isSnmpGet = false;
         $hasOutputFieldSelector = false;
         $dataInputName = '';
         $nonSystemInputId = 0;
-        $outputFields = [];
+        $outputFields = ['0' => __('Not Selected')];
 
         if ($dataInputId > 0) {
             $diStmt = $db->prepare('SELECT id, hash, name, type_id FROM data_input WHERE id = ?');
@@ -286,16 +287,13 @@ try {
                     $hasOutputFieldSelector = true;
                     $outStmt = $db->prepare("SELECT id, CONCAT(data_name, ' - ', name) AS label FROM data_input_fields WHERE data_input_id = ? AND input_output = 'out' AND update_rra = 'on' ORDER BY data_name, name, id");
                     $outStmt->execute([$dataInputId]);
-                    $outputFields = $pairMap($outStmt);
+                    $outputFields = $pairMap($outStmt, $outputFields);
                 }
             }
             if ($row !== null) {
                 $nonSys = get_nonsystem_data_input($dataInputId);
                 $nonSystemInputId = is_numeric($nonSys) && (int) $nonSys > 0 ? (int) $nonSys : 0;
             }
-        }
-        if ($outputFields === []) {
-            $outputFields = ['0' => __('None')];
         }
 
         $customFields = [];
@@ -359,7 +357,7 @@ try {
                 't_active' => ($dataRow['t_active'] ?? '') === 'on',
                 'active' => $row === null ? true : (($dataRow['active'] ?? '') === 'on'),
                 't_data_source_profile_id' => ($dataRow['t_data_source_profile_id'] ?? '') === 'on',
-                'data_source_profile_id' => (int) ($dataRow['data_source_profile_id'] ?? 0),
+                'data_source_profile_id' => (int) ($dataRow['data_source_profile_id'] ?? $defaultProfile),
                 't_rrd_maximum' => ($selectedRrd['t_rrd_maximum'] ?? '') === 'on',
                 'rrd_maximum' => (string) ($selectedRrd['rrd_maximum'] ?? 'U'),
                 't_rrd_minimum' => ($selectedRrd['t_rrd_minimum'] ?? '') === 'on',
