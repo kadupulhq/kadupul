@@ -8,6 +8,9 @@ Twig while retaining the existing PHP editors as the sole write path. LTS is
 unchanged. Each path below is under `app.php/template-details/` and takes a
 numeric template `{id}`.
 
+Current state at `44e2f7071d`: graph, aggregate and device template editing has
+since moved to Symfony. `data_templates.php` is still PHP.
+
 | Path | Template owner | Required feature realms |
 | --- | --- | --- |
 | `data-settings/{id}` | Data template | 11 |

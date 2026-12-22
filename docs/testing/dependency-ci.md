@@ -107,7 +107,7 @@ changes by reverting the consumer commit; never delete a package digest still
 referenced by supported revisions. This work changes main only; LTS keeps its
 existing registry configuration.
 
-Actionlint 1.7.12 and Semgrep 1.180.0 run as native, pinned tools. The scanner
+Actionlint 1.7.12 and Semgrep 1.187.0 run as native, pinned tools. The scanner
 lock includes patched PyJWT 2.15.1 and uses mise's Python 3.12.12 with
 `tests/tools/requirements-semgrep.txt`. Regenerate the lock from
 `requirements-semgrep.in` using pip-tools 7.5.1 with
@@ -123,7 +123,10 @@ exactly 1.29.0. Published Semgrep 1.181.0 retains that pin. An isolated
 Python 3.12.12 pip dry run rejected Semgrep 1.179.0 plus MCP 1.30.0 with
 `ResolutionImpossible`. [Upstream #11992](https://github.com/semgrep/semgrep/issues/11992)
 tracks the dependency update. The MCP pin and Dependabot alert 17 remain unchanged
-by the scanner update; SDK remediation is still pending.
+by the scanner update; SDK remediation is still pending. The current lock
+(`semgrep==1.187.0`) still contains `mcp==1.29.0`; the version details in the
+previous paragraph are from 2026-10-19. Alert 17 was dismissed on 2026-10-29 as
+not used.
 
 The security workflow runs `semgrep scan`; it does not start the stateful MCP
 Streamable HTTP server described by the advisory. This limits the demonstrated
@@ -132,15 +135,15 @@ SDK upgrade past Semgrep's declared dependency or weaken hash verification.
 After a compatible scanner release is published, regenerate the lock with the
 versions and flags above, review every changed version and hash, and require a
 clean hash-checked install, `pip check`, scanner version check, real scan/report
-verification and current-head CI. Confirm that Dependabot marks alert 17 fixed
-after the replacement lock reaches main. LTS was not assessed for this advisory.
+verification and current-head CI. LTS was not assessed for this advisory.
 
 ## Coverage and analysis
 
-Sonar coverage runs in two independent jobs: legacy unit/poller coverage, and
-Symfony/HTTP/offline/browser coverage. Both keep their complete test suites,
-coverage self-tests and production-source checks. The final scanner waits for
-both jobs to succeed; neither producer uploads a partial run.
+Sonar coverage has two independent producers: legacy unit/poller coverage, and
+Symfony/HTTP/offline/browser coverage. The legacy unit tests run in six shards
+that a merge job joins before adding poller coverage. Both producers keep their
+complete test suites, coverage self-tests and production-source checks. The
+final scanner waits for both to succeed; neither uploads a partial run.
 
 The serial run on [PR #829](https://github.com/kadupulhq/kadupul/actions/runs/37916951018)
 completed all tests but reached its 180-minute timeout just as scanning began.
@@ -157,8 +160,8 @@ Artifacts expire after 14 days and are downloaded by immutable IDs. Attempt-spec
 names support a full rerun; GitHub's **Re-run failed jobs** can reuse successful
 producer artifacts when only verification or scanning failed.
 
-The legacy producer has a 180-minute budget, the application producer 90 minutes,
-and the scanner 15 minutes. Stale PR runs still cancel. A missing or failed
+Each legacy shard has a 90-minute budget, the legacy merge 60 minutes, the
+application producer 180 minutes, and the scanner 15 minutes. Stale PR runs still cancel. A missing or failed
 producer prevents analysis and cannot supply a passing quality gate.
 
 Runtime whitelist cases import actual child-process PCOV coverage through the

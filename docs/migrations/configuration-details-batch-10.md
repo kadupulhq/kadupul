@@ -8,6 +8,11 @@ views move stored-settings display out of legacy form rendering. Existing PHP
 editors still own validation, mutations, plugin hooks and operational actions.
 LTS is unchanged.
 
+Current state at `44e2f7071d`: the host template, data query, discovery network,
+notification receiver and collector editors have since moved to Symfony.
+`user_domains.php` is still PHP, and `tree.php` and the two automation rule pages
+are only partly moved.
+
 | Path under `app.php/configuration/` | Source page | Feature realm |
 | --- | --- | --- |
 | `device-templates/{id}` | `host_templates.php` | 12 |

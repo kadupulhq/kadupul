@@ -8,6 +8,10 @@ views display stored report definitions and plugin registrations through explici
 inputs and injected read/access ports. Existing PHP pages retain report edits,
 previews, sending and plugin lifecycle operations. LTS is unchanged.
 
+Those operations have since moved to Symfony:
+[reports](reports-administration.md) and [plugins](plugin-management.md). Their
+PHP pages are now forwarding shims.
+
 | Path under `app.php/report-plugin/` | Access policy | Legacy destination |
 | --- | --- | --- |
 | `report-settings/{id}` | Console 8 and report administration 21 | `reports_admin.php`, details |

@@ -7,6 +7,9 @@ This main-only slice moves ten browsing boundaries to Symfony and Twig. Existing
 PHP editors and operational actions retain their write paths. It does not retire
 their root scripts or claim that their complete workflows have migrated.
 
+Current state at `44e2f7071d`: some of those editors have since moved to Symfony;
+`graphs.php` and `data_sources.php` are still PHP.
+
 | Path below `app.php/management/` | Parent | Feature realm |
 | --- | --- | --- |
 | `graph-items/{id}` | Local graph | 5 |

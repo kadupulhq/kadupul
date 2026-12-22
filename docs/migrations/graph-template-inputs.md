@@ -2,6 +2,10 @@
 
 This main-only slice moves the graph item input editor, `graph_templates_inputs.php`, into Symfony and Twig. It migrates the whole workflow: the create and edit form, its save, and removal. The page itself becomes a forwarding shim. Graph template editing, graph item editing (`graph_templates_items.php`) and the per-graph input values on `graphs.php` stay in PHP.
 
+Since this slice, graph template editing has moved to Symfony:
+`graph_templates.php` is a forwarding shim. `graph_templates_items.php` and
+`graphs.php` are still PHP.
+
 | Workflow | Route below `app.php` | Feature realm | Replaces |
 | --- | --- | --- | --- |
 | Create an input | `/graphing/graph-templates/{templateId}/inputs/new` | 10 | `?action=input_edit` with no `id` or `id=0` |

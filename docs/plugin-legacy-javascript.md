@@ -11,7 +11,7 @@ Four browser libraries in `include/js` are deprecated. Core does not use them. T
 
 ## Status by release
 
-In 1.3 the page head still loads all four on every page. In 1.4 it will not. A plugin that uses one of them should declare the need now, so that nothing changes for it when 1.4 ships.
+In 1.3 the page head still loads all four on every page. In 1.4 it will not. A plugin that uses one of them should declare the need now, so that nothing changes for it when 1.4 ships. These two release numbers were chosen before Kadupul restarted its numbering at 0.1.0 ([VERSIONING.md](../VERSIONING.md)); the on-demand default has not been given a 0.x number.
 
 ## Declaring a library
 

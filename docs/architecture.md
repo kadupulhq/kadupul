@@ -23,6 +23,13 @@ what exists.
 | IdentityAccess | Identity, role assignments, authorization policy and audit attribution | Device or graph business rules |
 | Alerting | Alert rules, evaluation, incidents and notification intent | Mail transport or device configuration |
 | Platform | Operational health and application integration infrastructure | Business rules shared merely for convenience |
+| AssetManagement | The equipment register, asset mappings, observations, lifecycle and dependencies (pilot, below) | Monitoring devices or polling state |
+| Automation | Automation templates, graph and tree rules, discovery networks, discovered devices and SNMP option sets | Device identity |
+| DataInput | Data input method and data query administration | Collection scheduling |
+| Extensions | Plugin management and hook dispatch | The business rules of individual plugins |
+| GraphDefinition | CDEF and VDEF administration | Graph rendering |
+| Navigation | External links and read-only administration and detail views | The records those views list |
+| Reporting | Report and report item editing | Graph rendering or mail transport |
 
 Symfony owns the application lifecycle and composition root. Platform owns
 health, response security headers and installation configuration adapters.
@@ -163,8 +170,8 @@ moves to Doctrine-managed schema only after it has one documented owner and
 upgrade tests cover both the installer and the migration.
 
 Migrated Twig pages request only assets the installation serves: the base
-layout links the installed theme stylesheet, and the console home, permission
-denied and VDEF item pages load a local script. A template boundary test rejects
+layout links the installed theme stylesheet, and some pages, such as the console
+home, report editors and graph viewer pages, also load local scripts. A template boundary test rejects
 static remote resource URLs while allowing ordinary navigation links. Future browser dependencies must use an
 exact version and lockfile, build to a repository-owned path, and be present in
 the disconnected release verification before a migrated page references them.
@@ -190,15 +197,18 @@ so this path needs no procedural bootstrap or process bridge.
 
 - Inventory list: migrate required filters, saved preferences, exports, plugin
   contributions and navigation; compare behavior before replacing `host.php`.
-  `host.php` is now a forwarding shim (#307, `host.php:13-24`); legacy device
+  `host.php` is now a forwarding shim (#307); legacy device
   list hooks no longer run on core device pages (see "Legacy device entry and
   menus" in [symfony-migration.md](symfony-migration.md)).
 - Inventory writes: move edit/bulk commands, validation, resource authorization,
   transactions and audit effects into the module; retire corresponding legacy
   dispatch actions only after regression coverage passes.
-- IdentityAccess: migrate credential issuance, external providers, remember-me,
-  logout and CSRF to Symfony security integration before removing native-session
-  compatibility. Symfony already owns new HTTP requests and access decisions.
+- IdentityAccess: migrate credential issuance, external providers, remember-me
+  and logout to Symfony security integration before removing native-session
+  compatibility. Symfony already owns new HTTP requests, access decisions and
+  CSRF tokens. A Symfony sign-in firewall for local accounts, with optional
+  two-factor authentication, exists but is reachable only in the test
+  environment ([ADR 0015](adr/0015-replace-legacy-authentication-with-symfony-security.md)).
 - Persistence: replace legacy-schema adapters as owning modules evolve their
   schema and contracts. Temporary read projections may join the old shared
   schema; they must not write another module's data.

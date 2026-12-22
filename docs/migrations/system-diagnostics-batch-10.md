@@ -7,6 +7,10 @@ This main-only slice adds ten Symfony routes and an autoescaped Twig view for
 System Utilities. The online Symfony console menu opens the new utilities menu.
 It is independent of the administration-list migrations. LTS is unchanged.
 
+Since this slice, `utilities.php` has become a forwarding shim
+([System Utilities page](system-utilities-page.md)), so the "Existing view"
+column records the views at the time.
+
 | View | Route below `app.php` | Existing view |
 | --- | --- | --- |
 | System Utilities | `/utilities/system` | `utilities.php` |

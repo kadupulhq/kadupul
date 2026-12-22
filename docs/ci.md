@@ -1,8 +1,8 @@
 # CI architecture and modernization policy
 
 Audit baseline: `ee000fd3ce5c10a872adb1d7bc7f20b30e7d20f4` on `main`.
-The last six rows of the workflow table describe workflows added after that
-commit, as of `948eb2810`.
+The last eight rows of the workflow table describe workflows the audit did not
+cover; they were added to the table later, most recently at `44e2f7071d`.
 This is a PHP 8.4 application migrating from Cacti to Symfony 7.4. Application
 Composer dependencies live in `include/vendor`; PHPUnit 10 runs through
 `composer test`. Pest 4 has its own locked `tests/composer.json` and vendor tree.
@@ -45,6 +45,8 @@ existing `fail-fast: false` so compatibility failures are fully observed.
 | `pest-profile.yml` | Manual only; full or filtered Pest run with optional serial coverage, for timing | Read-only; 240-minute timeout; profile log and JUnit retained. |
 | `release-artifacts.yml` | Main pushes, all PRs, merge groups, manual; builds the release image, verifies offline dependencies and unprivileged FPM health with no network; `Release artifact acceptance result` aggregate | Read-only contents; `packages: read` with the job token. No publishing permission. |
 | `scorecard.yml` | Main pushes, branch protection changes, weekly, manual; OpenSSF Scorecard | Job-scoped `security-events`, `id-token` and `actions: read` permissions; publishes results and uploads SARIF; assessment artifact retained. |
+| `route-profile.yml` | Manual, and PRs labelled `performance`; compares the response time and query count of the legacy and Symfony URL pairs in `tests/tools/route-pairs.json`. Not a required check | Read-only; `packages: read` with the job token; time and count reports uploaded. |
+| `vendor-drift.yml` | Weekly and manual; reports pinned browser packages that are behind the latest npm release. Informational; the comparison step cannot fail the job | Read-only; report written to the job summary. |
 
 `DO_RUNNERS_ENABLED` selects the existing eligible DigitalOcean runner paths;
 its current repository value is false. Fork jobs, Dependabot jobs (by actor and
@@ -170,24 +172,20 @@ weakened to simplify this change.
 
 ## Branch rulesets
 
-Read back from the GitHub API on 2026-10-15. These are repository rulesets. The Terraform in
+Read back from the GitHub API on 2026-12-21. These are repository rulesets. The Terraform in
 `kadupulhq/terraform` does not define them.
 
 | Ruleset | Branches | Rules | Bypass |
 | --- | --- | --- | --- |
-| Main pull request protections | Default branch | No deletion or force push. Pull request with 0 required approvals; stale reviews dismissed on push; review threads must be resolved. Copilot code review. | None |
-| OpenSSF main validation | Default branch | Required checks `PHP 8.4`, `JavaScript`, `Gettext source and compiled catalogs`, `Semgrep`, `Dependency review` and `Code style`, with the branch required to be up to date. | None |
-| Default Protections | `lts/*` | No deletion or force push. Pull request with 1 required approval; stale reviews dismissed on push; approval of the last push; extra approval for unattributed changes; review threads resolved. Copilot code review. | Repository admin role, in pull request mode |
-
-The admin bypass on `lts/*` was added on 2026-10-15 for a repository with one maintainer, where a second
-approver does not exist. It lets an admin merge a pull request without the approval; it does not skip the
-pull request, and the other rules still apply to everyone else.
+| Main pull request protections | Default branch | No deletion or force push. Pull request with 0 required approvals; stale reviews dismissed on push; review threads must be resolved. Copilot code review. Merge queue with squash merges. | None |
+| OpenSSF main validation | Default branch | Required checks `PHP 8.4`, `JavaScript`, `Gettext source and compiled catalogs`, `Semgrep`, `Dependency review`, `Code style` and every check in the aggregate result table above, including `Sonar Quality Gate`. The branch need not be up to date before it enters the queue. | None |
+| Default Protections | `lts/*` | No deletion or force push. Pull request with 0 required approvals; stale reviews dismissed on push; review threads resolved. Copilot code review. | Repository admin role, in pull request mode |
 
 No ruleset requires status checks on `lts/*`, so a passing CI run there is a maintainer convention and
 not enforced by GitHub. Check the current head before merging an LTS pull request.
 
-On the default branch the up-to-date requirement means that merging one pull request leaves the others
-behind. Rebase them and let the checks run again before merging.
+The merge queue runs the required checks on each merge group, so a pull request that is behind the
+default branch does not need a manual rebase first.
 
 ## Sonar execution and configuration
 
@@ -197,8 +195,8 @@ host URL are needed. The required secret is the existing `SONAR_TOKEN`, scoped
 to this project. Do not copy it into files, comments, artifacts, or logs.
 
 Set repository variable **`ENABLE_SONAR=true`** to enable selection. Absent or
-false intentionally skips analysis. It is absent at audit time; repository code
-does not silently create variables. `Sonar analysis scope` runs cheaply and
+false intentionally skips analysis. It was absent at audit time and was set to `true`
+on 2026-10-07; repository code does not silently create variables. `Sonar analysis scope` runs cheaply and
 reports the decision; ordinary CI also runs its regression tests even when
 Sonar is disabled. No path filter suppresses the Sonar PR workflow.
 
@@ -232,9 +230,9 @@ Selected runs check for missing `SONAR_TOKEN` before installing dependencies.
 A missing token fails with an understandable configuration error. Scanner,
 authentication, coverage, and actual quality-gate failures remain visible:
 `sonar.qualitygate.wait=true` waits up to ten minutes for the backend result.
-There is no `continue-on-error`. These analysis checks are **selective and not
-recommended as required merge checks during modernization**; a failure is still
-reported and investigated, rather than relabeled as success.
+There is no `continue-on-error`. The analysis jobs are selective; only the
+aggregate `Sonar Quality Gate` check is required on the default branch. A failure
+is reported and investigated, rather than relabeled as success.
 
 Clover reports cover PHP; LCOV combines native Node and actual browser execution;
 Python coverage covers the offline builder. Every existing strict subprocess
@@ -257,9 +255,9 @@ When replacement code and coverage stabilize, set `ENABLE_SONAR=true` and
 makes the aggregate check named exactly **`Sonar Quality Gate`** strict: it then
 requires both successful scheduling and successful completed analysis on every
 run; disabled, skipped, cancelled, credential-failed, test-failed,
-scanner-failed or backend-failed analysis cannot satisfy it. Before adding it to
-a default-branch ruleset's required status checks, verify a fresh successful run and retain all existing correctness/security
-requirements. Only an authorized maintainer changes those rules.
+scanner-failed or backend-failed analysis cannot satisfy it. The check is already
+in the default branch's required status checks, so verify a fresh successful run
+before setting `SONAR_ALL_PRS`. Only an authorized maintainer changes those rules.
 
 Forks remain secret-ineligible. In strict mode their aggregate gate fails closed;
 requiring this check therefore holds fork PRs until maintainers establish an
@@ -282,8 +280,9 @@ queue is the last point that stops a change breaking them on `main`; #1365,
 #1424 and #1439 each did, and #1454 repaired them. Scope reports this as
 `merge-queue-legacy-coverage`. Application coverage, the scan and the
 changed-line coverage gate stay out of the queue: application coverage alone
-takes 85–90 minutes, more than the queue's 90-minute check timeout leaves once
-scheduling and runner waits are counted. The one recent fully green chain
+takes 85–90 minutes, more than a 90-minute queue check timeout would leave once
+scheduling and runner waits are counted; the ruleset's timeout read 180 minutes
+on 2026-12-21. The one recent fully green chain
 (run 42710796482) took about 60 minutes from creation to the merge, set by
 shard 2 at about 47 minutes; the other shards took 11–22 minutes. That split
 was by class count. `tests/tools/pest_shard_filter.php` now assigns classes

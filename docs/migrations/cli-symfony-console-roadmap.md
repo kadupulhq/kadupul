@@ -6,7 +6,7 @@ design, conventions and write-command rules are in
 Each migrated script becomes a forwarding shim that keeps its flags and output,
 and parity scenarios compare it with a frozen copy of the original.
 
-The `cli/` directory contains 45 command scripts, `index.php`, and `.htaccess`.
+The `cli/` directory contains 44 command scripts, `index.php`, and `.htaccess`.
 The index redirects web requests to the application root; `.htaccess` blocks
 direct web access to the command directory.
 
@@ -17,13 +17,13 @@ direct web access to the command directory.
 | Audit | `audit_database.php` | Merged in #802 (from the closed #451): new command implemented; hardened compatibility CLI retained pending migration acceptance |
 | Repair | `repair_database.php` | In progress, after the audit command |
 | Users and permissions | `copy_user.php`, `add_perms.php` | Merged in #1213 |
-| Graphs and trees | `add_graphs.php`, `add_graph_template.php`, `add_tree.php`, `remove_graphs.php`, `remove_broken_graphs.php`, `repair_graphs.php`, `poller_graphs_reapply_names.php` | In progress: `poller_graphs_reapply_names.php`, `repair_graphs.php` and `remove_broken_graphs.php` merged in #1229, `remove_graphs.php` merged in #1240, `add_graph_template.php` merged in #1242, `add_tree.php` merged in #1252, `add_graphs.php` merged in #1274 |
-| Data sources and queries | `add_datasource.php`, `add_data_query.php`, `reorder_data_query.php`, `poller_data_sources_reapply_names.php`, `rebuild_poller_cache.php`, `poller_output_empty.php`, `poller_replicate.php`, `replay_rejected_samples.php` | In progress: `poller_data_sources_reapply_names.php` merged in #1278, `reorder_data_query.php` merged in #1301, `add_data_query.php` merged in #1309, `add_datasource.php` merged in #1312, `rebuild_poller_cache.php` in review, `poller_output_empty.php` in review, `replay_rejected_samples.php` in review |
+| Graphs and trees | `add_graphs.php`, `add_graph_template.php`, `add_tree.php`, `remove_graphs.php`, `remove_broken_graphs.php`, `repair_graphs.php`, `poller_graphs_reapply_names.php` | Complete: `poller_graphs_reapply_names.php`, `repair_graphs.php` and `remove_broken_graphs.php` merged in #1229, `remove_graphs.php` merged in #1240, `add_graph_template.php` merged in #1242, `add_tree.php` merged in #1252, `add_graphs.php` merged in #1274 |
+| Data sources and queries | `add_datasource.php`, `add_data_query.php`, `reorder_data_query.php`, `poller_data_sources_reapply_names.php`, `rebuild_poller_cache.php`, `poller_output_empty.php`, `poller_replicate.php`, `replay_rejected_samples.php` | In progress: `poller_data_sources_reapply_names.php` merged in #1278, `reorder_data_query.php` merged in #1301, `add_data_query.php` merged in #1309, `add_datasource.php` merged in #1312, `rebuild_poller_cache.php` merged in #1324, `poller_output_empty.php` merged in #1322, `replay_rejected_samples.php` merged in #1323; `poller_replicate.php` not started |
 | Templates, import and automation | `import_template.php`, `import_package.php`, `repair_templates.php`, `input_whitelist.php`, `apply_automation_rules.php` | Planned |
 | RRD tools | `splice_rrd.php`, `float_rrdfiles.php`, `batchgapfix.php`, `removespikes.php`, `structure_rra_paths.php`, `update_heartbeat.php` | Planned |
 | Miscellaneous | `plugin_manage.php`, `md5sum.php`, `sqltable_to_php.php` | Planned |
 | Install and upgrade | `install_cacti.php`, `upgrade_database.php` | Installer workflow implemented in #1304 with `kadupul:install` and a legacy argument shim; the standalone upgrade utility remains native. The parity harness exercises genuine fresh installation, upgrade, failure and retry paths. |
-| Devices | `add_device.php`, `change_device.php`, `remove_device.php`, `host_update_template.php`, `poller_reindex_hosts.php`, `push_out_hosts.php` | After the open Inventory stack (#288 to #316) merges |
+| Devices | `add_device.php`, `change_device.php`, `remove_device.php`, `host_update_template.php`, `poller_reindex_hosts.php`, `push_out_hosts.php` | Planned; the Inventory stack (#288 to #316) it waited for has merged |
 
 ## Audit and repair decisions
 

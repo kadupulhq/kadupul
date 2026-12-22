@@ -5,7 +5,8 @@ for eight years holds graph history nobody can recreate, device templates
 somebody tuned by hand, and thresholds that encode what "normal" means on that
 network. If Kadupul cannot take that over, it has no reason to exist.
 
-This is the design. Nothing here is built yet.
+This is the design. Only the `assess` stage has an implementation,
+`tools/migrate/assess.php`; the other stages are not built.
 
 ## The shape of the problem
 
@@ -88,6 +89,15 @@ Each stage is separately runnable and separately verifiable.
    every RRD readable and current, and a sample of graphs rendering the same.
 
 ## What assess reports
+
+The current script reports the version, inventory counts, plugins and anomalies,
+and checks a sample of RRD files (500 by default) for existence, readability and
+age. It does not run `rrdtool info`, list disabled or orphaned counts for every
+object, or estimate the disk needed. The full list below is the design:
+
+```sh
+php tools/migrate/assess.php --config=/path/to/include/config.php [--json]
+```
 
 - source version, from `SELECT cacti FROM version`, and whether it is one we
   support migrating from.

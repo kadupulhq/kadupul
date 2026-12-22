@@ -1,5 +1,12 @@
 # Flag-icons provenance
 
+`package.json` pins flag-icons. `npm run build`
+(`tools/dependencies/build.mjs`) copies `css`, `flags`, `LICENSE` and
+`package.json` into `include/vendor/flag-icons`, and
+`tools/dependencies/install-legacy.php` installs `country.json` and the two
+patched Python maintenance scripts listed in `legacy-files.json`. The rest of
+this page records the earlier archive update.
+
 Updated 6.11.1 → 7.5.0 on 2026-09-19. This CSS/SVG asset update does not change
 application PHP or browser runtime minimums. It adds no application dependencies
 and requires no CSS class/path migrations.

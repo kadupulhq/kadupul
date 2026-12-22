@@ -1,12 +1,12 @@
 # Command-line tools on Symfony Console
 
-Status: foundation implemented. 20 of the 46 scripts in `cli/` forward to
+Status: foundation implemented. 20 of the 44 command scripts in `cli/` forward to
 Symfony Console commands; the device pilot below has not started. Scope:
 `main` only. `lts/1.2` keeps its `cli/` scripts unchanged.
 
 ## Goal
 
-Rewrite the 46 scripts in `cli/` as Symfony Console commands that follow the
+Rewrite the command scripts in `cli/` as Symfony Console commands that follow the
 migration's architecture: a thin `#[AsCommand]` class calls an application use
 case through a port, and the legacy `lib/` code sits behind an infrastructure
 adapter. `RowCacheCommand` and `TestMailCommand` are the existing precedent.
@@ -380,7 +380,10 @@ is no longer blocked. None of its commands exists yet.
 2. Device pilot, one PR per script or pair of scripts.
 3. Remaining groups, each its own spec and plan: graphs and trees; data
    sources and queries; templates and import; users and permissions; database
-   and install tools; RRD tools; plugins and miscellaneous scripts.
+   and install tools; RRD tools; plugins and miscellaneous scripts. Graphs and
+   trees and users and permissions are done, and data sources and queries are
+   done except `poller_replicate.php`; see the
+   [roadmap](cli-symfony-console-roadmap.md).
 4. Shim removal, in a later major release once the parity suite has run clean
    for a full release cycle.
 

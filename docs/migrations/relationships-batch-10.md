@@ -3,6 +3,10 @@
 Status: implemented. These views replace HTML browsing boundaries; edits and
 operational actions continue through the existing PHP pages.
 
+Current state at `44e2f7071d`: some of those pages, including the device
+template, aggregate template and SNMP option editors, have since moved to
+Symfony.
+
 | Symfony path under `app.php/relationships/` | Parent | Feature realm |
 | --- | --- | --- |
 | `device-template-queries/{id}` | Device template | 12 |

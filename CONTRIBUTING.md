@@ -136,8 +136,6 @@ runs Infection with one thread by default because the tests share `var/cache`;
 `mise exec -- python tests/tools/test_mutation_changed_lines.py` after changing
 the wrapper.
 
-## Commits
-
 ## Changelog
 
 A pull request that changes behaviour describes it in a changelog fragment, a
@@ -162,6 +160,8 @@ reopen the pull request; rerunning the job replays the unlabelled event. Run
 
 Describe an undisclosed vulnerability only as [SECURITY.md](SECURITY.md) allows;
 a fragment is public as soon as the pull request is.
+
+## Commits
 
 Use Conventional Commits and sign off every commit with `git commit -s` under the
 [Developer Certificate of Origin](https://developercertificate.org/).
