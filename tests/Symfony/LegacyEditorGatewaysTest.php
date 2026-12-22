@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\DriverManager;
 use Kadupul\Graphing\Application\Command\TreeNodeOperation;
 use Kadupul\Graphing\Application\Port\TreeAccess;
 use Kadupul\Graphing\Application\Port\TreeNodeEditor;
@@ -605,6 +606,35 @@ final class LegacyEditorGatewaysTest extends TestCase
         }
     }
 
+    public function testABranchIsBelowAnotherUnlessItsParentsLeadToTheRootWithoutIt(): void
+    {
+        $database = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+        $database->executeStatement('CREATE TABLE graph_tree_items (id INTEGER PRIMARY KEY, graph_tree_id INTEGER, parent INTEGER)');
+        $database->executeStatement('INSERT INTO graph_tree_items (id, graph_tree_id, parent) VALUES (10, 2, 0), (11, 2, 10), (12, 2, 11), (13, 2, 0), (14, 2, NULL), (20, 2, 21), (21, 2, 20), (30, 2, 99), (40, 3, 0)');
+        $editor = $this->treeEditor($database);
+
+        foreach ([
+            'the branch itself' => ['10', '10', true], 'its child' => ['10', '11', true], 'a deeper descendant' => ['10', '12', true],
+            'its parent' => ['11', '10', false], 'its neighbour' => ['10', '13', false], 'a branch without a parent' => ['10', '14', false], 'the root' => ['10', '0', false], 'a new branch' => ['0', '12', false],
+            'branches that hold each other' => ['10', '20', true], 'a branch whose parent is gone' => ['10', '30', true], 'a branch of another tree' => ['10', '40', true],
+        ] as $case => [$branch, $candidate, $below]) {
+            self::assertSame($below, $editor->isDescendantInTree(1, 2, $branch, $candidate), $case);
+        }
+    }
+
+    private function treeEditor(Connection $database): LegacyTreeNodeEditor
+    {
+        return new LegacyTreeNodeEditor(
+            $database,
+            $this->createStub(TreeAccess::class),
+            $this->createStub(TreeStore::class),
+            $this->createStub(LegacyConfiguration::class),
+            $this->auditTrail(),
+            $this->database(),
+            $this->directory,
+        );
+    }
+
     /** @return iterable<string, array{class-string, string, array<string, mixed>, class-string<\Throwable>, string, array<string, mixed>, list<string>}> */
     public static function refusals(): iterable
     {
@@ -745,15 +775,7 @@ final class LegacyEditorGatewaysTest extends TestCase
     {
         return match ($class) {
             LegacyDataTemplateEditorGateway::class, LegacyGraphTemplateItemEditorGateway::class => new $class($this->database(), $this->auditTrail(), $this->directory, ...$timeout),
-            LegacyTreeNodeEditor::class => new LegacyTreeNodeEditor(
-                $this->createStub(Connection::class),
-                $this->createStub(TreeAccess::class),
-                $this->createStub(TreeStore::class),
-                $this->createStub(LegacyConfiguration::class),
-                $this->auditTrail(),
-                $this->database(),
-                $this->directory,
-            ),
+            LegacyTreeNodeEditor::class => $this->treeEditor($this->createStub(Connection::class)),
             default => new $class($this->database(), $this->directory, $this->auditTrail()),
         };
     }

@@ -23,8 +23,12 @@ $functions = array(
     'lib/api_tree.php' => array(
         'api_tree_node_access',
         'api_tree_branch_in_tree',
+        'api_tree_is_header_branch',
+        'api_tree_creates_cycle',
+        'api_tree_compact_siblings',
         'api_tree_copy_node',
         'api_tree_create_node',
+        'api_tree_insert_node',
         'api_tree_branch_exists',
         'api_tree_delete_node',
         'api_tree_delete_node_content',
@@ -160,7 +164,11 @@ function header($value) {}
 function seed(): void
 {
     $db = new \PDO('sqlite::memory:', null, null, array(\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION));
-    $db->exec('CREATE TABLE graph_tree (id INTEGER, name VARCHAR(20), enabled VARCHAR(2))');
+    $db->exec('CREATE TABLE graph_tree (id INTEGER, name VARCHAR(20), enabled VARCHAR(2), locked INTEGER DEFAULT 0, modified_by INTEGER DEFAULT 0)');
+    $db->exec('CREATE TABLE sites (id INTEGER PRIMARY KEY, name VARCHAR(64))');
+    $db->exec('CREATE TABLE settings_tree (user_id INTEGER, graph_tree_item_id INTEGER, status INTEGER DEFAULT 0)');
+    $db->exec('CREATE TABLE automation_tree_rules (id INTEGER PRIMARY KEY, tree_id INTEGER, tree_item_id INTEGER, enabled VARCHAR(2))');
+    $db->exec('CREATE TABLE reports_items (id INTEGER PRIMARY KEY, tree_id INTEGER, branch_id INTEGER)');
     $db->exec('CREATE TABLE user_auth (id INTEGER, policy_trees INTEGER)');
     $db->exec('CREATE TABLE user_auth_perms (user_id INTEGER, item_id INTEGER, type INTEGER)');
     $db->exec('CREATE TABLE user_auth_group (id INTEGER, enabled VARCHAR(2), policy_trees INTEGER)');
@@ -169,7 +177,7 @@ function seed(): void
     $db->exec('CREATE TABLE graph_tree_items (id INTEGER PRIMARY KEY AUTOINCREMENT, graph_tree_id INTEGER, parent INTEGER, position INTEGER,
         title VARCHAR(255), local_graph_id INTEGER DEFAULT 0, host_id INTEGER DEFAULT 0, site_id INTEGER DEFAULT 0,
         host_grouping_type INTEGER DEFAULT 1, sort_children_type INTEGER DEFAULT 1)');
-    $db->exec("INSERT INTO graph_tree VALUES (1, 'allowed', 'on'), (2, 'forbidden', 'on')");
+    $db->exec("INSERT INTO graph_tree VALUES (1, 'allowed', 'on', 0, 0), (2, 'forbidden', 'on', 0, 0)");
     $db->exec('INSERT INTO user_auth VALUES (' . USER . ', 2)');
     $db->exec('INSERT INTO user_auth_perms VALUES (' . USER . ', ' . ALLOWED . ', 2)');
     $db->exec("INSERT INTO graph_tree_items (id, graph_tree_id, parent, position, title) VALUES
@@ -320,4 +328,53 @@ test('an allowed graph can still be copied into an allowed tree', function () {
     expect($copies)->toHaveCount(1)
         ->and((int) $copies[0]['graph_tree_id'])->toBe(ALLOWED)
         ->and((int) $copies[0]['parent'])->toBe(10);
+});
+
+test('moving a branch under itself or a descendant or a leaf parent is refused', function () {
+    db()->exec("INSERT INTO graph_tree_items (id, graph_tree_id, parent, position, title, host_id) VALUES (14, 1, 10, 2, '', 9)");
+
+    [$beforeSelf, $afterSelf] = call(fn() => api_tree_move_node(ALLOWED, 'tbranch:10', 'tbranch:10', 0));
+    [$beforeDesc, $afterDesc] = call(fn() => api_tree_move_node(ALLOWED, 'tbranch:10', 'tbranch:11', 0));
+    [$beforeLeaf, $afterLeaf] = call(fn() => api_tree_move_node(ALLOWED, 'tbranch:12', 'tbranch:14', 0));
+
+    expect($afterSelf)->toBe($beforeSelf)
+        ->and($afterDesc)->toBe($beforeDesc)
+        ->and($afterLeaf)->toBe($beforeLeaf);
+});
+
+test('manual downward and upward moves splice siblings deterministically', function () {
+    db()->exec("INSERT INTO graph_tree_items (id, graph_tree_id, parent, position, title) VALUES (13, 1, 0, 3, 'allowed third')");
+
+    // Move root item 10 (position 1) down one slot (0-based index 1 -> between 12 and 13).
+    call(fn() => api_tree_move_node(ALLOWED, 'tbranch:10', '#', 1));
+    $rootOrder = array_map('intval', db()->query('SELECT id FROM graph_tree_items WHERE graph_tree_id = 1 AND parent = 0 ORDER BY position, id')->fetchAll(\PDO::FETCH_COLUMN));
+
+    expect($rootOrder)->toBe(array(12, 10, 13));
+});
+
+test('deleting a branch cleans external references and terminates on cyclic data', function () {
+    db()->exec('INSERT INTO settings_tree VALUES (5, 10, 1), (5, 11, 0), (5, 12, 1)');
+    db()->exec("INSERT INTO automation_tree_rules VALUES (1, 1, 11, 'on'), (2, 1, 12, 'on')");
+    db()->exec('INSERT INTO reports_items VALUES (1, 1, 11), (2, 1, 12)');
+    // Inject a pre-existing parent cycle between 10 and 11 to prove deletion terminates cleanly.
+    db()->exec('UPDATE graph_tree_items SET parent = 11 WHERE id = 10');
+
+    call(fn() => api_tree_delete_node(ALLOWED, 'tbranch:10'));
+
+    expect(array_map('intval', db()->query('SELECT id FROM graph_tree_items WHERE graph_tree_id = 1')->fetchAll(\PDO::FETCH_COLUMN)))->toBe(array(12))
+        ->and(array_map('intval', db()->query('SELECT graph_tree_item_id FROM settings_tree')->fetchAll(\PDO::FETCH_COLUMN)))->toBe(array(12))
+        ->and(db()->query('SELECT tree_item_id, enabled FROM automation_tree_rules WHERE id = 1')->fetch(\PDO::FETCH_NUM))->toBe(array(0, ''))
+        ->and(db()->query('SELECT tree_item_id, enabled FROM automation_tree_rules WHERE id = 2')->fetch(\PDO::FETCH_NUM))->toBe(array(12, 'on'))
+        ->and((int) db()->query('SELECT branch_id FROM reports_items WHERE id = 1')->fetchColumn())->toBe(0)
+        ->and((int) db()->query('SELECT branch_id FROM reports_items WHERE id = 2')->fetchColumn())->toBe(12);
+});
+
+test('a blank rename and a copy of a missing site or a bare branch are refused', function () {
+    [$beforeRename, $afterRename] = call(fn() => api_tree_rename_node(ALLOWED, 'tbranch:10', '   '));
+    [$beforeSite, $afterSite] = call(fn() => api_tree_copy_node(ALLOWED, 'tsite:99', 'tbranch:10', 0));
+    [$beforeBare, $afterBare] = call(fn() => api_tree_copy_node(ALLOWED, 'tbranch:11', 'tbranch:10', 0));
+
+    expect($afterRename)->toBe($beforeRename)
+        ->and($afterSite)->toBe($beforeSite)
+        ->and($afterBare)->toBe($beforeBare);
 });

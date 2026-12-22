@@ -2723,6 +2723,7 @@ function automation_execute_device_create_tree($host_id): bool
 
     /* now walk all rules
      */
+    $ok = true;
     if (cacti_sizeof($rules)) {
         foreach ($rules as $rule) {
             cacti_log($function . " Device[$host_id], rule: " . $rule['id'] . ' name: ' . $rule['name'] . ' type: ' . $rule['leaf_type'], false, 'AUTOM8 TRACE', POLLER_VERBOSITY_HIGH);
@@ -2738,21 +2739,23 @@ function automation_execute_device_create_tree($host_id): bool
                 /* create the bunch of header nodes */
                 $parent = create_all_header_nodes($host_id, $rule);
                 if ($parent === false || (int) $parent < 0) {
-                    return false;
+                    $ok = false;
+                    continue;
                 }
                 cacti_log($function . " Device[$host_id], rule: " . $rule['id'] . ', parent: ' . $parent, false, 'AUTOM8 TRACE', POLLER_VERBOSITY_HIGH);
 
                 /* now that all rule items have been executed, add the item itself */
                 $node = create_device_node($host_id, $parent, $rule);
                 if ((int) $node < 1 || (int) db_fetch_cell_prepared('SELECT COUNT(*) FROM graph_tree_items WHERE id = ? AND graph_tree_id = ? AND parent = ? AND host_id = ?', array($node, $rule['tree_id'], $parent, $host_id)) !== 1) {
-                    return false;
+                    $ok = false;
+                    continue;
                 }
 
                 cacti_log($function . " Device[$host_id], rule: " . $rule['id'] . ', node: ' . $node, false, 'AUTOM8 TRACE', POLLER_VERBOSITY_HIGH);
             }
         }
     }
-    return true;
+    return $ok;
 }
 
 /**
@@ -2788,6 +2791,7 @@ function automation_execute_graph_create_tree($graph_id): bool
 
     /* now walk all rules
      */
+    $ok = true;
     if (cacti_sizeof($rules)) {
         foreach ($rules as $rule) {
             cacti_log($function . ' Graph[' . $graph_id . '], rule: ' . $rule['id'] . ', name: ' . $rule['name'] . ', type: ' . $rule['leaf_type'], false, 'AUTOM8 TRACE', POLLER_VERBOSITY_HIGH);
@@ -2803,20 +2807,22 @@ function automation_execute_graph_create_tree($graph_id): bool
                 /* create the bunch of header nodes */
                 $parent = create_all_header_nodes($graph_id, $rule);
                 if ($parent === false || (int) $parent < 0) {
-                    return false;
+                    $ok = false;
+                    continue;
                 }
                 cacti_log($function . ' Graph[' . $graph_id . '], Rule: ' . $rule['id'] . ', Parent: ' . $parent, false, 'AUTOM8 TRACE', POLLER_VERBOSITY_HIGH);
 
                 /* now that all rule items have been executed, add the item itself */
                 $node = create_graph_node($graph_id, $parent, $rule);
                 if ((int) $node < 1 || (int) db_fetch_cell_prepared('SELECT COUNT(*) FROM graph_tree_items WHERE id = ? AND graph_tree_id = ? AND parent = ? AND local_graph_id = ?', array($node, $rule['tree_id'], $parent, $graph_id)) !== 1) {
-                    return false;
+                    $ok = false;
+                    continue;
                 }
                 cacti_log($function . ' Graph[' . $graph_id . '], Rule: ' . $rule['id'] . ', Node: ' . $node, false, 'AUTOM8 TRACE', POLLER_VERBOSITY_HIGH);
             }
         }
     }
-    return true;
+    return $ok;
 }
 
 /**
@@ -3159,6 +3165,13 @@ function create_header_node($title, $rule, $item, $parent_tree_item_id)
     $site_id        = 0;  # or a site_id
     $propagate      = ($item['propagate_changes'] != '');
     $function       = automation_function_with_pid(__FUNCTION__);
+
+    // An item without a title is no branch. Its save would also leave a form error behind, which stops every later save.
+    if (trim((string) $title) === '') {
+        cacti_log('WARNING: ' . $function . ' Parent[' . $parent_tree_item_id . '] Tree Item - Not Added, the header has no title', false, 'AUTOM8');
+
+        return 0;
+    }
 
     if (api_tree_branch_exists($rule['tree_id'], $parent_tree_item_id, $title)) {
         $new_item = api_tree_get_branch_id($rule['tree_id'], $parent_tree_item_id, $title);

@@ -182,17 +182,18 @@ function graphWorkerTaskItemChoices(PDO $db, int $hostFilter, int $dataTemplateF
 function graphWorkerTreeBranches(PDO $db, int $treeId): array
 {
     $branches = [0 => __('[Root]')];
-    $stmt = $db->prepare('SELECT id, parent, title FROM graph_tree_items WHERE graph_tree_id = ? AND local_graph_id = 0 AND host_id = 0 ORDER BY position, id');
+    $stmt = $db->prepare("SELECT id, parent, title FROM graph_tree_items WHERE graph_tree_id = ? AND local_graph_id = 0 AND host_id = 0 AND site_id = 0 AND COALESCE(title, '') != '' ORDER BY position, id");
     $stmt->execute([$treeId]);
     $byParent = [];
     foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
         $parent = (int) ($row['parent'] ?? 0);
         $byParent[$parent][] = ['id' => (int) $row['id'], 'title' => (string) ($row['title'] ?? '')];
     }
+    // Every branch has one parent, so branches that hold each other are never reached from the root.
     $walk = static function (int $parentId, string $prefix) use (&$walk, &$branches, $byParent): void {
         foreach ($byParent[$parentId] ?? [] as $node) {
             $label = $prefix === '' ? $node['title'] : $prefix . ' / ' . $node['title'];
-            $branches[$node['id']] = $label !== '' ? $label : sprintf('#%d', $node['id']);
+            $branches[$node['id']] = $label;
             $walk($node['id'], $label);
         }
     };
@@ -1136,9 +1137,9 @@ try {
         $trees = [];
         $branches = [];
         if ($operation === 'place-on-tree') {
-            foreach (db_fetch_assoc('SELECT id, name FROM graph_tree ORDER BY name') as $tr) {
+            foreach (db_fetch_assoc('SELECT id, name, locked, modified_by FROM graph_tree ORDER BY name, id') as $tr) {
                 $trId = (int) $tr['id'];
-                if (is_tree_allowed($trId)) {
+                if (is_tree_allowed($trId) && ((int) ($tr['locked'] ?? 0) === 0 || (int) ($tr['modified_by'] ?? 0) === (int) $command['actor'])) {
                     $trees[$trId] = (string) $tr['name'];
                 }
             }
@@ -1292,18 +1293,30 @@ try {
             $result = ['applied' => count($ids)];
         } elseif ($operation === 'place-on-tree') {
             $treeId = (int) ($options['tree_id'] ?? 0);
-            $branchId = (int) ($options['tree_item_id'] ?? 0);
+            $branchId = (int) ($options['tree_item_id'] ?? -1);
             if ($treeId < 1 || !api_tree_node_access($treeId, 'place_graph')) {
                 throw new DataInputWorkerDenied('Access denied.');
             }
-            if ($branchId > 0 && !api_tree_branch_in_tree($treeId, (string) $branchId)) {
+            $treeRow = db_fetch_row_prepared('SELECT id, locked, modified_by FROM graph_tree WHERE id = ? FOR UPDATE', [$treeId]);
+            if (!cacti_sizeof($treeRow)) {
+                throw new DataInputWorkerDenied('Access denied.');
+            }
+            if ((int) ($treeRow['locked'] ?? 0) !== 0 && (int) ($treeRow['modified_by'] ?? 0) !== (int) $command['actor']) {
+                throw new GraphRejected('Another user has locked this tree. Unlock it before placing graphs.', 'tree_id');
+            }
+            if ($branchId < 0 || ($branchId > 0 && !api_tree_is_header_branch($treeId, $branchId))) {
                 throw new GraphRejected('The selected destination branch does not belong to the chosen Tree.', 'tree_item_id');
             }
             foreach ($ids as $gid) {
-                // A Graph that is already on the branch stays there once, which the library also answers with false.
-                if ((int) api_tree_item_save(0, $treeId, TREE_ITEM_TYPE_GRAPH, $branchId, '', $gid, 0, 0, 0, 0, false) < 1
-                    && (int) db_fetch_cell_prepared('SELECT id FROM graph_tree_items WHERE graph_tree_id = ? AND parent = ? AND local_graph_id = ?', [$treeId, $branchId, $gid]) < 1) {
-                    throw new RuntimeException('Tree placement was not confirmed.');
+                $already = db_fetch_cell_prepared(
+                    'SELECT id FROM graph_tree_items WHERE graph_tree_id = ? AND parent = ? AND local_graph_id = ? FOR UPDATE',
+                    [$treeId, $branchId, $gid]
+                );
+                if ($already === false || (int) $already < 1) {
+                    $savedId = api_tree_item_save(0, $treeId, TREE_ITEM_TYPE_GRAPH, $branchId, '', $gid, 0, 0, 0, 0, false);
+                    if ($savedId === false || (int) $savedId < 1) {
+                        throw new RuntimeException('Graph tree placement could not be confirmed.');
+                    }
                 }
             }
             $db->commit();

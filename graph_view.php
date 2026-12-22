@@ -32,7 +32,6 @@ graph_display_forward(new \Kadupul\Graphing\Infrastructure\Legacy\GraphViewReque
 function get_matching_nodes()
 {
     $my_matches = array();
-    $match = array();
 
     $filter = '%' . get_nfilter_request_var('str') . '%';
 
@@ -76,7 +75,15 @@ function get_matching_nodes()
 
     if (cacti_sizeof($matching)) {
         foreach ($matching as $row) {
+            $match   = array();
+            $visited = array();
             while ($row['parent'] != '0') {
+                // Branches that hold each other have no way to the root.
+                if (isset($visited[$row['parent']])) {
+                    $row = array();
+                    break;
+                }
+                $visited[$row['parent']] = true;
                 $match[] = 'tbranch-' . $row['parent'];
 
                 $row = db_fetch_row_prepared(
@@ -94,7 +101,6 @@ function get_matching_nodes()
             if (cacti_sizeof($row)) {
                 $match[]      = 'tree_anchor-' . $row['graph_tree_id'];
                 $my_matches[] = array_reverse($match);
-                $match        = array();
             }
         }
 

@@ -1109,13 +1109,13 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         $this->catalog();
         $this->db->exec("INSERT INTO graph_tree_items (id, parent, graph_tree_id, local_graph_id, title, host_id, position) VALUES (91, 0, 81, 0, 'Site', 0, 1), (92, 91, 81, 0, 'Rack', 0, 1), (93, 0, 81, 0, '', 12, 2), (94, 0, 82, 0, 'Elsewhere', 0, 1), (95, 91, 81, 0, '', 0, 2)");
         $page = $this->confirmation('place-on-tree', [101]);
-        self::assertSame([[81 => 'Allowed tree'], [0 => '[Root]', 91 => 'Site', 92 => 'Site / Rack', 95 => 'Site / ']], [$page['trees'], $page['branches']]);
+        self::assertSame([[81 => 'Allowed tree'], [0 => '[Root]', 91 => 'Site', 92 => 'Site / Rack']], [$page['trees'], $page['branches']], 'neither a device nor an item without a title is a branch');
         self::assertSame(['denied', []], $this->refusal('select', ['operation' => 'place-on-tree', 'ids' => [101], 'tree_id' => 82]));
 
         $place = fn(int $tree, int $branch, array $graphs = [101]): array => $this->apply('place-on-tree', $graphs, ['tree_id' => $tree, 'tree_item_id' => $branch]);
         self::assertSame([['denied', []], ['denied', []]], [$place(0, 0), $place(82, 0)]);
         self::assertSame(['rejected', 'tree_item_id'], [($refused = $place(81, 94))[0], $refused[1]['field']]);
-        self::assertSame('failed', $place(81, 93)[0], 'a device is no branch');
+        self::assertSame(['rejected', 'tree_item_id'], [($device = $place(81, 93))[0], $device[1]['field']], 'a device is no branch');
         self::assertSame(['ok', ['applied' => 1]], $place(81, 0));
         self::assertSame(['ok', ['applied' => 2]], $place(81, 92, [101, 102]));
         // Placed once more a Graph stays there once.

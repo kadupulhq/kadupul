@@ -242,4 +242,25 @@ final class SiteLifecycleTest extends TestCase
             self::assertSame($committed, $record['sites']);
         }
     }
+
+    public function testDeletingASiteRemovesItsTreeItemsSettingsAndReportReferences(): void
+    {
+        $fixture = new SiteAuditFixture();
+        $fixture->writer->exec("INSERT INTO sites (id, name, city, zoom) VALUES (2, 'Berlin', 'Berlin', '12'), (5, 'Oslo', 'Oslo', '12')");
+        $fixture->writer->exec('INSERT INTO graph_tree_items (id, graph_tree_id, parent, site_id, title) VALUES (10, 1, 0, 2, \'\'), (11, 1, 0, 5, \'\'), (12, 1, 0, 0, \'Header\')');
+        $fixture->writer->exec('INSERT INTO settings_tree (user_id, graph_tree_item_id, status) VALUES (42, 10, 1), (42, 11, 0), (42, 12, 1)');
+        $fixture->writer->exec('INSERT INTO reports_items (id, report_id, site_id) VALUES (1, 9, 2), (2, 9, 5)');
+
+        $sites = new LegacySiteLifecycle($fixture->connection, $fixture->access(), $fixture->audit());
+        $found = $sites->find([2]);
+        $sites->delete(42, new SiteSelection([2 => $found[0]->revision()]));
+
+        self::assertSame([11, 12], array_map('intval', $fixture->observer->query('SELECT id FROM graph_tree_items ORDER BY id')->fetchAll(\PDO::FETCH_COLUMN)));
+        self::assertSame([11, 12], array_map('intval', $fixture->observer->query('SELECT graph_tree_item_id FROM settings_tree ORDER BY graph_tree_item_id')->fetchAll(\PDO::FETCH_COLUMN)));
+        self::assertSame([[1, 0], [2, 5]], array_map(
+            static fn(array $r): array => [(int) $r['id'], (int) $r['site_id']],
+            $fixture->observer->query('SELECT id, site_id FROM reports_items ORDER BY id')->fetchAll(\PDO::FETCH_ASSOC),
+        ));
+        self::assertSame('1', (string) $fixture->observer->query("SELECT COUNT(*) FROM settings WHERE name = 'time_last_change_branch'")->fetchColumn());
+    }
 }

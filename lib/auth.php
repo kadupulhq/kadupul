@@ -1508,8 +1508,14 @@ function is_view_allowed($view = 'show_tree')
  *
  * @return (bool) True if empty, else false
  */
-function is_tree_branch_empty($tree_id, $parent = 0)
+function is_tree_branch_empty($tree_id, $parent = 0, &$visited = array())
 {
+    $visit_key = (int) $tree_id . ':' . (int) $parent;
+    if (isset($visited[$visit_key])) {
+        return true;
+    }
+    $visited[$visit_key] = true;
+
     $graphs = array_rekey(
         db_fetch_assoc_prepared(
             'SELECT local_graph_id
@@ -1588,13 +1594,14 @@ function is_tree_branch_empty($tree_id, $parent = 0)
 		WHERE graph_tree_id = ?
 		AND parent = ?
 		AND local_graph_id = 0
-		AND host_id = 0',
+		AND host_id = 0
+		AND site_id = 0',
         array($tree_id, $parent)
     );
 
     if (cacti_sizeof($branches)) {
         foreach ($branches as $b) {
-            if (!is_tree_branch_empty($b['graph_tree_id'], $b['id'])) {
+            if (!is_tree_branch_empty($b['graph_tree_id'], $b['id'], $visited)) {
                 return false;
             }
         }

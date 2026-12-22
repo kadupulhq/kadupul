@@ -31,7 +31,7 @@ final class DevicePlacementCatalogTest extends TestCase
         $access = $this->createMock(ResourceAccess::class);
         $access->expects(self::exactly(2))->method('canManageTree')->willReturnCallback(fn($actor, $owner) => $actor === $owner);
         $access->expects(self::exactly(2))->method('canManageReport')->willReturnCallback(fn($actor, $owner) => $actor === $owner);
-        self::assertSame(['4:0' => 'My lock (#4)', '1:0' => 'Owned (#1)', '1:12' => 'Owned /  (#12)', '1:10' => 'Owned / Branch (#10)', '1:11' => 'Owned / Site (#11)'], (new LegacyDeviceTreePlacement($db, $access))->destinations(42));
+        self::assertSame(['4:0' => 'My lock (#4)', '1:0' => 'Owned (#1)', '1:10' => 'Owned / Branch (#10)'], (new LegacyDeviceTreePlacement($db, $access))->destinations(42));
         $reports = new LegacyDeviceReportPlacement($db, $access);
         self::assertSame([1 => 'Owned (#1)'], $reports->destinations(42));
         self::assertSame(7, $reports->defaultTimespan(42));
@@ -41,7 +41,7 @@ final class DevicePlacementCatalogTest extends TestCase
         self::assertSame(7, $reports->defaultTimespan(42));
     }
     #[DataProvider('legacyBranches')]
-    public function testSiteAndEmptyTitleParentsAreAcceptedDuringPlacementAndVerification(int $site, string $title): void
+    public function testSiteAndEmptyTitleParentsAreRefusedDuringPlacementAndVerification(int $site, string $title): void
     {
         $sqlite = new \PDO('sqlite::memory:');
         $sqlite->exec("CREATE TABLE graph_tree (id INTEGER, name TEXT, user_id INTEGER, locked INTEGER, modified_by INTEGER);
@@ -49,8 +49,6 @@ final class DevicePlacementCatalogTest extends TestCase
             CREATE TABLE graph_tree_items (id INTEGER, graph_tree_id INTEGER, parent INTEGER, host_id INTEGER, local_graph_id INTEGER, site_id INTEGER, title TEXT, host_grouping_type INTEGER, sort_children_type INTEGER);
             CREATE UNIQUE INDEX graph_tree_device_placement ON graph_tree_items (graph_tree_id, parent, host_id);");
         $sqlite->prepare('INSERT INTO graph_tree_items VALUES (10,1,0,0,0,?,?,1,1)')->execute([$site, $title]);
-        // SQL semantics run against SQLite; row locking is covered by the
-        // disposable MariaDB contention probe rather than simulated here.
         $pdo = $this->createMock(\PDO::class);
         $pdo->method('inTransaction')->willReturn(true);
         $pdo->method('prepare')->willReturnCallback(static fn(string $sql): \PDOStatement => $sqlite->prepare(preg_replace('/ FOR UPDATE$/', '', $sql)));
@@ -58,15 +56,19 @@ final class DevicePlacementCatalogTest extends TestCase
         $db->method('get')->willReturn($pdo);
         $access = $this->createMock(ResourceAccess::class);
         $access->method('canManageTree')->willReturn(true);
-        $writer = static function (int $treeId, int $parentId, int $deviceId) use ($sqlite): bool {
-            $statement = $sqlite->prepare("INSERT INTO graph_tree_items VALUES (11,?, ?, ?,0,0,'',1,1)");
-            return $statement->execute([$treeId, $parentId, $deviceId]);
-        };
-        $placement = new LegacyDeviceTreePlacement($db, $access, $writer);
-        $receipt = $placement->place(42, [7], 1, 10);
-        self::assertCount(1, $receipt);
-        self::assertSame(10, $receipt[0]['parent']);
-        $placement->verify(42, [7], 1, 10, $receipt);
+        $placement = new LegacyDeviceTreePlacement($db, $access, static fn(): bool => self::fail('Non-header branch must not be written.'));
+        try {
+            $placement->place(42, [7], 1, 10);
+            self::fail('Non-header parent was accepted during place().');
+        } catch (\RuntimeException $error) {
+            self::assertSame('Tree branch unavailable', $error->getMessage());
+        }
+        try {
+            $placement->verify(42, [7], 1, 10, []);
+            self::fail('Non-header parent was accepted during verify().');
+        } catch (\RuntimeException $error) {
+            self::assertSame('Tree branch changed', $error->getMessage());
+        }
     }
 
     public function testUnreadableReportDestinationsAreRefusedBeforeAuthorization(): void

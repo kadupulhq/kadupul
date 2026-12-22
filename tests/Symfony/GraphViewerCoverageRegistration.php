@@ -27,6 +27,7 @@ final class GraphViewerCoverageRegistration
     public const MEASURED = [
         'graph.php', 'graph_view.php', 'graph_xport.php', 'graph_image.php', 'graph_json.php',
         'lib/graph_display.php', 'lib/graph_media.php', 'lib/graph_zoom.php', 'lib/functions.php',
+        'lib/api_tree.php', 'lib/auth.php', 'lib/html_tree.php',
         'src/Graphing/Infrastructure/Legacy/GraphDisplayPage.php',
         'src/Graphing/Infrastructure/Legacy/GraphMediaRequest.php',
         'src/Graphing/Infrastructure/Legacy/GraphViewRequest.php',
@@ -50,6 +51,7 @@ final class GraphViewerCoverageRegistration
         'tests/Unit/Security/TitleAndExportOutputTest.php',
         'tests/Fixtures/graph-view-list-native.php', 'tests/Unit/GraphViewListNativeTest.php',
         'tests/Fixtures/graph-media-native.php', 'tests/Symfony/GraphMediaHttpTest.php',
+        'tests/Fixtures/native-worker-runtime-config.php', 'tests/Symfony/NativeWorkerCandidate.php', 'tests/Symfony/GraphTreeViewerNativeTest.php',
     ];
     private const array FATAL = [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR];
 

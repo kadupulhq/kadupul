@@ -21,6 +21,8 @@ interface TreeNodeEditor
 
     public function nodeIdInTree(int $actorId, int $tree, string $branch): ?string;
 
+    public function isDescendantInTree(int $actorId, int $tree, string $branch, string $candidate): bool;
+
     public function perform(int $actorId, TreeNodeOperation $operation): string;
 
     /**

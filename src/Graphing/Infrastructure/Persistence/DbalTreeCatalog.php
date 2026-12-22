@@ -63,7 +63,7 @@ final readonly class DbalTreeCatalog implements TreeCatalog
     #[\Override]
     public function deviceExists(OperatorDatabase $database, string $id): bool
     {
-        return preg_match(self::CANONICAL_KEY, $id) === 1 && $this->connection($database)->fetchOne('SELECT id FROM host WHERE id = ?', [$id]) !== false;
+        return preg_match(self::CANONICAL_KEY, $id) === 1 && $this->connection($database)->fetchOne("SELECT id FROM host WHERE id = ? AND COALESCE(deleted, '') = ''", [$id]) !== false;
     }
 
     #[\Override]
@@ -94,7 +94,8 @@ final readonly class DbalTreeCatalog implements TreeCatalog
     public function nodes(OperatorDatabase $database, string $treeId, string $nodeType, string $parentNode): array
     {
         $rows = [];
-        $this->walk($this->connection($database), $treeId, $nodeType, $parentNode, $rows);
+        $visited = [];
+        $this->walk($this->connection($database), $treeId, $nodeType, $parentNode, $rows, $visited);
 
         return $rows;
     }
@@ -102,13 +103,17 @@ final readonly class DbalTreeCatalog implements TreeCatalog
     /**
      * @param int|string $parent the operator's text at the top, a node id below
      * @param list<TreeNodeRow> $rows
+     * @param array<int, true> $visited
      */
-    private function walk(Connection $connection, string $treeId, string $nodeType, int|string $parent, array &$rows): void
+    private function walk(Connection $connection, string $treeId, string $nodeType, int|string $parent, array &$rows, array &$visited): void
     {
         // The script compared the parent with 0 by PHP's rules: a node id never matches, and neither does text that is not a number.
         $root = is_int($parent) ? $parent === 0 : is_numeric($parent) && (float) $parent === 0.0;
+        if (!$root && is_numeric($parent)) {
+            $visited[(int) $parent] = true;
+        }
         $label = $root ? 'N/A' : (string) $parent;
-        $children = $connection->fetchAllNumeric('SELECT i.id, i.local_graph_id, i.title, i.host_id, i.host_grouping_type, i.sort_children_type,
+        $children = $connection->fetchAllNumeric('SELECT i.id, i.local_graph_id, i.title, i.host_id, i.host_grouping_type, i.sort_children_type, i.site_id,
                 (SELECT g.title_cache FROM graph_templates_graph AS g WHERE g.local_graph_id = i.local_graph_id LIMIT 1),
                 (SELECT h.hostname FROM host AS h WHERE h.id = i.host_id)
             FROM graph_tree_items AS i
@@ -116,19 +121,24 @@ final readonly class DbalTreeCatalog implements TreeCatalog
             ORDER BY i.position', [$treeId, $parent]);
         foreach ($children as $child) {
             $id = self::int($child[0]);
+            if (isset($visited[$id])) {
+                continue;
+            }
             if (self::int($child[3]) > 0) {
                 if ($nodeType === '' || $nodeType === TreeNodeRow::HOST) {
-                    $rows[] = new TreeNodeRow(TreeNodeRow::HOST, $id, $label, self::text($child[7]), self::int($child[4]));
+                    $rows[] = new TreeNodeRow(TreeNodeRow::HOST, $id, $label, self::text($child[8]), self::int($child[4]));
                 }
             } elseif (self::int($child[1]) > 0) {
                 if ($nodeType === '' || $nodeType === TreeNodeRow::GRAPH) {
-                    $rows[] = new TreeNodeRow(TreeNodeRow::GRAPH, $id, $label, self::text($child[6]), null);
+                    $rows[] = new TreeNodeRow(TreeNodeRow::GRAPH, $id, $label, self::text($child[7]), null);
                 }
             } else {
                 if ($nodeType === '' || $nodeType === TreeNodeRow::HEADER) {
                     $rows[] = new TreeNodeRow(TreeNodeRow::HEADER, $id, $label, self::text($child[2]), self::int($child[5]));
                 }
-                $this->walk($connection, $treeId, $nodeType, $id, $rows);
+                if (self::int($child[6]) === 0) {
+                    $this->walk($connection, $treeId, $nodeType, $id, $rows, $visited);
+                }
             }
         }
     }

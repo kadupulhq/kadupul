@@ -101,8 +101,13 @@ final class TreeNodeOperationTest extends TestCase
         foreach (['missing' => null, 'with a NUL' => "a\0", 'that is not UTF-8' => "\xff", 'beyond the column' => str_repeat('é', 256)] as $name => $text) {
             yield "a title $name" => [Action::Rename, ['text' => $text] + self::RENAME, 'Enter a valid branch title.'];
         }
-        yield 'a branch order for devices' => [Action::SetHostGrouping, ['nodeid' => 'tbranch:21', 'type' => 'alpha'], 'Choose a valid sorting option.'];
+        yield 'a branch order for devices' => [Action::SetHostGrouping, ['nodeid' => 'tbranch:22_thost:7', 'type' => 'alpha'], 'Choose a valid sorting option.'];
         yield 'a grouping for branches' => [Action::SetBranchOrder, ['nodeid' => 'tbranch:21', 'type' => 'hsgt'], 'Choose a valid sorting option.'];
+        yield 'the grouping of a branch' => [Action::HostGrouping, ['nodeid' => 'tbranch:21'], 'Invalid tree node identifier.'];
+        yield 'a grouping set on a branch' => [Action::SetHostGrouping, ['nodeid' => 'tbranch:21', 'type' => 'hsgt'], 'Invalid tree node identifier.'];
+        yield 'the order below a leaf' => [Action::BranchOrder, ['nodeid' => 'tbranch:22_thost:7'], 'Invalid tree branch.'];
+        yield 'a blank title' => [Action::Rename, ['text' => ' '] + self::RENAME, 'Enter a valid branch title.'];
+        yield 'copy a branch' => [Action::Copy, self::MOVE, 'Invalid tree node identifier.'];
         yield 'no sort order' => [Action::SetBranchOrder, ['nodeid' => 'tbranch:21'], 'Choose a valid sorting option.'];
     }
 
@@ -146,7 +151,7 @@ final class TreeNodeOperationTest extends TestCase
     {
         $this->locked = false;
         self::assertSame('done', $this->execute(Action::Children, ['tree_id' => '2', 'id' => '#']));
-        self::assertSame('done', $this->execute(Action::HostGrouping, ['nodeid' => 'tbranch:21']));
+        self::assertSame('done', $this->execute(Action::HostGrouping, ['nodeid' => 'tbranch:22_thost:7']));
     }
 
     /** @param array<string, mixed> $fields */

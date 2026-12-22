@@ -1,0 +1,1 @@
+- Enforce header-branch parenting, ancestor cycle detection, traversal cycle guards, deterministic manual sibling ordering, editing locks on graph tree placement, external reference cleanup on tree, branch, and site deletions, and `bigint(20) unsigned` tree item reference columns across the Graphing, Inventory, Automation, and Reporting tree subsystems.

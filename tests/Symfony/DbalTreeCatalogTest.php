@@ -27,13 +27,13 @@ final class DbalTreeCatalogTest extends TestCase
         foreach ([
             'CREATE TABLE graph_tree (id INTEGER PRIMARY KEY, sort_type INTEGER, name TEXT)',
             'CREATE TABLE graph_tree_items (id INTEGER PRIMARY KEY, parent INTEGER, position INTEGER, graph_tree_id INTEGER, local_graph_id INTEGER DEFAULT 0, title TEXT, host_id INTEGER DEFAULT 0, site_id INTEGER DEFAULT 0, host_grouping_type INTEGER DEFAULT 1, sort_children_type INTEGER DEFAULT 0)',
-            'CREATE TABLE host (id INTEGER PRIMARY KEY, hostname TEXT, description TEXT, host_template_id INTEGER)',
+            'CREATE TABLE host (id INTEGER PRIMARY KEY, hostname TEXT, description TEXT, host_template_id INTEGER, deleted TEXT DEFAULT \'\')',
             'CREATE TABLE sites (id INTEGER PRIMARY KEY, name TEXT)',
             'CREATE TABLE graph_local (id INTEGER PRIMARY KEY, graph_template_id INTEGER, host_id INTEGER)',
             'CREATE TABLE graph_templates (id INTEGER PRIMARY KEY, name TEXT)',
             'CREATE TABLE graph_templates_graph (local_graph_id INTEGER, title_cache TEXT)',
             "INSERT INTO graph_tree VALUES (1, 2, 'Default Tree'), (2, 1, 'Other')",
-            "INSERT INTO host VALUES (7, 'core1', 'Core router', 2), (8, 'sw1', 'Switch', 1)",
+            "INSERT INTO host VALUES (7, 'core1', 'Core router', 2, ''), (8, 'sw1', 'Switch', 1, ''), (19, 'old1', 'Retired', 1, 'on')",
             "INSERT INTO sites VALUES (2, 'Berlin'), (1, 'Oslo')",
             "INSERT INTO graph_templates VALUES (4, 'Traffic')",
             "INSERT INTO graph_local VALUES (3, 4, 7), (5, 0, 7), (6, 4, 0)",
@@ -69,6 +69,7 @@ final class DbalTreeCatalogTest extends TestCase
     public function testDevicesAndSitesAreFoundOnlyByTheCanonicalSpellingOfTheirId(): void
     {
         self::assertTrue($this->catalog->deviceExists(OperatorDatabase::Local, '7'));
+        self::assertFalse($this->catalog->deviceExists(OperatorDatabase::Local, '19'), 'a soft-deleted device must not be placed on a tree');
         self::assertFalse($this->catalog->deviceExists(OperatorDatabase::Local, '07'));
         self::assertFalse($this->catalog->deviceExists(OperatorDatabase::Local, '7.0'));
         self::assertFalse($this->catalog->deviceExists(OperatorDatabase::Local, ' 7'));
@@ -111,7 +112,19 @@ final class DbalTreeCatalogTest extends TestCase
     public function testSitesAndDevicesAreListedInIdOrder(): void
     {
         self::assertSame([1, 2], array_map(static fn($site): int => $site->id, $this->catalog->sites(OperatorDatabase::Local)));
-        self::assertSame([7, 8], array_map(static fn($device): int => $device->id, $this->catalog->devices(OperatorDatabase::Local)));
+        self::assertSame([7, 8, 19], array_map(static fn($device): int => $device->id, $this->catalog->devices(OperatorDatabase::Local)));
+    }
+
+    public function testWalkDoesNotRecurseIntoSiteNodesOrParentCycles(): void
+    {
+        // A corrupt child under site node 14 must not be walked, and a 2-node parent cycle in tree 2 terminates once.
+        $this->db->executeStatement("INSERT INTO graph_tree_items (id, parent, position, graph_tree_id, local_graph_id, title, host_id, site_id) VALUES
+            (25, 14, 1, 1, 0, 'Hidden Under Site', 0, 0),
+            (26, 15, 1, 2, 0, 'Cycle Child', 0, 0)");
+        $this->db->executeStatement('UPDATE graph_tree_items SET parent = 26 WHERE id = 15');
+
+        self::assertSame([10, 12, 11, 13, 14], array_map(static fn(TreeNodeRow $row): int => $row->id, $this->catalog->nodes(OperatorDatabase::Local, '1', '', '0')));
+        self::assertSame([26], array_map(static fn(TreeNodeRow $row): int => $row->id, $this->catalog->nodes(OperatorDatabase::Local, '2', '', '15')));
     }
 
     public function testTheMainConnectionIsUsedForMain(): void

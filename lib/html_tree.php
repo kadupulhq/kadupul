@@ -9,42 +9,71 @@ function process_tree_settings()
 {
     global $current_user;
 
-    if (isset_request_var('hide')) {
-        if ((get_request_var('hide') == '0') || (get_request_var('hide') == '1')) {
-            /* only update expand/contract info is this user has rights to keep their own settings */
-            if ((isset($current_user)) && ($current_user['graph_settings'] == 'on')) {
+    if (isset_request_var('hide') && isset_request_var('branch_id')) {
+        $hide = get_nfilter_request_var('hide');
+        if ($hide === '0' || $hide === '1') {
+            $raw_branch = get_nfilter_request_var('branch_id');
+            if (!is_string($raw_branch) && !is_int($raw_branch)) {
+                return;
+            }
+            $branch_str = (string) $raw_branch;
+            if (!ctype_digit($branch_str) || $branch_str === '0') {
+                return;
+            }
+            $branch_id = (int) $branch_str;
+            if ($branch_id < 1) {
+                return;
+            }
+            /* only update expand/contract info if this user has rights to keep their own settings */
+            if (isset($current_user) && ($current_user['graph_settings'] ?? '') == 'on' && !empty($_SESSION['sess_user_id'])) {
+                $tree_id = db_fetch_cell_prepared(
+                    'SELECT graph_tree_id FROM graph_tree_items WHERE id = ?',
+                    array($branch_id)
+                );
+                if (!$tree_id || !is_tree_allowed((int) $tree_id, 0, true)) {
+                    return;
+                }
+
                 db_execute_prepared(
                     'DELETE FROM settings_tree
 					WHERE graph_tree_item_id = ?
 					AND user_id = ?',
-                    array(get_request_var('branch_id'), $_SESSION['sess_user_id'])
+                    array($branch_id, $_SESSION['sess_user_id'])
                 );
 
                 db_execute_prepared(
                     'INSERT INTO settings_tree
-					(graph_tree_item_id, user_id,status)
+					(graph_tree_item_id, user_id, status)
 					VALUES (?, ?, ?)',
-                    array(get_request_var('branch_id'), $_SESSION['sess_user_id'], get_request_var('hide'))
+                    array($branch_id, $_SESSION['sess_user_id'], (int) $hide)
                 );
             }
         }
     }
 }
 
-function grow_dropdown_tree($tree_id, $parent = 0, $form_name = '', $selected_tree_item_id = '', $tier = 0)
+function grow_dropdown_tree($tree_id, $parent = 0, $form_name = '', $selected_tree_item_id = '', $tier = 0, &$visited = array())
 {
     global $config;
+
+    $parent_key = (int) $parent;
+    if (isset($visited[$parent_key])) {
+        return;
+    }
+    $visited[$parent_key] = true;
 
     $tier++;
 
     $branches = db_fetch_assoc_prepared(
-        'SELECT gti.id, gti.title, parent
+        "SELECT gti.id, gti.title, parent
 		FROM graph_tree_items AS gti
 		WHERE gti.graph_tree_id = ?
 		AND gti.host_id = 0
 		AND gti.local_graph_id = 0
+		AND gti.site_id = 0
+		AND COALESCE(gti.title, '') != ''
 		AND parent = ?
-		ORDER BY parent, position',
+		ORDER BY parent, position",
         array($tree_id, $parent)
     );
 
@@ -69,7 +98,7 @@ function grow_dropdown_tree($tree_id, $parent = 0, $form_name = '', $selected_tr
 
             print "<option value='" . $leaf['id'] . "'$html_selected>$indent " . html_escape($leaf['title']) . '</option>';
 
-            grow_dropdown_tree($tree_id, $leaf['id'], $form_name, $selected_tree_item_id, $tier);
+            grow_dropdown_tree($tree_id, $leaf['id'], $form_name, $selected_tree_item_id, $tier, $visited);
         }
     }
 
@@ -85,51 +114,6 @@ function grow_dhtml_trees()
     include_once($config['library_path'] . '/data_query.php');
 
     html_validate_tree_vars();
-
-    $default_tree_id = read_user_setting('default_tree_id');
-
-    if (empty($default_tree_id)) {
-        $user = db_fetch_row_prepared(
-            'SELECT policy_trees
-			FROM user_auth
-			WHERE id = ?',
-            array($_SESSION['sess_user_id'])
-        );
-
-        if ($user['policy_trees'] == 1) {
-            $default_tree_id = db_fetch_cell_prepared(
-                'SELECT graph_tree.id
-				FROM graph_tree
-				LEFT JOIN user_auth_perms
-				ON user_auth_perms.item_id = graph_tree.id
-				AND user_auth_perms.type = 2
-				AND user_auth_perms.user_id = ?
-				WHERE user_auth_perms.item_id IS NULL
-				AND graph_tree.enabled = "on"
-				ORDER BY graph_tree.id
-				LIMIT 1',
-                array($_SESSION['sess_user_id'])
-            );
-        } else {
-            $default_tree_id = db_fetch_cell_prepared(
-                'SELECT graph_tree.id
-				FROM graph_tree
-				INNER JOIN user_auth_perms
-				ON user_auth_perms.item_id = graph_tree.id
-				AND user_auth_perms.type = 2
-				AND user_auth_perms.user_id = ?
-				WHERE graph_tree.enabled = "on"
-				ORDER BY graph_tree.id
-				LIMIT 1',
-                array($_SESSION['sess_user_id'])
-            );
-        }
-    } else {
-        $default_tree_id = db_fetch_cell('SELECT id
-			FROM graph_tree
-			ORDER BY sequence
-			LIMIT 1');
-    }
 
     print "<div class='cactiTreeSearch' style='white-space:nowrap'><span style='padding-right:4px;'>" . __('Search') . "</span><input type='text' class='ui-state-default ui-corner-all' id='searcher' style='padding:2px;font-size:12px;max-width:200px;' size='35'><hr></div>\n";
 
@@ -391,16 +375,22 @@ function get_tree_path()
                     }
                 }
 
+                $visited_parents = array((int) $linknode['id'] => true);
                 while (true) {
-                    if ($linknode['parent'] > 0) {
-                        $rnodes[] = 'tbranch-' . $linknode['parent'];
+                    $next_parent = (int) ($linknode['parent'] ?? 0);
+                    if ($next_parent > 0 && !isset($visited_parents[$next_parent])) {
+                        $visited_parents[$next_parent] = true;
+                        $rnodes[] = 'tbranch-' . $next_parent;
 
                         $linknode = db_fetch_row_prepared(
                             'SELECT *
 							FROM graph_tree_items
 							WHERE id = ?',
-                            array($linknode['parent'])
+                            array($next_parent)
                         );
+                        if (!cacti_sizeof($linknode)) {
+                            break;
+                        }
                     } else {
                         break;
                     }
@@ -887,10 +877,12 @@ function grow_right_pane_tree($tree_id, $leaf_id, $host_group_data)
     }
 
     if (($leaf_type == 'site' || $leaf_type == 'host') && $leaf['parent'] != 0) {
-        $parent     = $leaf['parent'];
+        $parent     = (int) $leaf['parent'];
         $leaf_names = array();
+        $visited_parents = array((int) $leaf_id => true);
 
-        while ($parent != 0) {
+        while ($parent != 0 && !isset($visited_parents[$parent])) {
+            $visited_parents[$parent] = true;
             $pleaf = db_fetch_row_prepared(
                 'SELECT * FROM graph_tree_items
 				WHERE id = ?',
@@ -899,7 +891,7 @@ function grow_right_pane_tree($tree_id, $leaf_id, $host_group_data)
 
             if (cacti_sizeof($pleaf)) {
                 $leaf_names[] = $pleaf['title'];
-                $parent      = $pleaf['parent'];
+                $parent       = (int) $pleaf['parent'];
             } else {
                 break;
             }

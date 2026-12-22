@@ -44,6 +44,9 @@ final class SiteAuditFixture
         $this->writer->exec('CREATE TABLE sites (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, address1 TEXT, address2 TEXT, city TEXT, state TEXT, postal_code TEXT, country TEXT, timezone TEXT, latitude TEXT, longitude TEXT, zoom TEXT, alternate_id TEXT, notes TEXT)');
         $this->writer->exec('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
         $this->writer->exec("CREATE TABLE host (id INTEGER PRIMARY KEY, site_id INTEGER, deleted TEXT DEFAULT '')");
+        $this->writer->exec('CREATE TABLE graph_tree_items (id INTEGER PRIMARY KEY AUTOINCREMENT, graph_tree_id INTEGER DEFAULT 0, parent INTEGER DEFAULT 0, site_id INTEGER DEFAULT 0, host_id INTEGER DEFAULT 0, local_graph_id INTEGER DEFAULT 0, title TEXT)');
+        $this->writer->exec('CREATE TABLE settings_tree (user_id INTEGER, graph_tree_item_id INTEGER, status INTEGER DEFAULT 0, PRIMARY KEY (user_id, graph_tree_item_id))');
+        $this->writer->exec('CREATE TABLE reports_items (id INTEGER PRIMARY KEY AUTOINCREMENT, report_id INTEGER DEFAULT 0, site_id INTEGER DEFAULT 0)');
         $this->observer = new \PDO('sqlite:' . $this->path);
         $writer = $this->writer;
         $this->connection = new class ($writer) implements DatabaseConnection {

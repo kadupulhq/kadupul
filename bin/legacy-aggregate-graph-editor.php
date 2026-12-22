@@ -197,7 +197,7 @@ function aggregateGraphWorkerSelectedGraphs(PDO $db, array $ids, string $operati
  */
 function aggregateGraphWorkerTreeBranches(PDO $db, int $treeId): array
 {
-    $stmt = $db->prepare('SELECT id, parent, title FROM graph_tree_items WHERE graph_tree_id = ? AND local_graph_id = 0 AND host_id = 0 AND site_id = 0 ORDER BY parent, position, id');
+    $stmt = $db->prepare("SELECT id, parent, title FROM graph_tree_items WHERE graph_tree_id = ? AND local_graph_id = 0 AND host_id = 0 AND site_id = 0 AND COALESCE(title, '') != '' ORDER BY parent, position, id");
     $stmt->execute([$treeId]);
     $byParent = [];
     foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
@@ -720,9 +720,9 @@ try {
                 $repStmt->fetchAll(PDO::FETCH_ASSOC),
             );
         } elseif ($operation === 'place-on-tree') {
-            foreach ($db->query('SELECT id, name FROM graph_tree ORDER BY name, id')->fetchAll(PDO::FETCH_ASSOC) as $tRow) {
+            foreach ($db->query('SELECT id, name, locked, modified_by FROM graph_tree ORDER BY name, id')->fetchAll(PDO::FETCH_ASSOC) as $tRow) {
                 $tid = (int) $tRow['id'];
-                if (is_tree_allowed($tid)) {
+                if (is_tree_allowed($tid) && ((int) ($tRow['locked'] ?? 0) === 0 || (int) ($tRow['modified_by'] ?? 0) === $actor)) {
                     $extra['trees'][] = [
                         'id' => $tid,
                         'name' => (string) $tRow['name'],
@@ -808,11 +808,21 @@ try {
         } elseif ($operation === 'place-on-tree') {
             $treeId = is_int($options['tree_id'] ?? null) ? $options['tree_id'] : 0;
             $branchId = is_int($options['tree_item_id'] ?? null) ? $options['tree_item_id'] : -1;
-            if ($treeId < 1 || $branchId < 0 || !is_tree_allowed($treeId) || !api_tree_branch_in_tree($treeId, $branchId)) {
+            if ($treeId < 1 || !is_tree_allowed($treeId)) {
                 throw new DataInputWorkerDenied();
             }
-            // The tree before its items, as api_tree_item_save() and the tree editor lock them.
-            $db->prepare('SELECT id FROM graph_tree WHERE id = ? FOR UPDATE')->execute([$treeId]);
+            $treeCheck = $db->prepare('SELECT id, locked, modified_by FROM graph_tree WHERE id = ? FOR UPDATE');
+            $treeCheck->execute([$treeId]);
+            $treeRow = $treeCheck->fetch(PDO::FETCH_ASSOC);
+            if (!is_array($treeRow)) {
+                throw new DataInputWorkerDenied();
+            }
+            if ((int) ($treeRow['locked'] ?? 0) !== 0 && (int) ($treeRow['modified_by'] ?? 0) !== $actor) {
+                throw new AggregateTemplateRejected('Another user has locked this tree. Unlock it before placing graphs.', [], 'tree_id');
+            }
+            if ($branchId < 0 || ($branchId > 0 && !api_tree_is_header_branch($treeId, $branchId))) {
+                throw new AggregateTemplateRejected('Choose one of the offered destination branches.', [], 'tree_item_id');
+            }
             $dupCheck = $db->prepare('SELECT id FROM graph_tree_items WHERE graph_tree_id = ? AND parent = ? AND local_graph_id = ? FOR UPDATE');
             foreach ($ids as $gid) {
                 $dupCheck->execute([$treeId, $branchId, $gid]);

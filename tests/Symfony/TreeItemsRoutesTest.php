@@ -104,7 +104,7 @@ final class TreeItemsRoutesTest extends TestCase
             public function treeOf(int $actorId, string $branch): int
             {
                 return match ($branch) {
-                    '21', '22', '18446744073709551615' => 2,
+                    '21', '22', '23', '18446744073709551615' => 2,
                     '31' => 3,
                     default => 0,
                 };
@@ -127,10 +127,15 @@ final class TreeItemsRoutesTest extends TestCase
                 }
 
                 return match ($branch) {
-                    '21', '18446744073709551615' => 'tbranch:' . $branch,
+                    '21', '23', '18446744073709551615' => 'tbranch:' . $branch,
                     '22' => 'tbranch:22_thost:7',
                     default => null,
                 };
+            }
+
+            public function isDescendantInTree(int $actorId, int $tree, string $branch, string $candidate): bool
+            {
+                return $tree === 2 && $branch === '21' && in_array($candidate, ['21', '22', '23'], true);
             }
 
             public function perform(int $actorId, TreeNodeOperation $operation): string
@@ -182,6 +187,28 @@ final class TreeItemsRoutesTest extends TestCase
                         'sort_type' => 'inherit',
                         'host_grouping' => 'hsdq',
                         'depth' => 1,
+                    ],
+                    [
+                        'id' => '23',
+                        'node_id' => 'tbranch:23',
+                        'parent' => 'tbranch:21',
+                        'position' => 2,
+                        'kind' => 'branch',
+                        'label' => 'Child Subbranch',
+                        'sort_type' => 'inherit',
+                        'host_grouping' => 'hsgt',
+                        'depth' => 1,
+                    ],
+                    [
+                        'id' => '24',
+                        'node_id' => 'tbranch:24',
+                        'parent' => '#',
+                        'position' => 2,
+                        'kind' => 'branch',
+                        'label' => '   ',
+                        'sort_type' => 'inherit',
+                        'host_grouping' => 'hsgt',
+                        'depth' => 0,
                     ],
                 ];
             }
@@ -279,6 +306,12 @@ final class TreeItemsRoutesTest extends TestCase
         self::assertTrue(@$dom->loadHTML($html));
         $xpath = new \DOMXPath($dom);
         self::assertSame(0, $xpath->query('//script[not(@src)] | //@*[starts-with(name(), "on")]')->length);
+        // Move dropdown for branch 21 omits both itself and its descendant 23, while 23 can move to Root or 21.
+        // Untitled branch 24 stays visible in the table row for repair/deletion but is excluded from all parent dropdowns.
+        self::assertSame(1, $xpath->query('//tr[@data-node-id="tbranch:24"]')->length);
+        self::assertSame(0, $xpath->query('//select/option[@value="tbranch:24"]')->length);
+        self::assertSame(0, $xpath->query('//select[@id="move-parent-21"]/option[@value="tbranch:21" or @value="tbranch:23"]')->length);
+        self::assertSame(1, $xpath->query('//select[@id="move-parent-23"]/option[@value="tbranch:21"]')->length);
 
         // Locked by another user: read-only items and warning message.
         $other = (string) $this->get('/graphing/trees/3/items')->getContent();
@@ -363,6 +396,47 @@ final class TreeItemsRoutesTest extends TestCase
         self::assertSame('hsgt', $this->get('/graphing/trees/nodes/get_host_sort?nodeid=tbranch:22_thost:7')->getContent());
         self::assertSame('alpha', $this->get('/graphing/trees/nodes/get_branch_sort?nodeid=tbranch:21')->getContent());
         self::assertStringContainsString('North &amp; HQ', (string) $this->get('/graphing/trees/available/sites')->getContent());
+
+        // Cycle moves, blank renames, bare-branch copies and mismatched sort node kinds are rejected before editor->perform().
+        $beforeCount = count($this->operations);
+        self::assertSame(400, $this->post('/graphing/trees/nodes/move_node', [
+            '_token' => 'csrf-token',
+            'tree_id' => '2',
+            'id' => 'tbranch:21',
+            'parent' => 'tbranch:23',
+            'position' => '0',
+        ])->getStatusCode());
+        self::assertSame(422, $this->post('/graphing/trees/2/items', [
+            '_token' => 'csrf-token',
+            'operation' => 'move_node',
+            'id' => 'tbranch:21',
+            'parent' => 'tbranch:23',
+            'position' => '0',
+        ])->getStatusCode());
+        self::assertSame(400, $this->post('/graphing/trees/nodes/rename_node', [
+            '_token' => 'csrf-token',
+            'tree_id' => '2',
+            'id' => 'tbranch:21',
+            'text' => '   ',
+        ])->getStatusCode());
+        self::assertSame(400, $this->post('/graphing/trees/nodes/copy_node', [
+            '_token' => 'csrf-token',
+            'tree_id' => '2',
+            'id' => 'tbranch:21',
+            'parent' => '#',
+            'position' => '0',
+        ])->getStatusCode());
+        self::assertSame(400, $this->post('/graphing/trees/nodes/set_host_sort', [
+            '_token' => 'csrf-token',
+            'nodeid' => 'tbranch:21',
+            'type' => 'hsdq',
+        ])->getStatusCode());
+        self::assertSame(400, $this->post('/graphing/trees/nodes/set_branch_sort', [
+            '_token' => 'csrf-token',
+            'nodeid' => 'tbranch:22',
+            'type' => 'alpha',
+        ])->getStatusCode());
+        self::assertCount($beforeCount, $this->operations);
     }
 
     public function testLegacyTreesEndpointRedirectsGetsAndExpiresPosts(): void
@@ -552,7 +626,7 @@ final class TreeItemsRoutesTest extends TestCase
     public function testACopyAndAChildListAnswerInTheirOwnForms(): void
     {
         $this->answer = 'tbranch:26';
-        $copy = $this->node('copy_node', ['id' => 'tbranch:21', 'parent' => '#', 'position' => '0']);
+        $copy = $this->node('copy_node', ['id' => 'tbranch:22_thost:7', 'parent' => '#', 'position' => '0']);
         self::assertSame(['tbranch:26', 'text/plain; charset=UTF-8'], [$copy->getContent(), $copy->headers->get('Content-Type')]);
 
         $head = $this->kernel->handle(Request::create('/graphing/trees/nodes/get_node?tree_id=2&id=%23', 'HEAD'));

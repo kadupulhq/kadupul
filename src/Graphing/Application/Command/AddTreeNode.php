@@ -42,7 +42,13 @@ final readonly class AddTreeNode
         if (!ctype_digit($parentNode)) {
             return $refuse(TreeNodeCreation::BAD_PARENT, $tree);
         }
-        $parent = (int) $parentNode;
+        // The script accepted leading zeros, which FILTER_VALIDATE_INT refuses; only overflow is refused here.
+        $digits = ltrim($parentNode, '0');
+        $parsedParent = filter_var($digits === '' ? '0' : $digits, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
+        if ($parsedParent === false) {
+            return $refuse(TreeNodeCreation::BAD_PARENT, $tree);
+        }
+        $parent = $parsedParent;
         if ($parent > 0) {
             $item = $this->catalog->findItem($database, $tree, $parent);
             if ($item === null) {

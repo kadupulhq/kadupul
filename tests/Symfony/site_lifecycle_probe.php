@@ -13,7 +13,7 @@ require getcwd() . '/include/vendor/autoload.php';
 $configuration = new \Kadupul\Platform\Infrastructure\Legacy\InstallationConfiguration(getcwd());
 $database = new \Kadupul\Platform\Infrastructure\Legacy\InstallationDatabase($configuration);
 $pdo = $database->get();
-foreach (['sites', 'settings', 'host'] as $table) {
+foreach (['sites', 'settings', 'host', 'graph_tree_items', 'settings_tree', 'reports_items'] as $table) {
     $ddl = $pdo->query('SHOW CREATE TABLE ' . $table)->fetch(\PDO::FETCH_NUM)[1];
     $pdo->exec(preg_replace('/^CREATE TABLE/', 'CREATE TEMPORARY TABLE', $ddl));
 }

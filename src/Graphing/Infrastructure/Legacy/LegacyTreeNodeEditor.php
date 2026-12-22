@@ -92,6 +92,31 @@ final readonly class LegacyTreeNodeEditor implements TreeNodeEditor
     }
 
     #[\Override]
+    public function isDescendantInTree(int $actorId, int $tree, string $branch, string $candidate): bool
+    {
+        if ($branch === '0') {
+            return false;
+        }
+        $visited = [$branch => true];
+        for ($current = $candidate; $current !== '0'; $current = is_int($parent) || is_string($parent) ? (string) $parent : '0') {
+            if (isset($visited[$current])) {
+                return true;
+            }
+            $visited[$current] = true;
+            $parent = $this->database->fetchOne(
+                'SELECT parent FROM graph_tree_items WHERE id = ? AND graph_tree_id = ?',
+                [$current, $tree],
+            );
+            // A branch that is gone, or of another tree, has no way to the root either. No parent at all is the root.
+            if ($parent === false) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    #[\Override]
     public function perform(int $actorId, TreeNodeOperation $operation): string
     {
         $payload = [

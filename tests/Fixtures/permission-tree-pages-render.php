@@ -137,6 +137,7 @@ if ($page === 'user') {
         public function canView(int $actorId, int $tree): bool { return $tree === 7; }
         public function holdsEditingLock(int $actorId, int $tree): bool { return $tree === 7; }
         public function nodeIdInTree(int $actorId, int $tree, string $branch): ?string { throw new LogicException('Not read by the items page.'); }
+        public function isDescendantInTree(int $actorId, int $tree, string $branch, string $candidate): bool { throw new LogicException('Not read by the items page.'); }
         public function perform(int $actorId, TreeNodeOperation $operation): string { throw new LogicException('Rendering never writes.'); }
         public function items(int $actorId, int $tree): array
         {
