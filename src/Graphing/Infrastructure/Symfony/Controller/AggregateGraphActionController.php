@@ -11,18 +11,15 @@ namespace Kadupul\Graphing\Infrastructure\Symfony\Controller;
 
 use Kadupul\Graphing\Application\Port\AggregateGraphEditorGateway;
 use Kadupul\Graphing\Application\Port\AggregateTemplateEditorAccess;
-use Kadupul\Graphing\Application\Query\AggregateTemplateAccessDenied;
 use Kadupul\Graphing\Domain\AggregateGraphEdit;
-use Kadupul\Graphing\Domain\AggregateTemplateConflict;
 use Kadupul\Graphing\Domain\AggregateTemplateNotFound;
 use Kadupul\Graphing\Domain\AggregateTemplateRegenerationFailed;
-use Kadupul\Graphing\Domain\AggregateTemplateRejected;
 use Kadupul\Graphing\Domain\AggregateTemplateSelection;
+use Kadupul\Graphing\Domain\EditRefusal;
+use Kadupul\Graphing\Infrastructure\Symfony\ConsolePage;
 use Kadupul\Graphing\Infrastructure\Symfony\Form\AggregateGraphActionType;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
-use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormFactoryInterface;
-use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -33,7 +30,6 @@ use Twig\Environment;
 
 final readonly class AggregateGraphActionController
 {
-    private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     private const string DOMAIN = 'aggregate_graph';
     private const string UNAVAILABLE = 'Unable to load Aggregate Graphs. Reload before retrying.';
     private const string STALE = 'One or more selected graphs changed since you opened this confirmation. Review the selection again.';
@@ -57,15 +53,10 @@ final readonly class AggregateGraphActionController
         UrlGeneratorInterface $urls,
         TranslatorInterface $translator,
     ): Response {
-        if ($console->consoleActor() === null) {
-            return $this->text('Access denied.', 401, $translator);
-        }
-        try {
-            $actor = $access->authorize();
-        } catch (AggregateTemplateAccessDenied $error) {
-            return $this->text('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
-        } catch (\Throwable) {
-            return $this->unavailable($translator);
+        $page = $this->page($translator);
+        $actor = $page->admit($console->consoleActor(), $access->authorize(...));
+        if ($actor instanceof Response) {
+            return $actor;
         }
 
         $query = $request->query->all();
@@ -74,7 +65,7 @@ final readonly class AggregateGraphActionController
         if ($memberOp) {
             $rawAgg = $query['aggregate_id'] ?? null;
             if ((!is_int($rawAgg) && !is_string($rawAgg)) || preg_match('/\A[1-9][0-9]{0,9}\z/', (string) $rawAgg) !== 1 || (int) $rawAgg > AggregateGraphEdit::ID_MAX) {
-                return $this->text('Invalid graph selection.', 400, $translator);
+                return $page->text('Invalid graph selection.', 400);
             }
             $aggregateId = (int) $rawAgg;
         }
@@ -88,19 +79,20 @@ final readonly class AggregateGraphActionController
                 AggregateTemplateSelection::validateIds(...),
             );
         } catch (\InvalidArgumentException $error) {
-            return $this->text($error->getMessage(), 400, $translator);
+            return $page->text($error->getMessage(), 400);
         }
 
-        try {
-            $snapshot = $gateway->select($actor->id, $operation, $ids, $aggregateId);
-        } catch (AggregateTemplateAccessDenied $error) {
-            return $this->text('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
-        } catch (AggregateTemplateNotFound $error) {
-            return $this->text($error->getMessage(), 404, $translator);
-        } catch (\InvalidArgumentException) {
-            return $this->text('Invalid graph selection.', 400, $translator);
-        } catch (\Throwable) {
-            return $this->unavailable($translator);
+        $snapshot = $page->read(function () use ($page, $gateway, $actor, $operation, $ids, $aggregateId): array|Response {
+            try {
+                return $gateway->select($actor->id, $operation, $ids, $aggregateId);
+            } catch (AggregateTemplateNotFound $error) {
+                return $page->text($error->getMessage(), 404);
+            } catch (\InvalidArgumentException) {
+                return $page->text('Invalid graph selection.', 400);
+            }
+        });
+        if ($snapshot instanceof Response) {
+            return $snapshot;
         }
 
         $graphs = is_array($snapshot['graphs'] ?? null) ? $snapshot['graphs'] : [];
@@ -113,7 +105,7 @@ final readonly class AggregateGraphActionController
             }
         }
         if (count($names) !== count($ids)) {
-            return $this->unavailable($translator);
+            return $page->unavailable();
         }
 
         $templateChoices = [];
@@ -205,46 +197,44 @@ final readonly class AggregateGraphActionController
 
         if ($form->isSubmitted()) {
             if ($blockedMessage !== null) {
-                $form->addError(new FormError($translator->trans($blockedMessage, [], self::DOMAIN)));
-            } elseif (TemplateEditorForm::hasExtraData($form)) {
-                $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], self::DOMAIN)));
+                $form->addError($page->error($blockedMessage));
+            } else {
+                $page->refuseExtraFields($form);
             }
             if ($form->isValid() && $blockedMessage === null) {
-                $data = $form->getData();
-                try {
-                    $revisions = TemplateSelectionForm::revisions(
-                        $ids,
-                        TemplateSelectionForm::field($data, 'selection'),
-                        TemplateSelectionForm::field($data, 'revisions'),
-                        'Invalid graph selection.',
-                    );
-                    $options = $this->extractOptions($operation, $aggregateId, $data);
-                    $gateway->apply($actor->id, $operation, $revisions, $options);
+                $outcome = $page->submit($form, function () use ($page, $form, $gateway, $actor, $operation, $ids, $memberOp, $aggregateId, $urls): Response|int {
+                    try {
+                        $data = $form->getData();
+                        $revisions = TemplateSelectionForm::revisions(
+                            $ids,
+                            TemplateSelectionForm::field($data, 'selection'),
+                            TemplateSelectionForm::field($data, 'revisions'),
+                            'Invalid graph selection.',
+                        );
+                        $options = $this->extractOptions($operation, $aggregateId, $data);
+                        $gateway->apply($actor->id, $operation, $revisions, $options);
+                    } catch (AggregateTemplateRegenerationFailed) {
+                        $form->addError($page->error('Aggregate graph regeneration failed, so no changes were saved. Try again.'));
 
-                    $returnUrl = $memberOp
+                        return 502;
+                    } catch (\InvalidArgumentException $error) {
+                        // A refusal is also an InvalidArgumentException, and the page draws it on its field.
+                        if ($error instanceof EditRefusal) {
+                            throw $error;
+                        }
+                        $form->addError($page->error($error->getMessage()));
+
+                        return $error->getMessage() === self::STALE ? 409 : 422;
+                    }
+
+                    return $page->redirect($memberOp
                         ? $urls->generate('aggregate_graph_edit', ['id' => $aggregateId, 'tab' => 'items'])
-                        : $urls->generate('aggregate_graph_list');
-
-                    return new RedirectResponse($returnUrl, 303, self::HEADERS);
-                } catch (AggregateTemplateAccessDenied $error) {
-                    return $this->text('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
-                } catch (AggregateTemplateRejected $error) {
-                    TemplateEditorForm::target($form, $error->field)->addError(new FormError($translator->trans($error->getMessage(), $error->parameters, self::DOMAIN)));
-                } catch (AggregateTemplateConflict) {
-                    $status = 409;
-                    $form->addError(new FormError($translator->trans(self::STALE, [], self::DOMAIN)));
-                } catch (AggregateTemplateNotFound $error) {
-                    return $this->text($error->getMessage(), 404, $translator);
-                } catch (AggregateTemplateRegenerationFailed) {
-                    $status = 502;
-                    $form->addError(new FormError($translator->trans('Aggregate graph regeneration failed, so no changes were saved. Try again.', [], self::DOMAIN)));
-                } catch (\InvalidArgumentException $error) {
-                    $status = $error->getMessage() === self::STALE ? 409 : 422;
-                    $form->addError(new FormError($translator->trans($error->getMessage(), [], self::DOMAIN)));
-                } catch (\Throwable) {
-                    $status = 502;
-                    $form->addError(new FormError($translator->trans('Operation outcome is uncertain. Reload before retrying.', [], self::DOMAIN)));
+                        : $urls->generate('aggregate_graph_list'));
+                }, null, self::STALE, 'Operation outcome is uncertain. Reload before retrying.');
+                if ($outcome instanceof Response) {
+                    return $outcome;
                 }
+                $status = $outcome;
             }
         }
 
@@ -252,14 +242,14 @@ final readonly class AggregateGraphActionController
             ? $urls->generate('aggregate_graph_edit', ['id' => $aggregateId, 'tab' => 'items'])
             : $urls->generate('aggregate_graph_list');
 
-        return new Response($request->isMethod('HEAD') ? '' : $twig->render('graphing/aggregate_graph_action.html.twig', [
+        return $page->html($request, fn(): string => $twig->render('graphing/aggregate_graph_action.html.twig', [
             'operation' => $operation,
             'names' => $names,
             'blocked' => $blockedMessage !== null,
             'blockedMessage' => $blockedMessage ?? '',
             'cancelUrl' => $cancelUrl,
             'form' => $form->createView(),
-        ]), $status, self::HEADERS);
+        ]), $status);
     }
 
     /**
@@ -292,13 +282,8 @@ final readonly class AggregateGraphActionController
         return $options;
     }
 
-    private function unavailable(TranslatorInterface $translator): Response
+    private function page(TranslatorInterface $translator): ConsolePage
     {
-        return new Response($translator->trans(self::UNAVAILABLE, [], self::DOMAIN), 503, self::HEADERS + ['Retry-After' => '30']);
-    }
-
-    private function text(string $message, int $status, TranslatorInterface $translator): Response
-    {
-        return new Response($translator->trans($message, [], self::DOMAIN), $status, self::HEADERS);
+        return new ConsolePage($translator, self::DOMAIN, self::UNAVAILABLE);
     }
 }

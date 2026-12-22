@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Application\Query;
 
-final class AggregateTemplateAccessDenied extends \RuntimeException
+final class AggregateTemplateAccessDenied extends \RuntimeException implements AccessRefusal
 {
     public function __construct(public readonly bool $unauthenticated)
     {

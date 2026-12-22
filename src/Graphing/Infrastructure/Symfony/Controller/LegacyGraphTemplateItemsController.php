@@ -10,12 +10,11 @@ declare(strict_types=1);
 namespace Kadupul\Graphing\Infrastructure\Symfony\Controller;
 
 use Kadupul\Graphing\Application\Port\GraphTemplateAccess;
-use Kadupul\Graphing\Application\Query\GraphTemplateAccessDenied;
 use Kadupul\Graphing\Domain\GraphTemplateEdit;
 use Kadupul\Graphing\Domain\GraphTemplateSelection;
+use Kadupul\Graphing\Infrastructure\Symfony\ConsolePage;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Navigation\Contract\Administration\LegacyListLinks;
-use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -30,7 +29,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  */
 final readonly class LegacyGraphTemplateItemsController
 {
-    private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     private const string DOMAIN = 'graph_template';
     private const array AJAX_KEYS = ['data_template_id', 'task_item_id', '_task_item_id'];
 
@@ -38,39 +36,30 @@ final readonly class LegacyGraphTemplateItemsController
     #[IsGranted('KADUPUL_REALM_10')]
     public function __invoke(Request $request, ConsoleAccess $console, GraphTemplateAccess $access, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
-        if ($console->consoleActor() === null) {
-            return $this->text('Access denied.', 401, $translator);
+        $page = new ConsolePage($translator, self::DOMAIN, 'Unable to load the Graph Template. Reload before retrying.');
+        $actor = $page->admit($console->consoleActor(), $access->authorize(...));
+        if ($actor instanceof Response) {
+            return $actor;
         }
-        try {
-            $access->authorize();
-        } catch (GraphTemplateAccessDenied $error) {
-            return $this->text('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
-        } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load the Graph Template. Reload before retrying.', [], self::DOMAIN), 503, self::HEADERS + ['Retry-After' => '30']);
-        }
-        if ($request->isMethod('POST')) {
-            return $this->text('This Graph Template form has expired. Open Graph Templates again and use the editor.', 409, $translator);
-        }
-        $query = $request->query->all();
-        $action = $query['action'] ?? 'item_edit';
-        if (!is_string($action)) {
-            return $this->text('Invalid Graph Template item request.', 400, $translator);
-        }
-        try {
-            return match ($action) {
-                '', 'item_edit' => $this->itemEdit($urls, $query),
-                'item' => $this->templateEdit($urls, $query),
-                'ajax_data_sources' => $this->ajaxDataSources($urls, $query),
-                'save', 'item_remove', 'item_moveup', 'item_movedown' => $this->text('Open Graph Templates and use their current forms.', 405, $translator, ['Allow' => 'GET, HEAD']),
+
+        return $page->legacy(
+            $request,
+            fn(string $action, array $query): ?Response => match ($action) {
+                '', 'item_edit' => $this->itemEdit($page, $urls, $query),
+                'item' => $this->templateEdit($page, $urls, $query),
+                'ajax_data_sources' => $this->ajaxDataSources($page, $urls, $query),
+                'save', 'item_remove', 'item_moveup', 'item_movedown' => null,
                 default => throw new \InvalidArgumentException(),
-            };
-        } catch (\InvalidArgumentException) {
-            return $this->text('Invalid Graph Template item request.', 400, $translator);
-        }
+            },
+            expired: 'This Graph Template form has expired. Open Graph Templates again and use the editor.',
+            invalid: 'Invalid Graph Template item request.',
+            unsupported: 'Open Graph Templates and use their current forms.',
+            default: 'item_edit',
+        );
     }
 
     /** @param array<mixed> $query */
-    private function itemEdit(UrlGeneratorInterface $urls, array $query): Response
+    private function itemEdit(ConsolePage $page, UrlGeneratorInterface $urls, array $query): Response
     {
         $templateId = LegacyListLinks::id($query['graph_template_id'] ?? '', GraphTemplateSelection::ID_MAX);
         if ($templateId < 1) {
@@ -86,22 +75,22 @@ final readonly class LegacyGraphTemplateItemsController
         }
         $route = $itemId > 0 ? 'graph_template_item_edit' : 'graph_template_item_create';
 
-        return new RedirectResponse($urls->generate($route, $params), 302, self::HEADERS);
+        return $page->redirect($urls->generate($route, $params), 302);
     }
 
     /** @param array<mixed> $query */
-    private function templateEdit(UrlGeneratorInterface $urls, array $query): Response
+    private function templateEdit(ConsolePage $page, UrlGeneratorInterface $urls, array $query): Response
     {
         $templateId = LegacyListLinks::id($query['graph_template_id'] ?? ($query['id'] ?? ''), GraphTemplateSelection::ID_MAX);
         if ($templateId < 1) {
             throw new \InvalidArgumentException();
         }
 
-        return new RedirectResponse($urls->generate('graph_template_edit', ['id' => $templateId]), 302, self::HEADERS);
+        return $page->redirect($urls->generate('graph_template_edit', ['id' => $templateId]), 302);
     }
 
     /** @param array<mixed> $query */
-    private function ajaxDataSources(UrlGeneratorInterface $urls, array $query): Response
+    private function ajaxDataSources(ConsolePage $page, UrlGeneratorInterface $urls, array $query): Response
     {
         $params = [];
         foreach (self::AJAX_KEYS as $key) {
@@ -113,12 +102,6 @@ final readonly class LegacyGraphTemplateItemsController
             }
         }
 
-        return new RedirectResponse($urls->generate('graph_template_item_data_sources', $params), 302, self::HEADERS);
-    }
-
-    /** @param array<string, string> $extra */
-    private function text(string $message, int $status, TranslatorInterface $translator, array $extra = []): Response
-    {
-        return new Response($translator->trans($message, [], self::DOMAIN), $status, self::HEADERS + $extra);
+        return $page->redirect($urls->generate('graph_template_item_data_sources', $params), 302);
     }
 }

@@ -9,4 +9,4 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Domain;
 
-final class AggregateTemplateNotFound extends \RuntimeException {}
+final class AggregateTemplateNotFound extends \RuntimeException implements EditTargetMissing {}

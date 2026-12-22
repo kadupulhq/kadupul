@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Graphing\Domain;
 
 /** A graph template edit or selection the page must refuse, with the field it concerns when there is one. */
-final class GraphTemplateRejected extends \InvalidArgumentException
+final class GraphTemplateRejected extends \InvalidArgumentException implements EditRefusal
 {
     /** @param array<string, string> $parameters translation parameters for the message */
     public function __construct(string $message, public readonly array $parameters = [], public readonly ?string $field = null)

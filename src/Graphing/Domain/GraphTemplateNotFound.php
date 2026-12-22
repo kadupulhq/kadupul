@@ -10,4 +10,4 @@ declare(strict_types=1);
 namespace Kadupul\Graphing\Domain;
 
 /** The graph template to change does not exist. */
-final class GraphTemplateNotFound extends \RuntimeException {}
+final class GraphTemplateNotFound extends \RuntimeException implements EditTargetMissing {}

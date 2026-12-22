@@ -9,4 +9,4 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Domain;
 
-final class DataTemplateNotFound extends \RuntimeException {}
+final class DataTemplateNotFound extends \RuntimeException implements EditTargetMissing {}

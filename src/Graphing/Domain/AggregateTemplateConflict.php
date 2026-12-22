@@ -9,4 +9,4 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Domain;
 
-final class AggregateTemplateConflict extends \RuntimeException {}
+final class AggregateTemplateConflict extends \RuntimeException implements EditConflicted {}

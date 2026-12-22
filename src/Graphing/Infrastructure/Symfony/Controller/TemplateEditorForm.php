@@ -35,6 +35,17 @@ final class TemplateEditorForm
     }
 
     /**
+     * The form control of that name, or the form itself.
+     *
+     * @param FormInterface<*> $form
+     * @return FormInterface<*>
+     */
+    public static function named(FormInterface $form, ?string $field): FormInterface
+    {
+        return $field !== null && $form->has($field) ? $form->get($field) : $form;
+    }
+
+    /**
      * Whether the request carries a field the form did not offer, at any depth.
      *
      * @param FormInterface<*> $form

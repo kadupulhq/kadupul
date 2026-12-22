@@ -10,4 +10,4 @@ declare(strict_types=1);
 namespace Kadupul\Graphing\Domain;
 
 /** The graph template changed since the form or the confirmation that carried the revision was built. */
-final class GraphTemplateConflict extends \RuntimeException {}
+final class GraphTemplateConflict extends \RuntimeException implements EditConflicted {}
