@@ -81,7 +81,9 @@ final class GraphEditorWorkerAccessTest extends TestCase
         INSERT INTO graph_template_input VALUES (3, 4, 'text_format'), (6, 4, 'color_id');
         CREATE TABLE graph_template_input_defs (graph_template_input_id INTEGER, graph_template_item_id INTEGER);
         INSERT INTO graph_template_input_defs VALUES (3, 40), (6, 40);
-        CREATE TABLE graph_templates_item (id INTEGER PRIMARY KEY, local_graph_id INTEGER, local_graph_template_item_id INTEGER, graph_template_id INTEGER, sequence INTEGER, text_format TEXT, color_id INTEGER, task_item_id INTEGER DEFAULT 0);
+        CREATE TABLE graph_templates_item (id INTEGER PRIMARY KEY, local_graph_id INTEGER, local_graph_template_item_id INTEGER, graph_template_id INTEGER, sequence INTEGER, text_format TEXT, color_id INTEGER, task_item_id INTEGER DEFAULT 0,
+            graph_type_id INTEGER DEFAULT 4, consolidation_function_id INTEGER DEFAULT 1, value TEXT DEFAULT '', hard_return TEXT DEFAULT '');
+        CREATE TABLE colors (id INTEGER PRIMARY KEY, hex TEXT);
         INSERT INTO graph_templates_item (id, local_graph_id, local_graph_template_item_id, graph_template_id, sequence, text_format, color_id)
         VALUES (111, 11, 40, 4, 1, 'Before', 1), (112, 12, 40, 4, 1, 'Before', 1), (113, 13, 40, 4, 1, 'Before', 1), (114, 14, 40, 4, 1, 'Before', 1);
         CREATE TABLE listeners (listener TEXT, code TEXT, graphs TEXT);
