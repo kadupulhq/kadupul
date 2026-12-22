@@ -19,8 +19,11 @@ interface GraphEditorGateway
      */
     public function list(int $actorId, array $filters): array;
 
-    /** @return array<string, mixed> */
-    public function find(int $actorId, int $id, int $hostId = 0, bool $untemplated = false, bool $locked = false, bool $debug = false): array;
+    /**
+     * @param ?bool $locked whether the user locked or unlocked the graph; null leaves it to the installation's setting
+     * @return array<string, mixed>
+     */
+    public function find(int $actorId, int $id, int $hostId = 0, bool $untemplated = false, ?bool $locked = null, bool $debug = false): array;
 
     /** @return array{id: int, changed: bool, untemplated_step: bool, host_id: int} */
     public function save(int $actorId, int $id, GraphEdit $edit, string $revision): array;

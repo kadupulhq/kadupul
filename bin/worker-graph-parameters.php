@@ -7,11 +7,12 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// Reads that the template and aggregate editor workers share: the field list of
-// the legacy graph configuration definitions ($struct_graph) with the range of
-// each integer column it is stored in, and the graph template items an
-// aggregate is built from. Plain PHP with no autoloader. The name is not
-// legacy-*.php, so the worker runner refuses to start it as a worker.
+// Reads that the graph, template and aggregate editor workers share: the field
+// list of the legacy graph configuration definitions ($struct_graph) with the
+// range of each integer column it is stored in, the graph template items an
+// aggregate is built from, and what RRDtool says to a graph. Plain PHP with no
+// autoloader. The name is not legacy-*.php, so the worker runner refuses to
+// start it as a worker.
 
 namespace Kadupul\LegacyWorker;
 
@@ -41,6 +42,26 @@ function choices(array $labels): array
 }
 
 /**
+ * RRDtool's command for a graph and what RRDtool says to it, as plain text. The library prints both, the command as
+ * markup, and returns only "OK" and the reasons it does not start RRDtool for.
+ *
+ * @param array<string, int|string> $window the time span of the graph
+ * @return array{string, string}
+ */
+function rrdtool_debug(int $graphId, array $window, int $actor): array
+{
+    $answer = static function (array $mode) use ($graphId, $window, $actor): string {
+        $none = [];
+        ob_start();
+        $returned = @rrdtool_function_graph($graphId, 1, ['output_flag' => RRDTOOL_OUTPUT_STDERR] + $mode + $window, '', $none, $actor);
+
+        return ob_get_clean() . (is_string($returned) ? $returned : '');
+    };
+
+    return [plain_text(str_replace('</pre>', "\n", $answer(['print_source' => 1]))), trim($answer(['get_error' => true]))];
+}
+
+/**
  * The lowest and highest whole number each integer column of a table holds, from the installed
  * schema, so a value is refused before the database truncates it or rejects it.
  *
@@ -60,10 +81,18 @@ function integer_ranges(\PDO $db, string $table): array
     return $ranges;
 }
 
+/** @return list<array{value: string, label: string}> the colors a graph item can name */
+function color_choices(\PDO $db): array
+{
+    $colors = $db->query("SELECT id, IF(name <> '', CONCAT(name, ' (#', hex, ')'), CONCAT('#', hex)) AS name FROM colors ORDER BY name, hex");
+
+    return array_map(static fn(array $row): array => ['value' => (string) $row['id'], 'label' => (string) $row['name']], $colors->fetchAll(\PDO::FETCH_ASSOC));
+}
+
 /**
- * The graph configuration fields an editor offers, as $struct_graph defines them.
+ * The fields an editor offers, as the legacy definitions ($struct_graph or $struct_graph_item) describe them.
  *
- * @param array<string, array<string, mixed>> $struct the legacy $struct_graph
+ * @param array<string, array<string, mixed>> $struct the legacy definitions
  * @param string $table the table that stores the fields; it gives each text field's integer range
  * @param list<string> $skip fields the editor does not offer
  * @return array<string, array<string, mixed>> keyed by field name, in the form's order
@@ -81,6 +110,9 @@ function graph_parameter_fields(\PDO $db, array $struct, string $table, array $s
             $options = choices($field['array']);
         } elseif ($field['method'] === 'drop_sql') {
             $options = array_map(static fn(array $row): array => ['value' => (string) $row['id'], 'label' => (string) $row['name']], $db->query($field['sql'])->fetchAll(\PDO::FETCH_ASSOC));
+        } elseif ($field['method'] === 'drop_color') {
+            $options = color_choices($db);
+            $field['none_value'] = __('None');
         } elseif ($field['method'] === 'radio') {
             $options = choices(array_column($field['items'], 'radio_caption', 'radio_value'));
         }

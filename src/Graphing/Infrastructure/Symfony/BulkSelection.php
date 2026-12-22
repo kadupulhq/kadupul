@@ -78,4 +78,10 @@ final class BulkSelection
 
         return $map;
     }
+
+    /** @return array<string, int> the whole numbers of a worker's named values */
+    public static function integers(mixed $raw): array
+    {
+        return array_filter(is_array($raw) ? $raw : [], static fn(mixed $value, int|string $name): bool => is_int($value) && is_string($name), ARRAY_FILTER_USE_BOTH);
+    }
 }

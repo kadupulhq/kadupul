@@ -39,6 +39,8 @@ final class GraphActionType extends AbstractType
         $devices = $options['devices'];
         /** @var array<int, string> $aggregateTemplates */
         $aggregateTemplates = $options['aggregate_templates'];
+        /** @var array<string, array<int, string>> $aggregate the offered values of each aggregate setting */
+        $aggregate = $options['aggregate'];
         /** @var array<int, string> $reports */
         $reports = $options['reports'];
         /** @var array<int, string> $timespans */
@@ -99,35 +101,19 @@ final class GraphActionType extends AbstractType
                 ])
                 ->add('aggregate_graph_type', ChoiceType::class, [
                     'label' => 'Graph Type',
-                    'choices' => [
-                        'Keep Graph Types' => 0,
-                        'Convert to AREA/STACK Graph' => 50,
-                        'Convert to LINE1 Graph' => 4,
-                        'Convert to LINE2 Graph' => 5,
-                        'Convert to LINE3 Graph' => 6,
-                        'Convert to LINE1/STACK Graph' => 51,
-                        'Convert to LINE2/STACK Graph' => 52,
-                        'Convert to LINE3/STACK Graph' => 53,
-                    ],
+                    'choices' => RecordChoices::labelled($aggregate['graph_type'] ?? []),
                     'choice_translation_domain' => false,
                     'placeholder' => false,
                 ])
                 ->add('aggregate_total', ChoiceType::class, [
                     'label' => 'Totaling',
-                    'choices' => [
-                        'No Totals' => 1,
-                        'Print All Legend Items' => 2,
-                        'Print Totaling Legend Items Only' => 3,
-                    ],
+                    'choices' => RecordChoices::labelled($aggregate['total'] ?? []),
                     'choice_translation_domain' => false,
                     'placeholder' => false,
                 ])
                 ->add('aggregate_total_type', ChoiceType::class, [
                     'label' => 'Total Type',
-                    'choices' => [
-                        'Total Similar Data Sources' => 1,
-                        'Total All Data Sources' => 2,
-                    ],
+                    'choices' => RecordChoices::labelled($aggregate['total_type'] ?? []),
                     'choice_translation_domain' => false,
                     'placeholder' => false,
                 ])
@@ -140,12 +126,7 @@ final class GraphActionType extends AbstractType
                 ])
                 ->add('aggregate_order_type', ChoiceType::class, [
                     'label' => 'Reorder Type',
-                    'choices' => [
-                        'No Reordering' => 1,
-                        'Data Source, Graph' => 10,
-                        'Graph, Data Source' => 20,
-                        'Base Graph Order' => 30,
-                    ],
+                    'choices' => RecordChoices::labelled($aggregate['order_type'] ?? []),
                     'choice_translation_domain' => false,
                     'placeholder' => false,
                 ]);
@@ -213,6 +194,7 @@ final class GraphActionType extends AbstractType
             'templates' => [],
             'devices' => [],
             'aggregate_templates' => [],
+            'aggregate' => [],
             'reports' => [],
             'timespans' => [],
             'alignments' => [],
@@ -221,7 +203,7 @@ final class GraphActionType extends AbstractType
         ]);
         $resolver->setRequired(['operation']);
         $resolver->setAllowedValues('operation', self::OPERATIONS);
-        foreach (['delete_modes', 'templates', 'devices', 'aggregate_templates', 'reports', 'timespans', 'alignments', 'trees', 'branches'] as $opt) {
+        foreach (['delete_modes', 'templates', 'devices', 'aggregate_templates', 'aggregate', 'reports', 'timespans', 'alignments', 'trees', 'branches'] as $opt) {
             $resolver->setAllowedTypes($opt, 'array');
         }
     }
