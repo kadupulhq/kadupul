@@ -11,6 +11,7 @@ use SebastianBergmann\CodeCoverage\CodeCoverage;
 use SebastianBergmann\CodeCoverage\Data\ProcessedCodeCoverageData;
 use SebastianBergmann\CodeCoverage\Driver\Selector;
 use SebastianBergmann\CodeCoverage\Filter;
+use SebastianBergmann\CodeCoverage\Serialization\Serializer;
 
 if (!in_array($argc, [3, 4], true) || !in_array($argv[3] ?? 'renamed', ['named', 'renamed'], true)) {
     throw new RuntimeException('Usage: coverage_source_map_fixture.php UNIT.php OUTPUT.php [named|renamed]');
@@ -19,10 +20,8 @@ if (!in_array($argc, [3, 4], true) || !in_array($argv[3] ?? 'renamed', ['named',
 $root = dirname(__DIR__, 3);
 require $root . '/tests/vendor/autoload.php';
 
-$coverage = require $argv[1];
-if (!$coverage instanceof CodeCoverage) {
-    throw new RuntimeException('Invalid unit coverage artifact');
-}
+require_once $root . '/tests/Symfony/SerializedCoverage.php';
+$coverage = \Kadupul\Tests\SerializedCoverage::load($argv[1]);
 
 $source = $root . '/lib/functions.php';
 $measured = $coverage->getData(true)->lineCoverage()[$source] ?? [];
@@ -44,16 +43,12 @@ $fixtureFilter = new Filter();
 $fixtureFilter->includeFile($source);
 $fixtureFilter->includeFile($copy);
 $fixtureData = new ProcessedCodeCoverageData();
+$fixtureData->setTestIds($coverage->getData(true)->testIds());
 $fixtureData->setLineCoverage([$source => $measured, $copy => $measured]);
 $fixtureCoverage = new CodeCoverage((new Selector())->forLineCoverage($fixtureFilter), $fixtureFilter);
 $fixtureCoverage->setData($fixtureData);
 $fixtureCoverage->setTests($coverage->getTests());
-$coverage = $fixtureCoverage;
-$serializedCoverage = base64_encode(serialize($coverage));
-$coverageArtifact = '<?php return unserialize(base64_decode(' . var_export($serializedCoverage, true) . '));';
-if (file_put_contents($argv[2], $coverageArtifact) === false) {
-    throw new RuntimeException('Unable to write unit coverage fixture');
-}
+(new Serializer())->serialize($argv[2], $fixtureCoverage);
 
 $manifest = $temporaryRoot . '/kadupul-coverage-source-map-' . bin2hex(random_bytes(8)) . '.json';
 $data = json_encode(array('copy' => $copy, 'source' => $source, 'sha256' => hash_file('sha256', $source)), JSON_THROW_ON_ERROR);

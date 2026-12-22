@@ -88,7 +88,7 @@ if (file_put_contents($directory . '/result.json', json_encode($result, JSON_THR
     throw new RuntimeException('Cannot preserve notification result');
 }
 if (isset($coverage)) {
-    // Keep the unit PHPUnit 12 coverage stack after the application autoloader runs.
+    // Keep the unit suite's coverage stack after the application autoloader runs.
     $testLoader->unregister();
     $testLoader->register(true);
     IncludeNotificationNativeEvidence::finish($coverage, $root, $directory, $snapshot);

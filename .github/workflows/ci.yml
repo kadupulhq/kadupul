@@ -544,7 +544,7 @@ jobs:
         if: hashFiles('composer.lock') != ''
         run: composer install --prefer-dist --no-progress --no-interaction
 
-      # Native composition tests execute both locked coverage libraries.
+      # Native composition tests execute the coverage library of both locked trees.
       - name: Install isolated test dependencies
         run: composer install --working-dir=tests --prefer-dist --no-progress --no-interaction
 

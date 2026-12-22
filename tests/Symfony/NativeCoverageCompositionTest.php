@@ -105,9 +105,15 @@ final class NativeCoverageCompositionTest extends TestCase
     public function testRealLockedLibrariesExportAndComposeTheirOriginalTestIdentities(): void
     {
         $parts = self::parts();
-        self::assertStringStartsWith('12.', $parts['legacy']['stack']['version']);
-        self::assertStringStartsWith('10.', $parts['application']['stack']['version']);
         $root = dirname(__DIR__, 2);
+        // The producers use separate installed trees, whichever versions those lock.
+        foreach (['legacy' => ['tests', 'tests/composer.lock'], 'application' => ['application', 'composer.lock']] as $part => [$stack, $lock]) {
+            self::assertSame($stack, $parts[$part]['stack']['stack']);
+            $packages = json_decode((string) file_get_contents($root . '/' . $lock), true, 512, JSON_THROW_ON_ERROR);
+            $locked = array_column([...$packages['packages'], ...$packages['packages-dev']], 'version', 'name')['phpunit/php-code-coverage'];
+            self::assertStringStartsWith('14.', $locked);
+            self::assertSame($locked . '.0', $parts[$part]['stack']['version']);
+        }
         $coverage = self::composeInTestsStack($parts);
         self::assertSame(['native composition tests', 'native composition application'], array_keys($coverage['tests']));
         self::assertSame($parts['legacy']['tests'] + $parts['application']['tests'], $coverage['tests']);
@@ -144,6 +150,12 @@ final class NativeCoverageCompositionTest extends TestCase
                 else $bad['application']['tools'][$tool] = str_repeat('0', 64);
                 $cases[$mutation . ' collector source ' . $tool] = $bad;
             }
+        }
+        foreach (['missing', 'negative', 'text'] as $mutation) {
+            $bad = $parts;
+            if ($mutation === 'missing') unset($bad['application']['tests']['native composition application']['time']);
+            else $bad['application']['tests']['native composition application']['time'] = $mutation === 'text' ? '0.1' : -1.0;
+            $cases[$mutation . ' test duration'] = $bad;
         }
         $bad = $parts;
         $bad['application']['lines'][$file][1] = ['unrecorded test'];
@@ -214,7 +226,7 @@ final class NativeCoverageCompositionTest extends TestCase
             self::assertNotEmpty($composedLines);
             self::assertNotContains(0, $composedLines, 'All physical application-only statements were executed.');
             $structuralMisses = array_filter(array_diff_key($originalUnion, $composedLines), static fn(int $count): bool => $count === 0);
-            self::assertNotEmpty($structuralMisses, 'Separate static expansion must reproduce the coverage10/12 structural-line discrepancy.');
+            self::assertNotEmpty($structuralMisses, 'Separate static expansion must reproduce the discrepancy between static analysis and the driver.');
             self::assertArrayNotHasKey('tests/Fixtures/native-coverage-composition-application.php', $parts['legacy']['lines'], 'The legacy producer must not invent execution of this file.');
             $original = file_get_contents($directory . '/coverage.xml');
             self::assertIsString($original);
@@ -301,7 +313,8 @@ final class NativeCoverageCompositionTest extends TestCase
             self::assertNotFalse(file_put_contents($input, json_encode($parts, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION)));
             $script = 'require $argv[1]."/tests/vendor/autoload.php"; require $argv[1]."/tests/Symfony/NativeCoverageComposition.php"; '
                 . '$c=\\Kadupul\\Tests\\NativeCoverageComposition::compose($argv[1],json_decode(file_get_contents($argv[2]),true,512,JSON_THROW_ON_ERROR)); '
-                . 'echo json_encode(["tests"=>$c->getTests(),"filter"=>$c->filter()->files(),"lines"=>$c->getData(true)->lineCoverage()],JSON_THROW_ON_ERROR|JSON_PRESERVE_ZERO_FRACTION);';
+                . '$d=$c->getData(true); $n=$d->testIds(); $l=array_map(static fn($f)=>array_map(static fn($h)=>$h===null?null:array_map(static fn($i)=>$n[$i],array_keys($h)),$f),$d->lineCoverage()); '
+                . 'echo json_encode(["tests"=>$c->getTests(),"filter"=>$c->filter()->files(),"lines"=>$l],JSON_THROW_ON_ERROR|JSON_PRESERVE_ZERO_FRACTION);';
             $process = new Process([PHP_BINARY, '-r', $script, $root, $input]);
             $process->run();
             if (!$success) return ['exit' => $process->getExitCode(), 'error' => $process->getErrorOutput() . $process->getOutput()];

@@ -654,8 +654,9 @@ jobs:
           rm -rf .sonar-coverage
 
       # Both producers retain their original Clover artifacts for diagnosis.
-      # Compose measured data before one locked library expands uncovered files;
-      # otherwise coverage10/12 static parsers disagree on structural lines.
+      # Compose measured data before one library expands uncovered files;
+      # otherwise one report's static analysis adds structural lines that the
+      # other report's driver never listed.
       - name: Set up native coverage compositor
         uses: ./.github/actions/setup-php # zizmor: ignore[self-repository]
         with:

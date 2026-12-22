@@ -199,11 +199,10 @@ final class NativeChildCoverageEvidence
             file_put_contents($report . '.json', $originalEvidence);
             $reject(['index.php'], 'source is missing or stale');
             $injected = unserialize($originalReport);
-            $injectedData = $injected->getData(true);
-            $lines = $injectedData->lineCoverage();
-            $lines[realpath($root . '/index.php')] = [1 => ['negative unregistered source probe']];
-            $injectedData->setLineCoverage($lines);
-            $injected->setData($injectedData);
+            $probe = new SebastianBergmann\CodeCoverage\Data\ProcessedCodeCoverageData();
+            $probe->setTestIds(['negative unregistered source probe']);
+            $probe->setLineCoverage([realpath($root . '/index.php') => [1 => [0 => 1]]]);
+            $injected->getData(true)->merge($probe);
             file_put_contents($report, serialize($injected));
             $changed = $evidence;
             $changed['report'] = hash_file('sha256', $report);
