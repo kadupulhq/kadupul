@@ -16,6 +16,7 @@ use Kadupul\Graphing\Domain\GraphEditorState;
 use Kadupul\Graphing\Infrastructure\Symfony\ConsolePage;
 use Kadupul\Graphing\Infrastructure\Symfony\Form\GraphEditType;
 use Kadupul\Graphing\Infrastructure\Symfony\ListQuery;
+use Kadupul\Graphing\Infrastructure\Symfony\RecordSave;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -132,20 +133,12 @@ final readonly class GraphController
             'action' => $urls->generate($id === 0 ? 'graph_create' : 'graph_edit', $actionParams),
             'csrf_token_id' => $id === 0 ? 'graph_create' : 'graph_edit',
         ]);
-        $status = $page->edit($request, $form, function () use ($page, $form, $gateway, $actor, $id, $state, $urls): Response|int {
-            $data = $form->getData();
-            $revision = is_string($data['revision'] ?? null) ? $data['revision'] : '';
-            if ($id > 0 && !ConsolePage::isRevision($revision)) {
-                $form->addError($page->error('Invalid Graph request.'));
-
-                return 422;
-            }
-            $saved = $gateway->save($actor->id, $id, $state->edit($data), $revision);
-
-            return $page->redirect($saved['untemplated_step']
-                ? $urls->generate('graph_create', array_filter(['host_id' => $saved['host_id'] > 0 ? $saved['host_id'] : null, 'untemplated' => '1'], static fn(mixed $v): bool => $v !== null))
-                : $urls->generate('graph_edit', ['id' => $saved['id'], 'saved' => $saved['changed'] ? '1' : 'unchanged']));
-        }, self::NOT_FOUND, self::STALE);
+        $save = new RecordSave($page, $urls, 'graph_create', 'graph_edit', 'Invalid Graph request.');
+        $status = $page->edit($request, $form, fn(): Response|int => $save->apply(
+            $form,
+            $id,
+            fn(array $data, string $revision): array => $gateway->save($actor->id, $id, $state->edit($data), $revision),
+        ), self::NOT_FOUND, self::STALE);
         if ($status instanceof Response) {
             return $status;
         }
