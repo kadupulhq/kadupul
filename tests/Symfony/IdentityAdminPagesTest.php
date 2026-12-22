@@ -18,7 +18,11 @@ use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Contract\LocalePreference;
 use Kadupul\IdentityAccess\Domain\SelectionPartlyChanged;
+use Kadupul\IdentityAccess\Domain\UserAdminConflict;
+use Kadupul\IdentityAccess\Domain\UserAdminNotFound;
 use Kadupul\IdentityAccess\Domain\UserAdminRejected;
+use Kadupul\IdentityAccess\Domain\UserGroupConflict;
+use Kadupul\IdentityAccess\Domain\UserGroupNotFound;
 use Kadupul\IdentityAccess\Domain\UserGroupRejected;
 use Kadupul\Kernel;
 use Kadupul\Navigation\Contract\Administration\ListFilters;
@@ -39,16 +43,23 @@ final class IdentityAdminPagesTest extends TestCase
     /** @var list<string> the gateway writes that a request reached */
     private array $writes = [];
     private ?\Throwable $refusal = null;
+    private ?\Throwable $readFailure = null;
+    private bool $permitted = true;
+    /** How often the session still names the administrator; one read admits the request, the next is the page's own. */
+    private int $actorReads = PHP_INT_MAX;
 
     protected function setUp(): void
     {
         $this->kernel = new Kernel('test', true);
         $this->kernel->boot();
         $container = $this->kernel->getContainer()->get('test.service_container');
-        $container->set(ConsoleAccess::class, new class implements AuthenticatedSession, ConsoleAccess {
-            public function consoleActor(): Actor
+        $container->set(ConsoleAccess::class, new class (fn(): ?Actor => $this->actorReads-- > 0 ? new Actor(1, 'admin') : null) implements AuthenticatedSession, ConsoleAccess {
+            /** @param \Closure(): ?Actor $actor */
+            public function __construct(private readonly \Closure $actor) {}
+
+            public function consoleActor(): ?Actor
             {
-                return new Actor(1, 'admin');
+                return ($this->actor)();
             }
 
             public function canManageDevices(Actor $actor): bool
@@ -57,7 +68,7 @@ final class IdentityAdminPagesTest extends TestCase
             }
         });
         $realms = $this->createStub(RealmAccessChecker::class);
-        $realms->method('hasRealm')->willReturn(true);
+        $realms->method('hasRealm')->willReturnCallback(fn(): bool => $this->permitted);
         $container->set(RealmAccessChecker::class, $realms);
 
         $shared = [
@@ -65,38 +76,42 @@ final class IdentityAdminPagesTest extends TestCase
             'permission_items' => [['id' => 12, 'name' => 'Core', 'detail' => '', 'associated' => false, 'effective' => 'Restricted', 'reason' => 'Device <img src=x onerror=alert(1)>']],
             'has_next_items' => false, 'policy_column' => '', 'policy_value' => 1, 'setting_sections' => [],
         ];
-        $selection = static fn(array $ids): array => array_map(static fn(int $id): array => ['id' => $id, 'name' => 'Name <' . $id . '>', 'revision' => self::REVISION], $ids);
+        $selection = function (array $ids): array {
+            $this->failRead();
+
+            return array_map(static fn(int $id): array => ['id' => $id, 'name' => 'Name <' . $id . '>', 'revision' => self::REVISION], $ids);
+        };
+        $record = function (int $id, string $tab) use ($shared): array {
+            $this->failRead();
+
+            return ['id' => $id, 'current_tab' => $tab] + $shared;
+        };
         $user = $this->createStub(UserAdminGateway::class);
-        $user->method('find')->willReturnCallback(static fn(int $actor, int $id, string $tab): array => ['id' => $id, 'current_tab' => $tab] + $shared + [
+        $user->method('find')->willReturnCallback(static fn(int $actor, int $id, string $tab): array => $record($id, $tab) + [
             'username' => 'operator', 'full_name' => '', 'email_address' => '', 'realm' => 0, 'locked' => false, 'has_password' => true, 'must_change_password' => false,
             'password_change' => true, 'show_tree' => true, 'show_list' => true, 'show_preview' => true, 'is_primary_admin' => false, 'is_template_account' => false, 'auth_realms' => [0 => 'Local'],
         ]);
         $user->method('select')->willReturnCallback(static fn(int $actor, string $operation, array $ids): array => ['items' => $selection($ids), 'realms' => [0 => 'Local'], 'template_users' => [4 => 'guest']]);
         $group = $this->createStub(UserGroupGateway::class);
-        $group->method('find')->willReturnCallback(static fn(int $actor, int $id, string $tab): array => ['id' => $id, 'current_tab' => $tab] + $shared + [
+        $group->method('find')->willReturnCallback(static fn(int $actor, int $id, string $tab): array => $record($id, $tab) + [
             'name' => 'Operators', 'description' => '', 'show_tree' => '1', 'show_list' => '1', 'show_preview' => '1',
         ]);
         $group->method('select')->willReturnCallback(static fn(int $actor, string $operation, array $ids): array => $selection($ids));
         foreach ([$user, $group] as $gateway) {
-            $gateway->method('saveGeneral')->willReturnCallback(function (): int {
-                $this->writes[] = 'saveGeneral';
-
-                return 7;
-            });
             $gateway->method('submitPluginForm')->willReturnCallback(function (int $actor, int $id, array $query, array $post): void {
                 $this->writes[] = [$actor, $id, $query, $post];
                 if ($this->refusal !== null) {
                     throw $this->refusal;
                 }
             });
-            foreach (['saveRealms', 'saveSettings', 'updatePolicy', 'changePermissions', 'apply'] as $write) {
-                $gateway->method($write)->willReturnCallback(function () use ($write): ?array {
+            foreach (['saveGeneral' => 7, 'saveRealms' => null, 'saveSettings' => null, 'updatePolicy' => null, 'changePermissions' => null, 'apply' => []] as $write => $result) {
+                $gateway->method($write)->willReturnCallback(function () use ($write, $result): array|int|null {
                     $this->writes[] = $write;
                     if ($this->refusal !== null) {
                         throw $this->refusal;
                     }
 
-                    return $write === 'apply' ? [] : null;
+                    return $result;
                 });
             }
         }
@@ -164,6 +179,176 @@ final class IdentityAdminPagesTest extends TestCase
 
         self::assertSame(303, $this->request('POST', $target, ['_token' => $token] + $fields)->getStatusCode());
         self::assertSame([$write], $this->writes);
+    }
+
+    /** @param array<string, mixed> $fields */
+    #[DataProvider('changes')]
+    public function testAChangeNeedsAnAdministratorUntilItIsMade(string $form, string $target, array $fields): void
+    {
+        $fields['_token'] = $this->token($form, $target);
+        $this->permitted = false;
+        self::assertSame(403, $this->request('POST', $target, $fields)->getStatusCode(), 'realm revoked');
+        $this->permitted = true;
+        // The session ends before the request, or after it was admitted.
+        foreach ([0 => 'Authentication required.', 1 => 'Access denied.'] as $this->actorReads => $message) {
+            $answer = $this->request('POST', $target, $fields);
+            self::assertSame([401, $message], [$answer->getStatusCode(), $answer->getContent()]);
+        }
+        self::assertSame([], $this->writes);
+    }
+
+    /** @param array<string, mixed> $fields */
+    #[DataProvider('changes')]
+    public function testARefusedChangeGivesItsReasonAndNoDetailOfAFailure(string $form, string $target, array $fields, int $refused, string $write): void
+    {
+        $user = str_starts_with($target, '/administration/users');
+        $name = $user ? 'User' : 'User Group';
+        $bulk = $write === 'apply';
+        $fields['_token'] = $this->token($form, $target);
+        foreach ([
+            [422, $user ? new UserAdminRejected('Use at most %max%.', null, ['%max%' => 9]) : new UserGroupRejected('Use at most %max%.', null, ['%max%' => 9]), 'Use at most 9.'],
+            [409, $user ? new UserAdminConflict('private detail') : new UserGroupConflict('private detail'), ($bulk ? 'One or more selected ' . $name . 's' : 'The ' . $name) . ' changed since you opened this page. Reload before retrying.'],
+            [404, $user ? new UserAdminNotFound('private detail') : new UserGroupNotFound('private detail'), $bulk ? 'One or more selected ' . $name . 's no longer exist.' : $name . ' not found.'],
+            [502, new \RuntimeException('private detail'), ($bulk ? 'Action' : 'Save') . ' outcome is uncertain. Reload before retrying.'],
+        ] as [$status, $this->refusal, $message]) {
+            $answer = $this->request('POST', $target, $fields);
+            self::assertSame($status, $answer->getStatusCode());
+            self::assertNull($answer->headers->get('Location'));
+            self::assertStringContainsString($message, (string) $answer->getContent());
+            self::assertStringNotContainsString('private detail', (string) $answer->getContent());
+        }
+        // One attempt for each: a refused change is not tried again.
+        self::assertSame(array_fill(0, 4, $write), $this->writes);
+    }
+
+    /** The administrator's own account can neither be disabled nor lose User Management: the page says so and keeps the form. */
+    public function testTheAdministratorsOwnAccountIsKept(): void
+    {
+        $editor = '/administration/users/1/edit';
+        $fields = ['_token' => $this->token($editor, $editor), 'revision' => self::REVISION, 'username' => 'renamed <admin>', 'realm' => '0'];
+        $this->refusal = new UserAdminRejected('You are not allowed to disable the current login account.', 'enabled');
+        $answer = $this->request('POST', $editor, $fields);
+        self::assertSame(422, $answer->getStatusCode());
+        self::assertStringContainsString('You are not allowed to disable the current login account.', (string) $answer->getContent());
+        self::assertStringContainsString('value="renamed &lt;admin&gt;"', (string) $answer->getContent());
+
+        $permissions = '/administration/users/1/permissions';
+        $this->refusal = new UserAdminRejected('You cannot remove User Management permission from your own active account.');
+        $answer = $this->request('POST', $permissions, ['_token' => $this->token($editor . '?tab=realms', $permissions), 'revision' => self::REVISION, 'tab' => 'realms', 'section' => 'realms', 'realms' => ['8']]);
+        self::assertSame([422, $this->refusal->getMessage()], [$answer->getStatusCode(), $answer->getContent()]);
+    }
+
+    /** @return iterable<string, array{string, string, array<string, mixed>, int, string}> method, address, fields, status, message; %s is the name of the record */
+    public static function malformedRequests(): iterable
+    {
+        foreach (['users' => ['User', 16_777_216, 'username'], 'user-groups' => ['User Group', 2_147_483_648, 'name']] as $page => [$name, $tooLarge, $field]) {
+            $base = '/administration/' . $page;
+            $revision = ['revision' => self::REVISION];
+            foreach (['/edit' => 'GET', '/permissions' => 'POST'] as $address => $method) {
+                yield $page . ' id out of range' . $address => [$method, $base . '/' . $tooLarge . $address, [], 404, $name . ' not found.'];
+            }
+            foreach (['saved[]=1', 'filter[]=x', 'filter=%00', 'filter=%FF', 'filter=' . str_repeat('a', 256), 'associated=yes', 'page=0', 'page[]=1', 'page=1000000'] as $query) {
+                yield $page . ' ' . substr($query, 0, 20) => ['GET', $base . '/7/edit?' . $query, [], 400, 'Invalid ' . $name . ' filter.'];
+            }
+            foreach (['tab=other', 'tab[]=general'] as $query) {
+                yield $page . ' ' . $query => ['GET', $base . '/7/edit?' . $query, [], 400, 'Invalid ' . $name . ' editor tab.'];
+            }
+            yield $page . ' array field' => ['POST', $base . '/7/edit', [$field => ['x']] + $revision, 400, 'Invalid ' . $name . ' submission.'];
+            foreach (['missing' => [], 'short' => ['revision' => 'abc'], 'array' => ['revision' => [self::REVISION]]] as $case => $fields) {
+                yield $page . ' editor revision ' . $case => ['POST', $base . '/7/edit', $fields + [$field => 'operator'], 400, 'Invalid ' . $name . ($case === 'array' ? ' submission.' : ' revision.')];
+                yield $page . ' permission revision ' . $case => ['POST', $base . '/7/permissions', $fields + ['section' => 'realms', 'tab' => 'realms'], 400, 'Invalid ' . $name . ' revision.'];
+            }
+            foreach ([
+                'section type' => [['section' => ['realms']], 'Invalid ' . $name . ' permission request.'],
+                'tab' => [['section' => 'realms', 'tab' => 'other'], 'Invalid ' . $name . ' permission request.'],
+                'tab type' => [['section' => 'realms', 'tab' => ['realms']], 'Invalid ' . $name . ' permission request.'],
+                'section' => [['section' => 'other'], 'Unsupported ' . $name . ' permission section.'],
+                'realms type' => [['section' => 'realms', 'realms' => '8'], 'Invalid realm selection.'],
+                'realm' => [['section' => 'realms', 'realms' => ['8', '8 OR 1']], 'Invalid realm selection.'],
+                'realm type' => [['section' => 'realms', 'realms' => [['8']]], 'Invalid realm selection.'],
+                'realm out of range' => [['section' => 'realms', 'realms' => ['12345678']], 'Invalid realm selection.'],
+                'settings type' => [['section' => 'settings', 'settings' => 'x'], 'Invalid ' . $name . ' settings submission.'],
+                'setting without a name' => [['section' => 'settings', 'settings' => ['x']], 'Invalid ' . $name . ' settings submission.'],
+                'setting name' => [['section' => 'settings', 'settings' => ['a-b' => 'x']], 'Invalid ' . $name . ' settings submission.'],
+                'setting value' => [['section' => 'settings', 'settings' => ['a' => ['x']]], 'Invalid ' . $name . ' settings submission.'],
+                'policy column' => [['section' => 'policy', 'policy_column' => ['policy_graphs'], 'policy_value' => '1'], 'Select a valid default policy.'],
+                'policy value' => [['section' => 'policy', 'policy_column' => 'policy_graphs', 'policy_value' => '3'], 'Select a valid default policy.'],
+                'policy value type' => [['section' => 'policy', 'policy_column' => 'policy_graphs', 'policy_value' => ['1']], 'Select a valid default policy.'],
+                'permission kind' => [['section' => 'items', 'perm_kind' => ['graphs'], 'operation' => 'add', 'item_ids' => ['1']], 'Invalid permission change request.'],
+                'permission operation' => [['section' => 'items', 'perm_kind' => 'graphs', 'operation' => ['add'], 'item_ids' => ['1']], 'Invalid permission change request.'],
+                'permission items' => [['section' => 'items', 'perm_kind' => 'graphs', 'operation' => 'add', 'item_ids' => '1'], 'Invalid permission change request.'],
+                'permission item' => [['section' => 'items', 'perm_kind' => 'graphs', 'operation' => 'add', 'item_ids' => ['1', '01']], 'Invalid permission item selection.'],
+            ] as $case => [$fields, $message]) {
+                yield $page . ' ' . $case => ['POST', $base . '/7/permissions', $fields + ['tab' => 'realms'] + $revision, 400, $message];
+            }
+            $selected = ['ids' => ['7'], 'revisions' => ['7' => self::REVISION]];
+            yield $page . ' no selection' => ['GET', $base . '/actions/delete', [], 400, 'Select at least one ' . $name . '.'];
+            yield $page . ' malformed selection' => ['POST', $base . '/actions/delete', ['ids' => ['7', '7 OR 1']] + $selected, 400, 'Select at least one ' . $name . '.'];
+            yield $page . ' selection out of range' => ['POST', $base . '/actions/delete', ['ids' => [(string) $tooLarge]] + $selected, 400, 'Select at least one ' . $name . '.'];
+            yield $page . ' large selection' => ['POST', $base . '/actions/delete', ['ids' => array_map('strval', range(1, 101))], 400, 'Select up to 100 rows at a time.'];
+            foreach (['missing' => null, 'other record' => ['8' => self::REVISION], 'malformed' => ['7' => 'x']] as $case => $revisions) {
+                yield $page . ' selection revisions ' . $case => ['POST', $base . '/actions/delete', ['revisions' => $revisions] + $selected, 400, 'Invalid ' . $name . ' revision map.'];
+            }
+            yield $page . ' action field' => ['POST', $base . '/actions/copy', [$page === 'users' ? 'new_username' : 'group_prefix' => ['x']] + $selected, 400, 'Invalid ' . $name . ' action request.'];
+        }
+        yield 'copy of two users' => ['POST', '/administration/users/actions/copy', ['ids' => ['7', '8']], 400, 'Select a single User to copy.'];
+    }
+
+    /**
+     * Even with the token of its form, a malformed request reaches no write.
+     *
+     * @param array<string, mixed> $fields
+     */
+    #[DataProvider('malformedRequests')]
+    public function testAMalformedRequestIsRefusedBeforeAnyWrite(string $method, string $uri, array $fields, int $status, string $message): void
+    {
+        if ($method === 'POST') {
+            [, , $page, $record] = explode('/', $uri);
+            $base = '/administration/' . $page;
+            $form = $record === 'actions' ? $uri . '?ids[]=7' : $base . '/7/edit' . (str_ends_with($uri, '/permissions') ? '?tab=realms' : '');
+            $fields['_token'] = $this->token($form, $record === 'actions' ? $uri : (string) preg_replace('~/[0-9]+/~', '/7/', $uri));
+        }
+        $answer = $this->request($method, $uri, $fields);
+        self::assertSame([$status, $message], [$answer->getStatusCode(), $answer->getContent()]);
+        self::assertStringContainsString('no-store', (string) $answer->headers->get('Cache-Control'));
+        self::assertSame([], $this->writes);
+    }
+
+    /** A record that cannot be read is neither shown nor changed. */
+    public function testAFailedReadEndsTheRequest(): void
+    {
+        foreach (['users' => 'User', 'user-groups' => 'User Group'] as $page => $name) {
+            $editor = '/administration/' . $page . '/7/edit';
+            $action = '/administration/' . $page . '/actions/delete';
+            $fields = [
+                $editor => ['_token' => $this->token($editor, $editor), 'revision' => self::REVISION, 'username' => 'operator', 'name' => 'Operators'],
+                $action . '?ids[]=7' => ['_token' => $this->token($action . '?ids[]=7', $action), 'ids' => ['7'], 'revisions' => ['7' => self::REVISION]],
+            ];
+            $rejected = $page === 'users' ? new UserAdminRejected('Invalid selection of %max%.', null, ['%max%' => 9]) : new UserGroupRejected('Invalid selection of %max%.', null, ['%max%' => 9]);
+            foreach (['GET', 'POST'] as $method) {
+                foreach ([
+                    [new \RuntimeException('private detail'), 503, '30', ['Unable to load the ' . $name . '. Reload before retrying.', 'Unable to load ' . $name . 's. Reload before retrying.']],
+                    [$page === 'users' ? new UserAdminNotFound('private detail') : new UserGroupNotFound('private detail'), 404, null, [$name . ' not found.', 'One or more selected ' . $name . 's no longer exist.']],
+                ] as [$this->readFailure, $status, $retry, $messages]) {
+                    foreach (array_keys($fields) as $index => $uri) {
+                        $answer = $this->request($method, $uri, $method === 'POST' ? $fields[$uri] : []);
+                        self::assertSame([$status, $retry, $messages[$index]], [$answer->getStatusCode(), $answer->headers->get('Retry-After'), $answer->getContent()]);
+                    }
+                }
+                $this->readFailure = $rejected;
+                $answer = $this->request($method, $action . '?ids[]=7', $method === 'POST' ? $fields[$action . '?ids[]=7'] : []);
+                self::assertSame([400, 'Invalid selection of 9.'], [$answer->getStatusCode(), $answer->getContent()]);
+            }
+            $this->readFailure = null;
+        }
+        self::assertSame([], $this->writes);
+    }
+
+    private function failRead(): void
+    {
+        if ($this->readFailure !== null) {
+            throw $this->readFailure;
+        }
     }
 
     /** The operator learns which records a stopped action had changed, and cannot send the old selection again. */
