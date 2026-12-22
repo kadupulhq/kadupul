@@ -27,7 +27,7 @@ final class ApplicationWorker
     public const array MARKERS = ['native-application-worker-completed'];
     /** Measured besides the worker: what the migrated pages reach through their workers alone. */
     public const array LIBRARIES = [
-        'bin/worker-graph-access.php', 'bin/worker-graph-parameters.php', 'bin/worker-identity.php', 'bin/worker-io.php',
+        'bin/automation-rule-preview.php', 'bin/worker-graph-access.php', 'bin/worker-graph-parameters.php', 'bin/worker-identity.php', 'bin/worker-io.php',
         'bin/worker-main-database.php', 'lib/aggregate.php', 'lib/api_data_source.php', 'lib/api_tree.php', 'lib/auth_profile.php',
         'lib/automation_rule_preview.php', 'lib/graph_item_editor.php', 'lib/graphs.php', 'lib/html_graph.php',
         'lib/user_domains.php', 'lib/user_group_admin.php',
