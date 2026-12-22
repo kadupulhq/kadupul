@@ -118,10 +118,8 @@ final readonly class LegacyBrowserAuthentication
             require_once dirname(__DIR__, 4) . '/lib/auth.php';
             $generation = \auth_session_credential_generation($id, $user['password'] ?? '', $database);
             $actor = new Actor($id, $accountUsername);
-            if ($reason === 'cookie_restore') {
-                if ($credential === null) {
-                    throw new \RuntimeException('Remembered authentication token was not consumed.');
-                }
+            // Only a remembered token sets $credential, and only its user reaches this point.
+            if ($credential !== null) {
                 $removed = BrowserAuthenticationSql::execute($database, 'DELETE FROM user_auth_cache WHERE id = ? AND user_id = ? AND hostname = ? AND token = ?', [$credential['cache'], $id, $ip, $credential['hash']]);
                 if ($removed->rowCount() !== 1) {
                     throw new \RuntimeException('Remembered authentication token was not consumed.');

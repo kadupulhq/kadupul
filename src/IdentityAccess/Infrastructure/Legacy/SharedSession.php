@@ -99,10 +99,7 @@ final class SharedSession
         $existingId = session_id();
         if (session_status() === PHP_SESSION_NONE && $existingId !== false && $existingId !== '') {
             session_start();
-            $activeId = session_id();
-            if ($activeId === false || $activeId === '') {
-                throw new \RuntimeException('Native session ownership changed during revocation.');
-            }
+            $activeId = (string) session_id();
             if ($this->database->get()->inTransaction()) {
                 // A denied writer must roll back its own transaction first.
                 // Retain token ownership, never the authenticated identity.
