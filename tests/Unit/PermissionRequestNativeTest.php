@@ -67,6 +67,7 @@ final class PermissionRequestNativeTest extends TestCase
             $request = array_fill_keys(array_keys($defaults), 'undefined');
         }
         $state = $this->render(array('group' => $group, 'kind' => $kind, 'request' => $request, 'session' => $session));
+        self::assertNull($state['error']);
         foreach ($expected as $name => $value) {
             self::assertSame($value, $state['request'][$name], $name);
             self::assertSame($value, $state['session'][$name === 'rows' ? 'sess_default_rows' : $prefix . '_' . $name], $name . ' session');
@@ -127,7 +128,7 @@ final class PermissionRequestNativeTest extends TestCase
     {
         $session = array('sess_default_rows' => 13, 'sentinel' => 'keep');
         $request = array('filter' => 'unchanged');
-        $state = $this->render(array('group' => $group, 'kind' => $kind, 'request' => $request, 'session' => $session, 'reject' => true));
+        $state = $this->render(array('group' => $group, 'kind' => $kind, 'request' => $request, 'session' => $session));
         self::assertSame(InvalidArgumentException::class, $state['error']);
         self::assertSame(array('action' => 'fixture') + $request, $state['request']);
         self::assertSame($session, $state['session']);
@@ -161,9 +162,9 @@ final class PermissionRequestNativeTest extends TestCase
                 $reports = glob($directory . '/*.coverage');
                 self::assertCount(1, $reports);
                 require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
-                $childCoverage = NativeChildCoverageEvidence::load($reports[0], $root, 'tests/Fixtures/permission-request-native.php', json_encode($scenario, JSON_THROW_ON_ERROR), array('lib/user_admin.php', 'lib/user_group_admin.php', 'lib/html.php', 'lib/html_utility.php', 'lib/functions.php', 'lib/variables.php', 'src/Platform/Infrastructure/Legacy/HostDataSubstitution.php', 'include/global_constants.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionRequests.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php'), array('request-validation-returned', 'request-session-observed'), array('src/IdentityAccess/Infrastructure/Legacy/PermissionRequests.php'));
+                $childCoverage = NativeChildCoverageEvidence::load($reports[0], $root, 'tests/Fixtures/permission-request-native.php', json_encode($scenario, JSON_THROW_ON_ERROR), array('lib/html.php', 'lib/html_utility.php', 'lib/functions.php', 'lib/variables.php', 'src/Platform/Infrastructure/Legacy/HostDataSubstitution.php', 'include/global_constants.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionRequests.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php'), array('request-validation-returned', 'request-session-observed'), array('src/IdentityAccess/Infrastructure/Legacy/PermissionRequests.php'));
                 if (!self::$coverageEvidenceChecked) {
-                    self::assertSame(32, NativeChildCoverageEvidence::verifyRejections($reports[0], $root, 'tests/Fixtures/permission-request-native.php', json_encode($scenario, JSON_THROW_ON_ERROR), array('lib/user_admin.php', 'lib/user_group_admin.php', 'lib/html.php', 'lib/html_utility.php', 'lib/functions.php', 'lib/variables.php', 'src/Platform/Infrastructure/Legacy/HostDataSubstitution.php', 'include/global_constants.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionRequests.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php'), array('request-validation-returned', 'request-session-observed'), array('src/IdentityAccess/Infrastructure/Legacy/PermissionRequests.php'), 'lib/rrd.php'));
+                    self::assertSame(30, NativeChildCoverageEvidence::verifyRejections($reports[0], $root, 'tests/Fixtures/permission-request-native.php', json_encode($scenario, JSON_THROW_ON_ERROR), array('lib/html.php', 'lib/html_utility.php', 'lib/functions.php', 'lib/variables.php', 'src/Platform/Infrastructure/Legacy/HostDataSubstitution.php', 'include/global_constants.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionRequests.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php'), array('request-validation-returned', 'request-session-observed'), array('src/IdentityAccess/Infrastructure/Legacy/PermissionRequests.php'), 'lib/rrd.php'));
                     self::$coverageEvidenceChecked = true;
                 }
                 $coverage->merge($childCoverage);
