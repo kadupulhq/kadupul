@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+require_once __DIR__ . '/ApplicationWorker.php';
+
 use Kadupul\DataInput\Domain\DataQuerySettings;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
@@ -250,14 +252,10 @@ final class DataQueryWorkerNativeTest extends TestCase
     private function worker(int $actor, string $action, int $id, array $payload): array
     {
         $nonce = bin2hex(random_bytes(16));
-        $process = new Process(
-            [PHP_BINARY, '-d', 'auto_prepend_file=', '-d', 'log_errors=1', self::$candidate . '/bin/legacy-data-query.php'],
-            self::$candidate,
-            ['KADUPUL_DATA_QUERY_TEST_SCHEMA' => $this->schema],
+        $process = (new ApplicationWorker(self::$candidate, 'bin/legacy-data-query.php'))->run(
             json_encode(['actor' => $actor, 'action' => $action, 'id' => $id, 'nonce' => $nonce, 'payload' => $payload], JSON_THROW_ON_ERROR),
-            120
+            ['KADUPUL_DATA_QUERY_TEST_SCHEMA' => $this->schema]
         );
-        $process->run();
         self::assertSame('', $process->getErrorOutput());
         self::assertSame(1, preg_match('/^KADUPUL_DATA_QUERY_RESULT=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match), $process->getOutput());
         $answer = json_decode($match[1], true, 32, JSON_THROW_ON_ERROR);

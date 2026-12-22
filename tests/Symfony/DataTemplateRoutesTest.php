@@ -37,6 +37,18 @@ final class DataTemplateRoutesTest extends TestCase
     private bool $inUse = false;
     private bool $conflict = false;
     private int $usageCount = 0;
+    /** Thrown by the editor's own permission check, after the route's realm check has passed. */
+    private ?\Throwable $accessFailure = null;
+    /** Thrown by the next gateway write. */
+    private ?\Throwable $failure = null;
+    /** @var array<int|string, string> */
+    private array $profiles = ['1' => '5 Minute Collection', '2' => '1 Minute Collection'];
+    /** @var array<int|string, string> */
+    private array $inputs = ['2' => 'Get SNMP Data'];
+    private bool $templateRemoved = false;
+    private bool $secretField = true;
+    /** @var list<mixed> the last argument of a bulk write */
+    private array $written = [];
     /** @var list<array{int, DataTemplateEdit, ?string}> */
     private array $saves = [];
     /** @var list<string> */
@@ -71,6 +83,7 @@ final class DataTemplateRoutesTest extends TestCase
 
         $access = $this->createMock(DataTemplateAccess::class);
         $access->method('authorize')->willReturnCallback(fn(): Actor => match (true) {
+            $this->accessFailure !== null => throw $this->accessFailure,
             $this->actor === null => throw new DataTemplateAccessDenied(true),
             $this->denied => throw new DataTemplateAccessDenied(false),
             default => $this->actor,
@@ -87,7 +100,7 @@ final class DataTemplateRoutesTest extends TestCase
             }
 
             return [
-                'template' => $id === 0 ? null : ['id' => $id, 'name' => 'Interface - Traffic <in>'],
+                'template' => $id === 0 || $this->templateRemoved ? null : ['id' => $id, 'name' => 'Interface - Traffic <in>'],
                 'data_template_data_id' => $id === 0 ? 0 : 30,
                 'data_template_rrd_id' => $id === 0 ? 0 : ($viewRrd > 0 ? $viewRrd : 70),
                 'view_rrd' => $id === 0 ? 0 : ($viewRrd > 0 ? $viewRrd : 70),
@@ -127,7 +140,7 @@ final class DataTemplateRoutesTest extends TestCase
                         'data_name' => 'snmp_password',
                         'name' => 'SNMP Password',
                         'help' => 'SNMP v3 password',
-                        'secret' => true,
+                        'secret' => $this->secretField,
                         'has_stored_secret' => true,
                         'disabled' => false,
                         'override' => true,
@@ -136,7 +149,7 @@ final class DataTemplateRoutesTest extends TestCase
                     ],
                 ],
                 'choices' => [
-                    'data_inputs' => ['2' => 'Get SNMP Data'],
+                    'data_inputs' => $this->inputs,
                     'profiles' => ['1' => '5 Minute Collection'],
                     'source_types' => ['1' => 'GAUGE', '2' => 'COUNTER'],
                     'output_fields' => ['5' => 'octets - Octets'],
@@ -145,6 +158,9 @@ final class DataTemplateRoutesTest extends TestCase
             ];
         });
         $gateway->method('save')->willReturnCallback(function (int $actorId, int $id, DataTemplateEdit $edit, ?string $revision): array {
+            if ($this->failure !== null) {
+                throw $this->failure;
+            }
             if ($this->conflict) {
                 throw new DataTemplateConflict();
             }
@@ -153,32 +169,49 @@ final class DataTemplateRoutesTest extends TestCase
             return ['id' => $id > 0 ? $id : 12, 'rrd_id' => $id > 0 ? $edit->dataTemplateRrdId : 88];
         });
         $gateway->method('addRrdItem')->willReturnCallback(function (): int {
+            if ($this->failure !== null) {
+                throw $this->failure;
+            }
             $this->operations[] = 'rrd_add';
 
             return 72;
         });
         $gateway->method('removeRrdItem')->willReturnCallback(function (): void {
+            if ($this->failure !== null) {
+                throw $this->failure;
+            }
             $this->operations[] = 'rrd_remove';
         });
-        $gateway->method('select')->willReturnCallback(fn(int $actorId, array $ids): array => [
+        $gateway->method('select')->willReturnCallback(fn(int $actorId, array $ids): array => in_array(999, $ids, true) ? throw new DataTemplateNotFound('gone') : [
             'templates' => array_map(fn(int $tid): array => [
                 'id' => $tid,
                 'name' => "Template $tid <tag>",
                 'usage' => $this->usageCount,
                 'revision' => self::REVISION,
             ], $ids),
-            'profiles' => ['1' => '5 Minute Collection', '2' => '1 Minute Collection'],
+            'profiles' => $this->profiles,
         ]);
         $gateway->method('delete')->willReturnCallback(function (): void {
+            if ($this->failure !== null) {
+                throw $this->failure;
+            }
             $this->operations[] = 'delete';
         });
-        $gateway->method('duplicate')->willReturnCallback(function (): array {
+        $gateway->method('duplicate')->willReturnCallback(function (int $actorId, DataTemplateSelection $selection, string $titleFormat): array {
+            if ($this->failure !== null) {
+                throw $this->failure;
+            }
             $this->operations[] = 'duplicate';
+            $this->written[] = $titleFormat;
 
             return [101];
         });
-        $gateway->method('changeProfile')->willReturnCallback(function (): void {
+        $gateway->method('changeProfile')->willReturnCallback(function (int $actorId, DataTemplateSelection $selection, int $profile): void {
+            if ($this->failure !== null) {
+                throw $this->failure;
+            }
             $this->operations[] = 'change_profile';
+            $this->written[] = $profile;
         });
         $container->set(DataTemplateEditorGateway::class, $gateway);
     }
@@ -372,6 +405,198 @@ final class DataTemplateRoutesTest extends TestCase
         // With its token the same request is a change, so the token alone was refused above.
         self::assertSame(303, $this->post($path, [$form => $fields + ['_token' => 'csrf-token']])->getStatusCode());
         self::assertSame(1, count($this->saves) + count($this->operations));
+    }
+
+    /** @return iterable<string, array{\Throwable, int}> */
+    public static function editorRefusals(): iterable
+    {
+        yield 'session ended' => [new DataTemplateAccessDenied(true), 401];
+        yield 'not permitted' => [new DataTemplateAccessDenied(false), 403];
+        yield 'permission check unavailable' => [new \RuntimeException('private database detail'), 503];
+    }
+
+    #[DataProvider('editorRefusals')]
+    public function testTheEditorsOwnPermissionCheckStopsEveryPage(\Throwable $refusal, int $status): void
+    {
+        $this->accessFailure = $refusal;
+
+        foreach (self::changes() as $case => [$path, $form, $fields]) {
+            $response = $this->post($path, [$form => $fields + ['_token' => 'csrf-token']]);
+            self::assertSame($status, $response->getStatusCode(), $case);
+            self::assertStringNotContainsString('private database detail', (string) $response->getContent(), $case);
+        }
+        self::assertSame(0, count($this->saves) + count($this->operations));
+    }
+
+    /** @return iterable<string, array{string, int, string}> */
+    public static function refusedRequests(): iterable
+    {
+        yield 'edit: unknown template' => ['/templates/data-sources/999/edit', 404, 'Data Template not found.'];
+        yield 'edit: unknown item' => ['/templates/data-sources/4/edit?view_rrd=999', 404, 'Data Template item not found.'];
+        yield 'edit: id beyond the column' => ['/templates/data-sources/16777216/edit', 404, 'Data Template not found.'];
+        yield 'edit: item id not a number' => ['/templates/data-sources/4/edit?view_rrd=abc', 400, 'Invalid Data Template request.'];
+        yield 'edit: item id beyond the column' => ['/templates/data-sources/4/edit?view_rrd=4294967296', 400, 'Invalid Data Template request.'];
+        yield 'remove: id beyond the column' => ['/templates/data-sources/16777216/items/71/remove', 404, 'Data Template item not found.'];
+        yield 'remove: item beyond the column' => ['/templates/data-sources/4/items/4294967296/remove', 404, 'Data Template item not found.'];
+        yield 'remove: unknown item' => ['/templates/data-sources/4/items/999/remove', 404, 'Data Template item not found.'];
+        yield 'bulk: malformed selection' => ['/templates/data-sources/actions/delete?ids[]=abc', 400, 'Invalid Data Template selection.'];
+        yield 'bulk: unknown template' => ['/templates/data-sources/actions/delete?ids[]=999', 404, 'One or more selected Data Templates no longer exist.'];
+    }
+
+    #[DataProvider('refusedRequests')]
+    public function testARequestForSomethingThePageDoesNotOfferIsRefused(string $path, int $status, string $message): void
+    {
+        $response = $this->get($path);
+
+        self::assertSame($status, $response->getStatusCode());
+        self::assertSame($message, $response->getContent());
+    }
+
+    public function testAnItemOfATemplateThatNoLongerExistsCannotBeAddedOrRemoved(): void
+    {
+        $this->templateRemoved = true;
+        self::assertSame(404, $this->get('/templates/data-sources/4/items/71/remove')->getStatusCode());
+
+        $added = $this->post('/templates/data-sources/16777216/items/new', ['data_template_rrd_action' => ['revision' => self::REVISION, '_token' => 'csrf-token']]);
+        self::assertSame(404, $added->getStatusCode());
+        self::assertSame('Data Template not found.', $added->getContent());
+        self::assertSame([], $this->operations);
+    }
+
+    /** @return iterable<string, array{string, int, bool}> the change, the status and whether the message is drawn on the page */
+    public static function unrevisedChanges(): iterable
+    {
+        yield 'edit' => ['edit', 422, true];
+        yield 'item add' => ['item add', 400, false];
+        yield 'item remove' => ['item remove', 422, true];
+    }
+
+    #[DataProvider('unrevisedChanges')]
+    public function testAChangeWithoutTheRevisionItWasDrawnFromIsNotMade(string $change, int $status, bool $onPage): void
+    {
+        [$path, $form, $fields] = iterator_to_array(self::changes())[$change];
+
+        $response = $this->post($path, [$form => ['revision' => 'old', '_token' => 'csrf-token'] + $fields]);
+
+        self::assertSame($status, $response->getStatusCode());
+        self::assertStringContainsString('Invalid Data Template request.', (string) $response->getContent());
+        self::assertSame($onPage, str_contains((string) $response->getContent(), '<form'));
+        self::assertSame(0, count($this->saves) + count($this->operations));
+    }
+
+    /** @return iterable<string, array{string, \Throwable, int, string}> */
+    public static function failedChanges(): iterable
+    {
+        $broken = new \RuntimeException('private database detail');
+        yield 'item remove: stale' => ['item remove', new DataTemplateConflict(), 409, 'The Data Template changed since you opened this page. Reload before retrying.'];
+        yield 'item remove: unknown outcome' => ['item remove', $broken, 502, 'Remove outcome is uncertain. Reload before retrying.'];
+        yield 'item add: unknown outcome' => ['item add', $broken, 502, 'Item creation outcome is uncertain. Reload before retrying.'];
+        yield 'item add: refused' => ['item add', new DataTemplateRejected('Invalid Data Template request.'), 409, 'Invalid Data Template request.'];
+        yield 'delete: unknown outcome' => ['bulk action', $broken, 502, 'Delete outcome is uncertain. Check the Data Template list before retrying.'];
+    }
+
+    #[DataProvider('failedChanges')]
+    public function testAFailedChangeSaysWhetherItMayHaveHappened(string $change, \Throwable $failure, int $status, string $message): void
+    {
+        [$path, $form, $fields] = iterator_to_array(self::changes())[$change];
+        $this->failure = $failure;
+
+        $response = $this->post($path, [$form => $fields + ['_token' => 'csrf-token']]);
+
+        self::assertSame($status, $response->getStatusCode());
+        self::assertStringContainsString($message, (string) $response->getContent());
+        self::assertStringNotContainsString('private database detail', (string) $response->getContent());
+        self::assertNull($response->headers->get('Location'));
+    }
+
+    /** @return iterable<string, array{string, array<string, string>, string|int}> */
+    public static function confirmedSelections(): iterable
+    {
+        yield 'duplicate' => ['duplicate', ['title_format' => '<template_title> (copy)'], '<template_title> (copy)'];
+        yield 'change profile' => ['change-profile', ['data_source_profile_id' => '2'], 2];
+    }
+
+    /** @param array<string, string> $fields */
+    #[DataProvider('confirmedSelections')]
+    public function testAConfirmedSelectionSendsTheChosenValue(string $operation, array $fields, string|int $written): void
+    {
+        $response = $this->confirm($operation, $fields);
+
+        self::assertSame(303, $response->getStatusCode(), (string) $response->getContent());
+        self::assertSame('/templates/data-sources', $response->headers->get('Location'));
+        self::assertSame([$written], $this->written);
+    }
+
+    /** @return iterable<string, array{string, array<string, string>, array<string, mixed>, string}> */
+    public static function refusedSelections(): iterable
+    {
+        yield 'another selection was posted' => ['duplicate', ['title_format' => 'x', 'selection' => '[5]'], [], 'Invalid Data Template selection.'];
+        yield 'no profile to choose' => ['change-profile', [], [], 'Choose one of the offered values.'];
+        yield 'duplicate outcome unknown' => ['duplicate', ['title_format' => 'x'], ['failure' => true], 'Duplicate outcome is uncertain.'];
+        yield 'profile outcome unknown' => ['change-profile', ['data_source_profile_id' => '2'], ['failure' => true], 'Change Profile outcome is uncertain.'];
+    }
+
+    /**
+     * @param array<string, string> $fields
+     * @param array<string, mixed> $case
+     */
+    #[DataProvider('refusedSelections')]
+    public function testARefusedSelectionChangesNothingAndSaysWhy(string $operation, array $fields, array $case, string $message): void
+    {
+        if ($message === 'Choose one of the offered values.') {
+            $this->profiles = [];
+        }
+        $this->failure = isset($case['failure']) ? new \RuntimeException('private database detail') : null;
+
+        $response = $this->confirm($operation, $fields);
+
+        self::assertSame(isset($case['failure']) ? 502 : 422, $response->getStatusCode());
+        self::assertStringContainsString($message, (string) $response->getContent());
+        self::assertSame([], $this->written);
+    }
+
+    public function testChoicesWithTheSameNameAreToldApartByTheirId(): void
+    {
+        $this->profiles = ['1' => 'Collection', '2' => 'Collection'];
+        $this->inputs = ['2' => 'Get SNMP Data', '3' => 'Get SNMP Data'];
+
+        foreach ([
+            '/templates/data-sources/actions/change-profile?ids[]=4' => ['data_template_action[data_source_profile_id]', ['1' => 'Collection (#1)', '2' => 'Collection (#2)']],
+            '/templates/data-sources/4/edit' => ['data_template_edit[data_input_id]', ['2' => 'Get SNMP Data (#2)', '3' => 'Get SNMP Data (#3)']],
+        ] as $path => [$select, $expected]) {
+            $dom = new \DOMDocument();
+            self::assertTrue(@$dom->loadHTML((string) $this->get($path)->getContent()));
+            $labels = [];
+            foreach ((new \DOMXPath($dom))->query('//select[@name="' . $select . '"]/option[@value!=""]') as $option) {
+                self::assertInstanceOf(\DOMElement::class, $option);
+                $labels[$option->getAttribute('value')] = trim($option->textContent);
+            }
+            self::assertSame($expected, $labels, $path);
+        }
+    }
+
+    public function testACustomFieldThatIsNotSecretShowsItsValue(): void
+    {
+        $this->secretField = false;
+
+        $dom = new \DOMDocument();
+        self::assertTrue(@$dom->loadHTML((string) $this->get('/templates/data-sources/4/edit')->getContent()));
+        $xpath = new \DOMXPath($dom);
+
+        $input = '//input[@name="data_template_edit[custom_snmp_password]"]';
+        self::assertSame('text', $xpath->evaluate('string(' . $input . '/@type)'));
+        self::assertSame('TOP_SECRET_MUST_NEVER_RENDER', $xpath->evaluate('string(' . $input . '/@value)'));
+        self::assertSame(0, $xpath->query('//input[@name="data_template_edit[clear_custom_snmp_password]"]')->length);
+    }
+
+    /** @param array<string, string> $fields */
+    private function confirm(string $operation, array $fields): Response
+    {
+        return $this->post('/templates/data-sources/actions/' . $operation . '?ids[]=4', ['data_template_action' => $fields + [
+            'selection' => '[4]',
+            'revisions' => '{"4":"' . self::REVISION . '"}',
+            '_token' => 'csrf-token',
+        ]]);
     }
 
     private function get(string $uri): Response

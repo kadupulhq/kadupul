@@ -54,10 +54,8 @@ final readonly class TreeNodeController
         if ($actor instanceof Response) {
             return $actor;
         }
-        $nodeAction = TreeNodeAction::tryFrom($action);
-        if ($nodeAction === null) {
-            return new Response('', 404, TreeResponses::HEADERS);
-        }
+        // The route admits only the enum's values.
+        $nodeAction = TreeNodeAction::from($action);
         $methods = $nodeAction->writes() ? ['POST'] : ['GET', 'HEAD'];
         if (!in_array($request->getRealMethod(), $methods, true)) {
             return new Response('', 405, TreeResponses::HEADERS + ['Allow' => implode(', ', $methods)]);

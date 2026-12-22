@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+require_once __DIR__ . '/ApplicationWorker.php';
+
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Process\Process;
 
@@ -128,15 +130,11 @@ trait NativeWorkerCandidate
     private function runWorker(string $worker, string $marker, int $actor, string $action, array $payload, int $id = 0, string $poller = '1'): array
     {
         $nonce = bin2hex(random_bytes(16));
-        $process = new Process(
-            // Warnings reach the error output, which must stay empty, whatever php.ini the host has.
-            [PHP_BINARY, '-d', 'auto_prepend_file=', '-d', 'log_errors=1', '-d', 'error_log=', self::$candidate . '/' . $worker],
-            self::$candidate,
-            ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema, 'KADUPUL_NATIVE_WORKER_TEST_POLLER' => $poller],
+        $process = (new ApplicationWorker(self::$candidate, $worker))->run(
             json_encode(['actor' => $actor, 'action' => $action, 'id' => $id, 'nonce' => $nonce, 'payload' => $payload], JSON_THROW_ON_ERROR),
+            ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema, 'KADUPUL_NATIVE_WORKER_TEST_POLLER' => $poller],
             300
         );
-        $process->run();
         self::assertSame('', $process->getErrorOutput());
         self::assertSame(1, preg_match('/^' . $marker . '=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match), $process->getOutput());
         $answer = json_decode($match[1], true, 32, JSON_THROW_ON_ERROR);

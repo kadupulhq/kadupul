@@ -172,7 +172,7 @@ final class SpikeRemovalWorkerNativeTest extends TestCase
     /** @return array{status: string, results: string} */
     private function runWorker(array $command): array
     {
-        $process = $this->runMeasuredWorker('legacy-spike-removal.php', json_encode($command, JSON_THROW_ON_ERROR));
+        $process = $this->runLegacyScript('legacy-spike-removal.php', json_encode($command, JSON_THROW_ON_ERROR));
         $lines = preg_grep('/^KADUPUL_SPIKE_REMOVAL_RESULT=/', explode("\n", $process->getOutput()));
         self::assertCount(1, $lines, $process->getOutput() . $process->getErrorOutput());
         $result = json_decode(substr((string) reset($lines), strlen('KADUPUL_SPIKE_REMOVAL_RESULT=')), true, 4, JSON_THROW_ON_ERROR);
