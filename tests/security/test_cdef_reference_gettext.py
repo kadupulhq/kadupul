@@ -7,13 +7,13 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-# Aggregate template and aggregate graph editor refusals are rendered by the Symfony
-# aggregate_template and aggregate_graph domains and covered by AggregateTemplateEditorRoutesTest
-# and AggregateGraphRoutesTest. These callers still use gettext.
+# Aggregate template and aggregate graph editor refusals, and an aggregate that could not be
+# created from selected graphs, are rendered by the Symfony aggregate_template, aggregate_graph
+# and graph domains and covered by AggregateTemplateEditorRoutesTest, AggregateGraphRoutesTest
+# and GraphRoutesTest. These callers still use gettext.
 MESSAGES = (
     'The primary CDEF reference contract could not be installed. Review the schema and installer privileges before retrying.',
     'The installed database version could not be confirmed. Review the installer errors before retrying.',
-    'Aggregate graph creation could not be confirmed. Review the graph settings before retrying.',
 )
 
 
