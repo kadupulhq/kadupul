@@ -45,16 +45,16 @@ final class DataTemplateEditorStateTest extends TestCase
         ], $state->formData());
     }
 
-    public function testANewTemplateStartsFromTheFirstOfferedChoices(): void
+    public function testANewTemplateHasNoInputMethodAndNoOutputField(): void
     {
         $new = ['template' => null, 'values' => [], 'custom_fields' => []] + self::snapshot();
         $chosen = static fn(array $snapshot): array => array_values(array_intersect_key(DataTemplateEditorState::fromArray($snapshot)->formData(), array_flip([
             'template_name', 'data_input_id', 'active', 'data_source_profile_id', 'rrd_maximum', 'rrd_minimum', 'data_source_type_id', 'data_source_name', 'data_input_field_id'])));
-        self::assertSame(['', '5', true, '1', 'U', '0', '1', 'ds', '9'], $chosen($new));
+        self::assertSame(['', '0', true, '1', 'U', '0', '1', 'ds', '0'], $chosen($new));
         $none = array_fill_keys(['data_inputs', 'profiles', 'source_types', 'output_fields'], []);
         self::assertSame(['', '0', true, '1', 'U', '0', '1', 'ds', '0'], $chosen(['choices' => $none] + $new));
-        // A stored 0 names no profile and no output field either.
-        self::assertSame(['', '5', true, '1', 'U', '0', '1', 'ds', '9'], $chosen(['values' => ['data_source_profile_id' => 0, 'data_input_field_id' => 0]] + $new));
+        // A stored 0 names no profile either.
+        self::assertSame(['', '0', true, '1', 'U', '0', '1', 'ds', '0'], $chosen(['values' => ['data_source_profile_id' => 0, 'data_input_field_id' => 0]] + $new));
     }
 
     /** @return iterable<string, array{array<string, mixed>, string}> */

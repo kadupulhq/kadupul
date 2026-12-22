@@ -95,7 +95,7 @@ final class DataSourceEditorStateTest extends TestCase
         yield 'a name beyond the column' => [['ds_name' => str_repeat('é', 251)], 'Enter at most %count% characters.', ['%count%' => 250]];
         yield 'no step' => [['ds_rrd_step' => '0'], 'Enter a valid positive integer.'];
         yield 'a step beyond the column' => [['ds_rrd_step' => '8388608'], 'Enter a valid positive integer.'];
-        yield 'an internal name RRDtool refuses' => [['rrd_71_data_source_name' => 'traffic-out'], 'Enter a valid Internal Data Source Name (1-19 alphanumeric or underscore characters).'];
+        yield 'an internal name RRDtool refuses' => [['rrd_71_data_source_name' => 'traffic.out'], 'Enter a valid internal Data Source name (1-19 characters).'];
         yield 'an internal name beyond the column' => [['rrd_71_data_source_name' => str_repeat('a', 20)], 'Enter at most %count% characters.', ['%count%' => 19]];
         yield 'no minimum' => [['rrd_71_rrd_minimum' => ''], 'Enter a valid RRD limit or U.'];
         yield 'a blank maximum' => [['rrd_71_rrd_maximum' => ' '], 'Enter a valid RRD limit or U.'];
