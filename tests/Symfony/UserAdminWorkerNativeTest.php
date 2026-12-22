@@ -11,6 +11,7 @@ namespace Kadupul\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Process\Process;
 
 /** The rules of User Management, asserted on the worker that applies them. */
 final class UserAdminWorkerNativeTest extends TestCase
@@ -529,5 +530,40 @@ final class UserAdminWorkerNativeTest extends TestCase
         $answer = $this->applyTo('batch-copy', [42, 43], ['options' => ['template_user' => 50]]);
         self::assertSame(['failed', [42]], [$answer['status'], $answer['changed']]);
         self::assertSame(['42:8', '43:9'], $realms());
+    }
+
+    /** Another session's change of the same account is no sign that a refused copy was stored. */
+    public function testARefusedCopyIsNotTakenForDoneWhenTheAccountChangesMeanwhile(): void
+    {
+        $this->db->exec("INSERT INTO user_auth (id, username, password, realm, enabled) VALUES (50, 'template', '', 0, 'on');
+            INSERT INTO user_auth_realm (user_id, realm_id) VALUES (50, 9);
+            CREATE TRIGGER refuse_copy BEFORE INSERT ON user_auth_realm FOR EACH ROW
+            IF NEW.user_id = 43 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'; END IF");
+        $payload = ['operation' => 'batch-copy', 'revisions' => [43 => $this->revision(43)], 'options' => ['template_user' => 50]];
+        $process = new Process(
+            [PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/' . self::WORKER],
+            self::$candidate,
+            ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema],
+            json_encode(['actor' => 7, 'action' => 'apply', 'database' => 'main', 'payload' => $payload], JSON_THROW_ON_ERROR),
+            60
+        );
+        $waiting = self::$administrator?->prepare("SELECT COUNT(*) FROM information_schema.processlist WHERE db = ? AND command <> 'Sleep' AND info LIKE '%FOR UPDATE%'");
+        self::assertInstanceOf(\PDOStatement::class, $waiting);
+
+        $this->db->beginTransaction();
+        $this->db->exec('UPDATE user_auth SET reset_perms = 105 WHERE id = 43');
+        $process->start();
+        $seen = 0;
+        for ($try = 0; $try < 200 && $seen === 0 && $process->isRunning(); $try++) {
+            usleep(100_000);
+            $waiting->execute([$this->schema]);
+            $seen = (int) $waiting->fetchColumn();
+        }
+        $this->db->commit();
+        $process->wait();
+
+        self::assertSame(1, $seen, 'The copy never waited for the account: ' . $process->getOutput());
+        self::assertStringContainsString('"status":"failed"', $process->getOutput());
+        self::assertSame(['7'], $this->column('SELECT realm_id FROM user_auth_realm WHERE user_id = 43'));
     }
 }
