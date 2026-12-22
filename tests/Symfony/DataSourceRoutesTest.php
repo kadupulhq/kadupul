@@ -40,6 +40,8 @@ final class DataSourceRoutesTest extends TestCase
     private bool $conflict = false;
     private bool $expired = false;
     private bool $broken = false;
+    /** Thrown by the gateway's list and selection reads. */
+    private ?\Throwable $readFailure = null;
     /** @var list<string> */
     private array $rowChanges = [];
     private ?DataSourceRejected $refusal = null;
@@ -84,7 +86,7 @@ final class DataSourceRoutesTest extends TestCase
         $container->set(DataSourceEditorAccess::class, $access);
 
         $gateway = $this->createMock(DataSourceEditorGateway::class);
-        $gateway->method('list')->willReturn([
+        $gateway->method('list')->willReturnCallback(fn(): array => $this->readFailure !== null ? throw $this->readFailure : [
             'header' => 'Data Sources [ All Devices ]',
             'can_create' => true,
             'records' => [
@@ -210,7 +212,7 @@ final class DataSourceRoutesTest extends TestCase
         $gateway->method('toggleActive')->willReturnCallback(function (): void {
             $this->rowChanges[] = 'toggle';
         });
-        $gateway->method('select')->willReturn([
+        $gateway->method('select')->willReturnCallback(fn(): array => $this->readFailure !== null ? throw $this->readFailure : [
             'items' => [['id' => 21, 'name' => 'Core Traffic <script>', 'revision' => self::REVISION]],
             'devices' => [0 => 'None', 12 => 'Core (10.0.0.1)'],
             'dependent_graphs' => ['Core Graph <img src=x>'],
@@ -463,11 +465,68 @@ final class DataSourceRoutesTest extends TestCase
     public function testASignInTheAccessCheckNoLongerAcceptsAnswers401(): void
     {
         $this->expired = true;
-        foreach (['/graphing/data-sources', '/graphing/data-sources/21/edit'] as $path) {
+        $pages = ['/graphing/data-sources', '/graphing/data-sources/21/edit', '/graphing/data-sources/actions/delete?id[]=21'];
+        foreach ($pages as $path) {
             $response = $this->request('GET', $path);
             self::assertSame(401, $response->getStatusCode(), $path);
             self::assertSame('Access denied.', $response->getContent(), $path);
         }
+        foreach (['21/rrd/add', '21/rrd/31/remove', '21/toggle'] as $path) {
+            $response = $this->request('POST', '/graphing/data-sources/' . $path, ['_token' => 'csrf-token', 'revision' => self::REVISION, 'enable' => '0']);
+            self::assertSame(401, $response->getStatusCode(), $path);
+        }
+        self::assertSame(0, $this->changeCount());
+    }
+
+    /** @return iterable<string, array{string, string, int, string}> */
+    public static function refusedRequests(): iterable
+    {
+        $missing = 'Data Source not found.';
+        yield 'edit: unknown record' => ['GET', '/graphing/data-sources/999/edit', 404, $missing];
+        yield 'edit: id beyond the column' => ['GET', '/graphing/data-sources/4294967296/edit', 404, $missing];
+        yield 'edit: debug switch' => ['GET', '/graphing/data-sources/21/edit?debug=2', 400, 'Invalid Data Source request.'];
+        yield 'edit: device id' => ['GET', '/graphing/data-sources/new?host_id=abc', 400, 'Invalid Data Source request.'];
+        yield 'add item: id beyond the column' => ['POST', '/graphing/data-sources/4294967296/rrd/add', 404, $missing];
+        yield 'remove item: item id beyond the column' => ['POST', '/graphing/data-sources/21/rrd/9999999999/remove', 404, $missing];
+        yield 'toggle: id beyond the column' => ['POST', '/graphing/data-sources/4294967296/toggle', 404, $missing];
+        yield 'bulk: malformed selection' => ['GET', '/graphing/data-sources/actions/delete?id[]=abc', 400, 'Invalid Data Source selection.'];
+    }
+
+    #[DataProvider('refusedRequests')]
+    public function testARequestForSomethingThePageDoesNotOfferIsRefused(string $method, string $path, int $status, string $message): void
+    {
+        $response = $this->request($method, $path, $method === 'POST' ? ['_token' => 'csrf-token', 'revision' => self::REVISION, 'enable' => '0'] : []);
+
+        self::assertSame($status, $response->getStatusCode());
+        self::assertSame($message, $response->getContent());
+        self::assertSame(0, $this->changeCount());
+    }
+
+    public function testAnEmptyBulkSelectionReturnsToTheList(): void
+    {
+        $response = $this->request('GET', '/graphing/data-sources/actions/delete');
+
+        self::assertSame('/graphing/data-sources', $response->headers->get('Location'));
+    }
+
+    /** @return iterable<string, array{string, \Throwable, int, string}> */
+    public static function failedReads(): iterable
+    {
+        $broken = new \RuntimeException('private database detail');
+        yield 'list' => ['/graphing/data-sources', $broken, 503, 'Unable to load Data Sources. Reload before retrying.'];
+        yield 'bulk selection' => ['/graphing/data-sources/actions/delete?id[]=21', $broken, 503, 'Unable to load Data Sources. Reload before retrying.'];
+        yield 'bulk selection gone' => ['/graphing/data-sources/actions/delete?id[]=21', new DataSourceNotFound('gone'), 404, 'One or more selected Data Sources no longer exist.'];
+    }
+
+    #[DataProvider('failedReads')]
+    public function testAReadThatFailsIsReportedWithoutItsDetail(string $path, \Throwable $failure, int $status, string $message): void
+    {
+        $this->readFailure = $failure;
+
+        $response = $this->request('GET', $path);
+
+        self::assertSame($status, $response->getStatusCode());
+        self::assertSame($message, $response->getContent());
     }
 
     public function testAnUncertainSaveAnswers502(): void
