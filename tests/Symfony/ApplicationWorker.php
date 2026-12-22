@@ -29,7 +29,7 @@ final class ApplicationWorker
     public const array LIBRARIES = [
         'bin/automation-rule-preview.php', 'bin/worker-graph-access.php', 'bin/worker-graph-parameters.php', 'bin/worker-identity.php', 'bin/worker-io.php',
         'bin/worker-main-database.php', 'lib/aggregate.php', 'lib/api_data_source.php', 'lib/api_tree.php', 'lib/auth_profile.php',
-        'lib/automation_rule_preview.php', 'lib/graph_item_editor.php', 'lib/graphs.php', 'lib/html_graph.php',
+        'lib/automation_rule_preview.php', 'lib/graph_data_removal.php', 'lib/graph_item_editor.php', 'lib/graphs.php', 'lib/html_graph.php',
         'lib/user_group_admin.php',
     ];
     private const array SOURCES = [

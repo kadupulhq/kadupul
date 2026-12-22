@@ -327,7 +327,10 @@ final class GraphDataRemovalScope
             }
         } catch (Throwable $error) {
             if ($this->attemptedCollectors) {
-                throw new RuntimeException('Removal failed. Collector changes may be partial; reconcile collectors before retrying.', 0, $error);
+                // The caller reports only that the removal failed.
+                $message = 'Removal failed. Collector changes may be partial; reconcile collectors before retrying.';
+                cacti_log('ERROR: ' . $message, false, 'SYSTEM');
+                throw new RuntimeException($message, 0, $error);
             }
             throw $error;
         } finally {

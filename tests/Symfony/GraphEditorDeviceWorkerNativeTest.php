@@ -975,6 +975,34 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         self::assertStringContainsString('Data sources were removed, but their rows in data_source_stats_hourly_cache could not be cleared', (string) file_get_contents(self::$candidate . '/log/cacti.log'));
     }
 
+    public function testARemovalThatFailsOnACollectorIsUndoneHereAndLogged(): void
+    {
+        $this->templated();
+        // poller.dbdefault holds 20 characters. This collector has one of the tables that a removal clears, so the next one fails.
+        $collector = 'gc_' . bin2hex(random_bytes(6));
+        $this->db->exec("CREATE DATABASE `$collector`");
+        try {
+            $this->db->exec("CREATE TABLE `$collector`.data_input_data LIKE data_input_data;
+                INSERT INTO user_auth_realm (user_id, realm_id) VALUES (9, 3); UPDATE host SET poller_id = 2 WHERE id = 12");
+            $source = (int) $this->db->query('SELECT id FROM data_template_data WHERE local_data_id = 301')->fetchColumn();
+            $this->db->exec("INSERT INTO `$collector`.data_input_data (data_input_field_id, data_template_data_id, value) VALUES (1, $source, 'kept')");
+            preg_match('/host=([^;]+)/', self::$dsn, $host);
+            preg_match('/port=([0-9]+)/', self::$dsn, $port);
+            // 127.1 is this server under a name that is not taken for the primary itself.
+            $this->db->prepare("INSERT INTO poller (id, name, hostname, dbhost, dbuser, dbpass, dbdefault, dbport, dbretries) VALUES (2, 'Remote', 'collector.invalid', ?, ?, ?, ?, ?, 1)")
+                ->execute([in_array($host[1], ['127.0.0.1', 'localhost'], true) ? '127.1' : $host[1], getenv('KADUPUL_TEST_MYSQL_USER') ?: 'root', getenv('KADUPUL_TEST_MYSQL_PASSWORD') ?: '', $collector, $port[1] ?? '3306']);
+            $before = $this->state();
+
+            self::assertSame('failed', $this->apply('delete', [101], ['delete_type' => 2])[0]);
+
+            self::assertSame($before, $this->state());
+            self::assertSame(0, (int) $this->db->query("SELECT COUNT(*) FROM `$collector`.data_input_data")->fetchColumn());
+            self::assertStringContainsString('Collector changes may be partial; reconcile collectors before retrying.', (string) file_get_contents(self::$candidate . '/log/cacti.log'));
+        } finally {
+            $this->db->exec("DROP DATABASE IF EXISTS `$collector`");
+        }
+    }
+
     public function testADataSourceOfAnotherOwnerOrTooManyGraphsAreNotDeleted(): void
     {
         $this->catalog();
