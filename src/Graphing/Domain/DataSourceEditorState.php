@@ -271,8 +271,8 @@ final readonly class DataSourceEditorState
                     default => 10,
                 };
                 $val = self::singleLine($raw, $formKey, $maxLen);
-                if ($field === 'data_source_name' && preg_match('/\A[a-zA-Z0-9_]{1,19}\z/D', $val) !== 1) {
-                    throw new DataSourceRejected('Enter a valid Internal Data Source Name (1-19 alphanumeric or underscore characters).', $formKey);
+                if ($field === 'data_source_name' && preg_match('/\A[a-zA-Z0-9_-]{1,19}\z/D', $val) !== 1) {
+                    throw new DataSourceRejected('Enter a valid internal Data Source name (1-19 characters).', $formKey);
                 }
                 if (($field === 'rrd_minimum' || $field === 'rrd_maximum') && trim($val) === '') {
                     throw new DataSourceRejected('Enter a valid RRD limit or U.', $formKey);

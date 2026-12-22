@@ -13,6 +13,7 @@ require_once __DIR__ . '/DataEditorRequests.php';
 
 use Kadupul\Graphing\Domain\DataSourceEdit;
 use Kadupul\Graphing\Domain\DataSourceEditorState;
+use Kadupul\Graphing\Domain\DataSourceRejected;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -596,6 +597,23 @@ final class DataSourceEditorWorkerNativeTest extends TestCase
         $this->db->exec("UPDATE data_input_fields SET allow_nulls = 'on' WHERE id = 15");
         $this->ok('save', $this->post(41, ['custom_15' => '']), 41);
         self::assertSame('', $this->custom(41)['15']);
+    }
+
+    public function testAnItemNameMayHaveAHyphen(): void
+    {
+        $this->ok('save', $this->post(40, ['rrd_640_data_source_name' => 'in-octets']), 40);
+        self::assertSame('in-octets', $this->row('SELECT data_source_name FROM data_template_rrd WHERE id = 640')['data_source_name']);
+
+        $before = $this->state();
+        foreach (['in octets', 'in.octets', ''] as $name) {
+            try {
+                $this->post(40, ['rrd_640_data_source_name' => $name]);
+                self::fail($name . ' was accepted');
+            } catch (DataSourceRejected $error) {
+                self::assertSame('rrd_640_data_source_name', $error->field, $name);
+            }
+        }
+        self::assertSame($before, $this->state());
     }
 
     public function testTheWorkerServesOnlyItsOwnActorsAndCommands(): void
