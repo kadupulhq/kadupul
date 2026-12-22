@@ -184,6 +184,19 @@ final class DataTemplateEditorWorkerNativeTest extends TestCase
         self::assertSame('0', $this->row('SELECT data_input_field_id FROM data_template_rrd WHERE id = 605')['data_input_field_id']);
     }
 
+    public function testAnotherInputMethodBringsItsOwnFields(): void
+    {
+        // The form of template 4 cannot show the partition yet, so a missing one is no error of the user.
+        $this->save(4, ['data_input_id' => '3']);
+        self::assertSame(['3', '0'], array_values($this->row('SELECT data_input_id, (SELECT data_input_field_id FROM data_template_rrd WHERE id = 605) FROM data_template_data WHERE id = 4')));
+        self::assertSame([], $this->column('SELECT value FROM data_input_data WHERE data_template_data_id = 4'));
+
+        self::assertSame([['partition', 'Disk Partition', '', false, false]], $this->fields($this->ok('find', [], 4)));
+        self::assertSame('custom_partition', $this->refused('invalid', 'save', $this->edit(4, []), 4)['field']);
+        $this->save(4, ['custom_partition' => '/srv']);
+        self::assertSame(['/srv'], $this->column('SELECT value FROM data_input_data WHERE data_template_data_id = 4'));
+    }
+
     public function testACredentialIsKeptReplacedOrCleared(): void
     {
         $stored = fn(): ?string => $this->row('SELECT value FROM data_input_data WHERE data_input_field_id = 4 AND data_template_data_id = 5')['value'];

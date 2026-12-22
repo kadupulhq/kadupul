@@ -466,11 +466,13 @@ try {
         if (in_array($inputType, [1, 5], true) && $edit->dataInputFieldId > 0) {
             $ofStmt = $db->prepare("SELECT id FROM data_input_fields WHERE id = ? AND data_input_id = ? AND input_output = 'out' AND update_rra = 'on'");
             $ofStmt->execute([$edit->dataInputFieldId, $edit->dataInputId]);
-            if ($ofStmt->fetchColumn() === false) {
+            if ($ofStmt->fetchColumn() !== false) {
+                $resolvedFieldId = $edit->dataInputFieldId;
+                $resolvedTFieldId = $edit->tDataInputFieldId;
+            } elseif ($id === 0 || $edit->dataInputId === (int) ($dataRow['data_input_id'] ?? 0)) {
                 throw new DataTemplateRejected('Choose one of the offered values.', [], 'data_input_field_id');
             }
-            $resolvedFieldId = $edit->dataInputFieldId;
-            $resolvedTFieldId = $edit->tDataInputFieldId;
+            // Otherwise the method was just changed, and the form still sent a field of the one before.
         }
 
         // Check duplicate RRD data_source_name within the same template.
@@ -507,6 +509,10 @@ try {
                 }
 
                 $posted = $edit->customData[$dataName] ?? null;
+                if ($posted === null && !isset($customValues[$fid])) {
+                    // A method that was just chosen: the form shows its fields after this save.
+                    continue;
+                }
                 $override = $posted !== null ? $posted['override'] : ($stored['t_value'] === 'on');
                 if ($secret) {
                     if ($posted !== null && $posted['clear']) {
