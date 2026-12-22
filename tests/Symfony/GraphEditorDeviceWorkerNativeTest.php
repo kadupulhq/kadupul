@@ -609,6 +609,273 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         self::assertSame([(string) $graphDevice, $title, $title, (string) $sourceDevice, (string) $sourceDevice], array_values($row));
     }
 
+    /**
+     * What the confirmation page of an action offers.
+     *
+     * @param list<int> $graphs
+     * @return array<string, mixed>
+     */
+    private function confirmation(string $operation, array $graphs, int $tree = 0): array
+    {
+        [$status, $answer] = $this->worker('select', ['operation' => $operation, 'ids' => $graphs, 'tree_id' => $tree]);
+        self::assertSame([0, 'ok'], [$status, $answer['status']], $operation . json_encode($answer, JSON_THROW_ON_ERROR));
+
+        return $answer['result'];
+    }
+
+    /**
+     * Confirms an action on Graphs that nobody changed since the page was read.
+     *
+     * @param list<int> $graphs
+     * @param array<string, mixed> $options
+     * @return array{string, array<string, mixed>} the status and result
+     */
+    private function apply(string $operation, array $graphs, array $options = []): array
+    {
+        $revisions = [];
+        foreach ($graphs as $graph) {
+            $revisions[$graph] = $this->revision($graph);
+        }
+        [$status, $answer] = $this->worker('apply', ['operation' => $operation, 'revisions' => $revisions, 'options' => $options]);
+        self::assertSame($answer['status'] === 'ok' ? 0 : 1, $status);
+
+        return [$answer['status'], $answer['result']];
+    }
+
+    /** @return list<string> "code:graphs" for every bulk action that the plugin was told about */
+    private function told(): array
+    {
+        return array_map(static fn(array $row): string => $row['code'] . ':' . $row['graphs'], $this->state()['probe_hooks']);
+    }
+
+    public function testASelectionIsRefusedUnlessEveryGraphInItCanBeChanged(): void
+    {
+        $this->catalog();
+        foreach (['delete', 'reapply-names'] as $operation) {
+            $select = static fn(array $graphs): array => ['operation' => $operation, 'ids' => $graphs];
+            self::assertSame('rejected', $this->refusal('select', $select([]))[0], $operation);
+            self::assertSame('rejected', $this->refusal('select', $select(range(1, 101)))[0], $operation);
+            self::assertSame(['denied', []], $this->refusal('select', $select([101, 105])), $operation);
+        }
+        // A Graph named twice is no selection, and a missing one is only told apart where no owner is asked for.
+        self::assertSame('not_found', $this->refusal('select', ['operation' => 'delete', 'ids' => [101, 101]])[0]);
+        self::assertSame(['not_found', ['message' => 'One or more selected Graphs no longer exist.']], $this->refusal('select', ['operation' => 'reapply-names', 'ids' => [101, 999]]));
+        self::assertSame('rejected', $this->refusal('apply', ['operation' => 'reapply-names', 'revisions' => []])[0]);
+        self::assertSame(['rejected', 'Unsupported Graph action.'], [($unknown = $this->apply('explode', [101]))[0], $unknown[1]['message']]);
+        // When the permissions cannot be read nothing is shown.
+        $this->db->exec('ALTER TABLE user_auth DROP COLUMN reset_perms');
+        self::assertSame(['denied', []], $this->refusal('select', ['operation' => 'reapply-names', 'ids' => [101]]));
+    }
+
+    public function testGraphsAreDeletedWithOrWithoutTheirDataSources(): void
+    {
+        $this->templated();
+        $this->graph(103, 303, 403, 503);
+        $this->graph(107, 307, 407, 507);
+        // Graph 101 also draws the data source of 107, which therefore stays in use.
+        $this->db->exec("INSERT INTO graph_templates_item (id, hash, local_graph_id, task_item_id, graph_type_id, sequence) VALUES (521, '', 101, 407, 4, 2);
+            UPDATE data_template_data SET name_cache = CONCAT('Source ', local_data_id) WHERE local_data_id > 0;
+            INSERT INTO user_auth_perms (user_id, type, item_id) VALUES (9, 1, 103), (9, 1, 107)");
+        // Without the realm of the data sources the Graphs alone can be deleted, and no data source is named.
+        self::assertSame([[], []], [($page = $this->confirmation('delete', [101]))['delete_modes'], $page['referenced_data_sources']]);
+        $this->db->exec('INSERT INTO user_auth_realm (user_id, realm_id) VALUES (9, 3)');
+        $page = $this->confirmation('delete', [101, 102]);
+        self::assertSame([[1 => 'Leave referenced Data Sources untouched.', 2 => 'Delete Data Sources referenced only by these Graphs.'], 2, ['Source 301', 'Source 302', 'Source 307']], [$page['delete_modes'], $page['default_delete_mode'], $page['referenced_data_sources']]);
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('ds_preselected_delete', '')");
+        self::assertSame(1, $this->confirmation('delete', [101])['default_delete_mode']);
+
+        self::assertSame(['rejected', 'delete_type'], [($invalid = $this->apply('delete', [101], ['delete_type' => 3]))[0], $invalid[1]['field']]);
+        self::assertSame(['ok', ['applied' => 1]], $this->apply('delete', [103], ['delete_type' => 1]));
+        self::assertSame(['101', '102', '107'], array_column($this->state()['graph_local'], 'id'));
+        self::assertContains('303', array_column($this->state()['data_local'], 'id'));
+        self::assertSame(['ok', ['applied' => 2]], $this->apply('delete', [101, 102], ['delete_type' => 2]));
+        $state = $this->state();
+        self::assertSame([['107'], ['303', '307']], [array_column($state['graph_local'], 'id'), array_column($state['data_local'], 'id')]);
+        self::assertSame(['507'], array_column(array_filter($state['graph_templates_item'], static fn(array $row): bool => $row['local_graph_id'] !== '0'), 'id'));
+        self::assertSame(['1:101,102', '1:103'], $this->told());
+
+        // A Graph without a data source leaves nothing to choose.
+        $this->db->exec('UPDATE graph_templates_item SET task_item_id = 0 WHERE id = 507');
+        self::assertSame([[], []], [($page = $this->confirmation('delete', [107]))['delete_modes'], $page['referenced_data_sources']]);
+    }
+
+    public function testADataSourceOfAnotherOwnerOrTooManyGraphsAreNotDeleted(): void
+    {
+        $this->catalog();
+        // Data source 301 is also drawn by a Graph of the denied device.
+        $this->db->exec("INSERT INTO user_auth_realm (user_id, realm_id) VALUES (9, 3);
+            INSERT INTO graph_templates_item (id, hash, local_graph_id, task_item_id, graph_type_id, sequence) VALUES (521, '', 105, 401, 4, 2)");
+        $page = $this->confirmation('delete', [101]);
+        self::assertSame([[], []], [$page['delete_modes'], $page['referenced_data_sources']]);
+        $before = $this->state();
+        self::assertSame(['denied', []], $this->apply('delete', [101], ['delete_type' => 2]));
+        self::assertSame($before, $this->state());
+
+        // More Graphs than one removal can review draw the data source of Graph 102, and one aggregate has as many members.
+        $many = range(200001, 210001);
+        $this->db->exec("INSERT INTO graph_templates_item (hash, local_graph_id, task_item_id, graph_type_id, sequence) VALUES ('', " . implode(", 402, 4, 1), ('', ", $many) . ', 402, 4, 1)');
+        $limit = ['rejected', ['message' => 'Select up to %count% rows at a time.', 'field' => null, 'parameters' => ['%count%' => 100]]];
+        self::assertSame($limit, $this->apply('delete', [102], ['delete_type' => 2]));
+        $this->db->exec('INSERT INTO aggregate_graphs_items (aggregate_graph_id, local_graph_id, sequence) VALUES (1, 102, 1), (1, ' . implode(', 1), (1, ', $many) . ', 1)');
+        self::assertSame($limit, $this->refusal('select', ['operation' => 'delete', 'ids' => [102]]));
+        self::assertSame(['101', '102', '103', '104', '105', '106'], array_column($this->state()['graph_local'], 'id'));
+    }
+
+    public function testABulkTemplateChangeAppliesTheTemplateOrIsRefused(): void
+    {
+        $this->templated();
+        self::assertSame(['5' => 'Memory template', '6' => 'Swap template'], $this->confirmation('change-template', [102])['templates']);
+        $before = $this->state();
+        // Template 7 has no graph of its own, as one whose import failed.
+        $this->db->exec("INSERT INTO graph_templates (id, hash, name) VALUES (7, 'a7', 'Broken template')");
+        foreach (['', '0', '6_', '99', '7'] as $spec) {
+            self::assertSame(['rejected', 'template_spec'], [($refused = $this->apply('change-template', [102], ['template_spec' => $spec]))[0], $refused[1]['field']], $spec);
+        }
+        self::assertSame(['rejected', 'template_spec'], [($refused = $this->save(102, ['template_spec' => '7', 'host_id' => 12]))[0], $refused[1]['field']]);
+        self::assertSame($before, $this->state());
+
+        self::assertSame(['ok', ['applied' => 1]], $this->apply('change-template', [102], ['template_spec' => '6']));
+        self::assertSame(['0', '6'], array_column($this->state()['graph_local'], 'graph_template_id'));
+        self::assertSame([['Swapped', '402']], $this->db->query('SELECT text_format, task_item_id FROM graph_templates_item WHERE local_graph_id = 102')->fetchAll(\PDO::FETCH_NUM));
+        self::assertSame(['2:102'], $this->told());
+    }
+
+    public function testNamesAreReappliedFromTheSuggestedValues(): void
+    {
+        $this->catalog();
+        $this->db->exec("INSERT INTO snmp_query_graph_sv (hash, snmp_query_graph_id, sequence, field_name, text) VALUES ('e1', 71, 1, 'title', '|host_description| - Suggested');
+            UPDATE graph_templates_graph SET graph_template_id = 6 WHERE local_graph_id = 103");
+        self::assertSame(['ok', ['applied' => 2]], $this->apply('reapply-names', [101, 103]));
+        self::assertSame(['101' => 'Before', '103' => 'Allowed device - Suggested'], $this->db->query('SELECT local_graph_id, title_cache FROM graph_templates_graph WHERE local_graph_id IN (101, 103) ORDER BY 1')->fetchAll(\PDO::FETCH_KEY_PAIR));
+        self::assertSame(['6:101,103'], $this->told());
+    }
+
+    public function testDuplicationAndConversionNeedTheAdvancedCreationMethod(): void
+    {
+        $this->templated();
+        $before = $this->state();
+        self::assertSame(['rejected', 'Manual Graph duplication and template conversion are disabled.'], [($refused = $this->apply('duplicate', [101], ['title_format' => 'Copy']))[0], $refused[1]['message']]);
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('grds_creation_method', '1')");
+        self::assertSame(['rejected', 'title_format'], [($refused = $this->apply('convert-to-template', [101], ['title_format' => ' ']))[0], $refused[1]['field']]);
+        // A copy that is stored without an id of its own is no copy.
+        $this->db->exec('ALTER TABLE graph_local MODIFY id mediumint(8) unsigned NOT NULL DEFAULT 0');
+        self::assertSame('failed', $this->apply('duplicate', [101], ['title_format' => 'Copy'])[0]);
+        $this->db->exec('ALTER TABLE graph_local MODIFY id mediumint(8) unsigned NOT NULL AUTO_INCREMENT');
+        self::assertSame($before, $this->state());
+
+        self::assertSame(['ok', ['applied' => 1]], $this->apply('duplicate', [102], ['title_format' => '<graph_title> (1)']));
+        $copy = (int) $this->db->query('SELECT MAX(id) FROM graph_local')->fetchColumn();
+        self::assertSame([['Before (1)', 'Before (1)', '5']], $this->db->query("SELECT title, title_cache, graph_template_id FROM graph_templates_graph WHERE local_graph_id = $copy")->fetchAll(\PDO::FETCH_NUM));
+        self::assertSame([['51', '402', 'Used'], ['52', '402', 'Current:']], $this->db->query("SELECT local_graph_template_item_id, task_item_id, text_format FROM graph_templates_item WHERE local_graph_id = $copy ORDER BY sequence")->fetchAll(\PDO::FETCH_NUM));
+
+        self::assertSame(['ok', ['applied' => 1]], $this->apply('convert-to-template', [101], ['title_format' => '<graph_title> Template']));
+        $template = (int) $this->db->query("SELECT id FROM graph_templates WHERE name = 'Before Template'")->fetchColumn();
+        self::assertSame([[(string) $template, '0', '0']], $this->db->query('SELECT graph_template_id, local_graph_id, task_item_id FROM graph_templates_item WHERE id = 501')->fetchAll(\PDO::FETCH_NUM));
+        self::assertNotContains('101', array_column($this->state()['graph_local'], 'id'));
+        self::assertSame(['3:102', '4:101'], $this->told());
+    }
+
+    public function testGraphsAreAddedToAReportOfTheUserAlone(): void
+    {
+        $this->graph(102, 302, 402, 502);
+        self::assertSame(['rejected', 'Create a Report before adding Graphs to a Report.'], [($none = $this->refusal('select', ['operation' => 'place-on-report', 'ids' => [101]]))[0], $none[1]['message']]);
+        $this->db->exec("INSERT INTO reports (id, user_id, name, from_name, from_email, email, bcc) VALUES (31, 9, 'Weekly', '', '', '', ''), (32, 1, 'Of another user', '', '', '', '');
+            INSERT INTO settings_user (user_id, name, value) VALUES (9, 'default_timespan', '5')");
+        $page = $this->confirmation('place-on-report', [101]);
+        // The timespan of the user's own graph pages is the preselected one.
+        self::assertSame([[31 => 'Weekly'], 5, 'Last 6 Hours', 'Last Day', [1 => 'left', 2 => 'center', 3 => 'right']], [$page['reports'], $page['default_timespan'], $page['timespans'][5], $page['timespans'][7], $page['alignments']]);
+        foreach ([32, 99] as $report) {
+            self::assertSame(['denied', []], $this->apply('place-on-report', [101], ['report_id' => $report, 'timespan' => 7, 'align' => 2]));
+        }
+        self::assertSame(['ok', ['applied' => 2]], $this->apply('place-on-report', [101, 102], ['report_id' => 31, 'timespan' => 3, 'align' => 1]));
+        self::assertSame([['31', '101', '12', '3', '1', '1'], ['31', '102', '12', '3', '1', '2']], $this->db->query('SELECT report_id, local_graph_id, host_id, timespan, align, sequence FROM reports_items ORDER BY id')->fetchAll(\PDO::FETCH_NUM));
+        self::assertSame(['11:101,102'], $this->told());
+    }
+
+    public function testGraphsArePlacedOnABranchOfAPermittedTree(): void
+    {
+        $this->db->exec('DELETE FROM graph_tree');
+        self::assertSame(['rejected', 'No accessible Graph Trees exist.'], [($none = $this->refusal('select', ['operation' => 'place-on-tree', 'ids' => [101]]))[0], $none[1]['message']]);
+        $this->catalog();
+        $this->db->exec("INSERT INTO graph_tree_items (id, parent, graph_tree_id, local_graph_id, title, host_id, position) VALUES (91, 0, 81, 0, 'Site', 0, 1), (92, 91, 81, 0, 'Rack', 0, 1), (93, 0, 81, 0, '', 12, 2), (94, 0, 82, 0, 'Elsewhere', 0, 1), (95, 91, 81, 0, '', 0, 2)");
+        $page = $this->confirmation('place-on-tree', [101]);
+        self::assertSame([[81 => 'Allowed tree'], [0 => '[Root]', 91 => 'Site', 92 => 'Site / Rack', 95 => 'Site / ']], [$page['trees'], $page['branches']]);
+        self::assertSame(['denied', []], $this->refusal('select', ['operation' => 'place-on-tree', 'ids' => [101], 'tree_id' => 82]));
+
+        $place = fn(int $tree, int $branch, array $graphs = [101]): array => $this->apply('place-on-tree', $graphs, ['tree_id' => $tree, 'tree_item_id' => $branch]);
+        self::assertSame([['denied', []], ['denied', []]], [$place(0, 0), $place(82, 0)]);
+        self::assertSame(['rejected', 'tree_item_id'], [($refused = $place(81, 94))[0], $refused[1]['field']]);
+        self::assertSame('failed', $place(81, 93)[0], 'a device is no branch');
+        self::assertSame(['ok', ['applied' => 1]], $place(81, 0));
+        self::assertSame(['ok', ['applied' => 2]], $place(81, 92, [101, 102]));
+        // Placed once more a Graph stays there once.
+        self::assertSame(['ok', ['applied' => 1]], $place(81, 92));
+        self::assertSame([['101', '0'], ['101', '92'], ['102', '92']], $this->db->query('SELECT local_graph_id, parent FROM graph_tree_items WHERE local_graph_id > 0 ORDER BY local_graph_id, parent')->fetchAll(\PDO::FETCH_NUM));
+        self::assertSame(['tr_81:101', 'tr_81:101', 'tr_81:101,102'], $this->told());
+    }
+
+    public function testAutomationPlacesTheGraphsThatMatchARule(): void
+    {
+        $this->catalog();
+        $this->db->exec("DELETE FROM automation_tree_rules; DELETE FROM automation_tree_rule_items; DELETE FROM automation_match_rule_items;
+            INSERT INTO automation_tree_rules (id, name, tree_id, tree_item_id, leaf_type, host_grouping_type, enabled) VALUES (41, 'Memory graphs', 81, 0, 2, 0, 'on');
+            INSERT INTO automation_match_rule_items (rule_id, rule_type, sequence, operation, field, operator, pattern) VALUES (41, 3, 1, 0, 'gtg.title', 1, 'Memory')");
+        self::assertSame(['ok', ['applied' => 2]], $this->apply('apply-automation', [101, 102]));
+        self::assertSame([['81', '102']], $this->db->query('SELECT graph_tree_id, local_graph_id FROM graph_tree_items WHERE local_graph_id > 0')->fetchAll(\PDO::FETCH_NUM));
+        self::assertSame(['8:101,102'], $this->told());
+        // The rule names a tree that is gone, so its Graph is placed nowhere.
+        $this->db->exec('DELETE FROM graph_tree_items WHERE local_graph_id > 0; UPDATE automation_tree_rules SET tree_id = 89');
+        self::assertSame('failed', $this->apply('apply-automation', [102])[0]);
+    }
+
+    public function testAnAggregateIsCreatedFromGraphsOfOneTemplate(): void
+    {
+        $this->templated();
+        $this->graph(103, 303, 403, 503);
+        $this->db->exec("UPDATE graph_local SET graph_template_id = 6 WHERE id = 103; INSERT INTO user_auth_perms (user_id, type, item_id) VALUES (9, 1, 103);
+            UPDATE graph_templates_graph SET title = '|host_description| - Memory' WHERE local_graph_id = 102");
+        foreach (['Graphs without a template' => [101], 'Graphs of two templates' => [102, 103]] as $case => $graphs) {
+            self::assertSame(['rejected', 'Selected Graphs do not share compatible Data Sources for aggregation.'], [($refused = $this->refusal('select', ['operation' => 'create-aggregate', 'ids' => $graphs]))[0], $refused[1]['message']], $case);
+            self::assertSame('rejected', $this->apply('create-aggregate', $graphs, ['title_format' => 'Sum'])[0], $case);
+        }
+        $page = $this->confirmation('create-aggregate', [102]);
+        self::assertSame('Aggregate - Memory', $page['default_title_format']);
+        self::assertSame([
+            'graph_type' => [0 => 'Keep Graph Types', 50 => 'Keep Type and STACK', 8 => 'Convert to AREA/STACK Graph', 4 => 'Convert to LINE1 Graph', 5 => 'Convert to LINE2 Graph', 6 => 'Convert to LINE3 Graph',
+                51 => 'Convert to LINE1/STACK Graph', 52 => 'Convert to LINE2/STACK Graph', 53 => 'Convert to LINE3/STACK Graph'],
+            'total' => [1 => 'No Totals', 2 => 'Print All Legend Items', 3 => 'Print Totaling Legend Items Only'],
+            'total_type' => [1 => 'Total Similar Data Sources', 2 => 'Total All Data Sources'],
+            'order_type' => [1 => 'No Reordering', 2 => 'Data Source, Graph', 3 => 'Graph, Data Source', 4 => 'Base Graph Order'],
+        ], $page['aggregate']['choices']);
+        self::assertSame(['graph_type' => 8, 'total' => 1, 'total_type' => 1, 'order_type' => 1], $page['aggregate']['defaults']);
+
+        self::assertSame(['rejected', 'title_format'], [($refused = $this->apply('create-aggregate', [102], ['title_format' => '']))[0], $refused[1]['field']]);
+        [$status, $result] = $this->apply('create-aggregate', [102], ['title_format' => 'Sum', 'gprint_prefix' => 'P', 'gprint_format' => true, 'aggregate_graph_type' => 8, 'aggregate_total' => 2, 'aggregate_total_type' => 1, 'aggregate_total_prefix' => 'All', 'aggregate_order_type' => 3]);
+        self::assertSame(['ok', 1], [$status, $result['applied']], json_encode($result, JSON_THROW_ON_ERROR));
+        $aggregate = $this->db->query('SELECT * FROM aggregate_graphs WHERE local_graph_id = ' . $result['aggregate_graph_id'])->fetch(\PDO::FETCH_ASSOC);
+        self::assertSame(['Sum', '5', 'P', '8', '2', '1', 'All', '3', '9'], [$aggregate['title_format'], $aggregate['graph_template_id'], $aggregate['gprint_prefix'], $aggregate['graph_type'], $aggregate['total'], $aggregate['total_type'], $aggregate['total_prefix'], $aggregate['order_type'], $aggregate['user_id']]);
+        // Every item of the template counts towards the total.
+        self::assertSame([['51', 'on', ''], ['52', 'on', '']], $this->db->query('SELECT graph_templates_item_id, item_total, item_skip FROM aggregate_graphs_graph_item ORDER BY sequence')->fetchAll(\PDO::FETCH_NUM));
+        // The lines of the member, an empty line, and the same lines once more as the total.
+        self::assertSame([['402', 'P'], ['402', 'Current:'], ['0', ''], ['80', ''], ['80', 'Current:']], $this->db->query("SELECT task_item_id, text_format FROM graph_templates_item WHERE local_graph_id = {$result['aggregate_graph_id']} ORDER BY sequence")->fetchAll(\PDO::FETCH_NUM));
+        self::assertSame([], $this->told());
+    }
+
+    public function testAnAggregateIsCreatedFromAnAggregateTemplate(): void
+    {
+        $this->templated();
+        self::assertSame(['rejected', 'No Aggregate Templates exist for the selected Graph Template.'], [($none = $this->refusal('select', ['operation' => 'create-aggregate-from-template', 'ids' => [102]]))[0], $none[1]['message']]);
+        $this->db->exec("INSERT INTO aggregate_graph_templates (id, name, graph_template_id, gprint_prefix, graph_type, total, total_type, total_prefix, order_type, user_id) VALUES (21, 'Memory total', 5, 'T', 4, 1, 1, '', 1, 1), (22, 'Swap total', 6, '', 4, 1, 1, '', 1, 1);
+            INSERT INTO aggregate_graph_templates_item (aggregate_template_id, graph_templates_item_id, sequence, color_template) VALUES (21, 51, 1, 0), (21, 52, 2, 0);
+            INSERT INTO aggregate_graph_templates_graph (aggregate_template_id) VALUES (21)");
+        self::assertSame([[21 => 'Memory total'], []], [($page = $this->confirmation('create-aggregate-from-template', [102]))['aggregate_templates'], $page['aggregate']]);
+        self::assertSame(['rejected', 'aggregate_template_id'], [($refused = $this->apply('create-aggregate-from-template', [102], ['title_format' => 'Sum']))[0], $refused[1]['field']]);
+        self::assertSame('failed', $this->apply('create-aggregate-from-template', [102], ['title_format' => 'Sum', 'aggregate_template_id' => 99])[0]);
+        [$status, $result] = $this->apply('create-aggregate-from-template', [102], ['title_format' => 'Sum', 'aggregate_template_id' => 21]);
+        self::assertSame('ok', $status, json_encode($result, JSON_THROW_ON_ERROR));
+        self::assertSame([['21', 'on', 'T']], $this->db->query('SELECT aggregate_template_id, template_propogation, gprint_prefix FROM aggregate_graphs WHERE local_graph_id = ' . $result['aggregate_graph_id'])->fetchAll(\PDO::FETCH_NUM));
+    }
+
     /** The revision the confirmation page is given, read while the Graph is still permitted. */
     private function revision(int $graph): string
     {

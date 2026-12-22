@@ -756,6 +756,9 @@ try {
                     'host_id' => $targetHostId,
                     'graph_template_id' => 0,
                 ], 'graph_local');
+                if ($newGraphId < 1) {
+                    throw new RuntimeException('Graph save was not confirmed.');
+                }
                 sql_save([
                     'id' => 0,
                     'local_graph_template_graph_id' => 0,
@@ -833,7 +836,9 @@ try {
             }
             // Graph types of a data query can share a template, so the whole choice is compared, not the template alone.
             if ($targetTemplateId > 0 && $templateSpec !== $prevTemplateSpec) {
-                change_graph_template($id, $templateSpec, true);
+                if (change_graph_template($id, $templateSpec, true) === false) {
+                    throw new GraphRejected('Select a valid Graph Template.', 'template_spec');
+                }
                 $dqId = (int) db_fetch_cell_prepared('SELECT snmp_query_id FROM graph_local WHERE id = ?', [$id]);
                 if ($dqId > 0) {
                     update_graph_data_query_cache($id);
@@ -1207,6 +1212,8 @@ try {
                 });
             } catch (GraphDataRemovalAccessDenied) {
                 throw new DataInputWorkerDenied('Access denied.');
+            } catch (GraphDataRemovalBatchTooLarge) {
+                throw new GraphRejected('Select up to %count% rows at a time.', null, ['%count%' => GraphEdit::MAX_BATCH]);
             }
             $status = 'ok';
             $result = ['applied' => count($ids)];
@@ -1216,7 +1223,9 @@ try {
                 throw new GraphRejected('Select a valid Graph Template.', 'template_spec');
             }
             foreach ($ids as $gid) {
-                change_graph_template($gid, $spec, true);
+                if (change_graph_template($gid, $spec, true) === false) {
+                    throw new GraphRejected('Select a valid Graph Template.', 'template_spec');
+                }
             }
             $db->commit();
             $status = 'ok';
@@ -1257,7 +1266,9 @@ try {
             }
             foreach ($ids as $gid) {
                 if ($operation === 'duplicate') {
-                    api_duplicate_graph($gid, 0, $titleFormat);
+                    if ((int) api_duplicate_graph($gid, 0, $titleFormat) < 1) {
+                        throw new RuntimeException('Graph duplication was not confirmed.');
+                    }
                 } else {
                     graph_to_graph_template($gid, $titleFormat);
                 }
@@ -1267,7 +1278,9 @@ try {
             $result = ['applied' => count($ids)];
         } elseif ($operation === 'apply-automation') {
             foreach ($ids as $gid) {
-                automation_execute_graph_create_tree($gid);
+                if (!automation_execute_graph_create_tree($gid)) {
+                    throw new RuntimeException('Automation was not confirmed.');
+                }
             }
             $db->commit();
             $status = 'ok';
@@ -1298,7 +1311,11 @@ try {
                 throw new GraphRejected('The selected destination branch does not belong to the chosen Tree.', 'tree_item_id');
             }
             foreach ($ids as $gid) {
-                api_tree_item_save(0, $treeId, TREE_ITEM_TYPE_GRAPH, $branchId, '', $gid, 0, 0, 0, 0, false);
+                // A Graph that is already on the branch stays there once, which the library also answers with false.
+                if ((int) api_tree_item_save(0, $treeId, TREE_ITEM_TYPE_GRAPH, $branchId, '', $gid, 0, 0, 0, 0, false) < 1
+                    && (int) db_fetch_cell_prepared('SELECT id FROM graph_tree_items WHERE graph_tree_id = ? AND parent = ? AND local_graph_id = ?', [$treeId, $branchId, $gid]) < 1) {
+                    throw new RuntimeException('Tree placement was not confirmed.');
+                }
             }
             $db->commit();
             $status = 'ok';
