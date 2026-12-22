@@ -380,17 +380,163 @@ final class IdentityWorkersNativeTest extends TestCase
         self::assertSame([7], array_map(intval(...), $this->database->query('SELECT realm_id FROM user_auth_group_realm WHERE group_id = 1')->fetchAll(\PDO::FETCH_COLUMN)));
     }
 
+    /** Hidden or not, a tab of a plugin needs the browser's session, which its forms are bound to. */
+    public function testAPluginTabIsShownInTheActorsSession(): void
+    {
+        $this->installProfilePlugin();
+        $find = ['tab' => 'probe'];
+        self::assertSame(['status' => 'failed'], $this->command('legacy-account-profile.php', 1, 'find', $find));
+
+        $this->sessionOf(1);
+        $shown = $this->command('legacy-account-profile.php', 1, 'find', $find, 'main', self::SESSION);
+        self::assertSame(['ok', 'probe', []], [$shown['status'], $shown['current_tab'], $shown['sections']]);
+        self::assertSame(['general' => 'General', 'probe' => 'Probe', 'unnamed' => 'unnamed'], $shown['tabs'], 'a tab whose key is no word is left out');
+        self::assertSame('<form>probe</form>', $shown['plugin_html']);
+        self::assertNotSame('', (string) $shown['plugin_csrf_token']);
+        self::assertStringContainsString('sess_user_language', $this->storedSession(), 'showing a tab drops nothing from the session');
+
+        // A plugin that forgets to return the tabs, or one that is gone, leaves the general tab.
+        foreach (['lost', 'gone'] as $tabs) {
+            $this->setting('profileprobe_tabs', $tabs);
+            $shown = $this->command('legacy-account-profile.php', 1, 'find', $find, 'main', self::SESSION);
+            self::assertSame(['ok', 'general', ['general' => 'General'], null], [$shown['status'], $shown['current_tab'], $shown['tabs'], $shown['plugin_html']]);
+        }
+        self::assertSame([], $this->pluginCalls());
+    }
+
+    /** A write for the tab of a plugin is that plugin's own. Once the tab is gone it is refused, and must not reach the core settings instead. */
+    public function testAWriteForAPluginTabNeverChangesTheCoreSettings(): void
+    {
+        $this->installProfilePlugin();
+        $this->database->exec("UPDATE user_auth SET graph_settings = 'on' WHERE id = 1");
+        $writes = [
+            'reset_all' => [],
+            'reset_setting' => ['name' => 'default_view_mode'],
+            'update_setting' => ['name' => 'default_view_mode', 'value' => '3'],
+            'save' => ['full_name' => 'Renamed', 'email_address' => '', 'settings' => ['default_view_mode' => '3']],
+        ];
+        foreach ($writes as $action => $payload) {
+            self::assertSame(['status' => 'ok'], $this->command('legacy-account-profile.php', 1, $action, ['tab' => 'probe'] + $payload), $action);
+            self::assertSame('2', $this->viewMode(), $action);
+        }
+        $calls = ['auth_profile_reset', 'auth_profile_reset_value default_view_mode', 'auth_profile_update_data probe', 'auth_profile_save'];
+        self::assertSame($calls, $this->pluginCalls());
+        self::assertSame('Renamed', $this->account(1)['full_name']);
+
+        $this->setting('profileprobe_refuses', 'on');
+        $refused = $this->command('legacy-account-profile.php', 1, 'save', ['tab' => 'probe'] + $writes['save']);
+        self::assertSame(['rejected', 'probe_value'], [$refused['status'], $refused['field']]);
+
+        $this->setting('profileprobe_tabs', 'gone');
+        $before = [$this->account(1), $this->settingsOf(1), $this->pluginCalls()];
+        foreach ($writes as $action => $payload) {
+            foreach (['probe', ['general']] as $tab) {
+                $refused = $this->command('legacy-account-profile.php', 1, $action, ['tab' => $tab, 'full_name' => 'Renamed again'] + $payload);
+                self::assertSame(['status' => 'rejected', 'message' => 'Invalid profile tab.', 'field' => null, 'parameters' => []], $refused, $action);
+            }
+        }
+        self::assertSame($before, [$this->account(1), $this->settingsOf(1), $this->pluginCalls()]);
+    }
+
+    /**
+     * A plugin with a profile tab of its own that notes every call for it. Its settings say
+     * which tabs it returns (nothing after 'lost', none of its own once 'gone') and whether it refuses a save.
+     */
+    private function installProfilePlugin(): void
+    {
+        self::assertTrue(mkdir($this->directory . '/plugins/profileprobe', 0700, true));
+        self::assertNotFalse(file_put_contents($this->directory . '/plugins/profileprobe/setup.php', <<<'PLUGIN'
+            <?php
+            function profileprobe_tabs(array $tabs): ?array
+            {
+                return match (read_config_option('profileprobe_tabs')) {
+                    'lost' => null,
+                    'gone' => $tabs,
+                    default => $tabs + ['probe' => 'Probe', 'unnamed' => ['display' => ['no text']], 'no word' => 'Left out'],
+                };
+            }
+            function profileprobe_show(string $tab): string
+            {
+                print '<form>' . $tab . '</form>';
+
+                return $tab;
+            }
+            function profileprobe_note(string $call): void
+            {
+                db_execute_prepared('INSERT INTO probe_calls (name) VALUES (?)', [$call]);
+            }
+            function profileprobe_action(array $arguments): void
+            {
+                profileprobe_note($arguments[0]);
+                if ($arguments[0] === 'auth_profile_save' && read_config_option('profileprobe_refuses') === 'on') {
+                    $_SESSION['sess_error_fields']['probe_value'] = 'probe_value';
+                }
+            }
+            function profileprobe_reset(string $name): string
+            {
+                profileprobe_note('auth_profile_reset_value ' . $name);
+
+                return $name;
+            }
+            function profileprobe_update(string $tab): string
+            {
+                profileprobe_note('auth_profile_update_data ' . $tab);
+
+                return $tab;
+            }
+            PLUGIN));
+        $this->database->exec("CREATE TABLE probe_calls (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(60) NOT NULL);
+            INSERT INTO plugin_config (directory, name, status, author, webpage, version) VALUES ('profileprobe', 'Profile probe', 1, 'Fixture', '', '1.0');
+            INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES
+                ('profileprobe', 'auth_profile_tabs', 'setup.php', 'profileprobe_tabs', 1),
+                ('profileprobe', 'auth_profile_run_action', 'setup.php', 'profileprobe_show', 1),
+                ('profileprobe', 'auth_profile_reset', 'setup.php', 'profileprobe_action', 1),
+                ('profileprobe', 'auth_profile_save', 'setup.php', 'profileprobe_action', 1),
+                ('profileprobe', 'auth_profile_reset_value', 'setup.php', 'profileprobe_reset', 1),
+                ('profileprobe', 'auth_profile_update_data', 'setup.php', 'profileprobe_update', 1)");
+    }
+
+    /** @return list<string> */
+    private function pluginCalls(): array
+    {
+        return $this->database->query('SELECT name FROM probe_calls ORDER BY id')->fetchAll(\PDO::FETCH_COLUMN);
+    }
+
+    private function setting(string $name, string $value): void
+    {
+        $this->database->prepare('REPLACE INTO settings (name, value) VALUES (?, ?)')->execute([$name, $value]);
+    }
+
+    /** @return array<string, mixed> */
+    private function account(int $id): array
+    {
+        return $this->database->query('SELECT * FROM user_auth WHERE id = ' . $id)->fetch(\PDO::FETCH_ASSOC);
+    }
+
+    /** @return array<string, string> */
+    private function settingsOf(int $id): array
+    {
+        return $this->database->query('SELECT name, value FROM settings_user WHERE user_id = ' . $id . ' ORDER BY name')->fetchAll(\PDO::FETCH_KEY_PAIR);
+    }
+
+    private function log(): string
+    {
+        return (string) file_get_contents($this->directory . '/log/cacti.log');
+    }
+
     /**
      * @param array<string, mixed> $payload
+     * @param array<string, string> $server what the command says about the browser
      * @return array<string, mixed>
      */
-    private function command(string $worker, int $actor, string $action, array $payload, string $database = 'main', ?string $session = null): array
+    private function command(string $worker, int $actor, string $action, array $payload, string $database = 'main', ?string $session = null, array $server = []): array
     {
         $process = $this->runLegacyScript($worker, json_encode([
             'actor' => $actor,
             'action' => $action,
             'database' => $database,
             'payload' => $payload,
+            'server' => $server,
             ...($session === null ? [] : ['session_id' => $session, 'session_path' => $this->directory . '/sessions']),
         ], JSON_THROW_ON_ERROR));
         self::assertSame(1, preg_match('/\A' . self::MARKERS[$worker] . '=(\{.*\})\n\z/D', $process->getOutput(), $match), $process->getOutput() . $process->getErrorOutput());

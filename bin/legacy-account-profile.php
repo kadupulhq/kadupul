@@ -131,10 +131,6 @@ try {
         throw new RuntimeException('Access denied.');
     }
 
-    $requestedTab = is_string($payload['tab'] ?? null) && preg_match('/\A[a-zA-Z_]{1,40}\z/', $payload['tab']) === 1
-        ? $payload['tab']
-        : 'general';
-
     $rawTabs = [
         'general' => [
             'display' => __('General'),
@@ -156,7 +152,12 @@ try {
     if ($tabs === []) {
         $tabs = ['general' => __('General')];
     }
-    $currentTab = isset($tabs[$requestedTab]) ? $requestedTab : 'general';
+    $requestedTab = $payload['tab'] ?? 'general';
+    $currentTab = is_string($requestedTab) && isset($tabs[$requestedTab]) ? $requestedTab : 'general';
+    // A page may show another tab instead, but a write for a tab that is gone must not change the core settings.
+    if ($command['action'] !== 'find' && $requestedTab !== $currentTab) {
+        throw new AccountProfileRejected('Invalid profile tab.');
+    }
 
     if ($command['action'] === 'find') {
         $canEditGraphSettings = (bool) is_view_allowed('graph_settings');
