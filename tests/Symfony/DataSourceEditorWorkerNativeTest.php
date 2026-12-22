@@ -329,6 +329,7 @@ final class DataSourceEditorWorkerNativeTest extends TestCase
         foreach ([
             'no name' => [['name' => ' '], [], 'ds_name'],
             'a path elsewhere' => [['data_source_path' => '/etc/passwd'], [], 'ds_data_source_path'],
+            'a repeated placeholder' => [['data_source_path' => '<path_rra>/<path_rra>/fresh.rrd'], [], 'ds_data_source_path'],
             'no step' => [['rrd_step' => '0'], [], 'ds_rrd_step'],
             'an unknown profile' => [['data_source_profile_id' => '99'], [], 'ds_data_source_profile_id'],
             'an item name with a space' => [[], ['data_source_name' => 'in octets'], 'rrd_0_data_source_name'],
