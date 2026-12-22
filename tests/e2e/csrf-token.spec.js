@@ -36,15 +36,18 @@ async function finish(page) {
   await page.goto(endpoint);
 }
 
-async function decision(page) {
+// The endpoint's verdict on what the action submits. The pages before and after
+// the submission share one path, so waitForURL() would accept the page being
+// left; only the next load event belongs to the answer.
+async function decision(page, submit) {
+  await Promise.all([page.waitForEvent('load'), submit()]);
+  expect(new URL(page.url()).pathname).toBe(endpoint);
   return JSON.parse(await page.locator('body').innerText());
 }
 
 test('a same-origin POST form submits the page token and the server accepts it', async ({ page }) => {
   const { token } = await open(page, 'save');
-  await page.locator('#save button').click();
-  await page.waitForURL(url => url.pathname === endpoint);
-  const result = await decision(page);
+  const result = await decision(page, () => page.locator('#save button').click());
   expect(result).toMatchObject({ method: 'POST', valid: true, field: token, query: '' });
   expect(page.url()).not.toContain(token);
   await finish(page);
@@ -102,9 +105,7 @@ test('a submitter formaction decides the destination in both directions', async 
   expect(new URLSearchParams(foreignRequests[0].body).has('_csrf_token')).toBe(false);
 
   ({ token } = await open(page, markup));
-  await page.locator('#back').click();
-  await page.waitForURL(url => url.pathname === endpoint);
-  expect(await decision(page)).toMatchObject({ valid: true, field: token });
+  expect(await decision(page, () => page.locator('#back').click())).toMatchObject({ valid: true, field: token });
 
   ({ token } = await open(page, markup));
   await page.locator('#asget').click();
@@ -137,9 +138,7 @@ test('a <base> pointing elsewhere moves relative targets off-origin, and the tok
 test('a same-origin <base> keeps relative targets local and tokened', async ({ page }) => {
   const markup = 'relative-local';
   const { token } = await open(page, markup, { base: 'local' });
-  await page.locator('#relative button').click();
-  await page.waitForURL(url => url.pathname === endpoint);
-  expect(await decision(page)).toMatchObject({ valid: true, field: token });
+  expect(await decision(page, () => page.locator('#relative button').click())).toMatchObject({ valid: true, field: token });
   await finish(page);
 });
 
@@ -163,9 +162,7 @@ test('content replaced by AJAX and a second copy of the script keep one working 
     };
   }, endpoint);
   expect(state).toEqual({ same: true, fields: 0 });
-  await page.locator('#late button').click();
-  await page.waitForURL(url => url.pathname === endpoint);
-  const result = await decision(page);
+  const result = await decision(page, () => page.locator('#late button').click());
   expect(result).toMatchObject({ valid: true, field: token });
   await finish(page);
 });
@@ -174,9 +171,7 @@ test('under the shipped CSP a foreign <base> is ignored, so relative targets sta
   const markup = 'relative-local';
   const { token, foreignRequests } = await open(page, markup, { base: 'foreign' });
   expect(await page.evaluate(() => document.baseURI)).toBe(`${origin}${endpoint.replace(/[^/]*$/, '')}` + 'csrf-token-endpoint.php?' + new URL(page.url()).search.slice(1));
-  await page.locator('#relative button').click();
-  await page.waitForURL(url => url.pathname === endpoint);
-  expect(await decision(page)).toMatchObject({ valid: true, field: token });
+  expect(await decision(page, () => page.locator('#relative button').click())).toMatchObject({ valid: true, field: token });
   expect(foreignRequests).toHaveLength(0);
   await finish(page);
 });
@@ -184,8 +179,6 @@ test('under the shipped CSP a foreign <base> is ignored, so relative targets sta
 test('a programmatic submit() is protected and causes no CSP violation', async ({ page }) => {
   const { token } = await open(page, 'auto');
   expect(await page.evaluate(() => window.violations)).toEqual([]);
-  await page.evaluate(() => document.getElementById('auto').submit());
-  await page.waitForURL(url => url.pathname === endpoint);
-  expect(await decision(page)).toMatchObject({ valid: true, field: token, query: '' });
+  expect(await decision(page, () => page.evaluate(() => document.getElementById('auto').submit()))).toMatchObject({ valid: true, field: token, query: '' });
   await finish(page);
 });
