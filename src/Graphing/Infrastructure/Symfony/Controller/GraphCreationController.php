@@ -81,10 +81,10 @@ final readonly class GraphCreationController
         $rows = (int) $rowsRaw;
 
         $queryPages = [];
-        foreach ($query as $qk => $qv) {
-            // PHP makes a numeric parameter name an integer.
-            if (preg_match('/\Apage([1-9][0-9]{0,9})\z/', (string) $qk, $m) === 1) {
-                $pStr = is_int($qv) ? (string) $qv : $qv;
+        // PHP turns numeric keys into integers, so every key is read as text.
+        foreach (array_map(strval(...), array_keys($query)) as $key) {
+            if (preg_match('/\Apage([1-9][0-9]{0,9})\z/', $key, $m) === 1) {
+                $pStr = is_int($query[$key]) ? (string) $query[$key] : $query[$key];
                 if (!is_string($pStr) || preg_match('/\A[1-9][0-9]{0,4}\z/', $pStr) !== 1) {
                     return $this->text('Invalid New Graphs request.', 400, $translator);
                 }

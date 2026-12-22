@@ -15,27 +15,25 @@ use PHPUnit\Framework\TestCase;
 
 final class GraphCreationPreferenceTest extends TestCase
 {
-    /** @return iterable<string, array{int, int, ?int, 3?: int}> rows, type, the rows saved or null when refused, the site's rows */
+    /** @return iterable<string, array{int, int, bool}> rows, type, whether they are saved */
     public static function filters(): iterable
     {
-        yield 'offered rows' => [30, 5, 30];
-        yield 'the configured page size' => [-1, 5, 50];
-        yield 'every type' => [30, -2, 30];
-        yield 'the highest query' => [30, 16777215, 30];
-        yield 'the largest configured size' => [-1, 5, 5000, 5000];
-        yield 'rows that are not offered' => [31, 5, null];
-        yield 'a configured size of nothing' => [-1, 5, null, 0];
-        yield 'a configured size beyond the limit' => [-1, 5, null, 5001];
-        yield 'no type' => [30, 0, null];
-        yield 'a type below the choices' => [30, -3, null];
-        yield 'a query beyond the column' => [30, 16777216, null];
+        yield 'offered rows' => [30, 5, true];
+        yield 'the page size of the installation, which the worker knows' => [-1, 5, true];
+        yield 'every type' => [30, -2, true];
+        yield 'the highest query' => [30, 16777215, true];
+        yield 'rows that are not offered' => [31, 5, false];
+        yield 'no rows' => [0, 5, false];
+        yield 'no type' => [30, 0, false];
+        yield 'a type below the choices' => [30, -3, false];
+        yield 'a query beyond the column' => [30, 16777216, false];
     }
 
     #[DataProvider('filters')]
-    public function testTheFiltersAreSavedTogetherOrNotAtAll(int $rows, int $type, ?int $saved, int $default = 50): void
+    public function testTheFiltersAreSavedTogetherOrNotAtAll(int $rows, int $type, bool $saved): void
     {
-        $preference = GraphCreationPreference::filters($rows, $type, [10, 30], $default);
-        self::assertSame($saved === null ? null : [['num_rows_table' => $saved, 'graph_type' => $type], $type, null], $preference === null ? null : [$preference->settings, $preference->query, $preference->item]);
+        $preference = GraphCreationPreference::filters($rows, $type, [10, 30]);
+        self::assertSame($saved ? [['num_rows_table' => $rows, 'graph_type' => $type], $type, null] : null, $preference === null ? null : [$preference->settings, $preference->query, $preference->item]);
     }
 
     public function testAQueryRemembersItsGraphType(): void
