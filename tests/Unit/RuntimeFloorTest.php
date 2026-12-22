@@ -1,0 +1,59 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/*
+ * The preflight runs unchanged in a child process. Its version constant is
+ * unqualified, so a namespace can stand in for another PHP release.
+ */
+function runtime_floor_preflight(int $version): array
+{
+    $source = file_get_contents(dirname(__DIR__, 2) . '/include/runtime.php');
+    expect($source)->toStartWith('<?php');
+    $code = "namespace OtherRelease; const PHP_VERSION_ID = $version;" . substr($source, strlen('<?php')) . "\necho 'started';";
+    $process = proc_open([PHP_BINARY, '-r', $code], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    $output = [stream_get_contents($pipes[1]), trim(stream_get_contents($pipes[2]))];
+
+    return [proc_close($process), ...$output];
+}
+
+test('the preflight stops releases below the floor before anything loads', function (int $version, array $expected): void {
+    expect(runtime_floor_preflight($version))->toBe($expected);
+})->with([
+    '8.3.99' => [80399, [1, '', 'Kadupul main requires PHP 8.4.1 or later.']],
+    '8.4.0' => [80400, [1, '', 'Kadupul main requires PHP 8.4.1 or later.']],
+    '8.4.1' => [80401, [0, 'started', '']],
+    '8.5.0' => [80500, [0, 'started', '']],
+]);
+
+test('every declaration of the PHP floor names the same release', function (): void {
+    $root = dirname(__DIR__, 2);
+    $application = json_decode(file_get_contents($root . '/composer.json'), true, flags: JSON_THROW_ON_ERROR);
+    $runner = json_decode(file_get_contents($root . '/tests/composer.json'), true, flags: JSON_THROW_ON_ERROR);
+    $infrastructure = $root . '/src/Platform/Infrastructure/Legacy/';
+
+    expect($application['require']['php'])->toBe('>=8.4.1')
+        ->and($application['config']['platform']['php'])->toBe('8.4.1')
+        ->and($runner['config']['platform']['php'])->toBe('8.4.1')
+        ->and(file_get_contents($infrastructure . 'NativeInstallerBackend.php'))->toContain("version_compare(PHP_VERSION, '8.4.1', '>=')")
+        ->and(file_get_contents($root . '/README.md'))->toContain('| `main` | 8.4.1 or later |');
+});
+
+test('tests load the application\'s packages and only the runner from its own tree', function (string $class, string $tree): void {
+    $file = (new ReflectionClass($class))->getFileName();
+
+    expect($file)->toStartWith(dirname(__DIR__, 2) . $tree);
+})->with([
+    'Symfony Console' => [Symfony\Component\Console\Application::class, '/include/vendor/symfony/console/'],
+    'Symfony HTTP kernel' => [Symfony\Component\HttpKernel\Kernel::class, '/include/vendor/symfony/http-kernel/'],
+    'Symfony Process' => [Symfony\Component\Process\Process::class, '/include/vendor/symfony/process/'],
+    'service contracts' => [Symfony\Contracts\Service\ResetInterface::class, '/include/vendor/symfony/service-contracts/'],
+    'PHPUnit' => [PHPUnit\Framework\TestCase::class, '/tests/vendor/phpunit/phpunit/'],
+    'coverage' => [SebastianBergmann\CodeCoverage\CodeCoverage::class, '/tests/vendor/phpunit/php-code-coverage/'],
+    'Pest' => [Pest\Expectation::class, '/tests/vendor/pestphp/pest/'],
+]);

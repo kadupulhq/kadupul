@@ -3,6 +3,7 @@
   <testsuites>
     <testsuite name="Spikekill">
       <file>Unit/ReindexPublicationOutcomeTest.php</file>
+      <file>Unit/RuntimeFloorTest.php</file>
       <file>Unit/RemoteReindexOutcomeTest.php</file>
       <file>Unit/Core/Rrd/RrdWindowsOneShotTest.php</file>
       <file>Unit/Security/MarkerBeforeExitCheckTest.php</file>

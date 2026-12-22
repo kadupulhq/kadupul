@@ -1,6 +1,6 @@
 # phpseclib branch policy
 
-- Main: Composer-managed phpseclib `^4.0`, PHP >=8.4.
+- Main: Composer-managed phpseclib `^4.0`, PHP >=8.4.1.
 - `lts/1.2`: Composer-managed phpseclib `^4.0`, existing PHP >=8.1 support.
 
 `composer.lock` on each branch records the installed version.

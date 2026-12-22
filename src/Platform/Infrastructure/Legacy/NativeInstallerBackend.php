@@ -79,7 +79,7 @@ final class NativeInstallerBackend implements InstallerBackend
         $check = static function (string $name, bool $ok, string $observed, string $remedy) use (&$checks): void {
             $checks[] = ['name' => $name, 'ok' => $ok, 'observed' => $observed, 'remedy' => $remedy];
         };
-        $check('PHP runtime', version_compare(PHP_VERSION, '8.4.0', '>='), PHP_VERSION, 'Configure PHP 8.4 or newer for both the web service and CLI.');
+        $check('PHP runtime', version_compare(PHP_VERSION, '8.4.1', '>='), PHP_VERSION, 'Configure PHP 8.4.1 or newer for both the web service and CLI.');
         array_push($checks, ...InstallerRuntimeChecks::inspect($this->projectDir, PHP_SAPI !== 'cli'));
         $autocommit = !$this->database()->inTransaction()
             && $this->functions->text($this->query('SELECT @@session.autocommit')->fetchColumn()) === '1';
