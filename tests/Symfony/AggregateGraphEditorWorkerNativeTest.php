@@ -254,6 +254,43 @@ final class AggregateGraphEditorWorkerNativeTest extends TestCase
         self::assertSame(['0:20', '0:26', '0:27', '11:20', '11:26'], $placed());
     }
 
+    /**
+     * The tree editor locks a tree and then its items. A placement that read the
+     * items first would block the editor's write while it waits for the tree.
+     */
+    public function testAPlacementWaitsForTheTreeBeforeItLocksTheItems(): void
+    {
+        $this->db->exec("INSERT INTO graph_tree (id, name, sort_type, user_id) VALUES (3, 'Main', 1, 9);
+            INSERT INTO graph_tree_items (id, parent, position, graph_tree_id, title, host_id, site_id, local_graph_id) VALUES (10, 0, 1, 3, 'Core', 0, 0, 0)");
+        $payload = $this->confirmed('place-on-tree', [26], ['tree_id' => 3, 'tree_item_id' => 10]);
+        $worker = new ApplicationWorker(self::$candidate, 'bin/legacy-aggregate-graph-editor.php');
+        $process = $worker->process(
+            json_encode(['actor' => 9, 'action' => 'apply', 'id' => 0, 'nonce' => str_repeat('a', 32), 'payload' => $payload], JSON_THROW_ON_ERROR),
+            ['KADUPUL_NATIVE_WORKER_TEST_SCHEMA' => $this->schema, 'KADUPUL_NATIVE_WORKER_TEST_POLLER' => '1']
+        );
+        $waiting = self::$administrator?->prepare("SELECT COUNT(*) FROM information_schema.processlist WHERE db = ? AND command <> 'Sleep' AND info LIKE '%FROM graph_tree WHERE%FOR UPDATE%'");
+        self::assertInstanceOf(\PDOStatement::class, $waiting);
+
+        $this->db->exec('SET innodb_lock_wait_timeout = 5');
+        $this->db->beginTransaction();
+        $this->db->query('SELECT id FROM graph_tree WHERE id = 3 FOR UPDATE')->fetchAll();
+        $process->start();
+        $seen = 0;
+        for ($try = 0; $try < 300 && $seen === 0 && $process->isRunning(); $try++) {
+            usleep(100_000);
+            $waiting->execute([$this->schema]);
+            $seen = (int) $waiting->fetchColumn();
+        }
+        $this->db->exec("INSERT INTO graph_tree_items (id, parent, position, graph_tree_id, title, host_id, site_id, local_graph_id) VALUES (11, 10, 1, 3, 'Links', 0, 0, 0)");
+        $this->db->commit();
+        $process->wait();
+        $worker->admit($process->getErrorOutput());
+
+        self::assertSame(1, $seen, 'The placement never waited for the tree: ' . $process->getOutput());
+        self::assertStringContainsString('"status":"ok"', $process->getOutput());
+        self::assertSame(['10:Links:0', '10::26'], $this->column('SELECT CONCAT(parent, ":", title, ":", local_graph_id) FROM graph_tree_items WHERE parent = 10 ORDER BY id'));
+    }
+
     public function testASaveStoresTheTitleTheSettingsAndTheGraphParameters(): void
     {
         $payload = $this->payload();

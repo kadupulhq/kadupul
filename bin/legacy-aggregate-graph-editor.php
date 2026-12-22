@@ -811,6 +811,8 @@ try {
             if ($treeId < 1 || $branchId < 0 || !is_tree_allowed($treeId) || !api_tree_branch_in_tree($treeId, $branchId)) {
                 throw new DataInputWorkerDenied();
             }
+            // The tree before its items, as api_tree_item_save() and the tree editor lock them.
+            $db->prepare('SELECT id FROM graph_tree WHERE id = ? FOR UPDATE')->execute([$treeId]);
             $dupCheck = $db->prepare('SELECT id FROM graph_tree_items WHERE graph_tree_id = ? AND parent = ? AND local_graph_id = ? FOR UPDATE');
             foreach ($ids as $gid) {
                 $dupCheck->execute([$treeId, $branchId, $gid]);
