@@ -361,15 +361,18 @@ try {
         };
         $offset = ($page - 1) * $rows;
         $limit = $rows + 1;
+        // Plugins may narrow the list. The aliases they can name are those of the query below.
+        $sqlWhere = (string) api_plugin_hook_function('graphs_sql_where', $sqlWhere);
         $fetched = db_fetch_assoc("SELECT gtg.id, gl.id AS local_graph_id, gtg.height, gtg.width,
-            gtg.title_cache, gt.name, gl.host_id,
-            IF(gl.graph_template_id = 0, 0, IF(gl.snmp_query_id = 0, 1, 2)) AS graph_source,
+            gtg.title_cache, gt.name, gl.host_id, gl.snmp_query_graph_id,
+            IF(gl.graph_template_id = 0, " . GRAPH_SOURCE_PLAIN . ', IF(gl.snmp_query_id = 0, ' . GRAPH_SOURCE_TEMPLATE . ', ' . GRAPH_SOURCE_DATA_QUERY . ")) AS graph_source,
             IF(gl.snmp_query_id > 0, sqg.name, gt.name) AS source_name
             FROM graph_local AS gl
             INNER JOIN graph_templates_graph AS gtg ON gl.id = gtg.local_graph_id
             LEFT JOIN graph_templates AS gt ON gl.graph_template_id = gt.id
             LEFT JOIN aggregate_graphs AS ag ON ag.local_graph_id = gl.id
             LEFT JOIN host AS h ON h.id = gl.host_id
+            LEFT JOIN sites AS s ON s.id = h.site_id
             LEFT JOIN snmp_query_graph AS sqg ON gl.snmp_query_id = sqg.snmp_query_id
                 AND gl.graph_template_id = sqg.graph_template_id
                 AND gl.snmp_query_graph_id = sqg.id
@@ -381,18 +384,26 @@ try {
         $hasNext = count($fetched) > $rows;
         $records = [];
         foreach (array_slice($fetched, 0, $rows) as $row) {
-            $srcCode = (int) ($row['graph_source'] ?? 0);
-            $srcLabel = match ($srcCode) {
-                1 => __('Graph Template'),
-                2 => __('Data Query'),
-                default => __('Not Templated'),
-            };
+            $graphId = (int) $row['local_graph_id'];
+            $sourceName = (string) ($row['source_name'] ?? '') ?: __('Not Found');
+            if ((int) $row['graph_source'] === GRAPH_SOURCE_DATA_QUERY) {
+                $srcLabel = __('Data Query');
+                $sourceName = (int) $row['snmp_query_graph_id'] > 0 ? $sourceName : __('Damaged Graph');
+            } elseif ((int) $row['graph_source'] === GRAPH_SOURCE_TEMPLATE) {
+                $srcLabel = __('Graph Template');
+            } else {
+                $srcLabel = __('Not Templated');
+                // A plugin that makes graphs of its own names them and their source.
+                $details = api_plugin_hook_function('customize_template_details', ['id' => $graphId, 'name' => __('Not Templated'), 'url' => '', 'source' => GRAPH_SOURCE_PLAIN]);
+                $sourceName = (string) ($details['name'] ?? '');
+                $row = api_plugin_hook_function('customize_graph', $row);
+            }
             $title = (string) ($row['title_cache'] ?? '');
             $records[] = [
-                'id' => (int) $row['local_graph_id'],
-                'title' => $title !== '' ? $title : sprintf('#%d', (int) $row['local_graph_id']),
+                'id' => $graphId,
+                'title' => $title !== '' ? $title : sprintf('#%d', $graphId),
                 'source_type' => $srcLabel,
-                'source_name' => (string) ($row['source_name'] ?? '') ?: __('Not Templated'),
+                'source_name' => $sourceName,
                 'size' => (int) ($row['height'] ?? 0) . 'x' . (int) ($row['width'] ?? 0),
             ];
         }

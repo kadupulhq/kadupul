@@ -53,7 +53,7 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
 
                 function graphprobe_where(string $where): string
                 {
-                    return $where . " AND s.name = 'Site three' AND gt.name IS NULL";
+                    return $where . " AND s.name = 'Site three' AND gtg.title_cache = 'Memory'";
                 }
 
                 function graphprobe_details(array $details): array
@@ -179,7 +179,8 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
             'custom list of nothing valid' => [['local_graph_ids' => 'x'], [], null],
             'by id, descending' => [['sort_column' => 'local_graph_id', 'sort_direction' => 'DESC'], [104, 103, 102, 101], null],
             'by size' => [['sort_column' => 'height'], [101, 102, 103, 104], null],
-            'by source name' => [['sort_column' => 'source_name', 'source' => 1], [102], null],
+            'by source type' => [['sort_column' => 'graph_source'], [101, 104, 103, 102], null],
+            'by source name' => [['sort_column' => 'source_name', 'sort_direction' => 'DESC', 'host_id' => 12], [102, 103, 101], null],
         ] as $case => [$filters, $expected, $header]) {
             $page = $this->listing($filters);
             self::assertSame($expected, array_column($page['records'], 'id'), $case);
@@ -191,6 +192,23 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         $second = $this->listing(['rows' => 3, 'page' => 2]);
         self::assertSame([[104, 101, 102], true], [array_column($first['records'], 'id'), $first['has_next']]);
         self::assertSame([[103], false], [array_column($second['records'], 'id'), $second['has_next']]);
+    }
+
+    public function testPluginsNarrowTheListAndNameTheGraphsOfTheirOwn(): void
+    {
+        $this->catalog();
+        $this->db->exec("DELETE FROM snmp_query_graph;
+            DELETE FROM graph_templates;
+            UPDATE graph_local SET snmp_query_graph_id = 0 WHERE id = 103;");
+        // A template or graph type that is gone is named so, not shown as a graph that never had one.
+        self::assertSame([101 => 'Not Templated', 102 => 'Not Found', 103 => 'Damaged Graph'], array_column($this->listing(['host_id' => 12])['records'], 'source_name', 'id'));
+        $this->db->exec("INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES ('graphprobe', 'customize_template_details', 'setup.php', 'graphprobe_details', 1),
+            ('graphprobe', 'customize_graph', 'setup.php', 'graphprobe_graph', 1)");
+        $named = $this->listing(['host_id' => 12])['records'];
+        self::assertSame([101 => 'Described by a plugin', 102 => 'Not Found', 103 => 'Damaged Graph'], array_column($named, 'source_name', 'id'));
+        self::assertSame([101 => 'Plugin title of 101', 102 => 'Memory', 103 => 'Traffic'], array_column($named, 'title', 'id'));
+        $this->db->exec("INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES ('graphprobe', 'graphs_sql_where', 'setup.php', 'graphprobe_where', 1)");
+        self::assertSame([102], array_column($this->listing()['records'], 'id'));
     }
 
     public function testOrphanedGraphsAreThoseWhoseDataSourceIsGone(): void
