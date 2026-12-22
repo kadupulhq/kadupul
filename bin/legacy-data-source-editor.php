@@ -541,10 +541,12 @@ try {
                 $hostHostname = $hostId > 0 ? (string) db_fetch_cell_prepared('SELECT hostname FROM host WHERE id = ?', [$hostId]) : '';
                 foreach (db_fetch_assoc_prepared("SELECT id, name, data_name, type_code, allow_nulls FROM data_input_fields WHERE data_input_id = ? AND input_output = 'in' ORDER BY name, id", [$dataInputId]) as $cf) {
                     $cfId = (int) $cf['id'];
-                    $hostDerived = $hostId > 0 && ($cf['type_code'] ?? '') !== '' && preg_match('/^' . VALID_HOST_FIELDS . '$/i', (string) $cf['type_code']) === 1;
                     $canTemplate = $templateId === 0
                         ? 'on'
                         : (string) db_fetch_cell_prepared('SELECT t_value FROM data_input_data WHERE data_template_data_id = ? AND data_input_field_id = ?', [$templateDataId, $cfId]);
+                    // A template can leave a device field, such as the SNMP community, to each of its data sources.
+                    $hostDerived = $hostId > 0 && ($templateId === 0 || $canTemplate !== 'on')
+                        && preg_match('/^' . VALID_HOST_FIELDS . '$/i', (string) ($cf['type_code'] ?? '')) === 1;
                     $secret = dataSourceWorkerIsSecret($cf);
                     $storedVal = $storedCustom[$cfId] ?? '';
                     $customFields[] = [

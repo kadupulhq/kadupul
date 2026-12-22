@@ -616,6 +616,17 @@ final class DataSourceEditorWorkerNativeTest extends TestCase
         self::assertSame($before, $this->state());
     }
 
+    public function testATemplateCanLeaveADeviceFieldToItsDataSources(): void
+    {
+        $this->db->exec('UPDATE data_local SET host_id = 12 WHERE id = 43');
+        $fields = array_column($this->ok('find', [], 43)['custom_fields'], null, 'id');
+        self::assertSame([[false, true], [true, false]], array_map(static fn(int $id): array => [$fields[$id]['editable'], $fields[$id]['host_derived']], [1, 2]));
+
+        $this->ok('save', $this->post(43, ['custom_2' => 'own community']), 43);
+        self::assertSame(['own community', 'allowed.invalid'], [$this->custom(43)['2'], $this->row('SELECT hostname FROM host WHERE id = 12')['hostname']]);
+        self::assertSame('own community', $this->row('SELECT snmp_community FROM poller_item WHERE local_data_id = 43')['snmp_community']);
+    }
+
     public function testTheWorkerServesOnlyItsOwnActorsAndCommands(): void
     {
         $before = $this->state();
