@@ -23,6 +23,7 @@ ob_start();
 require __DIR__ . '/../include/cli_check.php';
 require_once __DIR__ . '/../lib/data_input_worker.php';
 require_once __DIR__ . '/worker-io.php';
+require_once __DIR__ . '/worker-graph-parameters.php';
 foreach ([
     'api_aggregate', 'api_automation', 'api_data_source', 'api_device',
     'api_graph', 'graph_data_removal', 'api_tree', 'data_query', 'graphs',
@@ -525,66 +526,36 @@ try {
 
             $inputFields = [];
             if ($templateId > 0) {
-                $taskChoices = null;
-                foreach (db_fetch_assoc_prepared('SELECT id, name, column_name FROM graph_template_input WHERE graph_template_id = ? ORDER BY name, id', [$templateId]) as $inp) {
+                $controls = \Kadupul\LegacyWorker\graph_parameter_fields($db, $struct_graph_item, 'graph_templates_item', ['task_item_id']);
+                foreach (db_fetch_assoc_prepared('SELECT id, name, column_name FROM graph_template_input WHERE graph_template_id = ? ORDER BY column_name, name, id', [$templateId]) as $inp) {
                     $col = graph_template_input_column($inp['column_name'] ?? null);
                     if ($col === null) {
                         continue;
                     }
                     $inpId = (int) $inp['id'];
-                    $currentVal = (string) db_fetch_cell_prepared(
+                    $current = db_fetch_row_prepared(
                         "SELECT gti.`$col` FROM graph_template_input_defs AS gtid INNER JOIN graph_templates_item AS gti ON gtid.graph_template_item_id = gti.local_graph_template_item_id WHERE gti.local_graph_id = ? AND gtid.graph_template_input_id = ? ORDER BY gti.sequence LIMIT 1",
                         [$id, $inpId],
                     );
-                    $kind = 'text';
+                    if ($current === []) {
+                        // The graph has no item that the input sets, so there is nothing to show or to save.
+                        continue;
+                    }
+                    $currentVal = (string) $current[$col];
                     $choices = [];
                     if ($col === 'task_item_id') {
                         $kind = 'choice';
-                        $taskChoices ??= graphWorkerTaskItemChoices($db, $hostId > 0 ? $hostId : -1, -1, (int) $currentVal);
-                        foreach ($taskChoices as $tc) {
+                        foreach (graphWorkerTaskItemChoices($db, $hostId > 0 ? $hostId : -1, -1, (int) $currentVal) as $tc) {
                             $choices[(string) $tc['id']] = $tc['label'];
                         }
-                        if (!isset($choices[$currentVal])) {
-                            $taskExtra = graphWorkerTaskItemChoices($db, -1, -1, (int) $currentVal);
-                            foreach ($taskExtra as $tc) {
-                                $choices[(string) $tc['id']] = $tc['label'];
-                            }
-                        }
-                    } elseif ($col === 'color_id') {
-                        $kind = 'choice';
-                        $choices['0'] = __('None');
-                        foreach (db_fetch_assoc("SELECT id, IF(name != '', CONCAT(name, ' (#', hex, ')'), CONCAT('#', hex)) AS label FROM colors ORDER BY name, hex") as $c) {
-                            $choices[(string) $c['id']] = (string) $c['label'];
-                        }
-                    } elseif ($col === 'consolidation_function_id') {
-                        $kind = 'choice';
-                        foreach ($consolidation_functions ?? [1 => 'AVERAGE', 2 => 'MIN', 3 => 'MAX', 4 => 'LAST'] as $ck => $cv) {
-                            $choices[(string) $ck] = (string) $cv;
-                        }
-                    } elseif ($col === 'cdef_id') {
-                        $kind = 'choice';
-                        $choices['0'] = __('None');
-                        foreach (db_fetch_assoc('SELECT id, name FROM cdef ORDER BY name') as $cd) {
-                            $choices[(string) $cd['id']] = (string) $cd['name'];
-                        }
-                    } elseif ($col === 'vdef_id') {
-                        $kind = 'choice';
-                        $choices['0'] = __('None');
-                        foreach (db_fetch_assoc('SELECT id, name FROM vdef ORDER BY name') as $vd) {
-                            $choices[(string) $vd['id']] = (string) $vd['name'];
-                        }
-                    } elseif ($col === 'gprint_id') {
-                        $kind = 'choice';
-                        foreach (db_fetch_assoc('SELECT id, name FROM graph_templates_gprint ORDER BY name') as $gp) {
-                            $choices[(string) $gp['id']] = (string) $gp['name'];
-                        }
-                    } elseif ($col === 'graph_type_id') {
-                        $kind = 'choice';
-                        foreach ($graph_item_types ?? [] as $gk => $gv) {
-                            $choices[(string) $gk] = (string) $gv;
-                        }
-                    } elseif (in_array($col, ['hard_return', 'shift'], true)) {
-                        $kind = 'checkbox';
+                    } else {
+                        ['method' => $method, 'none' => $none, 'options' => $offered] = $controls[$col];
+                        $kind = $method === 'checkbox' ? 'checkbox' : ($offered === null ? 'text' : 'choice');
+                        $choices = ($none === null ? [] : ['0' => $none]) + array_column($offered ?? [], 'label', 'value');
+                    }
+                    if ($kind === 'choice' && !isset($choices[$currentVal])) {
+                        // A stored value that is no longer offered stays selected until the user replaces it.
+                        $choices = [$currentVal => $currentVal === '' ? __('None') : '#' . $currentVal] + $choices;
                     }
 
                     $inputFields[] = [
@@ -914,10 +885,7 @@ try {
         foreach ($graph_item_types ?? [] as $gk => $gv) {
             $types[(int) $gk] = (string) $gv;
         }
-        $colors = [0 => __('None')];
-        foreach (db_fetch_assoc("SELECT id, IF(name != '', CONCAT(name, ' (#', hex, ')'), CONCAT('#', hex)) AS label FROM colors ORDER BY name, hex") as $c) {
-            $colors[(int) $c['id']] = (string) $c['label'];
-        }
+        $colors = [0 => __('None')] + array_column(\Kadupul\LegacyWorker\color_choices($db), 'label', 'value');
         $cfs = [];
         foreach ($consolidation_functions ?? [1 => 'AVERAGE', 2 => 'MIN', 3 => 'MAX', 4 => 'LAST'] as $ck => $cv) {
             $cfs[(int) $ck] = (string) $cv;

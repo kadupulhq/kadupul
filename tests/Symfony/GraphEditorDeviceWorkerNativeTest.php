@@ -11,6 +11,7 @@ namespace Kadupul\Tests;
 
 require_once __DIR__ . '/NativeWorkerCandidate.php';
 
+use Kadupul\Graphing\Domain\GraphTemplateInputColumn;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -268,6 +269,71 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
         // A Graph without its own row is in no list and opens nowhere.
         $this->db->exec('DELETE FROM graph_templates_graph WHERE local_graph_id = 101');
         self::assertSame(['denied', []], $this->refusal('find', [], 101));
+    }
+
+    /**
+     * Graph 102 of device 12 comes from graph template 5, which leaves the title and the height to the graph and has
+     * one input for every column of its LINE1 item 51. Item 52 is its legend. Graph template 6 is a second one.
+     */
+    private function templated(): void
+    {
+        $this->graph(102, 302, 402, 502);
+        $this->db->exec("INSERT INTO graph_templates (id, hash, name) VALUES (5, 'a5', 'Memory template'), (6, 'a6', 'Swap template');
+            INSERT INTO graph_templates_graph (id, local_graph_id, graph_template_id, title, t_title, height, t_height, width, base_value, image_format_id) VALUES
+                (50, 0, 5, 'Memory', 'on', 120, 'on', 500, 1000, 1), (60, 0, 6, 'Swap', '', 90, '', 400, 1024, 3);
+            INSERT INTO data_template (id, hash, name) VALUES (8, 'f8', 'Memory source');
+            INSERT INTO data_template_rrd (id, hash, local_data_id, data_template_id, data_source_name) VALUES (80, '', 0, 8, 'value');
+            INSERT INTO graph_templates_item (id, hash, local_graph_id, graph_template_id, task_item_id, color_id, graph_type_id, consolidation_function_id, gprint_id, text_format, sequence) VALUES
+                (51, '', 0, 5, 80, 9, 4, 1, 2, 'Used', 1), (52, '', 0, 5, 80, 0, 9, 4, 2, 'Current:', 2), (61, '', 0, 6, 80, 11, 7, 1, 2, 'Swapped', 1);
+            UPDATE graph_local SET graph_template_id = 5 WHERE id = 102;
+            UPDATE graph_templates_graph SET graph_template_id = 5, local_graph_template_graph_id = 50 WHERE local_graph_id = 102;
+            UPDATE graph_templates_item SET graph_template_id = 5, local_graph_template_item_id = 51, color_id = 9, consolidation_function_id = 1, gprint_id = 2, text_format = 'Used' WHERE id = 502;
+            INSERT INTO graph_templates_item (id, hash, local_graph_id, graph_template_id, local_graph_template_item_id, task_item_id, graph_type_id, consolidation_function_id, gprint_id, text_format, sequence) VALUES (512, '', 102, 5, 52, 402, 9, 4, 2, 'Current:', 2)");
+        foreach (GraphTemplateInputColumn::cases() as $position => $column) {
+            $input = 20 + $position;
+            $this->db->exec("INSERT INTO graph_template_input (id, hash, graph_template_id, name, column_name) VALUES ($input, 'i$input', 5, 'Input {$column->value}', '{$column->value}');
+                INSERT INTO graph_template_input_defs (graph_template_input_id, graph_template_item_id) VALUES ($input, 51)");
+        }
+    }
+
+    /** @return array<string, mixed> an open editor */
+    private function editor(int $graph, array $payload = []): array
+    {
+        [$status, $answer] = $this->worker('find', $payload, $graph);
+        self::assertSame([0, 'ok'], [$status, $answer['status']], json_encode($answer, JSON_THROW_ON_ERROR));
+
+        return $answer['result'];
+    }
+
+    public function testTheEditorOffersWhatTheTemplateLeavesToTheGraph(): void
+    {
+        $this->templated();
+        $this->db->exec("UPDATE graph_templates_item SET alpha = '80' WHERE id = 502;
+            INSERT INTO graph_template_input (id, hash, graph_template_id, name, column_name) VALUES (90, 'i90', 5, 'Unsupported', 'hash'), (91, 'i91', 5, 'Without an item', 'color_id');
+            INSERT INTO graph_template_input_defs (graph_template_input_id, graph_template_item_id) VALUES (90, 51)");
+        $editor = $this->editor(102);
+        self::assertSame(['Before', 5, '5', 'Memory template', 12, 'Allowed device (allowed.invalid)'], [$editor['title'], $editor['graph_template_id'], $editor['template_spec'], $editor['graph_template_name'], $editor['host_id'], $editor['host_label']]);
+        // A graph with a template and a device keeps both, as the hidden fields of the old form did.
+        self::assertSame([false, false, false, false], [$editor['can_change_template'], $editor['can_change_device'], $editor['multi_device'], $editor['untemplated']]);
+        self::assertSame(['title', 'height'], array_keys(array_filter($editor['editable_graph_fields'])));
+        self::assertSame(['Before', '100'], [$editor['graph_values']['title'], $editor['graph_values']['height']]);
+        self::assertSame([[], [['id' => 302, 'name' => 'Source']], null], [$editor['items'], $editor['related_data_sources'], $editor['debug_command']]);
+        self::assertSame($this->revision(102), $editor['revision']);
+
+        $inputs = array_column($editor['input_fields'], null, 'column_name');
+        // The unsupported input and the one that names no item of the graph are left out.
+        self::assertCount(count(GraphTemplateInputColumn::cases()), $editor['input_fields']);
+        self::assertSame([
+            'alpha' => 'choice', 'cdef_id' => 'choice', 'color_id' => 'choice', 'consolidation_function_id' => 'choice', 'dash_offset' => 'text', 'dashes' => 'text', 'gprint_id' => 'choice', 'graph_type_id' => 'choice',
+            'hard_return' => 'checkbox', 'line_width' => 'text', 'sequence' => 'text', 'shift' => 'checkbox', 'task_item_id' => 'choice', 'text_format' => 'text', 'textalign' => 'choice', 'value' => 'text', 'vdef_id' => 'choice',
+        ], array_column($editor['input_fields'], 'kind', 'column_name'));
+        self::assertSame(['9', '402', '4', 'Used'], [$inputs['color_id']['value'], $inputs['task_item_id']['value'], $inputs['graph_type_id']['value'], $inputs['text_format']['value']]);
+        self::assertSame(['0' => 'None', '402' => 'Source (value)', '401' => 'Source (value)'], array_replace(['0' => '', '402' => '', '401' => ''], $inputs['task_item_id']['choices']));
+        self::assertSame(['None', 'Red (#FF0000)', '#C0C0C0'], [$inputs['color_id']['choices']['0'], $inputs['color_id']['choices']['9'], $inputs['color_id']['choices']['5']]);
+        self::assertSame(['LINE1', 'AVERAGE', 'None', 'Normal'], [$inputs['graph_type_id']['choices']['4'], $inputs['consolidation_function_id']['choices']['1'], $inputs['cdef_id']['choices']['0'], $inputs['gprint_id']['choices']['2']]);
+        // A stored value that no list offers stays the selected one.
+        self::assertSame(['#80', '100%', 'None'], [$inputs['alpha']['choices']['80'], $inputs['alpha']['choices']['FF'], $inputs['textalign']['choices']['']]);
+        self::assertStringNotContainsString('Denied', json_encode($editor, JSON_THROW_ON_ERROR));
     }
 
     /**
