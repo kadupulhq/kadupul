@@ -60,7 +60,6 @@ $no_http_headers = true;
 ob_start();
 require __DIR__ . '/../include/global.php';
 require_once __DIR__ . '/../lib/auth.php';
-require_once __DIR__ . '/../lib/user_admin.php';
 require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php';
 require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php';
 require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php';

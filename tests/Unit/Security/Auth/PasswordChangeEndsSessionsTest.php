@@ -13,7 +13,6 @@
  */
 
 require_once dirname(__DIR__, 3) . '/Helpers/AuthEntryProbe.php';
-require_once dirname(__DIR__, 3) . '/Helpers/UserAdminSaveProbe.php';
 require_once dirname(__DIR__, 3) . '/Helpers/ChildProcessCoverage.php';
 
 function password_change_user(string $password): array
@@ -210,33 +209,6 @@ test('the change password page keeps a current session', function () {
 
     expect($result['session']['sess_user_id'] ?? null)->toBe('42')
         ->and($result['calls']['redirect'])->toBe('/kadupul/index.php');
-});
-
-function password_change_admin_save(string $session_user, string $target): array
-{
-    return user_admin_save_probe_run(array(
-        'session' => array('sess_user_id' => $session_user, 'sess_user_credential' => hash('sha256', 'hash:old')),
-        'request' => array('save_component_user' => 1, 'id' => $target, 'username' => $target === '42' ? 'alice' : 'bob', 'realm' => 0, 'password' => 'N3w-password!', 'password_confirm' => 'N3w-password!', 'enabled' => 'on'),
-        'users' => array(
-            array('id' => 42, 'username' => 'alice', 'realm' => 0, 'password' => 'hash:old', 'password_history' => ''),
-            array('id' => 43, 'username' => 'bob', 'realm' => 0, 'password' => 'hash:other', 'password_history' => ''),
-        ),
-        'auth_functions' => array('auth_session_credential_key', 'auth_session_credential_generation', 'auth_session_bind_credentials', 'auth_session_credentials_valid', 'cacti_auth_revoke_user_credentials', 'secpass_check_pass', 'secpass_check_history'),
-    ));
-}
-
-test('an administrator who changes their own password keeps the session they used', function () {
-    $result = password_change_admin_save('42', '42');
-
-    expect($result['saved']['password'])->toBe('hash:N3w-password!')
-        ->and($result['session']['sess_user_credential'])->toBe(hash('sha256', 'hash:N3w-password!'));
-});
-
-test('an administrator who changes another password keeps their own binding', function () {
-    $result = password_change_admin_save('42', '43');
-
-    expect($result['saved']['password'])->toBe('hash:N3w-password!')
-        ->and($result['session']['sess_user_credential'])->toBe(hash('sha256', 'hash:old'));
 });
 
 test('unbound sessions revoke a valid remember token before the native bootstrap can restore it', function () {

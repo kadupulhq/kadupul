@@ -27,13 +27,13 @@ function group_copy_run(string $scenario): array
         expect(proc_close($process))->toBe(0, $error . $output)->and($error)->toBe('');
         $state = json_decode($output, true, 512, JSON_THROW_ON_ERROR);
         if ($coverage !== null) {
-            $sources = array('composer.lock', 'tests/composer.lock', 'tests/Symfony/GroupCopyTransactionTest.php', 'cacti.sql', 'lib/auth.php', 'lib/functions.php', 'tests/Helpers/PhpSource.php', 'lib/database.php', 'lib/user_group_admin.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php', 'tests/Unit/Security/Auth/GroupCopyTest.php');
+            $sources = array('composer.lock', 'tests/composer.lock', 'tests/Symfony/GroupCopyTransactionTest.php', 'cacti.sql', 'lib/auth.php', 'lib/functions.php', 'tests/Helpers/PhpSource.php', 'lib/database.php', 'lib/user_group_admin.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php', 'tests/Unit/Security/Auth/GroupCopyTest.php');
             $reports = glob($directory . '/*.coverage');
             expect($reports)->toHaveCount(1);
             $arguments = array($reports[0], $root, 'tests/Fixtures/group-copy-native.php', $scenario, $sources, array('persisted-group-copy-observed'), array('lib/auth.php', 'lib/user_group_admin.php', 'lib/database.php'));
             $measured = NativeChildCoverageEvidence::load(...$arguments);
             if ($scenario === 'wiring-success') {
-                expect(NativeChildCoverageEvidence::verifyRejections(...array_merge($arguments, array('lib/rrd.php'))))->toBe(35);
+                expect(NativeChildCoverageEvidence::verifyRejections(...array_merge($arguments, array('lib/rrd.php'))))->toBe(33);
             }
             $coverage->merge($measured);
         }

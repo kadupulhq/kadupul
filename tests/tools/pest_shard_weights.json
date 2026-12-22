@@ -8,7 +8,6 @@
  "Unit\\Security\\Auth\\ItemActionMutationCsrfTest": 22,
  "Unit\\Security\\Shell\\DataInputQuotedPlaceholderTest": 18,
  "AdminPermissionPersistenceNativeCoverageTest": 16,
- "Unit\\Security\\Auth\\AdminMutationCsrfTest": 12,
  "PermissionRequestNativeTest": 10,
  "Unit\\Security\\Auth\\BulkMutationCsrfTest": 9,
  "Unit\\GraphItemNativeEditorTest": 8,
