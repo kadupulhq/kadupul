@@ -26,6 +26,8 @@ final class GraphEditorWorkerAccessTest extends TestCase
 
     private const string STAND_INS = <<<'PHP'
 
+        $graph_item_types = [4 => 'LINE1'];
+        $consolidation_functions = [1 => 'AVERAGE'];
         function is_graph_allowed(mixed $id): bool { return fixture_is_allowed('graph', $id); }
         function get_allowed_management_graph_ids_sql(): string { return "SELECT id FROM graph_local WHERE id NOT IN (SELECT id FROM refused WHERE kind = 'graph')"; }
         function get_allowed_management_device_ids_sql(): string { return "SELECT id FROM host WHERE id NOT IN (SELECT id FROM refused WHERE kind = 'device')"; }
