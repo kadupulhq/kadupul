@@ -261,7 +261,6 @@ try {
         $rfilterSql = graphs_list_rfilter_where();
         if ($rfilterSql !== '') {
             $sqlWhere .= ' AND ' . $rfilterSql;
-            $sqlWhere2 .= ' AND (gl.id = ' . (int) $rfilter . ')';
         }
 
         if ($localIds !== '') {
@@ -304,8 +303,8 @@ try {
         }
 
         if ($templateRaw === '0') {
-            $sqlWhere .= ' AND gtg.graph_template_id = 0';
-            $sqlWhere2 .= ' AND gtg.graph_template_id = 0';
+            $sqlWhere .= ' AND gl.graph_template_id = 0';
+            $sqlWhere2 .= ' AND gl.graph_template_id = 0';
         } elseif ($templateRaw !== '-1') {
             if (str_starts_with($templateRaw, 'cg_')) {
                 $tid = (int) substr($templateRaw, 3);
@@ -340,6 +339,10 @@ try {
                 LEFT JOIN data_local AS dl ON dl.id = dtr.local_data_id
                 LEFT JOIN host AS h ON h.id = gl.host_id
                 WHERE gti.graph_type_id IN (4, 5, 6, 7, 8, 20)
+                AND gti.cdef_id NOT IN (
+                    SELECT ci.cdef_id FROM cdef_items AS ci
+                    WHERE ci.type = 4 OR (ci.type = 6 AND ci.value LIKE '%DATA_SOURCE%')
+                )
                 AND (dl.orphan = 1 OR dtr.id IS NULL OR (gl.snmp_query_id > 0 AND gl.snmp_index = ''))
                 $sqlWhere2
             ) AS dtr ON gl.id = dtr.local_graph_id";

@@ -15,8 +15,10 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Runs the unchanged bin/legacy-graph-editor.php for Graph saves and bulk device
- * changes. The cases are those of the removed GraphSaveDependentCallerNativeTest,
+ * Runs the unchanged bin/legacy-graph-editor.php for what the old graphs.php and
+ * graphs_items.php did: the list, the editor, its items and each bulk action.
+ *
+ * The device cases are those of the removed GraphSaveDependentCallerNativeTest,
  * which ran the old graphs.php: a move carries the Graph's data sources and poller
  * items with it, and a move that may not touch every one of them changes nothing.
  *
@@ -37,7 +39,8 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
     {
         self::prepareCandidate('graph-editor', 'bin/legacy-graph-editor.php');
         if (self::$candidate !== '') {
-            // A plugin of the copy alone, which records the bulk action hook.
+            // A plugin of the copy alone, which records the bulk action hook and
+            // answers the hooks of the list, once a test registers them.
             mkdir(self::$candidate . '/plugins/graphprobe', 0700, true);
             file_put_contents(self::$candidate . '/plugins/graphprobe/setup.php', <<<'PHP'
                 <?php
@@ -46,6 +49,21 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
                     db_execute_prepared('INSERT INTO probe_hooks (code, graphs) VALUES (?, ?)', [$action[0], implode(',', $action[1])]);
 
                     return $action;
+                }
+
+                function graphprobe_where(string $where): string
+                {
+                    return $where . " AND s.name = 'Site three' AND gt.name IS NULL";
+                }
+
+                function graphprobe_details(array $details): array
+                {
+                    return ['name' => 'Described by a plugin'] + $details;
+                }
+
+                function graphprobe_graph(array $graph): array
+                {
+                    return ['title_cache' => 'Plugin title of ' . $graph['local_graph_id']] + $graph;
                 }
                 PHP);
         }
@@ -77,6 +95,130 @@ final class GraphEditorDeviceWorkerNativeTest extends TestCase
             INSERT INTO data_template_data (local_data_id, name, name_cache) VALUES ($data, 'Source', 'Source');
             INSERT INTO data_template_rrd (id, hash, local_data_id, data_source_name) VALUES ($rrd, '', $data, 'value');
             INSERT INTO poller_item (local_data_id, host_id, rrd_name, rrd_path) VALUES ($data, 12, 'value', '/fixture/$data.rrd');");
+    }
+
+    /**
+     * Besides Graph 101 without a template: 102 from a template, 103 from a data query, and
+     * 104 without a device. 105 belongs to the denied device and 106 is an aggregate.
+     */
+    private function catalog(): void
+    {
+        foreach ([102 => 'Memory', 103 => 'Traffic', 104 => '', 105 => 'Denied', 106 => 'Aggregate'] as $graph => $title) {
+            $this->graph($graph, $graph + 200, $graph + 300, $graph + 400);
+            $this->db->exec("UPDATE graph_templates_graph SET title = '$title', title_cache = '$title', height = $graph WHERE local_graph_id = $graph");
+        }
+        $this->db->exec("INSERT INTO sites (id, name) VALUES (3, 'Site three'), (4, 'Site four');
+            UPDATE host SET site_id = 3 WHERE id = 12;
+            INSERT INTO graph_templates (id, hash, name) VALUES (5, 'a5', 'Memory template'), (6, 'a6', 'Interface template');
+            INSERT INTO snmp_query (id, hash, name) VALUES (7, 'b7', 'Interfaces');
+            INSERT INTO snmp_query_graph (id, hash, snmp_query_id, name, graph_template_id) VALUES (71, 'c1', 7, 'In/Out Bits', 6);
+            INSERT INTO graph_tree (id, name) VALUES (81, 'Allowed tree'), (82, 'Denied tree');
+            INSERT INTO aggregate_graphs (id, aggregate_template_id, local_graph_id, title_format) VALUES (1, 0, 106, 'Aggregate');
+            UPDATE graph_local SET graph_template_id = 5 WHERE id = 102;
+            UPDATE graph_templates_graph SET graph_template_id = 5 WHERE local_graph_id = 102;
+            UPDATE graph_local SET graph_template_id = 6, snmp_query_id = 7, snmp_query_graph_id = 71, snmp_index = '1' WHERE id = 103;
+            UPDATE graph_templates_graph SET graph_template_id = 6 WHERE local_graph_id = 103;
+            UPDATE graph_local SET host_id = 0 WHERE id = 104;
+            UPDATE graph_local SET host_id = 13 WHERE id = 105;
+            UPDATE user_auth SET policy_trees = 2 WHERE id = 9;
+            INSERT INTO user_auth_perms (user_id, type, item_id) VALUES (9, 1, 103), (9, 1, 104), (9, 1, 106), (9, 2, 81), (9, 4, 5), (9, 4, 6)");
+    }
+
+    /**
+     * @param array<string, mixed> $filters
+     * @return array<string, mixed>
+     */
+    private function listing(array $filters = []): array
+    {
+        [$status, $answer] = $this->worker('list', $filters);
+        self::assertSame([0, 'ok'], [$status, $answer['status']], json_encode([$filters, $answer], JSON_THROW_ON_ERROR));
+
+        return $answer['result'];
+    }
+
+    public function testTheListShowsThePermittedGraphsAndTheirSources(): void
+    {
+        $this->catalog();
+        $page = $this->listing();
+        self::assertSame([
+            ['id' => 104, 'title' => '#104', 'source_type' => 'Not Templated', 'source_name' => 'Not Templated', 'size' => '104x300'],
+            ['id' => 101, 'title' => 'Before', 'source_type' => 'Not Templated', 'source_name' => 'Not Templated', 'size' => '100x300'],
+            ['id' => 102, 'title' => 'Memory', 'source_type' => 'Graph Template', 'source_name' => 'Memory template', 'size' => '102x300'],
+            ['id' => 103, 'title' => 'Traffic', 'source_type' => 'Data Query', 'source_name' => 'In/Out Bits', 'size' => '103x300'],
+        ], $page['records']);
+        self::assertSame([false, false, 'Graph Management [ All Devices ]'], [$page['has_next'], $page['can_create'], $page['header']]);
+        self::assertSame([['id' => 81, 'name' => 'Allowed tree']], $page['trees']);
+        self::assertSame(['dq_71' => 'Interface template [In/Out Bits]', 'cg_5' => 'Memory template'], array_column($page['templates'], 'name', 'id'));
+        self::assertStringNotContainsString('Denied', json_encode($page, JSON_THROW_ON_ERROR));
+
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('grds_creation_method', '1')");
+        self::assertTrue($this->listing(['host_id' => 0])['can_create']);
+    }
+
+    public function testEachFilterAndSortSelectsWhatTheOldListDid(): void
+    {
+        $this->catalog();
+        foreach ([
+            'device' => [['host_id' => 12], [101, 102, 103], 'Graph Management [ Allowed device ]'],
+            'no device' => [['host_id' => 0], [104], 'Graph Management [ Non Device Based ]'],
+            'denied device' => [['host_id' => 13], [], 'Graph Management [ All Devices ]'],
+            'site' => [['site_id' => 3], [101, 102, 103], null],
+            'another site' => [['site_id' => 4], [], null],
+            'no site' => [['site_id' => 0], [104], null],
+            'no template' => [['template_id' => '0'], [104, 101], null],
+            'template' => [['template_id' => 'cg_5'], [102], null],
+            'template by its bare id' => [['template_id' => '6'], [103], null],
+            'data query graph type' => [['template_id' => 'dq_71'], [103], null],
+            'source without a template' => [['source' => 0], [104, 101], null],
+            'source graph template' => [['source' => 1], [102], null],
+            'source data query' => [['source' => 2], [103], null],
+            'title' => [['rfilter' => '^Mem'], [102], null],
+            'template name' => [['rfilter' => 'Interface'], [103], null],
+            'graph id' => [['rfilter' => '101'], [101], null],
+            'custom list, without the denied one' => [['local_graph_ids' => '103,105,101'], [101, 103], 'Graph Management [ Custom Graphs List Applied - Clear to Reset ]'],
+            'custom list of nothing valid' => [['local_graph_ids' => 'x'], [], null],
+            'by id, descending' => [['sort_column' => 'local_graph_id', 'sort_direction' => 'DESC'], [104, 103, 102, 101], null],
+            'by size' => [['sort_column' => 'height'], [101, 102, 103, 104], null],
+            'by source name' => [['sort_column' => 'source_name', 'source' => 1], [102], null],
+        ] as $case => [$filters, $expected, $header]) {
+            $page = $this->listing($filters);
+            self::assertSame($expected, array_column($page['records'], 'id'), $case);
+            if ($header !== null) {
+                self::assertSame($header, $page['header'], $case);
+            }
+        }
+        $first = $this->listing(['rows' => 3, 'page' => 1]);
+        $second = $this->listing(['rows' => 3, 'page' => 2]);
+        self::assertSame([[104, 101, 102], true], [array_column($first['records'], 'id'), $first['has_next']]);
+        self::assertSame([[103], false], [array_column($second['records'], 'id'), $second['has_next']]);
+    }
+
+    public function testOrphanedGraphsAreThoseWhoseDataSourceIsGone(): void
+    {
+        $this->catalog();
+        // 101 draws an orphaned data source, 104 one that no longer exists, and 103 lost its index.
+        // 102 draws the total of its data sources, which is a CDEF without a data source of its own.
+        $this->db->exec("UPDATE data_local SET orphan = 1 WHERE id = 301;
+            DELETE FROM data_template_rrd WHERE id = 404;
+            UPDATE graph_local SET snmp_index = '' WHERE id = 103;
+            INSERT INTO cdef (id, hash, name) VALUES (900, 'd1', 'Total'), (901, 'd2', 'Total bytes');
+            INSERT INTO cdef_items (id, hash, cdef_id, sequence, type, value) VALUES (9001, 'e1', 900, 1, 4, 'ALL_DATA_SOURCES_NODUPS'), (9002, 'e2', 901, 1, 6, 'ALL_DATA_SOURCES_NODUPS,8,*');
+            UPDATE graph_templates_item SET task_item_id = 0, cdef_id = 900 WHERE local_graph_id = 102");
+        foreach ([
+            'every orphan' => [[], [104, 101, 103]],
+            'without a template' => [['template_id' => '0'], [104, 101]],
+            'of a data query' => [['template_id' => 'dq_71'], [103]],
+            'by title' => [['rfilter' => 'Traffic'], [103]],
+            'of a device' => [['host_id' => 12], [101, 103]],
+            'of a site' => [['site_id' => 3], [101, 103]],
+            'of no site' => [['site_id' => 0], [104]],
+            'of a denied device' => [['host_id' => 13], []],
+            'in a custom list' => [['local_graph_ids' => '101,102'], [101]],
+        ] as $case => [$filters, $expected]) {
+            self::assertSame($expected, array_column($this->listing(['orphans' => true] + $filters)['records'], 'id'), $case);
+        }
+        $this->db->exec('UPDATE graph_templates_item SET cdef_id = 901 WHERE local_graph_id = 102');
+        self::assertNotContains(102, array_column($this->listing(['orphans' => true])['records'], 'id'));
     }
 
     /** The Graph's revision, with the case applied around the read that the editor made. */
