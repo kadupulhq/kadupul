@@ -218,7 +218,7 @@ final readonly class DbalSystemDiagnostics implements SystemDiagnostics
 
     private static function cell(mixed $value): int|string|null
     {
-        if (is_int($value) || is_string($value) || $value === null) {
+        if ($value === null || is_int($value)) {
             return $value;
         }
 

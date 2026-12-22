@@ -59,11 +59,9 @@ final class LegacyUpgradePluginLifecycle
 
         $plugins = db_fetch_assoc('SELECT directory FROM plugin_config');
         if (is_array($plugins) && cacti_sizeof($plugins) > 0) {
-            foreach ($plugins as $p) {
-                if (!is_array($p) || !is_scalar($p['directory'] ?? null)) {
-                    continue;
-                }
-                $pname = (string) $p['directory'];
+            // plugin_config.directory is NOT NULL text.
+            foreach (array_filter(array_column($plugins, 'directory'), is_scalar(...)) as $directory) {
+                $pname = (string) $directory;
 
                 if (!file_exists($basePath . '/plugins/' . $pname . '/INFO')) {
                     if (file_exists($basePath . '/plugins/' . $pname . '/setup.php')) {
