@@ -172,24 +172,24 @@ returned to core); "action" is `api_plugin_hook` (no return value used).
 | `login_before` | fn | `auth_login.php:331` | array with `error`, `error_msg`, `username` and further keys not read here; output is echoed inside the form |
 | `login_realms` | fn | `auth_login.php:349` | realm array keyed by realm id with `name` and `selected`; LDAP method only |
 | `login_after` | action | `auth_login.php:382` | none; output is echoed |
-| `login_process` | fn | `lib/auth.php:4411` | `false`; a truthy return skips core local verification |
-| `login_options_navigate` | fn | `lib/auth.php:5581` | the user's `login_opts`; reached in the default branch of the post-login redirect |
-| `logout_pre_session_destroy` | action | `lib/auth.php:150` | none; `auth_end_session()` runs it after logout.php POST/CSRF validation or a server-side logout decision, before token revocation |
-| `logout_post_session_destroy` | action | `lib/auth.php:156` | none; presentation reads any changed action afterward |
+| `login_process` | fn | `lib/auth.php:4459` | `false`; a truthy return skips core local verification |
+| `login_options_navigate` | fn | `lib/auth.php:5629` | the user's `login_opts`; reached in the default branch of the post-login redirect |
+| `logout_pre_session_destroy` | action | `lib/auth.php:149` | none; `auth_end_session()` runs it after logout.php POST/CSRF validation or a server-side logout decision, before token revocation |
+| `logout_post_session_destroy` | action | `lib/auth.php:155` | none; presentation reads any changed action afterward |
 | `custom_logout_message` | fn | `logout.php:38` | `OPER_MODE_NATIVE`; `OPER_MODE_RESKIN` means the plugin rendered the page |
 | `custom_password` | fn | `auth_changepassword.php:279` | `OPER_MODE_NATIVE`; `OPER_MODE_RESKIN` as above |
 | `change_password_title` | fn | `auth_changepassword.php:371` | the default title string |
 | `auth_profile_update_data` | fn | `lib/auth_profile.php:132` | the current tab |
-| `auth_profile_tabs` | fn | `bin/legacy-account-profile.php:147` | the tab array |
-| `auth_profile_run_action` | fn | `bin/legacy-account-profile.php:184` | the requested tab |
+| `auth_profile_tabs` | fn | `bin/legacy-account-profile.php:140` | the tab array |
+| `auth_profile_run_action` | fn | `bin/legacy-account-profile.php:185` | the requested tab |
 | `auth_profile_reset` | action | `lib/auth_profile.php:25` | none |
 | `auth_profile_reset_value` | fn | `lib/auth_profile.php:74` | the setting name |
 | `auth_profile_save` | action | `lib/auth_profile.php:154` | none |
-| `copy_user` | fn | `lib/auth.php:604` | the copy hook data, after a successful copy |
+| `copy_user` | fn | `lib/auth.php:626` | the copy hook data, after a successful copy |
 | `get_template_account` | fn | `lib/functions.php:3447` | the username being created from a template; returning a different value replaces the template account |
 | `nav_login_before` | action | `lib/functions.php:4265` | none; runs before the guest user menu is printed |
 | `nav_login_after` | action | `lib/functions.php:4274` | none; runs after the guest user menu is printed |
-| `user_remove` | fn | `lib/auth.php:718` | the user id |
+| `user_remove` | fn | `lib/auth.php:740` | the user id |
 
 These are part of the public plugin API under [VERSIONING.md](../../VERSIONING.md):
 removing or renaming one, or changing what it is passed, forces a major release.

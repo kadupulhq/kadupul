@@ -47,6 +47,8 @@ final class IdentityAdminPagesTest extends TestCase
     private bool $permitted = true;
     /** How often the session still names the administrator; one read admits the request, the next is the page's own. */
     private int $actorReads = PHP_INT_MAX;
+    /** @var array<string, bool> what the page of an account finds instead of an ordinary one */
+    private array $account = [];
 
     protected function setUp(): void
     {
@@ -87,7 +89,7 @@ final class IdentityAdminPagesTest extends TestCase
             return ['id' => $id, 'current_tab' => $tab] + $shared;
         };
         $user = $this->createStub(UserAdminGateway::class);
-        $user->method('find')->willReturnCallback(static fn(int $actor, int $id, string $tab): array => $record($id, $tab) + [
+        $user->method('find')->willReturnCallback(fn(int $actor, int $id, string $tab): array => $this->account + $record($id, $tab) + [
             'username' => 'operator', 'full_name' => '', 'email_address' => '', 'realm' => 0, 'locked' => false, 'has_password' => true, 'must_change_password' => false,
             'password_change' => true, 'show_tree' => true, 'show_list' => true, 'show_preview' => true, 'is_primary_admin' => false, 'is_template_account' => false, 'auth_realms' => [0 => 'Local'],
         ]);
@@ -435,6 +437,19 @@ final class IdentityAdminPagesTest extends TestCase
         self::assertSame($form, $this->writes[1][3]);
         foreach ([422 => new UserAdminRejected('Invalid User submission.'), 502 => new \RuntimeException('failed')] as $status => $this->refusal) {
             self::assertSame($status, $this->request('POST', $target, $form + $token)->getStatusCode());
+        }
+    }
+
+    /** A browser does not submit a disabled box, so the page would clear a lock of the primary administrator that it shows in one. */
+    public function testTheLockOfThePrimaryAdministratorCanBeClearedButNotSet(): void
+    {
+        foreach ([[false, false], [false, true], [true, true], [true, false]] as [$primary, $locked]) {
+            $this->account = ['is_primary_admin' => $primary, 'locked' => $locked];
+            $document = new \DOMDocument();
+            self::assertTrue($document->loadHTML((string) $this->request('GET', '/administration/users/7/edit')->getContent(), LIBXML_NOERROR | LIBXML_NONET));
+            $box = new \DOMXPath($document)->query('//input[@name="locked"]')->item(0);
+            self::assertInstanceOf(\DOMElement::class, $box);
+            self::assertSame([$locked, $primary && !$locked], [$box->hasAttribute('checked'), $box->hasAttribute('disabled')]);
         }
     }
 
