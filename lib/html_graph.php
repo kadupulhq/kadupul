@@ -673,10 +673,15 @@ function graphs_new_host_is_allowed($host_id, bool $requires_device = false)
  */
 function graphs_new_credential_field(array $field): bool
 {
-    return preg_match(
-        '/community|username|password|passphrase|priv_pass|auth_pass/i',
-        implode(' ', array($field['type_code'] ?? '', $field['data_name'] ?? '', $field['name'] ?? ''))
-    ) === 1;
+    foreach (array('type_code', 'data_name', 'name') as $column) {
+        $name = str_replace(' ', '_', (string) ($field[$column] ?? ''));
+
+        if (cacti_is_sensitive_key($name) || stripos($name, 'username') !== false) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 function host_new_graphs_save($host_id)

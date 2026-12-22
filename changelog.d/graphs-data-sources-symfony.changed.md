@@ -13,3 +13,6 @@
   `graphs_action_array`, `graphs_action_prepare`, `graphs_action_execute`,
   `graphs_item_array`, `graph_edit_after` and `graphs_new_top_links`.
   `graphs_action_bottom` still runs after each bulk action.
+- An aggregate that is created from selected graphs totals every item that can be
+  totaled and uses no color templates. The old form asked for each item. Change
+  the items afterwards on the Items tab of the aggregate graph.
