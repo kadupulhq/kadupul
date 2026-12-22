@@ -649,16 +649,9 @@ try {
             throw new DataTemplateRejected('SNMP Get Data Templates support only one Data Source Item.');
         }
         $existingNames = array_map(static fn(array $r): string => strtolower((string) ($r['data_source_name'] ?? '')), $rrdRows);
-        $newName = '';
-        for ($n = 0; $n <= count($existingNames) + 1; $n++) {
-            $candidate = $n === 0 ? 'ds' : 'ds_' . $n;
-            if (!in_array($candidate, $existingNames, true)) {
-                $newName = $candidate;
-                break;
-            }
-        }
-        if ($newName === '') {
-            throw new DataTemplateRejected('Unable to allocate a new Data Source Item name.');
+        $newName = 'ds';
+        for ($n = 1; in_array($newName, $existingNames, true); $n++) {
+            $newName = 'ds_' . $n;
         }
         $profileHb = 600;
         if ((int) ($dataRow['data_source_profile_id'] ?? 0) > 0) {
@@ -703,9 +696,6 @@ try {
         }
         $del = $db->prepare('DELETE FROM data_template_rrd WHERE id = ? AND data_template_id = ? AND local_data_id = 0');
         $del->execute([$item, $id]);
-        if ($del->rowCount() !== 1) {
-            throw new RuntimeException('Data Source Item removal was not confirmed.');
-        }
         $delQuery = $db->prepare('DELETE FROM snmp_query_graph_rrd WHERE data_template_rrd_id = ?');
         $delQuery->execute([$item]);
         $updGraph = $db->prepare('UPDATE graph_templates_item SET task_item_id = 0 WHERE task_item_id = ?');

@@ -285,6 +285,45 @@ final class DataTemplateEditorWorkerNativeTest extends TestCase
         self::assertSame($before, $this->state());
     }
 
+    public function testASaveThatIsNotStoredAsGivenStoresNothing(): void
+    {
+        $new = $this->edit(0, ['template_name' => 'Fresh', 'name' => 'Fresh']);
+        $before = $this->state();
+        // sql_save() reports a missing column by its return value only. A table restored from another version lacks one.
+        foreach (['data_template' => 'name', 'data_template_data' => 'rrd_step', 'data_template_rrd' => 'rrd_heartbeat'] as $table => $column) {
+            $this->db->exec("ALTER TABLE $table RENAME COLUMN $column TO other");
+            $this->refused('failed', 'save', $new, 0, $table);
+            $this->db->exec("ALTER TABLE $table RENAME COLUMN other TO $column");
+        }
+
+        // A trigger of the installation names every template itself.
+        $this->db->exec("CREATE TRIGGER own_name BEFORE INSERT ON data_template FOR EACH ROW SET NEW.name = 'Named by a trigger'");
+        $this->refused('failed', 'save', $new, 0, 'renamed');
+        $this->refused('failed', 'duplicate', ['revisions' => $this->revisions([4, 7]), 'title_format' => '<template_title> (1)'], 0, 'renamed copy');
+        $this->db->exec('DROP TRIGGER own_name');
+
+        // Or one removes a template together with its settings, so there is none left to delete.
+        $this->db->exec('CREATE TRIGGER own_cleaning AFTER DELETE ON data_template_data FOR EACH ROW DELETE FROM data_template WHERE id = OLD.data_template_id');
+        $this->refused('conflict', 'delete', ['revisions' => $this->revisions([4])], 0, 'already deleted');
+        $this->db->exec('DROP TRIGGER own_cleaning');
+        self::assertSame($before, $this->state());
+
+        // A table that lost its AUTO_INCREMENT in a restore gives every new row the id 0.
+        $revision = $this->ok('find', [], 4)['revision'];
+        $this->db->exec('ALTER TABLE data_template_rrd MODIFY id int(10) unsigned NOT NULL DEFAULT 0');
+        $this->refused('failed', 'rrd_add', ['revision' => $revision], 4);
+        self::assertSame($before, $this->state());
+    }
+
+    public function testATemplateWithoutSettingsIsCompletedByASave(): void
+    {
+        $this->db->exec('DELETE FROM data_template_data WHERE id = 4');
+        $state = $this->ok('find', [], 4);
+        self::assertSame([0, []], [$state['data_template_data_id'], $state['custom_fields']]);
+        $this->save(4, ['name' => 'Repaired']);
+        self::assertSame(['Repaired', '0', '4'], array_values($this->row('SELECT name, local_data_id, data_template_id FROM data_template_data WHERE data_template_id = 4 AND local_data_id = 0')));
+    }
+
     public function testAnItemIsAddedUnderAFreeName(): void
     {
         $add = fn(int $id): array => $this->ok('rrd_add', ['revision' => $this->ok('find', [], $id)['revision']], $id);
