@@ -57,16 +57,20 @@ if (!cacti_sizeof($page)) {
             top_header();
         }
 
+        $linkKernel = (static fn(): \Kadupul\Kernel => require __DIR__ . '/config/bootstrap.php')();
+        $linkKernel->boot();
+        $linkTemplate = $linkKernel->getContainer()->get(\Kadupul\Navigation\Infrastructure\Symfony\NativeLinkPage::class);
+
         if (preg_match('/^((((ht|f)tp(s?))\:\/\/){1}\S+)/i', $page['contentfile'])) {
             if (filter_var($page['contentfile'], FILTER_VALIDATE_URL)) {
-                print '<iframe id="content" src="' . html_escape($page['contentfile']) . '" sandbox="allow-scripts allow-popups allow-forms" frameborder="0"></iframe>';
+                print $linkTemplate->frame($page['contentfile'], $page['title']);
             } else {
                 $message = __esc("External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!", $page['id'], $page['title']);
                 cacti_log($message, false, 'SECURITY');
                 raise_message('invalid_url', $message, MESSAGE_LEVEL_ERROR);
             }
         } else {
-            print '<div id="content">';
+            print $linkTemplate->begin();
 
             $basepath = $config['base_path'] . '/include/content';
             $file     = realpath($basepath . '/' . $page['contentfile']);
@@ -74,10 +78,10 @@ if (!cacti_sizeof($page)) {
             if ($file !== false && cacti_path_is_within($file, $basepath) && is_file($file)) {
                 include_once($file);
             } else {
-                print '<h1>The file \'' . html_escape($page['contentfile']) . '\' does not exist!!</h1>';
+                print $linkTemplate->missing($page['contentfile']);
             }
 
-            print '</div>';
+            print $linkTemplate->end();
         }
 
         bottom_footer();
