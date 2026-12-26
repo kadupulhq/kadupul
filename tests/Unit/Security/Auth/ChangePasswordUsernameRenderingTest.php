@@ -149,8 +149,8 @@ test('forced changes keep the nonce and hide the return control', function () {
     ]);
 
     expect($page)->toContain("nonce='page-nonce'", 'Forced password change', 'Must be at least 12 characters in length')
-        ->toContain('Please enter your current password', '&lt;b&gt;ref&lt;/b&gt;')
-        ->not->toContain('data-location=', '<b>ref</b>', 'Current1pass');
+        ->toContain('Version 1.2.31 | 2026', 'Please enter your current password', '&lt;b&gt;ref&lt;/b&gt;')
+        ->not->toContain('Cannot be reused', 'data-location=', '<b>ref</b>', 'Current1pass');
 });
 
 test('optional changes offer a return and only ask for the new password without a stored password', function () {
