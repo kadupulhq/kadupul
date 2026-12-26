@@ -78,9 +78,22 @@ function request(string $scenario, string $storage, string $stage): array
             }
         }
         $report = test()->directory . '/' . $stage . '.coverage';
-        $child = \NativeChildCoverageEvidence::load($report, dirname(__DIR__, 2), 'tests/Fixtures/legacy-link-session-native.php', "$scenario:$storage:$stage", sources(), ['persisted-link-state-observed'], $hits);
+        $sources = sources();
+        $markers = ['persisted-link-state-observed'];
+        $child = \NativeChildCoverageEvidence::load($report, dirname(__DIR__, 2), 'tests/Fixtures/legacy-link-session-native.php', "$scenario:$storage:$stage", $sources, $markers, $hits);
         if ($scenario === 'current' || ($scenario === 'grant-full-edit' && $stage === 'viewer-after' && !test()->fullPageEvidenceChecked)) {
-            expect(\NativeChildCoverageEvidence::verifyRejections($report, dirname(__DIR__, 2), 'tests/Fixtures/legacy-link-session-native.php', "$scenario:$storage:$stage", sources(), ['persisted-link-state-observed'], $hits, $storage === 'database' ? 'lib/session_store.php' : 'src/Navigation/Infrastructure/Legacy/LegacyLinkStore.php'))->toBe(29);
+            $rejections = \NativeChildCoverageEvidence::verifyRejections(
+                $report,
+                dirname(__DIR__, 2),
+                'tests/Fixtures/legacy-link-session-native.php',
+                "$scenario:$storage:$stage",
+                $sources,
+                $markers,
+                $hits,
+                $storage === 'database' ? 'lib/session_store.php' : 'src/Navigation/Infrastructure/Legacy/LegacyLinkStore.php',
+            );
+            // One rejection per registered source and marker, plus ten fixed evidence checks.
+            expect($rejections)->toBe(count($sources) + count($markers) + 10);
             test()->fullPageEvidenceChecked = true;
         }
         $coverage->merge($child);
