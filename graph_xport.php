@@ -1,4 +1,5 @@
 <?php
+
 /*
  * SPDX-FileCopyrightText: 2004-2026 The Cacti Group
  * SPDX-License-Identifier: GPL-2.0-or-later
@@ -115,10 +116,12 @@ function graph_export_filename($xport_array): string
     return $filename;
 }
 
-function graph_export_render($xport_array, array $xport_meta, $graph_info, bool $html): void
+function graph_export_render($xport_array, array $xport_meta, $graph_info, bool $html, \Twig\Environment $twig): void
 {
     if (is_array($xport_array) && isset($xport_array['meta']['start'])) {
-        if (!$html) {
+        if ($html) {
+            graph_export_table($twig, $xport_array, $xport_meta, $graph_info);
+        } else {
             $output  = '"' . __('Title') . '","' . graph_xport_csv_cell($xport_array['meta']['title_cache']) . '"' . "\n";
             $output .= '"' . __('Vertical Label') . '","' . graph_xport_csv_cell($xport_array['meta']['vertical_label']) . '"' . "\n";
 
@@ -154,196 +157,92 @@ function graph_export_render($xport_array, array $xport_meta, $graph_info, bool 
                 $header .= ',"' . graph_xport_csv_cell($legend) . '"';
             }
             $output .= $header . "\n";
-        } else {
-            print "<table class='cactiTable' class='center'>\n";
+            if (isset($xport_array['data']) && is_array($xport_array['data'])) {
+                $j = 0;
 
-            print "<tr class='tableHeader'>
-                <td>" . __('Summary Details') . "</td>
-                <td class='right'><a href='#' role='link' style='cursor:pointer;' class='download linkOverDark' id='graph_" . $xport_array['meta']['local_graph_id'] . "'>" . __('Download') . "</a></td>
-            </tr>\n";
+                foreach ($xport_array['data'] as $row) {
+                    $data = '"' . date('Y-m-d H:i:s', (isset($row['timestamp']) ? $row['timestamp'] : $xport_array['meta']['start'] + $j * $xport_array['meta']['step'])) . '"';
 
-            print "<tr class='even'>
-                <td class='left' style='width:40%;'>" . __('Title') . "</td>
-                <td class='right'>" . html_escape($xport_array['meta']['title_cache']) . "</td>
-            </tr>\n";
-
-            print "<tr class='odd'>
-                <td class='left'>" . __('Vertical Label') . "</td>
-                <td class='right'>" . html_escape($xport_array['meta']['vertical_label']) . "</td>
-            </tr>\n";
-
-            print "<tr class='even'>
-                <td class='left'>" . __('Start Date') . "</td>
-                <td class='right'>" . date('Y-m-d H:i:s', $xport_array['meta']['start']) . "</td>
-            </tr>\n";
-
-            print "<tr class='odd'>
-                <td class='left'>" . __('End Date') . "</td>
-                <td class='right'>" . date('Y-m-d H:i:s', ($xport_array['meta']['end'] == $xport_array['meta']['start']) ? $xport_array['meta']['start'] + $xport_array['meta']['step'] * ($xport_array['meta']['rows'] - 1) : $xport_array['meta']['end']) . "</td>
-            </tr>\n";
-
-            print "<tr class='even'>
-                <td class='left'>" . __('Step') . "</td>
-                <td class='right'>" . $xport_array['meta']['step'] . "</td>
-            </tr>\n";
-
-            print "<tr class='odd'>
-                <td class='left'>" . __('Total Rows') . "</td>
-                <td class='right'>" . $xport_array['meta']['rows'] . "</td>
-            </tr>\n";
-
-            print "<tr class='even'>
-                <td class='left'>" . __('Graph ID') . "</td>
-                <td class='right'>" . $xport_array['meta']['local_graph_id'] . "</td>
-            </tr>\n";
-
-            print "<tr class='odd'>
-                <td class='left'>" . __('Host ID') . "</td>
-                <td class='right'>" . $xport_array['meta']['host_id'] . "</td>
-            </tr>\n";
-
-            $class = 'even';
-            if (isset($xport_meta['NthPercentile'])) {
-                foreach ($xport_meta['NthPercentile'] as $item) {
-                    if ($class == 'even') {
-                        $class = 'odd';
-                    } else {
-                        $class = 'even';
+                    for ($i = 1; $i <= $xport_array['meta']['columns']; $i++) {
+                        $data .= ',"' . $row['col' . $i] . '"';
                     }
 
-                    print "<tr class='$class'>
-                        <td class='left'>" . __('Nth Percentile') . ' [ ' . html_escape($item['format']) . " ]</td>
-                        <td class='right'>" . html_escape($item['value']) . "</td>
-                    </tr>\n";
-                }
-            }
-
-            if (isset($xport_meta['Summation'])) {
-                foreach ($xport_meta['Summation'] as $item) {
-                    if ($class == 'even') {
-                        $class = 'odd';
-                    } else {
-                        $class = 'even';
-                    }
-
-                    print "<tr class='$class'>
-                        <td class='left'>" . __('Summation') . ' [ ' . html_escape($item['format']) . " ]</td>
-                        <td class='right'>" . html_escape($item['value']) . "</td>
-                    </tr>\n";
-                }
-            }
-
-            print "</table><br>\n";
-            print "<div class='wrapperTop'><div class='fake'></div></div>\n";
-            print "<div class='wrapperMain' style='display:none;'>\n";
-            print "<table id='csvExport' class='cactiTable'><thead>\n";
-
-            print "<tr class='tableHeader'>
-                <th class='tableSubHeaderColumn left ui-resizable'>" . __('Date') . "</th>\n";
-
-            for ($i = 1; $i <= $xport_array['meta']['columns']; $i++) {
-                print "<th class='{sorter: \"numberFormat\"} tableSubHeaderColumn right ui-resizable'>" . html_escape($xport_array['meta']['legend']['col' . $i]) . "</th>\n";
-            }
-
-            print "</tr></thead>\n";
-        }
-    }
-
-    if (isset($xport_array['data']) && is_array($xport_array['data'])) {
-        if (!$html) {
-            $j = 0;
-
-            foreach ($xport_array['data'] as $row) {
-                $data = '"' . date('Y-m-d H:i:s', (isset($row['timestamp']) ? $row['timestamp'] : $xport_array['meta']['start'] + $j * $xport_array['meta']['step'])) . '"';
-
-                for ($i = 1; $i <= $xport_array['meta']['columns']; $i++) {
-                    $data .= ',"' . $row['col' . $i] . '"';
+                    $output .= $data . "\n";
+                    $j++;
                 }
 
-                $output .= $data . "\n";
-                $j++;
+                // Full UTF-8 Output
+                print "\xEF\xBB\xBF";
+                print $output;
             }
-
-            // Full UTF-8 Output
-            print "\xEF\xBB\xBF";
-            print $output;
-        } else {
-            $j = 0;
-
-            foreach ($xport_array['data'] as $row) {
-                print "<tr><td class='left'>" . date('Y-m-d H:i:s', (isset($row['timestamp']) ? $row['timestamp'] : $xport_array['meta']['start'] + $j * $xport_array['meta']['step'])) . "</td>";
-
-                for ($i = 1; $i <= $xport_array['meta']['columns']; $i++) {
-                    $row_data = floatval($row['col' . $i]);
-
-                    if ($row_data > 1) {
-                        $row_data = trim(number_format_i18n(round($row_data, 3), 2, $graph_info['base_value']));
-                    } elseif ($row_data == 0) {
-                        $row_data = '-';
-
-                        if (!is_numeric($row['col' . $i])) {
-                            $row_data .= '(unexpected: ' . html_escape($row['col' . $i]) . ')';
-                        }
-                    } else {
-                        // floatval() always yields a number, so every remaining value is formatted.
-                        $row_data = trim(number_format_i18n(round($row_data, 5), 4));
-                    }
-
-                    print "<td class='right'>$row_data</td>";
-                }
-
-                print "</tr>\n";
-                $j++;
-            }
-
-            print "<tr><td>\n";
-
-            ?>
-            <script type='text/javascript' <?php print CactiSecureHeaders::getNonceAttribute();?>>
-            $(function() {
-                $('#csvExport').tablesorter({
-                    widgets: ['zebra'],
-                    widgetZebra: { css: ['even', 'odd'] },
-                    headerTemplate: '<div class="textSubHeaderDark">{content} {icon}</div>',
-                    cssIconAsc: 'fa-sort-up',
-                    cssIconDesc: 'fa-sort-down',
-                    cssIconNone: 'fa-sort',
-                    cssIcon: 'fa'
-                });
-
-                $('.wrapperTop').on('scroll', function(){
-                    $('.wrapperMain').scrollLeft($('.wrapperTop').scrollLeft());
-                });
-                $('.wrapperMain').on('scroll', function(){
-                    $('.wrapperTop').scrollLeft($('.wrapperMain').scrollLeft());
-                });
-
-                $(window).on('resize', function() {
-                    resizeWrapper();
-                });
-            });
-
-            function resizeWrapper() {
-                mainWidth = $(window).width() - $('#navigation').outerWidth() - 40;
-                csvWidth = $('.wrapperMain').outerWidth();
-
-                if (csvWidth > mainWidth) {
-                    $('.wrapperMain, .wrapperTop').css('width', mainWidth).css('overflow-x', 'scroll');
-                    $('.fake').css('width', csvWidth).css('height', '20px');
-                    $('.wrapperTop').css('height', '20px');
-                } else {
-                    $('.wrapperTop').hide();
-                    $('.wrapperMain').css('width', '100%');
-                }
-                $('.wrapperMain').show();
-            }
-            </script>
-            <?php
-
-            print "</td></tr></table></div>\n";
         }
     }
 
     /* log the memory usage */
     cacti_log("The Peak Graph XPORT Memory Usage was '" . memory_get_peak_usage() . "'", false, 'WEBUI', POLLER_VERBOSITY_MEDIUM);
+}
+
+function graph_export_table(\Twig\Environment $twig, array $result, array $metadata, $graph): void
+{
+    $meta = $result['meta'];
+    $end = $meta['end'] == $meta['start'] ? $meta['start'] + $meta['step'] * ($meta['rows'] - 1) : $meta['end'];
+    $summary = [
+        [__('Title'), $meta['title_cache']],
+        [__('Vertical Label'), $meta['vertical_label']],
+        [__('Start Date'), date('Y-m-d H:i:s', $meta['start'])],
+        [__('End Date'), date('Y-m-d H:i:s', $end)],
+        [__('Step'), $meta['step']],
+        [__('Total Rows'), $meta['rows']],
+        [__('Graph ID'), $meta['local_graph_id']],
+        [__('Host ID'), $meta['host_id']],
+    ];
+    $statistics = [];
+    foreach (['NthPercentile' => __('Nth Percentile'), 'Summation' => __('Summation')] as $key => $label) {
+        foreach ($metadata[$key] ?? [] as $item) {
+            $statistics[] = [$label . ' [ ' . $item['format'] . ' ]', $item['value']];
+        }
+    }
+    $legends = [];
+    for ($i = 1; $i <= $meta['columns']; $i++) {
+        $legends[] = $meta['legend']['col' . $i] ?? '';
+    }
+    $twig->display('graphing/display/export.html.twig', [
+        'heading' => __('Summary Details'),
+        'download' => __('Download'),
+        'id' => $meta['local_graph_id'],
+        'summary' => $summary,
+        'statistics' => $statistics,
+        'date' => __('Date'),
+        'legends' => $legends,
+        'rows' => graph_export_rows($result['data'] ?? [], $meta, $graph),
+        'nonce' => CactiSecureHeaders::getNonce(),
+    ]);
+}
+
+// Stream formatted cells so a long export does not need a second data matrix.
+function graph_export_rows(array $data, array $meta, $graph): \Generator
+{
+    $j = 0;
+    foreach ($data as $row) {
+        $cells = [];
+        for ($i = 1; $i <= $meta['columns']; $i++) {
+            $row_data = floatval($row['col' . $i]);
+
+            if ($row_data > 1) {
+                $row_data = trim(number_format_i18n(round($row_data, 3), 2, $graph['base_value']));
+            } elseif ($row_data == 0) {
+                $row_data = '-';
+
+                if (!is_numeric($row['col' . $i])) {
+                    $row_data .= '(unexpected: ' . $row['col' . $i] . ')';
+                }
+            } else {
+                // floatval() always yields a number, so every remaining value is formatted.
+                $row_data = trim(number_format_i18n(round($row_data, 5), 4));
+            }
+            $cells[] = $row_data;
+        }
+        yield ['date' => date('Y-m-d H:i:s', $row['timestamp'] ?? $meta['start'] + $j * $meta['step']), 'cells' => $cells];
+        $j++;
+    }
 }

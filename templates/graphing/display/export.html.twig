@@ -1,0 +1,78 @@
+{# SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+   SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+   SPDX-License-Identifier: GPL-2.0-or-later #}
+<table class="cactiTable center">
+    <tr class="tableHeader">
+        <td>{{ heading }}</td>
+        <td class="right"><a href="#" role="link" style="cursor:pointer;" class='download linkOverDark' id="graph_{{ id }}">{{ download }}</a></td>
+    </tr>
+    {% for item in summary %}
+        <tr class="{{ cycle(['even', 'odd'], loop.index0) }}">
+            <td class="left"{% if loop.first %} style="width:40%;"{% endif %}>{{ item[0] }}</td>
+            <td class="right">{{ item[1] }}</td>
+        </tr>
+    {% endfor %}
+    {% for item in statistics %}
+        <tr class="{{ cycle(['odd', 'even'], loop.index0) }}">
+            <td class="left">{{ item[0] }}</td>
+            <td class="right">{{ item[1] }}</td>
+        </tr>
+    {% endfor %}
+</table><br>
+<div class="wrapperTop"><div class="fake"></div></div>
+<div class="wrapperMain" style="display:none;">
+    <table id='csvExport' class="cactiTable">
+        <thead><tr class="tableHeader">
+            <th class="tableSubHeaderColumn left ui-resizable">{{ date }}</th>
+            {% for legend in legends %}
+                <th class='{sorter: "numberFormat"} tableSubHeaderColumn right ui-resizable'>{{ legend }}</th>
+            {% endfor %}
+        </tr></thead>
+        <tbody>
+        {% for row in rows %}
+            <tr><td class="left">{{ row.date }}</td>
+                {% for value in row.cells %}<td class="right">{{ value }}</td>{% endfor %}
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+<script type="text/javascript" nonce="{{ nonce }}">
+$(function() {
+    $('#csvExport').tablesorter({
+        widgets: ['zebra'],
+        widgetZebra: { css: ['even', 'odd'] },
+        headerTemplate: '<div class="textSubHeaderDark">{content} {icon}</div>',
+        cssIconAsc: iconClass('sort-asc'),
+        cssIconDesc: iconClass('sort-desc'),
+        cssIconNone: iconClass('sort'),
+        cssIcon: 'fa'
+    });
+
+    $('.wrapperTop').on('scroll', function(){
+        $('.wrapperMain').scrollLeft($('.wrapperTop').scrollLeft());
+    });
+    $('.wrapperMain').on('scroll', function(){
+        $('.wrapperTop').scrollLeft($('.wrapperMain').scrollLeft());
+    });
+
+    $(window).on('resize', function() {
+        resizeWrapper();
+    });
+});
+
+function resizeWrapper() {
+    mainWidth = $(window).width() - $('#navigation').outerWidth() - 40;
+    csvWidth = $('.wrapperMain').outerWidth();
+
+    if (csvWidth > mainWidth) {
+        $('.wrapperMain, .wrapperTop').css('width', mainWidth).css('overflow-x', 'scroll');
+        $('.fake').css('width', csvWidth).css('height', '20px');
+        $('.wrapperTop').css('height', '20px');
+    } else {
+        $('.wrapperTop').hide();
+        $('.wrapperMain').css('width', '100%');
+    }
+    $('.wrapperMain').show();
+}
+</script>

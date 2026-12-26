@@ -1,0 +1,184 @@
+{# SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+   SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+   SPDX-License-Identifier: GPL-2.0-or-later #}
+{% block start %}
+<script type='text/javascript' nonce="{{ nonce }}">
+var refreshMSeconds=999999999;
+var graph_list_array = {{ ids }};
+
+function clearFilter() {
+	strURL = 'graph_view.php?action=list&header=false&clear=1';
+	loadPageNoHeader(strURL);
+}
+
+function applyFilter() {
+	strURL = 'graph_view.php?action=list&header=false&page=1';
+	strURL += '&site_id=' + $('#site_id').val();
+	strURL += '&host_id=' + $('#host_id').val();
+	strURL += '&location=' + $('#location').val();
+	strURL += '&rows=' + $('#rows').val();
+	strURL += '&graph_template_id=' + $('#graph_template_id').val();
+	strURL += '&rfilter=' + base64_encode($('#rfilter').val());
+	strURL += url_graph('');
+	loadPageNoHeader(strURL);
+}
+
+function initializeChecks() {
+	for (var i = 0; i < graph_list_array.length; i++) {
+		$('#line'+graph_list_array[i]).addClass('selected');
+		$('#chk_'+graph_list_array[i]).prop('checked', true);
+		$('#chk_'+graph_list_array[i]).parent().addClass('selected');
+	}
+}
+
+function viewGraphs() {
+	graphList = $('#graph_list').val();
+	$('input[id^=chk_]').each(function(data) {
+		graphID = $(this).attr('id').replace('chk_','');
+		if ($(this).is(':checked')) {
+			graphList += (graphList.length > 0 ? ',':'') + graphID;
+		}
+	});
+	$('#graph_list').val(graphList);
+
+	strURL = urlPath+'graph_view.php?action=preview';
+	$('#chk').find('select, input').each(function() {
+		switch($(this).attr('id')) {
+			case 'rfilter':
+				strURL += '&' + $(this).attr('id') + '=' + base64_encode($(this).val());
+				break;
+			case 'graph_template_id':
+			case 'host_id':
+			case 'graph_add':
+			case 'graph_remove':
+			case 'graph_list':
+			case 'style':
+			case 'csrf_magic':
+				strURL += '&' + $(this).attr('id') + '=' + $(this).val();
+				break;
+			default:
+				break;
+		}
+	});
+
+	strURL += '&reset=true&header=false';
+
+	loadPageNoHeader(strURL);
+
+	$('#breadcrumbs').empty().append($('<li>').append($('<a>').attr('href', 'graph_view.php?action=preview').text('{{ preview|e('js') }}')));
+	$('#listview').removeClass('selected');
+	$('#preview').addClass('selected');
+}
+
+function url_graph(strNavURL) {
+	if ($('#action').val() == 'list') {
+		var strURL = '';
+		var strAdd = '';
+		var strDel = '';
+		$('input[id^=chk_]').each(function(data) {
+			graphID = $(this).attr('id').replace('chk_','');
+			if ($(this).is(':checked')) {
+				strAdd += (strAdd.length > 0 ? ',':'') + graphID;
+			} else if (graphChecked(graphID)) {
+				strDel += (strDel.length > 0 ? ',':'') + graphID;
+			}
+		});
+
+		var graphList = {{ selection }};
+		strURL = '&demon=1&graph_list=' + encodeURIComponent(graphList) + '&graph_add=' + strAdd + '&graph_remove=' + strDel;
+
+		return strNavURL + strURL;
+	} else {
+		return strNavURL;
+	}
+}
+
+function graphChecked(graph_id) {
+	for(var i = 0; i < graph_list_array.length; i++) {
+		if (graph_list_array[i] == graph_id) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+function addReport() {
+	$('#addGraphs').dialog({
+		title: '{{ title|e('js') }}',
+		minHeight: 80,
+		minWidth: 400,
+		modal: true,
+		resizable: false,
+		draggable: false,
+		buttons: [
+			{
+				text: '{{ cancel|e('js') }}',
+				click: function() {
+					$(this).dialog('close');
+				}
+			},
+			{
+				text: '{{ ok|e('js') }}',
+				click: function() {
+					graphList = $('#graph_list').val();
+					$('input[id^=chk_]').each(function(data) {
+						graphID = $(this).attr('id').replace('chk_','');
+						if ($(this).is(':checked')) {
+							graphList += (graphList.length > 0 ? ',':'') + graphID;
+						}
+					});
+					$('#graph_list').val(graphList);
+
+					$(this).dialog('close');
+
+					strURL = 'graph_view.php?action=ajax_reports' +
+						'&header=false' +
+						'&report_id='   + $('#report_id').val()   +
+						'&timespan='    + $('#timespan').val()    +
+						'&align='       + $('#align').val()       +
+						'&graph_list='  + $('#graph_list').val();
+
+					loadPageUsingPost(strURL);
+				}
+			}
+		],
+		open: function() {
+			$('.ui-dialog').css('z-index', 99);
+			$('.ui-widget-overlay').css('z-index', 98);
+		},
+		close: function() {
+			$('[title]').each(function() {
+				if ($(this).tooltip('instance')) {
+					$(this).tooltip('close');
+				}
+			});
+		}
+	});
+}
+
+$(function() {
+	pageAction = 'list';
+
+	initializeChecks();
+
+	$('#site_id, #rows, #location, #host_id').on('change', function() {
+		applyFilter();
+	});
+
+	$('#addreport').on('click', function() {
+		addReport();
+	});
+
+	$('#clear').on('click', function() {
+		clearFilter();
+	});
+
+	$('#view, #viewgr').on('click', function() {
+		viewGraphs();
+	});
+{% endblock %}
+{% block end %}
+});
+</script>
+{% endblock %}
