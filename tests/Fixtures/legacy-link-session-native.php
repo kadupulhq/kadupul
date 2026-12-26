@@ -13,7 +13,7 @@ $root = dirname(__DIR__, 2);
 [$script, $scenario, $directory, $storage, $stage] = $argv;
 require $root . '/include/vendor/autoload.php';
 require $root . '/tests/Helpers/PhpSource.php';
-$coverageSources = ['composer.lock', 'tests/Helpers/PhpSource.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'include/session.php', 'cacti.sql', 'lib/session_data.php', 'lib/session_metadata.php', 'lib/session_store.php', 'src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php', 'lib/functions.php', 'lib/auth.php', 'link.php', 'src/Navigation/Domain/ExternalLink.php', 'src/Navigation/Infrastructure/Legacy/LegacyLinkStore.php', 'src/Navigation/Infrastructure/Legacy/LegacyLinkAccess.php', 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php', 'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php', 'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php'];
+$coverageSources = ['composer.lock', 'tests/Helpers/PhpSource.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'include/session.php', 'cacti.sql', 'lib/session_data.php', 'lib/session_metadata.php', 'lib/session_store.php', 'src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php', 'lib/functions.php', 'lib/auth.php', 'link.php', 'templates/navigation/native_link.html.twig', 'src/Navigation/Infrastructure/Symfony/NativeLinkPage.php', 'src/Navigation/Domain/ExternalLink.php', 'src/Navigation/Infrastructure/Legacy/LegacyLinkStore.php', 'src/Navigation/Infrastructure/Legacy/LegacyLinkAccess.php', 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php', 'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php', 'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php'];
 if (($argv[5] ?? '') === 'coverage') {
     require $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
     $snapshot = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/legacy-link-session-native.php', "$scenario:$storage:$stage", $coverageSources);
@@ -303,6 +303,13 @@ file_put_contents($directory . '/include/global.php', '<?php // Native bootstrap
 // Keep header transport isolated while executing the real header selection functions.
 file_put_contents($directory . '/include/top_general_header.php', '<?php print "<header>Native transport</header>";');
 file_put_contents($directory . '/include/top_header.php', '<?php print "<header>Native transport</header>";');
+if ($stage === 'frame-attributes') {
+    $db->prepare('UPDATE external_links SET title=?, contentfile=? WHERE id=1')
+        ->execute(['Viewer "A" <tag>', 'https://example.com/view?a=1&b=2']);
+}
+if ($stage === 'unsafe-filename') {
+    $db->prepare('UPDATE external_links SET contentfile=? WHERE id=1')->execute(['<tag>.php']);
+}
 if ($stage === 'content-present' || $stage === 'content-missing') {
     mkdir($directory . '/include/content', 0700);
     if ($stage === 'content-present') {
