@@ -373,6 +373,7 @@ html_common_header(api_plugin_hook_function('change_password_title', __('Change 
 $skip_current = empty($user['password']);
 print $passwordPage->form([
     'heading' => __('Change Password'),
+    'version' => __('Version %s | %s', $version, COPYRIGHT_YEARS_SHORT),
     'target' => (string) get_current_page(),
     'ref' => (string) get_request_var('ref'),
     'username' => $user['username'] ?? '',
