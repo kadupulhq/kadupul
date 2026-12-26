@@ -252,14 +252,14 @@ try {
     $payload = $command['payload'];
 
     $nodeAction = null;
-    $writes = false;
     if ($action === 'perform') {
         $nodeAction = is_string($payload['node_action'] ?? null) ? TreeNodeAction::tryFrom($payload['node_action']) : null;
         if ($nodeAction === null) {
             throw new InvalidArgumentException('Invalid tree node action.');
         }
-        $writes = $nodeAction->writes();
     }
+
+    $writes = $nodeAction?->writes() ?? false;
     if ($writes && (int) ($config['poller_id'] ?? 0) !== 1) {
         throw new RuntimeException('Primary database required.');
     }
