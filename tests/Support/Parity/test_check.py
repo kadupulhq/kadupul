@@ -129,7 +129,8 @@ class MetricTest(unittest.TestCase):
             source.write_text("<?php function f(bool $b): int {return $b ? 0 : 1;}")
             key = source.relative_to(ROOT).as_posix()
             expected = {key: hashlib.sha256(source.read_bytes()).hexdigest()}
-            digest = hashlib.sha1(source.read_bytes(), usedforsecurity=False).hexdigest()
+            # File identifier emitted by php-code-coverage for the exact fixture above.
+            digest = "9432d25dc8eb13a4ab4ceed4a8af5e87976d29bf"
             report = folder / "index.xml"
             xml = f"""<phpunit xmlns="https://schema.phpunit.de/coverage/1.0">
                 <build branchCoverage="true"><driver name="Xdebug"/></build>

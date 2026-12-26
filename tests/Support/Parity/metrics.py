@@ -83,7 +83,9 @@ def measurements(index, expected):
         content = path.read_bytes()
         # PHPUnit writes this legacy file identifier in its XML. The independent
         # SHA-256 inventory below is the source integrity check.
-        if (key in results or item.attrib["hash"] != hashlib.sha1(content, usedforsecurity=False).hexdigest()
+        # php-code-coverage/src/Report/Xml/Facade.php uses File::sha1() for hash.
+        report_id = hashlib.sha1(content, usedforsecurity=False).hexdigest()  # nosemgrep: python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1
+        if (key in results or item.attrib["hash"] != report_id
                 or expected[key] != hashlib.sha256(content).hexdigest()):
             raise ValueError(f"duplicate or stale coverage for {key}")
         totals = item.find(namespace + "totals")

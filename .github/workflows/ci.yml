@@ -605,10 +605,10 @@ jobs:
       - name: Install RRDtool for the Symfony suite and differential graph checks
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rrdtool
 
-      - name: Prepare the pinned XML reader for Pest reports
+      - name: Prepare the pinned schema validator and XML reader for Pest
         run: |
           python3 -m venv "$RUNNER_TEMP/pest-reports"
-          "$RUNNER_TEMP/pest-reports/bin/python" -m pip install --require-hashes -r tests/tools/requirements.txt
+          "$RUNNER_TEMP/pest-reports/bin/python" -m pip install --only-binary=:all: --require-hashes -r .github/scripts/catalog/requirements.txt
           echo "$RUNNER_TEMP/pest-reports/bin" >> "$GITHUB_PATH"
 
       - name: Tests
