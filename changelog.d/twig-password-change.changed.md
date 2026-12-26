@@ -1,0 +1,1 @@
+- Render the password change form with Twig. Match the instructions to the current password field and ignore outdated validation replies.
