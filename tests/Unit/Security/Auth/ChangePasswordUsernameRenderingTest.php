@@ -35,10 +35,10 @@ register_shutdown_function(function () {
         $GLOBALS['nativeChildCoverageMarkers'] = array('password-page-rendered');
     }
 });
-class CactiSecureHeaders { public static function getNonceAttribute() { return ''; } }
+class CactiSecureHeaders { public static function getNonce() { return 'page-nonce'; } }
 function cacti_require_post_actions($actions) {}
 function set_default_action($default = '') {}
-function get_request_var($name, $default = '') { return $default; }
+function get_request_var($name, $default = '') { return $GLOBALS['scenario']['request'][$name] ?? $default; }
 function get_nfilter_request_var($name, $default = '') { return $default; }
 function isset_request_var($name) { return false; }
 function validate_redirect_url($url = '', $default = 'index.php') { return $default; }
@@ -58,7 +58,7 @@ function html_common_header($title) {}
 function display_tooltip($text) { return ''; }
 function db_fetch_row_prepared($sql, $params = array()) {
     return array('id' => 42, 'username' => $GLOBALS['scenario']['username'], 'realm' => 0, 'enabled' => 'on', 'locked' => '',
-        'password' => $GLOBALS['scenario']['password'], 'password_change' => 'on', 'must_change_password' => 'on');
+        'password' => $GLOBALS['scenario']['password'], 'password_change' => 'on', 'must_change_password' => $GLOBALS['scenario']['must_change_password'] ?? 'on');
 }
 function db_fetch_cell_prepared($sql, $params = array()) { return false; }
 PHP;
@@ -77,7 +77,7 @@ PHP;
     try {
         $pipes = array();
         $process = proc_open(
-            child_coverage_command(array(PHP_BINARY, '-d', 'display_errors=stderr', '-r', 'require ' . var_export($root . '/auth_changepassword.php', true) . ';'), $coverage_dir, child_coverage_registration(__FILE__, 'password-username', $scenario, array('password-page-rendered'), array('auth_changepassword.php'), array('auth_changepassword.php'))),
+            child_coverage_command(array(PHP_BINARY, '-d', 'display_errors=stderr', '-r', 'require ' . var_export($root . '/auth_changepassword.php', true) . ';'), $coverage_dir, child_coverage_registration(__FILE__, 'password-username', $scenario, array('password-page-rendered'), array('auth_changepassword.php'), array('auth_changepassword.php', 'src/IdentityAccess/Infrastructure/Symfony/ChangePasswordPage.php', 'templates/identity_access/change_password.html.twig'))),
             array(0 => array('pipe', 'r'), 1 => array('pipe', 'w'), 2 => array('pipe', 'w')),
             $pipes,
             $work
@@ -138,4 +138,30 @@ test('an account with a stored password is asked for it instead of seeing its us
 
     expect($cell)->toContain("type=\"password\"")
         ->and($cell)->not->toContain('alice');
+});
+
+test('forced changes keep the nonce and hide the return control', function () {
+    $page = change_password_username_render([
+        'username' => 'alice',
+        'password' => 'hash:Current1pass',
+        'request' => ['action' => 'force', 'ref' => "'><b>ref</b>"],
+        'config' => ['secpass_minlen' => 12],
+    ]);
+
+    expect($page)->toContain("nonce='page-nonce'", 'Forced password change', 'Must be at least 12 characters in length')
+        ->toContain('Please enter your current password', '&lt;b&gt;ref&lt;/b&gt;')
+        ->not->toContain('data-location=', '<b>ref</b>', 'Current1pass');
+});
+
+test('optional changes offer a return and only ask for the new password without a stored password', function () {
+    $page = change_password_username_render([
+        'username' => 'alice',
+        'password' => '',
+        'must_change_password' => '',
+        'config' => ['secpass_history' => '3'],
+    ]);
+
+    expect($page)->toContain("data-location='/kadupul/index.php'", 'Please enter your new Kadupul password.')
+        ->toContain('Cannot be reused for 4 password changes')
+        ->not->toContain('Please enter your current password');
 });
