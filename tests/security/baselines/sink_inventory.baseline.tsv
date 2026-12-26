@@ -539,9 +539,9 @@ fs_write	./tools/dependencies/install-legacy.php:68	    $source = fopen($url, 'r
 fs_write	./tools/dependencies/install-legacy.php:72	    $destination = fopen($archivePath, 'wb');
 fs_write	./tools/edit-package.php:247	        if ($edited !== $xml && file_put_contents($package, gzencode($edited, 9)) === false) {
 fs_write	./tools/functions-inventory.php:1321	        if (file_put_contents($root . '/' . $path, $contents) === false) {
-header_redirect	./auth_changepassword.php:117	    header('Location: graph_view.php');
-header_redirect	./auth_changepassword.php:269	            header('Location: index.php', true, 303);
-header_redirect	./auth_changepassword.php:362	        header('Location:index.php');
+header_redirect	./auth_changepassword.php:118	    header('Location: graph_view.php');
+header_redirect	./auth_changepassword.php:270	            header('Location: index.php', true, 303);
+header_redirect	./auth_changepassword.php:361	        header('Location:index.php');
 header_redirect	./auth_login.php:252	                header('Location: auth_login.php');
 header_redirect	./cache/boost/index.php:7	header("Location:../index.php");
 header_redirect	./cache/index.php:7	header("Location:../index.php");

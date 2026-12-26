@@ -1,4 +1,5 @@
 <?php
+
 /*
  * SPDX-FileCopyrightText: 2004-2026 The Cacti Group
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
@@ -150,7 +151,7 @@ switch ($action) {
             }
 
             $bad_password = true;
-            $errorMessage = "<span class='badpassword_message'>" . __('Your current password is not correct. Please try again.') . "</span>";
+            $errorMessage = __('Your current password is not correct. Please try again.');
             break;
         }
 
@@ -160,28 +161,28 @@ switch ($action) {
         // Check new password passes basic checks
         if ($error != 'ok') {
             $bad_password = true;
-            $errorMessage = "<span class='badpassword_message'>$error</span>";
+            $errorMessage = $error;
             break;
         }
 
         // Check user password history
         if (!secpass_check_history($user_id, $password)) {
             $bad_password = true;
-            $errorMessage = "<span class='badpassword_message'>" . __('You cannot use a previously entered password!') . "</span>";
+            $errorMessage = __('You cannot use a previously entered password!');
             break;
         }
 
         // Password and Confirmed password checks
         if ($password !== $password_confirm) {
             $bad_password = true;
-            $errorMessage = "<span class='badpassword_message'>" . __('Your new passwords do not match, please retype.') . "</span>";
+            $errorMessage = __('Your new passwords do not match, please retype.');
             break;
         }
 
         // Check new password does not match stored password
         if (compat_password_verify($password, $user['password'])) {
             $bad_password = true;
-            $errorMessage = "<span class='badpassword_message'>" . __('Your new password cannot be the same as the old password. Please try again.') . "</span>";
+            $errorMessage = __('Your new password cannot be the same as the old password. Please try again.');
             break;
         }
 
@@ -281,34 +282,32 @@ if (api_plugin_hook_function('custom_password', OPER_MODE_NATIVE) == OPER_MODE_R
 }
 
 if (get_request_var('action') == 'force') {
-    $errorMessage = "<span class='loginErrors'>*** " . __('Forced password change') . " ***</span>";
+    $errorMessage = '*** ' . __('Forced password change') . ' ***';
 }
 
 /* Create tooltip for password complexity */
-$secpass_tooltip = "<span style='font-weight:normal;'>" . __('Password requirements include:') . "</span><br>";
-$secpass_body    = '';
+$requirements = [];
 
 if (read_config_option('secpass_minlen') > 0) {
-    $secpass_body .= __('Must be at least %d characters in length', read_config_option('secpass_minlen'));
+    $requirements[] = __('Must be at least %d characters in length', read_config_option('secpass_minlen'));
 }
 
 if (read_config_option('secpass_reqmixcase') == 'on') {
-    $secpass_body .= ($secpass_body != '' ? '<br>' : '') . __('Must include mixed case');
+    $requirements[] = __('Must include mixed case');
 }
 
 if (read_config_option('secpass_reqnum') == 'on') {
-    $secpass_body .= ($secpass_body != '' ? '<br>' : '') . __('Must include at least 1 number');
+    $requirements[] = __('Must include at least 1 number');
 }
 
 if (read_config_option('secpass_reqspec') == 'on') {
-    $secpass_body .= ($secpass_body != '' ? '<br>' : '') . __('Must include at least 1 special character');
+    $requirements[] = __('Must include at least 1 special character');
 }
 
-if (read_config_option('secpass_history') != '0') {
-    $secpass_body .= ($secpass_body != '' ? '<br>' : '') . __('Cannot be reused for %d password changes', read_config_option('secpass_history') + 1);
+$historyDepth = (int) read_config_option('secpass_history');
+if ($historyDepth > 0) {
+    $requirements[] = __('Cannot be reused for %d password changes', $historyDepth + 1);
 }
-
-$secpass_tooltip .= $secpass_body;
 
 $selectedTheme = get_selected_theme();
 
@@ -364,138 +363,43 @@ if (isset_request_var('ref')) {
     }
 }
 
-?>
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<html>
-<head>
-	<?php html_common_header(api_plugin_hook_function('change_password_title', __('Change Password')));?>
-</head>
-<body class='loginBody'>
-	<div class='loginLeft'></div>
-	<div class='loginCenter'>
-		<div class='loginArea'>
-			<div class='cactiLogoutLogo'></div>
-			<legend><?php print __('Change Password');?></legend>
-			<form name='login' method='post' action='<?php print get_current_page();?>'>
-				<input type='hidden' name='action' value='changepassword'>
-				<input type='hidden' name='ref' value='<?php print html_escape(get_request_var('ref')); ?>'>
-				<input type='hidden' name='name' value='<?php print isset($user['username']) ? html_escape($user['username']) : '';?>'>
-				<div class='loginTitle'>
-<?php
-$skip_current = (empty($user['password']));
+$passwordKernel = (static fn(): \Kadupul\Kernel => require __DIR__ . '/config/bootstrap.php')();
+$passwordKernel->boot();
+$passwordPage = $passwordKernel->getContainer()->get(\Kadupul\IdentityAccess\Infrastructure\Symfony\ChangePasswordPage::class);
 
-if ($skip_current) {
-    $title_message = __('Please enter your current password and your new<br>Kadupul password.');
-} else {
-    $title_message = __('Please enter your new Kadupul password.');
-}
-?>					<p><?php print $title_message;?></p>
-				</div>
-				<div class='cactiLogin'>
-					<table class='cactiLoginTable'>
-						<tr>
-<?php if ($skip_current) { ?>
-							<td><?php print __('Username');?></td>
-							<td class='nowrap'><input type='hidden' id='current' name='current_password' autocomplete='current-password' value=''><?php print html_escape($user['username']);?></td>
-<?php } else { ?>
-							<td><?php print __('Current password');?></td>
-							<td class='nowrap'><input type='password' class='ui-state-default ui-corner-all' id='current' name='current_password' autocomplete='current-password' size='20' placeholder='********'></td>
-<?php } ?>
-						</tr>
-						<tr>
-							<td><?php print __('New password');?></td>
-							<td class='nowrap'><input type='password' class='ui-state-default ui-corner-all' id='password' name='password' autocomplete='off' size='20' placeholder='********'><?php print display_tooltip($secpass_tooltip);?></td>
-						</tr>
-						<tr>
-							<td><?php print __('Confirm new password');?></td>
-							<td class='nowrap'><input type='password' class='ui-state-default ui-corner-all' id='password_confirm' name='password_confirm' autocomplete='off' size='20' placeholder='********'></td>
-						</tr>
-						<tr>
-							<td class='nowrap' colspan='2'><input type='submit' class='ui-button ui-corner-all ui-widget' value='<?php print __esc('Save'); ?>'>
-								<?php if ($user['must_change_password'] != 'on') { ?>
-								<input type='button' class='ui-button ui-corner-all ui-widget passwordReturn' data-location='<?php print html_escape($return);?>' value='<?php print __esc('Return'); ?>'>
-								<?php } ?>
-							</td>
-						</tr>
-					</table>
-				</div>
-			</form>
-			<div class='loginErrors'><?php print $errorMessage ?></div>
-		</div>
-		<div class='versionInfo'><?php __('Version %s | %s', $version, COPYRIGHT_YEARS_SHORT); ?></div>
-	</div>
-	<div class='loginRight'></div>
-	<script type='text/javascript' <?php print CactiSecureHeaders::getNonceAttribute();?>>
+print $passwordPage->begin();
+html_common_header(api_plugin_hook_function('change_password_title', __('Change Password')));
 
-	var minChars=<?php print read_config_option('secpass_minlen');?>;
-
-	function checkPassword() {
-		if ($('#password').val().length == 0) {
-			$('#pass').remove();
-			$('#passconfirm').remove();
-		} else if ($('#password').val().length < minChars) {
-			$('#pass').remove();
-			$('#password').after('<div id="pass" class="password badpassword fa fa-times" title="' + <?php print json_encode(__esc('Password Too Short'), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);?> + '"></div>');
-			$('.password').tooltip();
-		} else {
-			$.post('auth_changepassword.php?action=checkpass', { password: $('#password').val(), password_confirm: $('#password_confirm').val(), __csrf_magic: csrfMagicToken } ).done(function(data) {
-				if (data == 'ok') {
-					$('#pass').remove();
-					$('#password').after('<div id="pass" class="password goodpassword fa fa-check" title="' + <?php print json_encode(__esc('Password Validation Passes'), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);?> + '"></div>');
-					$('.password').tooltip();
-					checkPasswordConfirm();
-				} else {
-					$('#pass').remove();
-					$('#password').after(DOMPurify.sanitize('<div id="pass" class="password badpassword fa fa-times" title="'+data+'"></div>'));
-					$('.password').tooltip();
-				}
-			});
-		}
-	}
-
-	function checkPasswordConfirm() {
-		if ($('#password_confirm').val().length > 0) {
-			if ($('#password').val() != $('#password_confirm').val()) {
-				$('#passconfirm').remove();
-				$('#password_confirm').after('<div id="passconfirm" class="passconfirm badpassword fa fa-times" title="' + <?php print json_encode(__esc('Passwords do Not Match'), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);?> + '"></div>');
-				$('.passconfirm').tooltip();
-			} else {
-				$('#passconfirm').remove();
-				$('#password_confirm').after('<div id="passconfirm" class="passconfirm goodpassword fa fa-check" title="' + <?php print json_encode(__esc('Passwords Match'), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);?> + '"></div>');
-				$('.passconfirm').tooltip();
-			}
-		} else {
-			$('#passconfirm').remove();
-		}
-	}
-
-	var password_change = $('#password_change').is(':checked');
-
-	$(function() {
-		$('.passwordReturn').on('click', function() {
-			var url = $(this).data('location');
-
-			document.location = url;
-		});
-
-		$('#current').focus();
-
-		/* clear passwords */
-		$('#password').val('');
-		$('#password_confirm').val('');
-
-		$('#password').on('keyup', function() {
-			checkPassword();
-		});
-
-		$('#password_confirm').on('keyup', function() {
-			checkPasswordConfirm();
-		});
-	});
-	</script>
-<?php
+$skip_current = empty($user['password']);
+print $passwordPage->form([
+    'heading' => __('Change Password'),
+    'target' => (string) get_current_page(),
+    'ref' => (string) get_request_var('ref'),
+    'username' => $user['username'] ?? '',
+    'skipCurrent' => $skip_current,
+    'instructions' => $skip_current
+        ? [__('Please enter your new Kadupul password.')]
+        : explode('<br>', __('Please enter your current password and your new<br>Kadupul password.')),
+    'usernameLabel' => __('Username'),
+    'currentLabel' => __('Current password'),
+    'passwordLabel' => __('New password'),
+    'confirmationLabel' => __('Confirm new password'),
+    'requirementsLabel' => __('Password requirements include:'),
+    'requirements' => $requirements,
+    'saveLabel' => __('Save'),
+    'canReturn' => $user['must_change_password'] != 'on',
+    'returnUrl' => $return,
+    'returnLabel' => __('Return'),
+    'error' => $errorMessage,
+    'forced' => $action === 'force',
+    'minimum' => (int) read_config_option('secpass_minlen'),
+    'shortLabel' => __('Password Too Short'),
+    'passLabel' => __('Password Validation Passes'),
+    'mismatchLabel' => __('Passwords do Not Match'),
+    'matchLabel' => __('Passwords Match'),
+    'nonce' => CactiSecureHeaders::getNonce(),
+]);
 
 include_once('./include/global_session.php');
 
-print "</body>
-	</html>\n";
+print $passwordPage->end();
