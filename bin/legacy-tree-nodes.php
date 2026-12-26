@@ -283,8 +283,7 @@ try {
         $result = ['items' => treeNodeWorkerItems($db, $treeId)];
         $db->commit();
         $status = 'ok';
-    } else {
-        assert($nodeAction instanceof TreeNodeAction);
+    } elseif ($nodeAction !== null) {
         $nodeId = is_string($payload['node_id'] ?? null) ? $payload['node_id'] : '';
         $parent = is_string($payload['parent'] ?? null) ? $payload['parent'] : '#';
         $position = is_int($payload['position'] ?? null) ? $payload['position'] : 0;
