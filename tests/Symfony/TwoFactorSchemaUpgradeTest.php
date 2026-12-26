@@ -131,10 +131,7 @@ test('a key that cannot be created is logged and the schema still upgrades', fun
         (new Filesystem())->dumpFile($this->installation . '/include/config.php', sprintf("<?php\n\$poller_id = 1;\n\$path_two_factor_key = %s;\n", var_export($inside, true)));
         $GLOBALS['two_factor_upgrade_log'] = [];
         // The installer's logger; this test runs in its own process.
-        function cacti_log(string $message, bool $output = false, string $environ = 'CMDPHP'): void
-        {
-            $GLOBALS['two_factor_upgrade_log'][] = [$environ, $message];
-        }
+        require __DIR__ . '/Fixtures/two-factor-upgrade-logger.php';
 
         upgrade_to_1_2_43($this->installation);
 

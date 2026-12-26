@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import re
 import time
-import xml.etree.ElementTree as ET
+import defusedxml.ElementTree as ET
 
 from check import ROOT, unique
 

@@ -351,7 +351,7 @@ test('worker rejects disabled autocommit before its first table read', function 
 test('native snmp override accepts explicit zero and retains omitted values', function (): void {
     isolated(function (): void {
         $GLOBALS['local_db_cnn_id'] = $this->database;
-        require dirname(__DIR__) . '/Helpers/PhpSource.php';
+        require_once dirname(__DIR__) . '/Helpers/PhpSource.php';
         $source = file_get_contents(dirname(__DIR__, 2) . '/install/functions.php');
         expect($source)->toBeString();
         eval(\test_php_function_source($source, 'set_install_config_option'));

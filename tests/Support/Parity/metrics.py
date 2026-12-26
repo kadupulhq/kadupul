@@ -8,7 +8,7 @@ import subprocess
 import argparse
 from pathlib import Path
 import tempfile
-import xml.etree.ElementTree as ET
+import defusedxml.ElementTree as ET
 
 from check import ROOT
 
@@ -81,7 +81,9 @@ def measurements(index, expected):
         if key not in expected:
             continue
         content = path.read_bytes()
-        if (key in results or item.attrib["hash"] != hashlib.sha1(content).hexdigest()
+        # PHPUnit writes this legacy file identifier in its XML. The independent
+        # SHA-256 inventory below is the source integrity check.
+        if (key in results or item.attrib["hash"] != hashlib.sha1(content, usedforsecurity=False).hexdigest()
                 or expected[key] != hashlib.sha256(content).hexdigest()):
             raise ValueError(f"duplicate or stale coverage for {key}")
         totals = item.find(namespace + "totals")

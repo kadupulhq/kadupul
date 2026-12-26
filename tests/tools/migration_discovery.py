@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-import xml.etree.ElementTree as ET
+import defusedxml.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = Path(__file__).with_name("phpunit-cases.json")
@@ -79,6 +79,20 @@ def separate(folder, mapping):
         raise ValueError("incomplete separate discovery")
 
 
+def original_variants(labels, found):
+    # Named datasets may grow as templates ship. Preserve every frozen name
+    # exactly once, independently of directory enumeration order.
+    if labels and all(label and not label.isdecimal() for label in labels):
+        by_key = {key: (method, key) for method, key in found}
+        if len(by_key) != len(found):
+            raise ValueError("duplicate provider label")
+        try:
+            return [by_key[f'dataset "{label}"'] for label in labels]
+        except KeyError as error:
+            raise ValueError(f"missing provider label {error}") from error
+    return found
+
+
 def reconcile(folder, manifest):
     lists = {suite: discovery(folder / (suite + ".xml")) for suite in CONFIGS}
     mapped = {}
@@ -86,6 +100,7 @@ def reconcile(folder, manifest):
         for method, labels in methods.items():
             for suite in suites:
                 found = lists[suite].get((file.casefold(), generated(method)), [])
+                found = original_variants(labels, found)
                 if len(found) != len(labels):
                     raise ValueError(f"{suite}: lost or extra cases for {file}::{method}")
                 for old, (new, key) in zip(labels, found, strict=True):

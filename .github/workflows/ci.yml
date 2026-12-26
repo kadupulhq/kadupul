@@ -602,6 +602,15 @@ jobs:
       - name: Compile browser assets
         run: php bin/console asset-map:compile
 
+      - name: Install RRDtool for the Symfony suite and differential graph checks
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rrdtool
+
+      - name: Prepare the pinned XML reader for Pest reports
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pest-reports"
+          "$RUNNER_TEMP/pest-reports/bin/python" -m pip install --require-hashes -r tests/tools/requirements.txt
+          echo "$RUNNER_TEMP/pest-reports/bin" >> "$GITHUB_PATH"
+
       - name: Tests
         if: steps.composer-test.outputs.available == 'true'
         run: |
@@ -609,9 +618,6 @@ jobs:
           composer test -- --log-events-text "$RUNNER_TEMP/symfony.events" --log-junit "$RUNNER_TEMP/symfony.xml"
           python3 tests/Support/Parity/skips.py --suite symfony --since "$start" \
             --events "$RUNNER_TEMP/symfony.events" --junit "$RUNNER_TEMP/symfony.xml"
-
-      - name: Install RRDtool for differential graph checks
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rrdtool
 
       - name: Compare RRD updates and graph tokens
         run: make test-parity
