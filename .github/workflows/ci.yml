@@ -605,9 +605,15 @@ jobs:
       - name: Install RRDtool for the Symfony suite and differential graph checks
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rrdtool
 
+      # Use the same interpreter as the catalog job, whose binary wheels are pinned by hash.
+      - uses: ./.github/actions/setup-mise # zizmor: ignore[self-repository]
+        with:
+          install_args: python@3.12.12
+          add_shims_to_path: false
+
       - name: Prepare the pinned schema validator and XML reader for Pest
         run: |
-          python3 -m venv "$RUNNER_TEMP/pest-reports"
+          mise exec python@3.12.12 -- python -m venv "$RUNNER_TEMP/pest-reports"
           "$RUNNER_TEMP/pest-reports/bin/python" -m pip install --only-binary=:all: --require-hashes -r .github/scripts/catalog/requirements.txt
           echo "$RUNNER_TEMP/pest-reports/bin" >> "$GITHUB_PATH"
 
