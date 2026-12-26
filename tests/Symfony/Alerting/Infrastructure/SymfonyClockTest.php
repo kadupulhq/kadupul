@@ -7,25 +7,20 @@
 
 declare(strict_types=1);
 
-namespace Kadupul\Tests\Alerting\Infrastructure;
+namespace Kadupul\Tests\Alerting\Infrastructure\SymfonyClock;
 
 use Kadupul\Alerting\Application\Port\Clock;
 use Kadupul\Alerting\Infrastructure\Clock\SymfonyClock;
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
 
-final class SymfonyClockTest extends TestCase
-{
-    public function testReturnsTheSymfonyInstantInUtcWithMicroseconds(): void
-    {
-        $mock = new MockClock(new \DateTimeImmutable('2027-01-15 09:00:00.250000', new \DateTimeZone('Europe/Stockholm')));
-        $clock = new SymfonyClock($mock);
+test('returns the symfony instant in utc with microseconds', function (): void {
+    $mock = new MockClock(new \DateTimeImmutable('2027-01-15 09:00:00.250000', new \DateTimeZone('Europe/Stockholm')));
+    $clock = new SymfonyClock($mock);
 
-        self::assertInstanceOf(Clock::class, $clock);
-        self::assertSame('2027-01-15T08:00:00.250000+00:00', $clock->now()->format('Y-m-d\TH:i:s.uP'));
-        self::assertSame(1_800_000_000, $clock->now()->getTimestamp());
+    expect($clock)->toBeInstanceOf(Clock::class)
+        ->and($clock->now()->format('Y-m-d\TH:i:s.uP'))->toBe('2027-01-15T08:00:00.250000+00:00')
+        ->and($clock->now()->getTimestamp())->toBe(1_800_000_000);
 
-        $mock->sleep(1.5);
-        self::assertSame('08:00:01.750000', $clock->now()->format('H:i:s.u'));
-    }
-}
+    $mock->sleep(1.5);
+    expect($clock->now()->format('H:i:s.u'))->toBe('08:00:01.750000');
+});

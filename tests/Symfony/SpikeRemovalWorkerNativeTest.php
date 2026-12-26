@@ -16,11 +16,11 @@ use Symfony\Component\Process\Process;
  * Runs bin/legacy-spike-removal.php unmodified through the real legacy
  * bootstrap, against a disposable schema and a temporary RRA directory.
  */
-final class SpikeRemovalWorkerNativeTest extends TestCase
+abstract class SpikeRemovalWorkerNativeFixture extends TestCase
 {
     use NativeLegacyInstallation;
 
-    private string $outside = '';
+    protected string $outside = '';
 
     protected function setUp(): void
     {
@@ -68,62 +68,6 @@ final class SpikeRemovalWorkerNativeTest extends TestCase
         $this->uninstallLegacy([$this->outside]);
     }
 
-    public function testTheAccountsSpikeSettingsFillWhatTheRequestLeavesEmpty(): void
-    {
-        $result = $this->runWorker(['actor' => 42, 'graph' => 100, 'method' => 'stddev', 'dryrun' => true, 'avgnan' => '', 'outlier_start' => '', 'outlier_end' => '']);
-
-        self::assertSame('ok', $result['status']);
-        // The account's settings_user rows, not the global settings (10 deviations, Avg).
-        self::assertStringContainsString('Standard Devs: 7', $result['results']);
-        self::assertStringContainsString('Repair Type:   Nan', $result['results']);
-        self::assertStringContainsString($this->directory . '/rra/inside.rrd', $result['results']);
-    }
-
-    public function testRequestParametersOverrideTheAccountsSettings(): void
-    {
-        $before = hash_file('sha256', $this->directory . '/rra/inside.rrd');
-        $result = $this->runWorker(['actor' => 42, 'graph' => 100, 'method' => 'variance', 'dryrun' => true, 'avgnan' => 'last', 'outlier_start' => '1700000300', 'outlier_end' => '1700003600']);
-
-        self::assertSame('ok', $result['status']);
-        self::assertStringContainsString('Method:        Variance', $result['results']);
-        self::assertStringContainsString('Repair Type:   Last', $result['results']);
-        self::assertStringContainsString('Window Start:  1700000300', $result['results']);
-        self::assertSame($before, hash_file('sha256', $this->directory . '/rra/inside.rrd'), 'A dry run must not rewrite the RRD file.');
-    }
-
-    public function testAPathOutsideTheRraDirectoryIsNeverHandedToTheEngine(): void
-    {
-        $file = $this->outside . '/outside.rrd';
-        $before = [hash_file('sha256', $file), filemtime($file)];
-        $result = $this->runWorker(['actor' => 42, 'graph' => 101, 'method' => 'stddev', 'dryrun' => false, 'avgnan' => 'avg', 'outlier_start' => '', 'outlier_end' => '']);
-
-        self::assertSame(['status' => 'ok', 'results' => ''], $result);
-        clearstatcache();
-        self::assertSame($before, [hash_file('sha256', $file), filemtime($file)]);
-        self::assertSame(['outside.rrd'], array_values(array_diff(scandir($this->outside), ['.', '..'])));
-        self::assertStringContainsString('RRD path is outside the RRA directory', (string) file_get_contents($this->directory . '/log/cacti.log'));
-    }
-
-    public function testAccountsWithoutTheRealmOrTheGraphAreDenied(): void
-    {
-        $before = hash_file('sha256', $this->directory . '/rra/inside.rrd');
-        foreach ([43, 44] as $actor) {
-            $result = $this->runWorker(['actor' => $actor, 'graph' => 100, 'method' => 'stddev', 'dryrun' => false, 'avgnan' => 'avg', 'outlier_start' => '', 'outlier_end' => '']);
-            self::assertSame(['status' => 'denied', 'results' => ''], $result, (string) $actor);
-        }
-        self::assertSame($before, hash_file('sha256', $this->directory . '/rra/inside.rrd'));
-    }
-
-    public function testGraphItemsWithoutADataSourceAreSkipped(): void
-    {
-        // A COMMENT or HRULE item has no data source; it joins to no RRD file.
-        $this->database->exec('INSERT INTO graph_templates_item (local_graph_id, task_item_id) VALUES (100, 0), (100, 999)');
-        $result = $this->runWorker(['actor' => 42, 'graph' => 100, 'method' => 'stddev', 'dryrun' => true, 'avgnan' => '', 'outlier_start' => '', 'outlier_end' => '']);
-
-        self::assertSame('ok', $result['status']);
-        self::assertStringContainsString($this->directory . '/rra/inside.rrd', $result['results']);
-    }
-
     /** @return iterable<string, array{array<string, mixed>}> */
     public static function invalidCommands(): iterable
     {
@@ -136,41 +80,8 @@ final class SpikeRemovalWorkerNativeTest extends TestCase
         yield 'window as number' => [['outlier_start' => 1700000300] + $valid];
     }
 
-    /** @param array<string, mixed> $command */
-    #[\PHPUnit\Framework\Attributes\DataProvider('invalidCommands')]
-    public function testAnInvalidCommandChangesNoFile(array $command): void
-    {
-        $before = hash_file('sha256', $this->directory . '/rra/inside.rrd');
-        $result = $this->runWorker($command);
-
-        self::assertSame(['status' => 'failed', 'results' => ''], $result);
-        self::assertSame($before, hash_file('sha256', $this->directory . '/rra/inside.rrd'));
-        self::assertSame([], array_values(array_diff(scandir($this->directory . '/backup'), ['.', '..'])));
-        self::assertStringContainsString('ERROR: Spike removal worker failed: RuntimeException', (string) file_get_contents($this->directory . '/log/cacti.log'));
-    }
-
-    public function testAnUnreadableDataSourceListChangesNoFile(): void
-    {
-        $before = hash_file('sha256', $this->directory . '/rra/inside.rrd');
-        $this->database->exec('RENAME TABLE data_template_rrd TO data_template_rrd_hidden');
-        $result = $this->runWorker(['actor' => 42, 'graph' => 100, 'method' => 'stddev', 'dryrun' => false, 'avgnan' => 'avg', 'outlier_start' => '', 'outlier_end' => '']);
-
-        self::assertSame(['status' => 'failed', 'results' => ''], $result);
-        self::assertSame($before, hash_file('sha256', $this->directory . '/rra/inside.rrd'));
-        self::assertStringContainsString('ERROR: Spike removal worker failed: RuntimeException', (string) file_get_contents($this->directory . '/log/cacti.log'));
-    }
-
-    public function testAWebRequestIsRefusedBeforeTheWorkerReadsInputOrLoadsCacti(): void
-    {
-        [$head, $body] = explode("\r\n\r\n", $this->requestWorkerOverHttp('legacy-spike-removal.php'), 2);
-
-        self::assertStringStartsWith('HTTP/1.0 404 Not Found', $head);
-        self::assertSame('', $body);
-        self::assertFileDoesNotExist($this->directory . '/log/cacti.log');
-    }
-
     /** @return array{status: string, results: string} */
-    private function runWorker(array $command): array
+    protected function runWorker(array $command): array
     {
         $process = $this->runLegacyScript('legacy-spike-removal.php', json_encode($command, JSON_THROW_ON_ERROR));
         $lines = preg_grep('/^KADUPUL_SPIKE_REMOVAL_RESULT=/', explode("\n", $process->getOutput()));
@@ -181,3 +92,87 @@ final class SpikeRemovalWorkerNativeTest extends TestCase
         return $result;
     }
 }
+
+pest()->extend(SpikeRemovalWorkerNativeFixture::class);
+
+dataset('invalid commands', SpikeRemovalWorkerNativeFixture::invalidCommands(...));
+
+test('the accounts spike settings fill what the request leaves empty', function (): void {
+    $result = $this->runWorker(['actor' => 42, 'graph' => 100, 'method' => 'stddev', 'dryrun' => true, 'avgnan' => '', 'outlier_start' => '', 'outlier_end' => '']);
+
+    expect($result['status'])->toBe('ok');
+    // The account's settings_user rows, not the global settings (10 deviations, Avg).
+    expect($result['results'])->toContain('Standard Devs: 7');
+    expect($result['results'])->toContain('Repair Type:   Nan');
+    expect($result['results'])->toContain($this->directory . '/rra/inside.rrd');
+});
+
+test('request parameters override the accounts settings', function (): void {
+    $before = hash_file('sha256', $this->directory . '/rra/inside.rrd');
+    $result = $this->runWorker(['actor' => 42, 'graph' => 100, 'method' => 'variance', 'dryrun' => true, 'avgnan' => 'last', 'outlier_start' => '1700000300', 'outlier_end' => '1700003600']);
+
+    expect($result['status'])->toBe('ok');
+    expect($result['results'])->toContain('Method:        Variance');
+    expect($result['results'])->toContain('Repair Type:   Last');
+    expect($result['results'])->toContain('Window Start:  1700000300');
+    expect(hash_file('sha256', $this->directory . '/rra/inside.rrd'))->toBe($before, 'A dry run must not rewrite the RRD file.');
+});
+
+test('a path outside the rra directory is never handed to the engine', function (): void {
+    $file = $this->outside . '/outside.rrd';
+    $before = [hash_file('sha256', $file), filemtime($file)];
+    $result = $this->runWorker(['actor' => 42, 'graph' => 101, 'method' => 'stddev', 'dryrun' => false, 'avgnan' => 'avg', 'outlier_start' => '', 'outlier_end' => '']);
+
+    expect($result)->toBe(['status' => 'ok', 'results' => '']);
+    clearstatcache();
+    expect([hash_file('sha256', $file), filemtime($file)])->toBe($before);
+    expect(array_values(array_diff(scandir($this->outside), ['.', '..'])))->toBe(['outside.rrd']);
+    expect((string) file_get_contents($this->directory . '/log/cacti.log'))->toContain('RRD path is outside the RRA directory');
+});
+
+test('accounts without the realm or the graph are denied', function (): void {
+    $before = hash_file('sha256', $this->directory . '/rra/inside.rrd');
+    foreach ([43, 44] as $actor) {
+        $result = $this->runWorker(['actor' => $actor, 'graph' => 100, 'method' => 'stddev', 'dryrun' => false, 'avgnan' => 'avg', 'outlier_start' => '', 'outlier_end' => '']);
+        expect($result)->toBe(['status' => 'denied', 'results' => ''], (string) $actor);
+    }
+    expect(hash_file('sha256', $this->directory . '/rra/inside.rrd'))->toBe($before);
+});
+
+test('graph items without a data source are skipped', function (): void {
+    // A COMMENT or HRULE item has no data source; it joins to no RRD file.
+    $this->database->exec('INSERT INTO graph_templates_item (local_graph_id, task_item_id) VALUES (100, 0), (100, 999)');
+    $result = $this->runWorker(['actor' => 42, 'graph' => 100, 'method' => 'stddev', 'dryrun' => true, 'avgnan' => '', 'outlier_start' => '', 'outlier_end' => '']);
+
+    expect($result['status'])->toBe('ok');
+    expect($result['results'])->toContain($this->directory . '/rra/inside.rrd');
+});
+
+/** @param array<string, mixed> $command */
+test('an invalid command changes no file', function (array $command): void {
+    $before = hash_file('sha256', $this->directory . '/rra/inside.rrd');
+    $result = $this->runWorker($command);
+
+    expect($result)->toBe(['status' => 'failed', 'results' => '']);
+    expect(hash_file('sha256', $this->directory . '/rra/inside.rrd'))->toBe($before);
+    expect(array_values(array_diff(scandir($this->directory . '/backup'), ['.', '..'])))->toBe([]);
+    expect((string) file_get_contents($this->directory . '/log/cacti.log'))->toContain('ERROR: Spike removal worker failed: RuntimeException');
+})->with('invalid commands');
+
+test('an unreadable data source list changes no file', function (): void {
+    $before = hash_file('sha256', $this->directory . '/rra/inside.rrd');
+    $this->database->exec('RENAME TABLE data_template_rrd TO data_template_rrd_hidden');
+    $result = $this->runWorker(['actor' => 42, 'graph' => 100, 'method' => 'stddev', 'dryrun' => false, 'avgnan' => 'avg', 'outlier_start' => '', 'outlier_end' => '']);
+
+    expect($result)->toBe(['status' => 'failed', 'results' => '']);
+    expect(hash_file('sha256', $this->directory . '/rra/inside.rrd'))->toBe($before);
+    expect((string) file_get_contents($this->directory . '/log/cacti.log'))->toContain('ERROR: Spike removal worker failed: RuntimeException');
+});
+
+test('a web request is refused before the worker reads input or loads cacti', function (): void {
+    [$head, $body] = explode("\r\n\r\n", $this->requestWorkerOverHttp('legacy-spike-removal.php'), 2);
+
+    self::assertStringStartsWith('HTTP/1.0 404 Not Found', $head);
+    expect($body)->toBe('');
+    self::assertFileDoesNotExist($this->directory . '/log/cacti.log');
+});

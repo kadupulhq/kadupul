@@ -12,7 +12,6 @@ namespace Kadupul\Tests;
 require_once __DIR__ . '/SqliteWorkerCandidate.php';
 
 use Kadupul\Graphing\Domain\DataSourceEdit;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -20,11 +19,11 @@ use PHPUnit\Framework\TestCase;
  * store: limits, RRD paths, the data source's own rows, and its device. The
  * limits end up unquoted in the RRDtool create command.
  */
-final class DataSourceEditorWorkerSaveTest extends TestCase
+abstract class DataSourceEditorWorkerSaveFixture extends TestCase
 {
     use SqliteWorkerCandidate;
 
-    private const string STAND_INS = <<<'PHP'
+    protected const string STAND_INS = <<<'PHP'
 
         function update_data_source_title_cache(int $id): void {}
         function push_out_host(int $host, int $source): void {}
@@ -32,7 +31,7 @@ final class DataSourceEditorWorkerSaveTest extends TestCase
         PHP;
 
     // User 9 may use the console and Data Sources, and device 7 but not device 8. Data source 5 has items 71 and 72; data source 6, item 81.
-    private const string SCHEMA = <<<'SQL'
+    protected const string SCHEMA = <<<'SQL'
         CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT);
         INSERT INTO settings VALUES ('auth_method', '1');
         CREATE TABLE user_auth (id INTEGER, username TEXT, enabled TEXT, locked TEXT, must_change_password TEXT, password_change TEXT);
@@ -90,18 +89,6 @@ final class DataSourceEditorWorkerSaveTest extends TestCase
         yield 'unknown' => ['U', 'U'];
     }
 
-    #[DataProvider('limits')]
-    public function testValidLimitsAreStoredAsTyped(string $minimum, string $maximum): void
-    {
-        [$status, $answer] = $this->save(5, ['rrd_fields' => [71 => ['rrd_minimum' => $minimum, 'rrd_maximum' => $maximum]]]);
-
-        self::assertSame([0, 'ok', true], [$status, $answer['status'], $answer['result']['changed'] ?? null], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame(
-            [['id' => '71', 'rrd_minimum' => $minimum, 'rrd_maximum' => $maximum], ['id' => '72', 'rrd_minimum' => '0', 'rrd_maximum' => '100']],
-            $this->rows('SELECT id, rrd_minimum, rrd_maximum FROM data_template_rrd WHERE local_data_id = 5 ORDER BY id'),
-        );
-    }
-
     /** @return iterable<string, array{string, string}> field, value */
     public static function refusedLimits(): iterable
     {
@@ -111,35 +98,6 @@ final class DataSourceEditorWorkerSaveTest extends TestCase
         yield 'a line end after the minimum' => ['rrd_minimum', "5\n"];
         yield 'text after the maximum' => ['rrd_maximum', '100 x'];
         yield 'another query field as the maximum' => ['rrd_maximum', '|query_ifName|'];
-    }
-
-    #[DataProvider('refusedLimits')]
-    public function testARefusedLimitStoresNothingOfTheSave(string $field, string $value): void
-    {
-        // Item 71 is valid and comes first: the save is taken whole or not at all.
-        $this->assertRefused(5, ['rrd_fields' => [71 => ['rrd_maximum' => '200'], 72 => [$field => $value]]], 'rejected', 'rrd_72_' . $field);
-        $new = ['untemplated' => true, 'source_fields' => ['name' => 'New', 'data_source_profile_id' => 1], 'rrd_fields' => [0 => [$field => $value]]];
-        $this->assertRefused(0, $new, 'rejected', 'rrd_0_' . $field);
-    }
-
-    public function testAnItemOfAnotherDataSourceIsNotSaved(): void
-    {
-        $this->assertRefused(5, ['rrd_fields' => [71 => ['rrd_maximum' => '200'], 81 => ['rrd_maximum' => '200']]], 'rejected', null);
-    }
-
-    public function testACustomValueIsStoredOnlyForAnInputFieldOfTheDataSource(): void
-    {
-        $value = ['submitted' => true, 'value' => "it's"];
-        [$status, $answer] = $this->save(5, ['custom_values' => [31 => $value, 32 => $value, 33 => $value, 99 => $value]]);
-
-        self::assertSame([0, 'ok'], [$status, $answer['status']], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame(
-            [
-                ['data_input_field_id' => '31', 'data_template_data_id' => '50', 't_value' => '', 'value' => "it's"],
-                ['data_input_field_id' => '31', 'data_template_data_id' => '60', 't_value' => '', 'value' => 'other'],
-            ],
-            $this->rows('SELECT * FROM data_input_data ORDER BY data_template_data_id'),
-        );
     }
 
     /** @return iterable<string, array{int, int, bool}> stored device, chosen device, allowed */
@@ -152,33 +110,6 @@ final class DataSourceEditorWorkerSaveTest extends TestCase
         yield 'a negative device' => [0, -1, false];
         yield 'away from a refused device' => [8, 0, false];
         yield 'staying on a refused device' => [8, 8, false];
-    }
-
-    #[DataProvider('devices')]
-    public function testBothTheStoredAndTheChosenDeviceMustBeAllowed(int $stored, int $chosen, bool $allowed): void
-    {
-        $this->db->exec("UPDATE data_local SET host_id = $stored WHERE id = 5");
-        if (!$allowed) {
-            $this->assertRefused(5, ['host_id' => $chosen], 'denied', null);
-
-            return;
-        }
-        [$status, $answer] = $this->save(5, ['host_id' => $chosen]);
-
-        self::assertSame([0, 'ok'], [$status, $answer['status']], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame([['host_id' => (string) $chosen, 'name' => 'After']], $this->rows('SELECT host_id, name FROM data_local INNER JOIN data_template_data ON local_data_id = data_local.id WHERE data_local.id = 5'));
-    }
-
-    public function testANewDataSourceNeedsNeitherADeviceNorATemplate(): void
-    {
-        [$status, $answer] = $this->save(0, ['untemplated' => true, 'source_fields' => ['name' => 'New', 'data_source_path' => 'new.rrd', 'data_source_profile_id' => 1]]);
-
-        self::assertSame([0, 'ok', 7], [$status, $answer['status'], $answer['result']['id'] ?? null], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame(
-            [['host_id' => '0', 'name' => 'New', 'data_source_path' => 'new.rrd', 'data_source_name' => 'ds', 'rrd_minimum' => '0', 'rrd_maximum' => 'U']],
-            $this->rows('SELECT dl.host_id, dtd.name, dtd.data_source_path, dtr.data_source_name, dtr.rrd_minimum, dtr.rrd_maximum FROM data_local dl
-                INNER JOIN data_template_data dtd ON dtd.local_data_id = dl.id INNER JOIN data_template_rrd dtr ON dtr.local_data_id = dl.id WHERE dl.id = 7'),
-        );
     }
 
     /** @return iterable<string, array{string, bool}> path, with {root} for the configured RRA folder, {real} for the folder it links to and {outside} for the one above */
@@ -200,23 +131,8 @@ final class DataSourceEditorWorkerSaveTest extends TestCase
         yield 'escaping symlink' => ['<path_rra>/escape/new.rrd', false];
     }
 
-    #[DataProvider('paths')]
-    public function testAnRrdPathStaysInsideTheConfiguredFolder(string $path, bool $allowed): void
-    {
-        $path = strtr($path, ['{root}' => self::$candidate . '/rra', '{real}' => self::$candidate . '/actual', '{outside}' => self::$candidate]);
-        if (!$allowed) {
-            $this->assertRefused(5, ['source_fields' => ['data_source_path' => $path]], 'rejected', 'ds_data_source_path');
-
-            return;
-        }
-        [$status, $answer] = $this->save(5, ['source_fields' => ['data_source_path' => $path]]);
-
-        self::assertSame([0, 'ok'], [$status, $answer['status']], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame([['data_source_path' => $path]], $this->rows('SELECT data_source_path FROM data_template_data WHERE id = 50'));
-    }
-
     /** @param array<string, mixed> $settings */
-    private function assertRefused(int $source, array $settings, string $refusal, ?string $field): void
+    protected function assertRefused(int $source, array $settings, string $refusal, ?string $field): void
     {
         $before = $this->state();
         [$status, $answer] = $this->save($source, $settings);
@@ -231,7 +147,7 @@ final class DataSourceEditorWorkerSaveTest extends TestCase
      * @param array<string, mixed> $settings
      * @return array{int, array<string, mixed>}
      */
-    private function save(int $source, array $settings): array
+    protected function save(int $source, array $settings): array
     {
         $settings += ['host_id' => 0, 'data_template_id' => 0];
         $settings['source_fields'] = ($settings['source_fields'] ?? []) + ['name' => 'After'];
@@ -240,7 +156,7 @@ final class DataSourceEditorWorkerSaveTest extends TestCase
     }
 
     /** What the editor was given for the data source, computed as the worker does. */
-    private function revision(int $source): string
+    protected function revision(int $source): string
     {
         $data = array_map(strval(...), $this->rows("SELECT * FROM data_template_data WHERE local_data_id = $source")[0]);
 
@@ -253,7 +169,7 @@ final class DataSourceEditorWorkerSaveTest extends TestCase
     }
 
     /** @return array<string, list<array<string, ?string>>> */
-    private function state(): array
+    protected function state(): array
     {
         $state = [];
         foreach (['data_local', 'data_template_data', 'data_template_rrd', 'data_input_data'] as $table) {
@@ -263,3 +179,76 @@ final class DataSourceEditorWorkerSaveTest extends TestCase
         return $state;
     }
 }
+
+pest()->extend(DataSourceEditorWorkerSaveFixture::class);
+
+dataset('limits', DataSourceEditorWorkerSaveFixture::limits(...));
+
+dataset('refused limits', DataSourceEditorWorkerSaveFixture::refusedLimits(...));
+
+dataset('devices', DataSourceEditorWorkerSaveFixture::devices(...));
+
+dataset('paths', DataSourceEditorWorkerSaveFixture::paths(...));
+
+test('valid limits are stored as typed', function (string $minimum, string $maximum): void {
+    [$status, $answer] = $this->save(5, ['rrd_fields' => [71 => ['rrd_minimum' => $minimum, 'rrd_maximum' => $maximum]]]);
+
+    expect([$status, $answer['status'], $answer['result']['changed'] ?? null])->toBe([0, 'ok', true], json_encode($answer, JSON_THROW_ON_ERROR));
+    expect($this->rows('SELECT id, rrd_minimum, rrd_maximum FROM data_template_rrd WHERE local_data_id = 5 ORDER BY id'))->toBe([['id' => '71', 'rrd_minimum' => $minimum, 'rrd_maximum' => $maximum], ['id' => '72', 'rrd_minimum' => '0', 'rrd_maximum' => '100']]);
+})->with('limits');
+
+test('a refused limit stores nothing of the save', function (string $field, string $value): void {
+    // Item 71 is valid and comes first: the save is taken whole or not at all.
+    $this->assertRefused(5, ['rrd_fields' => [71 => ['rrd_maximum' => '200'], 72 => [$field => $value]]], 'rejected', 'rrd_72_' . $field);
+    $new = ['untemplated' => true, 'source_fields' => ['name' => 'New', 'data_source_profile_id' => 1], 'rrd_fields' => [0 => [$field => $value]]];
+    $this->assertRefused(0, $new, 'rejected', 'rrd_0_' . $field);
+})->with('refused limits');
+
+test('an item of another data source is not saved', function (): void {
+    $this->assertRefused(5, ['rrd_fields' => [71 => ['rrd_maximum' => '200'], 81 => ['rrd_maximum' => '200']]], 'rejected', null);
+});
+
+test('a custom value is stored only for an input field of the data source', function (): void {
+    $value = ['submitted' => true, 'value' => "it's"];
+    [$status, $answer] = $this->save(5, ['custom_values' => [31 => $value, 32 => $value, 33 => $value, 99 => $value]]);
+
+    expect([$status, $answer['status']])->toBe([0, 'ok'], json_encode($answer, JSON_THROW_ON_ERROR));
+    expect($this->rows('SELECT * FROM data_input_data ORDER BY data_template_data_id'))->toBe([
+        ['data_input_field_id' => '31', 'data_template_data_id' => '50', 't_value' => '', 'value' => "it's"],
+        ['data_input_field_id' => '31', 'data_template_data_id' => '60', 't_value' => '', 'value' => 'other'],
+    ]);
+});
+
+test('both the stored and the chosen device must be allowed', function (int $stored, int $chosen, bool $allowed): void {
+    $this->db->exec("UPDATE data_local SET host_id = $stored WHERE id = 5");
+    if (!$allowed) {
+        $this->assertRefused(5, ['host_id' => $chosen], 'denied', null);
+
+        return;
+    }
+    [$status, $answer] = $this->save(5, ['host_id' => $chosen]);
+
+    expect([$status, $answer['status']])->toBe([0, 'ok'], json_encode($answer, JSON_THROW_ON_ERROR));
+    expect($this->rows('SELECT host_id, name FROM data_local INNER JOIN data_template_data ON local_data_id = data_local.id WHERE data_local.id = 5'))->toBe([['host_id' => (string) $chosen, 'name' => 'After']]);
+})->with('devices');
+
+test('a new data source needs neither a device nor a template', function (): void {
+    [$status, $answer] = $this->save(0, ['untemplated' => true, 'source_fields' => ['name' => 'New', 'data_source_path' => 'new.rrd', 'data_source_profile_id' => 1]]);
+
+    expect([$status, $answer['status'], $answer['result']['id'] ?? null])->toBe([0, 'ok', 7], json_encode($answer, JSON_THROW_ON_ERROR));
+    expect($this->rows('SELECT dl.host_id, dtd.name, dtd.data_source_path, dtr.data_source_name, dtr.rrd_minimum, dtr.rrd_maximum FROM data_local dl
+            INNER JOIN data_template_data dtd ON dtd.local_data_id = dl.id INNER JOIN data_template_rrd dtr ON dtr.local_data_id = dl.id WHERE dl.id = 7'))->toBe([['host_id' => '0', 'name' => 'New', 'data_source_path' => 'new.rrd', 'data_source_name' => 'ds', 'rrd_minimum' => '0', 'rrd_maximum' => 'U']]);
+});
+
+test('an rrd path stays inside the configured folder', function (string $path, bool $allowed): void {
+    $path = strtr($path, ['{root}' => self::$candidate . '/rra', '{real}' => self::$candidate . '/actual', '{outside}' => self::$candidate]);
+    if (!$allowed) {
+        $this->assertRefused(5, ['source_fields' => ['data_source_path' => $path]], 'rejected', 'ds_data_source_path');
+
+        return;
+    }
+    [$status, $answer] = $this->save(5, ['source_fields' => ['data_source_path' => $path]]);
+
+    expect([$status, $answer['status']])->toBe([0, 'ok'], json_encode($answer, JSON_THROW_ON_ERROR));
+    expect($this->rows('SELECT data_source_path FROM data_template_data WHERE id = 50'))->toBe([['data_source_path' => $path]]);
+})->with('paths');

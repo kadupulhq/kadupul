@@ -29,8 +29,24 @@ trait BindingRepositoryContract
 {
     abstract protected function repository(): BindingRepository;
 
-    public function testASavedBindingIsFoundByKeyFieldAndDevice(): void
+    /**
+     * @param list<MetricBinding> $expected
+     * @param list<MetricBinding> $actual
+     */
+    protected static function assertBindingsEqual(array $expected, array $actual): void
     {
+        $shape = static fn(MetricBinding $b): array => [
+            $b->key->canonical(), $b->packName, $b->packVersion, $b->field->toString(), $b->expectedType, $b->status,
+            $b->provenance->origin, $b->provenance->sourceDetail, $b->provenance->recordedAt->format('Y-m-d\TH:i:s.uP'),
+            $b->lastVerifiedAt?->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\TH:i:s.uP'),
+        ];
+        self::assertSame(array_map($shape, $expected), array_map($shape, $actual));
+    }
+}
+
+function registerBindingRepositoryContract(string $fixture): void
+{
+    test('a saved binding is found by key field and device', function (): void {
         $bindings = $this->repository();
         $binding = BindingFixture::binding();
         $bindings->save($binding);
@@ -38,13 +54,12 @@ trait BindingRepositoryContract
         self::assertBindingsEqual([$binding], $bindings->matching(BindingFixture::key()));
         self::assertBindingsEqual([$binding], $bindings->writingTo(BindingFixture::field()));
         self::assertBindingsEqual([$binding], $bindings->forDevice(42));
-        self::assertSame([], $bindings->matching(BindingFixture::key(identity: 'eth1')));
-        self::assertSame([], $bindings->writingTo(BindingFixture::field(8)));
-        self::assertSame([], $bindings->forDevice(43));
-    }
+        expect($bindings->matching(BindingFixture::key(identity: 'eth1')))->toBe([]);
+        expect($bindings->writingTo(BindingFixture::field(8)))->toBe([]);
+        expect($bindings->forDevice(43))->toBe([]);
+    });
 
-    public function testEveryFieldSurvivesTheRoundTrip(): void
-    {
+    test('every field survives the round trip', function (): void {
         $bindings = $this->repository();
         $binding = new MetricBinding(
             new BindingKey(7, new MetricId('system.cpu.load'), new ResourceId('cpu', "Ünit 0 / slot \"a\""), 'gnmi'),
@@ -59,21 +74,19 @@ trait BindingRepositoryContract
         $bindings->save($binding);
 
         self::assertBindingsEqual([$binding], $bindings->matching($binding->key));
-    }
+    });
 
-    public function testALifecycleStepReplacesTheBindingInPlace(): void
-    {
+    test('a lifecycle step replaces the binding in place', function (): void {
         $bindings = $this->repository();
         $bindings->save(BindingFixture::binding());
         $approved = BindingFixture::binding()->withStatus(BindingStatus::Approved);
         $bindings->save($approved);
 
         self::assertBindingsEqual([$approved], $bindings->matching(BindingFixture::key()));
-        self::assertCount(1, $bindings->forDevice(42));
-    }
+        expect($bindings->forDevice(42))->toHaveCount(1);
+    });
 
-    public function testAStaleCopyCannotUndoARejection(): void
-    {
+    test('a stale copy cannot undo a rejection', function (): void {
         $bindings = $this->repository();
         $bindings->save(BindingFixture::binding());
         $rejected = BindingFixture::binding()->withStatus(BindingStatus::Rejected);
@@ -83,13 +96,12 @@ trait BindingRepositoryContract
             $bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Approved));
             self::fail('A stale approval replaced a rejected binding.');
         } catch (BindingTransitionRejected $e) {
-            self::assertStringContainsString('stored as rejected', $e->getMessage());
+            expect($e->getMessage())->toContain('stored as rejected');
         }
         self::assertBindingsEqual([$rejected], $bindings->matching(BindingFixture::key()));
-    }
+    });
 
-    public function testADifferentDefinitionReplacesOnlyARejectedBinding(): void
-    {
+    test('a different definition replaces only a rejected binding', function (): void {
         $bindings = $this->repository();
         $bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Approved));
         $moved = BindingFixture::binding(field: BindingFixture::field(8));
@@ -98,17 +110,16 @@ trait BindingRepositoryContract
             $bindings->save($moved);
             self::fail('A new definition replaced an approved binding.');
         } catch (BindingConflict) {
-            self::assertSame([], $bindings->writingTo(BindingFixture::field(8)));
+            expect($bindings->writingTo(BindingFixture::field(8)))->toBe([]);
         }
         $bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Approved)->withStatus(BindingStatus::Rejected));
         $bindings->save($moved);
 
         self::assertBindingsEqual([$moved], $bindings->matching(BindingFixture::key()));
-        self::assertSame([], $bindings->writingTo(BindingFixture::field()));
-    }
+        expect($bindings->writingTo(BindingFixture::field()))->toBe([]);
+    });
 
-    public function testKeysAndFieldsCompareExactly(): void
-    {
+    test('keys and fields compare exactly', function (): void {
         $bindings = $this->repository();
         $variants = ['eth0', 'ETH0', 'eth0 ', 'éth0', 'eth0'];
         foreach (array_unique($variants) as $i => $identity) {
@@ -119,26 +130,12 @@ trait BindingRepositoryContract
 
         foreach (array_unique($variants) as $i => $identity) {
             $found = $bindings->matching(BindingFixture::key(identity: $identity));
-            self::assertCount(1, $found, json_encode($identity, JSON_THROW_ON_ERROR));
-            self::assertSame(20 + $i, $found[0]->field->localDataId);
+            expect($found)->toHaveCount(1, json_encode($identity, JSON_THROW_ON_ERROR));
+            expect($found[0]->field->localDataId)->toBe(20 + $i);
         }
         $found = $bindings->writingTo(BindingFixture::field(30, 'Traffic_in'));
-        self::assertCount(1, $found);
-        self::assertSame('eth10', $found[0]->key->resource->identity);
-        self::assertCount(6, $bindings->forDevice(42));
-    }
-
-    /**
-     * @param list<MetricBinding> $expected
-     * @param list<MetricBinding> $actual
-     */
-    private static function assertBindingsEqual(array $expected, array $actual): void
-    {
-        $shape = static fn(MetricBinding $b): array => [
-            $b->key->canonical(), $b->packName, $b->packVersion, $b->field->toString(), $b->expectedType, $b->status,
-            $b->provenance->origin, $b->provenance->sourceDetail, $b->provenance->recordedAt->format('Y-m-d\TH:i:s.uP'),
-            $b->lastVerifiedAt?->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\TH:i:s.uP'),
-        ];
-        self::assertSame(array_map($shape, $expected), array_map($shape, $actual));
-    }
+        expect($found)->toHaveCount(1);
+        expect($found[0]->key->resource->identity)->toBe('eth10');
+        expect($bindings->forDevice(42))->toHaveCount(6);
+    });
 }

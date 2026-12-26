@@ -35,15 +35,16 @@ use Symfony\Component\Clock\MockClock;
  * from cacti.sql. SQLite would not show the varbinary keys, row locks or
  * unique-key races this depends on, so without a server the tests skip.
  */
-final class DbalMonitoringStoreDatabaseTest extends TestCase
+abstract class DbalMonitoringStoreDatabaseFixture extends TestCase
 {
     use BindingRepositoryContract;
 
-    private const array TABLES = ['kadupul_metric_binding', 'kadupul_writer_ownership'];
+    protected const array TABLES = ['kadupul_metric_binding', 'kadupul_writer_ownership'];
 
-    private Connection $database;
+    protected Connection $database;
+
     /** @var list<Connection> */
-    private array $others = [];
+    protected array $others = [];
 
     protected function setUp(): void
     {
@@ -84,154 +85,7 @@ final class DbalMonitoringStoreDatabaseTest extends TestCase
         return new DbalBindingRepository($this->database);
     }
 
-    public function testOneRowPerKeyHoldsThePackOnlyAsDefinition(): void
-    {
-        $bindings = $this->repository();
-        $bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Approved));
-        $bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Approved)->withStatus(BindingStatus::Verified));
-
-        self::assertSame(1, (int) $this->database->fetchOne('SELECT COUNT(*) FROM kadupul_metric_binding'));
-        self::assertSame(
-            ['42', 'interface.in_octets', 'interface', 'eth0', 'snmp', 'openconfig-interfaces', '1.0.0', '7', 'traffic_in', 'COUNTER', 'verified', 'legacy_discovered', '2026-10-23 14:05:00.000000', null],
-            array_map(static fn(mixed $v): ?string => $v === null ? null : (string) $v, array_values($this->database->fetchAssociative(
-                'SELECT device_id, metric, resource_kind, resource_identity, protocol, pack_name, pack_version, local_data_id, data_source_name, expected_type, status, origin, recorded_at, last_verified_at FROM kadupul_metric_binding',
-            ) ?: [])),
-        );
-        try {
-            $this->database->executeStatement("INSERT INTO kadupul_metric_binding SELECT device_id, metric, resource_kind, resource_identity, protocol, 'other-pack', '2.0.0', 8, data_source_name, expected_type, 'proposed', origin, source_detail, recorded_at, NULL FROM kadupul_metric_binding");
-            self::fail('The table accepted a second row for one binding key.');
-        } catch (UniqueConstraintViolationException) {
-            self::assertSame(1, (int) $this->database->fetchOne('SELECT COUNT(*) FROM kadupul_metric_binding'));
-        }
-    }
-
-    public function testAValueTooLongForItsColumnIsRefusedBeforeAnyWrite(): void
-    {
-        $long = BindingFixture::binding(key: new BindingKey(42, new MetricId('interface.in_octets'), new ResourceId('interface', str_repeat('é', 128)), 'snmp'));
-
-        try {
-            $this->repository()->save($long);
-            self::fail('A 256-byte resource identity was accepted.');
-        } catch (InvalidBinding $e) {
-            self::assertStringContainsString('resource identity of 256 bytes', $e->getMessage());
-        }
-        self::assertSame(0, (int) $this->database->fetchOne('SELECT COUNT(*) FROM kadupul_metric_binding'));
-    }
-
-    public function testACallerRollbackLeavesNoRows(): void
-    {
-        $registry = new WriterOwnershipRegistry(new FixedWriterOwnershipProbe(), new DbalWriterClaimStore($this->database, new MockClock()));
-        $this->database->beginTransaction();
-        $this->repository()->save(BindingFixture::binding());
-        $registry->claim(BindingFixture::field());
-        $this->database->rollBack();
-
-        self::assertSame(0, (int) $this->database->fetchOne('SELECT COUNT(*) FROM kadupul_metric_binding'));
-        self::assertSame(0, (int) $this->database->fetchOne('SELECT COUNT(*) FROM kadupul_writer_ownership'));
-        self::assertSame(WriterOwnership::Unassigned, $registry->ownership(BindingFixture::field()));
-    }
-
-    public function testDatabaseErrorsReachTheCaller(): void
-    {
-        $this->database->executeStatement('DROP TABLE kadupul_metric_binding');
-        foreach ([fn() => $this->repository()->matching(BindingFixture::key()), fn() => $this->repository()->save(BindingFixture::binding())] as $call) {
-            try {
-                $call();
-                self::fail('A missing table was not reported.');
-            } catch (TableNotFoundException) {
-                self::addToAssertionCount(1);
-            }
-        }
-    }
-
-    public function testARowChangedOutsideTheStoreIsReportedNotGuessed(): void
-    {
-        $this->repository()->save(BindingFixture::binding());
-        $this->database->executeStatement("UPDATE kadupul_metric_binding SET status = 'enabled'");
-
-        $this->expectException(StoredBindingUnreadable::class);
-        $this->expectExceptionMessage('device 42');
-        $this->repository()->matching(BindingFixture::key());
-    }
-
-    public function testARowWithATimeTheStoreDidNotWriteIsReported(): void
-    {
-        $this->repository()->save(BindingFixture::binding());
-        // A DATETIME column always reads back in the stored form, so only a changed column can hold this.
-        $this->database->executeStatement("ALTER TABLE kadupul_metric_binding MODIFY recorded_at VARCHAR(40) NOT NULL");
-        $this->database->executeStatement("UPDATE kadupul_metric_binding SET recorded_at = 'yesterday'");
-
-        $this->expectException(StoredBindingUnreadable::class);
-        $this->expectExceptionMessage("\"yesterday\" is not a stored time.");
-        $this->repository()->matching(BindingFixture::key());
-    }
-
-    public function testWithoutAClaimRowTheLegacyPollerKeepsTheField(): void
-    {
-        $legacy = new FixedWriterOwnershipProbe([BindingFixture::field()->toString() => WriterOwnership::LegacyPoller]);
-        $registry = new WriterOwnershipRegistry($legacy, new DbalWriterClaimStore($this->database, new MockClock()));
-
-        self::assertSame(WriterOwnership::LegacyPoller, $registry->ownership(BindingFixture::field()));
-        try {
-            $registry->claim(BindingFixture::field());
-            self::fail('Claimed a legacy field.');
-        } catch (OwnershipClaimRefused) {
-            self::assertSame(0, (int) $this->database->fetchOne('SELECT COUNT(*) FROM kadupul_writer_ownership'));
-        }
-    }
-
-    public function testAClaimIsOneRowThatSurvivesTheConnection(): void
-    {
-        $clock = new MockClock('2026-10-23 14:05:06.123456', 'UTC');
-        $field = BindingFixture::field(9, 'traffic_in');
-        $registry = new WriterOwnershipRegistry(new FixedWriterOwnershipProbe(), new DbalWriterClaimStore($this->database, $clock));
-
-        self::assertSame(WriterOwnership::ModelDriven, $registry->claim($field));
-        self::assertSame(WriterOwnership::ModelDriven, $registry->claim($field));
-        self::assertSame([['9', 'traffic_in', 'model_driven', '2026-10-23 14:05:06.123456']], array_map(
-            static fn(array $row): array => array_map('strval', array_values($row)),
-            $this->database->fetchAllAssociative('SELECT local_data_id, data_source_name, writer, claimed_at FROM kadupul_writer_ownership'),
-        ));
-
-        $fresh = new WriterOwnershipRegistry(new FixedWriterOwnershipProbe(), new DbalWriterClaimStore($this->other(), $clock));
-        self::assertSame(WriterOwnership::ModelDriven, $fresh->ownership($field));
-        self::assertSame(WriterOwnership::Unassigned, $fresh->ownership(BindingFixture::field(9, 'Traffic_in')), 'data-source names are case sensitive');
-        self::assertCount(1, $fresh->claims());
-        self::assertTrue($fresh->claims()[0]->equals($field));
-    }
-
-    public function testTwoWritersRacingForAFieldLeaveOneClaim(): void
-    {
-        $field = BindingFixture::field(9, 'traffic_in');
-        $first = new DbalWriterClaimStore($this->database, new MockClock());
-        $second = $this->other();
-        $second->executeStatement('SET SESSION innodb_lock_wait_timeout = 1');
-
-        $this->database->beginTransaction();
-        self::assertTrue($first->record($field));
-        try {
-            (new DbalWriterClaimStore($second, new MockClock()))->record($field);
-            self::fail('A second writer claimed a field held by an uncommitted claim.');
-        } catch (LockWaitTimeoutException) {
-            self::addToAssertionCount(1);
-        }
-        $this->database->commit();
-
-        self::assertFalse((new DbalWriterClaimStore($second, new MockClock()))->record($field), 'the losing writer sees the committed claim');
-        self::assertSame(1, (int) $this->database->fetchOne('SELECT COUNT(*) FROM kadupul_writer_ownership'));
-    }
-
-    public function testAClaimRowNamingAnotherWriterIsReportedNotTrusted(): void
-    {
-        $this->database->executeStatement("INSERT INTO kadupul_writer_ownership VALUES (9, 'traffic_in', 'legacy_poller', '2026-10-23 00:00:00')");
-        $registry = new WriterOwnershipRegistry(new FixedWriterOwnershipProbe(), new DbalWriterClaimStore($this->database, new MockClock()));
-
-        $this->expectException(StoredBindingUnreadable::class);
-        $this->expectExceptionMessage('legacy_poller');
-        $registry->ownership(BindingFixture::field(9, 'traffic_in'));
-    }
-
-    private static function connect(): Connection
+    protected static function connect(): Connection
     {
         $dsn = getenv('KADUPUL_TEST_MYSQL_DSN');
         if ($dsn === false || $dsn === '') {
@@ -249,8 +103,146 @@ final class DbalMonitoringStoreDatabaseTest extends TestCase
         return DriverManager::getConnection($parameters);
     }
 
-    private function other(): Connection
+    protected function other(): Connection
     {
         return $this->others[] = self::connect();
     }
 }
+
+pest()->extend(DbalMonitoringStoreDatabaseFixture::class);
+
+registerBindingRepositoryContract(DbalMonitoringStoreDatabaseFixture::class);
+
+test('one row per key holds the pack only as definition', function (): void {
+    $bindings = $this->repository();
+    $bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Approved));
+    $bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Approved)->withStatus(BindingStatus::Verified));
+
+    expect((int) $this->database->fetchOne('SELECT COUNT(*) FROM kadupul_metric_binding'))->toBe(1);
+    expect(array_map(static fn(mixed $v): ?string => $v === null ? null : (string) $v, array_values($this->database->fetchAssociative(
+        'SELECT device_id, metric, resource_kind, resource_identity, protocol, pack_name, pack_version, local_data_id, data_source_name, expected_type, status, origin, recorded_at, last_verified_at FROM kadupul_metric_binding',
+    ) ?: [])))->toBe(['42', 'interface.in_octets', 'interface', 'eth0', 'snmp', 'openconfig-interfaces', '1.0.0', '7', 'traffic_in', 'COUNTER', 'verified', 'legacy_discovered', '2026-10-23 14:05:00.000000', null]);
+    try {
+        $this->database->executeStatement("INSERT INTO kadupul_metric_binding SELECT device_id, metric, resource_kind, resource_identity, protocol, 'other-pack', '2.0.0', 8, data_source_name, expected_type, 'proposed', origin, source_detail, recorded_at, NULL FROM kadupul_metric_binding");
+        self::fail('The table accepted a second row for one binding key.');
+    } catch (UniqueConstraintViolationException) {
+        expect((int) $this->database->fetchOne('SELECT COUNT(*) FROM kadupul_metric_binding'))->toBe(1);
+    }
+});
+
+test('a value too long for its column is refused before any write', function (): void {
+    $long = BindingFixture::binding(key: new BindingKey(42, new MetricId('interface.in_octets'), new ResourceId('interface', str_repeat('é', 128)), 'snmp'));
+
+    try {
+        $this->repository()->save($long);
+        self::fail('A 256-byte resource identity was accepted.');
+    } catch (InvalidBinding $e) {
+        expect($e->getMessage())->toContain('resource identity of 256 bytes');
+    }
+    expect((int) $this->database->fetchOne('SELECT COUNT(*) FROM kadupul_metric_binding'))->toBe(0);
+});
+
+test('a caller rollback leaves no rows', function (): void {
+    $registry = new WriterOwnershipRegistry(new FixedWriterOwnershipProbe(), new DbalWriterClaimStore($this->database, new MockClock()));
+    $this->database->beginTransaction();
+    $this->repository()->save(BindingFixture::binding());
+    $registry->claim(BindingFixture::field());
+    $this->database->rollBack();
+
+    expect((int) $this->database->fetchOne('SELECT COUNT(*) FROM kadupul_metric_binding'))->toBe(0);
+    expect((int) $this->database->fetchOne('SELECT COUNT(*) FROM kadupul_writer_ownership'))->toBe(0);
+    expect($registry->ownership(BindingFixture::field()))->toBe(WriterOwnership::Unassigned);
+});
+
+test('database errors reach the caller', function (): void {
+    $this->database->executeStatement('DROP TABLE kadupul_metric_binding');
+    foreach ([fn() => $this->repository()->matching(BindingFixture::key()), fn() => $this->repository()->save(BindingFixture::binding())] as $call) {
+        try {
+            $call();
+            self::fail('A missing table was not reported.');
+        } catch (TableNotFoundException) {
+            self::addToAssertionCount(1);
+        }
+    }
+});
+
+test('a row changed outside the store is reported not guessed', function (): void {
+    $this->repository()->save(BindingFixture::binding());
+    $this->database->executeStatement("UPDATE kadupul_metric_binding SET status = 'enabled'");
+
+    $this->expectException(StoredBindingUnreadable::class);
+    $this->expectExceptionMessage('device 42');
+    $this->repository()->matching(BindingFixture::key());
+});
+
+test('a row with a time the store did not write is reported', function (): void {
+    $this->repository()->save(BindingFixture::binding());
+    // A DATETIME column always reads back in the stored form, so only a changed column can hold this.
+    $this->database->executeStatement("ALTER TABLE kadupul_metric_binding MODIFY recorded_at VARCHAR(40) NOT NULL");
+    $this->database->executeStatement("UPDATE kadupul_metric_binding SET recorded_at = 'yesterday'");
+
+    $this->expectException(StoredBindingUnreadable::class);
+    $this->expectExceptionMessage("\"yesterday\" is not a stored time.");
+    $this->repository()->matching(BindingFixture::key());
+});
+
+test('without a claim row the legacy poller keeps the field', function (): void {
+    $legacy = new FixedWriterOwnershipProbe([BindingFixture::field()->toString() => WriterOwnership::LegacyPoller]);
+    $registry = new WriterOwnershipRegistry($legacy, new DbalWriterClaimStore($this->database, new MockClock()));
+
+    expect($registry->ownership(BindingFixture::field()))->toBe(WriterOwnership::LegacyPoller);
+    try {
+        $registry->claim(BindingFixture::field());
+        self::fail('Claimed a legacy field.');
+    } catch (OwnershipClaimRefused) {
+        expect((int) $this->database->fetchOne('SELECT COUNT(*) FROM kadupul_writer_ownership'))->toBe(0);
+    }
+});
+
+test('a claim is one row that survives the connection', function (): void {
+    $clock = new MockClock('2026-10-23 14:05:06.123456', 'UTC');
+    $field = BindingFixture::field(9, 'traffic_in');
+    $registry = new WriterOwnershipRegistry(new FixedWriterOwnershipProbe(), new DbalWriterClaimStore($this->database, $clock));
+
+    expect($registry->claim($field))->toBe(WriterOwnership::ModelDriven);
+    expect($registry->claim($field))->toBe(WriterOwnership::ModelDriven);
+    expect(array_map(
+        static fn(array $row): array => array_map('strval', array_values($row)),
+        $this->database->fetchAllAssociative('SELECT local_data_id, data_source_name, writer, claimed_at FROM kadupul_writer_ownership'),
+    ))->toBe([['9', 'traffic_in', 'model_driven', '2026-10-23 14:05:06.123456']]);
+
+    $fresh = new WriterOwnershipRegistry(new FixedWriterOwnershipProbe(), new DbalWriterClaimStore($this->other(), $clock));
+    expect($fresh->ownership($field))->toBe(WriterOwnership::ModelDriven);
+    expect($fresh->ownership(BindingFixture::field(9, 'Traffic_in')))->toBe(WriterOwnership::Unassigned, 'data-source names are case sensitive');
+    expect($fresh->claims())->toHaveCount(1);
+    expect($fresh->claims()[0]->equals($field))->toBeTrue();
+});
+
+test('two writers racing for a field leave one claim', function (): void {
+    $field = BindingFixture::field(9, 'traffic_in');
+    $first = new DbalWriterClaimStore($this->database, new MockClock());
+    $second = $this->other();
+    $second->executeStatement('SET SESSION innodb_lock_wait_timeout = 1');
+
+    $this->database->beginTransaction();
+    expect($first->record($field))->toBeTrue();
+    try {
+        (new DbalWriterClaimStore($second, new MockClock()))->record($field);
+        self::fail('A second writer claimed a field held by an uncommitted claim.');
+    } catch (LockWaitTimeoutException) {
+        self::addToAssertionCount(1);
+    }
+    $this->database->commit();
+
+    expect((new DbalWriterClaimStore($second, new MockClock()))->record($field))->toBeFalse('the losing writer sees the committed claim');
+    expect((int) $this->database->fetchOne('SELECT COUNT(*) FROM kadupul_writer_ownership'))->toBe(1);
+});
+
+test('a claim row naming another writer is reported not trusted', function (): void {
+    $this->database->executeStatement("INSERT INTO kadupul_writer_ownership VALUES (9, 'traffic_in', 'legacy_poller', '2026-10-23 00:00:00')");
+    $registry = new WriterOwnershipRegistry(new FixedWriterOwnershipProbe(), new DbalWriterClaimStore($this->database, new MockClock()));
+
+    $this->expectException(StoredBindingUnreadable::class);
+    $this->expectExceptionMessage('legacy_poller');
+    $registry->ownership(BindingFixture::field(9, 'traffic_in'));
+});

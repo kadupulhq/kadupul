@@ -30,13 +30,15 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 
-final class CopyUserCommandTest extends TestCase
+abstract class CopyUserCommandFixture extends TestCase
 {
     use ConsoleOperatorDatabase;
 
-    private string $root;
-    private Connection $db;
-    private CliPresentation $presentation;
+    protected string $root;
+
+    protected Connection $db;
+
+    protected CliPresentation $presentation;
 
     protected function setUp(): void
     {
@@ -46,7 +48,7 @@ final class CopyUserCommandTest extends TestCase
         $this->presentation = new CliPresentation();
     }
 
-    private function tester(InMemoryUserCopier $copier): CommandTester
+    protected function tester(InMemoryUserCopier $copier): CommandTester
     {
         $topology = $this->createStub(CollectorTopology::class);
         $access = new UserCommandAccess(new CliConsoleAccess($this->db, $this->db), $topology, $this->createStub(AuditTrail::class));
@@ -56,12 +58,12 @@ final class CopyUserCommandTest extends TestCase
         return new CommandTester(new Command(null, $command));
     }
 
-    private function versionLine(): string
+    protected function versionLine(): string
     {
         return 'Kadupul Copy User Utility, Version 1.3.0 (DB: 1.3.0), Copyright (C) 2004-2031 The Cacti Group';
     }
 
-    private function help(): string
+    protected function help(): string
     {
         return $this->versionLine() . "\n"
             . "usage: copy_user.php <template user> <new user>\n\n"
@@ -70,115 +72,12 @@ final class CopyUserCommandTest extends TestCase
             . "this script will only copy Local Kadupul users.\n\n";
     }
 
-    public function testLegacyCopyPrintsTheOriginalLines(): void
-    {
-        $this->presentation->forLegacy(LegacyRequest::Run);
-        $copier = new InMemoryUserCopier(['tpl']);
-        $tester = $this->tester($copier);
-
-        self::assertSame(0, $tester->execute(['template' => 'tpl', 'new' => 'bob']));
-        self::assertSame("Template User: tpl\nNew User:      bob\n\nCopying User...\nUser copied...\n", $tester->getDisplay());
-        self::assertSame(['Local:tpl>bob'], $copier->copies);
-    }
-
     /** @return iterable<string, array{InMemoryUserCopier}> */
     public static function refusals(): iterable
     {
         yield 'template missing' => [new InMemoryUserCopier([])];
         yield 'new user exists' => [new InMemoryUserCopier(['tpl', 'bob'])];
         yield 'copy fails' => [new InMemoryUserCopier(['tpl'], false, false)];
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('refusals')]
-    public function testLegacyFailuresPrintTheSameLineAndExitZero(InMemoryUserCopier $copier): void
-    {
-        $this->presentation->forLegacy(LegacyRequest::Run);
-        $tester = $this->tester($copier);
-
-        self::assertSame(0, $tester->execute(['template' => 'tpl', 'new' => 'bob']));
-        self::assertSame("Template User: tpl\nNew User:      bob\n\nCopying User...\nError: User not copied!\n\n", $tester->getDisplay());
-    }
-
-    public function testLegacyUsageExitsOneAndHelpAndVersionExitZero(): void
-    {
-        $tester = $this->tester(new InMemoryUserCopier([]));
-        $this->presentation->forLegacy(LegacyRequest::Usage);
-        self::assertSame(1, $tester->execute([]));
-        self::assertSame($this->help(), $tester->getDisplay());
-
-        $this->presentation->forLegacy(LegacyRequest::Help);
-        self::assertSame(0, $tester->execute([]));
-        self::assertSame($this->help(), $tester->getDisplay());
-
-        $this->presentation->forLegacy(LegacyRequest::Version);
-        self::assertSame(0, $tester->execute([]));
-        self::assertSame($this->versionLine() . "\n", $tester->getDisplay());
-    }
-
-    public function testJsonReportsTheOutcomeAndExitsOneOnFailure(): void
-    {
-        $tester = $this->tester(new InMemoryUserCopier(['tpl']));
-        self::assertSame(0, $tester->execute(['template' => 'tpl', 'new' => 'bob', '--json' => true]));
-        self::assertSame(['status' => 'ok', 'database' => 'local', 'dry_run' => false, 'result' => 'copied', 'template' => 'tpl', 'new' => 'bob'], json_decode($tester->getDisplay(), true));
-
-        self::assertSame(1, $tester->execute(['template' => 'tpl', 'new' => 'tpl', '--json' => true]));
-        self::assertSame('new-user-exists', json_decode($tester->getDisplay(), true)['result']);
-    }
-
-    public function testADryRunCopiesNothing(): void
-    {
-        $copier = new InMemoryUserCopier(['tpl']);
-        $tester = $this->tester($copier);
-
-        self::assertSame(0, $tester->execute(['template' => 'tpl', 'new' => 'bob', '--dry-run' => true, '--json' => true]));
-        $json = json_decode($tester->getDisplay(), true);
-        self::assertSame(['planned', true], [$json['result'], $json['dry_run']]);
-        self::assertSame([], $copier->copies);
-    }
-
-    public function testHumanOutputUsesTheConsoleStyle(): void
-    {
-        $tester = $this->tester(new InMemoryUserCopier(['tpl']));
-        self::assertSame(0, $tester->execute(['template' => 'tpl', 'new' => 'bob']));
-        self::assertStringContainsString("Copied user 'tpl' to 'bob'.", $tester->getDisplay());
-
-        self::assertSame(1, $tester->execute(['template' => 'nope', 'new' => 'bob']));
-        self::assertStringContainsString('The template user does not exist.', $tester->getDisplay());
-    }
-
-    public function testEmptyUsernamesAreInvalidBeforeAnyUseCaseRuns(): void
-    {
-        $copier = new InMemoryUserCopier(['tpl']);
-        $tester = $this->tester($copier);
-
-        self::assertSame(Command::INVALID, $tester->execute(['template' => 'tpl', 'new' => '', '--json' => true]));
-        self::assertSame('invalid', json_decode($tester->getDisplay(), true)['status']);
-        self::assertSame([], $copier->copies);
-    }
-
-    public function testAnOperatorWithoutUserManagementIsDenied(): void
-    {
-        $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 1');
-        $copier = new InMemoryUserCopier(['tpl']);
-        $tester = $this->tester($copier);
-
-        self::assertSame(1, $tester->execute(['template' => 'tpl', 'new' => 'bob', '--json' => true]));
-        self::assertSame('denied', json_decode($tester->getDisplay(), true)['status']);
-        self::assertSame([], $copier->copies);
-    }
-
-    public function testAMissingUsernameIsInvalidInput(): void
-    {
-        $tester = $this->tester(new InMemoryUserCopier(['tpl']));
-
-        self::assertSame(Command::INVALID, $tester->execute(['template' => 'tpl', '--json' => true]));
-        self::assertSame('invalid', json_decode($tester->getDisplay(), true)['status']);
-    }
-
-    public function testAnEmptyOperatorNameIsAUsageError(): void
-    {
-        $tester = $this->tester(new InMemoryUserCopier(['tpl']));
-        self::assertSame(Command::INVALID, $tester->execute(['template' => 'tpl', 'new' => 'bob', '--as' => '', '--json' => true]));
     }
 
     /** @return iterable<string, array{list<string>, array<string, mixed>, ?LegacyRequest}> */
@@ -196,20 +95,115 @@ final class CopyUserCommandTest extends TestCase
         yield 'version' => [['-V'], [], LegacyRequest::Version];
         yield 'flags only count in the first slot' => [['tpl', '--help'], ['template' => 'tpl', 'new' => '--help'], null];
     }
-
-    /**
-     * @param list<string> $argv
-     * @param array<string, mixed> $input
-     */
-    #[\PHPUnit\Framework\Attributes\DataProvider('translations')]
-    public function testTheArgumentMapReadsTheOriginalGrammar(array $argv, array $input, ?LegacyRequest $special): void
-    {
-        self::assertSame([$input, $special], (new CopyUserLegacyArguments())->translate($argv));
-    }
-
-    public function testAnEmptyShimOperatorIsRejected(): void
-    {
-        $this->expectException(InvalidLegacyArgument::class);
-        (new CopyUserLegacyArguments())->translate(['tpl', 'bob', '--as=']);
-    }
 }
+
+pest()->extend(CopyUserCommandFixture::class);
+
+dataset('refusals', CopyUserCommandFixture::refusals(...));
+
+dataset('translations', CopyUserCommandFixture::translations(...));
+
+test('legacy copy prints the original lines', function (): void {
+    $this->presentation->forLegacy(LegacyRequest::Run);
+    $copier = new InMemoryUserCopier(['tpl']);
+    $tester = $this->tester($copier);
+
+    expect($tester->execute(['template' => 'tpl', 'new' => 'bob']))->toBe(0);
+    expect($tester->getDisplay())->toBe("Template User: tpl\nNew User:      bob\n\nCopying User...\nUser copied...\n");
+    expect($copier->copies)->toBe(['Local:tpl>bob']);
+});
+
+test('legacy failures print the same line and exit zero', function (InMemoryUserCopier $copier): void {
+    $this->presentation->forLegacy(LegacyRequest::Run);
+    $tester = $this->tester($copier);
+
+    expect($tester->execute(['template' => 'tpl', 'new' => 'bob']))->toBe(0);
+    expect($tester->getDisplay())->toBe("Template User: tpl\nNew User:      bob\n\nCopying User...\nError: User not copied!\n\n");
+})->with('refusals');
+
+test('legacy usage exits one and help and version exit zero', function (): void {
+    $tester = $this->tester(new InMemoryUserCopier([]));
+    $this->presentation->forLegacy(LegacyRequest::Usage);
+    expect($tester->execute([]))->toBe(1);
+    expect($tester->getDisplay())->toBe($this->help());
+
+    $this->presentation->forLegacy(LegacyRequest::Help);
+    expect($tester->execute([]))->toBe(0);
+    expect($tester->getDisplay())->toBe($this->help());
+
+    $this->presentation->forLegacy(LegacyRequest::Version);
+    expect($tester->execute([]))->toBe(0);
+    expect($tester->getDisplay())->toBe($this->versionLine() . "\n");
+});
+
+test('json reports the outcome and exits one on failure', function (): void {
+    $tester = $this->tester(new InMemoryUserCopier(['tpl']));
+    expect($tester->execute(['template' => 'tpl', 'new' => 'bob', '--json' => true]))->toBe(0);
+    expect(json_decode($tester->getDisplay(), true))->toBe(['status' => 'ok', 'database' => 'local', 'dry_run' => false, 'result' => 'copied', 'template' => 'tpl', 'new' => 'bob']);
+
+    expect($tester->execute(['template' => 'tpl', 'new' => 'tpl', '--json' => true]))->toBe(1);
+    expect(json_decode($tester->getDisplay(), true)['result'])->toBe('new-user-exists');
+});
+
+test('a dry run copies nothing', function (): void {
+    $copier = new InMemoryUserCopier(['tpl']);
+    $tester = $this->tester($copier);
+
+    expect($tester->execute(['template' => 'tpl', 'new' => 'bob', '--dry-run' => true, '--json' => true]))->toBe(0);
+    $json = json_decode($tester->getDisplay(), true);
+    expect([$json['result'], $json['dry_run']])->toBe(['planned', true]);
+    expect($copier->copies)->toBe([]);
+});
+
+test('human output uses the console style', function (): void {
+    $tester = $this->tester(new InMemoryUserCopier(['tpl']));
+    expect($tester->execute(['template' => 'tpl', 'new' => 'bob']))->toBe(0);
+    expect($tester->getDisplay())->toContain("Copied user 'tpl' to 'bob'.");
+
+    expect($tester->execute(['template' => 'nope', 'new' => 'bob']))->toBe(1);
+    expect($tester->getDisplay())->toContain('The template user does not exist.');
+});
+
+test('empty usernames are invalid before any use case runs', function (): void {
+    $copier = new InMemoryUserCopier(['tpl']);
+    $tester = $this->tester($copier);
+
+    expect($tester->execute(['template' => 'tpl', 'new' => '', '--json' => true]))->toBe(Command::INVALID);
+    expect(json_decode($tester->getDisplay(), true)['status'])->toBe('invalid');
+    expect($copier->copies)->toBe([]);
+});
+
+test('an operator without user management is denied', function (): void {
+    $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 1');
+    $copier = new InMemoryUserCopier(['tpl']);
+    $tester = $this->tester($copier);
+
+    expect($tester->execute(['template' => 'tpl', 'new' => 'bob', '--json' => true]))->toBe(1);
+    expect(json_decode($tester->getDisplay(), true)['status'])->toBe('denied');
+    expect($copier->copies)->toBe([]);
+});
+
+test('a missing username is invalid input', function (): void {
+    $tester = $this->tester(new InMemoryUserCopier(['tpl']));
+
+    expect($tester->execute(['template' => 'tpl', '--json' => true]))->toBe(Command::INVALID);
+    expect(json_decode($tester->getDisplay(), true)['status'])->toBe('invalid');
+});
+
+test('an empty operator name is a usage error', function (): void {
+    $tester = $this->tester(new InMemoryUserCopier(['tpl']));
+    expect($tester->execute(['template' => 'tpl', 'new' => 'bob', '--as' => '', '--json' => true]))->toBe(Command::INVALID);
+});
+
+/**
+ * @param list<string> $argv
+ * @param array<string, mixed> $input
+ */
+test('the argument map reads the original grammar', function (array $argv, array $input, ?LegacyRequest $special): void {
+    expect((new CopyUserLegacyArguments())->translate($argv))->toBe([$input, $special]);
+})->with('translations');
+
+test('an empty shim operator is rejected', function (): void {
+    $this->expectException(InvalidLegacyArgument::class);
+    (new CopyUserLegacyArguments())->translate(['tpl', 'bob', '--as=']);
+});

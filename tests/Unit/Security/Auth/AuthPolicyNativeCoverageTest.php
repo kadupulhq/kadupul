@@ -7,55 +7,9 @@ use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/../../../Helpers/PestCodeCoverageCompatibility.php';
 
-final class AuthPolicyNativeCoverageTest extends TestCase
+abstract class AuthPolicyNativeCoverageFixture extends TestCase
 {
     use \PestCodeCoverageCompatibility;
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('graphItemChoiceCases')]
-    public function testGraphInputChoicesUseActualActorAndDataSourcePolicies(array $scenario, array $ids, int $status): void
-    {
-        $state = $this->runPolicy(array_merge(['operation' => 'graph-item-choices', 'hide_disabled' => 'on',
-            'config' => ['graph_auth_method' => 3, 'autocomplete_rows' => 30]], $scenario));
-        self::assertSame($status, $state['result']['status']);
-        $actual = array_column($state['result']['choices'], 'id');
-        sort($actual);
-        self::assertSame($ids, $actual);
-        self::assertSame([10 => true, 11 => false, 12 => true, 13 => !in_array($scenario['config']['graph_auth_method'] ?? 3, [2,4], true)], $state['result']['admitted']);
-        foreach ($state['result']['choices'] as $choice) {
-            self::assertSame($choice['name'], $choice['label']);
-        }
-        self::assertSame($status === 200 ? 1 : 0, $state['result']['protected_reads']);
-        self::assertSame(0, $state['result']['count_reads']);
-        self::assertSame(0, $state['result']['device_inventory_reads']);
-        self::assertLessThanOrEqual(20, $state['result']['queries']);
-    }
-
-    public function testGraphInputChoicesHaveConstantQueryBudgetAtConfiguredMaximum(): void
-    {
-        $small = $this->runPolicy(['operation' => 'graph-item-choices', 'choice_count' => 1,
-            'config' => ['graph_auth_method' => 3, 'autocomplete_rows' => 5000]]);
-        $large = $this->runPolicy(['operation' => 'graph-item-choices', 'choice_count' => 6000, 'device_count' => 20000, 'allow_inventory' => true,
-            'config' => ['graph_auth_method' => 3, 'autocomplete_rows' => 5000]]);
-        self::assertCount(5000, $large['result']['choices']);
-        self::assertSame($small['result']['queries'], $large['result']['queries']);
-        self::assertSame(1, $large['result']['protected_reads']);
-        self::assertSame(0, $large['result']['count_reads']);
-        self::assertSame(0, $large['result']['device_inventory_reads']);
-        self::assertLessThanOrEqual(5, $large['result']['max_policy_rows']);
-        self::assertNotContains(21, array_column($large['result']['choices'], 'id'));
-    }
-
-    public function testGraphInputChoicesRejectInvalidConfiguredLimitsBeforeListing(): void
-    {
-        foreach ([0, -1, '1e3', '1.5', '5001', '5000 UNION SELECT 1', null, []] as $limit) {
-            $state = $this->runPolicy(['operation' => 'graph-item-choices',
-                'config' => ['graph_auth_method' => 3, 'autocomplete_rows' => $limit]]);
-            self::assertSame(500, $state['result']['status']);
-            self::assertSame([], $state['result']['choices']);
-            self::assertSame(0, $state['result']['protected_reads']);
-            self::assertSame(0, $state['result']['device_inventory_reads']);
-        }
-    }
 
     public static function graphItemChoiceCases(): iterable
     {
@@ -85,26 +39,6 @@ final class AuthPolicyNativeCoverageTest extends TestCase
         }
     }
 
-    public function testRealPermissionCachesSeparateOwnersAndRecheckAdministrativeResets(): void
-    {
-        $state = $this->runPolicy(array('operation' => 'cache-owner-isolation'));
-        self::assertSame(array(array(true, true, true), array(false, false, false), array(true, true, true), array(true, true, true), array(true, true, true)), $state['result']);
-        self::assertSame(array(42 => array(100 => true), 43 => array(100 => true)), $state['session']['sess_tree_perms']);
-        self::assertSame(array(42 => true, 43 => true), $state['session']['sess_simple_perms']);
-        self::assertSame(array(42 => true, 43 => true), $state['session']['sess_simple_template_perms']);
-    }
-    #[\PHPUnit\Framework\Attributes\DataProvider('graphCacheActors')]
-    public function testGraphCacheRechecksPersistedRevocationForEveryActor(string $actor, bool $keepAllowed): void
-    {
-        $state = $this->runPolicy(['operation' => 'graph-cache-revocation', 'actor' => $actor,
-            'keep_allowed' => $keepAllowed, 'config' => ['graph_auth_method' => 1]]);
-        self::assertSame([true, true, true], $state['result']['initial']);
-        self::assertSame(array_fill(0, 4, true), $state['result']['repeated']);
-        self::assertSame([$keepAllowed, $keepAllowed, false], $state['result']['after']);
-        self::assertSame(['policy_graphs' => 2, 'reset_perms' => 1], $state['result']['stored']);
-        self::assertGreaterThan(0, $state['result']['reset_queries']);
-    }
-
     public static function graphCacheActors(): iterable
     {
         foreach (['session', 'guest', 'report'] as $actor) {
@@ -113,49 +47,10 @@ final class AuthPolicyNativeCoverageTest extends TestCase
         }
     }
 
-    public function testGraphCacheRepeatedRenderingHasConstantQueriesPerGraph(): void
-    {
-        $small = $this->runPolicy(['operation' => 'graph-cache-revocation', 'repeat' => 1,
-            'config' => ['graph_auth_method' => 1]]);
-        $large = $this->runPolicy(['operation' => 'graph-cache-revocation', 'repeat' => 100,
-            'config' => ['graph_auth_method' => 1]]);
-        self::assertSame($small['result']['repeated_queries'] * 100, $large['result']['repeated_queries']);
-        self::assertLessThanOrEqual(6, $small['result']['repeated_queries']);
-        self::assertSame(array_fill(0, 100, true), $large['result']['repeated']);
-        self::assertSame([false, false, false], $large['result']['after']);
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('graphImageCacheActors')]
-    public function testGraphImageCollectorChecksLiveStoredPolicyBeforeTransport(string $actor, bool $keepAllowed): void
-    {
-        $state = $this->runPolicy(['operation' => 'graph-image-cache', 'actor' => $actor,
-            'keep_allowed' => $keepAllowed, 'config' => ['graph_auth_method' => 1]]);
-        self::assertTrue($state['result']['image']['session_closed']);
-        self::assertSame($keepAllowed ? 'REMOTE_IMAGE' : 'GRAPH ACCESS DENIED', $state['result']['image']['output']);
-        self::assertCount($keepAllowed ? 1 : 0, $state['result']['image']['remote_calls']);
-        if ($keepAllowed) {
-            self::assertSame(1, $state['result']['image']['remote_calls'][0][0]);
-            self::assertStringContainsString('effective_user=42', $state['result']['image']['remote_calls'][0][1]);
-        }
-    }
-
     public static function graphImageCacheActors(): iterable
     {
         foreach (self::graphCacheActors() as $name => $case) {
             if ($case[0] !== 'report') yield $name => $case;
-        }
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('graphCacheFailures')]
-    public function testGraphCacheRefusesMissingAccountsAndFailedGenerationReads(string $actor, string $failure, bool $image): void
-    {
-        $state = $this->runPolicy(['operation' => $image ? 'graph-image-cache' : 'graph-cache-revocation',
-            'actor' => $actor, 'failure' => $failure, 'config' => ['graph_auth_method' => 1]]);
-        self::assertTrue($state['result']['failed']);
-        self::assertSame('Permission generation could not be confirmed.', $state['result']['error']);
-        self::assertSame([], $state['result']['remote_calls']);
-        foreach ($state['result']['queries_after'] as $sql) {
-            self::assertStringNotContainsString('FROM graph_templates_graph', $sql);
         }
     }
 
@@ -169,59 +64,7 @@ final class AuthPolicyNativeCoverageTest extends TestCase
         }
     }
 
-    public function testGraphCacheRetainsTrustedNegativeAndAuthDisabledZeroCallers(): void
-    {
-        foreach ([-1, 0] as $user) {
-            $state = $this->runPolicy(['operation' => 'graph-cache-revocation', 'compatibility' => $user,
-                'anonymous' => true, 'auth_method' => $user === 0 ? 0 : 1,
-                'config' => ['graph_auth_method' => 1]]);
-            self::assertSame([100], $state['result']['ids']);
-            self::assertSame(1, $state['result']['total']);
-            self::assertSame($user === 0 ? 0 : 1, $state['result']['generation_queries']);
-        }
-    }
-
-    public function testGraphCacheNormalizesMalformedLegacyResetCache(): void
-    {
-        foreach ([true, false, 'legacy', 7] as $cache) {
-            $state = $this->runPolicy(['operation' => 'graph-cache-revocation', 'actor' => 'report',
-                'reset_cache' => $cache, 'config' => ['graph_auth_method' => 1]]);
-            self::assertSame([false, false, false], $state['result']['after']);
-            self::assertSame([42 => 1], $state['session']['sess_perms_reset_key']);
-        }
-    }
-
-    public function testDeviceAuthorizationDoesNotInheritGraphViewVisibility(): void
-    {
-        $state = $this->runPolicy(['operation' => 'device-filter-policy', 'hide_disabled' => 'on', 'policy' => 2, 'exceptions' => [3], 'config' => ['graph_auth_method' => 1]]);
-        self::assertSame(['view' => [], 'graph_view' => [], 'management' => [100], 'target' => true, 'foreign' => false, 'deleted' => false, 'missing' => false, 'graphs' => [true, false, false, false]], $state['result']);
-        $state = $this->runPolicy(['operation' => 'device-filter-policy', 'hide_disabled' => 'on']);
-        self::assertSame(['view' => [], 'graph_view' => [], 'management' => [100, 101, 102], 'target' => true, 'foreign' => true, 'deleted' => true, 'missing' => false, 'graphs' => [true, true, true, false]], $state['result']);
-    }
-    public function testMalformedResourceIdentifiersAreDeniedBeforePolicyQueries(): void
-    {
-        $state = $this->runPolicy(['operation' => 'resource-ids']);
-        self::assertSame(array_fill(0, 10, [false, false]), $state['result']['refused']);
-        self::assertSame(array_fill(0, 9, [[], 0, [], 0]), $state['result']['invalid_lists']);
-        self::assertSame(0, $state['result']['invalid_queries']);
-        self::assertSame(array_fill(0, 4, [true, true]), $state['result']['admitted']);
-    }
-    private static array $coverageEvidenceChecked = [];
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('realmCases')]
-    public function testRealmDecisionsUseScopedRealmsAndEnabledMembershipThenCurrentUserCache(array $scenario, bool $expected, bool $cached): void
-    {
-        $state = $this->runPolicy(array_merge(['operation' => 'realm'], $scenario));
-        self::assertSame($expected, $state['result']);
-        self::assertSame($cached, $state['cached']);
-        if (!isset($scenario['check_user']) && !isset($scenario['anonymous'])) {
-            self::assertSame($expected, $state['session']['sess_user_realms'][21]);
-            self::assertSame(0, $state['extra_queries']);
-        } elseif (isset($scenario['check_user'])) {
-            self::assertArrayNotHasKey('sess_user_realms', $state['session']);
-            self::assertGreaterThan(0, $state['extra_queries']);
-        }
-    }
+    protected static array $coverageEvidenceChecked = [];
 
     public static function realmCases(): array
     {
@@ -235,14 +78,6 @@ final class AuthPolicyNativeCoverageTest extends TestCase
             'anonymous denied' => [['anonymous' => true], false, false],
             'authentication disabled' => [['auth_method' => 0], true, true],
         ];
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('viewCases')]
-    public function testViewUsesActualGroupJoinVetoAndUserFallback(array $scenario, bool $expected): void
-    {
-        $state = $this->runPolicy(array_merge(['operation' => 'view'], $scenario));
-        self::assertSame($expected, $state['result']);
-        self::assertCount(isset($scenario['view']) && $scenario['view'] === 'invalid' ? 1 : 0, $state['logs']);
     }
 
     public static function viewCases(): array
@@ -261,26 +96,6 @@ final class AuthPolicyNativeCoverageTest extends TestCase
         ];
     }
 
-    public function testPluginRolesResolveListAndDisplayNamesWithoutDuplicatesAndReuseLookupCache(): void
-    {
-        $state = $this->runPolicy(['operation' => 'roles']);
-        self::assertSame(['extension' => [7, 105], 'new' => [105]], $state['result']);
-        self::assertSame(['first.php' => 105, 'middle.php' => 105, 'last.php' => 105, 'Extension realm' => 105], $state['session']['sess_auth_names']);
-        self::assertSame(0, $state['extra_queries']);
-        self::assertArrayNotHasKey('missing', $state['result']);
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('simpleCases')]
-    public function testSimplePermissionHelpersDistinguishDefaultsAndTypedExceptionsAndCacheGraphResults(array $scenario, bool $expected): void
-    {
-        $state = $this->runPolicy(array_merge(['operation' => 'simple'], $scenario));
-        self::assertSame(array_fill(0, 3, $expected), $state['result']);
-        self::assertSame(array_fill(0, 2, $expected), $state['cached']);
-        self::assertSame(array(42 => $expected), $state['session']['sess_simple_perms']);
-        self::assertSame(array(42 => $expected), $state['session']['sess_simple_template_perms']);
-        self::assertSame(2, $state['extra_queries']);
-    }
-
     public static function simpleCases(): array
     {
         return [
@@ -290,20 +105,6 @@ final class AuthPolicyNativeCoverageTest extends TestCase
             'typed group exceptions do not simplify deny policy' => [['policy' => 2, 'groups' => [['exceptions' => [1, 3, 4]]]], false],
             'foreign group exceptions ignored with direct default' => [['groups' => [['user' => 43, 'exceptions' => [1, 3, 4]]]], true],
         ];
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('graphMatrix')]
-    public function testGraphPermissionDescriptionsMatchActualQueriesAndSingleGraphAuthorization(array $scenario, bool $allowed): void
-    {
-        $state = $this->runPolicy(array_merge(['operation' => 'graphs'], $scenario));
-        self::assertSame([
-            'policy_rows' => $allowed ? [100] : [],
-            'allowed_rows' => $allowed ? [100] : [],
-            'total' => $allowed ? 1 : 0,
-            'allowed' => $allowed,
-            'missing' => false,
-        ], $state['result']);
-        self::assertSame([], $state['logs']);
     }
 
     public static function graphMatrix(): iterable
@@ -358,16 +159,6 @@ final class AuthPolicyNativeCoverageTest extends TestCase
         ];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('treeCases')]
-    public function testTreesRespectDirectPolicyAndEnabledMembershipAndReuseCurrentCache(array $scenario, bool $expected): void
-    {
-        $state = $this->runPolicy(array_merge(['operation' => 'tree'], $scenario));
-        self::assertSame($expected, $state['result']);
-        self::assertSame($expected, $state['cached']);
-        self::assertSame(array(!empty($scenario['anonymous']) ? 0 : 42 => array(100 => $expected)), $state['session']['sess_tree_perms']);
-        self::assertSame(!empty($scenario['anonymous']) ? 0 : 1, $state['extra_queries']);
-    }
-
     public static function treeCases(): array
     {
         return [
@@ -384,32 +175,9 @@ final class AuthPolicyNativeCoverageTest extends TestCase
         ];
     }
 
-    public function testPolicyRowsKeepOnlyEnabledGroupsOfTheRequestedPrincipal(): void
-    {
-        $state = $this->runPolicy(['operation' => 'policies', 'tree_policy' => 2, 'groups' => [[], ['enabled' => ''], ['user' => 43]]]);
-        self::assertCount(2, $state['result']);
-        self::assertSame([1, 42], array_column($state['result'], 'id'));
-        self::assertSame(['group', 'user'], array_column($state['result'], 'type'));
-        self::assertSame([1, 2], array_column($state['result'], 'policy_trees'));
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('branchCases')]
-    public function testBranchEmptinessUsesActualChildrenGraphsAndOrphanSites(array $scenario, array $expected): void
-    {
-        $state = $this->runPolicy(['operation' => 'branch'] + $scenario);
-        self::assertSame($expected, $state['result']);
-    }
-
     public static function branchCases(): array
     {
         return ['empty nested branches' => [[], [true,true,true]], 'nested visible graph' => [['graph' => true], [false,false,true]], 'orphan site has no permitted device' => [['site' => true], [true,true,true]]];
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('contentCases')]
-    public function testTreeContentIncludesVisibleNestedGraphOrSiteAndOmitsEmptyBranches(array $scenario, array $ids): void
-    {
-        $state = $this->runPolicy(['operation' => 'tree-content'] + $scenario);
-        self::assertSame($ids, array_column($state['result'], 'id'));
     }
 
     public static function contentCases(): array
@@ -417,71 +185,14 @@ final class AuthPolicyNativeCoverageTest extends TestCase
         return [[[],[]], [['graph' => true],[11]], [['site' => true],[11]]];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('levelCases')]
-    public function testTreeLevelsScopeActualParentAndTreeInPositionOrder(int $parent, bool $editing, array $ids): void
-    {
-        $state = $this->runPolicy(['operation' => 'tree-level', 'parent' => $parent, 'editing' => $editing]);
-        self::assertSame($ids, array_column($state['result'], 'id'));
-    }
-
     public static function levelCases(): array
     {
         return [[0,false,[11]], [11,false,[12]], [99,false,[]], [0,true,[11]]];
     }
 
-    public function testAllowedTreeListAndCountUseTheSameEnabledPolicyRows(): void
-    {
-        $state = $this->runPolicy(['operation' => 'trees']);
-        self::assertSame([102,100], array_column($state['result']['rows'], 'id'));
-        self::assertSame(2, $state['result']['total']);
-    }
-
-    public function testActualRowCountCacheReusesThenRefreshesOnlyItsPrincipalAndClass(): void
-    {
-        $state = $this->runPolicy(['operation' => 'row-cache']);
-        self::assertSame(2, $state['result']['first']);
-        self::assertSame(2, $state['result']['cached']);
-        self::assertSame(3, $state['result']['refreshed']);
-        self::assertSame([['user_id' => 42,'class' => 'tree-test','total_rows' => 3],['user_id' => 43,'class' => 'foreign','total_rows' => 77]], $state['result']['stored']);
-    }
-
-    public function testFailedNativeCountQueryDoesNotCreateACacheSuccessRow(): void
-    {
-        $state = $this->runPolicy(['operation' => 'row-cache', 'failure' => true]);
-        self::assertSame('PDOException', $state['result']['error']);
-        self::assertSame([['user_id' => 43,'class' => 'foreign','total_rows' => 77]], $state['result']['stored']);
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('ownershipCases')]
-    public function testResourceOwnershipUsesPersistedOwnerAndParentJoin(array $scenario, bool $expected): void
-    {
-        $state = $this->runPolicy(['operation' => 'ownership'] + $scenario);
-        self::assertSame($expected, $state['result']);
-    }
-
     public static function ownershipCases(): array
     {
         return [ [['type' => 'reports','resource' => 1],true], [['type' => 'reports','resource' => 2],false], [['type' => 'reports','resource' => 999],false], [['type' => 'report_item','resource' => 10],true], [['type' => 'report_item','resource' => 20],false], [['type' => 'report_item','resource' => 30],false], [['type' => 'report_item','resource' => 999],false], [['type' => 'reports','resource' => 1,'user' => 0],false], [['type' => 'unknown','resource' => 1],false] ];
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('revokedCases')]
-    public function testActualStalePermissionExitPreservesForeignTokensAndClearsStaleSession(string $change): void
-    {
-        $state = $this->runPolicy(['operation' => 'revoked-account','disabled' => $change === 'disabled','deleted' => $change === 'deleted']);
-        $suspended = $change !== 'epoch';
-        self::assertStringContainsString($suspended ? 'cactiLoginSuspend' : 'cactiRedirect', $state['output']);
-        // A removed account stores no epoch that a later request could match.
-        self::assertSame($change === 'deleted' ? false : 5, $state['session']['sess_user_perms_key']);
-        foreach (['sess_user_realms','sess_user_config_array','sess_config_array','sess_auth_names','sess_tree_perms','sess_simple_perms','sess_simple_template_perms'] as $key) {
-            self::assertArrayNotHasKey($key, $state['session']);
-        }
-        if ($suspended) {
-            self::assertArrayNotHasKey('sess_user_id', $state['session']);
-            self::assertSame([['user_id' => 43,'token' => 'foreign']], $state['tokens']);
-        } else {
-            self::assertSame(42, $state['session']['sess_user_id']);
-            self::assertSame([['user_id' => 42,'token' => 'target'],['user_id' => 43,'token' => 'foreign']], $state['tokens']);
-        }
     }
 
     public static function revokedCases(): array
@@ -490,45 +201,9 @@ final class AuthPolicyNativeCoverageTest extends TestCase
         return ['disabled' => ['disabled'],'epoch changed' => ['epoch'],'deleted' => ['deleted']];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('managementMaximumCases')]
-    public function testManagementMaximumBatchHasBoundedFreshOwnerPolicyRows(string $resource, string $phase): void
-    {
-        $state = $this->runPolicy(['operation' => 'management-bulk', 'resource' => $resource,
-            'phase' => $phase, 'size' => 5000, 'hide_disabled' => 'on', 'config' => ['graph_auth_method' => 3]])['result'];
-        self::assertSame('policy', $state['stage']);
-        self::assertSame(range(1001, 6000), $state['selection']);
-        self::assertSame(0, $state['owner_queries']);
-        self::assertSame(array_fill(0, 5, 1000), $state['eligibility_rows']);
-        self::assertLessThanOrEqual($resource === 'graph' ? 20 : 15, $state['queries']);
-        self::assertSame('preserved previous diagnostic', $state['error_restored']);
-        self::assertSame([], $state['events']);
-        self::assertSame([], $state['title_ids']);
-    }
-
     public static function managementMaximumCases(): array
     {
         return [['graph', 'execute'], ['data', 'execute'], ['graph', 'confirmation'], ['data', 'confirmation']];
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('managementAdmissionCases')]
-    public function testManagementBatchPreservesAdmissionAndFreshBoundaryContracts(string $resource, array $scenario, string $stage, ?array $selection): void
-    {
-        $state = $this->runPolicy(array_merge(['operation' => 'management-bulk', 'resource' => $resource,
-            'config' => ['graph_auth_method' => 3]], $scenario))['result'];
-        self::assertSame($stage, $state['stage']);
-        self::assertSame($selection, $state['selection']);
-        self::assertSame(0, $state['owner_queries']);
-        self::assertSame('preserved previous diagnostic', $state['error_restored']);
-        self::assertSame([], $state['events']);
-        self::assertSame([], $state['title_ids']);
-        if (($scenario['size'] ?? 0) === 10001) {
-            self::assertSame(0, $state['queries']);
-            self::assertSame([], $state['eligibility_rows']);
-        }
-        if (isset($scenario['generation_change'])) {
-            self::assertGreaterThan(0, $state['injected']);
-            self::assertLessThanOrEqual(2, count($state['eligibility_rows']));
-        }
     }
 
     public static function managementAdmissionCases(): array
@@ -566,27 +241,6 @@ final class AuthPolicyNativeCoverageTest extends TestCase
         return $cases;
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('managementDeviceCases')]
-    public function testSharedDeviceSelectionPolicyUsesCurrentRowsAndBoundedQueries(array $scenario, string $stage, ?array $selection): void
-    {
-        $state = $this->runPolicy(array_merge(['operation' => 'management-bulk', 'resource' => 'device',
-            'config' => ['graph_auth_method' => 3]], $scenario))['result'];
-        self::assertSame($stage, $state['stage']);
-        self::assertSame($selection, $state['selection']);
-        self::assertSame('preserved previous diagnostic', $state['error_restored']);
-        // The helper is a read boundary; migrated HTTP actions are tested through
-        // DeviceRouteNativeTest and have their own 100-device selection contract.
-        self::assertSame([], $state['events']);
-        self::assertSame([], $state['title_ids']);
-        if (($scenario['size'] ?? 0) === 10001) self::assertSame(0, $state['queries']);
-        if (in_array($scenario['size'] ?? 0, [5000, 10000], true)) {
-            $chunks = intdiv($scenario['size'], 1000);
-            self::assertSame(array_fill(0, $chunks, 1000), $state['eligibility_rows']);
-            self::assertLessThanOrEqual(6 + $chunks, $state['queries']);
-        }
-
-    }
-
     public static function managementDeviceCases(): array
     {
         return [
@@ -612,42 +266,6 @@ final class AuthPolicyNativeCoverageTest extends TestCase
             'no authentication' => [['auth_method' => 0, 'anonymous' => true], 'policy', [1001, 1002, 1003, 1004]],
             'hidden disabled devices remain manageable' => [['hide_disabled' => 'on'], 'policy', [1001, 1002, 1003, 1004]],
         ];
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('graphDeviceChildCases')]
-    public function testGraphDeviceChangeReviewsEveryChildBeforeAnyMutation(array $scenario, bool $accepted): void
-    {
-        $state = $this->runPolicy(array_merge(['operation' => 'graph-device-change','policy' => 2,
-            'config' => ['graph_auth_method' => 1]], $scenario))['result'];
-        self::assertSame(!($scenario['deny_graph'] ?? false), $state['admission']['graph']);
-        if ($scenario['deny_graph'] ?? false) self::assertTrue($state['admission']['source']);
-        self::assertFalse($state['admission']['foreign']);
-        self::assertSame($accepted, $state['status']);
-        self::assertSame('preserved prior diagnostic', $state['diagnostic']);
-        self::assertSame($accepted ? [1001] : [], $state['titles']);
-        if (($scenario['size'] ?? 0) === 5000) {
-            self::assertLessThanOrEqual(60, $state['queries']);
-            self::assertCount(5, array_filter($state['sql'], static fn(string $sql): bool => str_contains($sql, 'SELECT id FROM data_local')));
-            $chunkRows = [];
-            foreach ($state['sql'] as $index => $sql) {
-                if (str_contains($sql, 'SELECT id FROM data_local')) $chunkRows[] = $state['rows'][$index]['rows'];
-            }
-            self::assertSame(array_fill(0, 5, 1000), $chunkRows);
-        }
-        if (($scenario['size'] ?? 0) === 10001) {
-            self::assertSame([], array_values(array_filter($state['sql'], static fn(string $sql): bool => str_contains($sql, 'SELECT id FROM data_local'))));
-        }
-        if (!$accepted) {
-            self::assertSame($state['before'], $state['after']);
-            self::assertSame([], $state['writes']);
-        } else {
-            $destination = $scenario['destination'] ?? 0;
-            self::assertSame($destination, $state['after']['graph'][0]['host_id']);
-            foreach ($state['after']['data'] as $row) self::assertSame($destination, $row['host_id']);
-            foreach ($state['after']['poller'] as $row) {
-                self::assertSame($row['local_data_id'] === 0 ? 201 : $destination, $row['host_id']);
-            }
-        }
     }
 
     public static function graphDeviceChildCases(): array
@@ -676,7 +294,7 @@ final class AuthPolicyNativeCoverageTest extends TestCase
         ];
     }
 
-    private function runPolicy(array $scenario): array
+    protected function runPolicy(array $scenario): array
     {
         $root = dirname(__DIR__, 4);
         $directory = sys_get_temp_dir() . '/auth-policy-' . bin2hex(random_bytes(8));
@@ -753,3 +371,376 @@ final class AuthPolicyNativeCoverageTest extends TestCase
         }
     }
 }
+
+pest()->extend(AuthPolicyNativeCoverageFixture::class);
+
+dataset('graph item choice cases', AuthPolicyNativeCoverageFixture::graphItemChoiceCases(...));
+
+dataset('graph cache actors', AuthPolicyNativeCoverageFixture::graphCacheActors(...));
+
+dataset('graph image cache actors', AuthPolicyNativeCoverageFixture::graphImageCacheActors(...));
+
+dataset('graph cache failures', AuthPolicyNativeCoverageFixture::graphCacheFailures(...));
+
+dataset('realm cases', AuthPolicyNativeCoverageFixture::realmCases(...));
+
+dataset('view cases', AuthPolicyNativeCoverageFixture::viewCases(...));
+
+dataset('simple cases', AuthPolicyNativeCoverageFixture::simpleCases(...));
+
+dataset('graph matrix', AuthPolicyNativeCoverageFixture::graphMatrix(...));
+
+dataset('tree cases', AuthPolicyNativeCoverageFixture::treeCases(...));
+
+dataset('branch cases', AuthPolicyNativeCoverageFixture::branchCases(...));
+
+dataset('content cases', AuthPolicyNativeCoverageFixture::contentCases(...));
+
+dataset('level cases', AuthPolicyNativeCoverageFixture::levelCases(...));
+
+dataset('ownership cases', AuthPolicyNativeCoverageFixture::ownershipCases(...));
+
+dataset('revoked cases', AuthPolicyNativeCoverageFixture::revokedCases(...));
+
+dataset('management maximum cases', AuthPolicyNativeCoverageFixture::managementMaximumCases(...));
+
+dataset('management admission cases', AuthPolicyNativeCoverageFixture::managementAdmissionCases(...));
+
+dataset('management device cases', AuthPolicyNativeCoverageFixture::managementDeviceCases(...));
+
+dataset('graph device child cases', AuthPolicyNativeCoverageFixture::graphDeviceChildCases(...));
+
+test('graph input choices use actual actor and data source policies', function (array $scenario, array $ids, int $status): void {
+    $state = $this->runPolicy(array_merge(['operation' => 'graph-item-choices', 'hide_disabled' => 'on',
+        'config' => ['graph_auth_method' => 3, 'autocomplete_rows' => 30]], $scenario));
+    expect($state['result']['status'])->toBe($status);
+    $actual = array_column($state['result']['choices'], 'id');
+    sort($actual);
+    expect($actual)->toBe($ids);
+    expect($state['result']['admitted'])->toBe([10 => true, 11 => false, 12 => true, 13 => !in_array($scenario['config']['graph_auth_method'] ?? 3, [2,4], true)]);
+    foreach ($state['result']['choices'] as $choice) {
+        expect($choice['label'])->toBe($choice['name']);
+    }
+    expect($state['result']['protected_reads'])->toBe($status === 200 ? 1 : 0);
+    expect($state['result']['count_reads'])->toBe(0);
+    expect($state['result']['device_inventory_reads'])->toBe(0);
+    self::assertLessThanOrEqual(20, $state['result']['queries']);
+})->with('graph item choice cases');
+
+test('graph input choices have constant query budget at configured maximum', function (): void {
+    $small = $this->runPolicy(['operation' => 'graph-item-choices', 'choice_count' => 1,
+        'config' => ['graph_auth_method' => 3, 'autocomplete_rows' => 5000]]);
+    $large = $this->runPolicy(['operation' => 'graph-item-choices', 'choice_count' => 6000, 'device_count' => 20000, 'allow_inventory' => true,
+        'config' => ['graph_auth_method' => 3, 'autocomplete_rows' => 5000]]);
+    expect($large['result']['choices'])->toHaveCount(5000);
+    expect($large['result']['queries'])->toBe($small['result']['queries']);
+    expect($large['result']['protected_reads'])->toBe(1);
+    expect($large['result']['count_reads'])->toBe(0);
+    expect($large['result']['device_inventory_reads'])->toBe(0);
+    self::assertLessThanOrEqual(5, $large['result']['max_policy_rows']);
+    self::assertNotContains(21, array_column($large['result']['choices'], 'id'));
+});
+
+test('graph input choices reject invalid configured limits before listing', function (): void {
+    foreach ([0, -1, '1e3', '1.5', '5001', '5000 UNION SELECT 1', null, []] as $limit) {
+        $state = $this->runPolicy(['operation' => 'graph-item-choices',
+            'config' => ['graph_auth_method' => 3, 'autocomplete_rows' => $limit]]);
+        expect($state['result']['status'])->toBe(500);
+        expect($state['result']['choices'])->toBe([]);
+        expect($state['result']['protected_reads'])->toBe(0);
+        expect($state['result']['device_inventory_reads'])->toBe(0);
+    }
+});
+
+test('real permission caches separate owners and recheck administrative resets', function (): void {
+    $state = $this->runPolicy(array('operation' => 'cache-owner-isolation'));
+    expect($state['result'])->toBe(array(array(true, true, true), array(false, false, false), array(true, true, true), array(true, true, true), array(true, true, true)));
+    expect($state['session']['sess_tree_perms'])->toBe(array(42 => array(100 => true), 43 => array(100 => true)));
+    expect($state['session']['sess_simple_perms'])->toBe(array(42 => true, 43 => true));
+    expect($state['session']['sess_simple_template_perms'])->toBe(array(42 => true, 43 => true));
+});
+
+test('graph cache rechecks persisted revocation for every actor', function (string $actor, bool $keepAllowed): void {
+    $state = $this->runPolicy(['operation' => 'graph-cache-revocation', 'actor' => $actor,
+        'keep_allowed' => $keepAllowed, 'config' => ['graph_auth_method' => 1]]);
+    expect($state['result']['initial'])->toBe([true, true, true]);
+    expect($state['result']['repeated'])->toBe(array_fill(0, 4, true));
+    expect($state['result']['after'])->toBe([$keepAllowed, $keepAllowed, false]);
+    expect($state['result']['stored'])->toBe(['policy_graphs' => 2, 'reset_perms' => 1]);
+    expect($state['result']['reset_queries'])->toBeGreaterThan(0);
+})->with('graph cache actors');
+
+test('graph cache repeated rendering has constant queries per graph', function (): void {
+    $small = $this->runPolicy(['operation' => 'graph-cache-revocation', 'repeat' => 1,
+        'config' => ['graph_auth_method' => 1]]);
+    $large = $this->runPolicy(['operation' => 'graph-cache-revocation', 'repeat' => 100,
+        'config' => ['graph_auth_method' => 1]]);
+    expect($large['result']['repeated_queries'])->toBe($small['result']['repeated_queries'] * 100);
+    self::assertLessThanOrEqual(6, $small['result']['repeated_queries']);
+    expect($large['result']['repeated'])->toBe(array_fill(0, 100, true));
+    expect($large['result']['after'])->toBe([false, false, false]);
+});
+
+test('graph image collector checks live stored policy before transport', function (string $actor, bool $keepAllowed): void {
+    $state = $this->runPolicy(['operation' => 'graph-image-cache', 'actor' => $actor,
+        'keep_allowed' => $keepAllowed, 'config' => ['graph_auth_method' => 1]]);
+    expect($state['result']['image']['session_closed'])->toBeTrue();
+    expect($state['result']['image']['output'])->toBe($keepAllowed ? 'REMOTE_IMAGE' : 'GRAPH ACCESS DENIED');
+    expect($state['result']['image']['remote_calls'])->toHaveCount($keepAllowed ? 1 : 0);
+    if ($keepAllowed) {
+        expect($state['result']['image']['remote_calls'][0][0])->toBe(1);
+        expect($state['result']['image']['remote_calls'][0][1])->toContain('effective_user=42');
+    }
+})->with('graph image cache actors');
+
+test('graph cache refuses missing accounts and failed generation reads', function (string $actor, string $failure, bool $image): void {
+    $state = $this->runPolicy(['operation' => $image ? 'graph-image-cache' : 'graph-cache-revocation',
+        'actor' => $actor, 'failure' => $failure, 'config' => ['graph_auth_method' => 1]]);
+    expect($state['result']['failed'])->toBeTrue();
+    expect($state['result']['error'])->toBe('Permission generation could not be confirmed.');
+    expect($state['result']['remote_calls'])->toBe([]);
+    foreach ($state['result']['queries_after'] as $sql) {
+        self::assertStringNotContainsString('FROM graph_templates_graph', $sql);
+    }
+})->with('graph cache failures');
+
+test('graph cache retains trusted negative and auth disabled zero callers', function (): void {
+    foreach ([-1, 0] as $user) {
+        $state = $this->runPolicy(['operation' => 'graph-cache-revocation', 'compatibility' => $user,
+            'anonymous' => true, 'auth_method' => $user === 0 ? 0 : 1,
+            'config' => ['graph_auth_method' => 1]]);
+        expect($state['result']['ids'])->toBe([100]);
+        expect($state['result']['total'])->toBe(1);
+        expect($state['result']['generation_queries'])->toBe($user === 0 ? 0 : 1);
+    }
+});
+
+test('graph cache normalizes malformed legacy reset cache', function (): void {
+    foreach ([true, false, 'legacy', 7] as $cache) {
+        $state = $this->runPolicy(['operation' => 'graph-cache-revocation', 'actor' => 'report',
+            'reset_cache' => $cache, 'config' => ['graph_auth_method' => 1]]);
+        expect($state['result']['after'])->toBe([false, false, false]);
+        expect($state['session']['sess_perms_reset_key'])->toBe([42 => 1]);
+    }
+});
+
+test('device authorization does not inherit graph view visibility', function (): void {
+    $state = $this->runPolicy(['operation' => 'device-filter-policy', 'hide_disabled' => 'on', 'policy' => 2, 'exceptions' => [3], 'config' => ['graph_auth_method' => 1]]);
+    expect($state['result'])->toBe(['view' => [], 'graph_view' => [], 'management' => [100], 'target' => true, 'foreign' => false, 'deleted' => false, 'missing' => false, 'graphs' => [true, false, false, false]]);
+    $state = $this->runPolicy(['operation' => 'device-filter-policy', 'hide_disabled' => 'on']);
+    expect($state['result'])->toBe(['view' => [], 'graph_view' => [], 'management' => [100, 101, 102], 'target' => true, 'foreign' => true, 'deleted' => true, 'missing' => false, 'graphs' => [true, true, true, false]]);
+});
+
+test('malformed resource identifiers are denied before policy queries', function (): void {
+    $state = $this->runPolicy(['operation' => 'resource-ids']);
+    expect($state['result']['refused'])->toBe(array_fill(0, 10, [false, false]));
+    expect($state['result']['invalid_lists'])->toBe(array_fill(0, 9, [[], 0, [], 0]));
+    expect($state['result']['invalid_queries'])->toBe(0);
+    expect($state['result']['admitted'])->toBe(array_fill(0, 4, [true, true]));
+});
+
+test('realm decisions use scoped realms and enabled membership then current user cache', function (array $scenario, bool $expected, bool $cached): void {
+    $state = $this->runPolicy(array_merge(['operation' => 'realm'], $scenario));
+    expect($state['result'])->toBe($expected);
+    expect($state['cached'])->toBe($cached);
+    if (!isset($scenario['check_user']) && !isset($scenario['anonymous'])) {
+        expect($state['session']['sess_user_realms'][21])->toBe($expected);
+        expect($state['extra_queries'])->toBe(0);
+    } elseif (isset($scenario['check_user'])) {
+        self::assertArrayNotHasKey('sess_user_realms', $state['session']);
+        expect($state['extra_queries'])->toBeGreaterThan(0);
+    }
+})->with('realm cases');
+
+test('view uses actual group join veto and user fallback', function (array $scenario, bool $expected): void {
+    $state = $this->runPolicy(array_merge(['operation' => 'view'], $scenario));
+    expect($state['result'])->toBe($expected);
+    expect($state['logs'])->toHaveCount(isset($scenario['view']) && $scenario['view'] === 'invalid' ? 1 : 0);
+})->with('view cases');
+
+test('plugin roles resolve list and display names without duplicates and reuse lookup cache', function (): void {
+    $state = $this->runPolicy(['operation' => 'roles']);
+    expect($state['result'])->toBe(['extension' => [7, 105], 'new' => [105]]);
+    expect($state['session']['sess_auth_names'])->toBe(['first.php' => 105, 'middle.php' => 105, 'last.php' => 105, 'Extension realm' => 105]);
+    expect($state['extra_queries'])->toBe(0);
+    self::assertArrayNotHasKey('missing', $state['result']);
+});
+
+test('simple permission helpers distinguish defaults and typed exceptions and cache graph results', function (array $scenario, bool $expected): void {
+    $state = $this->runPolicy(array_merge(['operation' => 'simple'], $scenario));
+    expect($state['result'])->toBe(array_fill(0, 3, $expected));
+    expect($state['cached'])->toBe(array_fill(0, 2, $expected));
+    expect($state['session']['sess_simple_perms'])->toBe(array(42 => $expected));
+    expect($state['session']['sess_simple_template_perms'])->toBe(array(42 => $expected));
+    expect($state['extra_queries'])->toBe(2);
+})->with('simple cases');
+
+test('graph permission descriptions match actual queries and single graph authorization', function (array $scenario, bool $allowed): void {
+    $state = $this->runPolicy(array_merge(['operation' => 'graphs'], $scenario));
+    expect($state['result'])->toBe([
+        'policy_rows' => $allowed ? [100] : [],
+        'allowed_rows' => $allowed ? [100] : [],
+        'total' => $allowed ? 1 : 0,
+        'allowed' => $allowed,
+        'missing' => false,
+    ]);
+    expect($state['logs'])->toBe([]);
+})->with('graph matrix');
+
+test('trees respect direct policy and enabled membership and reuse current cache', function (array $scenario, bool $expected): void {
+    $state = $this->runPolicy(array_merge(['operation' => 'tree'], $scenario));
+    expect($state['result'])->toBe($expected);
+    expect($state['cached'])->toBe($expected);
+    expect($state['session']['sess_tree_perms'])->toBe(array(!empty($scenario['anonymous']) ? 0 : 42 => array(100 => $expected)));
+    expect($state['extra_queries'])->toBe(!empty($scenario['anonymous']) ? 0 : 1);
+})->with('tree cases');
+
+test('policy rows keep only enabled groups of the requested principal', function (): void {
+    $state = $this->runPolicy(['operation' => 'policies', 'tree_policy' => 2, 'groups' => [[], ['enabled' => ''], ['user' => 43]]]);
+    expect($state['result'])->toHaveCount(2);
+    expect(array_column($state['result'], 'id'))->toBe([1, 42]);
+    expect(array_column($state['result'], 'type'))->toBe(['group', 'user']);
+    expect(array_column($state['result'], 'policy_trees'))->toBe([1, 2]);
+});
+
+test('branch emptiness uses actual children graphs and orphan sites', function (array $scenario, array $expected): void {
+    $state = $this->runPolicy(['operation' => 'branch'] + $scenario);
+    expect($state['result'])->toBe($expected);
+})->with('branch cases');
+
+test('tree content includes visible nested graph or site and omits empty branches', function (array $scenario, array $ids): void {
+    $state = $this->runPolicy(['operation' => 'tree-content'] + $scenario);
+    expect(array_column($state['result'], 'id'))->toBe($ids);
+})->with('content cases');
+
+test('tree levels scope actual parent and tree in position order', function (int $parent, bool $editing, array $ids): void {
+    $state = $this->runPolicy(['operation' => 'tree-level', 'parent' => $parent, 'editing' => $editing]);
+    expect(array_column($state['result'], 'id'))->toBe($ids);
+})->with('level cases');
+
+test('allowed tree list and count use the same enabled policy rows', function (): void {
+    $state = $this->runPolicy(['operation' => 'trees']);
+    expect(array_column($state['result']['rows'], 'id'))->toBe([102,100]);
+    expect($state['result']['total'])->toBe(2);
+});
+
+test('actual row count cache reuses then refreshes only its principal and class', function (): void {
+    $state = $this->runPolicy(['operation' => 'row-cache']);
+    expect($state['result']['first'])->toBe(2);
+    expect($state['result']['cached'])->toBe(2);
+    expect($state['result']['refreshed'])->toBe(3);
+    expect($state['result']['stored'])->toBe([['user_id' => 42,'class' => 'tree-test','total_rows' => 3],['user_id' => 43,'class' => 'foreign','total_rows' => 77]]);
+});
+
+test('failed native count query does not create a cache success row', function (): void {
+    $state = $this->runPolicy(['operation' => 'row-cache', 'failure' => true]);
+    expect($state['result']['error'])->toBe('PDOException');
+    expect($state['result']['stored'])->toBe([['user_id' => 43,'class' => 'foreign','total_rows' => 77]]);
+});
+
+test('resource ownership uses persisted owner and parent join', function (array $scenario, bool $expected): void {
+    $state = $this->runPolicy(['operation' => 'ownership'] + $scenario);
+    expect($state['result'])->toBe($expected);
+})->with('ownership cases');
+
+test('actual stale permission exit preserves foreign tokens and clears stale session', function (string $change): void {
+    $state = $this->runPolicy(['operation' => 'revoked-account','disabled' => $change === 'disabled','deleted' => $change === 'deleted']);
+    $suspended = $change !== 'epoch';
+    expect($state['output'])->toContain($suspended ? 'cactiLoginSuspend' : 'cactiRedirect');
+    // A removed account stores no epoch that a later request could match.
+    expect($state['session']['sess_user_perms_key'])->toBe($change === 'deleted' ? false : 5);
+    foreach (['sess_user_realms','sess_user_config_array','sess_config_array','sess_auth_names','sess_tree_perms','sess_simple_perms','sess_simple_template_perms'] as $key) {
+        self::assertArrayNotHasKey($key, $state['session']);
+    }
+    if ($suspended) {
+        self::assertArrayNotHasKey('sess_user_id', $state['session']);
+        expect($state['tokens'])->toBe([['user_id' => 43,'token' => 'foreign']]);
+    } else {
+        expect($state['session']['sess_user_id'])->toBe(42);
+        expect($state['tokens'])->toBe([['user_id' => 42,'token' => 'target'],['user_id' => 43,'token' => 'foreign']]);
+    }
+})->with('revoked cases');
+
+test('management maximum batch has bounded fresh owner policy rows', function (string $resource, string $phase): void {
+    $state = $this->runPolicy(['operation' => 'management-bulk', 'resource' => $resource,
+        'phase' => $phase, 'size' => 5000, 'hide_disabled' => 'on', 'config' => ['graph_auth_method' => 3]])['result'];
+    expect($state['stage'])->toBe('policy');
+    expect($state['selection'])->toBe(range(1001, 6000));
+    expect($state['owner_queries'])->toBe(0);
+    expect($state['eligibility_rows'])->toBe(array_fill(0, 5, 1000));
+    self::assertLessThanOrEqual($resource === 'graph' ? 20 : 15, $state['queries']);
+    expect($state['error_restored'])->toBe('preserved previous diagnostic');
+    expect($state['events'])->toBe([]);
+    expect($state['title_ids'])->toBe([]);
+})->with('management maximum cases');
+
+test('management batch preserves admission and fresh boundary contracts', function (string $resource, array $scenario, string $stage, ?array $selection): void {
+    $state = $this->runPolicy(array_merge(['operation' => 'management-bulk', 'resource' => $resource,
+        'config' => ['graph_auth_method' => 3]], $scenario))['result'];
+    expect($state['stage'])->toBe($stage);
+    expect($state['selection'])->toBe($selection);
+    expect($state['owner_queries'])->toBe(0);
+    expect($state['error_restored'])->toBe('preserved previous diagnostic');
+    expect($state['events'])->toBe([]);
+    expect($state['title_ids'])->toBe([]);
+    if (($scenario['size'] ?? 0) === 10001) {
+        expect($state['queries'])->toBe(0);
+        expect($state['eligibility_rows'])->toBe([]);
+    }
+    if (isset($scenario['generation_change'])) {
+        expect($state['injected'])->toBeGreaterThan(0);
+        self::assertLessThanOrEqual(2, count($state['eligibility_rows']));
+    }
+})->with('management admission cases');
+
+test('shared device selection policy uses current rows and bounded queries', function (array $scenario, string $stage, ?array $selection): void {
+    $state = $this->runPolicy(array_merge(['operation' => 'management-bulk', 'resource' => 'device',
+        'config' => ['graph_auth_method' => 3]], $scenario))['result'];
+    expect($state['stage'])->toBe($stage);
+    expect($state['selection'])->toBe($selection);
+    expect($state['error_restored'])->toBe('preserved previous diagnostic');
+    // The helper is a read boundary; migrated HTTP actions are tested through
+    // DeviceRouteNativeTest and have their own 100-device selection contract.
+    expect($state['events'])->toBe([]);
+    expect($state['title_ids'])->toBe([]);
+    if (($scenario['size'] ?? 0) === 10001) expect($state['queries'])->toBe(0);
+    if (in_array($scenario['size'] ?? 0, [5000, 10000], true)) {
+        $chunks = intdiv($scenario['size'], 1000);
+        expect($state['eligibility_rows'])->toBe(array_fill(0, $chunks, 1000));
+        self::assertLessThanOrEqual(6 + $chunks, $state['queries']);
+    }
+})->with('management device cases');
+
+test('graph device change reviews every child before any mutation', function (array $scenario, bool $accepted): void {
+    $state = $this->runPolicy(array_merge(['operation' => 'graph-device-change','policy' => 2,
+        'config' => ['graph_auth_method' => 1]], $scenario))['result'];
+    expect($state['admission']['graph'])->toBe(!($scenario['deny_graph'] ?? false));
+    if ($scenario['deny_graph'] ?? false) expect($state['admission']['source'])->toBeTrue();
+    expect($state['admission']['foreign'])->toBeFalse();
+    expect($state['status'])->toBe($accepted);
+    expect($state['diagnostic'])->toBe('preserved prior diagnostic');
+    expect($state['titles'])->toBe($accepted ? [1001] : []);
+    if (($scenario['size'] ?? 0) === 5000) {
+        self::assertLessThanOrEqual(60, $state['queries']);
+        expect(array_filter($state['sql'], static fn(string $sql): bool => str_contains($sql, 'SELECT id FROM data_local')))->toHaveCount(5);
+        $chunkRows = [];
+        foreach ($state['sql'] as $index => $sql) {
+            if (str_contains($sql, 'SELECT id FROM data_local')) $chunkRows[] = $state['rows'][$index]['rows'];
+        }
+        expect($chunkRows)->toBe(array_fill(0, 5, 1000));
+    }
+    if (($scenario['size'] ?? 0) === 10001) {
+        expect(array_values(array_filter($state['sql'], static fn(string $sql): bool => str_contains($sql, 'SELECT id FROM data_local'))))->toBe([]);
+    }
+    if (!$accepted) {
+        expect($state['after'])->toBe($state['before']);
+        expect($state['writes'])->toBe([]);
+    } else {
+        $destination = $scenario['destination'] ?? 0;
+        expect($state['after']['graph'][0]['host_id'])->toBe($destination);
+        foreach ($state['after']['data'] as $row) expect($row['host_id'])->toBe($destination);
+        foreach ($state['after']['poller'] as $row) {
+            expect($row['host_id'])->toBe($row['local_data_id'] === 0 ? 201 : $destination);
+        }
+    }
+})->with('graph device child cases');

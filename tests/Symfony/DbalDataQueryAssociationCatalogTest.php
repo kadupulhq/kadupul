@@ -7,74 +7,61 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\DbalDataQueryAssociationCatalog;
 
-use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Kadupul\Graphing\Domain\ReindexMethod;
 use Kadupul\Graphing\Infrastructure\Persistence\DbalDataQueryAssociationCatalog;
 use Kadupul\IdentityAccess\Contract\OperatorDatabase;
-use PHPUnit\Framework\TestCase;
 
-final class DbalDataQueryAssociationCatalogTest extends TestCase
+beforeEach(function (): void {
+    $this->db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    foreach ([
+        'CREATE TABLE host (id INTEGER PRIMARY KEY, hostname TEXT, description TEXT, host_template_id INTEGER)',
+        'CREATE TABLE snmp_query (id INTEGER PRIMARY KEY, name TEXT)',
+        'CREATE TABLE host_snmp_query (host_id INTEGER, snmp_query_id INTEGER, reindex_method INTEGER)',
+        "INSERT INTO host VALUES (1, 'sw1', 'Access switch', 1), (2, 'rt1', 'Core router', 2)",
+        "INSERT INTO snmp_query VALUES (3, 'Interfaces'), (4, 'Disks')",
+        'INSERT INTO host_snmp_query VALUES (2, 4, 1)',
+    ] as $statement) {
+        $this->db->executeStatement($statement);
+    }
+    $this->catalog = new DbalDataQueryAssociationCatalog($this->db, $this->db);
+});
+
+function method(string $typed): ReindexMethod
 {
-    private Connection $db;
-    private DbalDataQueryAssociationCatalog $catalog;
-
-    protected function setUp(): void
-    {
-        $this->db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
-        foreach ([
-            'CREATE TABLE host (id INTEGER PRIMARY KEY, hostname TEXT, description TEXT, host_template_id INTEGER)',
-            'CREATE TABLE snmp_query (id INTEGER PRIMARY KEY, name TEXT)',
-            'CREATE TABLE host_snmp_query (host_id INTEGER, snmp_query_id INTEGER, reindex_method INTEGER)',
-            "INSERT INTO host VALUES (1, 'sw1', 'Access switch', 1), (2, 'rt1', 'Core router', 2)",
-            "INSERT INTO snmp_query VALUES (3, 'Interfaces'), (4, 'Disks')",
-            'INSERT INTO host_snmp_query VALUES (2, 4, 1)',
-        ] as $statement) {
-            $this->db->executeStatement($statement);
-        }
-        $this->catalog = new DbalDataQueryAssociationCatalog($this->db, $this->db);
-    }
-
-    private static function method(string $typed): ReindexMethod
-    {
-        return ReindexMethod::parse($typed) ?? throw new \LogicException('The method parses.');
-    }
-
-    public function testADeviceAndAQueryAreFoundById(): void
-    {
-        $device = $this->catalog->findDevice(OperatorDatabase::Local, '2');
-        $query = $this->catalog->findDataQuery(OperatorDatabase::Local, '4');
-
-        self::assertSame([2, 'rt1', 2, 'Core router'], [$device?->id, $device?->hostname, $device?->hostTemplateId, $device?->description]);
-        self::assertSame([4, 'Disks'], [$query?->id, $query?->name]);
-        self::assertNull($this->catalog->findDevice(OperatorDatabase::Local, '9'));
-        self::assertNull($this->catalog->findDataQuery(OperatorDatabase::Local, '9'));
-    }
-
-    public function testAnAssociationIsPerDeviceQueryAndMethod(): void
-    {
-        self::assertTrue($this->catalog->isAssociated(OperatorDatabase::Local, 2, 4, self::method('uptime')));
-        self::assertFalse($this->catalog->isAssociated(OperatorDatabase::Local, 2, 4, self::method('2')), 'another method is not the same association');
-        self::assertFalse($this->catalog->isAssociated(OperatorDatabase::Local, 1, 4, self::method('1')));
-        self::assertFalse($this->catalog->isAssociated(OperatorDatabase::Local, 2, 3, self::method('1')));
-    }
-
-    public function testTheListsAreInIdOrder(): void
-    {
-        self::assertSame([1, 2], array_map(static fn($device): int => $device->id, $this->catalog->devices(OperatorDatabase::Local)));
-        self::assertSame([[3, 'Interfaces'], [4, 'Disks']], array_map(static fn($query): array => [$query->id, $query->name], $this->catalog->dataQueries(OperatorDatabase::Local)));
-    }
-
-    public function testTheMainConnectionIsUsedForMain(): void
-    {
-        $other = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
-        $other->executeStatement('CREATE TABLE snmp_query (id INTEGER PRIMARY KEY, name TEXT)');
-        $other->executeStatement("INSERT INTO snmp_query VALUES (7, 'Main only')");
-        $catalog = new DbalDataQueryAssociationCatalog($this->db, $other);
-
-        self::assertSame(7, $catalog->findDataQuery(OperatorDatabase::Main, '7')?->id);
-        self::assertNull($catalog->findDataQuery(OperatorDatabase::Local, '7'));
-    }
+    return ReindexMethod::parse($typed) ?? throw new \LogicException('The method parses.');
 }
+
+test('a device and a query are found by id', function (): void {
+    $device = $this->catalog->findDevice(OperatorDatabase::Local, '2');
+    $query = $this->catalog->findDataQuery(OperatorDatabase::Local, '4');
+
+    expect([$device?->id, $device?->hostname, $device?->hostTemplateId, $device?->description])->toBe([2, 'rt1', 2, 'Core router'])
+        ->and([$query?->id, $query?->name])->toBe([4, 'Disks'])
+        ->and($this->catalog->findDevice(OperatorDatabase::Local, '9'))->toBeNull()
+        ->and($this->catalog->findDataQuery(OperatorDatabase::Local, '9'))->toBeNull();
+});
+
+test('an association is per device query and method', function (): void {
+    expect($this->catalog->isAssociated(OperatorDatabase::Local, 2, 4, method('uptime')))->toBeTrue()
+        ->and($this->catalog->isAssociated(OperatorDatabase::Local, 2, 4, method('2')))->toBeFalse('another method is not the same association')
+        ->and($this->catalog->isAssociated(OperatorDatabase::Local, 1, 4, method('1')))->toBeFalse()
+        ->and($this->catalog->isAssociated(OperatorDatabase::Local, 2, 3, method('1')))->toBeFalse();
+});
+
+test('the lists are in id order', function (): void {
+    expect(array_map(static fn($device): int => $device->id, $this->catalog->devices(OperatorDatabase::Local)))->toBe([1, 2])
+        ->and(array_map(static fn($query): array => [$query->id, $query->name], $this->catalog->dataQueries(OperatorDatabase::Local)))->toBe([[3, 'Interfaces'], [4, 'Disks']]);
+});
+
+test('the main connection is used for main', function (): void {
+    $other = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    $other->executeStatement('CREATE TABLE snmp_query (id INTEGER PRIMARY KEY, name TEXT)');
+    $other->executeStatement("INSERT INTO snmp_query VALUES (7, 'Main only')");
+    $catalog = new DbalDataQueryAssociationCatalog($this->db, $other);
+
+    expect($catalog->findDataQuery(OperatorDatabase::Main, '7')?->id)->toBe(7)
+        ->and($catalog->findDataQuery(OperatorDatabase::Local, '7'))->toBeNull();
+});

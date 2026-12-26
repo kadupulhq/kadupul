@@ -31,13 +31,15 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 
-final class EmptyPollerOutputCommandTest extends TestCase
+abstract class EmptyPollerOutputCommandFixture extends TestCase
 {
     use ConsoleOperatorDatabase;
 
-    private string $root;
-    private Connection $db;
-    private CliPresentation $presentation;
+    protected string $root;
+
+    protected Connection $db;
+
+    protected CliPresentation $presentation;
 
     protected function setUp(): void
     {
@@ -47,23 +49,13 @@ final class EmptyPollerOutputCommandTest extends TestCase
         $this->presentation->forLegacy(LegacyRequest::Run);
     }
 
-    private function tester(InMemoryPollerOutputDrain $drain): CommandTester
+    protected function tester(InMemoryPollerOutputDrain $drain): CommandTester
     {
         $access = new GraphCommandAccess(new CliConsoleAccess($this->db, $this->db), $this->createStub(CollectorTopology::class), $this->createStub(AuditTrail::class));
         $version = new InstallationVersion($this->root, $this->db, new Filesystem(), new MockClock('2031-06-01 00:00:00'));
         $command = new EmptyPollerOutputCommand(new EmptyPollerOutput($access, $drain), $version, $this->presentation, new ResultRenderer());
 
         return new CommandTester(new Command(null, $command));
-    }
-
-    public function testSuccessPrintsTheUpdateCountOnStdoutAfterWhatThePassPrinted(): void
-    {
-        $drain = new InMemoryPollerOutputDrain(printed: [['out', "OK u:0.01 s:0.00 r:0.00\n"], ['err', "stderr text\n"]]);
-        $tester = $this->tester($drain);
-
-        self::assertSame(0, $tester->execute([], ['capture_stderr_separately' => true]));
-        self::assertSame("OK u:0.01 s:0.00 r:0.00\nThere were 3 RRD updates made this pass\n", $tester->getDisplay());
-        self::assertSame("stderr text\n", $tester->getErrorOutput());
     }
 
     /** @return iterable<string, array{string, string}> */
@@ -74,95 +66,99 @@ final class EmptyPollerOutputCommandTest extends TestCase
         yield 'progress' => [PollerOutputDrainResult::NO_PROGRESS, "ERROR: Poller output made no progress; remaining samples retained for retry.\n"];
         yield 'worker' => [PollerOutputDrainResult::FAILED, "ERROR: Poller output could not be processed; unprocessed samples remain queued.\n"];
     }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('refusals')]
-    public function testEachRefusalGoesToStderrAsTheOriginalWroteItAndExitsOne(string $status, string $line): void
-    {
-        $tester = $this->tester(new InMemoryPollerOutputDrain(new PollerOutputDrainResult($status)));
-
-        self::assertSame(1, $tester->execute([], ['capture_stderr_separately' => true]));
-        self::assertSame('', $tester->getDisplay());
-        self::assertSame($line, $tester->getErrorOutput());
-    }
-
-    public function testAnUnknownOutcomeIsAFailureLine(): void
-    {
-        $tester = $this->tester(new InMemoryPollerOutputDrain(fails: true));
-
-        self::assertSame(1, $tester->execute([], ['capture_stderr_separately' => true]));
-        self::assertSame("ERROR: Poller output could not be processed; unprocessed samples remain queued.\n", $tester->getErrorOutput());
-    }
-
-    public function testTheOperatorNeedsTheDevicesRealm(): void
-    {
-        $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 3');
-        $drain = new InMemoryPollerOutputDrain();
-        $tester = $this->tester($drain);
-
-        self::assertSame(1, $tester->execute(['--json' => true]));
-        self::assertSame('denied', json_decode($tester->getDisplay(), true)['status']);
-        self::assertSame(0, $drain->drained);
-    }
-
-    public function testJsonReportsTheOutcomeWithoutWhatThePassPrinted(): void
-    {
-        $tester = $this->tester(new InMemoryPollerOutputDrain(printed: [['out', "OK u:0.01\n"]]));
-        self::assertSame(0, $tester->execute(['--json' => true]));
-        self::assertSame(['status' => 'ok', 'database' => 'local', 'updates' => 3], json_decode($tester->getDisplay(), true));
-
-        $tester = $this->tester(new InMemoryPollerOutputDrain(new PollerOutputDrainResult(PollerOutputDrainResult::NO_PROGRESS)));
-        self::assertSame(1, $tester->execute(['--json' => true]));
-        self::assertSame(['status' => 'no_progress', 'database' => 'local', 'updates' => null], json_decode($tester->getDisplay(), true));
-    }
-
-    public function testHumanOutputUnderBinConsole(): void
-    {
-        $this->presentation = new CliPresentation();
-        $tester = $this->tester(new InMemoryPollerOutputDrain(printed: [['out', "OK u:0.01\n"]]));
-        self::assertSame(0, $tester->execute([]));
-        self::assertStringContainsString('There were 3 RRD updates made this pass.', $tester->getDisplay());
-        self::assertStringNotContainsString('OK u:0.01', $tester->getDisplay());
-
-        $tester = $this->tester(new InMemoryPollerOutputDrain(new PollerOutputDrainResult(PollerOutputDrainResult::RRD_UNAVAILABLE)));
-        self::assertSame(1, $tester->execute([]));
-        self::assertStringContainsString('RRD initialization failed', $tester->getDisplay());
-    }
-
-    public function testAnEmptyOperatorNameIsInvalid(): void
-    {
-        $drain = new InMemoryPollerOutputDrain();
-
-        self::assertSame(Command::INVALID, $this->tester($drain)->execute(['--as' => '']));
-        self::assertSame(0, $drain->drained);
-    }
-
-    public function testOnlyTheVersionAndHelpFlagsAreReadAsTheScriptDid(): void
-    {
-        $arguments = new EmptyPollerOutputLegacyArguments();
-
-        self::assertSame([[], null], $arguments->translate([]));
-        self::assertSame(LegacyRequest::Version, $arguments->translate(['-v', '--bogus'])[1]);
-        self::assertSame(LegacyRequest::Version, $arguments->translate(['--version=3'])[1]);
-        self::assertSame(LegacyRequest::Help, $arguments->translate(['-H=1', '--bogus'])[1]);
-        self::assertSame(['ERROR: Invalid Parameter --bogus=1', ''], $arguments->invalid('--bogus=1'));
-        foreach (['-d', '--quiet', '--bogus', '=1', '', '1'] as $unknown) {
-            try {
-                $arguments->translate([$unknown]);
-                self::fail($unknown . ' was accepted.');
-            } catch (InvalidLegacyArgument) {
-                self::assertTrue(true);
-            }
-        }
-        try {
-            $arguments->translate(['--bogus', '--help']);
-            self::fail('An unknown argument before help was accepted.');
-        } catch (InvalidLegacyArgument $error) {
-            self::assertSame('--bogus', $error->argument);
-        }
-    }
-
-    public function testTheHelpIsTheOriginalsWordForWord(): void
-    {
-        self::assertSame(['', 'usage: poller_output_empty.php', '', 'A utility to process the poller output table.  This tool is deprecated but should work.', ''], (new EmptyPollerOutputLegacyArguments())->help());
-    }
 }
+
+pest()->extend(EmptyPollerOutputCommandFixture::class);
+
+dataset('refusals', EmptyPollerOutputCommandFixture::refusals(...));
+
+test('success prints the update count on stdout after what the pass printed', function (): void {
+    $drain = new InMemoryPollerOutputDrain(printed: [['out', "OK u:0.01 s:0.00 r:0.00\n"], ['err', "stderr text\n"]]);
+    $tester = $this->tester($drain);
+
+    expect($tester->execute([], ['capture_stderr_separately' => true]))->toBe(0);
+    expect($tester->getDisplay())->toBe("OK u:0.01 s:0.00 r:0.00\nThere were 3 RRD updates made this pass\n");
+    expect($tester->getErrorOutput())->toBe("stderr text\n");
+});
+
+test('each refusal goes to stderr as the original wrote it and exits one', function (string $status, string $line): void {
+    $tester = $this->tester(new InMemoryPollerOutputDrain(new PollerOutputDrainResult($status)));
+
+    expect($tester->execute([], ['capture_stderr_separately' => true]))->toBe(1);
+    expect($tester->getDisplay())->toBe('');
+    expect($tester->getErrorOutput())->toBe($line);
+})->with('refusals');
+
+test('an unknown outcome is a failure line', function (): void {
+    $tester = $this->tester(new InMemoryPollerOutputDrain(fails: true));
+
+    expect($tester->execute([], ['capture_stderr_separately' => true]))->toBe(1);
+    expect($tester->getErrorOutput())->toBe("ERROR: Poller output could not be processed; unprocessed samples remain queued.\n");
+});
+
+test('the operator needs the devices realm', function (): void {
+    $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 3');
+    $drain = new InMemoryPollerOutputDrain();
+    $tester = $this->tester($drain);
+
+    expect($tester->execute(['--json' => true]))->toBe(1);
+    expect(json_decode($tester->getDisplay(), true)['status'])->toBe('denied');
+    expect($drain->drained)->toBe(0);
+});
+
+test('json reports the outcome without what the pass printed', function (): void {
+    $tester = $this->tester(new InMemoryPollerOutputDrain(printed: [['out', "OK u:0.01\n"]]));
+    expect($tester->execute(['--json' => true]))->toBe(0);
+    expect(json_decode($tester->getDisplay(), true))->toBe(['status' => 'ok', 'database' => 'local', 'updates' => 3]);
+
+    $tester = $this->tester(new InMemoryPollerOutputDrain(new PollerOutputDrainResult(PollerOutputDrainResult::NO_PROGRESS)));
+    expect($tester->execute(['--json' => true]))->toBe(1);
+    expect(json_decode($tester->getDisplay(), true))->toBe(['status' => 'no_progress', 'database' => 'local', 'updates' => null]);
+});
+
+test('human output under bin console', function (): void {
+    $this->presentation = new CliPresentation();
+    $tester = $this->tester(new InMemoryPollerOutputDrain(printed: [['out', "OK u:0.01\n"]]));
+    expect($tester->execute([]))->toBe(0);
+    expect($tester->getDisplay())->toContain('There were 3 RRD updates made this pass.');
+    self::assertStringNotContainsString('OK u:0.01', $tester->getDisplay());
+
+    $tester = $this->tester(new InMemoryPollerOutputDrain(new PollerOutputDrainResult(PollerOutputDrainResult::RRD_UNAVAILABLE)));
+    expect($tester->execute([]))->toBe(1);
+    expect($tester->getDisplay())->toContain('RRD initialization failed');
+});
+
+test('an empty operator name is invalid', function (): void {
+    $drain = new InMemoryPollerOutputDrain();
+
+    expect($this->tester($drain)->execute(['--as' => '']))->toBe(Command::INVALID);
+    expect($drain->drained)->toBe(0);
+});
+
+test('only the version and help flags are read as the script did', function (): void {
+    $arguments = new EmptyPollerOutputLegacyArguments();
+
+    expect($arguments->translate([]))->toBe([[], null]);
+    expect($arguments->translate(['-v', '--bogus'])[1])->toBe(LegacyRequest::Version);
+    expect($arguments->translate(['--version=3'])[1])->toBe(LegacyRequest::Version);
+    expect($arguments->translate(['-H=1', '--bogus'])[1])->toBe(LegacyRequest::Help);
+    expect($arguments->invalid('--bogus=1'))->toBe(['ERROR: Invalid Parameter --bogus=1', '']);
+    foreach (['-d', '--quiet', '--bogus', '=1', '', '1'] as $unknown) {
+        try {
+            $arguments->translate([$unknown]);
+            self::fail($unknown . ' was accepted.');
+        } catch (InvalidLegacyArgument) {
+            expect(true)->toBeTrue();
+        }
+    }
+    try {
+        $arguments->translate(['--bogus', '--help']);
+        self::fail('An unknown argument before help was accepted.');
+    } catch (InvalidLegacyArgument $error) {
+        expect($error->argument)->toBe('--bogus');
+    }
+});
+
+test('the help is the originals word for word', function (): void {
+    expect((new EmptyPollerOutputLegacyArguments())->help())->toBe(['', 'usage: poller_output_empty.php', '', 'A utility to process the poller output table.  This tool is deprecated but should work.', '']);
+});

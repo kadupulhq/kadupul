@@ -208,7 +208,9 @@ jobs:
           tools: composer
 
       - name: Install PHP dependencies
-        run: composer install --no-interaction --no-progress
+        run: |
+          composer install --no-interaction --no-progress
+          composer install --working-dir=tests --no-interaction --no-progress
 
       - name: Record the PHP interpreter
         run: echo "PHP=$(command -v php)" >> "$GITHUB_ENV"
@@ -218,7 +220,7 @@ jobs:
           install_args: python@3.12.12
 
       - name: Check the string-built SQL rule cases
-        run: '"$PHP" include/vendor/bin/phpunit -c phpunit-symfony.xml --fail-on-empty-test-suite tests/Symfony/PHPStan'
+        run: '"$PHP" tests/vendor/bin/pest --test-directory=. -c phpunit-symfony.xml --fail-on-empty-test-suite tests/Symfony/PHPStan'
 
       - name: Resolve the PHPStan configuration
         run: '"$PHP" include/vendor/bin/phpstan dump-parameters --json -c phpstan.neon > "$RUNNER_TEMP/phpstan-parameters.json"'

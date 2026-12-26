@@ -1,35 +1,29 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\DevicePlacementWorkerBinary;
 
 use Kadupul\Inventory\Domain\DevicePlacement;
 use Kadupul\Inventory\Domain\DeviceSelection;
 use Kadupul\Inventory\Infrastructure\Legacy\LegacyDevicePlacements;
 use Kadupul\Platform\Contract\DatabaseConnection;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
-use PHPUnit\Framework\TestCase;
 
-final class DevicePlacementWorkerBinaryTest extends TestCase
-{
-    public static function settings(): iterable
-    {
-        yield 'unset' => [null];
-        yield 'blank' => ['   '];
-        yield 'configured' => [' ' . PHP_BINARY . ' '];
-    }
+use function Kadupul\Tests\isolated;
 
-    #[DataProvider('settings')]
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testWorkerUsesCliRatherThanRequestSapi(?string $configured): void
-    {
+dataset('settings', function (): iterable {
+    yield 'unset' => [null];
+    yield 'blank' => ['   '];
+    yield 'configured' => [' ' . PHP_BINARY . ' '];
+});
+
+test('worker uses cli rather than request sapi', function (?string $configured): void {
+    isolated(function () use ($configured): void {
         // Model a non-CLI request interpreter without requiring an FPM server.
         define('Kadupul\\Inventory\\Infrastructure\\Legacy\\PHP_BINARY', '/missing/php-fpm');
         $directory = sys_get_temp_dir() . '/placement-cli-' . bin2hex(random_bytes(8));
@@ -55,5 +49,5 @@ final class DevicePlacementWorkerBinaryTest extends TestCase
             rmdir($directory . '/bin');
             rmdir($directory);
         }
-    }
-}
+    });
+})->with('settings');

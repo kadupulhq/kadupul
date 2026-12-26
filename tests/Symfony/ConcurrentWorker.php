@@ -22,7 +22,7 @@ trait ConcurrentWorker
      * @param \Closure(): mixed $meanwhile what the test does before the worker goes on; it ends the lock
      * @return string the output of the worker
      */
-    private static function runIntoLock(ApplicationWorker $worker, array $command, array $environment, \PDO $observer, string $schema, string $statement, \Closure $meanwhile): string
+    protected static function runIntoLock(ApplicationWorker $worker, array $command, array $environment, \PDO $observer, string $schema, string $statement, \Closure $meanwhile): string
     {
         $waiting = $observer->prepare("SELECT COUNT(*) FROM information_schema.processlist WHERE db = ? AND id <> CONNECTION_ID() AND command <> 'Sleep' AND info LIKE ?");
         self::assertInstanceOf(\PDOStatement::class, $waiting);

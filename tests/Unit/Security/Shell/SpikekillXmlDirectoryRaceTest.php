@@ -3,6 +3,7 @@
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 require_once dirname(__DIR__, 3) . '/Helpers/SpikekillPathFunctions.php';
+loadSpikekillPathFunctions();
 require_once dirname(__DIR__, 4) . '/lib/spikekill.php';
 
 test('XML and backup creation bind returned paths to the resolved directory', function ($operation, $collision) {

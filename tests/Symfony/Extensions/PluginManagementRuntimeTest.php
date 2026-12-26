@@ -7,32 +7,27 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests\Extensions;
+namespace Kadupul\Tests\Extensions\PluginManagementRuntime;
 
 use Kadupul\Extensions\Infrastructure\Legacy\PluginManagementRuntime;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use PHPUnit\Framework\TestCase;
 
-/**
- * The worker runtime's branches that the native worker test cannot reach on a
- * single main poller: remote collectors, plugin directories without INFO or
- * setup, integrated plugins, raised errors and malformed legacy results.
- * lib/plugins.php and the database helpers are recording stand-ins under a
- * temporary base path; each test runs alone because they are global functions.
- */
-#[RunTestsInSeparateProcesses]
-#[PreserveGlobalState(false)]
-final class PluginManagementRuntimeTest extends TestCase
-{
-    private string $base;
+use function Kadupul\Tests\inIsolatedProcess;
+use function Kadupul\Tests\isolated;
 
-    protected function setUp(): void
-    {
-        $this->base = sys_get_temp_dir() . '/plugin-runtime-' . bin2hex(random_bytes(8));
-        mkdir($this->base . '/lib', 0700, true);
-        mkdir($this->base . '/plugins', 0700);
-        file_put_contents($this->base . '/lib/plugins.php', <<<'PHP'
+// The worker runtime's branches that the native worker test cannot reach on a
+// single main poller: remote collectors, plugin directories without INFO or
+// setup, integrated plugins, raised errors and malformed legacy results.
+// lib/plugins.php and the database helpers are recording stand-ins under a
+// temporary base path; each test runs alone because they are global functions.
+
+beforeEach(function (): void {
+    if (!inIsolatedProcess()) {
+        return;
+    }
+    $this->base = sys_get_temp_dir() . '/plugin-runtime-' . bin2hex(random_bytes(8));
+    mkdir($this->base . '/lib', 0700, true);
+    mkdir($this->base . '/plugins', 0700);
+    file_put_contents($this->base . '/lib/plugins.php', <<<'PHP'
             <?php
             function plugin_fixture_call(string $name, array $arguments): mixed
             {
@@ -55,14 +50,14 @@ final class PluginManagementRuntimeTest extends TestCase
             function api_plugin_moveup($plugin) { return plugin_fixture_call(__FUNCTION__, [$plugin]); }
             function api_plugin_movedown($plugin) { return plugin_fixture_call(__FUNCTION__, [$plugin]); }
             PHP);
-        $GLOBALS['plugin_fixture'] = ['calls' => [], 'results' => [], 'realm' => true, 'request' => [],
-            'rows' => [], 'local_rows' => [], 'recorded' => [], 'status' => null];
-        $GLOBALS['config'] = ['base_path' => $this->base, 'poller_id' => 1];
-        $GLOBALS['plugins_integrated'] = ['snmpagent'];
-        $GLOBALS['local_db_cnn_id'] = 'local';
-        $_SESSION = [];
-        if (!function_exists('is_realm_allowed')) {
-            eval(<<<'PHP'
+    $GLOBALS['plugin_fixture'] = ['calls' => [], 'results' => [], 'realm' => true, 'request' => [],
+        'rows' => [], 'local_rows' => [], 'recorded' => [], 'status' => null];
+    $GLOBALS['config'] = ['base_path' => $this->base, 'poller_id' => 1];
+    $GLOBALS['plugins_integrated'] = ['snmpagent'];
+    $GLOBALS['local_db_cnn_id'] = 'local';
+    $_SESSION = [];
+    if (!function_exists('is_realm_allowed')) {
+        eval(<<<'PHP'
                 function is_realm_allowed($realm) { return $realm === 101 && $GLOBALS['plugin_fixture']['realm']; }
                 function set_request_var($name, $value) { $GLOBALS['plugin_fixture']['request'][$name] = $value; }
                 function get_request_var($name) { return $GLOBALS['plugin_fixture']['request'][$name] ?? ''; }
@@ -76,34 +71,36 @@ final class PluginManagementRuntimeTest extends TestCase
                 function db_fetch_cell_prepared($sql, $parameters) { return $GLOBALS['plugin_fixture']['status']; }
                 function db_execute_prepared($sql, $parameters, $log = true, $connection = false) { $GLOBALS['plugin_fixture']['calls'][] = ['db_execute_prepared', $parameters, $connection]; return true; }
                 PHP);
-        }
     }
+});
 
-    protected function tearDown(): void
-    {
-        $remove = static function (string $path) use (&$remove): void {
-            if (is_dir($path) && !is_link($path)) {
-                foreach (scandir($path) ?: [] as $entry) {
-                    if ($entry !== '.' && $entry !== '..') {
-                        $remove($path . '/' . $entry);
-                    }
+afterEach(function (): void {
+    if (!inIsolatedProcess()) {
+        return;
+    }
+    $remove = static function (string $path) use (&$remove): void {
+        if (is_dir($path) && !is_link($path)) {
+            foreach (scandir($path) ?: [] as $entry) {
+                if ($entry !== '.' && $entry !== '..') {
+                    $remove($path . '/' . $entry);
                 }
-                rmdir($path);
-            } elseif (file_exists($path)) {
-                unlink($path);
             }
-        };
-        $remove($this->base);
-    }
+            rmdir($path);
+        } elseif (file_exists($path)) {
+            unlink($path);
+        }
+    };
+    $remove($this->base);
+});
 
-    public function testACollectorListReadsLocalStatusAndMarksDirectoriesWithoutSetupOrInfo(): void
-    {
+test('a collector list reads local status and marks directories without setup or info', function (): void {
+    isolated(function (): void {
         $GLOBALS['config']['poller_id'] = 2;
-        $this->plugin('noinfo');
-        $this->plugin('badinfo', info: "garbage\n");
-        $this->plugin('spare', info: "name = spare\n");
-        $this->plugin('blankname', info: "name =\n");
-        $this->plugin('unreadable', info: "garbage\n");
+        plugin('noinfo');
+        plugin('badinfo', info: "garbage\n");
+        plugin('spare', info: "name = spare\n");
+        plugin('blankname', info: "name =\n");
+        plugin('unreadable', info: "garbage\n");
         $GLOBALS['plugin_fixture']['rows'] = [
             ['id' => '1', 'directory' => 'gone', 'name' => 'Gone', 'status' => '1', 'author' => 'A', 'webpage' => '', 'version' => '1.0'],
             ['id' => '2', 'directory' => 'noinfo', 'name' => 'No Info', 'status' => '1', 'author' => 'A', 'webpage' => '', 'version' => '1.0'],
@@ -125,43 +122,46 @@ final class PluginManagementRuntimeTest extends TestCase
 
         $catalog = (new PluginManagementRuntime())->catalog(['rows' => '10'], true);
 
-        self::assertSame(['clear' => '1', 'rows' => '10'], $GLOBALS['plugin_fixture']['request']);
-        self::assertTrue($catalog['collector']);
-        self::assertSame(40, $catalog['default_rows']);
+        expect($GLOBALS['plugin_fixture']['request'])->toBe(['clear' => '1', 'rows' => '10'])
+            ->and($catalog['collector'])->toBeTrue()
+            ->and($catalog['default_rows'])->toBe(40);
         $rows = array_column($catalog['rows'], null, 'directory');
-        self::assertSame([-5, 'Gone', false], [$rows['gone']['status'], $rows['gone']['infoname'], $rows['gone']['has_setup']], 'A recorded directory that is gone is missing.');
-        self::assertSame([1, 'Noinfo', true, false], [$rows['noinfo']['status'], $rows['noinfo']['infoname'], $rows['noinfo']['has_setup'], $rows['noinfo']['has_info']], 'A directory without INFO reads as the defaults.');
-        self::assertSame([-5, 'Blankname', true, true], [$rows['blankname']['status'], $rows['blankname']['infoname'], $rows['blankname']['has_setup'], $rows['blankname']['has_info']], 'An INFO without a name reads as missing.');
-        self::assertSame(['Noinfo', 'defaults'], [$rows['noinfo']['infoname'], $rows['noinfo']['requires']], 'Only a directory without INFO reads as the defaults.');
-        self::assertSame([-5, 1, 'online_view:1 remote_collect:1', 'Badinfo', ''], [$rows['badinfo']['status'], $rows['badinfo']['remote_status'], $rows['badinfo']['capabilities'], $rows['badinfo']['infoname'], $rows['badinfo']['requires']], 'An INFO file that does not parse reads as missing.');
-        self::assertSame([5, 0, null], [$rows['spare']['id'], $rows['spare']['status'], $rows['spare']['install_blocker']]);
-        self::assertArrayNotHasKey('unrecorded', $rows, 'A collector-only record is not listed.');
-        self::assertArrayNotHasKey('unreadable', $rows, 'An unrecorded directory whose INFO does not parse is not listed.');
-        self::assertContains(['plugin_load_info_defaults', 'noinfo'], $GLOBALS['plugin_fixture']['calls']);
-        self::assertNotContains(['plugin_load_info_defaults', 'badinfo'], $GLOBALS['plugin_fixture']['calls']);
-    }
+        expect([$rows['gone']['status'], $rows['gone']['infoname'], $rows['gone']['has_setup']])->toBe([-5, 'Gone', false], 'A recorded directory that is gone is missing.')
+            ->and([$rows['noinfo']['status'], $rows['noinfo']['infoname'], $rows['noinfo']['has_setup'], $rows['noinfo']['has_info']])->toBe([1, 'Noinfo', true, false], 'A directory without INFO reads as the defaults.')
+            ->and([$rows['blankname']['status'], $rows['blankname']['infoname'], $rows['blankname']['has_setup'], $rows['blankname']['has_info']])->toBe([-5, 'Blankname', true, true], 'An INFO without a name reads as missing.')
+            ->and([$rows['noinfo']['infoname'], $rows['noinfo']['requires']])->toBe(['Noinfo', 'defaults'], 'Only a directory without INFO reads as the defaults.')
+            ->and([$rows['badinfo']['status'], $rows['badinfo']['remote_status'], $rows['badinfo']['capabilities'], $rows['badinfo']['infoname'], $rows['badinfo']['requires']])->toBe([-5, 1, 'online_view:1 remote_collect:1', 'Badinfo', ''], 'An INFO file that does not parse reads as missing.')
+            ->and([$rows['spare']['id'], $rows['spare']['status'], $rows['spare']['install_blocker']])->toBe([5, 0, null]);
+        \PHPUnit\Framework\Assert::assertArrayNotHasKey('unrecorded', $rows, 'A collector-only record is not listed.');
+        \PHPUnit\Framework\Assert::assertArrayNotHasKey('unreadable', $rows, 'An unrecorded directory whose INFO does not parse is not listed.');
+        expect($GLOBALS['plugin_fixture']['calls'])->toContain(['plugin_load_info_defaults', 'noinfo'])
+            ->not->toContain(['plugin_load_info_defaults', 'badinfo']);
+    });
+});
 
-    public function testAnEmptyPluginTableListsOnlyDirectoriesFound(): void
-    {
+test('an empty plugin table lists only directories found', function (): void {
+    isolated(function (): void {
         $GLOBALS['plugin_fixture']['rows'] = false;
 
         $catalog = (new PluginManagementRuntime())->catalog([], false);
 
-        self::assertSame([], $catalog['rows']);
-        self::assertFalse($catalog['collector']);
-        self::assertArrayNotHasKey('clear', $GLOBALS['plugin_fixture']['request']);
-    }
+        expect($catalog['rows'])->toBe([])
+            ->and($catalog['collector'])->toBeFalse();
+        \PHPUnit\Framework\Assert::assertArrayNotHasKey('clear', $GLOBALS['plugin_fixture']['request']);
+    });
+});
 
-    public function testAMalformedPluginTableResultIsUnexpected(): void
-    {
+test('a malformed plugin table result is unexpected', function (): void {
+    isolated(function (): void {
         $GLOBALS['plugin_fixture']['rows'] = 'not rows';
 
         $this->expectException(\RuntimeException::class);
         (new PluginManagementRuntime())->catalog([], false);
-    }
+    });
+});
 
-    public function testCollectorStatusIsWrittenOnlyToTheCollectorsOwnTable(): void
-    {
+test('collector status is written only to the collectors own table', function (): void {
+    isolated(function (): void {
         $GLOBALS['config']['poller_id'] = 2;
         $GLOBALS['plugin_fixture']['recorded'] = ['thold'];
         $GLOBALS['plugin_fixture']['status'] = '1';
@@ -169,30 +169,33 @@ final class PluginManagementRuntimeTest extends TestCase
         $enabled = (new PluginManagementRuntime())->apply('remote_enable', 'thold');
         $disabled = (new PluginManagementRuntime())->apply('remote_disable', 'thold');
 
-        self::assertSame(['done', 'done'], [$enabled['outcome'], $disabled['outcome']]);
-        self::assertSame([['db_execute_prepared', [1, 'thold'], 'local'], ['db_execute_prepared', [4, 'thold'], 'local']], $GLOBALS['plugin_fixture']['calls']);
-    }
+        expect([$enabled['outcome'], $disabled['outcome']])->toBe(['done', 'done'])
+            ->and($GLOBALS['plugin_fixture']['calls'])->toBe([['db_execute_prepared', [1, 'thold'], 'local'], ['db_execute_prepared', [4, 'thold'], 'local']]);
+    });
+});
 
-    public function testCollectorStatusOnTheMainPollerWritesNothing(): void
-    {
+test('collector status on the main poller writes nothing', function (): void {
+    isolated(function (): void {
         $GLOBALS['plugin_fixture']['recorded'] = ['thold'];
 
         $result = (new PluginManagementRuntime())->apply('remote_enable', 'thold');
 
-        self::assertSame('not_collector', $result['outcome']);
-        self::assertSame([], $GLOBALS['plugin_fixture']['calls']);
-    }
+        expect($result['outcome'])->toBe('not_collector')
+            ->and($GLOBALS['plugin_fixture']['calls'])->toBe([]);
+    });
+});
 
-    public function testAnIntegratedPluginIsNotReordered(): void
-    {
+test('an integrated plugin is not reordered', function (): void {
+    isolated(function (): void {
         $GLOBALS['plugin_fixture']['recorded'] = ['snmpagent'];
 
-        self::assertSame('integrated', (new PluginManagementRuntime())->apply('moveup', 'snmpagent')['outcome']);
-        self::assertSame([], $GLOBALS['plugin_fixture']['calls']);
-    }
+        expect((new PluginManagementRuntime())->apply('moveup', 'snmpagent')['outcome'])->toBe('integrated')
+            ->and($GLOBALS['plugin_fixture']['calls'])->toBe([]);
+    });
+});
 
-    public function testAnErrorRaisedByAnOtherwiseCompletedActionIsAFailure(): void
-    {
+test('an error raised by an otherwise completed action is a failure', function (): void {
+    isolated(function (): void {
         $GLOBALS['plugin_fixture']['recorded'] = ['thold'];
         $GLOBALS['plugin_fixture']['status'] = 4;
         $_SESSION['sess_messages'] = ['earlier' => ['message' => 'Kept', 'level' => 1]];
@@ -202,45 +205,45 @@ final class PluginManagementRuntimeTest extends TestCase
 
         $result = (new PluginManagementRuntime())->apply('enable', 'thold');
 
-        self::assertSame(['failed', 4, [['level' => 3, 'text' => 'Enable failed']]], [$result['outcome'], $result['plugin_status'], $result['messages']]);
-        self::assertSame(['earlier' => ['message' => 'Kept', 'level' => 1]], $_SESSION['sess_messages'], 'Earlier messages stay for the next legacy page.');
-    }
+        expect([$result['outcome'], $result['plugin_status'], $result['messages']])->toBe(['failed', 4, [['level' => 3, 'text' => 'Enable failed']]])
+            ->and($_SESSION['sess_messages'])->toBe(['earlier' => ['message' => 'Kept', 'level' => 1]], 'Earlier messages stay for the next legacy page.');
+    });
+});
 
-    public function testAnActionOutsideThePluginsPageModesIsRejected(): void
-    {
+test('an action outside the plugins page modes is rejected', function (): void {
+    isolated(function (): void {
         $GLOBALS['plugin_fixture']['recorded'] = ['thold'];
 
         $this->expectException(\InvalidArgumentException::class);
         (new PluginManagementRuntime())->apply('installold', 'thold');
-    }
+    });
+});
 
-    public function testARevokedRealmLoadsNoPluginCode(): void
-    {
+test('a revoked realm loads no plugin code', function (): void {
+    isolated(function (): void {
         $GLOBALS['plugin_fixture']['realm'] = false;
-        try {
-            (new PluginManagementRuntime())->apply('enable', 'thold');
-            self::fail('Ran without realm 101.');
-        } catch (\RuntimeException $error) {
-            self::assertSame('Plugin management was revoked.', $error->getMessage());
-        }
-        self::assertFalse(function_exists('api_plugin_enable'));
-    }
+        expect(fn() => (new PluginManagementRuntime())->apply('enable', 'thold'))->toThrow(function (\RuntimeException $error): void {
+            expect($error->getMessage())->toBe('Plugin management was revoked.');
+        }, message: 'Ran without realm 101.');
+        expect(function_exists('api_plugin_enable'))->toBeFalse();
+    });
+});
 
-    public function testAnActionWithoutASessionIsUnexpected(): void
-    {
+test('an action without a session is unexpected', function (): void {
+    isolated(function (): void {
         unset($_SESSION);
         $GLOBALS['plugin_fixture']['recorded'] = ['thold'];
 
         $this->expectException(\RuntimeException::class);
         (new PluginManagementRuntime())->apply('enable', 'thold');
-    }
+    });
+});
 
-    private function plugin(string $directory, ?string $info = null): void
-    {
-        mkdir($this->base . '/plugins/' . $directory, 0700);
-        file_put_contents($this->base . '/plugins/' . $directory . '/setup.php', '<?php');
-        if ($info !== null) {
-            file_put_contents($this->base . '/plugins/' . $directory . '/INFO', $info);
-        }
+function plugin(string $directory, ?string $info = null): void
+{
+    mkdir(test()->base . '/plugins/' . $directory, 0700);
+    file_put_contents(test()->base . '/plugins/' . $directory . '/setup.php', '<?php');
+    if ($info !== null) {
+        file_put_contents(test()->base . '/plugins/' . $directory . '/INFO', $info);
     }
 }

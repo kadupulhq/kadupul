@@ -17,17 +17,18 @@ use Kadupul\Graphing\Infrastructure\Persistence\DbalDataTemplateAccess;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Tests\Fixtures\ShippedTables;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /** Who may see and change Data Templates, from the shipped account tables. */
-final class DbalDataTemplateAccessTest extends TestCase
+abstract class DbalDataTemplateAccessFixture extends TestCase
 {
     use ShippedTables;
 
-    private Connection $database;
-    private DbalDataTemplateAccess $access;
-    private ?Actor $actor = null;
+    protected Connection $database;
+
+    protected DbalDataTemplateAccess $access;
+
+    protected ?Actor $actor = null;
 
     protected function setUp(): void
     {
@@ -63,58 +64,8 @@ final class DbalDataTemplateAccessTest extends TestCase
         yield 'an account that was deleted' => [99, false];
     }
 
-    #[DataProvider('accounts')]
-    public function testReadingAndWritingNeedTheDataTemplatesRealm(int $id, bool $allowed): void
-    {
-        $this->actor = new Actor($id, 'operator');
-        self::assertSame($allowed ? null : [DataTemplateAccessDenied::class, false], $this->refusal(fn(): Actor => $this->access->authorize()));
-        $this->database->beginTransaction();
-        self::assertSame($allowed ? null : [DataTemplateAccessDenied::class, false], $this->refusal(fn() => $this->access->assertCurrent($id)));
-        $this->database->rollBack();
-    }
-
-    public function testAWriteRechecksTheSessionAndTheConsoleRealm(): void
-    {
-        $this->actor = new Actor(2, 'direct');
-        $this->database->beginTransaction();
-        self::assertNull($this->refusal(fn() => $this->access->assertCurrent(2)));
-        self::assertSame([DataTemplateAccessDenied::class, false], $this->refusal(fn() => $this->access->assertCurrent(3)));
-        $this->database->executeStatement('DELETE FROM user_auth_realm WHERE user_id = 2 AND realm_id = 8');
-        self::assertSame([DataTemplateAccessDenied::class, false], $this->refusal(fn() => $this->access->assertCurrent(2)));
-        $this->actor = null;
-        self::assertSame([DataTemplateAccessDenied::class, true], $this->refusal(fn() => $this->access->assertCurrent(2)));
-        self::assertSame([DataTemplateAccessDenied::class, true], $this->refusal(fn(): Actor => $this->access->authorize()));
-        $this->database->rollBack();
-        self::assertSame(\LogicException::class, $this->refusal(fn() => $this->access->assertCurrent(2))[0] ?? null);
-    }
-
-    public function testARevocationWaitsForTheWriteThatWasAllowed(): void
-    {
-        $this->actor = new Actor(2, 'direct');
-        $administrator = $this->otherSession();
-        $administrator->executeStatement('SET SESSION innodb_lock_wait_timeout = 1');
-        $revoke = static fn(): int|string => $administrator->executeStatement('DELETE FROM user_auth_realm WHERE user_id = 2 AND realm_id = 11');
-        $this->database->beginTransaction();
-        $this->access->assertCurrent(2);
-        self::assertSame(LockWaitTimeoutException::class, $this->refusal($revoke)[0] ?? null);
-        $this->database->commit();
-        self::assertSame(1, $revoke());
-        $administrator->close();
-        self::assertSame([DataTemplateAccessDenied::class, false], $this->refusal(fn(): Actor => $this->access->authorize()));
-    }
-
-    public function testAnUnreadableGrantIsAFailureAndNotADecision(): void
-    {
-        $this->actor = new Actor(2, 'direct');
-        $this->database->executeStatement('DROP TABLE user_auth_realm');
-        self::assertSame(TableNotFoundException::class, $this->refusal(fn(): Actor => $this->access->authorize())[0] ?? null);
-        $this->database->beginTransaction();
-        self::assertSame(TableNotFoundException::class, $this->refusal(fn() => $this->access->assertCurrent(2))[0] ?? null);
-        $this->database->rollBack();
-    }
-
     /** @return ?array{class-string, ?bool} the error, and whether it asks for a sign-in */
-    private function refusal(\Closure $check): ?array
+    protected function refusal(\Closure $check): ?array
     {
         try {
             $check();
@@ -125,3 +76,52 @@ final class DbalDataTemplateAccessTest extends TestCase
         return null;
     }
 }
+
+pest()->extend(DbalDataTemplateAccessFixture::class);
+
+dataset('accounts', DbalDataTemplateAccessFixture::accounts(...));
+
+test('reading and writing need the data templates realm', function (int $id, bool $allowed): void {
+    $this->actor = new Actor($id, 'operator');
+    expect($this->refusal(fn(): Actor => $this->access->authorize()))->toBe($allowed ? null : [DataTemplateAccessDenied::class, false]);
+    $this->database->beginTransaction();
+    expect($this->refusal(fn() => $this->access->assertCurrent($id)))->toBe($allowed ? null : [DataTemplateAccessDenied::class, false]);
+    $this->database->rollBack();
+})->with('accounts');
+
+test('a write rechecks the session and the console realm', function (): void {
+    $this->actor = new Actor(2, 'direct');
+    $this->database->beginTransaction();
+    expect($this->refusal(fn() => $this->access->assertCurrent(2)))->toBeNull();
+    expect($this->refusal(fn() => $this->access->assertCurrent(3)))->toBe([DataTemplateAccessDenied::class, false]);
+    $this->database->executeStatement('DELETE FROM user_auth_realm WHERE user_id = 2 AND realm_id = 8');
+    expect($this->refusal(fn() => $this->access->assertCurrent(2)))->toBe([DataTemplateAccessDenied::class, false]);
+    $this->actor = null;
+    expect($this->refusal(fn() => $this->access->assertCurrent(2)))->toBe([DataTemplateAccessDenied::class, true]);
+    expect($this->refusal(fn(): Actor => $this->access->authorize()))->toBe([DataTemplateAccessDenied::class, true]);
+    $this->database->rollBack();
+    expect($this->refusal(fn() => $this->access->assertCurrent(2))[0] ?? null)->toBe(\LogicException::class);
+});
+
+test('a revocation waits for the write that was allowed', function (): void {
+    $this->actor = new Actor(2, 'direct');
+    $administrator = $this->otherSession();
+    $administrator->executeStatement('SET SESSION innodb_lock_wait_timeout = 1');
+    $revoke = static fn(): int|string => $administrator->executeStatement('DELETE FROM user_auth_realm WHERE user_id = 2 AND realm_id = 11');
+    $this->database->beginTransaction();
+    $this->access->assertCurrent(2);
+    expect($this->refusal($revoke)[0] ?? null)->toBe(LockWaitTimeoutException::class);
+    $this->database->commit();
+    expect($revoke())->toBe(1);
+    $administrator->close();
+    expect($this->refusal(fn(): Actor => $this->access->authorize()))->toBe([DataTemplateAccessDenied::class, false]);
+});
+
+test('an unreadable grant is a failure and not a decision', function (): void {
+    $this->actor = new Actor(2, 'direct');
+    $this->database->executeStatement('DROP TABLE user_auth_realm');
+    expect($this->refusal(fn(): Actor => $this->access->authorize())[0] ?? null)->toBe(TableNotFoundException::class);
+    $this->database->beginTransaction();
+    expect($this->refusal(fn() => $this->access->assertCurrent(2))[0] ?? null)->toBe(TableNotFoundException::class);
+    $this->database->rollBack();
+});

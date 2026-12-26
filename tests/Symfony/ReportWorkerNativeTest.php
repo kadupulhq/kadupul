@@ -20,18 +20,25 @@ use Symfony\Component\Process\Process;
  * MariaDB and a real native session. Mail goes to a sendmail stand-in that
  * keeps or refuses the message; nothing is delivered.
  */
-final class ReportWorkerNativeTest extends TestCase
+abstract class ReportWorkerNativeFixture extends TestCase
 {
-    private const int OWNER = 42;
-    private const int OTHER = 43;
+    protected const int OWNER = 42;
 
-    private static ?bool $childPcovLoaded = null;
-    private static bool $coverageRejectionsVerified = false;
-    private ?\PDO $database = null;
-    private string $schema = '';
-    private string $directory = '';
-    private string $dsn = '';
-    private string $credential = '';
+    protected const int OTHER = 43;
+
+    protected static ?bool $childPcovLoaded = null;
+
+    protected static bool $coverageRejectionsVerified = false;
+
+    protected ?\PDO $database = null;
+
+    protected string $schema = '';
+
+    protected string $directory = '';
+
+    protected string $dsn = '';
+
+    protected string $credential = '';
 
     protected function setUp(): void
     {
@@ -123,189 +130,12 @@ final class ReportWorkerNativeTest extends TestCase
         }
     }
 
-    public function testSendNowMailsOnlyTheActorsOwnReportAndReportsEachOutcome(): void
-    {
-        $answer = $this->worker('user', self::OWNER, ['operation' => 'send', 'reports' => [1, 2, 3]]);
-        self::assertSame([
-            ['report' => 1, 'sent' => true, 'message' => "Report 'Mine <b>' Sent Successfully"],
-            ['report' => 2, 'sent' => false, 'message' => 'denied'],
-            ['report' => 3, 'sent' => false, 'message' => "Unable to send Report 'No recipients'.  Please set destination Email addresses"],
-        ], $answer['results']);
-        $mail = glob($this->directory . '/mail/*.eml');
-        self::assertIsArray($mail);
-        self::assertCount(1, $mail);
-        $message = (string) file_get_contents($mail[0]);
-        self::assertStringContainsString('team@example.test', $message);
-        self::assertStringNotContainsString('other@example.test', $message);
-        self::assertSame(1, preg_match('~Content-Type: text/html; charset=UTF-8\nContent-Transfer-Encoding: base64\n\n([A-Za-z0-9+/=\n]+)~', $message, $html));
-        self::assertStringContainsString('Weekly &lt;note&gt;', base64_decode($html[1]));
-        self::assertNotSame('0', $this->database->query('SELECT lastsent FROM reports WHERE id = 1')->fetchColumn());
-
-        // An administrator may send only reports it owns, as reports_send() did.
-        $this->database->exec('INSERT INTO user_auth_realm (user_id, realm_id) VALUES (42, 21)');
-        $admin = $this->worker('admin', self::OWNER, ['operation' => 'send', 'reports' => [2]]);
-        self::assertSame([['report' => 2, 'sent' => false, 'message' => 'not-owner']], $admin['results']);
-        self::assertCount(1, (array) glob($this->directory . '/mail/*.eml'));
-    }
-
-    public function testARefusedMessageIsReportedAsNotSent(): void
-    {
-        self::assertTrue(touch($this->directory . '/mail/refuse'));
-        $answer = $this->worker('user', self::OWNER, ['operation' => 'send', 'reports' => [1]]);
-        self::assertFalse($answer['results'][0]['sent']);
-        self::assertStringStartsWith("Problems sending Report 'Mine <b>'", $answer['results'][0]['message']);
-        self::assertSame([], glob($this->directory . '/mail/*.eml'));
-        self::assertSame('0', (string) $this->database->query('SELECT lastsent FROM reports WHERE id = 1')->fetchColumn());
-    }
-
-    public function testPreviewAndEventsAreLimitedToManageableReports(): void
-    {
-        $preview = $this->worker('user', self::OWNER, ['operation' => 'preview', 'reports' => [1]]);
-        self::assertStringContainsString('Weekly &lt;note&gt;', $preview['html']);
-        self::assertSame(['status' => 'ok', 'actor' => self::OWNER, 'outcome' => 'denied'], $this->worker('user', self::OWNER, ['operation' => 'preview', 'reports' => [2]]));
-        $events = $this->worker('user', self::OWNER, ['operation' => 'events', 'reports' => [1]])['events'];
-        self::assertCount(14, $events);
-        self::assertSame(['status' => 'ok', 'actor' => self::OWNER, 'outcome' => 'denied'], $this->worker('user', self::OWNER, ['operation' => 'events', 'reports' => [2]]));
-    }
-
-    public function testChoicesAndChecksFollowTheActorsPermissions(): void
-    {
-        $choices = $this->worker('user', self::OWNER, ['operation' => 'choices', 'filters' => ['tree_id' => 6, 'host_id' => 11, 'graph_template_id' => -1, 'local_graph_id' => 0]]);
-        self::assertArrayHasKey(5, $choices['trees']);
-        self::assertArrayNotHasKey(6, $choices['trees']);
-        // A tree the actor may not see lists no branches, and a denied device shows only its id.
-        self::assertSame([], $choices['branches']);
-        self::assertSame(['host_id' => '#11', 'graph_template_id' => 'Any', 'local_graph_id' => 'None'], $choices['labels']);
-        self::assertSame('visible host', $this->worker('user', self::OWNER, ['operation' => 'choices', 'filters' => ['tree_id' => 5, 'host_id' => 10]])['labels']['host_id']);
-
-        $check = fn(array $ids): array => $this->worker('user', self::OWNER, ['operation' => 'check', 'filters' => $ids])['rejected'];
-        self::assertSame([], $check(['tree_id' => 5, 'branch_id' => 7, 'host_id' => 10, 'site_id' => -1, 'graph_template_id' => -1, 'local_graph_id' => 0]));
-        self::assertSame(['tree_id', 'host_id'], $check(['tree_id' => 6, 'host_id' => 11]));
-        self::assertSame(['branch_id'], $check(['tree_id' => 5, 'branch_id' => 8]));
-        self::assertSame(['host_id', 'local_graph_id'], $check(['host_id' => 999, 'local_graph_id' => 999]));
-
-        // The Items tab hides the same stored ids: a closed tree and its branch, a denied
-        // device, a denied graph template and a graph outside the default-deny graph policy.
-        $this->database->exec("INSERT INTO graph_templates (id, hash, name) VALUES (20, 'a0000000000000000000000000000020', 'Closed template'), (21, 'a0000000000000000000000000000021', 'Open template')");
-        // Graph method 2 allows a graph that is allowed itself, or whose device and template both are:
-        // graph 30 uses the denied template. Legacy also shows a template or device that has a visible
-        // graph, so graph 31 uses the open template.
-        $this->database->exec('INSERT INTO graph_local (id, graph_template_id, host_id) VALUES (30, 20, 10), (31, 21, 10)');
-        $this->database->exec("INSERT INTO graph_templates_graph (local_graph_id, graph_template_id, title, title_cache) VALUES (30, 20, 'Closed graph', 'Closed graph'), (31, 21, 'Open graph', 'Open graph')");
-        // Templates are default-allow with 20 as the exception; graphs are default-deny with 31 as the exception.
-        $this->database->exec('INSERT INTO user_auth_perms (user_id, item_id, type) VALUES (42, 20, 4), (42, 31, 1)');
-        $item = $this->database->prepare("INSERT INTO reports_items (report_id, item_type, tree_id, branch_id, tree_cascade, graph_name_regexp, site_id, host_template_id, host_id, graph_template_id, local_graph_id, timespan, align, item_text, font_size, sequence)
-            VALUES (1, ?, ?, ?, '', '', -1, -1, ?, ?, ?, 7, 1, '', 10, 2)");
-        $ids = [];
-        foreach ([[3, 6, 8, -1, -1, 0], [3, 5, 7, -1, -1, 0], [5, 0, 0, 11, -1, 0], [5, 0, 0, 10, -1, 0],
-            [5, 0, 0, 10, 20, 0], [5, 0, 0, 10, 21, 0], [1, 0, 0, -1, -1, 30], [1, 0, 0, -1, -1, 31]] as $row) {
-            self::assertTrue($item->execute($row));
-            $ids[] = (int) $this->database->lastInsertId();
-        }
-        $hidden = $this->worker('user', self::OWNER, ['operation' => 'hidden', 'reports' => [1]])['items'];
-        self::assertSame(['tree_id', 'branch_id'], $hidden[$ids[0]]);
-        self::assertSame([], $hidden[$ids[1]]);
-        self::assertSame(['host_id'], $hidden[$ids[2]]);
-        self::assertSame([], $hidden[$ids[3]]);
-        self::assertSame(['graph_template_id'], $hidden[$ids[4]]);
-        self::assertSame([], $hidden[$ids[5]]);
-        self::assertSame(['local_graph_id'], $hidden[$ids[6]]);
-        self::assertSame([], $hidden[$ids[7]]);
-        self::assertCount(9, $hidden);
-        self::assertSame(['status' => 'ok', 'actor' => self::OWNER, 'outcome' => 'denied'], $this->worker('user', self::OWNER, ['operation' => 'hidden', 'reports' => [2]]));
-
-        // Sites and the templates of enabled devices are the item form's lists; graph templates follow the actor's permissions.
-        $this->database->exec("INSERT INTO sites (id, name) VALUES (3, 'Main site')");
-        $this->database->exec("INSERT INTO host_template (id, hash, name) VALUES (4, 'b0000000000000000000000000000004', 'Linux'), (5, 'b0000000000000000000000000000005', 'Retired')");
-        $this->database->exec('UPDATE host SET host_template_id = 4 WHERE id = 10');
-        $this->database->exec("INSERT INTO host (id, description, hostname, host_template_id, deleted, disabled) VALUES (12, 'disabled host', '192.0.2.12', 5, '', 'on')");
-        $listed = $this->worker('user', self::OWNER, ['operation' => 'choices', 'filters' => ['tree_id' => 5]]);
-        self::assertSame([[3 => 'Main site'], [4 => 'Linux']], [$listed['sites'], $listed['device_templates']]);
-        self::assertSame([], $check(['site_id' => 3, 'host_template_id' => 4, 'graph_template_id' => 21]));
-        self::assertSame(['site_id', 'host_template_id', 'graph_template_id'], $check(['site_id' => 9, 'host_template_id' => 5, 'graph_template_id' => 20]));
-    }
-
-    public function testOptionsListOnlyWhatTheActorMaySee(): void
-    {
-        $this->database->exec("INSERT INTO graph_templates (id, hash, name) VALUES (20, 'a0000000000000000000000000000020', 'Closed template'), (21, 'a0000000000000000000000000000021', 'Open template')");
-        $this->database->exec('INSERT INTO graph_local (id, graph_template_id, host_id) VALUES (30, 20, 10), (31, 21, 10), (32, 21, 11)');
-        $this->database->exec("INSERT INTO graph_templates_graph (local_graph_id, graph_template_id, title, title_cache) VALUES (30, 20, 'Closed graph', 'Closed graph'), (31, 21, 'Open <graph>', 'Open <graph>'), (32, 21, 'Secret graph', 'Secret graph')");
-        // Template 20 is denied; graphs are default-deny with 31 as the exception.
-        $this->database->exec('INSERT INTO user_auth_perms (user_id, item_id, type) VALUES (42, 20, 4), (42, 31, 1)');
-        $this->database->exec("UPDATE host SET site_id = 3 WHERE id = 10");
-        $options = fn(string $kind, string $term = '', array $filters = []): array => $this->worker('user', self::OWNER, ['operation' => 'options', 'kind' => $kind, 'term' => $term, 'filters' => $filters])['options'];
-        $any = [['id' => -1, 'label' => 'Any'], ['id' => 0, 'label' => 'None']];
-        self::assertSame([...$any, ['id' => 10, 'label' => 'visible host']], $options('hosts'));
-        self::assertSame([['id' => 10, 'label' => 'visible host']], $options('hosts', 'visible'));
-        // Only positive filters narrow the list.
-        self::assertSame($any, $options('hosts', '', ['site_id' => 4, 'host_template_id' => -1]));
-        self::assertSame([...$any, ['id' => 10, 'label' => 'visible host']], $options('hosts', '', ['site_id' => 3]));
-        // The helpers HTML-escape labels for jQuery UI; the page gets the plain text.
-        self::assertSame([['id' => 31, 'label' => 'Open <graph>']], $options('graphs'));
-        self::assertSame([['id' => 31, 'label' => 'Open <graph>']], $options('graphs', '', ['host_id' => 10, 'graph_template_id' => 21]));
-        self::assertSame([], $options('graphs', '', ['host_id' => 10, 'graph_template_id' => 20]));
-        self::assertSame([...$any, ['id' => 21, 'label' => 'Open template']], $options('graph-templates'));
-        self::assertSame($any, $options('graph-templates', '', ['host_id' => 11]));
-        self::assertSame([['id' => 7, 'label' => 'Branch: Open branch']], $options('branches', '', ['tree_id' => 5]));
-        self::assertSame([], $options('branches', '', ['tree_id' => 6]));
-        // Without a tree, every allowed tree's branches, as legacy listed them. Under
-        // per-device permissions get_allowed_branches('') builds invalid SQL.
-        self::assertSame([['id' => 7, 'label' => 'Branch: Open branch']], $options('branches'));
-    }
-
-    public function testACommandOutsideTheRuntimeContractIsRefusedAfterAuthorization(): void
-    {
-        // The same actor and session pass the handoff on both pages, so a refusal below is the runtime's.
-        $this->database->exec('INSERT INTO user_auth_realm (user_id, realm_id) VALUES (42, 21)');
-        foreach (['user', 'admin'] as $scope) {
-            self::assertCount(14, $this->worker($scope, self::OWNER, ['operation' => 'events', 'reports' => [1]])['events'], $scope);
-        }
-        foreach ([['operation' => 'send', 'reports' => [0]], ['operation' => 'preview', 'reports' => [1, 3]], ['operation' => 'options', 'kind' => 'trees'],
-            ['operation' => 'options', 'kind' => 'hosts', 'filters' => ['branch_id' => 7]], ['operation' => 'choices', 'filters' => ['site_id' => 1]]] as $command) {
-            foreach (['user', 'admin'] as $scope) {
-                [$status, $output] = $this->run_($scope, self::OWNER, $command);
-                self::assertSame([1, '{"status":"failed"}'], [$status, $output], $scope . ' ' . json_encode($command));
-            }
-        }
-        self::assertSame([], glob($this->directory . '/mail/*.eml'));
-        self::assertSame('0', (string) $this->database->query('SELECT lastsent FROM reports WHERE id = 1')->fetchColumn());
-    }
-
-    /**
-     * A native page stores the permission key it saw. Once an administrator
-     * changes the account, auth.php prints a reload marker and exits unless the
-     * caller refreshes the cached grants in place; a worker cannot reload.
-     */
-    public function testWorkersRefreshPermissionsAnAdministratorChanged(): void
-    {
-        $this->database->exec('UPDATE user_auth SET reset_perms = 2 WHERE id = 42');
-        $stale = ['sess_user_perms_key' => 1, 'sess_user_realms' => [22 => 22, 21 => 21]];
-        $events = $this->worker('user', self::OWNER, ['operation' => 'events', 'reports' => [1]], $stale);
-        self::assertCount(14, $events['events']);
-        // The refreshed grants decide: the stale cached realm 21 does not admit the admin page.
-        [$status, $output] = $this->run_('admin', self::OWNER, ['operation' => 'events', 'reports' => [1]], $stale);
-        self::assertSame([1, '{"status":"failed"}'], [$status, $output]);
-        $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 22');
-        [$status, $output] = $this->run_('user', self::OWNER, ['operation' => 'events', 'reports' => [1]], $stale);
-        self::assertSame([1, '{"status":"failed"}'], [$status, $output]);
-    }
-
-    public function testTheHandoffRefusesAnActorWithoutTheRealmOrSession(): void
-    {
-        $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 22');
-        [$status, $output] = $this->run_('user', self::OWNER, ['operation' => 'send', 'reports' => [1]]);
-        self::assertSame([1, '{"status":"failed"}'], [$status, $output]);
-        [$status, $output] = $this->run_('admin', self::OWNER, ['operation' => 'send', 'reports' => [1]]);
-        self::assertSame([1, '{"status":"failed"}'], [$status, $output]);
-        self::assertSame([], glob($this->directory . '/mail/*.eml'));
-    }
-
     /**
      * @param array<string, mixed> $command
      * @param array<string, mixed> $session values a native page left in the session
      * @return array<string, mixed>
      */
-    private function worker(string $scope, int $actor, array $command, array $session = []): array
+    protected function worker(string $scope, int $actor, array $command, array $session = []): array
     {
         [$status, $output, $error] = $this->run_($scope, $actor, $command, $session);
         self::assertSame(0, $status, $error . $output);
@@ -322,7 +152,7 @@ final class ReportWorkerNativeTest extends TestCase
      * @param array<string, mixed> $values values a native page left in the session
      * @return array{int, string, string}
      */
-    private function run_(string $scope, int $actor, array $command, array $values = []): array
+    protected function run_(string $scope, int $actor, array $command, array $values = []): array
     {
         $environment = ['KADUPUL_BROWSER_DENIAL_WORKER_DSN' => $this->dsn, 'KADUPUL_REPORT_TEST_SCHEMA' => $this->schema, 'KADUPUL_REPORT_MAIL_SPOOL' => $this->directory . '/mail'];
         $seed = new Process(
@@ -373,7 +203,7 @@ final class ReportWorkerNativeTest extends TestCase
         return [(int) $child->getExitCode(), $child->getOutput(), $child->getErrorOutput()];
     }
 
-    private function importCoverage(string $worker, string $scenario): void
+    protected function importCoverage(string $worker, string $scenario): void
     {
         require_once dirname(__DIR__) . '/Helpers/NativeChildCoverageEvidence.php';
         require_once __DIR__ . '/ReportWorkerCoverageRegistration.php';
@@ -401,3 +231,174 @@ final class ReportWorkerNativeTest extends TestCase
         self::assertTrue(unlink($reports[0]));
     }
 }
+
+pest()->extend(ReportWorkerNativeFixture::class);
+
+test('send now mails only the actors own report and reports each outcome', function (): void {
+    $answer = $this->worker('user', self::OWNER, ['operation' => 'send', 'reports' => [1, 2, 3]]);
+    expect($answer['results'])->toBe([
+        ['report' => 1, 'sent' => true, 'message' => "Report 'Mine <b>' Sent Successfully"],
+        ['report' => 2, 'sent' => false, 'message' => 'denied'],
+        ['report' => 3, 'sent' => false, 'message' => "Unable to send Report 'No recipients'.  Please set destination Email addresses"],
+    ]);
+    $mail = glob($this->directory . '/mail/*.eml');
+    expect($mail)->toBeArray();
+    expect($mail)->toHaveCount(1);
+    $message = (string) file_get_contents($mail[0]);
+    expect($message)->toContain('team@example.test');
+    self::assertStringNotContainsString('other@example.test', $message);
+    expect(preg_match('~Content-Type: text/html; charset=UTF-8\nContent-Transfer-Encoding: base64\n\n([A-Za-z0-9+/=\n]+)~', $message, $html))->toBe(1);
+    expect(base64_decode($html[1]))->toContain('Weekly &lt;note&gt;');
+    self::assertNotSame('0', $this->database->query('SELECT lastsent FROM reports WHERE id = 1')->fetchColumn());
+
+    // An administrator may send only reports it owns, as reports_send() did.
+    $this->database->exec('INSERT INTO user_auth_realm (user_id, realm_id) VALUES (42, 21)');
+    $admin = $this->worker('admin', self::OWNER, ['operation' => 'send', 'reports' => [2]]);
+    expect($admin['results'])->toBe([['report' => 2, 'sent' => false, 'message' => 'not-owner']]);
+    expect((array) glob($this->directory . '/mail/*.eml'))->toHaveCount(1);
+});
+
+test('a refused message is reported as not sent', function (): void {
+    expect(touch($this->directory . '/mail/refuse'))->toBeTrue();
+    $answer = $this->worker('user', self::OWNER, ['operation' => 'send', 'reports' => [1]]);
+    expect($answer['results'][0]['sent'])->toBeFalse();
+    self::assertStringStartsWith("Problems sending Report 'Mine <b>'", $answer['results'][0]['message']);
+    expect(glob($this->directory . '/mail/*.eml'))->toBe([]);
+    expect((string) $this->database->query('SELECT lastsent FROM reports WHERE id = 1')->fetchColumn())->toBe('0');
+});
+
+test('preview and events are limited to manageable reports', function (): void {
+    $preview = $this->worker('user', self::OWNER, ['operation' => 'preview', 'reports' => [1]]);
+    expect($preview['html'])->toContain('Weekly &lt;note&gt;');
+    expect($this->worker('user', self::OWNER, ['operation' => 'preview', 'reports' => [2]]))->toBe(['status' => 'ok', 'actor' => self::OWNER, 'outcome' => 'denied']);
+    $events = $this->worker('user', self::OWNER, ['operation' => 'events', 'reports' => [1]])['events'];
+    expect($events)->toHaveCount(14);
+    expect($this->worker('user', self::OWNER, ['operation' => 'events', 'reports' => [2]]))->toBe(['status' => 'ok', 'actor' => self::OWNER, 'outcome' => 'denied']);
+});
+
+test('choices and checks follow the actors permissions', function (): void {
+    $choices = $this->worker('user', self::OWNER, ['operation' => 'choices', 'filters' => ['tree_id' => 6, 'host_id' => 11, 'graph_template_id' => -1, 'local_graph_id' => 0]]);
+    self::assertArrayHasKey(5, $choices['trees']);
+    self::assertArrayNotHasKey(6, $choices['trees']);
+    // A tree the actor may not see lists no branches, and a denied device shows only its id.
+    expect($choices['branches'])->toBe([]);
+    expect($choices['labels'])->toBe(['host_id' => '#11', 'graph_template_id' => 'Any', 'local_graph_id' => 'None']);
+    expect($this->worker('user', self::OWNER, ['operation' => 'choices', 'filters' => ['tree_id' => 5, 'host_id' => 10]])['labels']['host_id'])->toBe('visible host');
+
+    $check = fn(array $ids): array => $this->worker('user', self::OWNER, ['operation' => 'check', 'filters' => $ids])['rejected'];
+    expect($check(['tree_id' => 5, 'branch_id' => 7, 'host_id' => 10, 'site_id' => -1, 'graph_template_id' => -1, 'local_graph_id' => 0]))->toBe([]);
+    expect($check(['tree_id' => 6, 'host_id' => 11]))->toBe(['tree_id', 'host_id']);
+    expect($check(['tree_id' => 5, 'branch_id' => 8]))->toBe(['branch_id']);
+    expect($check(['host_id' => 999, 'local_graph_id' => 999]))->toBe(['host_id', 'local_graph_id']);
+
+    // The Items tab hides the same stored ids: a closed tree and its branch, a denied
+    // device, a denied graph template and a graph outside the default-deny graph policy.
+    $this->database->exec("INSERT INTO graph_templates (id, hash, name) VALUES (20, 'a0000000000000000000000000000020', 'Closed template'), (21, 'a0000000000000000000000000000021', 'Open template')");
+    // Graph method 2 allows a graph that is allowed itself, or whose device and template both are:
+    // graph 30 uses the denied template. Legacy also shows a template or device that has a visible
+    // graph, so graph 31 uses the open template.
+    $this->database->exec('INSERT INTO graph_local (id, graph_template_id, host_id) VALUES (30, 20, 10), (31, 21, 10)');
+    $this->database->exec("INSERT INTO graph_templates_graph (local_graph_id, graph_template_id, title, title_cache) VALUES (30, 20, 'Closed graph', 'Closed graph'), (31, 21, 'Open graph', 'Open graph')");
+    // Templates are default-allow with 20 as the exception; graphs are default-deny with 31 as the exception.
+    $this->database->exec('INSERT INTO user_auth_perms (user_id, item_id, type) VALUES (42, 20, 4), (42, 31, 1)');
+    $item = $this->database->prepare("INSERT INTO reports_items (report_id, item_type, tree_id, branch_id, tree_cascade, graph_name_regexp, site_id, host_template_id, host_id, graph_template_id, local_graph_id, timespan, align, item_text, font_size, sequence)
+        VALUES (1, ?, ?, ?, '', '', -1, -1, ?, ?, ?, 7, 1, '', 10, 2)");
+    $ids = [];
+    foreach ([[3, 6, 8, -1, -1, 0], [3, 5, 7, -1, -1, 0], [5, 0, 0, 11, -1, 0], [5, 0, 0, 10, -1, 0],
+        [5, 0, 0, 10, 20, 0], [5, 0, 0, 10, 21, 0], [1, 0, 0, -1, -1, 30], [1, 0, 0, -1, -1, 31]] as $row) {
+        expect($item->execute($row))->toBeTrue();
+        $ids[] = (int) $this->database->lastInsertId();
+    }
+    $hidden = $this->worker('user', self::OWNER, ['operation' => 'hidden', 'reports' => [1]])['items'];
+    expect($hidden[$ids[0]])->toBe(['tree_id', 'branch_id']);
+    expect($hidden[$ids[1]])->toBe([]);
+    expect($hidden[$ids[2]])->toBe(['host_id']);
+    expect($hidden[$ids[3]])->toBe([]);
+    expect($hidden[$ids[4]])->toBe(['graph_template_id']);
+    expect($hidden[$ids[5]])->toBe([]);
+    expect($hidden[$ids[6]])->toBe(['local_graph_id']);
+    expect($hidden[$ids[7]])->toBe([]);
+    expect($hidden)->toHaveCount(9);
+    expect($this->worker('user', self::OWNER, ['operation' => 'hidden', 'reports' => [2]]))->toBe(['status' => 'ok', 'actor' => self::OWNER, 'outcome' => 'denied']);
+
+    // Sites and the templates of enabled devices are the item form's lists; graph templates follow the actor's permissions.
+    $this->database->exec("INSERT INTO sites (id, name) VALUES (3, 'Main site')");
+    $this->database->exec("INSERT INTO host_template (id, hash, name) VALUES (4, 'b0000000000000000000000000000004', 'Linux'), (5, 'b0000000000000000000000000000005', 'Retired')");
+    $this->database->exec('UPDATE host SET host_template_id = 4 WHERE id = 10');
+    $this->database->exec("INSERT INTO host (id, description, hostname, host_template_id, deleted, disabled) VALUES (12, 'disabled host', '192.0.2.12', 5, '', 'on')");
+    $listed = $this->worker('user', self::OWNER, ['operation' => 'choices', 'filters' => ['tree_id' => 5]]);
+    expect([$listed['sites'], $listed['device_templates']])->toBe([[3 => 'Main site'], [4 => 'Linux']]);
+    expect($check(['site_id' => 3, 'host_template_id' => 4, 'graph_template_id' => 21]))->toBe([]);
+    expect($check(['site_id' => 9, 'host_template_id' => 5, 'graph_template_id' => 20]))->toBe(['site_id', 'host_template_id', 'graph_template_id']);
+});
+
+test('options list only what the actor may see', function (): void {
+    $this->database->exec("INSERT INTO graph_templates (id, hash, name) VALUES (20, 'a0000000000000000000000000000020', 'Closed template'), (21, 'a0000000000000000000000000000021', 'Open template')");
+    $this->database->exec('INSERT INTO graph_local (id, graph_template_id, host_id) VALUES (30, 20, 10), (31, 21, 10), (32, 21, 11)');
+    $this->database->exec("INSERT INTO graph_templates_graph (local_graph_id, graph_template_id, title, title_cache) VALUES (30, 20, 'Closed graph', 'Closed graph'), (31, 21, 'Open <graph>', 'Open <graph>'), (32, 21, 'Secret graph', 'Secret graph')");
+    // Template 20 is denied; graphs are default-deny with 31 as the exception.
+    $this->database->exec('INSERT INTO user_auth_perms (user_id, item_id, type) VALUES (42, 20, 4), (42, 31, 1)');
+    $this->database->exec("UPDATE host SET site_id = 3 WHERE id = 10");
+    $options = fn(string $kind, string $term = '', array $filters = []): array => $this->worker('user', self::OWNER, ['operation' => 'options', 'kind' => $kind, 'term' => $term, 'filters' => $filters])['options'];
+    $any = [['id' => -1, 'label' => 'Any'], ['id' => 0, 'label' => 'None']];
+    expect($options('hosts'))->toBe([...$any, ['id' => 10, 'label' => 'visible host']]);
+    expect($options('hosts', 'visible'))->toBe([['id' => 10, 'label' => 'visible host']]);
+    // Only positive filters narrow the list.
+    expect($options('hosts', '', ['site_id' => 4, 'host_template_id' => -1]))->toBe($any);
+    expect($options('hosts', '', ['site_id' => 3]))->toBe([...$any, ['id' => 10, 'label' => 'visible host']]);
+    // The helpers HTML-escape labels for jQuery UI; the page gets the plain text.
+    expect($options('graphs'))->toBe([['id' => 31, 'label' => 'Open <graph>']]);
+    expect($options('graphs', '', ['host_id' => 10, 'graph_template_id' => 21]))->toBe([['id' => 31, 'label' => 'Open <graph>']]);
+    expect($options('graphs', '', ['host_id' => 10, 'graph_template_id' => 20]))->toBe([]);
+    expect($options('graph-templates'))->toBe([...$any, ['id' => 21, 'label' => 'Open template']]);
+    expect($options('graph-templates', '', ['host_id' => 11]))->toBe($any);
+    expect($options('branches', '', ['tree_id' => 5]))->toBe([['id' => 7, 'label' => 'Branch: Open branch']]);
+    expect($options('branches', '', ['tree_id' => 6]))->toBe([]);
+    // Without a tree, every allowed tree's branches, as legacy listed them. Under
+    // per-device permissions get_allowed_branches('') builds invalid SQL.
+    expect($options('branches'))->toBe([['id' => 7, 'label' => 'Branch: Open branch']]);
+});
+
+test('a command outside the runtime contract is refused after authorization', function (): void {
+    // The same actor and session pass the handoff on both pages, so a refusal below is the runtime's.
+    $this->database->exec('INSERT INTO user_auth_realm (user_id, realm_id) VALUES (42, 21)');
+    foreach (['user', 'admin'] as $scope) {
+        expect($this->worker($scope, self::OWNER, ['operation' => 'events', 'reports' => [1]])['events'])->toHaveCount(14, $scope);
+    }
+    foreach ([['operation' => 'send', 'reports' => [0]], ['operation' => 'preview', 'reports' => [1, 3]], ['operation' => 'options', 'kind' => 'trees'],
+        ['operation' => 'options', 'kind' => 'hosts', 'filters' => ['branch_id' => 7]], ['operation' => 'choices', 'filters' => ['site_id' => 1]]] as $command) {
+        foreach (['user', 'admin'] as $scope) {
+            [$status, $output] = $this->run_($scope, self::OWNER, $command);
+            expect([$status, $output])->toBe([1, '{"status":"failed"}'], $scope . ' ' . json_encode($command));
+        }
+    }
+    expect(glob($this->directory . '/mail/*.eml'))->toBe([]);
+    expect((string) $this->database->query('SELECT lastsent FROM reports WHERE id = 1')->fetchColumn())->toBe('0');
+});
+
+/**
+ * A native page stores the permission key it saw. Once an administrator
+ * changes the account, auth.php prints a reload marker and exits unless the
+ * caller refreshes the cached grants in place; a worker cannot reload.
+ */
+test('workers refresh permissions an administrator changed', function (): void {
+    $this->database->exec('UPDATE user_auth SET reset_perms = 2 WHERE id = 42');
+    $stale = ['sess_user_perms_key' => 1, 'sess_user_realms' => [22 => 22, 21 => 21]];
+    $events = $this->worker('user', self::OWNER, ['operation' => 'events', 'reports' => [1]], $stale);
+    expect($events['events'])->toHaveCount(14);
+    // The refreshed grants decide: the stale cached realm 21 does not admit the admin page.
+    [$status, $output] = $this->run_('admin', self::OWNER, ['operation' => 'events', 'reports' => [1]], $stale);
+    expect([$status, $output])->toBe([1, '{"status":"failed"}']);
+    $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 22');
+    [$status, $output] = $this->run_('user', self::OWNER, ['operation' => 'events', 'reports' => [1]], $stale);
+    expect([$status, $output])->toBe([1, '{"status":"failed"}']);
+});
+
+test('the handoff refuses an actor without the realm or session', function (): void {
+    $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 22');
+    [$status, $output] = $this->run_('user', self::OWNER, ['operation' => 'send', 'reports' => [1]]);
+    expect([$status, $output])->toBe([1, '{"status":"failed"}']);
+    [$status, $output] = $this->run_('admin', self::OWNER, ['operation' => 'send', 'reports' => [1]]);
+    expect([$status, $output])->toBe([1, '{"status":"failed"}']);
+    expect(glob($this->directory . '/mail/*.eml'))->toBe([]);
+});

@@ -7,16 +7,15 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests\AuditCoverage;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
 require_once dirname(__DIR__) . '/Helpers/PhpSource.php';
 
-final class AuditCoverageChecksTest extends TestCase
+abstract class AuditCoverageChecksFixture extends TestCase
 {
     /** @var list<string> */
-    private const CHECKS = [
+    protected const CHECKS = [
         'audit report with the audit schema missing: frozen original records its historical success exit on baseline failure',
         'audit report with the audit schema missing: native command fails without claiming a clean audit',
         'audit report with the audit schema missing: refused native audit preserves all schema and baseline state',
@@ -36,27 +35,28 @@ final class AuditCoverageChecksTest extends TestCase
         eval('namespace ' . __NAMESPACE__ . '; use \RuntimeException;' . test_php_function_source($source, 'required_audit_baseline_failure_checks'));
     }
 
-    public function testCompleteAuditBaselineFailureOutcomesAreAdmitted(): void
-    {
-        self::assertSame(self::CHECKS, required_audit_baseline_failure_checks());
-        require_symfony_integration_checks(['checks' => self::CHECKS], required_audit_baseline_failure_checks());
-        self::addToAssertionCount(1);
-    }
-
     public static function omittedChecks(): iterable
     {
         foreach (self::CHECKS as $index => $check) {
             yield $check => [$index];
         }
     }
-
-    #[DataProvider('omittedChecks')]
-    public function testEveryMissingAuditBaselineFailureOutcomeRefusesEvidence(int $index): void
-    {
-        $checks = self::CHECKS;
-        unset($checks[$index]);
-        $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('Incomplete Symfony integration checks');
-        require_symfony_integration_checks(['checks' => array_values($checks)], required_audit_baseline_failure_checks());
-    }
 }
+
+pest()->extend(AuditCoverageChecksFixture::class);
+
+dataset('omitted checks', AuditCoverageChecksFixture::omittedChecks(...));
+
+test('complete audit baseline failure outcomes are admitted', function (): void {
+    expect(required_audit_baseline_failure_checks())->toBe(self::CHECKS);
+    require_symfony_integration_checks(['checks' => self::CHECKS], required_audit_baseline_failure_checks());
+    self::addToAssertionCount(1);
+});
+
+test('every missing audit baseline failure outcome refuses evidence', function (int $index): void {
+    $checks = self::CHECKS;
+    unset($checks[$index]);
+    $this->expectException(RuntimeException::class);
+    $this->expectExceptionMessage('Incomplete Symfony integration checks');
+    require_symfony_integration_checks(['checks' => array_values($checks)], required_audit_baseline_failure_checks());
+})->with('omitted checks');

@@ -7,11 +7,9 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests\AutomationResults;
+namespace Kadupul\Tests\LegacyAutomationResult;
 
 use PDO;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
 require_once __DIR__ . '/../Helpers/PhpSource.php';
@@ -28,15 +26,6 @@ const TREE_ITEM_TYPE_GRAPH = 2;
 const AUTOMATION_RULE_TYPE_GRAPH_MATCH = 1;
 const AUTOMATION_RULE_TYPE_TREE_MATCH = 2;
 const AUTOMATION_TREE_ITEM_TYPE_STRING = 'string';
-
-final class RuleFixture
-{
-    public static PDO $db;
-    public static string $kind;
-    public static string $outcome;
-    /** @var list<array{template: int, query: int, index: string}> */
-    public static array $attempts = [];
-}
 function automation_function_with_pid($name)
 {
     return $name;
@@ -221,95 +210,93 @@ function create_graph_node($graph, $parent, $rule)
     return fixture_tree_node(0, $graph, $parent, $rule);
 }
 
-final class LegacyAutomationResultTest extends TestCase
+beforeEach(function (): void {
+    RuleFixture::$attempts = [];
+    $this->configuration = $GLOBALS['config'] ?? null;
+    $this->directory = sys_get_temp_dir() . '/automation-result-' . bin2hex(random_bytes(8));
+    mkdir($this->directory . '/lib', 0700, true);
+    foreach (['template.php', 'api_automation_tools.php', 'utility.php'] as $file) {
+        file_put_contents($this->directory . '/lib/' . $file, '<?php');
+    }
+    $GLOBALS['config'] = ['base_path' => $this->directory];
+    $GLOBALS['automation_tree_header_types'] = ['string' => 'fixture'];
+    RuleFixture::$db = new PDO('sqlite::memory:');
+    RuleFixture::$db->exec('CREATE TABLE graph_templates_item (local_graph_id INTEGER, task_item_id INTEGER); CREATE TABLE data_template_rrd (id INTEGER, local_data_id INTEGER)');
+    RuleFixture::$db->exec('CREATE TABLE data_local (id INTEGER, host_id INTEGER, snmp_query_id INTEGER, snmp_index TEXT)');
+    RuleFixture::$db->exec('CREATE TABLE graph_local (id INTEGER, host_id INTEGER, graph_template_id INTEGER, snmp_query_id INTEGER, snmp_query_graph_id INTEGER, snmp_index TEXT); CREATE TABLE graph_tree_items (id INTEGER, graph_tree_id INTEGER, parent INTEGER, host_id INTEGER, local_graph_id INTEGER)');
+});
+
+afterEach(function (): void {
+    foreach (['template.php', 'api_automation_tools.php', 'utility.php'] as $file) {
+        unlink($this->directory . '/lib/' . $file);
+    }
+    rmdir($this->directory . '/lib');
+    rmdir($this->directory);
+    $GLOBALS['config'] = $this->configuration;
+    unset($GLOBALS['automation_tree_header_types']);
+});
+
+test('production automation reports only verified outcomes', function (string $kind, string $outcome, bool $expected): void {
+    RuleFixture::$kind = $kind;
+    RuleFixture::$outcome = $outcome;
+    expect(automation_update_device(7))->toBe($expected);
+    if (in_array($outcome, ['invalid-data', 'whitelist'], true)) {
+        expect(RuleFixture::$attempts)->toBe([])
+            ->and((int) RuleFixture::$db->query('SELECT COUNT(*) FROM graph_local')->fetchColumn())->toBe(0)
+            ->and((int) RuleFixture::$db->query('SELECT COUNT(*) FROM data_local')->fetchColumn())->toBe(0);
+    }
+})->with('outcomes');
+
+test('invalid first query index does not suppress the next index', function (): void {
+    RuleFixture::$kind = 'query';
+    RuleFixture::$outcome = 'invalid-first-index';
+    expect(automation_update_device(7))->toBeTrue()
+        ->and(RuleFixture::$attempts)->toBe([['template' => 5, 'query' => 4, 'index' => 'eth1']])
+        ->and(RuleFixture::$db->query('SELECT snmp_index FROM graph_local')->fetchAll(PDO::FETCH_COLUMN))->toBe(['eth1'])
+        ->and(RuleFixture::$db->query('SELECT snmp_index FROM data_local')->fetchAll(PDO::FETCH_COLUMN))->toBe(['eth1']);
+});
+
+test('skipped first template preserves later graphs queries and tree rules', function (string $outcome): void {
+    RuleFixture::$kind = 'mixed';
+    RuleFixture::$outcome = $outcome;
+    expect(automation_update_device(7))->toBeTrue()
+        ->and(RuleFixture::$attempts)->toBe([['template' => 6, 'query' => 0, 'index' => ''], ['template' => 7, 'query' => 4, 'index' => 'eth0']])
+        ->and(RuleFixture::$db->query('SELECT graph_template_id FROM graph_local ORDER BY id')->fetchAll(PDO::FETCH_COLUMN))->toBe([6, 7])
+        ->and((int) RuleFixture::$db->query('SELECT COUNT(*) FROM data_local')->fetchColumn())->toBe(2)
+        ->and((int) RuleFixture::$db->query('SELECT COUNT(*) FROM graph_tree_items WHERE host_id=7')->fetchColumn())->toBe(1);
+})->with('skipped templates');
+
+dataset('skipped templates', function (): iterable {
+    yield 'invalid data is skipped before creation' => ['invalid-first-template'];
+    yield 'whitelist refusal is skipped before creation' => ['whitelist-first-template'];
+});
+
+test('legacy tree hook failure still rejects an unpersisted graph result', function (): void {
+    RuleFixture::$kind = 'graph-tree';
+    RuleFixture::$outcome = 'unpersisted';
+    expect(automation_update_device(7))->toBeFalse();
+});
+
+dataset('outcomes', function (): iterable {
+    yield 'no applicable rules is complete' => ['none', 'valid', true];
+    yield 'ineligible graph template is a successful no-op' => ['graph', 'ineligible', true];
+    foreach (['graph', 'query'] as $kind) {
+        foreach (['false', 'empty', 'unpersisted', 'wrong-owner', 'invalid-data', 'whitelist', 'failed-data', 'zero-data', 'negative-data', 'malformed-data', 'missing-data', 'wrong-data-owner', 'unlinked-data', 'other-graph-data', 'valid'] as $outcome) {
+            yield "$kind $outcome" => [$kind, $outcome, in_array($outcome, ['valid', 'invalid-data', 'whitelist'], true)];
+        }
+    }
+    yield 'query wrong data query' => ['query', 'wrong-data-query', false];
+    yield 'query wrong data index' => ['query', 'wrong-data-index', false];
+    foreach (['false', 'unpersisted', 'header-failure', 'valid'] as $outcome) {
+        yield "tree $outcome" => ['tree', $outcome, $outcome === 'valid'];
+    }
+});
+
+final class RuleFixture
 {
-    private string $directory;
-    private mixed $configuration;
-    protected function setUp(): void
-    {
-        RuleFixture::$attempts = [];
-        $this->configuration = $GLOBALS['config'] ?? null;
-        $this->directory = sys_get_temp_dir() . '/automation-result-' . bin2hex(random_bytes(8));
-        mkdir($this->directory . '/lib', 0700, true);
-        foreach (['template.php', 'api_automation_tools.php', 'utility.php'] as $file) {
-            file_put_contents($this->directory . '/lib/' . $file, '<?php');
-        }
-        $GLOBALS['config'] = ['base_path' => $this->directory];
-        $GLOBALS['automation_tree_header_types'] = ['string' => 'fixture'];
-        RuleFixture::$db = new PDO('sqlite::memory:');
-        RuleFixture::$db->exec('CREATE TABLE graph_templates_item (local_graph_id INTEGER, task_item_id INTEGER); CREATE TABLE data_template_rrd (id INTEGER, local_data_id INTEGER)');
-        RuleFixture::$db->exec('CREATE TABLE data_local (id INTEGER, host_id INTEGER, snmp_query_id INTEGER, snmp_index TEXT)');
-        RuleFixture::$db->exec('CREATE TABLE graph_local (id INTEGER, host_id INTEGER, graph_template_id INTEGER, snmp_query_id INTEGER, snmp_query_graph_id INTEGER, snmp_index TEXT); CREATE TABLE graph_tree_items (id INTEGER, graph_tree_id INTEGER, parent INTEGER, host_id INTEGER, local_graph_id INTEGER)');
-    }
-    protected function tearDown(): void
-    {
-        foreach (['template.php', 'api_automation_tools.php', 'utility.php'] as $file) {
-            unlink($this->directory . '/lib/' . $file);
-        }
-        rmdir($this->directory . '/lib');
-        rmdir($this->directory);
-        $GLOBALS['config'] = $this->configuration;
-        unset($GLOBALS['automation_tree_header_types']);
-    }
-    #[DataProvider('outcomes')]
-    public function testProductionAutomationReportsOnlyVerifiedOutcomes(string $kind, string $outcome, bool $expected): void
-    {
-        RuleFixture::$kind = $kind;
-        RuleFixture::$outcome = $outcome;
-        self::assertSame($expected, automation_update_device(7));
-        if (in_array($outcome, ['invalid-data', 'whitelist'], true)) {
-            self::assertSame([], RuleFixture::$attempts);
-            self::assertSame(0, (int) RuleFixture::$db->query('SELECT COUNT(*) FROM graph_local')->fetchColumn());
-            self::assertSame(0, (int) RuleFixture::$db->query('SELECT COUNT(*) FROM data_local')->fetchColumn());
-        }
-    }
-
-    public function testInvalidFirstQueryIndexDoesNotSuppressTheNextIndex(): void
-    {
-        RuleFixture::$kind = 'query';
-        RuleFixture::$outcome = 'invalid-first-index';
-        self::assertTrue(automation_update_device(7));
-        self::assertSame([['template' => 5, 'query' => 4, 'index' => 'eth1']], RuleFixture::$attempts);
-        self::assertSame(['eth1'], RuleFixture::$db->query('SELECT snmp_index FROM graph_local')->fetchAll(PDO::FETCH_COLUMN));
-        self::assertSame(['eth1'], RuleFixture::$db->query('SELECT snmp_index FROM data_local')->fetchAll(PDO::FETCH_COLUMN));
-    }
-
-    #[DataProvider('skippedTemplates')]
-    public function testSkippedFirstTemplatePreservesLaterGraphsQueriesAndTreeRules(string $outcome): void
-    {
-        RuleFixture::$kind = 'mixed';
-        RuleFixture::$outcome = $outcome;
-        self::assertTrue(automation_update_device(7));
-        self::assertSame([['template' => 6, 'query' => 0, 'index' => ''], ['template' => 7, 'query' => 4, 'index' => 'eth0']], RuleFixture::$attempts);
-        self::assertSame([6, 7], RuleFixture::$db->query('SELECT graph_template_id FROM graph_local ORDER BY id')->fetchAll(PDO::FETCH_COLUMN));
-        self::assertSame(2, (int) RuleFixture::$db->query('SELECT COUNT(*) FROM data_local')->fetchColumn());
-        self::assertSame(1, (int) RuleFixture::$db->query('SELECT COUNT(*) FROM graph_tree_items WHERE host_id=7')->fetchColumn());
-    }
-
-    public static function skippedTemplates(): iterable
-    {
-        yield 'invalid data is skipped before creation' => ['invalid-first-template'];
-        yield 'whitelist refusal is skipped before creation' => ['whitelist-first-template'];
-    }
-    public function testLegacyTreeHookFailureStillRejectsAnUnpersistedGraphResult(): void
-    {
-        RuleFixture::$kind = 'graph-tree';
-        RuleFixture::$outcome = 'unpersisted';
-        self::assertFalse(automation_update_device(7));
-    }
-    public static function outcomes(): iterable
-    {
-        yield 'no applicable rules is complete' => ['none', 'valid', true];
-        yield 'ineligible graph template is a successful no-op' => ['graph', 'ineligible', true];
-        foreach (['graph', 'query'] as $kind) {
-            foreach (['false', 'empty', 'unpersisted', 'wrong-owner', 'invalid-data', 'whitelist', 'failed-data', 'zero-data', 'negative-data', 'malformed-data', 'missing-data', 'wrong-data-owner', 'unlinked-data', 'other-graph-data', 'valid'] as $outcome) {
-                yield "$kind $outcome" => [$kind, $outcome, in_array($outcome, ['valid', 'invalid-data', 'whitelist'], true)];
-            }
-        }
-        yield 'query wrong data query' => ['query', 'wrong-data-query', false];
-        yield 'query wrong data index' => ['query', 'wrong-data-index', false];
-        foreach (['false', 'unpersisted', 'header-failure', 'valid'] as $outcome) {
-            yield "tree $outcome" => ['tree', $outcome, $outcome === 'valid'];
-        }
-    }
+    public static PDO $db;
+    public static string $kind;
+    public static string $outcome;
+    /** @var list<array{template: int, query: int, index: string}> */
+    public static array $attempts = [];
 }

@@ -6,9 +6,6 @@ declare(strict_types=1);
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use Kadupul\IdentityAccess\Infrastructure\Legacy\SessionCookieSecurity;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__, 2) . '/src/IdentityAccess/Infrastructure/Legacy/SessionCookieSecurity.php';
@@ -20,9 +17,9 @@ require_once dirname(__DIR__, 2) . '/src/IdentityAccess/Infrastructure/Legacy/Se
  * Symfony authentication code take their flag from this one class; the
  * second test reads the Set-Cookie headers the two stacks really send.
  */
-final class SessionCookieSecurityTest extends TestCase
+abstract class SessionCookieSecurityFixture extends TestCase
 {
-    private string|false $previous;
+    protected string|false $previous;
 
     public static function setUpBeforeClass(): void
     {
@@ -43,7 +40,7 @@ final class SessionCookieSecurityTest extends TestCase
         $this->previous === false ? putenv(SessionCookieSecurity::VARIABLE) : putenv(SessionCookieSecurity::VARIABLE . '=' . $this->previous);
     }
 
-    private function setPolicy(?string $value): void
+    protected function setPolicy(?string $value): void
     {
         $value === null ? putenv(SessionCookieSecurity::VARIABLE) : putenv(SessionCookieSecurity::VARIABLE . '=' . $value);
     }
@@ -62,24 +59,8 @@ final class SessionCookieSecurityTest extends TestCase
         ];
     }
 
-    #[DataProvider('states')]
-    public function testFlagFollowsThePolicyAndTheRequest(?string $policy, bool $https, bool $expected): void
-    {
-        $this->setPolicy($policy);
-        self::assertSame($expected, SessionCookieSecurity::isSecure($https));
-        self::assertSame($expected, SessionCookieSecurity::forServer($https ? ['HTTPS' => 'on'] : []));
-    }
-
-    public function testServerVariablesAreReadTheWayTheLegacyCodeDid(): void
-    {
-        $this->setPolicy(null);
-        self::assertFalse(SessionCookieSecurity::forServer(['HTTPS' => 'off']));
-        self::assertFalse(SessionCookieSecurity::forServer(['HTTPS' => '']));
-        self::assertTrue(SessionCookieSecurity::forServer(['HTTPS' => '1']));
-    }
-
     /** @return array<string, string> the Set-Cookie header of each cookie, by name */
-    private function cookies(string $stack, ?string $policy, bool $https): array
+    protected function cookies(string $stack, ?string $policy, bool $https): array
     {
         $root = dirname(__DIR__, 2);
         $probe = stream_socket_server('tcp://127.0.0.1:0');
@@ -135,30 +116,46 @@ final class SessionCookieSecurityTest extends TestCase
 
         return $cases;
     }
+}
 
-    /** @param list<string> $names */
-    #[DataProvider('stacks')]
-    public function testEachStackSendsItsCookiesWithTheExpectedFlag(string $stack, array $names, ?string $policy, bool $https, bool $expected): void
-    {
-        $cookies = $this->cookies($stack, $policy, $https);
-        foreach ($names as $name) {
-            self::assertArrayHasKey($name, $cookies, implode(' | ', $cookies));
-            self::assertSame($expected, (bool) preg_match('/;\s*secure(;|$)/i', $cookies[$name]), $cookies[$name]);
-            self::assertStringContainsString('HttpOnly', $cookies[$name]);
-        }
+pest()->extend(SessionCookieSecurityFixture::class);
+
+dataset('states', SessionCookieSecurityFixture::states(...));
+
+dataset('stacks', SessionCookieSecurityFixture::stacks(...));
+
+test('flag follows the policy and the request', function (?string $policy, bool $https, bool $expected): void {
+    $this->setPolicy($policy);
+    expect(SessionCookieSecurity::isSecure($https))->toBe($expected);
+    expect(SessionCookieSecurity::forServer($https ? ['HTTPS' => 'on'] : []))->toBe($expected);
+})->with('states');
+
+test('server variables are read the way the legacy code did', function (): void {
+    $this->setPolicy(null);
+    expect(SessionCookieSecurity::forServer(['HTTPS' => 'off']))->toBeFalse();
+    expect(SessionCookieSecurity::forServer(['HTTPS' => '']))->toBeFalse();
+    expect(SessionCookieSecurity::forServer(['HTTPS' => '1']))->toBeTrue();
+});
+
+/** @param list<string> $names */
+test('each stack sends its cookies with the expected flag', function (string $stack, array $names, ?string $policy, bool $https, bool $expected): void {
+    $cookies = $this->cookies($stack, $policy, $https);
+    foreach ($names as $name) {
+        self::assertArrayHasKey($name, $cookies, implode(' | ', $cookies));
+        expect((bool) preg_match('/;\s*secure(;|$)/i', $cookies[$name]))->toBe($expected, $cookies[$name]);
+        expect($cookies[$name])->toContain('HttpOnly');
     }
+})->with('stacks');
 
-    /**
-     * The four legacy helpers in lib/functions.php, loaded as shipped in their
-     * own process so the stand-ins other tests declare for them cannot collide.
-     * The CLI does not record Set-Cookie headers, so the flag each helper sends
-     * is read through php -S above; this proves the helpers reach the shared
-     * policy class and still do their other work, without a warning.
-     */
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testLegacyHelpersRunAgainstTheSharedPolicy(): void
-    {
+/**
+ * The four legacy helpers in lib/functions.php, loaded as shipped in their
+ * own process so the stand-ins other tests declare for them cannot collide.
+ * The CLI does not record Set-Cookie headers, so the flag each helper sends
+ * is read through php -S above; this proves the helpers reach the shared
+ * policy class and still do their other work, without a warning.
+ */
+test('legacy helpers run against the shared policy', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         global $config;
 
         $config = ['url_path' => '/', 'cookie_options' => [], 'cacti_session_name' => 'Cacti'];
@@ -179,7 +176,7 @@ final class SessionCookieSecurityTest extends TestCase
 
                 cacti_cookie_set('Cacti', 'abc');
                 cacti_cookie_session_set(7, 0, 'secret');
-                self::assertSame(['cacti_remembers' => true], $_SESSION, 'remember-me is recorded in the session');
+                expect($_SESSION)->toBe(['cacti_remembers' => true], 'remember-me is recorded in the session');
 
                 cacti_cookie_session_logout();
                 cacti_cookie_logout();
@@ -188,7 +185,7 @@ final class SessionCookieSecurityTest extends TestCase
         } finally {
             restore_error_handler();
         }
-        self::assertSame([], $warnings);
-        self::assertFalse(headers_sent(), 'no output preceded the cookies');
-    }
-}
+        expect($warnings)->toBe([]);
+        expect(headers_sent())->toBeFalse('no output preceded the cookies');
+    });
+});

@@ -20,17 +20,23 @@ use Symfony\Component\Process\Process;
  * MariaDB and a real native session. Log files and content files live in a
  * task-owned installation copy.
  */
-final class LogLinkHelpWorkerNativeTest extends TestCase
+abstract class LogLinkHelpWorkerNativeFixture extends TestCase
 {
-    private const int ACTOR = 42;
+    protected const int ACTOR = 42;
 
-    private static ?bool $childPcovLoaded = null;
-    private static bool $coverageRejectionsVerified = false;
-    private ?\PDO $database = null;
-    private string $schema = '';
-    private string $directory = '';
-    private string $dsn = '';
-    private string $credential = '';
+    protected static ?bool $childPcovLoaded = null;
+
+    protected static bool $coverageRejectionsVerified = false;
+
+    protected ?\PDO $database = null;
+
+    protected string $schema = '';
+
+    protected string $directory = '';
+
+    protected string $dsn = '';
+
+    protected string $credential = '';
 
     protected function setUp(): void
     {
@@ -107,80 +113,7 @@ final class LogLinkHelpWorkerNativeTest extends TestCase
         }
     }
 
-    public function testTheLogViewerAppliesEachRealmAndTheExclusionToViewersOnly(): void
-    {
-        $this->grant(18);
-        $view = fn(bool $administrator, array $filters = []): array => $this->worker('log-view', ['page_path' => '/fixture/about.php', 'administrator' => $administrator, 'filters' => $filters, 'clear' => false]);
-        $administrator = $view(true, ['reverse' => '2']);
-        self::assertSame('admin', $administrator['scope']);
-        self::assertSame(['clogStats', 'clogError'], array_column($administrator['rows'], 0));
-        // The line is escaped before clog_regex_parser() links the device.
-        self::assertStringContainsString('&lt;b&gt;failed&lt;/b&gt;', $administrator['rows'][1][1]);
-        self::assertStringContainsString('host.php?action=edit&amp;id=7', $administrator['rows'][1][1]);
-        self::assertContains('cacti.log', $administrator['files']);
-        self::assertSame(['filename' => 'cacti.log', 'reverse' => 2], array_intersect_key($administrator['filters'], ['filename' => 1, 'reverse' => 1]));
-
-        // A name that is not a Kadupul log falls back to the configured log.
-        self::assertSame('cacti.log', $view(true, ['filename' => 'passwd'])['filters']['filename']);
-        // A valid search reaches tail_file() and returns as typed.
-        $searched = $view(true, ['rfilter' => 'Device\[7\]']);
-        self::assertSame([null, 'Device\[7\]'], [$searched['regex_error'], $searched['filters']['rfilter']]);
-        self::assertSame(['clogError'], array_column($searched['rows'], 0));
-        // An invalid one is reported and not applied.
-        $invalid = $view(true, ['rfilter' => '(unclosed']);
-        self::assertIsString($invalid['regex_error']);
-        self::assertCount(2, $invalid['rows']);
-
-        // Log Viewing alone: the exclusion applies, and the administrator view is refused.
-        $this->grant(19);
-        $viewer = $view(false);
-        self::assertSame('filtered', $viewer['scope']);
-        self::assertSame(['clogError'], array_column($viewer['rows'], 0));
-        self::assertSame([1, '{"status":"failed"}'], array_slice($this->run_('log-view', ['page_path' => '/fixture/about.php', 'administrator' => true, 'filters' => [], 'clear' => false]), 0, 2));
-
-        $this->grant();
-        self::assertSame([1, '{"status":"failed"}'], array_slice($this->run_('log-view', ['page_path' => '/fixture/about.php', 'administrator' => false, 'filters' => [], 'clear' => false]), 0, 2));
-    }
-
-    public function testOnlyLogAdministrationPurgesAndOnlyTheNamedLog(): void
-    {
-        $archive = $this->directory . '/log/cacti.log-20261201';
-        self::assertNotFalse(file_put_contents($archive, "archived\n"));
-        $purge = fn(string $filename): array => $this->run_('log-purge', ['page_path' => '/fixture/about.php', 'filename' => $filename]);
-
-        $this->grant(19);
-        self::assertSame([1, '{"status":"failed"}'], array_slice($purge('cacti.log-20261201'), 0, 2));
-        self::assertFileExists($archive);
-
-        $this->grant(18);
-        // The handoff refuses a path before the runtime runs.
-        self::assertSame([1, '{"status":"failed"}'], array_slice($purge('../log/cacti.log-20261201'), 0, 2));
-        self::assertSame('clog_invalid', $this->worker('log-purge', ['page_path' => '/fixture/about.php', 'filename' => 'passwd'])['outcome']);
-        self::assertSame('clog_missing', $this->worker('log-purge', ['page_path' => '/fixture/about.php', 'filename' => 'cacti.log-20250101'])['outcome']);
-        self::assertFileExists($archive);
-        self::assertSame('clog_remove', $this->worker('log-purge', ['page_path' => '/fixture/about.php', 'filename' => 'cacti.log-20261201'])['outcome']);
-        self::assertFileDoesNotExist($archive);
-        self::assertSame('clog_purged', $this->worker('log-purge', ['page_path' => '/fixture/about.php', 'filename' => 'cacti.log'])['outcome']);
-        $log = (string) file_get_contents($this->directory . '/log/cacti.log');
-        self::assertStringNotContainsString('secret-host', $log);
-        self::assertStringContainsString('Log Cleared from Web Management Interface', $log);
-    }
-
-    public function testAHelpErrorIsLoggedOnceInTheSessionsWindow(): void
-    {
-        self::assertTrue(touch($this->directory . '/host.php'));
-        // Both mail claims are already held, so no administrator mail is sent here.
-        $this->database->exec("INSERT INTO settings (name, value) VALUES ('debounce_page_error_user_42', UNIX_TIMESTAMP()), ('debounce_page_error_host.php', UNIX_TIMESTAMP())");
-        $session = $this->session();
-        $report = ['page_path' => '/fixture/help.php', 'report_page' => 'host.php?x=<b>', 'report_status' => 500];
-        self::assertTrue($this->worker('help-error', $report, $session)['reported']);
-        self::assertFalse($this->worker('help-error', $report, $session)['reported']);
-        $log = (string) file_get_contents($this->directory . '/log/cacti.log');
-        self::assertSame(1, substr_count($log, 'WARNING: Kadupul Page:host.php?x=<b> for User:operator Generated a Fatal Error:500'));
-        self::assertSame([1, '{"status":"failed"}'], array_slice($this->run_('help-error', ['report_status' => '500'] + $report), 0, 2));
-    }
-
-    private function grant(int ...$realms): void
+    protected function grant(int ...$realms): void
     {
         $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = 42');
         $insert = $this->database->prepare('INSERT INTO user_auth_realm (user_id, realm_id) VALUES (42, ?)');
@@ -189,7 +122,7 @@ final class LogLinkHelpWorkerNativeTest extends TestCase
         }
     }
 
-    private function session(): string
+    protected function session(): string
     {
         $seed = new Process(
             [PHP_BINARY, dirname(__DIR__) . '/Fixtures/browser-realm-denial-session.php'],
@@ -206,7 +139,7 @@ final class LogLinkHelpWorkerNativeTest extends TestCase
      * @param array<string, mixed> $command
      * @return array<string, mixed>
      */
-    private function worker(string $worker, array $command, ?string $session = null): array
+    protected function worker(string $worker, array $command, ?string $session = null): array
     {
         [$status, $output, $error] = $this->run_($worker, $command, $session);
         self::assertSame(0, $status, $error . $output);
@@ -222,7 +155,7 @@ final class LogLinkHelpWorkerNativeTest extends TestCase
      * @param array<string, mixed> $command
      * @return array{int, string, string}
      */
-    private function run_(string $worker, array $command, ?string $session = null): array
+    protected function run_(string $worker, array $command, ?string $session = null): array
     {
         $session ??= $this->session();
         $environment = ['KADUPUL_LOG_LINK_HELP_TEST_SCHEMA' => $this->schema];
@@ -258,7 +191,7 @@ final class LogLinkHelpWorkerNativeTest extends TestCase
         return [(int) $child->getExitCode(), $child->getOutput(), $child->getErrorOutput()];
     }
 
-    private function importCoverage(string $worker, string $scenario): void
+    protected function importCoverage(string $worker, string $scenario): void
     {
         require_once dirname(__DIR__) . '/Helpers/NativeChildCoverageEvidence.php';
         require_once __DIR__ . '/LogLinkHelpWorkerCoverageRegistration.php';
@@ -286,3 +219,75 @@ final class LogLinkHelpWorkerNativeTest extends TestCase
         self::assertTrue(unlink($reports[0]));
     }
 }
+
+pest()->extend(LogLinkHelpWorkerNativeFixture::class);
+
+test('the log viewer applies each realm and the exclusion to viewers only', function (): void {
+    $this->grant(18);
+    $view = fn(bool $administrator, array $filters = []): array => $this->worker('log-view', ['page_path' => '/fixture/about.php', 'administrator' => $administrator, 'filters' => $filters, 'clear' => false]);
+    $administrator = $view(true, ['reverse' => '2']);
+    expect($administrator['scope'])->toBe('admin');
+    expect(array_column($administrator['rows'], 0))->toBe(['clogStats', 'clogError']);
+    // The line is escaped before clog_regex_parser() links the device.
+    expect($administrator['rows'][1][1])->toContain('&lt;b&gt;failed&lt;/b&gt;');
+    expect($administrator['rows'][1][1])->toContain('host.php?action=edit&amp;id=7');
+    self::assertContains('cacti.log', $administrator['files']);
+    expect(array_intersect_key($administrator['filters'], ['filename' => 1, 'reverse' => 1]))->toBe(['filename' => 'cacti.log', 'reverse' => 2]);
+
+    // A name that is not a Kadupul log falls back to the configured log.
+    expect($view(true, ['filename' => 'passwd'])['filters']['filename'])->toBe('cacti.log');
+    // A valid search reaches tail_file() and returns as typed.
+    $searched = $view(true, ['rfilter' => 'Device\[7\]']);
+    expect([$searched['regex_error'], $searched['filters']['rfilter']])->toBe([null, 'Device\[7\]']);
+    expect(array_column($searched['rows'], 0))->toBe(['clogError']);
+    // An invalid one is reported and not applied.
+    $invalid = $view(true, ['rfilter' => '(unclosed']);
+    expect($invalid['regex_error'])->toBeString();
+    expect($invalid['rows'])->toHaveCount(2);
+
+    // Log Viewing alone: the exclusion applies, and the administrator view is refused.
+    $this->grant(19);
+    $viewer = $view(false);
+    expect($viewer['scope'])->toBe('filtered');
+    expect(array_column($viewer['rows'], 0))->toBe(['clogError']);
+    expect(array_slice($this->run_('log-view', ['page_path' => '/fixture/about.php', 'administrator' => true, 'filters' => [], 'clear' => false]), 0, 2))->toBe([1, '{"status":"failed"}']);
+
+    $this->grant();
+    expect(array_slice($this->run_('log-view', ['page_path' => '/fixture/about.php', 'administrator' => false, 'filters' => [], 'clear' => false]), 0, 2))->toBe([1, '{"status":"failed"}']);
+});
+
+test('only log administration purges and only the named log', function (): void {
+    $archive = $this->directory . '/log/cacti.log-20261201';
+    self::assertNotFalse(file_put_contents($archive, "archived\n"));
+    $purge = fn(string $filename): array => $this->run_('log-purge', ['page_path' => '/fixture/about.php', 'filename' => $filename]);
+
+    $this->grant(19);
+    expect(array_slice($purge('cacti.log-20261201'), 0, 2))->toBe([1, '{"status":"failed"}']);
+    self::assertFileExists($archive);
+
+    $this->grant(18);
+    // The handoff refuses a path before the runtime runs.
+    expect(array_slice($purge('../log/cacti.log-20261201'), 0, 2))->toBe([1, '{"status":"failed"}']);
+    expect($this->worker('log-purge', ['page_path' => '/fixture/about.php', 'filename' => 'passwd'])['outcome'])->toBe('clog_invalid');
+    expect($this->worker('log-purge', ['page_path' => '/fixture/about.php', 'filename' => 'cacti.log-20250101'])['outcome'])->toBe('clog_missing');
+    self::assertFileExists($archive);
+    expect($this->worker('log-purge', ['page_path' => '/fixture/about.php', 'filename' => 'cacti.log-20261201'])['outcome'])->toBe('clog_remove');
+    self::assertFileDoesNotExist($archive);
+    expect($this->worker('log-purge', ['page_path' => '/fixture/about.php', 'filename' => 'cacti.log'])['outcome'])->toBe('clog_purged');
+    $log = (string) file_get_contents($this->directory . '/log/cacti.log');
+    self::assertStringNotContainsString('secret-host', $log);
+    expect($log)->toContain('Log Cleared from Web Management Interface');
+});
+
+test('a help error is logged once in the sessions window', function (): void {
+    expect(touch($this->directory . '/host.php'))->toBeTrue();
+    // Both mail claims are already held, so no administrator mail is sent here.
+    $this->database->exec("INSERT INTO settings (name, value) VALUES ('debounce_page_error_user_42', UNIX_TIMESTAMP()), ('debounce_page_error_host.php', UNIX_TIMESTAMP())");
+    $session = $this->session();
+    $report = ['page_path' => '/fixture/help.php', 'report_page' => 'host.php?x=<b>', 'report_status' => 500];
+    expect($this->worker('help-error', $report, $session)['reported'])->toBeTrue();
+    expect($this->worker('help-error', $report, $session)['reported'])->toBeFalse();
+    $log = (string) file_get_contents($this->directory . '/log/cacti.log');
+    expect(substr_count($log, 'WARNING: Kadupul Page:host.php?x=<b> for User:operator Generated a Fatal Error:500'))->toBe(1);
+    expect(array_slice($this->run_('help-error', ['report_status' => '500'] + $report), 0, 2))->toBe([1, '{"status":"failed"}']);
+});

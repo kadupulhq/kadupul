@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace Kadupul\Tests\ModelRegistry;
+namespace Kadupul\Tests\ModelRegistry\RegisterModel;
 
 use Kadupul\ModelRegistry\Application\Command\RegisterModel;
 use Kadupul\ModelRegistry\Application\Command\Registration;
@@ -16,100 +16,74 @@ use Kadupul\ModelRegistry\Domain\MissingDependency;
 use Kadupul\ModelRegistry\Domain\ModelChecksumConflict;
 use Kadupul\ModelRegistry\Domain\UnsupportedModelRevision;
 use Kadupul\ModelRegistry\Infrastructure\Persistence\InMemoryModelRepository;
-use PHPUnit\Framework\TestCase;
+use Kadupul\Tests\ModelRegistry\ModelFixtures;
 
-final class RegisterModelTest extends TestCase
-{
-    private InMemoryModelRepository $models;
-    private RegisterModel $register;
+beforeEach(function (): void {
+    $this->models = new InMemoryModelRepository();
+    $this->register = new RegisterModel($this->models);
+});
 
-    protected function setUp(): void
-    {
-        $this->models = new InMemoryModelRepository();
-        $this->register = new RegisterModel($this->models);
-    }
+test('registers a model without dependencies', function (): void {
+    $model = ModelFixtures::model('ietf-interfaces');
+    expect(($this->register)($model))->toBe(Registration::Created)
+        ->and($this->models->find($model->identity(), $model->revision()))->toEqual($model);
+});
 
-    public function testRegistersAModelWithoutDependencies(): void
-    {
-        $model = ModelFixtures::model('ietf-interfaces');
-        self::assertSame(Registration::Created, ($this->register)($model));
-        self::assertEquals($model, $this->models->find($model->identity(), $model->revision()));
-    }
+test('registering the same checksum again is idempotent and keeps the original provenance', function (): void {
+    $first = ModelFixtures::model('ietf-interfaces');
+    ($this->register)($first);
+    $again = new \Kadupul\ModelRegistry\Domain\Model(
+        $first->identity(),
+        $first->revision(),
+        [],
+        ['interfaces'],
+        ModelFixtures::provenance('mirror'),
+        $first->checksum(),
+    );
+    expect(($this->register)($again))->toBe(Registration::AlreadyRegistered)
+        ->and($this->models->find($first->identity(), $first->revision())?->provenance()->source())->toBe('vendor-repo');
+});
 
-    public function testRegisteringTheSameChecksumAgainIsIdempotentAndKeepsTheOriginalProvenance(): void
-    {
-        $first = ModelFixtures::model('ietf-interfaces');
-        ($this->register)($first);
-        $again = new \Kadupul\ModelRegistry\Domain\Model(
-            $first->identity(),
-            $first->revision(),
-            [],
-            ['interfaces'],
-            ModelFixtures::provenance('mirror'),
-            $first->checksum(),
-        );
-        self::assertSame(Registration::AlreadyRegistered, ($this->register)($again));
-        self::assertSame('vendor-repo', $this->models->find($first->identity(), $first->revision())?->provenance()->source());
-    }
+test('same identity and revision with a different checksum is rejected and not stored', function (): void {
+    $original = ModelFixtures::model('ietf-interfaces');
+    ($this->register)($original);
+    $tampered = ModelFixtures::model('ietf-interfaces', seed: 'tampered');
+    expect(fn() => ($this->register)($tampered))->toThrow(function (ModelChecksumConflict $e): void {
+        expect($e->getMessage())->toContain('yang|urn:example:ietf-interfaces|ietf-interfaces@2024-01-15');
+    }, message: 'Expected a checksum conflict');
+    expect($this->models->find($original->identity(), $original->revision()))->toEqual($original);
+});
 
-    public function testSameIdentityAndRevisionWithADifferentChecksumIsRejectedAndNotStored(): void
-    {
-        $original = ModelFixtures::model('ietf-interfaces');
-        ($this->register)($original);
-        $tampered = ModelFixtures::model('ietf-interfaces', seed: 'tampered');
-        try {
-            ($this->register)($tampered);
-            self::fail('Expected a checksum conflict');
-        } catch (ModelChecksumConflict $e) {
-            self::assertStringContainsString('yang|urn:example:ietf-interfaces|ietf-interfaces@2024-01-15', $e->getMessage());
-        }
-        self::assertEquals($original, $this->models->find($original->identity(), $original->revision()));
-    }
+test('missing dependency is reported by exact identity and nothing is stored', function (): void {
+    $model = ModelFixtures::model('ietf-ip', dependencies: [ModelFixtures::dependsOn('ietf-interfaces')]);
+    expect(fn() => ($this->register)($model))->toThrow(function (MissingDependency $e): void {
+        expect($e->identity())->toEqual(ModelFixtures::identity('ietf-interfaces'))
+            ->and($e->getMessage())->toContain('yang|urn:example:ietf-interfaces|ietf-interfaces');
+    }, message: 'Expected a missing dependency');
+    expect($this->models->find($model->identity(), $model->revision()))->toBeNull();
+});
 
-    public function testMissingDependencyIsReportedByExactIdentityAndNothingIsStored(): void
-    {
-        $model = ModelFixtures::model('ietf-ip', dependencies: [ModelFixtures::dependsOn('ietf-interfaces')]);
-        try {
-            ($this->register)($model);
-            self::fail('Expected a missing dependency');
-        } catch (MissingDependency $e) {
-            self::assertEquals(ModelFixtures::identity('ietf-interfaces'), $e->identity());
-            self::assertStringContainsString('yang|urn:example:ietf-interfaces|ietf-interfaces', $e->getMessage());
-        }
-        self::assertNull($this->models->find($model->identity(), $model->revision()));
-    }
+test('dependency older than the minimum revision is unsupported', function (): void {
+    ($this->register)(ModelFixtures::model('ietf-interfaces', '2014-05-08'));
+    $model = ModelFixtures::model('ietf-ip', dependencies: [ModelFixtures::dependsOn('ietf-interfaces', '2018-02-20')]);
+    expect(fn() => ($this->register)($model))->toThrow(function (UnsupportedModelRevision $e): void {
+        expect($e->getMessage())->toContain('2018-02-20')
+            ->and($e->getMessage())->toContain('2014-05-08');
+    }, message: 'Expected an unsupported revision');
+});
 
-    public function testDependencyOlderThanTheMinimumRevisionIsUnsupported(): void
-    {
-        ($this->register)(ModelFixtures::model('ietf-interfaces', '2014-05-08'));
-        $model = ModelFixtures::model('ietf-ip', dependencies: [ModelFixtures::dependsOn('ietf-interfaces', '2018-02-20')]);
-        try {
-            ($this->register)($model);
-            self::fail('Expected an unsupported revision');
-        } catch (UnsupportedModelRevision $e) {
-            self::assertStringContainsString('2018-02-20', $e->getMessage());
-            self::assertStringContainsString('2014-05-08', $e->getMessage());
-        }
-    }
+test('dependency satisfied by a newer registered revision is accepted', function (): void {
+    ($this->register)(ModelFixtures::model('ietf-interfaces', '2014-05-08'));
+    ($this->register)(ModelFixtures::model('ietf-interfaces', '2018-02-20'));
+    $model = ModelFixtures::model('ietf-ip', dependencies: [ModelFixtures::dependsOn('ietf-interfaces', '2018-02-20')]);
+    expect(($this->register)($model))->toBe(Registration::Created);
+});
 
-    public function testDependencySatisfiedByANewerRegisteredRevisionIsAccepted(): void
-    {
-        ($this->register)(ModelFixtures::model('ietf-interfaces', '2014-05-08'));
-        ($this->register)(ModelFixtures::model('ietf-interfaces', '2018-02-20'));
-        $model = ModelFixtures::model('ietf-ip', dependencies: [ModelFixtures::dependsOn('ietf-interfaces', '2018-02-20')]);
-        self::assertSame(Registration::Created, ($this->register)($model));
-    }
-
-    public function testANewRevisionThatClosesACycleIsRejected(): void
-    {
-        ($this->register)(ModelFixtures::model('a'));
-        ($this->register)(ModelFixtures::model('b', dependencies: [ModelFixtures::dependsOn('a')]));
-        try {
-            ($this->register)(ModelFixtures::model('a', '2025-01-01', dependencies: [ModelFixtures::dependsOn('b')]));
-            self::fail('Expected a cycle');
-        } catch (CircularDependency $e) {
-            self::assertStringContainsString('a -> b -> a', $e->getMessage());
-        }
-        self::assertCount(1, $this->models->revisionsOf(ModelFixtures::identity('a')));
-    }
-}
+test('a new revision that closes a cycle is rejected', function (): void {
+    ($this->register)(ModelFixtures::model('a'));
+    ($this->register)(ModelFixtures::model('b', dependencies: [ModelFixtures::dependsOn('a')]));
+    expect(fn() => ($this->register)(ModelFixtures::model('a', '2025-01-01', dependencies: [ModelFixtures::dependsOn('b')])))->toThrow(function (CircularDependency $e): void {
+        expect($e->getMessage())->toContain('a -> b -> a');
+    }, message: 'Expected a cycle');
+    expect($this->models->revisionsOf(ModelFixtures::identity('a')))->toHaveCount(1);
+});

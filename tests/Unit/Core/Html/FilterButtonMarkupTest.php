@@ -5,8 +5,6 @@ declare(strict_types=1);
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -17,7 +15,7 @@ use PHPUnit\Framework\TestCase;
  * own process, so the small stand-ins for the page helpers cannot collide with
  * other tests.
  */
-final class FilterButtonMarkupTest extends TestCase
+abstract class FilterButtonMarkupFixture extends TestCase
 {
     public static function setUpBeforeClass(): void
     {
@@ -29,7 +27,7 @@ final class FilterButtonMarkupTest extends TestCase
     }
 
     /** @return array<string, string> the input tag text by element id */
-    private function render(): array
+    protected function render(): array
     {
         eval('function __($text, ...$values) { return $values ? vsprintf($text, $values) : $text; }'
             . ' function cacti_sizeof($value) { return is_countable($value) ? count($value) : 0; }'
@@ -59,27 +57,27 @@ final class FilterButtonMarkupTest extends TestCase
 
         return $byId;
     }
+}
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testControlsWithATitleCarryItAsAnEscapedAttribute(): void
-    {
+pest()->extend(FilterButtonMarkupFixture::class);
+
+test('controls with a title carry it as an escaped attribute', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $tags = $this->render();
-        self::assertStringContainsString(" title='Apply the &lt;filter&gt; &amp; &#039;quote&#039;'>", $tags['go']);
-        self::assertStringContainsString(" title='Reset &quot;filter&quot;'>", $tags['clear']);
-    }
+        expect($tags['go'])->toContain(" title='Apply the &lt;filter&gt; &amp; &#039;quote&#039;'>");
+        expect($tags['clear'])->toContain(" title='Reset &quot;filter&quot;'>");
+    });
+});
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testControlsWithoutATitleCloseTheirTagWithoutAStrayQuote(): void
-    {
+test('controls without a title close their tag without a stray quote', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $tags = $this->render();
         self::assertStringEndsWith("value='shown plain_go'>", $tags['plain_go']);
         self::assertStringEndsWith("value='shown plain_clear'>", $tags['plain_clear']);
         foreach ($tags as $tag) {
             $document = new DOMDocument();
-            self::assertTrue($document->loadHTML($tag, LIBXML_NOERROR));
-            self::assertSame(['type', 'class', 'id', 'value'], array_slice(array_keys(iterator_to_array($document->getElementsByTagName('input')->item(0)->attributes)), 0, 4));
+            expect($document->loadHTML($tag, LIBXML_NOERROR))->toBeTrue();
+            expect(array_slice(array_keys(iterator_to_array($document->getElementsByTagName('input')->item(0)->attributes)), 0, 4))->toBe(['type', 'class', 'id', 'value']);
         }
-    }
-}
+    });
+});

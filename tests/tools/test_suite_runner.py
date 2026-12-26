@@ -58,7 +58,7 @@ exec "$RUNNER_PYTHON" -c 'import json,os,sys; json.dump({"argv":sys.argv[1:],"cw
                 self.assertFalse((self.root / "receipt.json").exists())
 
     def test_php_frameworks_configs_and_empty_suite_guard(self):
-        self.fixture("include/vendor/bin/phpunit")
+        self.fixture("include/vendor/autoload.php")
         self.fixture("tests/vendor/bin/pest")
         for suite, config in (("symfony", "phpunit-symfony.xml"),
                               ("legacy", "phpunit-spikekill.xml"),
@@ -70,7 +70,7 @@ exec "$RUNNER_PYTHON" -c 'import json,os,sys; json.dump({"argv":sys.argv[1:],"cw
                 receipt = self.receipt()
                 argv = receipt["argv"]
                 self.assertEqual(argv[:3], ["exec", "--", "php"])
-                self.assertEqual(argv[3], "include/vendor/bin/phpunit" if suite == "symfony" else "vendor/bin/pest")
+                self.assertEqual(argv[3], "tests/vendor/bin/pest" if suite == "symfony" else "vendor/bin/pest")
                 self.assertIn(config, argv)
                 self.assertIn("--fail-on-empty-test-suite", argv)
                 self.assertEqual(argv[-2:], ["--filter", "case with spaces;$HOME"])

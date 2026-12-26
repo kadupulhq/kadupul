@@ -7,64 +7,52 @@
 
 declare(strict_types=1);
 
-namespace Kadupul\Tests\Telemetry;
+namespace Kadupul\Tests\Telemetry\CardinalityGuard;
 
 use Kadupul\Telemetry\Domain\CardinalityGuard;
 use Kadupul\Telemetry\Domain\CardinalityLimitExceeded;
-use PHPUnit\Framework\TestCase;
 
-final class CardinalityGuardTest extends TestCase
-{
-    public function testAdmitsSeriesUpToTheLimit(): void
-    {
-        $guard = new CardinalityGuard(2);
+test('admits series up to the limit', function (): void {
+    $guard = new CardinalityGuard(2);
 
-        $guard->admit('interface.in_octets', 'a');
-        $guard->admit('interface.in_octets', 'b');
+    $guard->admit('interface.in_octets', 'a');
+    $guard->admit('interface.in_octets', 'b');
 
-        self::assertSame(2, $guard->count('interface.in_octets'));
-    }
+    expect($guard->count('interface.in_octets'))->toBe(2);
+});
 
-    public function testRejectsTheSeriesBeyondTheLimitWithAnExplicitError(): void
-    {
-        $guard = new CardinalityGuard(1);
-        $guard->admit('interface.in_octets', 'a');
+test('rejects the series beyond the limit with an explicit error', function (): void {
+    $guard = new CardinalityGuard(1);
+    $guard->admit('interface.in_octets', 'a');
 
-        try {
-            $guard->admit('interface.in_octets', 'b');
-            self::fail('Expected the limit to be enforced.');
-        } catch (CardinalityLimitExceeded $error) {
-            self::assertStringContainsString('interface.in_octets', $error->getMessage());
-            self::assertStringContainsString('1', $error->getMessage());
-        }
-        self::assertSame(1, $guard->count('interface.in_octets'));
-    }
+    expect(fn() => $guard->admit('interface.in_octets', 'b'))->toThrow(function (CardinalityLimitExceeded $error): void {
+        expect($error->getMessage())->toContain('interface.in_octets')
+            ->and($error->getMessage())->toContain('1');
+    }, message: 'Expected the limit to be enforced.');
+    expect($guard->count('interface.in_octets'))->toBe(1);
+});
 
-    public function testAnAlreadyAdmittedSeriesIsStillAcceptedAtTheLimit(): void
-    {
-        $guard = new CardinalityGuard(1);
-        $guard->admit('interface.in_octets', 'a');
+test('an already admitted series is still accepted at the limit', function (): void {
+    $guard = new CardinalityGuard(1);
+    $guard->admit('interface.in_octets', 'a');
 
-        $guard->admit('interface.in_octets', 'a');
+    $guard->admit('interface.in_octets', 'a');
 
-        self::assertSame(1, $guard->count('interface.in_octets'));
-    }
+    expect($guard->count('interface.in_octets'))->toBe(1);
+});
 
-    public function testTheLimitAppliesPerMetric(): void
-    {
-        $guard = new CardinalityGuard(1);
-        $guard->admit('interface.in_octets', 'a');
+test('the limit applies per metric', function (): void {
+    $guard = new CardinalityGuard(1);
+    $guard->admit('interface.in_octets', 'a');
 
-        $guard->admit('interface.out_octets', 'a');
+    $guard->admit('interface.out_octets', 'a');
 
-        self::assertSame(1, $guard->count('interface.out_octets'));
-        self::assertSame(0, $guard->count('system.uptime'));
-    }
+    expect($guard->count('interface.out_octets'))->toBe(1)
+        ->and($guard->count('system.uptime'))->toBe(0);
+});
 
-    public function testALimitBelowOneIsRejected(): void
-    {
-        $this->expectException(\InvalidArgumentException::class);
+test('a limit below one is rejected', function (): void {
+    $this->expectException(\InvalidArgumentException::class);
 
-        new CardinalityGuard(0);
-    }
-}
+    new CardinalityGuard(0);
+});

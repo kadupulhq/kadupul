@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\GraphTemplateEditorGateway;
 
 use Kadupul\Graphing\Application\Query\GraphTemplateAccessDenied;
 use Kadupul\Graphing\Domain\GraphTemplateConflict;
@@ -20,346 +20,292 @@ use Kadupul\Graphing\Infrastructure\Legacy\LegacyGraphTemplateEditorGateway;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\DatabaseConnection;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
-/** A worker answer counts only when it is framed, bound to this request, well formed and from a process that exited 0. */
-final class GraphTemplateEditorGatewayTest extends TestCase
+// A worker answer counts only when it is framed, bound to this request, well formed and from a process that exited 0.
+
+const REVISION = 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc';
+
+beforeEach(function (): void {
+    $this->directories = [];
+});
+
+afterEach(function (): void {
+    foreach ($this->directories as $directory) {
+        foreach (['bin/legacy-graph-template-editor.php', 'mode.json', 'command.json'] as $file) {
+            if (is_file($directory . '/' . $file)) {
+                unlink($directory . '/' . $file);
+            }
+        }
+        rmdir($directory . '/bin');
+        rmdir($directory);
+    }
+});
+
+test('an existing template is read in one call and verified', function (): void {
+    [$gateway, , $directory] = gateway('ok');
+    $form = $gateway->find(9, 3);
+    expect([$form['template']['id'], $form['revision'], $form['graphs'], $form['graph_template_graph_id']])->toBe([3, REVISION, 2, 4]);
+    $command = command($directory);
+    expect([$command['actor'], $command['action'], $command['id'], $command['payload']])->toBe([9, 'find', 3, []]);
+    $new = $gateway->find(9, 0);
+    expect([$new['template'], $new['revision'], $new['graph_template_graph_id'], $new['items_revision']])->toBe([null, '', 0, ''])
+        ->and($form['items_revision'])->toBe(REVISION);
+});
+
+test('an unverifiable form is not returned', function (string $mode, int $id): void {
+    [$gateway] = gateway($mode);
+    $this->expectException(\RuntimeException::class);
+    $gateway->find(9, $id);
+})->with('unverifiable forms');
+
+dataset('unverifiable forms', function (): iterable {
+    yield 'template for another id' => ['find_id', 3];
+    yield 'template not an object' => ['find_template_scalar', 3];
+    yield 'template for a new one' => ['find_new_template', 0];
+    yield 'no template for an existing one' => ['find_no_template', 3];
+    yield 'template flags not booleans' => ['find_flags', 3];
+    yield 'template without a name' => ['find_name', 3];
+    yield 'row id negative' => ['find_row', 3];
+    yield 'revision missing' => ['find_revision', 3];
+    yield 'revision of a new template' => ['find_new_revision', 0];
+    yield 'graphs negative' => ['find_graphs', 3];
+    yield 'fields not a list' => ['find_fields', 3];
+    yield 'no fields' => ['find_no_fields', 3];
+    yield 'items missing' => ['find_items', 3];
+    yield 'inputs not a list' => ['find_inputs', 3];
+    yield 'field without a name' => ['find_field_name', 3];
+    yield 'item without an id' => ['find_item', 3];
+    yield 'input without a name' => ['find_input', 3];
+    yield 'new template with a graph row' => ['find_new_row', 0];
+    yield 'items revision missing' => ['find_items_revision', 3];
+    yield 'items revision of another shape' => ['find_items_revision_shape', 3];
+    yield 'items revision of a new template' => ['find_new_items_revision', 0];
+});
+
+test('a template without its graph row is opened so that a save can create it', function (): void {
+    [$gateway] = gateway('row_zero');
+    expect($gateway->find(9, 3)['graph_template_graph_id'])->toBe(0);
+});
+
+test('a save is audited with its target and passes the edit exactly', function (): void {
+    $edit = edit();
+    [$gateway, $audit, $directory] = gateway('ok');
+    $saved = $gateway->save(9, 3, $edit, REVISION);
+    expect([$saved->id, $saved->graphs])->toBe([3, 2]);
+    $command = command($directory);
+    expect([$command['actor'], $command['action'], $command['id'], $command['payload']])->toBe([9, 'save', 3, ['settings' => $edit->toArray(), 'revision' => REVISION]])
+        ->and(array_map(static fn(AuditEvent $event): array => [$event->action, $event->targetId, $event->outcome], $audit->events))->toBe([['graph-template.save', '3', AuditEvent::SUCCEEDED]]);
+});
+
+test('a new template is audited as new until it has an id', function (): void {
+    [$gateway, $audit] = gateway('new');
+    $saved = $gateway->save(9, 0, edit(), null);
+    expect([$saved->id, $saved->graphs])->toBe([7, 0])
+        ->and($audit->events[0]->targetId)->toBe('7');
+    [$gateway, $audit] = gateway('conflict');
+    try {
+        $gateway->save(9, 0, edit(), null);
+        $this->fail('A refused save was confirmed.');
+    } catch (GraphTemplateConflict) {
+        expect($audit->events[0]->targetId)->toBe('new');
+    }
+});
+
+test('refused answers cannot confirm a save', function (string $mode, string $exception, string $outcome): void {
+    [$gateway, $audit] = gateway($mode);
+    expect(fn() => $gateway->save(9, 3, edit(), REVISION))->toThrow(function (\Throwable $error) use (&$exception, &$mode): void {
+        expect($error)->toBeInstanceOf($exception, $mode);
+    }, message: 'A refused answer confirmed the save.');
+    expect($audit->events)->toHaveCount(1)
+        ->and($audit->events[0]->outcome)->toBe($outcome);
+})->with('refusals');
+
+dataset('refusals', function (): iterable {
+    foreach (['actor', 'action', 'request_id', 'nonce', 'result', 'missing', 'garbage', 'failed', 'exit', 'save_id', 'save_other_id', 'save_graphs'] as $mode) {
+        yield $mode => [$mode, \RuntimeException::class, AuditEvent::FAILED];
+    }
+    yield 'grant denied' => ['denied', GraphTemplateAccessDenied::class, AuditEvent::DENIED];
+    yield 'stale revision' => ['conflict', GraphTemplateConflict::class, AuditEvent::FAILED];
+    yield 'missing template' => ['not_found', GraphTemplateNotFound::class, AuditEvent::FAILED];
+    yield 'refused input' => ['invalid', GraphTemplateRejected::class, AuditEvent::FAILED];
+});
+
+test('the workers refusal keeps its field and parameters', function (): void {
+    [$gateway] = gateway('invalid');
+    try {
+        $gateway->save(9, 3, edit(), REVISION);
+        $this->fail('A refused save was confirmed.');
+    } catch (GraphTemplateRejected $error) {
+        expect([$error->getMessage(), $error->parameters, $error->field])->toBe(['Enter at most %count% characters.', ['%count%' => '64'], 'name']);
+    }
+    [$gateway] = gateway('invalid_blank');
+    expect(fn() => $gateway->save(9, 3, edit(), REVISION))->toThrow(function (GraphTemplateRejected $error): void {
+        expect([$error->getMessage(), $error->parameters, $error->field])->toBe(['Invalid command.', [], null]);
+    }, message: 'A refused save was confirmed.');
+    [$gateway] = gateway('not_found_blank');
+    $this->expectExceptionObject(new GraphTemplateNotFound('Graph template not found.'));
+    $gateway->find(9, 3);
+});
+
+dataset('item actions', function (): iterable {
+    yield 'up' => ['moveItemUp', 'item_move_up'];
+    yield 'down' => ['moveItemDown', 'item_move_down'];
+    yield 'remove' => ['removeItem', 'item_remove'];
+});
+
+test('an item action sends its item and revision and is audited with both ids', function (string $method, string $action): void {
+    [$gateway, $audit, $directory] = gateway('ok');
+    $gateway->$method(9, 3, 11, REVISION);
+    $command = command($directory);
+    expect([$command['actor'], $command['action'], $command['id'], $command['payload']])->toBe([9, $action, 3, ['item' => 11, 'revision' => REVISION]])
+        ->and(array_map(static fn(AuditEvent $event): array => [$event->action, $event->targetId, $event->outcome], $audit->events))->toBe([['graph-template.' . str_replace('_', '-', $action), '3:11', AuditEvent::SUCCEEDED]]);
+})->with('item actions');
+
+test('a refused item action is audited and not confirmed', function (string $method, string $action): void {
+    foreach (['denied' => [GraphTemplateAccessDenied::class, AuditEvent::DENIED], 'conflict' => [GraphTemplateConflict::class, AuditEvent::FAILED], 'not_found' => [GraphTemplateNotFound::class, AuditEvent::FAILED],
+        'invalid' => [GraphTemplateRejected::class, AuditEvent::FAILED], 'failed' => [\RuntimeException::class, AuditEvent::FAILED], 'exit' => [\RuntimeException::class, AuditEvent::FAILED],
+        // An answer for another item, or none, cannot confirm this one.
+        'item_other' => [\RuntimeException::class, AuditEvent::FAILED], 'item_missing' => [\RuntimeException::class, AuditEvent::FAILED], 'nonce' => [\RuntimeException::class, AuditEvent::FAILED]] as $mode => [$exception, $outcome]) {
+        [$gateway, $audit] = gateway($mode);
+        expect(fn() => $gateway->$method(9, 3, 11, REVISION))->toThrow(function (\Throwable $error) use (&$exception, &$action, &$mode): void {
+            expect($error)->toBeInstanceOf($exception, $action . ' ' . $mode);
+        }, message: 'A refused item action was confirmed: ' . $action . ' ' . $mode);
+        expect(array_map(static fn(AuditEvent $event): string => $event->outcome, $audit->events))->toBe([$outcome], $action . ' ' . $mode);
+    }
+})->with('item actions');
+
+test('an audit failure does not change a confirmed item action', function (): void {
+    [$gateway, $audit] = gateway('ok');
+    $audit->failing = true;
+    $gateway->removeItem(9, 3, 11, REVISION);
+    expect($audit->events)->toBe([]);
+});
+
+test('an audit failure does not change a confirmed save', function (): void {
+    [$gateway, $audit] = gateway('ok');
+    $audit->failing = true;
+    expect($gateway->save(9, 3, edit(), REVISION)->id)->toBe(3)
+        ->and($audit->events)->toBe([]);
+});
+
+test('a selection is read in id order and verified', function (): void {
+    [$gateway, , $directory] = gateway('ok');
+    $templates = $gateway->select(9, [2, 5]);
+    expect(array_map(static fn(array $row): array => array_values($row), $templates))->toBe([[2, 'Template 2', 3, REVISION], [5, 'Template 5', 3, REVISION]])
+        ->and(array_values(array_intersect_key(command($directory), array_flip(['actor', 'action', 'id', 'payload']))))->toBe([9, 'select', 0, ['ids' => [2, 5]]]);
+});
+
+test('an unverifiable selection is not returned', function (string $mode): void {
+    [$gateway] = gateway($mode);
+    $this->expectException(\RuntimeException::class);
+    $gateway->select(9, [2, 5]);
+})->with('unverifiable selections');
+
+dataset('unverifiable selections', function (): iterable {
+    foreach (['select_missing', 'select_count', 'select_id', 'select_name', 'select_graphs', 'select_revision', 'select_not_list', 'select_row'] as $mode) {
+        yield $mode => [$mode];
+    }
+});
+
+dataset('changes', function (): iterable {
+    foreach (['delete', 'duplicate', 'resize', 'sync'] as $action) {
+        yield $action => [$action];
+    }
+});
+
+function change(string $action, LegacyGraphTemplateEditorGateway $gateway, GraphTemplateSelection $selection): mixed
 {
-    private const string REVISION = 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc';
+    return match ($action) {
+        'delete' => $gateway->delete(9, $selection),
+        'duplicate' => $gateway->duplicate(9, $selection, '<template_title> (1)'),
+        'resize' => $gateway->resize(9, $selection, new GraphTemplateResize(640, 200, 1)),
+        'sync' => $gateway->sync(9, $selection, true),
+    };
+}
 
-    /** @var list<string> */
-    private array $directories = [];
-
-    protected function tearDown(): void
-    {
-        foreach ($this->directories as $directory) {
-            foreach (['bin/legacy-graph-template-editor.php', 'mode.json', 'command.json'] as $file) {
-                if (is_file($directory . '/' . $file)) {
-                    unlink($directory . '/' . $file);
-                }
-            }
-            rmdir($directory . '/bin');
-            rmdir($directory);
-        }
+test('every change sends its selection and audits each template', function (): void {
+    $selection = new GraphTemplateSelection([2 => REVISION, 5 => REVISION]);
+    $payloads = ['delete' => ['revisions' => $selection->revisions], 'duplicate' => ['revisions' => $selection->revisions, 'title_format' => '<template_title> (1)'],
+        'resize' => ['revisions' => $selection->revisions, 'resize' => ['width' => 640, 'height' => 200, 'image_format' => 1]], 'sync' => ['revisions' => $selection->revisions, 'quick' => true]];
+    foreach ($payloads as $action => $payload) {
+        [$gateway, $audit, $directory] = gateway('ok');
+        $result = change($action, $gateway, $selection);
+        $command = command($directory);
+        expect([$command['actor'], $command['action'], $command['id'], $command['payload']])->toBe([9, $action, 0, $payload], $action)
+            ->and(array_map(static fn(AuditEvent $event): array => [$event->action, $event->targetId, $event->outcome], $audit->events))->toBe([['graph-template.' . $action, '2', AuditEvent::SUCCEEDED], ['graph-template.' . $action, '5', AuditEvent::SUCCEEDED]], $action)
+            ->and($result)->toBe(['duplicate' => [8, 9], 'sync' => [['id' => 2, 'name' => 'Template 2', 'repairs' => 0], ['id' => 5, 'name' => 'Template 5', 'repairs' => 2]]][$action] ?? null, $action);
     }
+});
 
-    public function testAnExistingTemplateIsReadInOneCallAndVerified(): void
-    {
-        [$gateway, , $directory] = $this->gateway('ok');
-        $form = $gateway->find(9, 3);
-        self::assertSame([3, self::REVISION, 2, 4], [$form['template']['id'], $form['revision'], $form['graphs'], $form['graph_template_graph_id']]);
-        $command = $this->command($directory);
-        self::assertSame([9, 'find', 3, []], [$command['actor'], $command['action'], $command['id'], $command['payload']]);
-        $new = $gateway->find(9, 0);
-        self::assertSame([null, '', 0, ''], [$new['template'], $new['revision'], $new['graph_template_graph_id'], $new['items_revision']]);
-        self::assertSame(self::REVISION, $form['items_revision']);
+test('a refused change is audited and not confirmed', function (string $action): void {
+    $selection = new GraphTemplateSelection([2 => REVISION, 5 => REVISION]);
+    foreach (['denied' => [GraphTemplateAccessDenied::class, AuditEvent::DENIED], 'conflict' => [GraphTemplateConflict::class, AuditEvent::FAILED], 'failed' => [\RuntimeException::class, AuditEvent::FAILED], 'exit' => [\RuntimeException::class, AuditEvent::FAILED]] as $mode => [$exception, $outcome]) {
+        [$gateway, $audit] = gateway($mode);
+        expect(fn() => change($action, $gateway, $selection))->toThrow(function (\Throwable $error) use (&$exception, &$mode): void {
+            expect($error)->toBeInstanceOf($exception, $mode);
+        }, message: 'A refused change was confirmed: ' . $mode);
+        expect(array_map(static fn(AuditEvent $event): string => $event->outcome, $audit->events))->toBe([$outcome, $outcome], $mode)
+            ->and(array_map(static fn(AuditEvent $event): string => $event->targetId, $audit->events))->toBe(['2', '5'], $mode);
     }
+})->with('changes');
 
-    #[DataProvider('unverifiableForms')]
-    public function testAnUnverifiableFormIsNotReturned(string $mode, int $id): void
-    {
-        [$gateway] = $this->gateway($mode);
-        $this->expectException(\RuntimeException::class);
-        $gateway->find(9, $id);
+test('an unverifiable outcome of duplicate or sync is not confirmed', function (string $action, string $mode): void {
+    $selection = new GraphTemplateSelection([2 => REVISION, 5 => REVISION]);
+    [$gateway] = gateway($mode);
+    $this->expectException(\RuntimeException::class);
+    change($action, $gateway, $selection);
+})->with('unverifiable changes');
+
+dataset('unverifiable changes', function (): iterable {
+    foreach (['duplicate_missing', 'duplicate_count', 'duplicate_id'] as $mode) {
+        yield $mode => ['duplicate', $mode];
     }
-
-    /** @return iterable<string, array{string, int}> */
-    public static function unverifiableForms(): iterable
-    {
-        yield 'template for another id' => ['find_id', 3];
-        yield 'template not an object' => ['find_template_scalar', 3];
-        yield 'template for a new one' => ['find_new_template', 0];
-        yield 'no template for an existing one' => ['find_no_template', 3];
-        yield 'template flags not booleans' => ['find_flags', 3];
-        yield 'template without a name' => ['find_name', 3];
-        yield 'row id negative' => ['find_row', 3];
-        yield 'revision missing' => ['find_revision', 3];
-        yield 'revision of a new template' => ['find_new_revision', 0];
-        yield 'graphs negative' => ['find_graphs', 3];
-        yield 'fields not a list' => ['find_fields', 3];
-        yield 'no fields' => ['find_no_fields', 3];
-        yield 'items missing' => ['find_items', 3];
-        yield 'inputs not a list' => ['find_inputs', 3];
-        yield 'field without a name' => ['find_field_name', 3];
-        yield 'item without an id' => ['find_item', 3];
-        yield 'input without a name' => ['find_input', 3];
-        yield 'new template with a graph row' => ['find_new_row', 0];
-        yield 'items revision missing' => ['find_items_revision', 3];
-        yield 'items revision of another shape' => ['find_items_revision_shape', 3];
-        yield 'items revision of a new template' => ['find_new_items_revision', 0];
+    foreach (['sync_missing', 'sync_count', 'sync_id', 'sync_name', 'sync_repairs', 'sync_extra'] as $mode) {
+        yield $mode => ['sync', $mode];
     }
+});
 
-    public function testATemplateWithoutItsGraphRowIsOpenedSoThatASaveCanCreateIt(): void
-    {
-        [$gateway] = $this->gateway('row_zero');
-        self::assertSame(0, $gateway->find(9, 3)['graph_template_graph_id']);
-    }
+test('a hung worker is not confirmed', function (): void {
+    [, $audit, $directory] = gateway('hang');
+    $short = new LegacyGraphTemplateEditorGateway(database(), $audit, $directory, 1.0);
+    $started = microtime(true);
+    expect(fn() => $short->find(9, 3))->toThrow(function (\RuntimeException $error): void {
+        expect($error)->not->toBeInstanceOf(GraphTemplateConflict::class);
+    }, message: 'A worker that never answered was confirmed.');
+    expect(microtime(true) - $started)->toBeLessThan(10.0);
+});
 
-    public function testASaveIsAuditedWithItsTargetAndPassesTheEditExactly(): void
-    {
-        $edit = $this->edit();
-        [$gateway, $audit, $directory] = $this->gateway('ok');
-        $saved = $gateway->save(9, 3, $edit, self::REVISION);
-        self::assertSame([3, 2], [$saved->id, $saved->graphs]);
-        $command = $this->command($directory);
-        self::assertSame([9, 'save', 3, ['settings' => $edit->toArray(), 'revision' => self::REVISION]], [$command['actor'], $command['action'], $command['id'], $command['payload']]);
-        self::assertSame([['graph-template.save', '3', AuditEvent::SUCCEEDED]], array_map(static fn(AuditEvent $event): array => [$event->action, $event->targetId, $event->outcome], $audit->events));
-    }
+function edit(): GraphTemplateEdit
+{
+    return GraphTemplateEdit::fromArray(['name' => 'Edge', 'multiple' => false, 'test_source' => true, 'graph_template_graph_id' => 4,
+        'parameters' => ['height' => ['value' => '120', 'override' => true], 'slope_mode' => ['value' => true, 'override' => false]]]);
+}
 
-    public function testANewTemplateIsAuditedAsNewUntilItHasAnId(): void
-    {
-        [$gateway, $audit] = $this->gateway('new');
-        $saved = $gateway->save(9, 0, $this->edit(), null);
-        self::assertSame([7, 0], [$saved->id, $saved->graphs]);
-        self::assertSame('7', $audit->events[0]->targetId);
-        [$gateway, $audit] = $this->gateway('conflict');
-        try {
-            $gateway->save(9, 0, $this->edit(), null);
-            self::fail('A refused save was confirmed.');
-        } catch (GraphTemplateConflict) {
-            self::assertSame('new', $audit->events[0]->targetId);
-        }
-    }
+/** @return array<string, mixed> */
+function command(string $directory): array
+{
+    return json_decode((string) file_get_contents($directory . '/command.json'), true, 16, JSON_THROW_ON_ERROR);
+}
 
-    #[DataProvider('refusals')]
-    public function testRefusedAnswersCannotConfirmASave(string $mode, string $exception, string $outcome): void
-    {
-        [$gateway, $audit] = $this->gateway($mode);
-        try {
-            $gateway->save(9, 3, $this->edit(), self::REVISION);
-            self::fail('A refused answer confirmed the save.');
-        } catch (\Throwable $error) {
-            self::assertInstanceOf($exception, $error, $mode);
-        }
-        self::assertCount(1, $audit->events);
-        self::assertSame($outcome, $audit->events[0]->outcome);
-    }
+function database(): DatabaseConnection
+{
+    $pdo = new \PDO('sqlite::memory:');
+    $pdo->exec('CREATE TABLE settings(name TEXT, value TEXT)');
+    $pdo->prepare('INSERT INTO settings VALUES (?, ?)')->execute(['path_php_binary', PHP_BINARY]);
+    $database = test()->createMock(DatabaseConnection::class);
+    $database->method('get')->willReturn($pdo);
 
-    /** @return iterable<string, array{string, class-string<\Throwable>, string}> */
-    public static function refusals(): iterable
-    {
-        foreach (['actor', 'action', 'request_id', 'nonce', 'result', 'missing', 'garbage', 'failed', 'exit', 'save_id', 'save_other_id', 'save_graphs'] as $mode) {
-            yield $mode => [$mode, \RuntimeException::class, AuditEvent::FAILED];
-        }
-        yield 'grant denied' => ['denied', GraphTemplateAccessDenied::class, AuditEvent::DENIED];
-        yield 'stale revision' => ['conflict', GraphTemplateConflict::class, AuditEvent::FAILED];
-        yield 'missing template' => ['not_found', GraphTemplateNotFound::class, AuditEvent::FAILED];
-        yield 'refused input' => ['invalid', GraphTemplateRejected::class, AuditEvent::FAILED];
-    }
+    return $database;
+}
 
-    public function testTheWorkersRefusalKeepsItsFieldAndParameters(): void
-    {
-        [$gateway] = $this->gateway('invalid');
-        try {
-            $gateway->save(9, 3, $this->edit(), self::REVISION);
-            self::fail('A refused save was confirmed.');
-        } catch (GraphTemplateRejected $error) {
-            self::assertSame(['Enter at most %count% characters.', ['%count%' => '64'], 'name'], [$error->getMessage(), $error->parameters, $error->field]);
-        }
-        [$gateway] = $this->gateway('invalid_blank');
-        try {
-            $gateway->save(9, 3, $this->edit(), self::REVISION);
-            self::fail('A refused save was confirmed.');
-        } catch (GraphTemplateRejected $error) {
-            self::assertSame(['Invalid command.', [], null], [$error->getMessage(), $error->parameters, $error->field]);
-        }
-        [$gateway] = $this->gateway('not_found_blank');
-        $this->expectExceptionObject(new GraphTemplateNotFound('Graph template not found.'));
-        $gateway->find(9, 3);
-    }
-
-    /** @return iterable<string, array{string, string}> the gateway method of each item action, and the action the worker is sent */
-    public static function itemActions(): iterable
-    {
-        yield 'up' => ['moveItemUp', 'item_move_up'];
-        yield 'down' => ['moveItemDown', 'item_move_down'];
-        yield 'remove' => ['removeItem', 'item_remove'];
-    }
-
-    #[DataProvider('itemActions')]
-    public function testAnItemActionSendsItsItemAndRevisionAndIsAuditedWithBothIds(string $method, string $action): void
-    {
-        [$gateway, $audit, $directory] = $this->gateway('ok');
-        $gateway->$method(9, 3, 11, self::REVISION);
-        $command = $this->command($directory);
-        self::assertSame([9, $action, 3, ['item' => 11, 'revision' => self::REVISION]], [$command['actor'], $command['action'], $command['id'], $command['payload']]);
-        self::assertSame([['graph-template.' . str_replace('_', '-', $action), '3:11', AuditEvent::SUCCEEDED]], array_map(static fn(AuditEvent $event): array => [$event->action, $event->targetId, $event->outcome], $audit->events));
-    }
-
-    #[DataProvider('itemActions')]
-    public function testARefusedItemActionIsAuditedAndNotConfirmed(string $method, string $action): void
-    {
-        foreach (['denied' => [GraphTemplateAccessDenied::class, AuditEvent::DENIED], 'conflict' => [GraphTemplateConflict::class, AuditEvent::FAILED], 'not_found' => [GraphTemplateNotFound::class, AuditEvent::FAILED],
-            'invalid' => [GraphTemplateRejected::class, AuditEvent::FAILED], 'failed' => [\RuntimeException::class, AuditEvent::FAILED], 'exit' => [\RuntimeException::class, AuditEvent::FAILED],
-            // An answer for another item, or none, cannot confirm this one.
-            'item_other' => [\RuntimeException::class, AuditEvent::FAILED], 'item_missing' => [\RuntimeException::class, AuditEvent::FAILED], 'nonce' => [\RuntimeException::class, AuditEvent::FAILED]] as $mode => [$exception, $outcome]) {
-            [$gateway, $audit] = $this->gateway($mode);
-            try {
-                $gateway->$method(9, 3, 11, self::REVISION);
-                self::fail('A refused item action was confirmed: ' . $action . ' ' . $mode);
-            } catch (\Throwable $error) {
-                self::assertInstanceOf($exception, $error, $action . ' ' . $mode);
-            }
-            self::assertSame([$outcome], array_map(static fn(AuditEvent $event): string => $event->outcome, $audit->events), $action . ' ' . $mode);
-        }
-    }
-
-    public function testAnAuditFailureDoesNotChangeAConfirmedItemAction(): void
-    {
-        [$gateway, $audit] = $this->gateway('ok');
-        $audit->failing = true;
-        $gateway->removeItem(9, 3, 11, self::REVISION);
-        self::assertSame([], $audit->events);
-    }
-
-    public function testAnAuditFailureDoesNotChangeAConfirmedSave(): void
-    {
-        [$gateway, $audit] = $this->gateway('ok');
-        $audit->failing = true;
-        self::assertSame(3, $gateway->save(9, 3, $this->edit(), self::REVISION)->id);
-        self::assertSame([], $audit->events);
-    }
-
-    public function testASelectionIsReadInIdOrderAndVerified(): void
-    {
-        [$gateway, , $directory] = $this->gateway('ok');
-        $templates = $gateway->select(9, [2, 5]);
-        self::assertSame([[2, 'Template 2', 3, self::REVISION], [5, 'Template 5', 3, self::REVISION]], array_map(static fn(array $row): array => array_values($row), $templates));
-        self::assertSame([9, 'select', 0, ['ids' => [2, 5]]], array_values(array_intersect_key($this->command($directory), array_flip(['actor', 'action', 'id', 'payload']))));
-    }
-
-    #[DataProvider('unverifiableSelections')]
-    public function testAnUnverifiableSelectionIsNotReturned(string $mode): void
-    {
-        [$gateway] = $this->gateway($mode);
-        $this->expectException(\RuntimeException::class);
-        $gateway->select(9, [2, 5]);
-    }
-
-    /** @return iterable<string, array{string}> */
-    public static function unverifiableSelections(): iterable
-    {
-        foreach (['select_missing', 'select_count', 'select_id', 'select_name', 'select_graphs', 'select_revision', 'select_not_list', 'select_row'] as $mode) {
-            yield $mode => [$mode];
-        }
-    }
-
-    /** @return iterable<string, array{string}> */
-    public static function changes(): iterable
-    {
-        foreach (['delete', 'duplicate', 'resize', 'sync'] as $action) {
-            yield $action => [$action];
-        }
-    }
-
-    private function change(string $action, LegacyGraphTemplateEditorGateway $gateway, GraphTemplateSelection $selection): mixed
-    {
-        return match ($action) {
-            'delete' => $gateway->delete(9, $selection),
-            'duplicate' => $gateway->duplicate(9, $selection, '<template_title> (1)'),
-            'resize' => $gateway->resize(9, $selection, new GraphTemplateResize(640, 200, 1)),
-            'sync' => $gateway->sync(9, $selection, true),
-        };
-    }
-
-    public function testEveryChangeSendsItsSelectionAndAuditsEachTemplate(): void
-    {
-        $selection = new GraphTemplateSelection([2 => self::REVISION, 5 => self::REVISION]);
-        $payloads = ['delete' => ['revisions' => $selection->revisions], 'duplicate' => ['revisions' => $selection->revisions, 'title_format' => '<template_title> (1)'],
-            'resize' => ['revisions' => $selection->revisions, 'resize' => ['width' => 640, 'height' => 200, 'image_format' => 1]], 'sync' => ['revisions' => $selection->revisions, 'quick' => true]];
-        foreach ($payloads as $action => $payload) {
-            [$gateway, $audit, $directory] = $this->gateway('ok');
-            $result = $this->change($action, $gateway, $selection);
-            $command = $this->command($directory);
-            self::assertSame([9, $action, 0, $payload], [$command['actor'], $command['action'], $command['id'], $command['payload']], $action);
-            self::assertSame([['graph-template.' . $action, '2', AuditEvent::SUCCEEDED], ['graph-template.' . $action, '5', AuditEvent::SUCCEEDED]], array_map(static fn(AuditEvent $event): array => [$event->action, $event->targetId, $event->outcome], $audit->events), $action);
-            self::assertSame(['duplicate' => [8, 9], 'sync' => [['id' => 2, 'name' => 'Template 2', 'repairs' => 0], ['id' => 5, 'name' => 'Template 5', 'repairs' => 2]]][$action] ?? null, $result, $action);
-        }
-    }
-
-    #[DataProvider('changes')]
-    public function testARefusedChangeIsAuditedAndNotConfirmed(string $action): void
-    {
-        $selection = new GraphTemplateSelection([2 => self::REVISION, 5 => self::REVISION]);
-        foreach (['denied' => [GraphTemplateAccessDenied::class, AuditEvent::DENIED], 'conflict' => [GraphTemplateConflict::class, AuditEvent::FAILED], 'failed' => [\RuntimeException::class, AuditEvent::FAILED], 'exit' => [\RuntimeException::class, AuditEvent::FAILED]] as $mode => [$exception, $outcome]) {
-            [$gateway, $audit] = $this->gateway($mode);
-            try {
-                $this->change($action, $gateway, $selection);
-                self::fail('A refused change was confirmed: ' . $mode);
-            } catch (\Throwable $error) {
-                self::assertInstanceOf($exception, $error, $mode);
-            }
-            self::assertSame([$outcome, $outcome], array_map(static fn(AuditEvent $event): string => $event->outcome, $audit->events), $mode);
-            self::assertSame(['2', '5'], array_map(static fn(AuditEvent $event): string => $event->targetId, $audit->events), $mode);
-        }
-    }
-
-    #[DataProvider('unverifiableChanges')]
-    public function testAnUnverifiableOutcomeOfDuplicateOrSyncIsNotConfirmed(string $action, string $mode): void
-    {
-        $selection = new GraphTemplateSelection([2 => self::REVISION, 5 => self::REVISION]);
-        [$gateway] = $this->gateway($mode);
-        $this->expectException(\RuntimeException::class);
-        $this->change($action, $gateway, $selection);
-    }
-
-    /** @return iterable<string, array{string, string}> */
-    public static function unverifiableChanges(): iterable
-    {
-        foreach (['duplicate_missing', 'duplicate_count', 'duplicate_id'] as $mode) {
-            yield $mode => ['duplicate', $mode];
-        }
-        foreach (['sync_missing', 'sync_count', 'sync_id', 'sync_name', 'sync_repairs', 'sync_extra'] as $mode) {
-            yield $mode => ['sync', $mode];
-        }
-    }
-
-    public function testAHungWorkerIsNotConfirmed(): void
-    {
-        [, $audit, $directory] = $this->gateway('hang');
-        $short = new LegacyGraphTemplateEditorGateway($this->database(), $audit, $directory, 1.0);
-        $started = microtime(true);
-        try {
-            $short->find(9, 3);
-            self::fail('A worker that never answered was confirmed.');
-        } catch (\RuntimeException $error) {
-            self::assertNotInstanceOf(GraphTemplateConflict::class, $error);
-        }
-        self::assertLessThan(10.0, microtime(true) - $started);
-    }
-
-    private function edit(): GraphTemplateEdit
-    {
-        return GraphTemplateEdit::fromArray(['name' => 'Edge', 'multiple' => false, 'test_source' => true, 'graph_template_graph_id' => 4,
-            'parameters' => ['height' => ['value' => '120', 'override' => true], 'slope_mode' => ['value' => true, 'override' => false]]]);
-    }
-
-    /** @return array<string, mixed> */
-    private function command(string $directory): array
-    {
-        return json_decode((string) file_get_contents($directory . '/command.json'), true, 16, JSON_THROW_ON_ERROR);
-    }
-
-    private function database(): DatabaseConnection
-    {
-        $pdo = new \PDO('sqlite::memory:');
-        $pdo->exec('CREATE TABLE settings(name TEXT, value TEXT)');
-        $pdo->prepare('INSERT INTO settings VALUES (?, ?)')->execute(['path_php_binary', PHP_BINARY]);
-        $database = $this->createMock(DatabaseConnection::class);
-        $database->method('get')->willReturn($pdo);
-
-        return $database;
-    }
-
-    /** @return array{LegacyGraphTemplateEditorGateway, object{events: list<AuditEvent>, failing: bool}, string} */
-    private function gateway(string $mode): array
-    {
-        $directory = sys_get_temp_dir() . '/graph-template-editor-' . bin2hex(random_bytes(8));
-        mkdir($directory . '/bin', 0700, true);
-        $this->directories[] = $directory;
-        file_put_contents($directory . '/mode.json', json_encode($mode, JSON_THROW_ON_ERROR));
-        file_put_contents($directory . '/bin/legacy-graph-template-editor.php', <<<'PHP'
+/** @return array{LegacyGraphTemplateEditorGateway, object{events: list<AuditEvent>, failing: bool}, string} */
+function gateway(string $mode): array
+{
+    $directory = sys_get_temp_dir() . '/graph-template-editor-' . bin2hex(random_bytes(8));
+    mkdir($directory . '/bin', 0700, true);
+    test()->directories = [...test()->directories, $directory];
+    file_put_contents($directory . '/mode.json', json_encode($mode, JSON_THROW_ON_ERROR));
+    file_put_contents($directory . '/bin/legacy-graph-template-editor.php', <<<'PHP'
 <?php
 $input = stream_get_contents(STDIN);
 file_put_contents('command.json', $input);
@@ -433,20 +379,19 @@ if ($mode === 'garbage') { echo "KADUPUL_GRAPH_TEMPLATE_RESULT={not json}\n"; ex
 echo "legacy output\n", 'KADUPUL_GRAPH_TEMPLATE_RESULT=', json_encode($r), PHP_EOL;
 exit($mode === 'exit' ? 1 : 0);
 PHP);
-        $audit = new class implements AuditTrail {
-            /** @var list<AuditEvent> */
-            public array $events = [];
-            public bool $failing = false;
+    $audit = new class implements AuditTrail {
+        /** @var list<AuditEvent> */
+        public array $events = [];
+        public bool $failing = false;
 
-            public function record(AuditEvent $event): void
-            {
-                if ($this->failing) {
-                    throw new \RuntimeException('audit store down');
-                }
-                $this->events[] = $event;
+        public function record(AuditEvent $event): void
+        {
+            if ($this->failing) {
+                throw new \RuntimeException('audit store down');
             }
-        };
+            $this->events[] = $event;
+        }
+    };
 
-        return [new LegacyGraphTemplateEditorGateway($this->database(), $audit, $directory), $audit, $directory];
-    }
+    return [new LegacyGraphTemplateEditorGateway(database(), $audit, $directory), $audit, $directory];
 }

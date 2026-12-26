@@ -13,7 +13,7 @@ use Kadupul\Monitoring\Application\Port\BindingRepository;
 use Kadupul\Monitoring\Infrastructure\Persistence\InMemoryBindingRepository;
 use PHPUnit\Framework\TestCase;
 
-final class InMemoryBindingRepositoryTest extends TestCase
+abstract class InMemoryBindingRepositoryFixture extends TestCase
 {
     use BindingRepositoryContract;
 
@@ -22,3 +22,7 @@ final class InMemoryBindingRepositoryTest extends TestCase
         return new InMemoryBindingRepository();
     }
 }
+
+pest()->extend(InMemoryBindingRepositoryFixture::class);
+
+registerBindingRepositoryContract(InMemoryBindingRepositoryFixture::class);

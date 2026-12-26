@@ -7,13 +7,10 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\EditorWorkerStatus;
 
 use Kadupul\DataInput\Domain\DataInputNotFound;
 use Kadupul\DataInput\Domain\DataQueryRejected;
-use Kadupul\Inventory\Domain\DeviceTemplateConflict;
-use Kadupul\Inventory\Domain\DeviceTemplateNotFound;
-use Kadupul\Inventory\Domain\DeviceTemplateRejected;
 use Kadupul\Graphing\Domain\AggregateTemplateConflict;
 use Kadupul\Graphing\Domain\AggregateTemplateNotFound;
 use Kadupul\Graphing\Domain\AggregateTemplateRegenerationFailed;
@@ -30,61 +27,52 @@ use Kadupul\Graphing\Domain\GraphRejected;
 use Kadupul\Graphing\Domain\GraphTemplateConflict;
 use Kadupul\Graphing\Domain\GraphTemplateNotFound;
 use Kadupul\Graphing\Domain\GraphTemplateRejected;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
+use Kadupul\Inventory\Domain\DeviceTemplateConflict;
+use Kadupul\Inventory\Domain\DeviceTemplateNotFound;
+use Kadupul\Inventory\Domain\DeviceTemplateRejected;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Process\Process;
 
+// How each editor worker answers a command it cannot carry out: the exact
+// result line, the exit status, the log line and the order of the transaction
+// steps. Byte-identical copies of the workers run beside a stand-in bootstrap,
+// whose authorization check throws the chosen exception inside the worker's
+// transaction, so no database server is needed.
+
+const NONCE = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+const LIBRARIES = [
+    'aggregate', 'api_aggregate', 'api_automation', 'api_data_source', 'api_device', 'api_graph', 'api_tree', 'data_query',
+    'graph_data_removal', 'graph_item_editor', 'graph_template_input', 'graphs', 'html_form_template', 'html_graph', 'html_tree',
+    'poller', 'reports', 'rrd', 'snmp', 'sort', 'template', 'utility', 'variables',
+];
 /**
- * How each editor worker answers a command it cannot carry out: the exact
- * result line, the exit status, the log line and the order of the transaction
- * steps. Byte-identical copies of the workers run beside a stand-in bootstrap,
- * whose authorization check throws the chosen exception inside the worker's
- * transaction, so no database server is needed.
+ * worker => [marker, action, realms, refusal status, conflict, not found, rejected, log]
  */
-final class EditorWorkerStatusTest extends TestCase
-{
-    private const string NONCE = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+const WORKERS = [
+    'graph-editor' => ['GRAPH_EDITOR', 'list', '[8,5]', 'rejected', GraphConflict::class, GraphNotFound::class, GraphRejected::class, null],
+    'data-source-editor' => ['DATA_SOURCE', 'list', '[8,3]', 'rejected', DataSourceConflict::class, DataSourceNotFound::class, DataSourceRejected::class, null],
+    'graph-create' => ['GRAPH_CREATE', 'catalog', '[8,5]', 'rejected', null, GraphNotFound::class, GraphRejected::class, null],
+    'data-template-editor' => ['DATA_TEMPLATE', 'find', '[8,11]', 'invalid', DataTemplateConflict::class, DataTemplateNotFound::class, DataTemplateRejected::class, 'Data template operation failed (RuntimeException at data_input_worker.php:N). [DATATEMPLATE]'],
+    'graph-template-editor' => ['GRAPH_TEMPLATE', 'find', '[8,10]', 'invalid', GraphTemplateConflict::class, GraphTemplateNotFound::class, GraphTemplateRejected::class, 'Graph template operation failed (RuntimeException at data_input_worker.php:N). [GRAPHTEMPLATE]'],
+    'aggregate-graph-editor' => ['AGGREGATE_GRAPH', 'save', '[8,5]', 'invalid', AggregateTemplateConflict::class, AggregateTemplateNotFound::class, AggregateTemplateRejected::class, 'Aggregate graph operation failed (RuntimeException at data_input_worker.php:N). [AGGREGATE]'],
+    'aggregate-template-editor' => ['AGGREGATE_TEMPLATE', 'find', '[8,5]', 'invalid', AggregateTemplateConflict::class, AggregateTemplateNotFound::class, AggregateTemplateRejected::class, 'Aggregate template operation failed (RuntimeException at data_input_worker.php:N). [AGGREGATE]'],
+    'data-query' => ['DATA_QUERY', 'find', '[8,13]', 'invalid', \DataInputWorkerConflict::class, DataInputNotFound::class, DataQueryRejected::class, 'Data query operation failed (RuntimeException at data_input_worker.php:N). [DATAQUERY]'],
+    'device-template-editor' => ['DEVICE_TEMPLATE', 'find', '[8,12]', 'invalid', DeviceTemplateConflict::class, DeviceTemplateNotFound::class, DeviceTemplateRejected::class, 'Device template operation failed (RuntimeException at data_input_worker.php:N). [DEVICETEMPLATE]'],
+];
 
-    private const array LIBRARIES = [
-        'aggregate', 'api_aggregate', 'api_automation', 'api_data_source', 'api_device', 'api_graph', 'api_tree', 'data_query',
-        'graph_data_removal', 'graph_item_editor', 'graph_template_input', 'graphs', 'html_form_template', 'html_graph', 'html_tree',
-        'poller', 'reports', 'rrd', 'snmp', 'sort', 'template', 'utility', 'variables',
-    ];
-
-    /**
-     * worker => [marker, action, realms, refusal status, conflict, not found, rejected, log]
-     */
-    private const array WORKERS = [
-        'graph-editor' => ['GRAPH_EDITOR', 'list', '[8,5]', 'rejected', GraphConflict::class, GraphNotFound::class, GraphRejected::class, null],
-        'data-source-editor' => ['DATA_SOURCE', 'list', '[8,3]', 'rejected', DataSourceConflict::class, DataSourceNotFound::class, DataSourceRejected::class, null],
-        'graph-create' => ['GRAPH_CREATE', 'catalog', '[8,5]', 'rejected', null, GraphNotFound::class, GraphRejected::class, null],
-        'data-template-editor' => ['DATA_TEMPLATE', 'find', '[8,11]', 'invalid', DataTemplateConflict::class, DataTemplateNotFound::class, DataTemplateRejected::class, 'Data template operation failed (RuntimeException at data_input_worker.php:N). [DATATEMPLATE]'],
-        'graph-template-editor' => ['GRAPH_TEMPLATE', 'find', '[8,10]', 'invalid', GraphTemplateConflict::class, GraphTemplateNotFound::class, GraphTemplateRejected::class, 'Graph template operation failed (RuntimeException at data_input_worker.php:N). [GRAPHTEMPLATE]'],
-        'aggregate-graph-editor' => ['AGGREGATE_GRAPH', 'save', '[8,5]', 'invalid', AggregateTemplateConflict::class, AggregateTemplateNotFound::class, AggregateTemplateRejected::class, 'Aggregate graph operation failed (RuntimeException at data_input_worker.php:N). [AGGREGATE]'],
-        'aggregate-template-editor' => ['AGGREGATE_TEMPLATE', 'find', '[8,5]', 'invalid', AggregateTemplateConflict::class, AggregateTemplateNotFound::class, AggregateTemplateRejected::class, 'Aggregate template operation failed (RuntimeException at data_input_worker.php:N). [AGGREGATE]'],
-        'data-query' => ['DATA_QUERY', 'find', '[8,13]', 'invalid', \DataInputWorkerConflict::class, DataInputNotFound::class, DataQueryRejected::class, 'Data query operation failed (RuntimeException at data_input_worker.php:N). [DATAQUERY]'],
-        'device-template-editor' => ['DEVICE_TEMPLATE', 'find', '[8,12]', 'invalid', DeviceTemplateConflict::class, DeviceTemplateNotFound::class, DeviceTemplateRejected::class, 'Device template operation failed (RuntimeException at data_input_worker.php:N). [DEVICETEMPLATE]'],
-    ];
-
-    private string $root;
-
-    private string $directory;
-
-    protected function setUp(): void
-    {
-        $this->root = dirname(__DIR__, 2);
-        $this->directory = (string) realpath(sys_get_temp_dir()) . '/editor-worker-status-' . bin2hex(random_bytes(8));
-        $files = new Filesystem();
-        $files->mkdir([$this->directory . '/bin', $this->directory . '/include', $this->directory . '/lib'], 0700);
-        foreach (glob($this->root . '/bin/worker-*.php') ?: [] as $shared) {
-            $files->copy($shared, $this->directory . '/bin/' . basename($shared));
-        }
-        foreach (self::LIBRARIES as $library) {
-            $files->dumpFile($this->directory . '/lib/' . $library . '.php', '<?php');
-        }
-        $files->dumpFile($this->directory . '/include/cli_check.php', sprintf(
-            <<<'PHP'
+beforeEach(function (): void {
+    $this->root = dirname(__DIR__, 2);
+    $this->directory = (string) realpath(sys_get_temp_dir()) . '/editor-worker-status-' . bin2hex(random_bytes(8));
+    $files = new Filesystem();
+    $files->mkdir([$this->directory . '/bin', $this->directory . '/include', $this->directory . '/lib'], 0700);
+    foreach (glob($this->root . '/bin/worker-*.php') ?: [] as $shared) {
+        $files->copy($shared, $this->directory . '/bin/' . basename($shared));
+    }
+    foreach (LIBRARIES as $library) {
+        $files->dumpFile($this->directory . '/lib/' . $library . '.php', '<?php');
+    }
+    $files->dumpFile($this->directory . '/include/cli_check.php', sprintf(
+        <<<'PHP'
             <?php
             require_once %s;
             function fixture_event(string $event): void { file_put_contents(__DIR__ . '/../events', $event . "\n", FILE_APPEND); }
@@ -108,9 +96,9 @@ final class EditorWorkerStatusTest extends TestCase
             $database_sessions = ["$database_hostname:$database_port:$database_default" => new FixtureDatabase('sqlite::memory:')];
             print 'bootstrap output';
             PHP,
-            var_export($this->root . '/include/vendor/autoload.php', true),
-        ));
-        $files->dumpFile($this->directory . '/lib/data_input_worker.php', <<<'PHP'
+        var_export($this->root . '/include/vendor/autoload.php', true),
+    ));
+    $files->dumpFile($this->directory . '/lib/data_input_worker.php', <<<'PHP'
             <?php
             final class DataInputWorkerDenied extends RuntimeException {}
             final class DataInputWorkerConflict extends RuntimeException {}
@@ -120,210 +108,170 @@ final class EditorWorkerStatusTest extends TestCase
                 throw new $class(...$arguments);
             }
             PHP);
-    }
+});
 
-    protected function tearDown(): void
-    {
-        (new Filesystem())->remove($this->directory);
-    }
+afterEach(function (): void {
+    (new Filesystem())->remove($this->directory);
+});
 
-    /** @return iterable<string, array{string, class-string<\Throwable>, list<mixed>, string, string}> */
-    public static function refusals(): iterable
-    {
-        foreach (self::WORKERS as $worker => [, , , $refused, $conflict, $notFound, $rejected, $log]) {
-            $editor = $log === null;
-            // The domain classes do not agree on the order of field and parameters.
-            $arguments = in_array($rejected, [GraphRejected::class, DataSourceRejected::class], true)
-                ? ['Refused.', 'title', ['name' => 'x']]
-                : ['Refused.', ['name' => 'x'], 'title'];
-            yield $worker . ': denied' => [$worker, \DataInputWorkerDenied::class, [], 'denied',
-                $worker === 'aggregate-graph-editor' ? '{"unauthenticated":false}' : '[]'];
-            if ($conflict !== null) {
-                yield $worker . ': conflict' => [$worker, $conflict, ['Changed.'], 'conflict', $editor ? '{"message":"Changed."}' : '[]'];
-            }
-            yield $worker . ': not found' => [$worker, $notFound, ['Gone.'], 'not_found', '{"message":"Gone."}'];
-            yield $worker . ': rejected' => [$worker, $rejected, $arguments, $refused, $worker === 'graph-create' || $editor
-                ? '{"message":"Refused.","field":"title","parameters":{"name":"x"}}'
-                : '{"message":"Refused.","parameters":{"name":"x"},"field":"title"}'];
-            $invalid = $editor
-                ? '{"message":"Invalid command.","field":null,"parameters":[]}'
-                : '{"message":"Invalid command.","parameters":[],"field":null}';
-            yield $worker . ': invalid argument' => [$worker, \InvalidArgumentException::class, ['Internal detail.'], $refused, $invalid];
-            yield $worker . ': malformed JSON' => [$worker, \JsonException::class, ['Internal detail.'], $refused, $invalid];
-            yield $worker . ': unexpected' => [$worker, \RuntimeException::class, ['Internal detail.'], 'failed',
-                $editor ? '{"error":"RuntimeException"}' : '[]'];
+dataset('refusals', function (): iterable {
+    foreach (WORKERS as $worker => [, , , $refused, $conflict, $notFound, $rejected, $log]) {
+        $editor = $log === null;
+        // The domain classes do not agree on the order of field and parameters.
+        $arguments = in_array($rejected, [GraphRejected::class, DataSourceRejected::class], true)
+            ? ['Refused.', 'title', ['name' => 'x']]
+            : ['Refused.', ['name' => 'x'], 'title'];
+        yield $worker . ': denied' => [$worker, \DataInputWorkerDenied::class, [], 'denied',
+            $worker === 'aggregate-graph-editor' ? '{"unauthenticated":false}' : '[]'];
+        if ($conflict !== null) {
+            yield $worker . ': conflict' => [$worker, $conflict, ['Changed.'], 'conflict', $editor ? '{"message":"Changed."}' : '[]'];
         }
-        // New Graphs has no conflict answer: a conflict is an unexpected failure there.
-        yield 'graph-create: conflict is unexpected' => ['graph-create', GraphConflict::class, ['Changed.'], 'failed',
-            '{"error":"Kadupul\\\\Graphing\\\\Domain\\\\GraphConflict"}'];
-        foreach (['aggregate-graph-editor', 'aggregate-template-editor'] as $worker) {
-            yield $worker . ': regeneration failed' => [$worker, AggregateTemplateRegenerationFailed::class, [], 'regeneration_failed', '[]'];
-        }
-    }
-
-    /**
-     * @param class-string<\Throwable> $class
-     * @param list<mixed> $arguments
-     */
-    #[DataProvider('refusals')]
-    public function testARefusedCommandIsRolledBackAndAnswered(string $worker, string $class, array $arguments, string $status, string $result): void
-    {
-        [$marker, $action, $realms, , , , , $log] = self::WORKERS[$worker];
-
-        $run = $this->worker($worker, $this->command($action), [$class, $arguments]);
-
-        self::assertSame(
-            'KADUPUL_' . $marker . '_RESULT={"actor":7,"action":"' . $action . '","request_id":0,"nonce":"' . self::NONCE . '","status":"' . $status . '","result":' . $result . "}\n",
-            $run['stdout'],
-        );
-        self::assertSame([1, ''], [$run['exit'], $run['stderr']]);
-        $logged = $log !== null && $class === \RuntimeException::class;
-        // The template workers log before their finally block rolls back.
-        self::assertSame([
-            'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ', 'begin', 'authorize ' . $realms . ' in a transaction',
-            ...($logged ? [$log] : []), 'rollback',
-        ], $run['events']);
-    }
-
-    /** @return iterable<string, array{string, string}> */
-    public static function editors(): iterable
-    {
-        foreach (self::WORKERS as $worker => [1 => $action]) {
-            yield $worker => [$worker, $action];
-        }
-    }
-
-    #[DataProvider('editors')]
-    public function testInputThatIsNotACommandOpensNoTransaction(string $worker, string $action): void
-    {
-        [$marker, , , $refused] = self::WORKERS[$worker];
-        $result = self::WORKERS[$worker][7] === null
+        yield $worker . ': not found' => [$worker, $notFound, ['Gone.'], 'not_found', '{"message":"Gone."}'];
+        yield $worker . ': rejected' => [$worker, $rejected, $arguments, $refused, $worker === 'graph-create' || $editor
+            ? '{"message":"Refused.","field":"title","parameters":{"name":"x"}}'
+            : '{"message":"Refused.","parameters":{"name":"x"},"field":"title"}'];
+        $invalid = $editor
             ? '{"message":"Invalid command.","field":null,"parameters":[]}'
             : '{"message":"Invalid command.","parameters":[],"field":null}';
-        foreach (['', '[]', '7', $this->command('unknown'), $this->command($action, ['nonce' => 'short']), $this->command($action, ['actor' => 0]),
-            $this->command($action, ['id' => -1]), $this->command($action, ['extra' => 1]), $this->command($action, ['payload' => 1])] as $input) {
-            $run = $this->worker($worker, $input, null);
-            $sent = json_decode($input, true);
-            $sent = is_array($sent) ? $sent : [];
-            $echoed = json_encode(['actor' => $sent['actor'] ?? 0, 'action' => $sent['action'] ?? '', 'request_id' => $sent['id'] ?? 0,
-                'nonce' => $sent['nonce'] ?? '', 'status' => $refused], JSON_THROW_ON_ERROR);
-
-            self::assertSame('KADUPUL_' . $marker . '_RESULT=' . substr($echoed, 0, -1) . ',"result":' . $result . "}\n", $run['stdout'], $input);
-            self::assertSame([1, '', []], [$run['exit'], $run['stderr'], $run['events']], $input);
-        }
+        yield $worker . ': invalid argument' => [$worker, \InvalidArgumentException::class, ['Internal detail.'], $refused, $invalid];
+        yield $worker . ': malformed JSON' => [$worker, \JsonException::class, ['Internal detail.'], $refused, $invalid];
+        yield $worker . ': unexpected' => [$worker, \RuntimeException::class, ['Internal detail.'], 'failed',
+            $editor ? '{"error":"RuntimeException"}' : '[]'];
     }
-
-    #[DataProvider('editors')]
-    public function testACollectorOpensNoTransaction(string $worker, string $action): void
-    {
-        [$marker, , , , , , , $log] = self::WORKERS[$worker];
-
-        $run = $this->worker($worker, $this->command($action), null, '2');
-
-        self::assertSame(
-            'KADUPUL_' . $marker . '_RESULT={"actor":7,"action":"' . $action . '","request_id":0,"nonce":"' . self::NONCE . '","status":"failed","result":'
-                . ($log === null ? '{"error":"RuntimeException"}' : '[]') . "}\n",
-            $run['stdout'],
-        );
-        self::assertSame(1, $run['exit']);
-        self::assertCount($log === null ? 0 : 1, $run['events']);
-        self::assertStringNotContainsString('begin', implode("\n", $run['events']));
+    // New Graphs has no conflict answer: a conflict is an unexpected failure there.
+    yield 'graph-create: conflict is unexpected' => ['graph-create', GraphConflict::class, ['Changed.'], 'failed',
+        '{"error":"Kadupul\\\\Graphing\\\\Domain\\\\GraphConflict"}'];
+    foreach (['aggregate-graph-editor', 'aggregate-template-editor'] as $worker) {
+        yield $worker . ': regeneration failed' => [$worker, AggregateTemplateRegenerationFailed::class, [], 'regeneration_failed', '[]'];
     }
+});
 
-    /** @return iterable<string, array{class-string<\Throwable>, string, string, list<string>}> */
-    public static function treeRefusals(): iterable
-    {
-        yield 'denied' => [\DataInputWorkerDenied::class, 'denied', '{"unauthenticated":false}', []];
-        yield 'invalid argument' => [\InvalidArgumentException::class, 'invalid', '{"message":"Detail."}', []];
-        yield 'unexpected' => [\RuntimeException::class, 'failed', '[]', ['ERROR: Tree node worker failed: RuntimeException [WEBLOG]']];
+test('a refused command is rolled back and answered', function (string $worker, string $class, array $arguments, string $status, string $result): void {
+    [$marker, $action, $realms, , , , , $log] = WORKERS[$worker];
+
+    $run = worker($worker, command($action), [$class, $arguments]);
+
+    expect($run['stdout'])->toBe('KADUPUL_' . $marker . '_RESULT={"actor":7,"action":"' . $action . '","request_id":0,"nonce":"' . NONCE . '","status":"' . $status . '","result":' . $result . "}\n")
+        ->and([$run['exit'], $run['stderr']])->toBe([1, '']);
+    $logged = $log !== null && $class === \RuntimeException::class;
+    // The template workers log before their finally block rolls back.
+    expect($run['events'])->toBe([
+        'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ', 'begin', 'authorize ' . $realms . ' in a transaction',
+        ...($logged ? [$log] : []), 'rollback',
+    ]);
+})->with('refusals');
+
+dataset('editors', function (): iterable {
+    foreach (WORKERS as $worker => [1 => $action]) {
+        yield $worker => [$worker, $action];
     }
+});
 
-    /**
-     * @param class-string<\Throwable> $class
-     * @param list<string> $logged
-     */
-    #[DataProvider('treeRefusals')]
-    public function testARefusedTreeCommandIsRolledBackAndAnswered(string $class, string $status, string $result, array $logged): void
-    {
-        $run = $this->worker('tree-nodes', $this->command('items'), [$class, ['Detail.']]);
+test('input that is not a command opens no transaction', function (string $worker, string $action): void {
+    [$marker, , , $refused] = WORKERS[$worker];
+    $result = WORKERS[$worker][7] === null
+        ? '{"message":"Invalid command.","field":null,"parameters":[]}'
+        : '{"message":"Invalid command.","parameters":[],"field":null}';
+    foreach (['', '[]', '7', command('unknown'), command($action, ['nonce' => 'short']), command($action, ['actor' => 0]),
+        command($action, ['id' => -1]), command($action, ['extra' => 1]), command($action, ['payload' => 1])] as $input) {
+        $run = worker($worker, $input, null);
+        $sent = json_decode($input, true);
+        $sent = is_array($sent) ? $sent : [];
+        $echoed = json_encode(['actor' => $sent['actor'] ?? 0, 'action' => $sent['action'] ?? '', 'request_id' => $sent['id'] ?? 0,
+            'nonce' => $sent['nonce'] ?? '', 'status' => $refused], JSON_THROW_ON_ERROR);
 
-        self::assertSame(
-            'KADUPUL_TREE_NODE_RESULT={"status":"' . $status . '","actor":7,"action":"items","request_id":0,"nonce":"' . self::NONCE . '","result":' . $result . "}\n",
-            $run['stdout'],
-        );
-        self::assertSame([1, ''], [$run['exit'], $run['stderr']]);
-        self::assertSame(['begin', 'authorize [8,4] in a transaction', 'rollback', ...$logged], $run['events']);
+        expect($run['stdout'])->toBe('KADUPUL_' . $marker . '_RESULT=' . substr($echoed, 0, -1) . ',"result":' . $result . "}\n", $input)
+            ->and([$run['exit'], $run['stderr'], $run['events']])->toBe([1, '', []], $input);
     }
+})->with('editors');
 
-    /** @return iterable<string, array{string, string, string}> */
-    public static function fieldWorkers(): iterable
-    {
-        yield 'association columns' => ['data-query-fields', 'KADUPUL_DATA_QUERY_FIELDS_RESULT',
-            '{"status":"ok","result":{"xml":"found","fields":{"ifName":"ifName (Name)","ifIn":"ifIn ()"}}}'];
-        yield 'rule columns' => ['automation-rule-fields', 'KADUPUL_AUTOMATION_RULE_FIELDS_RESULT',
-            '{"status":"ok","result":{"query_id":4,"fields":{"ifIndex":"ifIndex - Index","ifName":"ifName - Name"}}}'];
+test('a collector opens no transaction', function (string $worker, string $action): void {
+    [$marker, , , , , , , $log] = WORKERS[$worker];
+
+    $run = worker($worker, command($action), null, '2');
+
+    expect($run['stdout'])->toBe('KADUPUL_' . $marker . '_RESULT={"actor":7,"action":"' . $action . '","request_id":0,"nonce":"' . NONCE . '","status":"failed","result":'
+            . ($log === null ? '{"error":"RuntimeException"}' : '[]') . "}\n")
+        ->and($run['exit'])->toBe(1)
+        ->and($run['events'])->toHaveCount($log === null ? 0 : 1)
+        ->and(implode("\n", $run['events']))->not->toContain('begin');
+})->with('editors');
+
+dataset('tree refusals', function (): iterable {
+    yield 'denied' => [\DataInputWorkerDenied::class, 'denied', '{"unauthenticated":false}', []];
+    yield 'invalid argument' => [\InvalidArgumentException::class, 'invalid', '{"message":"Detail."}', []];
+    yield 'unexpected' => [\RuntimeException::class, 'failed', '[]', ['ERROR: Tree node worker failed: RuntimeException [WEBLOG]']];
+});
+
+test('a refused tree command is rolled back and answered', function (string $class, string $status, string $result, array $logged): void {
+    $run = worker('tree-nodes', command('items'), [$class, ['Detail.']]);
+
+    expect($run['stdout'])->toBe('KADUPUL_TREE_NODE_RESULT={"status":"' . $status . '","actor":7,"action":"items","request_id":0,"nonce":"' . NONCE . '","result":' . $result . "}\n")
+        ->and([$run['exit'], $run['stderr']])->toBe([1, ''])
+        ->and($run['events'])->toBe(['begin', 'authorize [8,4] in a transaction', 'rollback', ...$logged]);
+})->with('tree refusals');
+
+dataset('field workers', function (): iterable {
+    yield 'association columns' => ['data-query-fields', 'KADUPUL_DATA_QUERY_FIELDS_RESULT',
+        '{"status":"ok","result":{"xml":"found","fields":{"ifName":"ifName (Name)","ifIn":"ifIn ()"}}}'];
+    yield 'rule columns' => ['automation-rule-fields', 'KADUPUL_AUTOMATION_RULE_FIELDS_RESULT',
+        '{"status":"ok","result":{"query_id":4,"fields":{"ifIndex":"ifIndex - Index","ifName":"ifName - Name"}}}'];
+});
+
+test('the data query columns are chosen and labelled', function (string $worker, string $marker, string $answer): void {
+    $run = worker($worker, '{"snmp_query_id":4}', null);
+
+    expect($run['stdout'])->toBe($marker . '=' . $answer . "\n")
+        ->and([$run['exit'], $run['stderr']])->toBe([0, '']);
+
+    foreach (['', '[]', '{"snmp_query_id":"4"}', '{"snmp_query_id":0}', '{"snmp_query_id":4,"x":1}'] as $input) {
+        $refused = worker($worker, $input, null);
+
+        expect($refused['stdout'])->toBe($marker . '={"status":"failed","result":{}}' . "\n", $input)
+            ->and($refused['exit'])->toBe(1, $input);
     }
+})->with('field workers');
 
-    #[DataProvider('fieldWorkers')]
-    public function testTheDataQueryColumnsAreChosenAndLabelled(string $worker, string $marker, string $answer): void
-    {
-        $run = $this->worker($worker, '{"snmp_query_id":4}', null);
+// These three once retried such a buffer for ever; the process timeout
+// turns that into an error.
+test('a buffer that cannot be removed ends the worker without success', function (): void {
+    $unremovable = '$none = set_error_handler(static fn(): bool => true, E_NOTICE); ob_start(null, 0, PHP_OUTPUT_HANDLER_STDFLAGS & ~PHP_OUTPUT_HANDLER_REMOVABLE);';
+    file_put_contents($this->directory . '/include/cli_check.php', $unremovable, FILE_APPEND);
 
-        self::assertSame($marker . '=' . $answer . "\n", $run['stdout']);
-        self::assertSame([0, ''], [$run['exit'], $run['stderr']]);
+    foreach (['aggregate-template-editor' => 'AGGREGATE_TEMPLATE', 'device-template-editor' => 'DEVICE_TEMPLATE'] as $worker => $marker) {
+        $run = worker($worker, '[]', null);
 
-        foreach (['', '[]', '{"snmp_query_id":"4"}', '{"snmp_query_id":0}', '{"snmp_query_id":4,"x":1}'] as $input) {
-            $refused = $this->worker($worker, $input, null);
-
-            self::assertSame($marker . '={"status":"failed","result":{}}' . "\n", $refused['stdout'], $input);
-            self::assertSame(1, $refused['exit'], $input);
-        }
+        expect($run['stdout'])->toBe('bootstrap outputKADUPUL_' . $marker . '_RESULT={"actor":0,"action":"","request_id":0,"nonce":"","status":"failed","result":[]}' . "\n")
+            ->and($run['exit'])->toBe(1);
     }
+    $run = worker('data-query-fields', '{"snmp_query_id":4}', null);
+    expect([$run['stdout'], $run['exit']])->toBe(['bootstrap output', 1]);
+});
 
-    /**
-     * These three once retried such a buffer for ever; the process timeout
-     * turns that into an error.
-     */
-    public function testABufferThatCannotBeRemovedEndsTheWorkerWithoutSuccess(): void
-    {
-        $unremovable = '$none = set_error_handler(static fn(): bool => true, E_NOTICE); ob_start(null, 0, PHP_OUTPUT_HANDLER_STDFLAGS & ~PHP_OUTPUT_HANDLER_REMOVABLE);';
-        file_put_contents($this->directory . '/include/cli_check.php', $unremovable, FILE_APPEND);
+/** @param array<string, mixed> $change */
+function command(string $action, array $change = []): string
+{
+    return json_encode($change + ['actor' => 7, 'action' => $action, 'id' => 0, 'nonce' => NONCE, 'payload' => []], JSON_THROW_ON_ERROR);
+}
 
-        foreach (['aggregate-template-editor' => 'AGGREGATE_TEMPLATE', 'device-template-editor' => 'DEVICE_TEMPLATE'] as $worker => $marker) {
-            $run = $this->worker($worker, '[]', null);
+/**
+ * @param array{class-string<\Throwable>, list<mixed>}|null $throw
+ * @return array{exit: ?int, stdout: string, stderr: string, events: list<string>}
+ */
+function worker(string $worker, string $command, ?array $throw, string $poller = '1'): array
+{
+    $script = test()->directory . '/bin/legacy-' . $worker . '.php';
+    copy(test()->root . '/bin/legacy-' . $worker . '.php', $script);
+    @unlink(test()->directory . '/events');
+    $process = new Process(
+        [PHP_BINARY, '-d', 'auto_prepend_file=', $script],
+        test()->directory,
+        ['FIXTURE_POLLER' => $poller, 'FIXTURE_THROW' => json_encode($throw, JSON_THROW_ON_ERROR)],
+        $command,
+        30,
+    );
+    $process->run();
+    $events = is_file(test()->directory . '/events') ? (file(test()->directory . '/events', FILE_IGNORE_NEW_LINES) ?: []) : [];
 
-            self::assertSame('bootstrap outputKADUPUL_' . $marker . '_RESULT={"actor":0,"action":"","request_id":0,"nonce":"","status":"failed","result":[]}' . "\n", $run['stdout']);
-            self::assertSame(1, $run['exit']);
-        }
-        $run = $this->worker('data-query-fields', '{"snmp_query_id":4}', null);
-        self::assertSame(['bootstrap output', 1], [$run['stdout'], $run['exit']]);
-    }
-
-    /** @param array<string, mixed> $change */
-    private function command(string $action, array $change = []): string
-    {
-        return json_encode($change + ['actor' => 7, 'action' => $action, 'id' => 0, 'nonce' => self::NONCE, 'payload' => []], JSON_THROW_ON_ERROR);
-    }
-
-    /**
-     * @param array{class-string<\Throwable>, list<mixed>}|null $throw
-     * @return array{exit: ?int, stdout: string, stderr: string, events: list<string>}
-     */
-    private function worker(string $worker, string $command, ?array $throw, string $poller = '1'): array
-    {
-        $script = $this->directory . '/bin/legacy-' . $worker . '.php';
-        copy($this->root . '/bin/legacy-' . $worker . '.php', $script);
-        @unlink($this->directory . '/events');
-        $process = new Process(
-            [PHP_BINARY, '-d', 'auto_prepend_file=', $script],
-            $this->directory,
-            ['FIXTURE_POLLER' => $poller, 'FIXTURE_THROW' => json_encode($throw, JSON_THROW_ON_ERROR)],
-            $command,
-            30,
-        );
-        $process->run();
-        $events = is_file($this->directory . '/events') ? (file($this->directory . '/events', FILE_IGNORE_NEW_LINES) ?: []) : [];
-
-        return ['exit' => $process->getExitCode(), 'stdout' => $process->getOutput(), 'stderr' => $process->getErrorOutput(), 'events' => $events];
-    }
+    return ['exit' => $process->getExitCode(), 'stdout' => $process->getOutput(), 'stderr' => $process->getErrorOutput(), 'events' => $events];
 }

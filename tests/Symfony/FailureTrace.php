@@ -19,7 +19,8 @@ final class FailureTrace
     {
         $frames = [];
         foreach ($failure->getTrace() as $frame) {
-            if (str_starts_with($frame['class'] ?? '', 'PHPUnit\\')) {
+            $class = $frame['class'] ?? '';
+            if (str_starts_with($class, 'PHPUnit\\') || str_starts_with($class, 'Pest\\') || str_starts_with($class, 'P\\')) {
                 break;
             }
             $frames[] = $frame;

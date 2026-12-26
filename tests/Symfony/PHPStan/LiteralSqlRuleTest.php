@@ -12,8 +12,6 @@ namespace Kadupul\Tests\PHPStan;
 use Kadupul\Tools\PHPStan\Rules\LiteralSqlRule;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * PHPStan's archive declares its own copy of PhpParser. When Pest runs
@@ -22,24 +20,39 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  *
  * @extends RuleTestCase<LiteralSqlRule>
  */
-#[RunTestsInSeparateProcesses]
-#[PreserveGlobalState(false)]
-final class LiteralSqlRuleTest extends RuleTestCase
+abstract class LiteralSqlRuleFixture extends RuleTestCase
 {
-    private const string FIXTURES = __DIR__ . '/Fixture/LiteralSql/';
+    protected const string FIXTURES = __DIR__ . '/Fixture/LiteralSql/';
 
     protected function getRule(): Rule
     {
         return new LiteralSqlRule(self::createReflectionProvider());
     }
 
-    public function testAcceptsSqlBuiltFromTheSourceCode(): void
+    protected static function message(string $class, string $method, ?string $why = null): string
     {
-        $this->analyse([self::FIXTURES . 'Accepted.php'], []);
+        return sprintf(
+            'SQL passed to %s::%s() is built from a runtime value%s. Bind values as parameters (ArrayParameterType for IN lists) and take identifiers from a literal allowlist.',
+            $class,
+            $method,
+            $why === null ? '' : ' (' . $why . ')',
+        );
     }
+}
 
-    public function testRejectsSqlBuiltFromRuntimeValues(): void
-    {
+// Only the child may boot RuleTestCase and register PHPStan's parser.
+if (\Kadupul\Tests\inIsolatedProcess()) {
+    pest()->extend(LiteralSqlRuleFixture::class);
+}
+
+test('accepts sql built from the source code', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        $this->analyse([self::FIXTURES . 'Accepted.php'], []);
+    });
+});
+
+test('rejects sql built from runtime values', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $this->analyse([self::FIXTURES . 'Rejected.php'], [
             [self::message('Doctrine\\DBAL\\Connection', 'fetchOne'), 23],
             [self::message('Doctrine\\DBAL\\Connection', 'fetchOne'), 24],
@@ -62,10 +75,11 @@ final class LiteralSqlRuleTest extends RuleTestCase
             [self::message('Doctrine\\DBAL\\Query\\Expression\\ExpressionBuilder', 'eq'), 46],
             [self::message('Doctrine\\DBAL\\Query\\QueryBuilder', 'orderBy'), 47],
         ]);
-    }
+    });
+});
 
-    public function testClosesTheEdgesOfEachAcceptedForm(): void
-    {
+test('closes the edges of each accepted form', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $this->analyse([self::FIXTURES . 'EdgeCases.php'], [
             [self::message('Doctrine\\DBAL\\Connection', '?', 'the method name is dynamic'), 25],
             [self::message('Doctrine\\DBAL\\Connection', 'fetchOne'), 26],
@@ -91,10 +105,11 @@ final class LiteralSqlRuleTest extends RuleTestCase
             [self::message('Doctrine\\DBAL\\Connection', 'fetchOne'), 56],
             [self::message('Doctrine\\DBAL\\Query\\QueryBuilder', 'andWhere'), 57],
         ]);
-    }
+    });
+});
 
-    public function testRejectsIndirectRoutesToASink(): void
-    {
+test('rejects indirect routes to a sink', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $this->analyse([self::FIXTURES . 'Indirect.php'], [
             [self::message('Doctrine\\DBAL\\Connection', 'executeQuery'), 24],
             [self::message('Doctrine\\DBAL\\Connection', 'fetchOne'), 26],
@@ -128,32 +143,24 @@ final class LiteralSqlRuleTest extends RuleTestCase
             [self::message('Doctrine\\DBAL\\Connection', 'executeQuery', 'it is called through a callable array'), 68],
             [self::message('Doctrine\\DBAL\\Connection', 'executeQuery', 'it is called through a callable array'), 69],
         ]);
-    }
+    });
+});
 
-    public function testRecognisesConnectionSubclasses(): void
-    {
+test('recognises connection subclasses', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $this->analyse([self::FIXTURES . 'Subclass.php'], [
             [self::message('Doctrine\DBAL\Connection', 'fetchOne'), 18],
         ]);
-    }
+    });
+});
 
-    public function testErrorsCarryTheBaselineIdentifier(): void
-    {
+test('errors carry the baseline identifier', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $errors = $this->gatherAnalyserErrors([self::FIXTURES . 'Rejected.php']);
 
         self::assertNotEmpty($errors);
         foreach ($errors as $error) {
             self::assertSame(LiteralSqlRule::IDENTIFIER, $error->getIdentifier());
         }
-    }
-
-    private static function message(string $class, string $method, ?string $why = null): string
-    {
-        return sprintf(
-            'SQL passed to %s::%s() is built from a runtime value%s. Bind values as parameters (ArrayParameterType for IN lists) and take identifiers from a literal allowlist.',
-            $class,
-            $method,
-            $why === null ? '' : ' (' . $why . ')',
-        );
-    }
-}
+    });
+});

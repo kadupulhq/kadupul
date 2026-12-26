@@ -5,7 +5,7 @@
 
 require_once __DIR__ . '/../Helpers/BoostRecoveryContract.php';
 
-final class BoostRecoveryDatabaseTest extends BoostRecoveryContract
+abstract class BoostRecoveryDatabaseFixture extends BoostRecoveryContract
 {
     protected function setUp(): void
     {
@@ -19,3 +19,7 @@ final class BoostRecoveryDatabaseTest extends BoostRecoveryContract
         return true;
     }
 }
+
+pest()->extend(BoostRecoveryDatabaseFixture::class);
+
+registerBoostRecoveryContract();

@@ -62,6 +62,7 @@ if (!function_exists('cacti_trim_dir_separator')) {
 }
 
 require_once dirname(__DIR__, 3) . '/Helpers/SpikekillPathFunctions.php';
+loadSpikekillPathFunctions();
 
 require_once dirname(__DIR__, 4) . '/lib/spikekill.php';
 

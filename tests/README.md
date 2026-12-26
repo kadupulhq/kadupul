@@ -1,5 +1,8 @@
 # Test suites on main
 
+See the [Pest migration checkpoint](../docs/testing/pest-migration.md) for the
+case map, live comparison contracts, unresolved goldens, scorecard and replays.
+
 Use `mise` with the versions in `mise.toml`. Install the locked application
 dependencies with `mise exec -- composer install` and the independent test
 dependencies with `mise exec -- composer install --working-dir=tests`.
@@ -24,7 +27,7 @@ is no aggregate command that establishes that all CI checks passed.
 | Command | Discovery and prerequisites |
 | --- | --- |
 | `make test-characterization` | Ordered container scenarios and committed goldens; see the [characterization guide](../docs/testing/README.md). Requires Docker Compose. |
-| `make test-symfony` | Application PHPUnit 13, `phpunit-symfony.xml`, `tests/Symfony`. Also available through `composer test`. |
+| `make test-symfony` | Pest 5 with PHPUnit 13, `phpunit-symfony.xml`, `tests/Symfony`. Also available through `composer test`. |
 | `make test-legacy` | Pest 5, `tests/phpunit-spikekill.xml`: its explicit legacy regression suites, beyond spike removal. CI exercises privileged and unprivileged variants. |
 | `make test-database` | Pest 5, `tests/phpunit-database.xml`: the explicit database contract files. Prepare a disposable database and set the `BOOST_DB_*` connection variables as in the CI database matrix; these tests perform writes. |
 | `make test-unit-coverage` | Pest 5, `tests/phpunit-coverage.xml`: the configured Unit, HandOff, handoff and mutation contribution, with existing exclusions preserved. Requires PCOV or Xdebug; writes its configured Clover report. |
@@ -44,7 +47,7 @@ After installing both locked PHP dependency trees, run the verifier's parser and
 native omission regression with:
 
 ```sh
-mise exec -- php include/vendor/bin/phpunit --no-configuration --bootstrap include/vendor/autoload.php --fail-on-empty-test-suite tests/tools/PestInventoryTest.php
+mise exec -- php tests/vendor/bin/pest --test-directory=. --no-configuration --bootstrap include/vendor/autoload.php --fail-on-empty-test-suite tests/tools/PestInventoryTest.php
 ```
 
 Pass native runner arguments directly when narrowing or inspecting discovery:

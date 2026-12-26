@@ -7,53 +7,49 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-use PHPUnit\Framework\TestCase;
+namespace Kadupul\Tests\Integration\DeviceQueryConnectionDatabase;
+
 use Symfony\Component\Process\Process;
 
-final class DeviceQueryConnectionDatabaseTest extends TestCase
-{
-    public function testLegacyRefreshFailureRemainsNonThrowingWithTheStrictFlagAbsentOrFalse(): void
-    {
-        if (!getenv('KADUPUL_TEST_MYSQL_DSN')) {
-            self::markTestSkipped('KADUPUL_TEST_MYSQL_DSN is required for database contracts');
-        }
-        foreach (['add', 'change'] as $operation) {
-            foreach (['absent', 'false-flag'] as $flag) {
-                $process = new Process([PHP_BINARY, __DIR__ . '/../Fixtures/query-association-connection-native.php', $operation, 'local', 'commit', 'failed-refresh', $flag], dirname(__DIR__, 2));
-                $process->mustRun();
-                self::assertSame('', $process->getErrorOutput());
-                $result = json_decode($process->getOutput(), true, 32, JSON_THROW_ON_ERROR);
-                self::assertSame([[7, 9]], $result['reindexes']);
-                self::assertSame(2, $result['rows'][0]['mapping']);
-            }
+test('legacy refresh failure remains non throwing with the strict flag absent or false', function (): void {
+    if (!getenv('KADUPUL_TEST_MYSQL_DSN')) {
+        $this->markTestSkipped('KADUPUL_TEST_MYSQL_DSN is required for database contracts');
+    }
+    foreach (['add', 'change'] as $operation) {
+        foreach (['absent', 'false-flag'] as $flag) {
+            $process = new Process([PHP_BINARY, __DIR__ . '/../Fixtures/query-association-connection-native.php', $operation, 'local', 'commit', 'failed-refresh', $flag], dirname(__DIR__, 2));
+            $process->mustRun();
+            expect($process->getErrorOutput())->toBe('');
+            $result = json_decode($process->getOutput(), true, 32, JSON_THROW_ON_ERROR);
+            expect($result['reindexes'])->toBe([[7, 9]])
+                ->and($result['rows'][0]['mapping'])->toBe(2);
         }
     }
+});
 
-    public function testLegacyQueryApisReuseTheWorkerConnectionAndPreserveItsTransaction(): void
-    {
-        if (!getenv('KADUPUL_TEST_MYSQL_DSN')) {
-            self::markTestSkipped('KADUPUL_TEST_MYSQL_DSN is required for database contracts');
-        }
-        foreach (['add', 'change', 'remove'] as $operation) {
-            foreach (['local', 'remote'] as $location) {
-                foreach (['commit', 'rollback'] as $outcome) {
-                    $process = new Process([PHP_BINARY, __DIR__ . '/../Fixtures/query-association-connection-native.php', $operation, $location, $outcome], dirname(__DIR__, 2));
-                    $process->mustRun();
-                    self::assertSame('', $process->getErrorOutput());
-                    $result = json_decode($process->getOutput(), true, 32, JSON_THROW_ON_ERROR);
-                    self::assertTrue($result['same_connection']);
-                    self::assertSame([true, true], $result['transactions']);
-                    self::assertSame($result['expected_connections'], $result['connections']);
-                    self::assertSame($operation === 'remove' ? [] : [[7, 9]], $result['reindexes']);
-                    foreach ($result['rows'] as $index => $row) {
-                        $changed = $outcome === 'commit' && ($index === 0 || $location === 'remote');
-                        self::assertSame($changed ? ($operation === 'remove' ? false : 2) : 1, $row['mapping']);
-                        self::assertSame($changed && $operation === 'remove' ? 0 : 1, $row['cache']);
-                        self::assertSame($changed && $operation !== 'add' ? 0 : 1, $row['reindex']);
-                        self::assertSame(3, $row['unrelated']);
-                    }
+test('legacy query apis reuse the worker connection and preserve its transaction', function (): void {
+    if (!getenv('KADUPUL_TEST_MYSQL_DSN')) {
+        $this->markTestSkipped('KADUPUL_TEST_MYSQL_DSN is required for database contracts');
+    }
+    foreach (['add', 'change', 'remove'] as $operation) {
+        foreach (['local', 'remote'] as $location) {
+            foreach (['commit', 'rollback'] as $outcome) {
+                $process = new Process([PHP_BINARY, __DIR__ . '/../Fixtures/query-association-connection-native.php', $operation, $location, $outcome], dirname(__DIR__, 2));
+                $process->mustRun();
+                expect($process->getErrorOutput())->toBe('');
+                $result = json_decode($process->getOutput(), true, 32, JSON_THROW_ON_ERROR);
+                expect($result['same_connection'])->toBeTrue()
+                    ->and($result['transactions'])->toBe([true, true])
+                    ->and($result['connections'])->toBe($result['expected_connections'])
+                    ->and($result['reindexes'])->toBe($operation === 'remove' ? [] : [[7, 9]]);
+                foreach ($result['rows'] as $index => $row) {
+                    $changed = $outcome === 'commit' && ($index === 0 || $location === 'remote');
+                    expect($row['mapping'])->toBe($changed ? ($operation === 'remove' ? false : 2) : 1)
+                        ->and($row['cache'])->toBe($changed && $operation === 'remove' ? 0 : 1)
+                        ->and($row['reindex'])->toBe($changed && $operation !== 'add' ? 0 : 1)
+                        ->and($row['unrelated'])->toBe(3);
                 }
             }
         }
     }
-}
+});

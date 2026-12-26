@@ -11,105 +11,6 @@ abstract class BoostRecoveryContract extends TestCase
 {
     use \PestCodeCoverageCompatibility;
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('scenarios')]
-    public function testRecoveryKeepsUnacknowledgedOrChangedSamples(string $scenario, string $sourceTable): void
-    {
-        $state = $this->runNative($scenario, $sourceTable);
-        $failures = array('final-failure', 'partial-failure', 'delete-failure', 'oversized', 'missing-remote', 'missing-local', 'exact-boundary', 'changed-row', 'case-change', 'space-change', 'envelope-overflow', 'main-failure');
-        if (str_starts_with($scenario, 'main-')) {
-            $succeeded = in_array($scenario, array('main-success', 'main-both-success'), true);
-            self::assertSame(!$succeeded ? 1 : 0, $state['exit']);
-            self::assertSame(!$succeeded ? 5 : 2, $state['status']);
-            self::assertCount(!$succeeded ? 3 : 0, $state['local']);
-            self::assertCount(!$succeeded ? 0 : 3, $state['remote']);
-            self::assertSame(!$succeeded, $state['pid'] !== false);
-            self::assertCount(in_array($scenario, array('main-failure', 'main-both-failure'), true) ? 1 : 0, $state['rejectedPackets']);
-            self::assertCount($scenario === 'main-both-failure' ? 3 : 0, $state['otherLocal']);
-            if ($scenario === 'main-both-success') {
-                self::assertSame(6, $state['records']);
-            }
-            if (str_starts_with($scenario, 'main-missing-')) {
-                self::assertSame(array(), $state['queries']);
-                self::assertSame(0, $state['insertCalls']);
-                self::assertSame(0, $state['deleteCalls']);
-            }
-            return;
-        }
-        self::assertCount(1, $state['otherLocal']);
-        self::assertSame('other queue', $state['otherLocal'][0]['output']);
-        self::assertSame(0, $state['exit']);
-        self::assertSame(!in_array($scenario, $failures, true), $state['success']);
-        if (in_array($scenario, array('missing-remote', 'missing-local', 'oversized', 'exact-boundary', 'envelope-overflow'), true)) {
-            self::assertSame(0, $state['records']);
-            self::assertSame(0, $state['insertCalls']);
-            self::assertSame(0, $state['deleteCalls']);
-            self::assertCount(in_array($scenario, array('oversized','exact-boundary','envelope-overflow'), true) ? 1 : 3, $state['local']);
-            self::assertSame(array(), $state['remote']);
-            return;
-        }
-        if (in_array($scenario, array('final-failure', 'partial-failure', 'delete-failure'), true)) {
-            $expected = $scenario === 'final-failure' ? 0 : ($scenario === 'partial-failure' ? 1 : 3);
-            self::assertSame($expected, $state['records']);
-            self::assertCount($expected, $state['remote']);
-            self::assertCount($scenario === 'final-failure' ? 1 : 3, $state['local']);
-            if ($scenario !== 'delete-failure') {
-                self::assertSame(0, $state['deleteCalls']);
-            }
-            return;
-        }
-        if (in_array($scenario, array('changed-row','late-row','case-change','space-change'), true)) {
-            self::assertSame(3, $state['records']);
-            self::assertCount(3, $state['remote']);
-            self::assertCount($scenario === 'late-row' ? 1 : 2, $state['local']);
-            self::assertSame(999, (int) end($state['local'])['local_data_id']);
-            if ($scenario === 'changed-row') {
-                self::assertSame('changed value', $state['local'][0]['output']);
-                self::assertSame('sample2', $state['remote'][1]['output']);
-            }
-            if ($scenario === 'case-change' || $scenario === 'space-change') {
-                self::assertSame($scenario === 'case-change' ? 'u' : '42 ', $state['local'][0]['output']);
-                self::assertSame($scenario === 'case-change' ? 'U' : '42', $state['remote'][1]['output']);
-            }
-            return;
-        }
-        if ($scenario === 'case-retry' || $scenario === 'space-retry') {
-            self::assertTrue($state['success']);
-            self::assertFalse($state['retryBefore']['success']);
-            self::assertSame(array(), $state['local']);
-            self::assertCount(4, $state['remote']);
-            self::assertSame($scenario === 'case-retry' ? 'u' : '42 ', $state['remote'][1]['output']);
-            self::assertSame(2, $state['records']);
-            return;
-        }
-        $expected = match ($scenario) {
-            'full-packet-exact' => 1, 'chunk-250' => 250, 'chunk-251' => 251, default => 3
-        };
-        self::assertSame($expected, $state['records']);
-        self::assertCount($expected, $state['remote']);
-        self::assertSame(array(), $state['local']);
-        self::assertSame($scenario === 'chunk-251' ? 2 : 1, $state['deleteCalls']);
-        if ($scenario === 'retry') {
-            self::assertSame(array('success' => false, 'records' => 1, 'local' => 3, 'remote' => 1), $state['retryBefore']);
-            self::assertSame(array(1, 2, 3), array_map('intval', array_column($state['remote'], 'local_data_id')));
-        }
-        if ($scenario === 'split-boundary') {
-            self::assertSame(3, $state['insertCalls']);
-        }
-        if ($scenario === 'quote-output') {
-            self::assertSame("value'quoted\\\\data\n<x>", $state['remote'][0]['output']);
-        }
-        foreach ($state['queries'] as $query) {
-            if (str_starts_with($query['sql'], 'INSERT INTO poller_output_boost')) {
-                self::assertLessThanOrEqual($state['limit'] ?: 1000000, strlen($query['sql']) + 1);
-            }
-            if (str_starts_with($query['sql'], 'DELETE FROM poller_output_boost')) {
-                self::assertFalse($query['remote']);
-                self::assertStringContainsString('CAST(CONVERT(output USING utf8mb4) AS BINARY) = CAST(CONVERT(? USING utf8mb4) AS BINARY)', $query['sql']);
-                self::assertSame(0, count($query['params']) % 4);
-            }
-        }
-    }
-
     public static function scenarios(): array
     {
         $result = array();
@@ -126,7 +27,7 @@ abstract class BoostRecoveryContract extends TestCase
         return false;
     }
 
-    private function runNative(string $scenario, string $sourceTable): array
+    protected function runNative(string $scenario, string $sourceTable): array
     {
         $root = dirname(__DIR__, 2);
         $directory = sys_get_temp_dir() . '/native-boost-recovery-' . bin2hex(random_bytes(8));
@@ -174,4 +75,106 @@ abstract class BoostRecoveryContract extends TestCase
             rmdir($directory);
         }
     }
+}
+
+function registerBoostRecoveryContract(): void
+{
+    dataset('scenarios', BoostRecoveryContract::scenarios(...));
+
+    test('recovery keeps unacknowledged or changed samples', function (string $scenario, string $sourceTable): void {
+        $state = $this->runNative($scenario, $sourceTable);
+        $failures = array('final-failure', 'partial-failure', 'delete-failure', 'oversized', 'missing-remote', 'missing-local', 'exact-boundary', 'changed-row', 'case-change', 'space-change', 'envelope-overflow', 'main-failure');
+        if (str_starts_with($scenario, 'main-')) {
+            $succeeded = in_array($scenario, array('main-success', 'main-both-success'), true);
+            expect($state['exit'])->toBe(!$succeeded ? 1 : 0);
+            expect($state['status'])->toBe(!$succeeded ? 5 : 2);
+            expect($state['local'])->toHaveCount(!$succeeded ? 3 : 0);
+            expect($state['remote'])->toHaveCount(!$succeeded ? 0 : 3);
+            expect($state['pid'] !== false)->toBe(!$succeeded);
+            expect($state['rejectedPackets'])->toHaveCount(in_array($scenario, array('main-failure', 'main-both-failure'), true) ? 1 : 0);
+            expect($state['otherLocal'])->toHaveCount($scenario === 'main-both-failure' ? 3 : 0);
+            if ($scenario === 'main-both-success') {
+                expect($state['records'])->toBe(6);
+            }
+            if (str_starts_with($scenario, 'main-missing-')) {
+                expect($state['queries'])->toBe(array());
+                expect($state['insertCalls'])->toBe(0);
+                expect($state['deleteCalls'])->toBe(0);
+            }
+            return;
+        }
+        expect($state['otherLocal'])->toHaveCount(1);
+        expect($state['otherLocal'][0]['output'])->toBe('other queue');
+        expect($state['exit'])->toBe(0);
+        expect($state['success'])->toBe(!in_array($scenario, $failures, true));
+        if (in_array($scenario, array('missing-remote', 'missing-local', 'oversized', 'exact-boundary', 'envelope-overflow'), true)) {
+            expect($state['records'])->toBe(0);
+            expect($state['insertCalls'])->toBe(0);
+            expect($state['deleteCalls'])->toBe(0);
+            expect($state['local'])->toHaveCount(in_array($scenario, array('oversized','exact-boundary','envelope-overflow'), true) ? 1 : 3);
+            expect($state['remote'])->toBe(array());
+            return;
+        }
+        if (in_array($scenario, array('final-failure', 'partial-failure', 'delete-failure'), true)) {
+            $expected = $scenario === 'final-failure' ? 0 : ($scenario === 'partial-failure' ? 1 : 3);
+            expect($state['records'])->toBe($expected);
+            expect($state['remote'])->toHaveCount($expected);
+            expect($state['local'])->toHaveCount($scenario === 'final-failure' ? 1 : 3);
+            if ($scenario !== 'delete-failure') {
+                expect($state['deleteCalls'])->toBe(0);
+            }
+            return;
+        }
+        if (in_array($scenario, array('changed-row','late-row','case-change','space-change'), true)) {
+            expect($state['records'])->toBe(3);
+            expect($state['remote'])->toHaveCount(3);
+            expect($state['local'])->toHaveCount($scenario === 'late-row' ? 1 : 2);
+            expect((int) end($state['local'])['local_data_id'])->toBe(999);
+            if ($scenario === 'changed-row') {
+                expect($state['local'][0]['output'])->toBe('changed value');
+                expect($state['remote'][1]['output'])->toBe('sample2');
+            }
+            if ($scenario === 'case-change' || $scenario === 'space-change') {
+                expect($state['local'][0]['output'])->toBe($scenario === 'case-change' ? 'u' : '42 ');
+                expect($state['remote'][1]['output'])->toBe($scenario === 'case-change' ? 'U' : '42');
+            }
+            return;
+        }
+        if ($scenario === 'case-retry' || $scenario === 'space-retry') {
+            expect($state['success'])->toBeTrue();
+            expect($state['retryBefore']['success'])->toBeFalse();
+            expect($state['local'])->toBe(array());
+            expect($state['remote'])->toHaveCount(4);
+            expect($state['remote'][1]['output'])->toBe($scenario === 'case-retry' ? 'u' : '42 ');
+            expect($state['records'])->toBe(2);
+            return;
+        }
+        $expected = match ($scenario) {
+            'full-packet-exact' => 1, 'chunk-250' => 250, 'chunk-251' => 251, default => 3
+        };
+        expect($state['records'])->toBe($expected);
+        expect($state['remote'])->toHaveCount($expected);
+        expect($state['local'])->toBe(array());
+        expect($state['deleteCalls'])->toBe($scenario === 'chunk-251' ? 2 : 1);
+        if ($scenario === 'retry') {
+            expect($state['retryBefore'])->toBe(array('success' => false, 'records' => 1, 'local' => 3, 'remote' => 1));
+            expect(array_map('intval', array_column($state['remote'], 'local_data_id')))->toBe(array(1, 2, 3));
+        }
+        if ($scenario === 'split-boundary') {
+            expect($state['insertCalls'])->toBe(3);
+        }
+        if ($scenario === 'quote-output') {
+            expect($state['remote'][0]['output'])->toBe("value'quoted\\\\data\n<x>");
+        }
+        foreach ($state['queries'] as $query) {
+            if (str_starts_with($query['sql'], 'INSERT INTO poller_output_boost')) {
+                self::assertLessThanOrEqual($state['limit'] ?: 1000000, strlen($query['sql']) + 1);
+            }
+            if (str_starts_with($query['sql'], 'DELETE FROM poller_output_boost')) {
+                expect($query['remote'])->toBeFalse();
+                expect($query['sql'])->toContain('CAST(CONVERT(output USING utf8mb4) AS BINARY) = CAST(CONVERT(? USING utf8mb4) AS BINARY)');
+                expect(count($query['params']) % 4)->toBe(0);
+            }
+        }
+    })->with('scenarios');
 }

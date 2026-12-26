@@ -5,197 +5,199 @@ declare(strict_types=1);
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use PHPUnit\Framework\TestCase;
+namespace Kadupul\Tests\InstallerVersionConfirmation;
 
-#[RunTestsInSeparateProcesses]
-#[PreserveGlobalState(false)]
-final class InstallerVersionConfirmationTest extends TestCase
-{
-    private PDO $database;
-    private array $previousGlobals;
+use Installer;
+use PDO;
+use Symfony;
 
-    public static function cacheRefreshCases(): iterable
-    {
-        foreach (['installer', 'cli'] as $entry) {
-            foreach (['warm', 'fresh', 'fallback', 'command-failure', 'configured-other-php'] as $scenario) {
-                yield $entry . '-' . $scenario => [$entry, $scenario];
-            }
-        }
-        yield 'cli-invalid-version' => ['cli', 'invalid-version'];
+use function Kadupul\Tests\inIsolatedProcess;
+use function Kadupul\Tests\isolated;
+
+beforeEach(function (): void {
+    if (!inIsolatedProcess()) {
+        return;
     }
+    // Exercise the actual shared public writer, isolating its legacy class
+    // and release constant from other kernel/legacy bootstrap test cases.
+    define('CACTI_VERSION', trim(file_get_contents(dirname(__DIR__, 2) . '/include/cacti_version')));
+    require_once dirname(__DIR__, 2) . '/lib/installer.php';
+    $this->previousGlobals = [];
+    foreach (['database_sessions', 'database_hostname', 'database_port', 'database_default'] as $key) {
+        $this->previousGlobals[$key] = [array_key_exists($key, $GLOBALS), $GLOBALS[$key] ?? null];
+    }
+    $this->database = new PDO('sqlite::memory:', options: [PDO::ATTR_ERRMODE => PDO::ERRMODE_SILENT]);
+    $this->database->exec('CREATE TABLE version (cacti TEXT PRIMARY KEY)');
+    $GLOBALS['database_hostname'] = 'version-fixture';
+    $GLOBALS['database_port'] = 0;
+    $GLOBALS['database_default'] = 'version-fixture';
+    $GLOBALS['database_sessions'] = ['version-fixture:0:version-fixture' => $this->database];
+});
 
-    #[DataProvider('cacheRefreshCases')]
-    public function testUpgradeRefreshesProductionCacheBeforeMutationOrSuccess(string $entry, string $scenario): void
-    {
+dataset('cache refresh cases', function (): iterable {
+    foreach (['installer', 'cli'] as $entry) {
+        foreach (['warm', 'fresh', 'fallback', 'command-failure', 'configured-other-php'] as $scenario) {
+            yield $entry . '-' . $scenario => [$entry, $scenario];
+        }
+    }
+    yield 'cli-invalid-version' => ['cli', 'invalid-version'];
+});
+
+test('upgrade refreshes production cache before mutation or success', function (string $entry, string $scenario): void {
+    isolated(function () use ($entry, $scenario): void {
         $process = new Symfony\Component\Process\Process([PHP_BINARY, dirname(__DIR__) . '/Fixtures/installer-cache-native.php', $entry, $scenario]);
-        self::assertSame(0, $process->run(), $process->getErrorOutput() . $process->getOutput());
-        self::assertSame('', $process->getErrorOutput());
+        expect($process->run())->toBe(0, $process->getErrorOutput() . $process->getOutput())
+            ->and($process->getErrorOutput())->toBe('');
         $state = json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR);
         $failed = in_array($scenario, ['command-failure', 'invalid-version'], true);
-        self::assertSame($scenario === 'fresh' ? null : 'old', $state['before']);
-        self::assertSame($failed ? 'old' : 'new', $state['after']);
-        self::assertSame('keep', $state['dev']);
+        expect($state['before'])->toBe($scenario === 'fresh' ? null : 'old')
+            ->and($state['after'])->toBe($failed ? 'old' : 'new')
+            ->and($state['dev'])->toBe('keep');
         if ($entry === 'installer') {
-            self::assertSame($failed ? null : 'new', $state['mutation']);
-            self::assertSame($failed, $state['error'] !== null);
+            expect($state['mutation'])->toBe($failed ? null : 'new')
+                ->and($state['error'] !== null)->toBe($failed);
         } else {
-            self::assertSame($failed ? 1 : 0, $state['exit']);
-            self::assertSame(!$failed, str_contains($state['output'], 'already up to date'));
+            expect($state['exit'])->toBe($failed ? 1 : 0)
+                ->and(str_contains($state['output'], 'already up to date'))->toBe(!$failed);
         }
         if (!$failed) {
-            self::assertSame(['prod', '0'], $state['console_env']);
+            expect($state['console_env'])->toBe(['prod', '0']);
         }
-        self::assertStringNotContainsString('private-child-', (string) $state['error'] . $state['output']);
-    }
+        expect((string) $state['error'] . $state['output'])->not->toContain('private-child-');
+    });
+})->with('cache refresh cases');
 
-    protected function setUp(): void
-    {
-        // Exercise the actual shared public writer, isolating its legacy class
-        // and release constant from other kernel/legacy bootstrap test cases.
-        define('CACTI_VERSION', trim(file_get_contents(dirname(__DIR__, 2) . '/include/cacti_version')));
-        require_once dirname(__DIR__, 2) . '/lib/installer.php';
-        $this->previousGlobals = [];
-        foreach (['database_sessions', 'database_hostname', 'database_port', 'database_default'] as $key) {
-            $this->previousGlobals[$key] = [array_key_exists($key, $GLOBALS), $GLOBALS[$key] ?? null];
-        }
-        $this->database = new PDO('sqlite::memory:', options: [PDO::ATTR_ERRMODE => PDO::ERRMODE_SILENT]);
-        $this->database->exec('CREATE TABLE version (cacti TEXT PRIMARY KEY)');
-        $GLOBALS['database_hostname'] = 'version-fixture';
-        $GLOBALS['database_port'] = 0;
-        $GLOBALS['database_default'] = 'version-fixture';
-        $GLOBALS['database_sessions'] = ['version-fixture:0:version-fixture' => $this->database];
+afterEach(function (): void {
+    if (!inIsolatedProcess()) {
+        return;
     }
-
-    protected function tearDown(): void
-    {
-        if ($this->database->inTransaction()) {
-            $this->database->rollBack();
-        }
-        foreach ($this->previousGlobals as $key => [$present, $value]) {
-            if ($present) {
-                $GLOBALS[$key] = $value;
-            } else {
-                unset($GLOBALS[$key]);
-            }
+    if ($this->database->inTransaction()) {
+        $this->database->rollBack();
+    }
+    foreach ($this->previousGlobals as $key => [$present, $value]) {
+        if ($present) {
+            $GLOBALS[$key] = $value;
+        } else {
+            unset($GLOBALS[$key]);
         }
     }
+});
 
-    private function confirm(): bool
-    {
-        return Installer::recordInstalledVersion();
-    }
+function confirm(): bool
+{
+    return Installer::recordInstalledVersion();
+}
 
-    private function versions(): array
-    {
-        return $this->database->query('SELECT cacti FROM version ORDER BY cacti')->fetchAll(PDO::FETCH_COLUMN);
-    }
+function versions(): array
+{
+    return test()->database->query('SELECT cacti FROM version ORDER BY cacti')->fetchAll(PDO::FETCH_COLUMN);
+}
 
-    public static function initialVersions(): iterable
-    {
-        yield [null];
-        yield ['1.2.33'];
-        yield ['current'];
-    }
+dataset('initial versions', function (): iterable {
+    yield [null];
+    yield ['1.2.33'];
+    yield ['current'];
+});
 
-    #[DataProvider('initialVersions')]
-    public function testEmptyFreshUpgradeAndIdempotentMarkersAreConfirmed(?string $previous): void
-    {
+test('empty fresh upgrade and idempotent markers are confirmed', function (?string $previous): void {
+    isolated(function () use ($previous): void {
         if ($previous !== null) {
             $this->database->prepare('INSERT INTO version VALUES(?)')->execute([$previous === 'current' ? CACTI_VERSION : $previous]);
         }
-        self::assertTrue($this->confirm());
-        self::assertSame([CACTI_VERSION], $this->versions());
-        self::assertFalse($this->database->inTransaction());
-    }
+        expect(confirm())->toBeTrue()
+            ->and(versions())->toBe([CACTI_VERSION])
+            ->and($this->database->inTransaction())->toBeFalse();
+    });
+})->with('initial versions');
 
-    public static function writeCases(): iterable
-    {
-        yield ['INSERT', null];
-        yield ['UPDATE', '1.2.33'];
-    }
+dataset('write cases', function (): iterable {
+    yield ['INSERT', null];
+    yield ['UPDATE', '1.2.33'];
+});
 
-    #[DataProvider('writeCases')]
-    public function testRealSilentWriteRefusalRetainsPriorMarker(string $operation, ?string $previous): void
-    {
+test('real silent write refusal retains prior marker', function (string $operation, ?string $previous): void {
+    isolated(function () use ($operation, $previous): void {
         if ($previous !== null) {
             $this->database->prepare('INSERT INTO version VALUES(?)')->execute([$previous]);
         }
         $this->database->exec("CREATE TRIGGER refuse_version BEFORE $operation ON version BEGIN SELECT RAISE(ABORT,'version write refused'); END");
-        self::assertFalse($this->confirm());
-        self::assertSame($previous === null ? [] : [$previous], $this->versions());
-        self::assertFalse($this->database->inTransaction());
+        expect(confirm())->toBeFalse()
+            ->and(versions())->toBe($previous === null ? [] : [$previous])
+            ->and($this->database->inTransaction())->toBeFalse();
         $this->database->exec('DROP TRIGGER refuse_version');
-        self::assertTrue($this->confirm());
-        self::assertSame([CACTI_VERSION], $this->versions());
-    }
+        expect(confirm())->toBeTrue()
+            ->and(versions())->toBe([CACTI_VERSION]);
+    });
+})->with('write cases');
 
-    #[DataProvider('writeCases')]
-    public function testRealReadbackMismatchRollsBackBeforePublishingMarker(string $operation, ?string $previous): void
-    {
+test('real readback mismatch rolls back before publishing marker', function (string $operation, ?string $previous): void {
+    isolated(function () use ($operation, $previous): void {
         if ($previous !== null) {
             $this->database->prepare('INSERT INTO version VALUES(?)')->execute([$previous]);
         }
         $this->database->exec("CREATE TRIGGER alter_version AFTER $operation ON version BEGIN UPDATE version SET cacti='wrong-marker'; END");
-        self::assertFalse($this->confirm());
-        self::assertSame($previous === null ? [] : [$previous], $this->versions());
-        self::assertFalse($this->database->inTransaction());
-    }
+        expect(confirm())->toBeFalse()
+            ->and(versions())->toBe($previous === null ? [] : [$previous])
+            ->and($this->database->inTransaction())->toBeFalse();
+    });
+})->with('write cases');
 
-    public function testCallerTransactionAndEarlierWritesArePreserved(): void
-    {
+test('caller transaction and earlier writes are preserved', function (): void {
+    isolated(function (): void {
         $this->database->exec("INSERT INTO version VALUES('1.2.33')");
         $this->database->exec('CREATE TABLE caller_work (value TEXT)');
         $this->database->beginTransaction();
         $this->database->exec("INSERT INTO caller_work VALUES('preserve')");
-        self::assertFalse($this->confirm());
-        self::assertTrue($this->database->inTransaction());
-        self::assertSame(['1.2.33'], $this->versions());
-        self::assertSame('preserve', $this->database->query('SELECT value FROM caller_work')->fetchColumn());
-    }
+        expect(confirm())->toBeFalse()
+            ->and($this->database->inTransaction())->toBeTrue()
+            ->and(versions())->toBe(['1.2.33'])
+            ->and($this->database->query('SELECT value FROM caller_work')->fetchColumn())->toBe('preserve');
+    });
+});
 
-    public function testMalformedMultipleMarkersAreRetainedOnRefusal(): void
-    {
+test('malformed multiple markers are retained on refusal', function (): void {
+    isolated(function (): void {
         $this->database->exec("INSERT INTO version VALUES('1.2.32'),('1.2.33')");
-        self::assertFalse($this->confirm());
-        self::assertSame(['1.2.32', '1.2.33'], $this->versions());
-        self::assertFalse($this->database->inTransaction());
-    }
+        expect(confirm())->toBeFalse()
+            ->and(versions())->toBe(['1.2.32', '1.2.33'])
+            ->and($this->database->inTransaction())->toBeFalse();
+    });
+});
 
-    public function testIntermediateMarkerIsConfirmedWithoutPublishingTheFinalRelease(): void
-    {
+test('intermediate marker is confirmed without publishing the final release', function (): void {
+    isolated(function (): void {
         $this->database->exec("INSERT INTO version VALUES('1.2.30')");
-        self::assertTrue(Installer::recordUpgradeVersion('1.2.31'));
-        self::assertSame(['1.2.31'], $this->versions());
-        self::assertFalse($this->database->inTransaction());
-        self::assertTrue($this->confirm());
-        self::assertSame([CACTI_VERSION], $this->versions());
-    }
+        expect(Installer::recordUpgradeVersion('1.2.31'))->toBeTrue()
+            ->and(versions())->toBe(['1.2.31'])
+            ->and($this->database->inTransaction())->toBeFalse()
+            ->and(confirm())->toBeTrue()
+            ->and(versions())->toBe([CACTI_VERSION]);
+    });
+});
 
-    public function testRejectedIntermediateMarkerPreservesTheConfirmedRetryVersion(): void
-    {
+test('rejected intermediate marker preserves the confirmed retry version', function (): void {
+    isolated(function (): void {
         $this->database->exec("INSERT INTO version VALUES('1.2.30')");
         $this->database->exec("CREATE TRIGGER refuse_intermediate BEFORE UPDATE ON version WHEN NEW.cacti='1.2.31' BEGIN SELECT RAISE(ABORT,'intermediate version refused'); END");
-        self::assertFalse(Installer::recordUpgradeVersion('1.2.31'));
-        self::assertSame(['1.2.30'], $this->versions());
-        self::assertFalse($this->database->inTransaction());
+        expect(Installer::recordUpgradeVersion('1.2.31'))->toBeFalse()
+            ->and(versions())->toBe(['1.2.30'])
+            ->and($this->database->inTransaction())->toBeFalse();
         $this->database->exec('DROP TRIGGER refuse_intermediate');
-        self::assertTrue(Installer::recordUpgradeVersion('1.2.31'));
-        self::assertSame(['1.2.31'], $this->versions());
-    }
+        expect(Installer::recordUpgradeVersion('1.2.31'))->toBeTrue()
+            ->and(versions())->toBe(['1.2.31']);
+    });
+});
 
-    public function testIntermediateCommitRefusalRollsBackAndRemainsRetryable(): void
-    {
+test('intermediate commit refusal rolls back and remains retryable', function (): void {
+    isolated(function (): void {
         $this->database->exec('PRAGMA foreign_keys = ON');
         $this->database->exec("INSERT INTO version VALUES('1.2.30'); CREATE TABLE admitted (value TEXT PRIMARY KEY); INSERT INTO admitted VALUES('1.2.30'); CREATE TABLE commit_guard (value TEXT REFERENCES admitted(value) DEFERRABLE INITIALLY DEFERRED); CREATE TRIGGER guard_commit AFTER UPDATE ON version BEGIN INSERT INTO commit_guard VALUES(NEW.cacti); END");
-        self::assertFalse(Installer::recordUpgradeVersion('1.2.31'));
-        self::assertSame(['1.2.30'], $this->versions());
-        self::assertSame([], $this->database->query('SELECT value FROM commit_guard')->fetchAll(PDO::FETCH_COLUMN));
-        self::assertFalse($this->database->inTransaction());
+        expect(Installer::recordUpgradeVersion('1.2.31'))->toBeFalse()
+            ->and(versions())->toBe(['1.2.30'])
+            ->and($this->database->query('SELECT value FROM commit_guard')->fetchAll(PDO::FETCH_COLUMN))->toBe([])
+            ->and($this->database->inTransaction())->toBeFalse();
         $this->database->exec("INSERT INTO admitted VALUES('1.2.31')");
-        self::assertTrue(Installer::recordUpgradeVersion('1.2.31'));
-        self::assertSame(['1.2.31'], $this->versions());
-    }
-}
+        expect(Installer::recordUpgradeVersion('1.2.31'))->toBeTrue()
+            ->and(versions())->toBe(['1.2.31']);
+    });
+});

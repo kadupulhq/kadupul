@@ -7,26 +7,18 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests\Extensions;
+namespace Kadupul\Tests\Extensions\DbalPluginRegistry;
 
-use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Kadupul\Extensions\Application\UseCase\ListPlugins;
 use Kadupul\Extensions\Domain\PluginSlug;
 use Kadupul\Extensions\Domain\PluginStatus;
 use Kadupul\Extensions\Infrastructure\Persistence\DbalPluginRegistry;
-use PHPUnit\Framework\TestCase;
 
-final class DbalPluginRegistryTest extends TestCase
-{
-    private Connection $database;
-    private DbalPluginRegistry $registry;
-
-    protected function setUp(): void
-    {
-        $this->database = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
-        $this->database->executeStatement(
-            "CREATE TABLE plugin_config (
+beforeEach(function (): void {
+    $this->database = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    $this->database->executeStatement(
+        "CREATE TABLE plugin_config (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 directory TEXT NOT NULL DEFAULT '',
                 name TEXT NOT NULL DEFAULT '',
@@ -35,41 +27,38 @@ final class DbalPluginRegistryTest extends TestCase
                 webpage TEXT NOT NULL DEFAULT '',
                 version TEXT NOT NULL DEFAULT ''
             )",
-        );
-        $this->database->executeStatement(
-            "INSERT INTO plugin_config (id, directory, name, status, author, webpage, version) VALUES
+    );
+    $this->database->executeStatement(
+        "INSERT INTO plugin_config (id, directory, name, status, author, webpage, version) VALUES
                 (1, 'thold', 'Thresholds', 1, 'Kadupul', 'https://example.org/thold', '1.8.2'),
                 (2, 'monitor', 'Device Monitor', 4, 'Kadupul', 'javascript:alert(1)', '2.7'),
                 (3, '../bad', 'Unsafe Row', 1, 'Bad', '', '1.0')",
-        );
+    );
 
-        $this->registry = new DbalPluginRegistry($this->database);
-    }
+    $this->registry = new DbalPluginRegistry($this->database);
+});
 
-    public function testReadsValidPluginRowsAndSanitizesUnsafeWebpage(): void
-    {
-        $plugins = $this->registry->findAll();
-        $this->assertCount(2, $plugins);
+test('reads valid plugin rows and sanitizes unsafe webpage', function (): void {
+    $plugins = $this->registry->findAll();
+    expect($plugins)->toHaveCount(2);
 
-        $this->assertSame('monitor', $plugins[0]->metadata->slug->value());
-        $this->assertSame(PluginStatus::Disabled, $plugins[0]->status);
-        $this->assertNull($plugins[0]->metadata->webpage);
+    expect($plugins[0]->metadata->slug->value())->toBe('monitor')
+        ->and($plugins[0]->status)->toBe(PluginStatus::Disabled)
+        ->and($plugins[0]->metadata->webpage)->toBeNull();
 
-        $this->assertSame('thold', $plugins[1]->metadata->slug->value());
-        $this->assertSame(PluginStatus::Enabled, $plugins[1]->status);
-        $this->assertSame('https://example.org/thold', $plugins[1]->metadata->webpage);
-    }
+    expect($plugins[1]->metadata->slug->value())->toBe('thold')
+        ->and($plugins[1]->status)->toBe(PluginStatus::Enabled)
+        ->and($plugins[1]->metadata->webpage)->toBe('https://example.org/thold');
+});
 
-    public function testFindBySlugAndUseCaseIntegration(): void
-    {
-        $found = $this->registry->findBySlug(PluginSlug::fromString('thold'));
-        $this->assertNotNull($found);
-        $this->assertSame('Thresholds', $found->metadata->name);
-        $this->assertNull($this->registry->findBySlug(PluginSlug::fromString('absent')));
+test('find by slug and use case integration', function (): void {
+    $found = $this->registry->findBySlug(PluginSlug::fromString('thold'));
+    expect($found)->not->toBeNull()
+        ->and($found->metadata->name)->toBe('Thresholds')
+        ->and($this->registry->findBySlug(PluginSlug::fromString('absent')))->toBeNull();
 
-        $listPlugins = new ListPlugins($this->registry);
-        $this->assertTrue($listPlugins->isEnabled('thold'));
-        $this->assertFalse($listPlugins->isEnabled('monitor'));
-        $this->assertCount(1, $listPlugins->list(true));
-    }
-}
+    $listPlugins = new ListPlugins($this->registry);
+    expect($listPlugins->isEnabled('thold'))->toBeTrue()
+        ->and($listPlugins->isEnabled('monitor'))->toBeFalse()
+        ->and($listPlugins->list(true))->toHaveCount(1);
+});

@@ -200,6 +200,10 @@ fi
 exec /usr/bin/rrdtool.real "$@"
 SHIM
 
+# Symfony creates its first cache before the installer refresh. The lock parent
+# must already be private when the console boots as the web user.
+RUN install -d -o www-data -g www-data -m 0750 /var/www/html/var/cache
+
 RUN mkdir -p /var/www/html/log /var/www/html/rra /var/www/html/var /artifacts \
         /var/www/html/cache/boost \
         /var/www/html/cache/mibcache \

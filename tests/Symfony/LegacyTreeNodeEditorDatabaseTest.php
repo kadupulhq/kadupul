@@ -19,17 +19,16 @@ use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Tests\Fixtures\ShippedTables;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /** What the tree editor decides from the stored tree items before it starts a worker. */
-final class LegacyTreeNodeEditorDatabaseTest extends TestCase
+abstract class LegacyTreeNodeEditorDatabaseFixture extends TestCase
 {
     use ShippedTables;
 
-    private const string HIGHEST = '18446744073709551615';
+    protected const string HIGHEST = '18446744073709551615';
 
-    private Connection $database;
+    protected Connection $database;
 
     protected function setUp(): void
     {
@@ -50,53 +49,8 @@ final class LegacyTreeNodeEditorDatabaseTest extends TestCase
         yield 'no item' => ['99', 0, null];
     }
 
-    #[DataProvider('items')]
-    public function testAnItemIsNamedInItsOwnTreeOnly(string $id, int $tree, ?string $node): void
-    {
-        $editor = $this->editor();
-        self::assertSame($tree, $editor->treeOf(1, $id));
-        self::assertSame($node, $editor->nodeIdInTree(1, $tree, $id));
-        self::assertNull($editor->nodeIdInTree(1, 3, $id));
-    }
-
-    public function testUnreadableItemsAreAFailureAndNotAMissingItem(): void
-    {
-        $this->database->executeStatement('DROP TABLE graph_tree_items');
-        $editor = $this->editor();
-        foreach ([static fn(): int => $editor->treeOf(1, '21'), static fn(): ?string => $editor->nodeIdInTree(1, 2, '21')] as $read) {
-            try {
-                $read();
-                self::fail('The failed read was answered.');
-            } catch (TableNotFoundException) {
-                self::assertTrue($this->database->isConnected());
-            }
-        }
-    }
-
-    public function testATreeIsVisibleOnlyToAnAccountItIsSharedWith(): void
-    {
-        $editor = $this->editor();
-        self::assertTrue($editor->canView(1, 2));
-        foreach ([[1, 3], [2, 2], [0, 2], [1, 0]] as [$actor, $tree]) {
-            self::assertFalse($editor->canView($actor, $tree), "$actor, $tree");
-        }
-    }
-
-    public function testOnlyTheAccountThatLockedAManagedTreeOnThePrimaryCollectorEditsIt(): void
-    {
-        self::assertTrue($this->editor()->holdsEditingLock(1, 2));
-        // Without the setting this is the only collector.
-        self::assertTrue($this->editor([])->holdsEditingLock(1, 2));
-        self::assertFalse($this->editor()->holdsEditingLock(1, 3), 'no such tree');
-        self::assertFalse($this->editor(managed: false)->holdsEditingLock(1, 2), 'a tree of someone else');
-        self::assertFalse($this->editor(lockedBy: 5)->holdsEditingLock(1, 2), 'locked by someone else');
-        self::assertFalse($this->editor(lockedBy: 0)->holdsEditingLock(1, 2), 'not locked');
-        $this->expectExceptionObject(new \RuntimeException('Trees must be changed on the primary collector.'));
-        $this->editor(['collector_id' => '2'])->holdsEditingLock(1, 2);
-    }
-
     /** @param array<string, mixed> $configured */
-    private function editor(array $configured = ['collector_id' => '1'], bool $managed = true, int $lockedBy = 1): LegacyTreeNodeEditor
+    protected function editor(array $configured = ['collector_id' => '1'], bool $managed = true, int $lockedBy = 1): LegacyTreeNodeEditor
     {
         $access = $this->createStub(TreeAccess::class);
         $access->method('allowsTree')->willReturnCallback(static fn(int $actor, int $tree): bool => in_array($tree, [0, 2], true) && $actor < 2);
@@ -109,8 +63,52 @@ final class LegacyTreeNodeEditorDatabaseTest extends TestCase
         return new LegacyTreeNodeEditor($this->database, $access, $store, $configuration, $this->createStub(AuditTrail::class), $this->createStub(DatabaseConnection::class), '/nonexistent');
     }
 
-    private static function tree(int $lockedBy): GraphTree
+    protected static function tree(int $lockedBy): GraphTree
     {
         return new GraphTree(2, 'Core', true, $lockedBy > 0, '2026-03-01 00:00:00', 1, 1, 1, $lockedBy, null, '');
     }
 }
+
+pest()->extend(LegacyTreeNodeEditorDatabaseFixture::class);
+
+dataset('items', LegacyTreeNodeEditorDatabaseFixture::items(...));
+
+test('an item is named in its own tree only', function (string $id, int $tree, ?string $node): void {
+    $editor = $this->editor();
+    expect($editor->treeOf(1, $id))->toBe($tree);
+    expect($editor->nodeIdInTree(1, $tree, $id))->toBe($node);
+    expect($editor->nodeIdInTree(1, 3, $id))->toBeNull();
+})->with('items');
+
+test('unreadable items are a failure and not a missing item', function (): void {
+    $this->database->executeStatement('DROP TABLE graph_tree_items');
+    $editor = $this->editor();
+    foreach ([static fn(): int => $editor->treeOf(1, '21'), static fn(): ?string => $editor->nodeIdInTree(1, 2, '21')] as $read) {
+        try {
+            $read();
+            self::fail('The failed read was answered.');
+        } catch (TableNotFoundException) {
+            expect($this->database->isConnected())->toBeTrue();
+        }
+    }
+});
+
+test('a tree is visible only to an account it is shared with', function (): void {
+    $editor = $this->editor();
+    expect($editor->canView(1, 2))->toBeTrue();
+    foreach ([[1, 3], [2, 2], [0, 2], [1, 0]] as [$actor, $tree]) {
+        expect($editor->canView($actor, $tree))->toBeFalse("$actor, $tree");
+    }
+});
+
+test('only the account that locked a managed tree on the primary collector edits it', function (): void {
+    expect($this->editor()->holdsEditingLock(1, 2))->toBeTrue();
+    // Without the setting this is the only collector.
+    expect($this->editor([])->holdsEditingLock(1, 2))->toBeTrue();
+    expect($this->editor()->holdsEditingLock(1, 3))->toBeFalse('no such tree');
+    expect($this->editor(managed: false)->holdsEditingLock(1, 2))->toBeFalse('a tree of someone else');
+    expect($this->editor(lockedBy: 5)->holdsEditingLock(1, 2))->toBeFalse('locked by someone else');
+    expect($this->editor(lockedBy: 0)->holdsEditingLock(1, 2))->toBeFalse('not locked');
+    $this->expectExceptionObject(new \RuntimeException('Trees must be changed on the primary collector.'));
+    $this->editor(['collector_id' => '2'])->holdsEditingLock(1, 2);
+});

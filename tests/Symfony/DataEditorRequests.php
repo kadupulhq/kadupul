@@ -28,7 +28,7 @@ trait DataEditorRequests
      * @param array<string, mixed> $payload
      * @return array<string, mixed> the result
      */
-    private function ok(string $action, array $payload, int $id = 0): array
+    protected function ok(string $action, array $payload, int $id = 0): array
     {
         return $this->answer('ok', $action, $payload, $id);
     }
@@ -37,7 +37,7 @@ trait DataEditorRequests
      * @param array<string, mixed> $payload
      * @return array<string, mixed> the result
      */
-    private function refused(string $status, string $action, array $payload, int $id = 0, string $case = ''): array
+    protected function refused(string $status, string $action, array $payload, int $id = 0, string $case = ''): array
     {
         return $this->answer($status, $action, $payload, $id, $case);
     }
@@ -46,7 +46,7 @@ trait DataEditorRequests
      * @param array<string, mixed> $payload
      * @return array<string, mixed>
      */
-    private function answer(string $status, string $action, array $payload, int $id, string $case = ''): array
+    protected function answer(string $status, string $action, array $payload, int $id, string $case = ''): array
     {
         [$exit, $answer] = $this->runWorker(self::WORKER, self::MARKER, 9, $action, $payload, $id);
         self::assertSame([$status === 'ok' ? 0 : 1, $status], [$exit, $answer['status']], $case . ' ' . json_encode($answer, JSON_THROW_ON_ERROR));
@@ -55,19 +55,19 @@ trait DataEditorRequests
     }
 
     /** @return array<string, ?string> */
-    private function row(string $sql): array
+    protected function row(string $sql): array
     {
         return $this->db->query($sql)->fetch(\PDO::FETCH_ASSOC);
     }
 
     /** @return list<?string> */
-    private function column(string $sql): array
+    protected function column(string $sql): array
     {
         return $this->db->query($sql)->fetchAll(\PDO::FETCH_COLUMN);
     }
 
     /** @return array<string, list<array<string, ?string>>> */
-    private function state(): array
+    protected function state(): array
     {
         $state = [];
         foreach (self::TABLES as $table => $order) {

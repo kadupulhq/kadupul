@@ -7,95 +7,84 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests\Platform;
+namespace Kadupul\Tests\Platform\SymfonyHttpClient;
 
 use Kadupul\Platform\Contract\HttpClientException;
 use Kadupul\Platform\Contract\HttpRequest;
 use Kadupul\Platform\Infrastructure\Http\SymfonyHttpClient;
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
-final class SymfonyHttpClientTest extends TestCase
-{
-    public function testSendsRequestWithTlsVerificationAndBoundedOptions(): void
-    {
-        $capturedMethod = '';
-        $capturedUrl = '';
-        /** @var array<string, mixed> $capturedOptions */
-        $capturedOptions = [];
+test('sends request with tls verification and bounded options', function (): void {
+    $capturedMethod = '';
+    $capturedUrl = '';
+    /** @var array<string, mixed> $capturedOptions */
+    $capturedOptions = [];
 
-        $mock = new MockHttpClient(static function (string $method, string $url, array $options) use (&$capturedMethod, &$capturedUrl, &$capturedOptions): MockResponse {
-            $capturedMethod = $method;
-            $capturedUrl = $url;
-            $capturedOptions = $options;
+    $mock = new MockHttpClient(static function (string $method, string $url, array $options) use (&$capturedMethod, &$capturedUrl, &$capturedOptions): MockResponse {
+        $capturedMethod = $method;
+        $capturedUrl = $url;
+        $capturedOptions = $options;
 
-            return new MockResponse('{"ok":true}', [
-                'http_code' => 200,
-                'response_headers' => ['content-type: application/json'],
-            ]);
-        });
+        return new MockResponse('{"ok":true}', [
+            'http_code' => 200,
+            'response_headers' => ['content-type: application/json'],
+        ]);
+    });
 
-        $client = new SymfonyHttpClient($mock);
-        $response = $client->send(new HttpRequest(
-            'POST',
-            'https://example.org/webhook',
-            ['Accept' => 'application/json'],
-            '{"event":"ping"}',
-            5.0,
-            0,
-        ));
+    $client = new SymfonyHttpClient($mock);
+    $response = $client->send(new HttpRequest(
+        'POST',
+        'https://example.org/webhook',
+        ['Accept' => 'application/json'],
+        '{"event":"ping"}',
+        5.0,
+        0,
+    ));
 
-        $this->assertSame('POST', $capturedMethod);
-        $this->assertSame('https://example.org/webhook', $capturedUrl);
-        $this->assertTrue($capturedOptions['verify_peer']);
-        $this->assertTrue($capturedOptions['verify_host']);
-        $this->assertSame(0, $capturedOptions['max_redirects']);
-        $this->assertSame(5.0, $capturedOptions['timeout']);
-        $this->assertSame('{"event":"ping"}', $capturedOptions['body']);
+    expect($capturedMethod)->toBe('POST')
+        ->and($capturedUrl)->toBe('https://example.org/webhook')
+        ->and($capturedOptions['verify_peer'])->toBeTrue()
+        ->and($capturedOptions['verify_host'])->toBeTrue()
+        ->and($capturedOptions['max_redirects'])->toBe(0)
+        ->and($capturedOptions['timeout'])->toBe(5.0)
+        ->and($capturedOptions['body'])->toBe('{"event":"ping"}');
 
-        $this->assertSame(200, $response->statusCode);
-        $this->assertTrue($response->isSuccessful());
-        $this->assertSame('{"ok":true}', $response->body);
-        $this->assertSame(['application/json'], $response->headers['content-type']);
-    }
+    expect($response->statusCode)->toBe(200)
+        ->and($response->isSuccessful())->toBeTrue()
+        ->and($response->body)->toBe('{"ok":true}')
+        ->and($response->headers['content-type'])->toBe(['application/json']);
+});
 
-    public function testBlocksPrivateMetadataAddressBeforeTouchingTransport(): void
-    {
-        $called = false;
-        $mock = new MockHttpClient(static function () use (&$called): MockResponse {
-            $called = true;
+test('blocks private metadata address before touching transport', function (): void {
+    $called = false;
+    $mock = new MockHttpClient(static function () use (&$called): MockResponse {
+        $called = true;
 
-            return new MockResponse('should not run');
-        });
+        return new MockResponse('should not run');
+    });
 
-        $client = new SymfonyHttpClient($mock);
+    $client = new SymfonyHttpClient($mock);
 
-        try {
-            $client->send(HttpRequest::get('http://169.254.169.254/latest/meta-data/'));
-            $this->fail('Expected OutboundUrlPolicy rejection.');
-        } catch (HttpClientException $error) {
-            $this->assertStringContainsString('blocked address range', $error->getMessage());
-        }
+    expect(fn() => $client->send(HttpRequest::get('http://169.254.169.254/latest/meta-data/')))->toThrow(function (HttpClientException $error): void {
+        expect($error->getMessage())->toContain('blocked address range');
+    }, message: 'Expected OutboundUrlPolicy rejection.');
 
-        $this->assertFalse($called);
-    }
+    expect($called)->toBeFalse();
+});
 
-    public function testWrapsTransportErrorsInHttpClientException(): void
-    {
-        $mock = new MockHttpClient(static function (): MockResponse {
-            return new MockResponse('', ['error' => 'connection timed out']);
-        });
+test('wraps transport errors in http client exception', function (): void {
+    $mock = new MockHttpClient(static function (): MockResponse {
+        return new MockResponse('', ['error' => 'connection timed out']);
+    });
 
-        $client = new SymfonyHttpClient($mock);
-        $this->expectException(HttpClientException::class);
-        $this->expectExceptionMessage('connection timed out');
-        $client->send(HttpRequest::get('https://example.org/timeout'));
-    }
+    $client = new SymfonyHttpClient($mock);
+    $this->expectException(HttpClientException::class);
+    $this->expectExceptionMessage('connection timed out');
+    $client->send(HttpRequest::get('https://example.org/timeout'));
+});
 
-    public function testHttpRequestValidatesMethodTimeoutAndRedirects(): void
-    {
-        $this->expectException(\InvalidArgumentException::class);
-        new HttpRequest('TRACE', 'https://example.org/');
-    }
-}
+test('http request validates method timeout and redirects', function (): void {
+    $this->expectException(\InvalidArgumentException::class);
+    new HttpRequest('TRACE', 'https://example.org/');
+});

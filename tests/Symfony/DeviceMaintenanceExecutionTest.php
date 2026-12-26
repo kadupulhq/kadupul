@@ -52,134 +52,13 @@ namespace Kadupul\Tests {
     use Kadupul\Inventory\Infrastructure\Legacy\DeviceMaintenanceExecutor;
     use PHPUnit\Framework\TestCase;
 
-    final class DeviceMaintenanceExecutionTest extends TestCase
+    abstract class DeviceMaintenanceExecutionFixture extends TestCase
     {
-        public function testRemoteProbeUsesHardenedAllowlistedTransportAndRedactsBothHosts(): void
-        {
-            $primary = new \PDO('sqlite::memory:');
-            $primary->exec("CREATE TABLE poller (id INTEGER, hostname TEXT); INSERT INTO poller VALUES (2, 'collector.example.test')");
-            $remote = new \PDO('sqlite::memory:');
-            $remote->exec("CREATE TABLE host (id INTEGER, poller_id INTEGER, deleted TEXT, snmp_community TEXT, snmp_username TEXT, snmp_password TEXT, snmp_priv_passphrase TEXT); INSERT INTO host VALUES (7,2,'','','','remote-secret','')");
-            $state = new DeviceMaintenanceState(new DeviceState(7, 'Router', 'router.invalid', true, 0, 2, 0), [], [], false);
-            \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$calls = [];
-            \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$output = json_encode(['diagnostics_sanitized' => true, 'output' => 'primary-secret remote-secret'], JSON_THROW_ON_ERROR);
-            $executor = new DeviceMaintenanceExecutor('/kadupul/');
-            $result = $executor->execute($primary, $remote, $state, new DeviceMaintenanceRequest('connectivity'), ['snmp_password' => 'primary-secret']);
-            self::assertSame('[redacted] [redacted]', $result->output);
-            self::assertSame([['https://collector.example.test/kadupul/remote_agent.php?action=ping&safe_diagnostics=1&host_id=7', 15, ['collector.example.test'], '10.20.30.40']], \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$calls);
-            foreach (['FATAL: Client authorization failed', '{"output":"unsafe-secret"}', '{"diagnostics_sanitized":false,"output":"unsafe-secret"}'] as $invalid) {
-                \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$output = $invalid;
-                try {
-                    $executor->execute($primary, $remote, $state, new DeviceMaintenanceRequest('connectivity'), []);
-                    self::fail('Untrusted remote response was accepted');
-                } catch (\RuntimeException|\JsonException $error) {
-                    self::assertStringNotContainsString('unsafe-secret', $error->getMessage());
-                }
-            }
-            \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$output = false;
-            $this->expectException(\RuntimeException::class);
-            $executor->execute($primary, $remote, $state, new DeviceMaintenanceRequest('connectivity'), []);
-        }
-
-        public function testRemoteProbeRefusesACollectorThatResolvesToAReservedAddress(): void
-        {
-            $primary = new \PDO('sqlite::memory:');
-            $primary->exec("CREATE TABLE poller (id INTEGER, hostname TEXT); INSERT INTO poller VALUES (2, 'collector.example.test')");
-            $remote = new \PDO('sqlite::memory:');
-            $remote->exec("CREATE TABLE host (id INTEGER, poller_id INTEGER, deleted TEXT, snmp_community TEXT, snmp_username TEXT, snmp_password TEXT, snmp_priv_passphrase TEXT); INSERT INTO host VALUES (7,2,'','','','','')");
-            $state = new DeviceMaintenanceState(new DeviceState(7, 'Router', 'router.invalid', true, 0, 2, 0), [], [], false);
-            \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$output = json_encode(['diagnostics_sanitized' => true, 'output' => 'reached'], JSON_THROW_ON_ERROR);
-            foreach (['169.254.169.254', '::ffff:169.254.169.254', '0.0.0.0', 'fe80::1'] as $address) {
-                \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$calls = [];
-                \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$address = $address;
-                try {
-                    (new DeviceMaintenanceExecutor('/kadupul/'))->execute($primary, $remote, $state, new DeviceMaintenanceRequest('connectivity'), []);
-                    self::fail('A reserved collector address was contacted: ' . $address);
-                } catch (\RuntimeException $error) {
-                    self::assertSame([], \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$calls, $address);
-                }
-            }
-            \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$address = '10.20.30.40';
-        }
-
-        public function testAllQueryOperationsClearSecretsOnFailure(): void
-        {
-            foreach (['reindex', 'reload-query', 'query-diagnostics'] as $operation) {
-                $state = new DeviceMaintenanceState(new DeviceState(7, 'Router', 'router.invalid', true, 0, 1, 0), [4 => 'Query'], [4 => 2], false);
-                try {
-                    (new DeviceMaintenanceExecutor())->execute($this->createMock(\PDO::class), null, $state, new DeviceMaintenanceRequest($operation, $operation === 'reindex' ? 0 : 4), []);
-                    self::fail('Failure was swallowed');
-                } catch (\RuntimeException $error) {
-                    self::assertSame('Discovery failed', $error->getMessage());
-                    self::assertArrayNotHasKey('debug_log', $_SESSION);
-                }
-            }
-        }
-
-        public function testFailedDiscoveryIsNotReportedAsCompletedAndRedactsDiagnostics(): void
-        {
-            $state = new DeviceMaintenanceState(new DeviceState(7, 'Router', 'router.invalid', true, 0, 1, 0), [3 => 'Query'], [3 => 2], false);
-            $result = (new DeviceMaintenanceExecutor())->execute($this->createMock(\PDO::class), null, $state, new DeviceMaintenanceRequest('query-diagnostics', 3), ['snmp_password' => 'fixture-secret']);
-            self::assertFalse($result->completed);
-            self::assertArrayNotHasKey('debug_log', $_SESSION);
-            self::assertSame("Failed\n[redacted]", $result->output);
-        }
-
-        #[\PHPUnit\Framework\Attributes\DataProvider('collectorCaches')]
-        public function testACacheRefreshIsConfirmedOnlyWhenTheCollectorHoldsTheSameRows(string $remoteCommunity, bool $confirmed): void
-        {
-            $databases = [];
-            foreach (['public', $remoteCommunity] as $community) {
-                $database = new \PDO('sqlite::memory:');
-                $columns = 'local_data_id, poller_id, action, hostname, snmp_version, snmp_community, snmp_port, snmp_timeout, snmp_username, snmp_password, snmp_auth_protocol, snmp_priv_passphrase, snmp_priv_protocol, snmp_context, snmp_engine_id, rrd_name, host_id INTEGER';
-                $database->exec("CREATE TABLE poller_item ($columns)");
-                $database->exec("INSERT INTO poller_item VALUES (1,2,0,'router',2,'$community',161,500,NULL,'','','','','','','traffic',7)");
-                $databases[] = $database;
-            }
-            $state = new DeviceMaintenanceState(new DeviceState(7, 'Router', 'router.invalid', true, 0, 2, 0), [], [], false);
-            if (!$confirmed) {
-                $this->expectException(\RuntimeException::class);
-                $this->expectExceptionMessage('Collector polling cache could not be confirmed');
-            }
-            $result = (new DeviceMaintenanceExecutor())->execute($databases[0], $databases[1], $state, new DeviceMaintenanceRequest('refresh-cache'), []);
-            self::assertSame('Poller cache refreshed.', $result->message);
-        }
-
         /** @return iterable<string, array{string, bool}> */
         public static function collectorCaches(): iterable
         {
             yield 'matching rows' => ['public', true];
             yield 'a stale community' => ['private', false];
-        }
-
-        #[\PHPUnit\Framework\Attributes\DataProvider('rollbackOutcomes')]
-        public function testRefusedDebugSettingsReportTheFirstFailureAndStoreNothing(bool $rollbackFails): void
-        {
-            // SQLite refuses the row lock, as a server refuses a statement.
-            $database = new class ('sqlite::memory:') extends \PDO {
-                public bool $rollbackFails = false;
-
-                public function rollBack(): bool
-                {
-                    parent::rollBack();
-                    if ($this->rollbackFails) {
-                        throw new \PDOException('Connection lost during rollback');
-                    }
-                    return true;
-                }
-            };
-            $database->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_SILENT);
-            $database->exec('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
-            $database->rollbackFails = $rollbackFails;
-            $state = new DeviceMaintenanceState(new DeviceState(7, 'Router', 'router.invalid', true, 0, 1, 0), [], [], false);
-            try {
-                (new DeviceMaintenanceExecutor())->execute($database, null, $state, new DeviceMaintenanceRequest('enable-debug'), []);
-                self::fail('Unconfirmed settings were reported as saved.');
-            } catch (\RuntimeException $error) {
-                self::assertSame('Debug settings could not be confirmed', $error->getMessage());
-            }
-            self::assertFalse($database->inTransaction());
-            self::assertSame(0, (int) $database->query('SELECT COUNT(*) FROM settings')->fetchColumn());
         }
 
         /** @return iterable<string, array{bool}> */
@@ -189,4 +68,123 @@ namespace Kadupul\Tests {
             yield 'rollback failing too' => [true];
         }
     }
+
+    pest()->extend(DeviceMaintenanceExecutionFixture::class);
+
+    dataset('collector caches', DeviceMaintenanceExecutionFixture::collectorCaches(...));
+
+    dataset('rollback outcomes', DeviceMaintenanceExecutionFixture::rollbackOutcomes(...));
+
+    test('remote probe uses hardened allowlisted transport and redacts both hosts', function (): void {
+        $primary = new \PDO('sqlite::memory:');
+        $primary->exec("CREATE TABLE poller (id INTEGER, hostname TEXT); INSERT INTO poller VALUES (2, 'collector.example.test')");
+        $remote = new \PDO('sqlite::memory:');
+        $remote->exec("CREATE TABLE host (id INTEGER, poller_id INTEGER, deleted TEXT, snmp_community TEXT, snmp_username TEXT, snmp_password TEXT, snmp_priv_passphrase TEXT); INSERT INTO host VALUES (7,2,'','','','remote-secret','')");
+        $state = new DeviceMaintenanceState(new DeviceState(7, 'Router', 'router.invalid', true, 0, 2, 0), [], [], false);
+        \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$calls = [];
+        \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$output = json_encode(['diagnostics_sanitized' => true, 'output' => 'primary-secret remote-secret'], JSON_THROW_ON_ERROR);
+        $executor = new DeviceMaintenanceExecutor('/kadupul/');
+        $result = $executor->execute($primary, $remote, $state, new DeviceMaintenanceRequest('connectivity'), ['snmp_password' => 'primary-secret']);
+        expect($result->output)->toBe('[redacted] [redacted]');
+        expect(\Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$calls)->toBe([['https://collector.example.test/kadupul/remote_agent.php?action=ping&safe_diagnostics=1&host_id=7', 15, ['collector.example.test'], '10.20.30.40']]);
+        foreach (['FATAL: Client authorization failed', '{"output":"unsafe-secret"}', '{"diagnostics_sanitized":false,"output":"unsafe-secret"}'] as $invalid) {
+            \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$output = $invalid;
+            try {
+                $executor->execute($primary, $remote, $state, new DeviceMaintenanceRequest('connectivity'), []);
+                self::fail('Untrusted remote response was accepted');
+            } catch (\RuntimeException|\JsonException $error) {
+                self::assertStringNotContainsString('unsafe-secret', $error->getMessage());
+            }
+        }
+        \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$output = false;
+        $this->expectException(\RuntimeException::class);
+        $executor->execute($primary, $remote, $state, new DeviceMaintenanceRequest('connectivity'), []);
+    });
+
+    test('remote probe refuses a collector that resolves to a reserved address', function (): void {
+        $primary = new \PDO('sqlite::memory:');
+        $primary->exec("CREATE TABLE poller (id INTEGER, hostname TEXT); INSERT INTO poller VALUES (2, 'collector.example.test')");
+        $remote = new \PDO('sqlite::memory:');
+        $remote->exec("CREATE TABLE host (id INTEGER, poller_id INTEGER, deleted TEXT, snmp_community TEXT, snmp_username TEXT, snmp_password TEXT, snmp_priv_passphrase TEXT); INSERT INTO host VALUES (7,2,'','','','','')");
+        $state = new DeviceMaintenanceState(new DeviceState(7, 'Router', 'router.invalid', true, 0, 2, 0), [], [], false);
+        \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$output = json_encode(['diagnostics_sanitized' => true, 'output' => 'reached'], JSON_THROW_ON_ERROR);
+        foreach (['169.254.169.254', '::ffff:169.254.169.254', '0.0.0.0', 'fe80::1'] as $address) {
+            \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$calls = [];
+            \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$address = $address;
+            try {
+                (new DeviceMaintenanceExecutor('/kadupul/'))->execute($primary, $remote, $state, new DeviceMaintenanceRequest('connectivity'), []);
+                self::fail('A reserved collector address was contacted: ' . $address);
+            } catch (\RuntimeException $error) {
+                expect(\Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$calls)->toBe([], $address);
+            }
+        }
+        \Kadupul\Inventory\Infrastructure\Legacy\MaintenanceProbeFixture::$address = '10.20.30.40';
+    });
+
+    test('all query operations clear secrets on failure', function (): void {
+        foreach (['reindex', 'reload-query', 'query-diagnostics'] as $operation) {
+            $state = new DeviceMaintenanceState(new DeviceState(7, 'Router', 'router.invalid', true, 0, 1, 0), [4 => 'Query'], [4 => 2], false);
+            try {
+                (new DeviceMaintenanceExecutor())->execute($this->createMock(\PDO::class), null, $state, new DeviceMaintenanceRequest($operation, $operation === 'reindex' ? 0 : 4), []);
+                self::fail('Failure was swallowed');
+            } catch (\RuntimeException $error) {
+                expect($error->getMessage())->toBe('Discovery failed');
+                self::assertArrayNotHasKey('debug_log', $_SESSION);
+            }
+        }
+    });
+
+    test('failed discovery is not reported as completed and redacts diagnostics', function (): void {
+        $state = new DeviceMaintenanceState(new DeviceState(7, 'Router', 'router.invalid', true, 0, 1, 0), [3 => 'Query'], [3 => 2], false);
+        $result = (new DeviceMaintenanceExecutor())->execute($this->createMock(\PDO::class), null, $state, new DeviceMaintenanceRequest('query-diagnostics', 3), ['snmp_password' => 'fixture-secret']);
+        expect($result->completed)->toBeFalse();
+        self::assertArrayNotHasKey('debug_log', $_SESSION);
+        expect($result->output)->toBe("Failed\n[redacted]");
+    });
+
+    test('a cache refresh is confirmed only when the collector holds the same rows', function (string $remoteCommunity, bool $confirmed): void {
+        $databases = [];
+        foreach (['public', $remoteCommunity] as $community) {
+            $database = new \PDO('sqlite::memory:');
+            $columns = 'local_data_id, poller_id, action, hostname, snmp_version, snmp_community, snmp_port, snmp_timeout, snmp_username, snmp_password, snmp_auth_protocol, snmp_priv_passphrase, snmp_priv_protocol, snmp_context, snmp_engine_id, rrd_name, host_id INTEGER';
+            $database->exec("CREATE TABLE poller_item ($columns)");
+            $database->exec("INSERT INTO poller_item VALUES (1,2,0,'router',2,'$community',161,500,NULL,'','','','','','','traffic',7)");
+            $databases[] = $database;
+        }
+        $state = new DeviceMaintenanceState(new DeviceState(7, 'Router', 'router.invalid', true, 0, 2, 0), [], [], false);
+        if (!$confirmed) {
+            $this->expectException(\RuntimeException::class);
+            $this->expectExceptionMessage('Collector polling cache could not be confirmed');
+        }
+        $result = (new DeviceMaintenanceExecutor())->execute($databases[0], $databases[1], $state, new DeviceMaintenanceRequest('refresh-cache'), []);
+        expect($result->message)->toBe('Poller cache refreshed.');
+    })->with('collector caches');
+
+    test('refused debug settings report the first failure and store nothing', function (bool $rollbackFails): void {
+        // SQLite refuses the row lock, as a server refuses a statement.
+        $database = new class ('sqlite::memory:') extends \PDO {
+            public bool $rollbackFails = false;
+
+            public function rollBack(): bool
+            {
+                parent::rollBack();
+                if ($this->rollbackFails) {
+                    throw new \PDOException('Connection lost during rollback');
+                }
+                return true;
+            }
+        };
+        $database->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_SILENT);
+        $database->exec('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
+        $database->rollbackFails = $rollbackFails;
+        $state = new DeviceMaintenanceState(new DeviceState(7, 'Router', 'router.invalid', true, 0, 1, 0), [], [], false);
+        try {
+            (new DeviceMaintenanceExecutor())->execute($database, null, $state, new DeviceMaintenanceRequest('enable-debug'), []);
+            self::fail('Unconfirmed settings were reported as saved.');
+        } catch (\RuntimeException $error) {
+            expect($error->getMessage())->toBe('Debug settings could not be confirmed');
+        }
+        expect($database->inTransaction())->toBeFalse();
+        expect((int) $database->query('SELECT COUNT(*) FROM settings')->fetchColumn())->toBe(0);
+    })->with('rollback outcomes');
 }

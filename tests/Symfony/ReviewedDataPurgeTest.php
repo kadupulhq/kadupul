@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -7,16 +9,14 @@
 
 namespace Kadupul\Tests\ReviewedDataPurge;
 
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
-
 require_once __DIR__ . '/../Helpers/PhpSource.php';
 $source = file_get_contents(__DIR__ . '/../../lib/api_data_source.php');
 // Fixed first-party function only; no request or external input is executable.
-eval('namespace ' . __NAMESPACE__ . ';' . \test_php_function_source($source, 'api_data_source_remove_multi')); // nosemgrep: php.lang.security.eval-use.eval-use
+eval('namespace ' . __NAMESPACE__ . ';' . \test_php_function_source($source, 'api_data_source_remove_multi'));
+// nosemgrep: php.lang.security.eval-use.eval-use
 // Same fixed-source boundary for the retain lifecycle.
-eval('namespace ' . __NAMESPACE__ . ';' . \test_php_function_source($source, 'api_data_source_disable_multi')); // nosemgrep: php.lang.security.eval-use.eval-use
-
+eval('namespace ' . __NAMESPACE__ . ';' . \test_php_function_source($source, 'api_data_source_disable_multi'));
+// nosemgrep: php.lang.security.eval-use.eval-use
 function cacti_sizeof($value)
 {
     return count($value);
@@ -55,49 +55,41 @@ function poller_push_to_remote_db_connect($id, $force)
 }
 function api_data_source_cache_crc_update($id) {}
 
-final class ReviewedDataPurgeTest extends TestCase
-{
-    #[DataProvider('modes')]
-    public function testScopedRetentionSkipsRemoteWritesAcrossChunkBoundary(?bool $propagate): void
-    {
-        $GLOBALS['reviewed_data_discovery'] = 0;
-        $GLOBALS['reviewed_data_writes'] = [];
-        if ($propagate === null) {
-            api_data_source_disable_multi(range(1, 1001));
-        } else {
-            api_data_source_disable_multi(range(1, 1001), $propagate);
-        }
-        $primary = array_filter($GLOBALS['reviewed_data_writes'], static fn($write) => $write[1] === null);
-        $remote = array_filter($GLOBALS['reviewed_data_writes'], static fn($write) => $write[1] !== null);
-        self::assertCount(4, $primary, 'Both primary chunks must disable data and clear polling');
-        self::assertSame($propagate === false ? 0 : 2, $GLOBALS['reviewed_data_discovery']);
-        self::assertCount($propagate === false ? 0 : 8, $remote);
+test('scoped retention skips remote writes across chunk boundary', function (?bool $propagate): void {
+    $GLOBALS['reviewed_data_discovery'] = 0;
+    $GLOBALS['reviewed_data_writes'] = [];
+    if ($propagate === null) {
+        api_data_source_disable_multi(range(1, 1001));
+    } else {
+        api_data_source_disable_multi(range(1, 1001), $propagate);
     }
+    $primary = array_filter($GLOBALS['reviewed_data_writes'], static fn($write) => $write[1] === null);
+    $remote = array_filter($GLOBALS['reviewed_data_writes'], static fn($write) => $write[1] !== null);
+    expect($primary)->toHaveCount(4, 'Both primary chunks must disable data and clear polling')
+        ->and($GLOBALS['reviewed_data_discovery'])->toBe($propagate === false ? 0 : 2)
+        ->and($remote)->toHaveCount($propagate === false ? 0 : 8);
+})->with('modes');
 
-    #[DataProvider('modes')]
-    public function testScopedPurgeNeverDiscoversOrWritesRemoteCollectors(?bool $propagate): void
-    {
-        $GLOBALS['reviewed_data_discovery'] = 0;
-        $GLOBALS['reviewed_data_writes'] = [];
-        if ($propagate === null) {
-            api_data_source_remove_multi([10, 20]);
-        } else {
-            api_data_source_remove_multi([10, 20], $propagate);
-        }
-        $remote = array_values(array_filter($GLOBALS['reviewed_data_writes'], static fn($write) => $write[1] !== null));
-        self::assertNotEmpty($GLOBALS['reviewed_data_writes'], 'Primary cleanup must still execute');
-        self::assertSame($propagate === false ? 0 : 1, $GLOBALS['reviewed_data_discovery']);
-        if ($propagate === false) {
-            self::assertSame([], $remote);
-        } else {
-            self::assertSame(['collector-2', 'collector-3'], array_values(array_unique(array_column($remote, 1))));
-        }
+test('scoped purge never discovers or writes remote collectors', function (?bool $propagate): void {
+    $GLOBALS['reviewed_data_discovery'] = 0;
+    $GLOBALS['reviewed_data_writes'] = [];
+    if ($propagate === null) {
+        api_data_source_remove_multi([10, 20]);
+    } else {
+        api_data_source_remove_multi([10, 20], $propagate);
     }
+    $remote = array_values(array_filter($GLOBALS['reviewed_data_writes'], static fn($write) => $write[1] !== null));
+    expect($GLOBALS['reviewed_data_writes'])->not->toBeEmpty('Primary cleanup must still execute')
+        ->and($GLOBALS['reviewed_data_discovery'])->toBe($propagate === false ? 0 : 1);
+    if ($propagate === false) {
+        expect($remote)->toBe([]);
+    } else {
+        expect(array_values(array_unique(array_column($remote, 1))))->toBe(['collector-2', 'collector-3']);
+    }
+})->with('modes');
 
-    public static function modes(): iterable
-    {
-        yield 'reviewed lifecycle owns remote cleanup' => [false];
-        yield 'explicit legacy propagation' => [true];
-        yield 'existing callers preserve propagation' => [null];
-    }
-}
+dataset('modes', function (): iterable {
+    yield 'reviewed lifecycle owns remote cleanup' => [false];
+    yield 'explicit legacy propagation' => [true];
+    yield 'existing callers preserve propagation' => [null];
+});

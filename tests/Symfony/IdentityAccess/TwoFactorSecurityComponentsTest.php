@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests\IdentityAccess;
+namespace Kadupul\Tests\IdentityAccess\TwoFactorSecurityComponents;
 
 use Kadupul\IdentityAccess\Domain\CredentialGeneration;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\AccountUser;
@@ -15,7 +15,6 @@ use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\SymfonySeco
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorPendingToken;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorPendingVoter;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorTrustResolver;
-use PHPUnit\Framework\TestCase;
 use Psr\Log\AbstractLogger;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Security\Core\Authentication\AuthenticationTrustResolver;
@@ -23,76 +22,71 @@ use Symfony\Component\Security\Core\Authorization\Voter\AuthenticatedVoter;
 use Symfony\Component\Security\Core\Authorization\Voter\VoterInterface;
 use Symfony\Component\Security\Http\Authenticator\Token\PostAuthenticationToken;
 
-/** The pending token, its voter and its trust resolver, on Symfony's own voter. */
-final class TwoFactorSecurityComponentsTest extends TestCase
+// The pending token, its voter and its trust resolver, on Symfony's own voter.
+
+test('a pending token passes no authentication state but is stored in the session', function (): void {
+    $resolver = new TwoFactorTrustResolver(new AuthenticationTrustResolver());
+    $voter = new TwoFactorPendingVoter(new AuthenticatedVoter($resolver));
+    $pending = new TwoFactorPendingToken(user(), 'main', 100, false);
+    $full = new PostAuthenticationToken(user(), 'main', ['ROLE_USER']);
+
+    foreach ([AuthenticatedVoter::IS_AUTHENTICATED, AuthenticatedVoter::IS_AUTHENTICATED_FULLY, AuthenticatedVoter::IS_AUTHENTICATED_REMEMBERED, AuthenticatedVoter::IS_REMEMBERED, AuthenticatedVoter::IS_IMPERSONATOR] as $attribute) {
+        expect($voter->vote($pending, null, [$attribute]))->toBe(VoterInterface::ACCESS_DENIED, $attribute);
+    }
+    expect($voter->vote($pending, null, [AuthenticatedVoter::PUBLIC_ACCESS]))->toBe(VoterInterface::ACCESS_GRANTED)
+        ->and($voter->vote($full, null, [AuthenticatedVoter::IS_AUTHENTICATED_FULLY]))->toBe(VoterInterface::ACCESS_GRANTED)
+        ->and($voter->vote($full, null, ['ROLE_USER']))->toBe(VoterInterface::ACCESS_ABSTAIN)
+        ->and($voter->supportsAttribute(AuthenticatedVoter::IS_AUTHENTICATED))->toBeTrue()
+        ->and($voter->supportsType('null'))->toBeTrue();
+
+    expect($resolver->isAuthenticated($pending))->toBeTrue('the session listener stores only authenticated tokens')
+        ->and($resolver->isFullFledged($pending))->toBeFalse()
+        ->and($resolver->isRememberMe($pending))->toBeFalse()
+        ->and($resolver->isFullFledged($full))->toBeTrue()
+        ->and($resolver->isAuthenticated(null))->toBeFalse();
+});
+
+test('the pending token round trips and expires after five minutes', function (): void {
+    $token = new TwoFactorPendingToken(user(), 'main', 1000, true);
+
+    $restored = unserialize(serialize($token));
+
+    expect($restored)->toBeInstanceOf(TwoFactorPendingToken::class)
+        ->and([$restored->getFirewallName(), $restored->issuedAt(), $restored->enrols(), $restored->getRoleNames(), $restored->getUserIdentifier()])->toBe(['main', 1000, true, [TwoFactorPendingToken::ROLE], '1'])
+        ->and($restored->isExpired(1299))->toBeFalse()
+        ->and($restored->isExpired(1300))->toBeTrue()
+        ->and($restored->isExpired(999))->toBeTrue('a clock behind the step expires it');
+
+    $restored->setAttributes([]);
+    expect($restored->isExpired(1000))->toBeTrue('a token without its issue time is expired')
+        ->and($restored->getFirewallName())->toBe('')
+        ->and($restored->enrols())->toBeFalse();
+});
+
+function user(): AccountUser
 {
-    public function testAPendingTokenPassesNoAuthenticationStateButIsStoredInTheSession(): void
-    {
-        $resolver = new TwoFactorTrustResolver(new AuthenticationTrustResolver());
-        $voter = new TwoFactorPendingVoter(new AuthenticatedVoter($resolver));
-        $pending = new TwoFactorPendingToken($this->user(), 'main', 100, false);
-        $full = new PostAuthenticationToken($this->user(), 'main', ['ROLE_USER']);
-
-        foreach ([AuthenticatedVoter::IS_AUTHENTICATED, AuthenticatedVoter::IS_AUTHENTICATED_FULLY, AuthenticatedVoter::IS_AUTHENTICATED_REMEMBERED, AuthenticatedVoter::IS_REMEMBERED, AuthenticatedVoter::IS_IMPERSONATOR] as $attribute) {
-            self::assertSame(VoterInterface::ACCESS_DENIED, $voter->vote($pending, null, [$attribute]), $attribute);
-        }
-        self::assertSame(VoterInterface::ACCESS_GRANTED, $voter->vote($pending, null, [AuthenticatedVoter::PUBLIC_ACCESS]));
-        self::assertSame(VoterInterface::ACCESS_GRANTED, $voter->vote($full, null, [AuthenticatedVoter::IS_AUTHENTICATED_FULLY]));
-        self::assertSame(VoterInterface::ACCESS_ABSTAIN, $voter->vote($full, null, ['ROLE_USER']));
-        self::assertTrue($voter->supportsAttribute(AuthenticatedVoter::IS_AUTHENTICATED));
-        self::assertTrue($voter->supportsType('null'));
-
-        self::assertTrue($resolver->isAuthenticated($pending), 'the session listener stores only authenticated tokens');
-        self::assertFalse($resolver->isFullFledged($pending));
-        self::assertFalse($resolver->isRememberMe($pending));
-        self::assertTrue($resolver->isFullFledged($full));
-        self::assertFalse($resolver->isAuthenticated(null));
-    }
-
-    public function testThePendingTokenRoundTripsAndExpiresAfterFiveMinutes(): void
-    {
-        $token = new TwoFactorPendingToken($this->user(), 'main', 1000, true);
-
-        $restored = unserialize(serialize($token));
-
-        self::assertInstanceOf(TwoFactorPendingToken::class, $restored);
-        self::assertSame(['main', 1000, true, [TwoFactorPendingToken::ROLE], '1'], [$restored->getFirewallName(), $restored->issuedAt(), $restored->enrols(), $restored->getRoleNames(), $restored->getUserIdentifier()]);
-        self::assertFalse($restored->isExpired(1299));
-        self::assertTrue($restored->isExpired(1300));
-        self::assertTrue($restored->isExpired(999), 'a clock behind the step expires it');
-
-        $restored->setAttributes([]);
-        self::assertTrue($restored->isExpired(1000), 'a token without its issue time is expired');
-        self::assertSame('', $restored->getFirewallName());
-        self::assertFalse($restored->enrols());
-    }
-
-    private function user(): AccountUser
-    {
-        return new AccountUser(1, 'admin', 0, 'hash', true, false, false, CredentialGeneration::generate());
-    }
-
-    public function testAnUnavailableLimiterStoreRefusesTheAttemptAndAFailedResetIsOnlyLogged(): void
-    {
-        $factory = $this->createStub(RateLimiterFactoryInterface::class);
-        $factory->method('create')->willThrowException(new \RuntimeException('cache pool unavailable'));
-        $logger = new class extends AbstractLogger {
-            /** @var list<array{mixed, string, array<array-key, mixed>}> */
-            public array $records = [];
-
-            public function log($level, \Stringable|string $message, array $context = []): void
-            {
-                $this->records[] = [$level, (string) $message, $context];
-            }
-        };
-        $limiter = new SymfonySecondFactorAttemptLimiter($factory, $logger);
-
-        self::assertSame(60, $limiter->consume(7));
-        $limiter->reset(7);
-
-        self::assertSame([
-            ['error', 'Second-factor rate limiter storage failure; failing closed.', ['exception' => \RuntimeException::class]],
-            ['warning', 'Second-factor rate limiter reset failed.', ['exception' => \RuntimeException::class]],
-        ], $logger->records);
-    }
+    return new AccountUser(1, 'admin', 0, 'hash', true, false, false, CredentialGeneration::generate());
 }
+
+test('an unavailable limiter store refuses the attempt and a failed reset is only logged', function (): void {
+    $factory = $this->createStub(RateLimiterFactoryInterface::class);
+    $factory->method('create')->willThrowException(new \RuntimeException('cache pool unavailable'));
+    $logger = new class extends AbstractLogger {
+        /** @var list<array{mixed, string, array<array-key, mixed>}> */
+        public array $records = [];
+
+        public function log($level, \Stringable|string $message, array $context = []): void
+        {
+            $this->records[] = [$level, (string) $message, $context];
+        }
+    };
+    $limiter = new SymfonySecondFactorAttemptLimiter($factory, $logger);
+
+    expect($limiter->consume(7))->toBe(60);
+    $limiter->reset(7);
+
+    expect($logger->records)->toBe([
+        ['error', 'Second-factor rate limiter storage failure; failing closed.', ['exception' => \RuntimeException::class]],
+        ['warning', 'Second-factor rate limiter reset failed.', ['exception' => \RuntimeException::class]],
+    ]);
+});

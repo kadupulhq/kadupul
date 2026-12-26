@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\LegacySpikeRemover;
 
 use Kadupul\Graphing\Application\Port\SpikeRemovalDenied;
 use Kadupul\Graphing\Application\Port\SpikeRemovalNotStarted;
@@ -15,59 +15,50 @@ use Kadupul\Graphing\Domain\SpikeRemovalRequest;
 use Kadupul\Graphing\Infrastructure\Legacy\LegacySpikeRemover;
 use Kadupul\Platform\Contract\LegacyWorkerNotStarted;
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
-use PHPUnit\Framework\TestCase;
 
-final class LegacySpikeRemoverTest extends TestCase
-{
-    /** @var list<array{string, string, array<string, mixed>, ?float}> */
-    private array $runs = [];
+beforeEach(function (): void {
+    $this->runs = [];
+});
 
-    public function testTheRequestIsHandedToTheWorkerWithABoundedRun(): void
-    {
-        $remover = $this->remover(['ok' => true, 'result' => ['status' => 'ok', 'results' => '<p>NOTE</p>']]);
-        $request = new SpikeRemovalRequest(5, 'fill', true, 'last', '1700000000', '1700003600');
+test('the request is handed to the worker with a bounded run', function (): void {
+    $remover = remover(['ok' => true, 'result' => ['status' => 'ok', 'results' => '<p>NOTE</p>']]);
+    $request = new SpikeRemovalRequest(5, 'fill', true, 'last', '1700000000', '1700003600');
 
-        self::assertSame('<p>NOTE</p>', $remover->remove(42, $request));
-        self::assertSame([['legacy-spike-removal.php', LegacySpikeRemover::MARKER, [
+    expect($remover->remove(42, $request))->toBe('<p>NOTE</p>')
+        ->and($this->runs)->toBe([['legacy-spike-removal.php', LegacySpikeRemover::MARKER, [
             'actor' => 42, 'graph' => 5, 'method' => 'fill', 'dryrun' => true,
             'avgnan' => 'last', 'outlier_start' => '1700000000', 'outlier_end' => '1700003600',
-        ], 3600.0]], $this->runs);
-    }
+        ], 3600.0]]);
+});
 
-    public function testOutcomesKeepTheirMeaning(): void
-    {
-        $request = new SpikeRemovalRequest(5, '', false, '', '', '');
+test('outcomes keep their meaning', function (): void {
+    $request = new SpikeRemovalRequest(5, '', false, '', '', '');
+    expect(fn() => remover(['ok' => false, 'result' => ['status' => 'denied', 'results' => '']])->remove(42, $request))->toThrow(SpikeRemovalDenied::class, message: 'A denial must be reported as a denial.');
+    foreach ([['ok' => false, 'result' => ['status' => 'failed', 'results' => '']], ['ok' => true, 'result' => []], ['ok' => false, 'result' => []]] as $run) {
         try {
-            $this->remover(['ok' => false, 'result' => ['status' => 'denied', 'results' => '']])->remove(42, $request);
-            self::fail('A denial must be reported as a denial.');
-        } catch (SpikeRemovalDenied) {
+            remover($run)->remove(42, $request);
+            $this->fail('An unconfirmed run must not be reported as done.');
+        } catch (SpikeRemovalDenied | SpikeRemovalNotStarted) {
+            $this->fail('An unconfirmed run is neither a denial nor a run that never started.');
+        } catch (\RuntimeException $error) {
+            expect($error->getMessage())->toBe('Spike removal outcome is unknown.');
         }
-        foreach ([['ok' => false, 'result' => ['status' => 'failed', 'results' => '']], ['ok' => true, 'result' => []], ['ok' => false, 'result' => []]] as $run) {
-            try {
-                $this->remover($run)->remove(42, $request);
-                self::fail('An unconfirmed run must not be reported as done.');
-            } catch (SpikeRemovalDenied | SpikeRemovalNotStarted) {
-                self::fail('An unconfirmed run is neither a denial nor a run that never started.');
-            } catch (\RuntimeException $error) {
-                self::assertSame('Spike removal outcome is unknown.', $error->getMessage());
-            }
+    }
+    $this->expectException(SpikeRemovalNotStarted::class);
+    remover(new LegacyWorkerNotStarted('The configured PHP interpreter is unavailable.'))->remove(42, $request);
+});
+
+/** @param array<string, mixed>|\Throwable $outcome */
+function remover(array|\Throwable $outcome): LegacySpikeRemover
+{
+    $worker = test()->createMock(LegacyWorkerRunner::class);
+    $worker->method('run')->willReturnCallback(function (string $script, string $marker, array $command, ?float $timeout) use ($outcome): array {
+        test()->runs = [...test()->runs, [$script, $marker, $command, $timeout]];
+        if ($outcome instanceof \Throwable) {
+            throw $outcome;
         }
-        $this->expectException(SpikeRemovalNotStarted::class);
-        $this->remover(new LegacyWorkerNotStarted('The configured PHP interpreter is unavailable.'))->remove(42, $request);
-    }
+        return $outcome + ['output' => '', 'errors' => ''];
+    });
 
-    /** @param array<string, mixed>|\Throwable $outcome */
-    private function remover(array|\Throwable $outcome): LegacySpikeRemover
-    {
-        $worker = $this->createMock(LegacyWorkerRunner::class);
-        $worker->method('run')->willReturnCallback(function (string $script, string $marker, array $command, ?float $timeout) use ($outcome): array {
-            $this->runs[] = [$script, $marker, $command, $timeout];
-            if ($outcome instanceof \Throwable) {
-                throw $outcome;
-            }
-            return $outcome + ['output' => '', 'errors' => ''];
-        });
-
-        return new LegacySpikeRemover($worker);
-    }
+    return new LegacySpikeRemover($worker);
 }

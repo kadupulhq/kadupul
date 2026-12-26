@@ -33,16 +33,19 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 
-final class RemoveBrokenGraphsCommandTest extends TestCase
+abstract class RemoveBrokenGraphsCommandFixture extends TestCase
 {
     use ConsoleOperatorDatabase;
 
-    private const string RULE = '-------------------------------------------------------------------------------------';
-    private const string QUERY = "Running Query to find Broken Graphs.  This Query may run for some time depending the number of Graph in your System\n";
+    protected const string RULE = '-------------------------------------------------------------------------------------';
 
-    private string $root;
-    private Connection $db;
-    private CliPresentation $presentation;
+    protected const string QUERY = "Running Query to find Broken Graphs.  This Query may run for some time depending the number of Graph in your System\n";
+
+    protected string $root;
+
+    protected Connection $db;
+
+    protected CliPresentation $presentation;
 
     protected function setUp(): void
     {
@@ -51,12 +54,12 @@ final class RemoveBrokenGraphsCommandTest extends TestCase
         $this->presentation = new CliPresentation();
     }
 
-    private function graphs(): InMemoryBrokenGraphs
+    protected function graphs(): InMemoryBrokenGraphs
     {
         return new InMemoryBrokenGraphs([new BrokenGraphGroup(1, 'Traffic', [new GraphTitle(10, 'Core traffic'), new GraphTitle(11, 'Edge traffic')])]);
     }
 
-    private function tester(InMemoryBrokenGraphs $graphs): CommandTester
+    protected function tester(InMemoryBrokenGraphs $graphs): CommandTester
     {
         $access = new GraphCommandAccess(new CliConsoleAccess($this->db, $this->db), $this->createStub(CollectorTopology::class), $this->createStub(AuditTrail::class));
         $version = new InstallationVersion($this->root, $this->db, new Filesystem(), new MockClock('2031-06-01 00:00:00'));
@@ -65,12 +68,12 @@ final class RemoveBrokenGraphsCommandTest extends TestCase
         return new CommandTester(new Command(null, $command));
     }
 
-    private function versionLine(): string
+    protected function versionLine(): string
     {
         return 'Kadupul Remove Broken Graphs Utility, Version 1.3.0 (DB: 1.3.0), Copyright (C) 2004-2031 The Cacti Group';
     }
 
-    private function help(): string
+    protected function help(): string
     {
         return $this->versionLine() . "\n\nusage: remove_broken_graphs.php [--report | --remove] [-d|--debug]\n\n"
             . "A utility to remove broken graphs from Kadupul.  A broken Graph is one that.\n"
@@ -80,102 +83,95 @@ final class RemoveBrokenGraphsCommandTest extends TestCase
             . "--remove  - Remove the Broken Graphs as Reported using the --report Option\n"
             . "--debug   - Display verbose output during execution\n\n";
     }
-
-    public function testLegacyReportIsTheDefaultAndListsTheGraphIds(): void
-    {
-        $this->presentation->forLegacy(LegacyRequest::Run);
-        $graphs = $this->graphs();
-        $tester = $this->tester($graphs);
-
-        self::assertSame(0, $tester->execute([]));
-        self::assertSame(self::QUERY . "There are 1 Graph Templates with Broken Graphs.\n" . self::RULE . "\nBroken Graph Report\n" . self::RULE . "\n"
-            . "Graph Template: Traffic, Contains '2' broken Graphs\nGraphs:\n" . self::RULE . "\n10, 11\n" . self::RULE . "\n", $tester->getDisplay());
-        self::assertSame([], $graphs->batches);
-    }
-
-    public function testLegacyRemoveNamesEachGraphByTitleAndIdAndRemovesThem(): void
-    {
-        $this->presentation->forLegacy(LegacyRequest::Run);
-        $graphs = $this->graphs();
-        $tester = $this->tester($graphs);
-
-        self::assertSame(0, $tester->execute(['--remove' => true]));
-        self::assertSame(self::QUERY . "There are 1 Graph Templates with Broken Graphs.\n" . self::RULE . "\nBroken Graph Report Removal\n" . self::RULE . "\n"
-            . self::RULE . "\nStarted removing '2' broken Graphs for Graph Template Traffic\n" . self::RULE . "\n"
-            . "Removing Graph Core traffic, \"10\"\nRemoving Graph Edge traffic, \"11\"\n" . self::RULE . "\nCompleted removing Graphs for Graph Template Traffic\n", $tester->getDisplay());
-        self::assertSame([[10, 11]], $graphs->batches);
-    }
-
-    public function testLegacyWithNothingBrokenSaysSo(): void
-    {
-        $this->presentation->forLegacy(LegacyRequest::Run);
-        $tester = $this->tester(new InMemoryBrokenGraphs([]));
-
-        self::assertSame(0, $tester->execute(['--remove' => true]));
-        self::assertSame(self::QUERY . "There are no Graph Templates with Broken Graphs.\n", $tester->getDisplay());
-    }
-
-    public function testLegacyRefusesBothModesWithTheHelp(): void
-    {
-        $this->presentation->forLegacy(LegacyRequest::Run);
-        $graphs = $this->graphs();
-        $tester = $this->tester($graphs);
-
-        self::assertSame(1, $tester->execute(['--report' => true, '--remove' => true]));
-        self::assertSame("ERROR: The options --report and --remove are mutually exclusive\n" . $this->help(), $tester->getDisplay());
-        self::assertSame(0, $graphs->reads);
-    }
-
-    public function testLegacyHelpAndVersionExitZero(): void
-    {
-        $tester = $this->tester($this->graphs());
-        $this->presentation->forLegacy(LegacyRequest::Help);
-        self::assertSame(0, $tester->execute([]));
-        self::assertSame($this->help(), $tester->getDisplay());
-
-        $this->presentation->forLegacy(LegacyRequest::Version);
-        self::assertSame(0, $tester->execute([]));
-        self::assertSame($this->versionLine() . "\n", $tester->getDisplay());
-    }
-
-    public function testTheGraphIdsWrapToTheTerminalWidth(): void
-    {
-        $ids = array_map(static fn(int $id): GraphTitle => new GraphTitle(1000 + $id, 't'), range(1, 40));
-        $lines = (new RemoveBrokenGraphsLegacyArguments())->run(new BrokenGraphReport(OperatorDatabase::Local, [new BrokenGraphGroup(1, 'T', $ids)], false, 0), 40);
-
-        // The wrapped list is the element after the second rule below 'Graphs:'.
-        $wrapped = explode("\n", $lines[8]);
-        self::assertGreaterThan(1, count($wrapped));
-        foreach ($wrapped as $line) {
-            self::assertLessThanOrEqual(35, strlen($line));
-        }
-    }
-
-    public function testJsonListsTheTemplatesAndAShortRemovalExitsOne(): void
-    {
-        $tester = $this->tester($this->graphs());
-        self::assertSame(0, $tester->execute(['--json' => true]));
-        self::assertSame(['status' => 'ok', 'database' => 'local', 'removing' => false, 'broken' => 2, 'removed' => 0, 'templates' => [['graph_template_id' => 1, 'name' => 'Traffic', 'graphs' => [10, 11]]]], json_decode($tester->getDisplay(), true));
-
-        $short = $this->tester(new InMemoryBrokenGraphs([new BrokenGraphGroup(1, 'T', [new GraphTitle(10, 'a'), new GraphTitle(11, 'b')])], 1));
-        self::assertSame(1, $short->execute(['--json' => true, '--remove' => true]));
-        self::assertSame('partial', json_decode($short->getDisplay(), true)['status']);
-    }
-
-    public function testBinConsoleRejectsBothModesAsInvalidInput(): void
-    {
-        $tester = $this->tester($this->graphs());
-
-        self::assertSame(Command::INVALID, $tester->execute(['--report' => true, '--remove' => true]));
-        self::assertStringContainsString('mutually exclusive', $tester->getDisplay());
-    }
-
-    public function testAnOperatorWithoutRealm5IsDenied(): void
-    {
-        $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 5');
-        $tester = $this->tester($this->graphs());
-
-        self::assertSame(1, $tester->execute(['--json' => true, '--remove' => true]));
-        self::assertSame('denied', json_decode($tester->getDisplay(), true)['status']);
-    }
 }
+
+pest()->extend(RemoveBrokenGraphsCommandFixture::class);
+
+test('legacy report is the default and lists the graph ids', function (): void {
+    $this->presentation->forLegacy(LegacyRequest::Run);
+    $graphs = $this->graphs();
+    $tester = $this->tester($graphs);
+
+    expect($tester->execute([]))->toBe(0);
+    expect($tester->getDisplay())->toBe(self::QUERY . "There are 1 Graph Templates with Broken Graphs.\n" . self::RULE . "\nBroken Graph Report\n" . self::RULE . "\n"
+        . "Graph Template: Traffic, Contains '2' broken Graphs\nGraphs:\n" . self::RULE . "\n10, 11\n" . self::RULE . "\n");
+    expect($graphs->batches)->toBe([]);
+});
+
+test('legacy remove names each graph by title and id and removes them', function (): void {
+    $this->presentation->forLegacy(LegacyRequest::Run);
+    $graphs = $this->graphs();
+    $tester = $this->tester($graphs);
+
+    expect($tester->execute(['--remove' => true]))->toBe(0);
+    expect($tester->getDisplay())->toBe(self::QUERY . "There are 1 Graph Templates with Broken Graphs.\n" . self::RULE . "\nBroken Graph Report Removal\n" . self::RULE . "\n"
+        . self::RULE . "\nStarted removing '2' broken Graphs for Graph Template Traffic\n" . self::RULE . "\n"
+        . "Removing Graph Core traffic, \"10\"\nRemoving Graph Edge traffic, \"11\"\n" . self::RULE . "\nCompleted removing Graphs for Graph Template Traffic\n");
+    expect($graphs->batches)->toBe([[10, 11]]);
+});
+
+test('legacy with nothing broken says so', function (): void {
+    $this->presentation->forLegacy(LegacyRequest::Run);
+    $tester = $this->tester(new InMemoryBrokenGraphs([]));
+
+    expect($tester->execute(['--remove' => true]))->toBe(0);
+    expect($tester->getDisplay())->toBe(self::QUERY . "There are no Graph Templates with Broken Graphs.\n");
+});
+
+test('legacy refuses both modes with the help', function (): void {
+    $this->presentation->forLegacy(LegacyRequest::Run);
+    $graphs = $this->graphs();
+    $tester = $this->tester($graphs);
+
+    expect($tester->execute(['--report' => true, '--remove' => true]))->toBe(1);
+    expect($tester->getDisplay())->toBe("ERROR: The options --report and --remove are mutually exclusive\n" . $this->help());
+    expect($graphs->reads)->toBe(0);
+});
+
+test('legacy help and version exit zero', function (): void {
+    $tester = $this->tester($this->graphs());
+    $this->presentation->forLegacy(LegacyRequest::Help);
+    expect($tester->execute([]))->toBe(0);
+    expect($tester->getDisplay())->toBe($this->help());
+
+    $this->presentation->forLegacy(LegacyRequest::Version);
+    expect($tester->execute([]))->toBe(0);
+    expect($tester->getDisplay())->toBe($this->versionLine() . "\n");
+});
+
+test('the graph ids wrap to the terminal width', function (): void {
+    $ids = array_map(static fn(int $id): GraphTitle => new GraphTitle(1000 + $id, 't'), range(1, 40));
+    $lines = (new RemoveBrokenGraphsLegacyArguments())->run(new BrokenGraphReport(OperatorDatabase::Local, [new BrokenGraphGroup(1, 'T', $ids)], false, 0), 40);
+
+    // The wrapped list is the element after the second rule below 'Graphs:'.
+    $wrapped = explode("\n", $lines[8]);
+    expect(count($wrapped))->toBeGreaterThan(1);
+    foreach ($wrapped as $line) {
+        self::assertLessThanOrEqual(35, strlen($line));
+    }
+});
+
+test('json lists the templates and a short removal exits one', function (): void {
+    $tester = $this->tester($this->graphs());
+    expect($tester->execute(['--json' => true]))->toBe(0);
+    expect(json_decode($tester->getDisplay(), true))->toBe(['status' => 'ok', 'database' => 'local', 'removing' => false, 'broken' => 2, 'removed' => 0, 'templates' => [['graph_template_id' => 1, 'name' => 'Traffic', 'graphs' => [10, 11]]]]);
+
+    $short = $this->tester(new InMemoryBrokenGraphs([new BrokenGraphGroup(1, 'T', [new GraphTitle(10, 'a'), new GraphTitle(11, 'b')])], 1));
+    expect($short->execute(['--json' => true, '--remove' => true]))->toBe(1);
+    expect(json_decode($short->getDisplay(), true)['status'])->toBe('partial');
+});
+
+test('bin console rejects both modes as invalid input', function (): void {
+    $tester = $this->tester($this->graphs());
+
+    expect($tester->execute(['--report' => true, '--remove' => true]))->toBe(Command::INVALID);
+    expect($tester->getDisplay())->toContain('mutually exclusive');
+});
+
+test('an operator without realm5 is denied', function (): void {
+    $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 5');
+    $tester = $this->tester($this->graphs());
+
+    expect($tester->execute(['--json' => true, '--remove' => true]))->toBe(1);
+    expect(json_decode($tester->getDisplay(), true)['status'])->toBe('denied');
+});

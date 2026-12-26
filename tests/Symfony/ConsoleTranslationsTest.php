@@ -19,7 +19,6 @@ use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Infrastructure\Symfony\ConsoleTranslations;
 use Kadupul\Platform\Infrastructure\Symfony\LocaleSubscriber;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -27,11 +26,11 @@ use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\Yaml\Yaml;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-final class ConsoleTranslationsTest extends TestCase
+abstract class ConsoleTranslationsFixture extends TestCase
 {
-    private const string ROOT = __DIR__ . '/../..';
+    protected const string ROOT = __DIR__ . '/../..';
 
-    private static ?Kernel $kernel = null;
+    protected static ?Kernel $kernel = null;
 
     public static function tearDownAfterClass(): void
     {
@@ -39,7 +38,7 @@ final class ConsoleTranslationsTest extends TestCase
         self::$kernel = null;
     }
 
-    private static function translator(): TranslatorInterface
+    protected static function translator(): TranslatorInterface
     {
         if (self::$kernel === null) {
             self::$kernel = new Kernel('test', true);
@@ -84,39 +83,6 @@ final class ConsoleTranslationsTest extends TestCase
         yield 'Bosnian from YAML' => ['bs_BA', 'inventory', 'Devices', [], 'Uređaji'];
         yield 'British English falls back to English' => ['en_GB', 'inventory', 'Devices', [], 'Devices'];
         yield 'unshipped locale stays English' => ['is', 'inventory', 'Devices', [], 'Devices'];
-    }
-
-    /** @param array<string, int|string> $parameters */
-    #[DataProvider('resolved')]
-    public function testKernelTranslatorResolvesRealCatalogs(string $locale, string $domain, string $key, array $parameters, string $expected): void
-    {
-        self::assertSame($expected, self::translator()->trans($key, $parameters, $domain, $locale));
-    }
-
-    /**
-     * Locales without a complete file set hold only the messages that differ
-     * from their fallback (English, or French for fr_CA and fr_MA). They must
-     * not invent keys, leave blanks or add placeholders.
-     */
-    public function testPartialLocaleFilesOnlyOverrideEnglishKeys(): void
-    {
-        $partial = 0;
-        foreach (['ar_EG', 'ar_MA', 'en_GB', 'es_MX', 'fr_CA', 'fr_MA', 'mg_MG', 'rw_RW', 'so_SO'] as $locale) {
-            foreach (glob(self::ROOT . '/config/translations/*.' . $locale . '.yaml') ?: [] as $file) {
-                $domain = basename($file, '.' . $locale . '.yaml');
-                $english = Yaml::parseFile(self::ROOT . '/config/translations/' . $domain . '.en.yaml');
-                foreach (Yaml::parseFile($file) as $key => $message) {
-                    $key = (string) $key;
-                    self::assertArrayHasKey($key, $english, $file . ' [' . $key . ']');
-                    self::assertNotSame('', trim((string) $message), $file . ' [' . $key . ']');
-                    preg_match_all('/%[a-z_]+%/i', (string) $message, $found);
-                    preg_match_all('/%[a-z_]+%/i', $key, $expected);
-                    self::assertSame([], array_diff($found[0], $expected[0]), $file . ' [' . $key . ']');
-                    ++$partial;
-                }
-            }
-        }
-        self::assertGreaterThan(6000, $partial);
     }
 
     /** @return iterable<string, array{mixed, ?string}> */
@@ -171,12 +137,6 @@ final class ConsoleTranslationsTest extends TestCase
         yield 'array' => [['de'], null];
     }
 
-    #[DataProvider('spellings')]
-    public function testLocaleSpellingNormalization(mixed $spelling, ?string $expected): void
-    {
-        self::assertSame($expected, ConsoleTranslations::normalize($spelling, self::ROOT));
-    }
-
     /** @return iterable<string, array{?string, ?string, string, array<string, string>, string}> */
     public static function requests(): iterable
     {
@@ -189,64 +149,8 @@ final class ConsoleTranslationsTest extends TestCase
         yield 'disabled support still forces English' => ['ja-JP', 'ru-RU', 'de', ['i18n_language_support' => '0'], 'en'];
     }
 
-    /** @param array<string, string> $settings */
-    #[DataProvider('requests')]
-    public function testRequestValuesSelectOnlyShippedCatalogs(?string $forced, ?string $user, string $browser, array $settings, string $expected): void
-    {
-        $pdo = new \PDO('sqlite::memory:');
-        $pdo->exec('CREATE TABLE settings (name TEXT, value TEXT)');
-        foreach ($settings as $name => $value) {
-            $pdo->prepare('INSERT INTO settings VALUES (?, ?)')->execute([$name, $value]);
-        }
-        $database = $this->createMock(DatabaseConnection::class);
-        $database->method('get')->willReturn($pdo);
-        $preference = $this->createMock(LocalePreference::class);
-        $preference->method('preferredLocale')->willReturn($user);
-        $configuration = $this->createMock(LegacyConfiguration::class);
-        $configuration->method('values')->willReturn(['forced_locale' => $forced]);
-        $subscriber = new LocaleSubscriber($preference, $database, $configuration, self::ROOT);
-        $request = Request::create('/inventory/sites', 'GET', ['language' => '../../locales/po/ar-SA', '_locale' => 'ar_SA'], ['Cacti' => 'fixture', 'language' => 'ar-SA', '_locale' => 'ar_SA']);
-        $request->attributes->set('_route', 'inventory_sites');
-        $request->headers->set('Accept-Language', $browser);
-        $subscriber->onRequest(new RequestEvent($this->createMock(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST));
-        self::assertSame($expected, $request->attributes->get('_locale'));
-    }
-
-    public function testGermanSitePageRendersFromYamlWithValidLanguageTag(): void
-    {
-        $kernel = new Kernel('test', true);
-        try {
-            $kernel->boot();
-            $container = $kernel->getContainer()->get('test.service_container');
-            $configuration = $this->createMock(LegacyConfiguration::class);
-            $configuration->method('values')->willReturn(['forced_locale' => 'de-DE']);
-            $container->set(LegacyConfiguration::class, $configuration);
-            $pdo = new \PDO('sqlite::memory:');
-            $pdo->exec('CREATE TABLE settings (name TEXT, value TEXT)');
-            $database = $this->createMock(DatabaseConnection::class);
-            $database->method('get')->willReturn($pdo);
-            $container->set(DatabaseConnection::class, $database);
-            $access = $this->createMock(ConsoleAccess::class);
-            $access->method('consoleActor')->willReturn(new Actor(42, 'operator'));
-            $access->method('canManageDevices')->willReturn(true);
-            $container->set(ConsoleAccess::class, $access);
-            $editor = $this->createMock(SiteEditor::class);
-            $editor->method('find')->willReturn(new Site(12, '<script>site</script>', ''));
-            $container->set(SiteEditor::class, $editor);
-            $response = $kernel->handle(Request::create('/inventory/sites/12/edit', 'GET', [], ['Cacti' => 'fixture']));
-            self::assertSame(200, $response->getStatusCode());
-            $content = (string) $response->getContent();
-            self::assertStringContainsString('<html lang="de-DE">', $content);
-            self::assertStringContainsString('>Notizen</label>', $content);
-            self::assertStringContainsString('Standort speichern', $content);
-            self::assertStringContainsString('&lt;script&gt;site&lt;/script&gt;', $content);
-        } finally {
-            $kernel->shutdown();
-        }
-    }
-
     /** Evaluates a gettext Plural-Forms expression (C operators, n only) for the comparison above. */
-    private static function evaluate(string $expression, int $n): int
+    protected static function evaluate(string $expression, int $n): int
     {
         preg_match_all('/\s*(\d+|n|&&|\|\||==|!=|<=|>=|[<>?:()%!*\/+-])/', $expression, $matches);
         self::assertSame(preg_replace('/\s+/', '', $expression), implode('', $matches[1]));
@@ -311,3 +215,98 @@ final class ConsoleTranslationsTest extends TestCase
         return $value;
     }
 }
+
+pest()->extend(ConsoleTranslationsFixture::class);
+
+dataset('resolved', ConsoleTranslationsFixture::resolved(...));
+
+dataset('spellings', ConsoleTranslationsFixture::spellings(...));
+
+dataset('requests', ConsoleTranslationsFixture::requests(...));
+
+/** @param array<string, int|string> $parameters */
+test('kernel translator resolves real catalogs', function (string $locale, string $domain, string $key, array $parameters, string $expected): void {
+    expect(self::translator()->trans($key, $parameters, $domain, $locale))->toBe($expected);
+})->with('resolved');
+
+/**
+ * Locales without a complete file set hold only the messages that differ
+ * from their fallback (English, or French for fr_CA and fr_MA). They must
+ * not invent keys, leave blanks or add placeholders.
+ */
+test('partial locale files only override english keys', function (): void {
+    $partial = 0;
+    foreach (['ar_EG', 'ar_MA', 'en_GB', 'es_MX', 'fr_CA', 'fr_MA', 'mg_MG', 'rw_RW', 'so_SO'] as $locale) {
+        foreach (glob(self::ROOT . '/config/translations/*.' . $locale . '.yaml') ?: [] as $file) {
+            $domain = basename($file, '.' . $locale . '.yaml');
+            $english = Yaml::parseFile(self::ROOT . '/config/translations/' . $domain . '.en.yaml');
+            foreach (Yaml::parseFile($file) as $key => $message) {
+                $key = (string) $key;
+                self::assertArrayHasKey($key, $english, $file . ' [' . $key . ']');
+                self::assertNotSame('', trim((string) $message), $file . ' [' . $key . ']');
+                preg_match_all('/%[a-z_]+%/i', (string) $message, $found);
+                preg_match_all('/%[a-z_]+%/i', $key, $expected);
+                expect(array_diff($found[0], $expected[0]))->toBe([], $file . ' [' . $key . ']');
+                ++$partial;
+            }
+        }
+    }
+    expect($partial)->toBeGreaterThan(6000);
+});
+
+test('locale spelling normalization', function (mixed $spelling, ?string $expected): void {
+    expect(ConsoleTranslations::normalize($spelling, self::ROOT))->toBe($expected);
+})->with('spellings');
+
+/** @param array<string, string> $settings */
+test('request values select only shipped catalogs', function (?string $forced, ?string $user, string $browser, array $settings, string $expected): void {
+    $pdo = new \PDO('sqlite::memory:');
+    $pdo->exec('CREATE TABLE settings (name TEXT, value TEXT)');
+    foreach ($settings as $name => $value) {
+        $pdo->prepare('INSERT INTO settings VALUES (?, ?)')->execute([$name, $value]);
+    }
+    $database = $this->createMock(DatabaseConnection::class);
+    $database->method('get')->willReturn($pdo);
+    $preference = $this->createMock(LocalePreference::class);
+    $preference->method('preferredLocale')->willReturn($user);
+    $configuration = $this->createMock(LegacyConfiguration::class);
+    $configuration->method('values')->willReturn(['forced_locale' => $forced]);
+    $subscriber = new LocaleSubscriber($preference, $database, $configuration, self::ROOT);
+    $request = Request::create('/inventory/sites', 'GET', ['language' => '../../locales/po/ar-SA', '_locale' => 'ar_SA'], ['Cacti' => 'fixture', 'language' => 'ar-SA', '_locale' => 'ar_SA']);
+    $request->attributes->set('_route', 'inventory_sites');
+    $request->headers->set('Accept-Language', $browser);
+    $subscriber->onRequest(new RequestEvent($this->createMock(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST));
+    expect($request->attributes->get('_locale'))->toBe($expected);
+})->with('requests');
+
+test('german site page renders from yaml with valid language tag', function (): void {
+    $kernel = new Kernel('test', true);
+    try {
+        $kernel->boot();
+        $container = $kernel->getContainer()->get('test.service_container');
+        $configuration = $this->createMock(LegacyConfiguration::class);
+        $configuration->method('values')->willReturn(['forced_locale' => 'de-DE']);
+        $container->set(LegacyConfiguration::class, $configuration);
+        $pdo = new \PDO('sqlite::memory:');
+        $pdo->exec('CREATE TABLE settings (name TEXT, value TEXT)');
+        $database = $this->createMock(DatabaseConnection::class);
+        $database->method('get')->willReturn($pdo);
+        $container->set(DatabaseConnection::class, $database);
+        $access = $this->createMock(ConsoleAccess::class);
+        $access->method('consoleActor')->willReturn(new Actor(42, 'operator'));
+        $access->method('canManageDevices')->willReturn(true);
+        $container->set(ConsoleAccess::class, $access);
+        $editor = $this->createMock(SiteEditor::class);
+        $editor->method('find')->willReturn(new Site(12, '<script>site</script>', ''));
+        $container->set(SiteEditor::class, $editor);
+        $response = $kernel->handle(Request::create('/inventory/sites/12/edit', 'GET', [], ['Cacti' => 'fixture']));
+        expect($response->getStatusCode())->toBe(200);
+        $content = (string) $response->getContent();
+        expect($content)->toContain('<html lang="de-DE">');
+        expect($content)->toContain('>Notizen</label>');
+        expect($content)->toContain('Standort speichern');
+        expect($content)->toContain('&lt;script&gt;site&lt;/script&gt;');
+    } finally {
+        $kernel->shutdown();
+    }
+});

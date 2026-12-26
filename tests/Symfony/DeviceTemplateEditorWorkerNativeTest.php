@@ -21,16 +21,21 @@ use Symfony\Component\Process\Process;
  * Runs the unchanged bin/legacy-device-template-editor.php, with the real include/global.php
  * bootstrap and lib/ code, against a schema loaded from cacti.sql.
  */
-final class DeviceTemplateEditorWorkerNativeTest extends TestCase
+abstract class DeviceTemplateEditorWorkerNativeFixture extends TestCase
 {
     use UnremovableWorkerBuffer;
 
-    private static ?\PDO $administrator = null;
-    private static string $candidate = '';
-    private static string $directory = '';
-    private static string $dsn = '';
-    private ?\PDO $db = null;
-    private string $schema = '';
+    protected static ?\PDO $administrator = null;
+
+    protected static string $candidate = '';
+
+    protected static string $directory = '';
+
+    protected static string $dsn = '';
+
+    protected ?\PDO $db = null;
+
+    protected string $schema = '';
 
     public static function setUpBeforeClass(): void
     {
@@ -107,287 +112,8 @@ final class DeviceTemplateEditorWorkerNativeTest extends TestCase
         $this->db = null;
     }
 
-    public function testFindReturnsTheTemplateItsLinksAndTheCandidatesTheLegacyEditorOffered(): void
-    {
-        [$status, $answer] = $this->worker(9, 'find', 1, []);
-        self::assertSame(0, $status);
-        $result = $answer['result'];
-        self::assertSame(['id' => 1, 'name' => 'Alpha <b>', 'class' => 'router'], $result['template']);
-        self::assertSame(DeviceTemplateSettings::revision(['id' => 1, 'hash' => '11111111111111111111111111111111', 'name' => 'Alpha <b>', 'class' => 'router']), $result['revision']);
-        self::assertSame([['id' => 10, 'name' => 'Traffic']], $result['graph_templates']);
-        self::assertSame([['id' => 20, 'name' => 'Interfaces']], $result['data_queries']);
-        // A graph template that belongs to a data query is not offered, as in host_templates.php.
-        self::assertSame([['id' => 11, 'name' => 'CPU']], $result['available_graph_templates']);
-        self::assertSame([['id' => 21, 'name' => 'Disks']], $result['available_data_queries']);
-        self::assertSame('Network Router', $result['classes']['router']);
-        self::assertSame('not_found', $this->worker(9, 'find', 9, [])[1]['status']);
-    }
-
-    public function testFindForANewTemplateOffersOnlyTheClasses(): void
-    {
-        [$status, $answer] = $this->worker(9, 'find', 0, []);
-        self::assertSame(0, $status);
-        self::assertNull($answer['result']['template']);
-        self::assertSame(['', [], [], [], []], [$answer['result']['revision'], $answer['result']['graph_templates'], $answer['result']['data_queries'], $answer['result']['available_graph_templates'], $answer['result']['available_data_queries']]);
-        self::assertArrayHasKey('switch', $answer['result']['classes']);
-    }
-
-    public function testASaveRenamesTheTemplateAndKeepsItsIdentity(): void
-    {
-        [$status, $answer] = $this->worker(9, 'save', 1, $this->payload(['name' => ' Renamed ', 'class' => 'switch']));
-        self::assertSame(0, $status, json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame(['id' => 1], $answer['result']);
-        self::assertSame(['Renamed', 'switch', '11111111111111111111111111111111'], array_values($this->db->query('SELECT name, class, hash FROM host_template WHERE id = 1')->fetch(\PDO::FETCH_ASSOC)));
-        self::assertSame('Beta', $this->db->query('SELECT name FROM host_template WHERE id = 2')->fetchColumn());
-    }
-
-    public function testCreatingAssignsAHashAndNoLinks(): void
-    {
-        [$status, $answer] = $this->worker(9, 'save', 0, ['settings' => ['name' => 'New', 'class' => 'linux'], 'revision' => '']);
-        self::assertSame(0, $status, json_encode($answer, JSON_THROW_ON_ERROR));
-        $id = $answer['result']['id'];
-        self::assertGreaterThan(2, $id);
-        $row = $this->db->query('SELECT hash, name, class FROM host_template WHERE id = ' . (int) $id)->fetch(\PDO::FETCH_ASSOC);
-        self::assertMatchesRegularExpression('/^[a-f0-9]{32}$/', $row['hash']);
-        self::assertSame(['New', 'linux'], [$row['name'], $row['class']]);
-        self::assertSame('0', $this->db->query('SELECT COUNT(*) FROM host_template_graph WHERE host_template_id = ' . (int) $id)->fetchColumn());
-    }
-
-    public function testAFailureWhileSavingLeavesTheTemplateUnchanged(): void
-    {
-        $before = $this->state();
-        $this->db->exec("CREATE TRIGGER fail_save BEFORE UPDATE ON host_template FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'");
-        [$status, $answer] = $this->worker(9, 'save', 1, $this->payload(['name' => 'Renamed']));
-        self::assertSame([1, 'failed'], [$status, $answer['status']]);
-        self::assertSame($before, $this->state());
-    }
-
-    public function testRefusalsWriteNothing(): void
-    {
-        $before = $this->state();
-        $cases = [
-            'stale revision' => [9, 'save', 1, $this->payload([], 'stale'), 'conflict'],
-            'revision not text' => [9, 'save', 1, ['settings' => $this->payload()['settings'], 'revision' => 7], 'conflict'],
-            'no Device Templates realm' => [10, 'save', 1, $this->payload(), 'denied'],
-            'unknown actor' => [77, 'save', 1, $this->payload(), 'denied'],
-            'empty name' => [9, 'save', 1, $this->payload(['name' => ' ']), 'invalid'],
-            'name too long' => [9, 'save', 1, $this->payload(['name' => str_repeat('n', 101)]), 'invalid'],
-            'name not text' => [9, 'save', 1, $this->payload(['name' => 7]), 'invalid'],
-            'multi-line name' => [9, 'save', 1, $this->payload(['name' => "a\nb"]), 'invalid'],
-            'empty class' => [9, 'save', 1, $this->payload(['class' => '']), 'invalid'],
-            'class not offered' => [9, 'save', 1, $this->payload(['class' => 'nonesuch']), 'invalid'],
-            'missing template' => [9, 'save', 9, $this->payload(), 'not_found'],
-            'unknown action' => [9, 'drop', 1, [], 'invalid'],
-            'link without a payload' => [9, 'link', 1, [], 'invalid'],
-            'link of an unknown kind' => [9, 'link', 1, ['kind' => 'host', 'item' => 11], 'invalid'],
-            'link of a non-integer item' => [9, 'link', 1, ['kind' => 'graph-template', 'item' => '11'], 'invalid'],
-            'link of a missing graph template' => [9, 'link', 1, ['kind' => 'graph-template', 'item' => 99], 'not_found'],
-            'link of a missing data query' => [9, 'link', 1, ['kind' => 'data-query', 'item' => 99], 'not_found'],
-            'link to a missing template' => [9, 'link', 9, ['kind' => 'graph-template', 'item' => 11], 'not_found'],
-            'link without the realm' => [10, 'link', 1, ['kind' => 'graph-template', 'item' => 11], 'denied'],
-            'unlink of an unlinked item' => [9, 'unlink', 1, ['kind' => 'graph-template', 'item' => 11], 'conflict'],
-            'unlink without the realm' => [10, 'unlink', 1, ['kind' => 'graph-template', 'item' => 10], 'denied'],
-            'find without the realm' => [10, 'find', 1, [], 'denied'],
-        ];
-        foreach ($cases as $name => [$actor, $action, $id, $payload, $expected]) {
-            [$status, $answer] = $this->worker($actor, $action, $id, $payload);
-            self::assertSame([1, $expected], [$status, $answer['status']], $name);
-            self::assertSame($before, $this->state(), $name);
-        }
-        [, $answer] = $this->worker(9, 'save', 1, $this->payload(['class' => 'nonesuch']));
-        self::assertSame('class', $answer['result']['field']);
-    }
-
-    public function testLinkingAndUnlinkingChangeOnlyThatPair(): void
-    {
-        self::assertSame(0, $this->worker(9, 'link', 1, ['kind' => 'graph-template', 'item' => 11])[0]);
-        self::assertSame(0, $this->worker(9, 'link', 1, ['kind' => 'graph-template', 'item' => 11])[0], 'linking twice is a no-op');
-        self::assertSame(0, $this->worker(9, 'link', 1, ['kind' => 'data-query', 'item' => 21])[0]);
-        self::assertSame([[1, 10], [1, 11], [2, 10]], $this->pairs('host_template_graph'));
-        self::assertSame([[1, 20], [1, 21]], $this->pairs('host_template_snmp_query'));
-        self::assertSame(0, $this->worker(9, 'unlink', 1, ['kind' => 'graph-template', 'item' => 10])[0]);
-        self::assertSame(0, $this->worker(9, 'unlink', 1, ['kind' => 'data-query', 'item' => 20])[0]);
-        self::assertSame([[1, 11], [2, 10]], $this->pairs('host_template_graph'));
-        self::assertSame([[1, 21]], $this->pairs('host_template_snmp_query'));
-    }
-
-    public function testAFailureWhileLinkingLeavesTheLinksUnchanged(): void
-    {
-        $before = $this->state();
-        $this->db->exec("CREATE TRIGGER fail_link BEFORE INSERT ON host_template_graph FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'");
-        [$status, $answer] = $this->worker(9, 'link', 1, ['kind' => 'graph-template', 'item' => 11]);
-        self::assertSame([1, 'failed'], [$status, $answer['status']]);
-        self::assertSame($before, $this->state());
-    }
-
-    public function testAFailureWhileUnlinkingLeavesTheLinksUnchanged(): void
-    {
-        $before = $this->state();
-        $this->db->exec("CREATE TRIGGER fail_unlink BEFORE DELETE ON host_template_graph FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'");
-        [$status, $answer] = $this->worker(9, 'unlink', 1, ['kind' => 'graph-template', 'item' => 10]);
-        self::assertSame([1, 'failed'], [$status, $answer['status']]);
-        self::assertSame($before, $this->state());
-    }
-
-    public function testSelectReportsTheDevicesThatReferenceEachTemplate(): void
-    {
-        [$status, $answer] = $this->worker(9, 'select', 0, ['ids' => [1, 2]]);
-        self::assertSame(0, $status, json_encode($answer, JSON_THROW_ON_ERROR));
-        $templates = $answer['result']['templates'];
-        // Every host row counts, as in the page's "Devices Using" column, including one already marked deleted.
-        self::assertSame([[1, 'Alpha <b>', 'router', 2], [2, 'Beta', 'switch', 3]], array_map(static fn(array $row): array => [$row['id'], $row['name'], $row['class'], $row['devices']], $templates));
-        self::assertSame(DeviceTemplateSettings::revision(['id' => 2, 'hash' => '22222222222222222222222222222222', 'name' => 'Beta', 'class' => 'switch'], 3), $templates[1]['revision']);
-        foreach ([[], [1, 1], [0], [1.5], [1, 99]] as $ids) {
-            [$status, $answer] = $this->worker(9, 'select', 0, ['ids' => $ids]);
-            self::assertSame([1, $ids === [1, 99] ? 'not_found' : 'invalid'], [$status, $answer['status']], json_encode($ids));
-        }
-        self::assertSame('denied', $this->worker(10, 'select', 0, ['ids' => [1]])[1]['status']);
-    }
-
-    public function testDeleteRemovesTemplatesNoDeviceReferencesWithTheirLinks(): void
-    {
-        $this->unusedTemplates();
-        [$status, $answer] = $this->worker(9, 'delete', 0, $this->bulk([3, 4]));
-        self::assertSame(0, $status, json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame([1, 2, 5], array_map('intval', $this->db->query('SELECT id FROM host_template ORDER BY id')->fetchAll(\PDO::FETCH_COLUMN)));
-        self::assertSame([[1, 10], [2, 10]], $this->pairs('host_template_graph'));
-        self::assertSame([[1, 20]], $this->pairs('host_template_snmp_query'));
-        // Devices are untouched.
-        self::assertSame(['100' => '1', '101' => '2', '102' => '1', '103' => '2', '104' => '2', '105' => '5'], $this->db->query('SELECT id, host_template_id FROM host ORDER BY id')->fetchAll(\PDO::FETCH_KEY_PAIR));
-    }
-
-    public function testATemplateInUseKeepsTheWholeSelection(): void
-    {
-        $this->unusedTemplates();
-        $before = $this->bulkState();
-        // Template 1 has devices; 3 has none; 5 is referenced only by a device already marked deleted.
-        foreach ([[1, 3], [3, 5], [5], [1, 2]] as $ids) {
-            [$status, $answer] = $this->worker(9, 'delete', 0, $this->bulk($ids));
-            self::assertSame([1, 'invalid', 'Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device.', null], [$status, $answer['status'], $answer['result']['message'], $answer['result']['field']], json_encode($ids));
-            self::assertSame($before, $this->bulkState(), json_encode($ids));
-        }
-    }
-
-    public function testBulkActionsRefuseAStaleSelectionAndWriteNothing(): void
-    {
-        $before = $this->bulkState();
-        $stale = $this->bulk([1, 2]);
-        $stale['revisions'][2] = str_repeat('a', 64);
-        // A device attached after the confirmation changes what the page showed.
-        $attached = $this->bulk([2]);
-        $this->db->exec("INSERT INTO host (id, description, hostname, host_template_id, deleted, status) VALUES (110, 'late', 'z', 2, '', 3)");
-        $before = $this->bulkState();
-        foreach (['delete', 'duplicate', 'sync'] as $action) {
-            $extra = $action === 'duplicate' ? ['title_format' => '<template_title> (copy)'] : [];
-            self::assertSame([1, 'conflict'], $this->outcome($this->worker(9, $action, 0, $stale + $extra)), $action);
-            self::assertSame([1, 'conflict'], $this->outcome($this->worker(9, $action, 0, $attached + $extra)), $action);
-            self::assertSame([1, 'not_found'], $this->outcome($this->worker(9, $action, 0, ['revisions' => [99 => str_repeat('a', 64)]] + $extra)), $action);
-            self::assertSame([1, 'denied'], $this->outcome($this->worker(10, $action, 0, $this->bulk([1]) + $extra)), $action);
-            self::assertSame($before, $this->bulkState(), $action);
-        }
-        // A device that references a template after its delete was confirmed keeps the template.
-        $this->unusedTemplates();
-        $unused = $this->bulk([3]);
-        $this->db->exec("INSERT INTO host (id, description, hostname, host_template_id, deleted, status) VALUES (111, 'later', 'y', 3, '', 3)");
-        $before = $this->bulkState();
-        self::assertSame([1, 'conflict'], $this->outcome($this->worker(9, 'delete', 0, $unused)));
-        self::assertSame($before, $this->bulkState());
-    }
-
-    public function testMalformedSelectionsAreRefusedBeforeAnyWrite(): void
-    {
-        $before = $this->bulkState();
-        $good = str_repeat('a', 64);
-        $cases = [
-            'no revisions' => ['revisions' => []],
-            'revisions not an object' => ['revisions' => 'x'],
-            'revision not a hash' => ['revisions' => [1 => 'zz']],
-            'id out of range' => ['revisions' => [16777216 => $good]],
-            'more than 100' => ['revisions' => array_fill_keys(range(1, 101), $good)],
-        ];
-        foreach (['delete', 'duplicate', 'sync'] as $action) {
-            foreach ($cases as $name => $payload) {
-                self::assertSame([1, 'invalid'], $this->outcome($this->worker(9, $action, 0, $payload + ['title_format' => 'x'])), "$action $name");
-            }
-            self::assertSame([1, 'invalid'], $this->outcome($this->worker(9, $action, 1, $this->bulk([1]) + ['title_format' => 'x'])), "$action with an id");
-        }
-        self::assertSame($before, $this->bulkState());
-    }
-
-    public function testDuplicateCopiesEachTemplateWithItsLinksUnderANewIdentityAndTitle(): void
-    {
-        [$status, $answer] = $this->worker(9, 'duplicate', 0, $this->bulk([1, 2]) + ['title_format' => ' <template_title> (copy) ']);
-        self::assertSame(0, $status, json_encode($answer, JSON_THROW_ON_ERROR));
-        $ids = $answer['result']['ids'];
-        self::assertCount(2, $ids);
-        $rows = $this->db->query('SELECT id, hash, name, class FROM host_template WHERE id > 2 ORDER BY id')->fetchAll(\PDO::FETCH_ASSOC);
-        self::assertSame($ids, array_map(static fn(array $row): int => (int) $row['id'], $rows));
-        self::assertSame([['Alpha <b> (copy)', 'router'], ['Beta (copy)', 'switch']], array_map(static fn(array $row): array => [$row['name'], $row['class']], $rows));
-        foreach ($rows as $row) {
-            self::assertMatchesRegularExpression('/\A[0-9a-f]{32}\z/', $row['hash']);
-            self::assertNotContains($row['hash'], ['11111111111111111111111111111111', '22222222222222222222222222222222']);
-        }
-        self::assertSame([[1, 10], [2, 10], [$ids[0], 10], [$ids[1], 10]], $this->pairs('host_template_graph'));
-        self::assertSame([[1, 20], [$ids[0], 20]], $this->pairs('host_template_snmp_query'));
-        // The sources and their devices are untouched.
-        self::assertSame(['100' => '1', '101' => '2', '102' => '1', '103' => '2', '104' => '2'], $this->db->query('SELECT id, host_template_id FROM host ORDER BY id')->fetchAll(\PDO::FETCH_KEY_PAIR));
-    }
-
-    public function testDuplicateRefusesAnInvalidTitleFormatBeforeWritingAnything(): void
-    {
-        $before = $this->bulkState();
-        foreach (['' => 'Enter a value.', "a\nb" => 'Enter single-line text.', str_repeat('x', 256) => 'Enter single-line text.', str_repeat('x', 96) . '<template_title>' => 'Each new name may have at most %count% characters.'] as $format => $message) {
-            [$status, $answer] = $this->worker(9, 'duplicate', 0, $this->bulk([1, 2]) + ['title_format' => (string) $format]);
-            self::assertSame([1, 'invalid', $message, 'title_format'], [$status, $answer['status'], $answer['result']['message'], $answer['result']['field']], (string) $format);
-        }
-        self::assertSame([1, 'invalid'], $this->outcome($this->worker(9, 'duplicate', 0, $this->bulk([1]) + ['title_format' => 7])));
-        self::assertSame([1, 'invalid'], $this->outcome($this->worker(9, 'duplicate', 0, $this->bulk([1]))));
-        self::assertSame($before, $this->bulkState());
-    }
-
-    public function testAFailureWhileDuplicatingRollsEveryCopyBack(): void
-    {
-        $before = $this->bulkState();
-        // The second copy's links fail after the first copy was written.
-        $this->db->exec("CREATE TRIGGER fail_copy BEFORE INSERT ON host_template_snmp_query FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'");
-        [$status, $answer] = $this->worker(9, 'duplicate', 0, $this->bulk([2, 1]) + ['title_format' => '<template_title> (copy)']);
-        self::assertSame([1, 'failed'], [$status, $answer['status']]);
-        self::assertSame($before, $this->bulkState());
-    }
-
-    public function testAFailureWhileDeletingLeavesEverythingInPlace(): void
-    {
-        $this->unusedTemplates();
-        $before = $this->bulkState();
-        // The links of the second template fail after the first template's row went.
-        $this->db->exec("CREATE TRIGGER fail_unlinks BEFORE DELETE ON host_template_snmp_query FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'");
-        [$status, $answer] = $this->worker(9, 'delete', 0, $this->bulk([3, 4]));
-        self::assertSame([1, 'failed'], [$status, $answer['status']]);
-        self::assertSame($before, $this->bulkState());
-    }
-
-    public function testSyncPushesEachTemplateOutThroughTheLibraryToItsUpDevices(): void
-    {
-        [$status, $answer] = $this->worker(9, 'sync', 0, $this->bulk([2]));
-        self::assertSame(0, $status, json_encode($answer, JSON_THROW_ON_ERROR));
-        // Devices that are up get the template's graph template; a down device is skipped, as api_device_template_sync_template() does.
-        self::assertSame([[101, 10], [104, 10]], array_map(static fn(array $row): array => array_map('intval', array_values($row)), $this->db->query('SELECT host_id, graph_template_id FROM host_graph ORDER BY host_id')->fetchAll(\PDO::FETCH_ASSOC)));
-        // The collector-down warning of the device on poller 2 is reported, not hidden.
-        self::assertSame(['warnings' => 1], $answer['result']);
-        self::assertSame(['100' => '1', '101' => '2', '102' => '1', '103' => '2', '104' => '2'], $this->db->query('SELECT id, host_template_id FROM host ORDER BY id')->fetchAll(\PDO::FETCH_KEY_PAIR));
-    }
-
-    public function testAFailureWhileSyncingIsReportedAndWritesNoGraphTemplate(): void
-    {
-        $before = $this->bulkState();
-        $this->db->exec("CREATE TRIGGER fail_push BEFORE INSERT ON host_graph FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'");
-        [$status, $answer] = $this->worker(9, 'sync', 0, $this->bulk([2]));
-        self::assertSame([1, 'failed'], [$status, $answer['status']]);
-        self::assertSame($before, $this->bulkState());
-    }
-
     /** Template 3 has links and no device; 4 has links and no device; 5 is referenced by a device already marked deleted. */
-    private function unusedTemplates(): void
+    protected function unusedTemplates(): void
     {
         $this->db->exec("INSERT INTO host_template (id, hash, name, class) VALUES (3, '33333333333333333333333333333333', 'Gamma', 'router'), (4, '44444444444444444444444444444444', 'Delta', ''), (5, '55555555555555555555555555555555', 'Epsilon', '');
             INSERT INTO host_template_graph (host_template_id, graph_template_id) VALUES (3, 11), (4, 10);
@@ -399,7 +125,7 @@ final class DeviceTemplateEditorWorkerNativeTest extends TestCase
      * @param list<int> $ids
      * @return array{revisions: array<int, string>}
      */
-    private function bulk(array $ids): array
+    protected function bulk(array $ids): array
     {
         [, $answer] = $this->worker(9, 'select', 0, ['ids' => $ids]);
 
@@ -407,7 +133,7 @@ final class DeviceTemplateEditorWorkerNativeTest extends TestCase
     }
 
     /** @return array<string, mixed> */
-    private function bulkState(): array
+    protected function bulkState(): array
     {
         return $this->state() + [
             'devices' => $this->db->query('SELECT id, host_template_id FROM host ORDER BY id')->fetchAll(\PDO::FETCH_KEY_PAIR),
@@ -419,36 +145,9 @@ final class DeviceTemplateEditorWorkerNativeTest extends TestCase
      * @param array{int, array<string, mixed>} $answer
      * @return array{int, string}
      */
-    private function outcome(array $answer): array
+    protected function outcome(array $answer): array
     {
         return [$answer[0], $answer[1]['status']];
-    }
-
-    public function testASecondaryCollectorRefusesEveryOperation(): void
-    {
-        $before = $this->state();
-        foreach ([['find', 1, []], ['save', 1, $this->payload()], ['link', 1, ['kind' => 'graph-template', 'item' => 11]], ['unlink', 1, ['kind' => 'graph-template', 'item' => 10]],
-            ['select', 0, ['ids' => [1]]], ['delete', 0, ['revisions' => [1 => str_repeat('a', 64)]]], ['duplicate', 0, ['revisions' => [1 => str_repeat('a', 64)], 'title_format' => 'x']], ['sync', 0, ['revisions' => [1 => str_repeat('a', 64)]]]] as [$action, $id, $payload]) {
-            [$status, $answer] = $this->worker(9, $action, $id, $payload, '2');
-            self::assertSame([1, 'failed'], [$status, $answer['status']], $action);
-        }
-        self::assertSame($before, $this->state());
-    }
-
-    public function testOutputThatCannotBeDroppedFailsTheCommand(): void
-    {
-        [$status, $answer] = self::withUnremovableBuffer(fn(): array => $this->worker(9, 'find', 1, []));
-        self::assertSame([1, 'failed', []], [$status, $answer['status'], $answer['result']]);
-    }
-
-    public function testAMalformedCommandIsRefusedBeforeTheDatabaseIsTouched(): void
-    {
-        foreach (['not json', '[]', '{"actor":1,"action":"find","id":0,"nonce":"x","payload":[]}', '{"actor":1,"action":"find","id":99999999,"nonce":"' . str_repeat('a', 32) . '","payload":[]}', '{"actor":1,"action":"find","id":0,"nonce":"' . str_repeat('a', 32) . '","payload":[],"extra":1}', str_repeat('x', 17000)] as $input) {
-            $process = (new ApplicationWorker(self::$candidate, 'bin/legacy-device-template-editor.php'))->run($input, ['KADUPUL_DEVICE_TEMPLATE_TEST_SCHEMA' => $this->schema]);
-            self::assertSame(1, $process->getExitCode(), $input);
-            self::assertSame(1, preg_match('/^KADUPUL_DEVICE_TEMPLATE_RESULT=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match), $process->getOutput());
-            self::assertSame('invalid', json_decode($match[1], true)['status'], $input);
-        }
     }
 
     /**
@@ -487,7 +186,7 @@ final class DeviceTemplateEditorWorkerNativeTest extends TestCase
      * @param array<string, mixed> $settings
      * @return array{settings: array<string, mixed>, revision: string}
      */
-    private function payload(array $settings = [], ?string $revision = null): array
+    protected function payload(array $settings = [], ?string $revision = null): array
     {
         $row = ['id' => 1, 'hash' => '11111111111111111111111111111111', 'name' => 'Alpha <b>', 'class' => 'router'];
 
@@ -495,7 +194,7 @@ final class DeviceTemplateEditorWorkerNativeTest extends TestCase
     }
 
     /** @return array<string, mixed> */
-    private function state(): array
+    protected function state(): array
     {
         return [
             'templates' => $this->db->query('SELECT * FROM host_template ORDER BY id')->fetchAll(\PDO::FETCH_ASSOC),
@@ -505,7 +204,7 @@ final class DeviceTemplateEditorWorkerNativeTest extends TestCase
     }
 
     /** @return list<array{int, int}> */
-    private function pairs(string $table): array
+    protected function pairs(string $table): array
     {
         return array_map(static fn(array $row): array => array_map('intval', array_values($row)), $this->db->query("SELECT * FROM $table ORDER BY 1, 2")->fetchAll(\PDO::FETCH_ASSOC));
     }
@@ -514,7 +213,7 @@ final class DeviceTemplateEditorWorkerNativeTest extends TestCase
      * @param array<string, mixed> $payload
      * @return array{int, array<string, mixed>}
      */
-    private function worker(int $actor, string $action, int $id, array $payload, string $poller = '1'): array
+    protected function worker(int $actor, string $action, int $id, array $payload, string $poller = '1'): array
     {
         $nonce = bin2hex(random_bytes(16));
         $process = (new ApplicationWorker(self::$candidate, 'bin/legacy-device-template-editor.php'))->run(
@@ -529,3 +228,288 @@ final class DeviceTemplateEditorWorkerNativeTest extends TestCase
         return [(int) $process->getExitCode(), $answer];
     }
 }
+
+pest()->extend(DeviceTemplateEditorWorkerNativeFixture::class);
+
+test('find returns the template its links and the candidates the legacy editor offered', function (): void {
+    [$status, $answer] = $this->worker(9, 'find', 1, []);
+    expect($status)->toBe(0);
+    $result = $answer['result'];
+    expect($result['template'])->toBe(['id' => 1, 'name' => 'Alpha <b>', 'class' => 'router']);
+    expect($result['revision'])->toBe(DeviceTemplateSettings::revision(['id' => 1, 'hash' => '11111111111111111111111111111111', 'name' => 'Alpha <b>', 'class' => 'router']));
+    expect($result['graph_templates'])->toBe([['id' => 10, 'name' => 'Traffic']]);
+    expect($result['data_queries'])->toBe([['id' => 20, 'name' => 'Interfaces']]);
+    // A graph template that belongs to a data query is not offered, as in host_templates.php.
+    expect($result['available_graph_templates'])->toBe([['id' => 11, 'name' => 'CPU']]);
+    expect($result['available_data_queries'])->toBe([['id' => 21, 'name' => 'Disks']]);
+    expect($result['classes']['router'])->toBe('Network Router');
+    expect($this->worker(9, 'find', 9, [])[1]['status'])->toBe('not_found');
+});
+
+test('find for a new template offers only the classes', function (): void {
+    [$status, $answer] = $this->worker(9, 'find', 0, []);
+    expect($status)->toBe(0);
+    expect($answer['result']['template'])->toBeNull();
+    expect([$answer['result']['revision'], $answer['result']['graph_templates'], $answer['result']['data_queries'], $answer['result']['available_graph_templates'], $answer['result']['available_data_queries']])->toBe(['', [], [], [], []]);
+    self::assertArrayHasKey('switch', $answer['result']['classes']);
+});
+
+test('a save renames the template and keeps its identity', function (): void {
+    [$status, $answer] = $this->worker(9, 'save', 1, $this->payload(['name' => ' Renamed ', 'class' => 'switch']));
+    expect($status)->toBe(0, json_encode($answer, JSON_THROW_ON_ERROR));
+    expect($answer['result'])->toBe(['id' => 1]);
+    expect(array_values($this->db->query('SELECT name, class, hash FROM host_template WHERE id = 1')->fetch(\PDO::FETCH_ASSOC)))->toBe(['Renamed', 'switch', '11111111111111111111111111111111']);
+    expect($this->db->query('SELECT name FROM host_template WHERE id = 2')->fetchColumn())->toBe('Beta');
+});
+
+test('creating assigns a hash and no links', function (): void {
+    [$status, $answer] = $this->worker(9, 'save', 0, ['settings' => ['name' => 'New', 'class' => 'linux'], 'revision' => '']);
+    expect($status)->toBe(0, json_encode($answer, JSON_THROW_ON_ERROR));
+    $id = $answer['result']['id'];
+    expect($id)->toBeGreaterThan(2);
+    $row = $this->db->query('SELECT hash, name, class FROM host_template WHERE id = ' . (int) $id)->fetch(\PDO::FETCH_ASSOC);
+    self::assertMatchesRegularExpression('/^[a-f0-9]{32}$/', $row['hash']);
+    expect([$row['name'], $row['class']])->toBe(['New', 'linux']);
+    expect($this->db->query('SELECT COUNT(*) FROM host_template_graph WHERE host_template_id = ' . (int) $id)->fetchColumn())->toBe('0');
+});
+
+test('a failure while saving leaves the template unchanged', function (): void {
+    $before = $this->state();
+    $this->db->exec("CREATE TRIGGER fail_save BEFORE UPDATE ON host_template FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'");
+    [$status, $answer] = $this->worker(9, 'save', 1, $this->payload(['name' => 'Renamed']));
+    expect([$status, $answer['status']])->toBe([1, 'failed']);
+    expect($this->state())->toBe($before);
+});
+
+test('refusals write nothing', function (): void {
+    $before = $this->state();
+    $cases = [
+        'stale revision' => [9, 'save', 1, $this->payload([], 'stale'), 'conflict'],
+        'revision not text' => [9, 'save', 1, ['settings' => $this->payload()['settings'], 'revision' => 7], 'conflict'],
+        'no Device Templates realm' => [10, 'save', 1, $this->payload(), 'denied'],
+        'unknown actor' => [77, 'save', 1, $this->payload(), 'denied'],
+        'empty name' => [9, 'save', 1, $this->payload(['name' => ' ']), 'invalid'],
+        'name too long' => [9, 'save', 1, $this->payload(['name' => str_repeat('n', 101)]), 'invalid'],
+        'name not text' => [9, 'save', 1, $this->payload(['name' => 7]), 'invalid'],
+        'multi-line name' => [9, 'save', 1, $this->payload(['name' => "a\nb"]), 'invalid'],
+        'empty class' => [9, 'save', 1, $this->payload(['class' => '']), 'invalid'],
+        'class not offered' => [9, 'save', 1, $this->payload(['class' => 'nonesuch']), 'invalid'],
+        'missing template' => [9, 'save', 9, $this->payload(), 'not_found'],
+        'unknown action' => [9, 'drop', 1, [], 'invalid'],
+        'link without a payload' => [9, 'link', 1, [], 'invalid'],
+        'link of an unknown kind' => [9, 'link', 1, ['kind' => 'host', 'item' => 11], 'invalid'],
+        'link of a non-integer item' => [9, 'link', 1, ['kind' => 'graph-template', 'item' => '11'], 'invalid'],
+        'link of a missing graph template' => [9, 'link', 1, ['kind' => 'graph-template', 'item' => 99], 'not_found'],
+        'link of a missing data query' => [9, 'link', 1, ['kind' => 'data-query', 'item' => 99], 'not_found'],
+        'link to a missing template' => [9, 'link', 9, ['kind' => 'graph-template', 'item' => 11], 'not_found'],
+        'link without the realm' => [10, 'link', 1, ['kind' => 'graph-template', 'item' => 11], 'denied'],
+        'unlink of an unlinked item' => [9, 'unlink', 1, ['kind' => 'graph-template', 'item' => 11], 'conflict'],
+        'unlink without the realm' => [10, 'unlink', 1, ['kind' => 'graph-template', 'item' => 10], 'denied'],
+        'find without the realm' => [10, 'find', 1, [], 'denied'],
+    ];
+    foreach ($cases as $name => [$actor, $action, $id, $payload, $expected]) {
+        [$status, $answer] = $this->worker($actor, $action, $id, $payload);
+        expect([$status, $answer['status']])->toBe([1, $expected], $name);
+        expect($this->state())->toBe($before, $name);
+    }
+    [, $answer] = $this->worker(9, 'save', 1, $this->payload(['class' => 'nonesuch']));
+    expect($answer['result']['field'])->toBe('class');
+});
+
+test('linking and unlinking change only that pair', function (): void {
+    expect($this->worker(9, 'link', 1, ['kind' => 'graph-template', 'item' => 11])[0])->toBe(0);
+    expect($this->worker(9, 'link', 1, ['kind' => 'graph-template', 'item' => 11])[0])->toBe(0, 'linking twice is a no-op');
+    expect($this->worker(9, 'link', 1, ['kind' => 'data-query', 'item' => 21])[0])->toBe(0);
+    expect($this->pairs('host_template_graph'))->toBe([[1, 10], [1, 11], [2, 10]]);
+    expect($this->pairs('host_template_snmp_query'))->toBe([[1, 20], [1, 21]]);
+    expect($this->worker(9, 'unlink', 1, ['kind' => 'graph-template', 'item' => 10])[0])->toBe(0);
+    expect($this->worker(9, 'unlink', 1, ['kind' => 'data-query', 'item' => 20])[0])->toBe(0);
+    expect($this->pairs('host_template_graph'))->toBe([[1, 11], [2, 10]]);
+    expect($this->pairs('host_template_snmp_query'))->toBe([[1, 21]]);
+});
+
+test('a failure while linking leaves the links unchanged', function (): void {
+    $before = $this->state();
+    $this->db->exec("CREATE TRIGGER fail_link BEFORE INSERT ON host_template_graph FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'");
+    [$status, $answer] = $this->worker(9, 'link', 1, ['kind' => 'graph-template', 'item' => 11]);
+    expect([$status, $answer['status']])->toBe([1, 'failed']);
+    expect($this->state())->toBe($before);
+});
+
+test('a failure while unlinking leaves the links unchanged', function (): void {
+    $before = $this->state();
+    $this->db->exec("CREATE TRIGGER fail_unlink BEFORE DELETE ON host_template_graph FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'");
+    [$status, $answer] = $this->worker(9, 'unlink', 1, ['kind' => 'graph-template', 'item' => 10]);
+    expect([$status, $answer['status']])->toBe([1, 'failed']);
+    expect($this->state())->toBe($before);
+});
+
+test('select reports the devices that reference each template', function (): void {
+    [$status, $answer] = $this->worker(9, 'select', 0, ['ids' => [1, 2]]);
+    expect($status)->toBe(0, json_encode($answer, JSON_THROW_ON_ERROR));
+    $templates = $answer['result']['templates'];
+    // Every host row counts, as in the page's "Devices Using" column, including one already marked deleted.
+    expect(array_map(static fn(array $row): array => [$row['id'], $row['name'], $row['class'], $row['devices']], $templates))->toBe([[1, 'Alpha <b>', 'router', 2], [2, 'Beta', 'switch', 3]]);
+    expect($templates[1]['revision'])->toBe(DeviceTemplateSettings::revision(['id' => 2, 'hash' => '22222222222222222222222222222222', 'name' => 'Beta', 'class' => 'switch'], 3));
+    foreach ([[], [1, 1], [0], [1.5], [1, 99]] as $ids) {
+        [$status, $answer] = $this->worker(9, 'select', 0, ['ids' => $ids]);
+        expect([$status, $answer['status']])->toBe([1, $ids === [1, 99] ? 'not_found' : 'invalid'], json_encode($ids));
+    }
+    expect($this->worker(10, 'select', 0, ['ids' => [1]])[1]['status'])->toBe('denied');
+});
+
+test('delete removes templates no device references with their links', function (): void {
+    $this->unusedTemplates();
+    [$status, $answer] = $this->worker(9, 'delete', 0, $this->bulk([3, 4]));
+    expect($status)->toBe(0, json_encode($answer, JSON_THROW_ON_ERROR));
+    expect(array_map('intval', $this->db->query('SELECT id FROM host_template ORDER BY id')->fetchAll(\PDO::FETCH_COLUMN)))->toBe([1, 2, 5]);
+    expect($this->pairs('host_template_graph'))->toBe([[1, 10], [2, 10]]);
+    expect($this->pairs('host_template_snmp_query'))->toBe([[1, 20]]);
+    // Devices are untouched.
+    expect($this->db->query('SELECT id, host_template_id FROM host ORDER BY id')->fetchAll(\PDO::FETCH_KEY_PAIR))->toBe(['100' => '1', '101' => '2', '102' => '1', '103' => '2', '104' => '2', '105' => '5']);
+});
+
+test('a template in use keeps the whole selection', function (): void {
+    $this->unusedTemplates();
+    $before = $this->bulkState();
+    // Template 1 has devices; 3 has none; 5 is referenced only by a device already marked deleted.
+    foreach ([[1, 3], [3, 5], [5], [1, 2]] as $ids) {
+        [$status, $answer] = $this->worker(9, 'delete', 0, $this->bulk($ids));
+        expect([$status, $answer['status'], $answer['result']['message'], $answer['result']['field']])->toBe([1, 'invalid', 'Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device.', null], json_encode($ids));
+        expect($this->bulkState())->toBe($before, json_encode($ids));
+    }
+});
+
+test('bulk actions refuse a stale selection and write nothing', function (): void {
+    $before = $this->bulkState();
+    $stale = $this->bulk([1, 2]);
+    $stale['revisions'][2] = str_repeat('a', 64);
+    // A device attached after the confirmation changes what the page showed.
+    $attached = $this->bulk([2]);
+    $this->db->exec("INSERT INTO host (id, description, hostname, host_template_id, deleted, status) VALUES (110, 'late', 'z', 2, '', 3)");
+    $before = $this->bulkState();
+    foreach (['delete', 'duplicate', 'sync'] as $action) {
+        $extra = $action === 'duplicate' ? ['title_format' => '<template_title> (copy)'] : [];
+        expect($this->outcome($this->worker(9, $action, 0, $stale + $extra)))->toBe([1, 'conflict'], $action);
+        expect($this->outcome($this->worker(9, $action, 0, $attached + $extra)))->toBe([1, 'conflict'], $action);
+        expect($this->outcome($this->worker(9, $action, 0, ['revisions' => [99 => str_repeat('a', 64)]] + $extra)))->toBe([1, 'not_found'], $action);
+        expect($this->outcome($this->worker(10, $action, 0, $this->bulk([1]) + $extra)))->toBe([1, 'denied'], $action);
+        expect($this->bulkState())->toBe($before, $action);
+    }
+    // A device that references a template after its delete was confirmed keeps the template.
+    $this->unusedTemplates();
+    $unused = $this->bulk([3]);
+    $this->db->exec("INSERT INTO host (id, description, hostname, host_template_id, deleted, status) VALUES (111, 'later', 'y', 3, '', 3)");
+    $before = $this->bulkState();
+    expect($this->outcome($this->worker(9, 'delete', 0, $unused)))->toBe([1, 'conflict']);
+    expect($this->bulkState())->toBe($before);
+});
+
+test('malformed selections are refused before any write', function (): void {
+    $before = $this->bulkState();
+    $good = str_repeat('a', 64);
+    $cases = [
+        'no revisions' => ['revisions' => []],
+        'revisions not an object' => ['revisions' => 'x'],
+        'revision not a hash' => ['revisions' => [1 => 'zz']],
+        'id out of range' => ['revisions' => [16777216 => $good]],
+        'more than 100' => ['revisions' => array_fill_keys(range(1, 101), $good)],
+    ];
+    foreach (['delete', 'duplicate', 'sync'] as $action) {
+        foreach ($cases as $name => $payload) {
+            expect($this->outcome($this->worker(9, $action, 0, $payload + ['title_format' => 'x'])))->toBe([1, 'invalid'], "$action $name");
+        }
+        expect($this->outcome($this->worker(9, $action, 1, $this->bulk([1]) + ['title_format' => 'x'])))->toBe([1, 'invalid'], "$action with an id");
+    }
+    expect($this->bulkState())->toBe($before);
+});
+
+test('duplicate copies each template with its links under a new identity and title', function (): void {
+    [$status, $answer] = $this->worker(9, 'duplicate', 0, $this->bulk([1, 2]) + ['title_format' => ' <template_title> (copy) ']);
+    expect($status)->toBe(0, json_encode($answer, JSON_THROW_ON_ERROR));
+    $ids = $answer['result']['ids'];
+    expect($ids)->toHaveCount(2);
+    $rows = $this->db->query('SELECT id, hash, name, class FROM host_template WHERE id > 2 ORDER BY id')->fetchAll(\PDO::FETCH_ASSOC);
+    expect(array_map(static fn(array $row): int => (int) $row['id'], $rows))->toBe($ids);
+    expect(array_map(static fn(array $row): array => [$row['name'], $row['class']], $rows))->toBe([['Alpha <b> (copy)', 'router'], ['Beta (copy)', 'switch']]);
+    foreach ($rows as $row) {
+        self::assertMatchesRegularExpression('/\A[0-9a-f]{32}\z/', $row['hash']);
+        self::assertNotContains($row['hash'], ['11111111111111111111111111111111', '22222222222222222222222222222222']);
+    }
+    expect($this->pairs('host_template_graph'))->toBe([[1, 10], [2, 10], [$ids[0], 10], [$ids[1], 10]]);
+    expect($this->pairs('host_template_snmp_query'))->toBe([[1, 20], [$ids[0], 20]]);
+    // The sources and their devices are untouched.
+    expect($this->db->query('SELECT id, host_template_id FROM host ORDER BY id')->fetchAll(\PDO::FETCH_KEY_PAIR))->toBe(['100' => '1', '101' => '2', '102' => '1', '103' => '2', '104' => '2']);
+});
+
+test('duplicate refuses an invalid title format before writing anything', function (): void {
+    $before = $this->bulkState();
+    foreach (['' => 'Enter a value.', "a\nb" => 'Enter single-line text.', str_repeat('x', 256) => 'Enter single-line text.', str_repeat('x', 96) . '<template_title>' => 'Each new name may have at most %count% characters.'] as $format => $message) {
+        [$status, $answer] = $this->worker(9, 'duplicate', 0, $this->bulk([1, 2]) + ['title_format' => (string) $format]);
+        expect([$status, $answer['status'], $answer['result']['message'], $answer['result']['field']])->toBe([1, 'invalid', $message, 'title_format'], (string) $format);
+    }
+    expect($this->outcome($this->worker(9, 'duplicate', 0, $this->bulk([1]) + ['title_format' => 7])))->toBe([1, 'invalid']);
+    expect($this->outcome($this->worker(9, 'duplicate', 0, $this->bulk([1]))))->toBe([1, 'invalid']);
+    expect($this->bulkState())->toBe($before);
+});
+
+test('a failure while duplicating rolls every copy back', function (): void {
+    $before = $this->bulkState();
+    // The second copy's links fail after the first copy was written.
+    $this->db->exec("CREATE TRIGGER fail_copy BEFORE INSERT ON host_template_snmp_query FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'");
+    [$status, $answer] = $this->worker(9, 'duplicate', 0, $this->bulk([2, 1]) + ['title_format' => '<template_title> (copy)']);
+    expect([$status, $answer['status']])->toBe([1, 'failed']);
+    expect($this->bulkState())->toBe($before);
+});
+
+test('a failure while deleting leaves everything in place', function (): void {
+    $this->unusedTemplates();
+    $before = $this->bulkState();
+    // The links of the second template fail after the first template's row went.
+    $this->db->exec("CREATE TRIGGER fail_unlinks BEFORE DELETE ON host_template_snmp_query FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'");
+    [$status, $answer] = $this->worker(9, 'delete', 0, $this->bulk([3, 4]));
+    expect([$status, $answer['status']])->toBe([1, 'failed']);
+    expect($this->bulkState())->toBe($before);
+});
+
+test('sync pushes each template out through the library to its up devices', function (): void {
+    [$status, $answer] = $this->worker(9, 'sync', 0, $this->bulk([2]));
+    expect($status)->toBe(0, json_encode($answer, JSON_THROW_ON_ERROR));
+    // Devices that are up get the template's graph template; a down device is skipped, as api_device_template_sync_template() does.
+    expect(array_map(static fn(array $row): array => array_map('intval', array_values($row)), $this->db->query('SELECT host_id, graph_template_id FROM host_graph ORDER BY host_id')->fetchAll(\PDO::FETCH_ASSOC)))->toBe([[101, 10], [104, 10]]);
+    // The collector-down warning of the device on poller 2 is reported, not hidden.
+    expect($answer['result'])->toBe(['warnings' => 1]);
+    expect($this->db->query('SELECT id, host_template_id FROM host ORDER BY id')->fetchAll(\PDO::FETCH_KEY_PAIR))->toBe(['100' => '1', '101' => '2', '102' => '1', '103' => '2', '104' => '2']);
+});
+
+test('a failure while syncing is reported and writes no graph template', function (): void {
+    $before = $this->bulkState();
+    $this->db->exec("CREATE TRIGGER fail_push BEFORE INSERT ON host_graph FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'");
+    [$status, $answer] = $this->worker(9, 'sync', 0, $this->bulk([2]));
+    expect([$status, $answer['status']])->toBe([1, 'failed']);
+    expect($this->bulkState())->toBe($before);
+});
+
+test('a secondary collector refuses every operation', function (): void {
+    $before = $this->state();
+    foreach ([['find', 1, []], ['save', 1, $this->payload()], ['link', 1, ['kind' => 'graph-template', 'item' => 11]], ['unlink', 1, ['kind' => 'graph-template', 'item' => 10]],
+        ['select', 0, ['ids' => [1]]], ['delete', 0, ['revisions' => [1 => str_repeat('a', 64)]]], ['duplicate', 0, ['revisions' => [1 => str_repeat('a', 64)], 'title_format' => 'x']], ['sync', 0, ['revisions' => [1 => str_repeat('a', 64)]]]] as [$action, $id, $payload]) {
+        [$status, $answer] = $this->worker(9, $action, $id, $payload, '2');
+        expect([$status, $answer['status']])->toBe([1, 'failed'], $action);
+    }
+    expect($this->state())->toBe($before);
+});
+
+test('output that cannot be dropped fails the command', function (): void {
+    [$status, $answer] = self::withUnremovableBuffer(fn(): array => $this->worker(9, 'find', 1, []));
+    expect([$status, $answer['status'], $answer['result']])->toBe([1, 'failed', []]);
+});
+
+test('a malformed command is refused before the database is touched', function (): void {
+    foreach (['not json', '[]', '{"actor":1,"action":"find","id":0,"nonce":"x","payload":[]}', '{"actor":1,"action":"find","id":99999999,"nonce":"' . str_repeat('a', 32) . '","payload":[]}', '{"actor":1,"action":"find","id":0,"nonce":"' . str_repeat('a', 32) . '","payload":[],"extra":1}', str_repeat('x', 17000)] as $input) {
+        $process = (new ApplicationWorker(self::$candidate, 'bin/legacy-device-template-editor.php'))->run($input, ['KADUPUL_DEVICE_TEMPLATE_TEST_SCHEMA' => $this->schema]);
+        expect($process->getExitCode())->toBe(1, $input);
+        expect(preg_match('/^KADUPUL_DEVICE_TEMPLATE_RESULT=(\{[^\r\n]+\})\n\z/', $process->getOutput(), $match))->toBe(1, $process->getOutput());
+        expect(json_decode($match[1], true)['status'])->toBe('invalid', $input);
+    }
+});

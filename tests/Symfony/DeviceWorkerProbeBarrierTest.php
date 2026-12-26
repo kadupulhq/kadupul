@@ -7,62 +7,53 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\DeviceWorkerProbeBarrier;
 
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\Process\Process;
 
 require_once dirname(__DIR__) . '/Helpers/PhpSource.php';
 
-final class DeviceWorkerProbeBarrierTest extends TestCase
+test('only complete decisions release the worker', function (?string $initial, string $published, bool $expected, int $waits): void {
+    $result = probe($initial, $published);
+
+    expect($result)->toBe(['result' => $expected, 'waits' => $waits, 'queries' => [[11, 9, 'probe']], 'ready' => 'ready']);
+})->with('decisions');
+
+dataset('decisions', function (): iterable {
+    yield 'missing decision' => [null, 'fail', false, 1];
+    yield 'empty visible file' => ['', 'fail', false, 1];
+    foreach (['f', 'fa', 'fai'] as $partial) {
+        yield 'partial ' . $partial => [$partial, 'fail', false, 1];
+    }
+    foreach (['r', 'releas'] as $partial) {
+        yield 'partial ' . $partial => [$partial, 'release', true, 1];
+    }
+    yield 'trailing newline is not a decision' => ["fail\n", 'fail', false, 1];
+    yield 'unknown decision' => ['unexpected', 'release', true, 1];
+    yield 'complete failure' => ['fail', 'fail', false, 0];
+    yield 'complete success' => ['release', 'release', true, 0];
+});
+
+test('an incomplete decision times out instead of reporting success', function (): void {
+    expect(probe('', null))->toBe(['error' => 'Owned probe barrier timed out', 'waits' => 1, 'queries' => [[11, 9, 'probe']], 'ready' => 'ready']);
+});
+
+/** @return array<string, mixed> */
+function probe(?string $initial, ?string $published): array
 {
-    #[DataProvider('decisions')]
-    public function testOnlyCompleteDecisionsReleaseTheWorker(?string $initial, string $published, bool $expected, int $waits): void
-    {
-        $result = $this->probe($initial, $published);
+    $root = dirname(__DIR__, 2);
+    $source = file_get_contents($root . '/tests/Fixtures/device-worker-probe-bootstrap.php');
+    expect($source)->not->toBeFalse();
+    $function = \test_php_function_source($source, 'run_data_query');
+    expect($function)->not->toBe('');
+    $directory = sys_get_temp_dir() . '/worker-probe-barrier-' . bin2hex(random_bytes(8));
+    expect(mkdir($directory, 0700))->toBeTrue();
 
-        self::assertSame(['result' => $expected, 'waits' => $waits, 'queries' => [[11, 9, 'probe']], 'ready' => 'ready'], $result);
-    }
-
-    /** @return iterable<string, array{?string, string, bool, int}> */
-    public static function decisions(): iterable
-    {
-        yield 'missing decision' => [null, 'fail', false, 1];
-        yield 'empty visible file' => ['', 'fail', false, 1];
-        foreach (['f', 'fa', 'fai'] as $partial) {
-            yield 'partial ' . $partial => [$partial, 'fail', false, 1];
+    try {
+        if ($initial !== null) {
+            expect(file_put_contents($directory . '/release', $initial))->toBe(strlen($initial));
         }
-        foreach (['r', 'releas'] as $partial) {
-            yield 'partial ' . $partial => [$partial, 'release', true, 1];
-        }
-        yield 'trailing newline is not a decision' => ["fail\n", 'fail', false, 1];
-        yield 'unknown decision' => ['unexpected', 'release', true, 1];
-        yield 'complete failure' => ['fail', 'fail', false, 0];
-        yield 'complete success' => ['release', 'release', true, 0];
-    }
-
-    public function testAnIncompleteDecisionTimesOutInsteadOfReportingSuccess(): void
-    {
-        self::assertSame(['error' => 'Owned probe barrier timed out', 'waits' => 1, 'queries' => [[11, 9, 'probe']], 'ready' => 'ready'], $this->probe('', null));
-    }
-
-    /** @return array<string, mixed> */
-    private function probe(?string $initial, ?string $published): array
-    {
-        $root = dirname(__DIR__, 2);
-        $source = file_get_contents($root . '/tests/Fixtures/device-worker-probe-bootstrap.php');
-        self::assertNotFalse($source);
-        $function = \test_php_function_source($source, 'run_data_query');
-        self::assertNotSame('', $function);
-        $directory = sys_get_temp_dir() . '/worker-probe-barrier-' . bin2hex(random_bytes(8));
-        self::assertTrue(mkdir($directory, 0700));
-
-        try {
-            if ($initial !== null) {
-                self::assertSame(strlen($initial), file_put_contents($directory . '/release', $initial));
-            }
-            $program = <<<'PHP'
+        $program = <<<'PHP'
 namespace WorkerProbeBarrier;
 use RuntimeException;
 $clock = 0.0;
@@ -83,29 +74,28 @@ function usleep(int $microseconds): void {
     }
 }
 PHP;
-            $program .= "\n" . '$published = ' . var_export($published, true) . ';' . "\n" . $function . <<<'PHP'
+        $program .= "\n" . '$published = ' . var_export($published, true) . ';' . "\n" . $function . <<<'PHP'
 
 try { $result = ['result' => run_data_query(11, 9)]; }
 catch (RuntimeException $error) { $result = ['error' => $error->getMessage()]; }
 echo json_encode($result + ['waits' => $waits, 'queries' => $queries, 'ready' => file_get_contents(getenv('KADUPUL_TEST_PROBE_READY'))], JSON_THROW_ON_ERROR);
 PHP;
-            $process = new Process([PHP_BINARY, '-r', $program], $root, [
-                'KADUPUL_TEST_PROBE_READY' => $directory . '/ready',
-                'KADUPUL_TEST_PROBE_RELEASE' => $directory . '/release',
-            ]);
-            $process->setTimeout(5);
-            $process->run();
-            self::assertSame(0, $process->getExitCode(), $process->getErrorOutput());
-            self::assertSame('', $process->getErrorOutput());
+        $process = new Process([PHP_BINARY, '-r', $program], $root, [
+            'KADUPUL_TEST_PROBE_READY' => $directory . '/ready',
+            'KADUPUL_TEST_PROBE_RELEASE' => $directory . '/release',
+        ]);
+        $process->setTimeout(5);
+        $process->run();
+        expect($process->getExitCode())->toBe(0, $process->getErrorOutput())
+            ->and($process->getErrorOutput())->toBe('');
 
-            return json_decode($process->getOutput(), true, 512, JSON_THROW_ON_ERROR);
-        } finally {
-            foreach (['ready', 'release'] as $file) {
-                if (is_file($directory . '/' . $file)) {
-                    unlink($directory . '/' . $file);
-                }
+        return json_decode($process->getOutput(), true, 512, JSON_THROW_ON_ERROR);
+    } finally {
+        foreach (['ready', 'release'] as $file) {
+            if (is_file($directory . '/' . $file)) {
+                unlink($directory . '/' . $file);
             }
-            rmdir($directory);
         }
+        rmdir($directory);
     }
 }

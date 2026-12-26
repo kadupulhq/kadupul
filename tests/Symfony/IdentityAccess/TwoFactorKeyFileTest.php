@@ -7,264 +7,243 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests\IdentityAccess;
+namespace Kadupul\Tests\IdentityAccess\TwoFactorKeyFile;
 
 use Kadupul\IdentityAccess\Application\Port\TwoFactorUnavailable;
 use Kadupul\IdentityAccess\Infrastructure\Crypto\SodiumSecretCipher;
 use Kadupul\IdentityAccess\Infrastructure\Crypto\TwoFactorKeyFile;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\TwoFactorKeyProvisioning;
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 
-/** The dedicated key file and the authenticated encryption of stored secrets. */
-final class TwoFactorKeyFileTest extends TestCase
-{
-    private string $directory;
-    private string $root;
+use function Kadupul\Tests\isolated;
 
-    protected function setUp(): void
-    {
-        $this->directory = sys_get_temp_dir() . '/two-factor-key-' . bin2hex(random_bytes(6));
-        mkdir($this->directory, 0o700);
-        $this->root = dirname(__DIR__, 3);
+// The dedicated key file and the authenticated encryption of stored secrets.
+
+beforeEach(function (): void {
+    $this->directory = sys_get_temp_dir() . '/two-factor-key-' . bin2hex(random_bytes(6));
+    mkdir($this->directory, 0o700);
+    $this->root = dirname(__DIR__, 3);
+});
+
+afterEach(function (): void {
+    (new Filesystem())->remove($this->directory);
+});
+
+test('generate creates a private key once and never replaces it', function (): void {
+    $file = new TwoFactorKeyFile($this->directory . '/keys/two-factor.key', $this->root);
+
+    expect($file->generate())->toBeTrue()
+        ->and(fileperms($this->directory . '/keys') & 0o777)->toBe(0o700)
+        ->and(fileperms($file->path()) & 0o777)->toBe(0o600);
+    $contents = (string) file_get_contents($file->path());
+    expect($contents)->toMatch('#\Akadupul-two-factor-key v1 [A-Za-z0-9+/]{43}=\n\z#')
+        ->and($file->generate())->toBeFalse()
+        ->and(file_get_contents($file->path()))->toBe($contents)
+        ->and(glob($this->directory . '/keys/{,.}*two-factor*', GLOB_BRACE))->toBe([$file->path()], 'no temporary file is left');
+});
+
+test('a missing unreadable or invalid key fails closed', function (): void {
+    $path = $this->directory . '/two-factor.key';
+    $cipher = new SodiumSecretCipher(new TwoFactorKeyFile($path, $this->root));
+    assertUnavailable(static fn() => $cipher->encrypt('secret', 1), 'missing or unreadable');
+
+    file_put_contents($path, 'kadupul-two-factor-key v1 ' . base64_encode(random_bytes(32)) . "\n");
+    chmod($path, 0o604);
+    assertUnavailable(static fn() => $cipher->encrypt('secret', 1), 'accessible to other users');
+    chmod($path, 0o640);
+    assertUnavailable(static fn() => $cipher->encrypt('secret', 1), 'or its group');
+
+    chmod($path, 0o600);
+    file_put_contents($path, 'kadupul-two-factor-key v1 ' . base64_encode(random_bytes(16)) . "\n");
+    assertUnavailable(static fn() => $cipher->encrypt('secret', 1), 'does not hold a valid key');
+
+    file_put_contents($path, base64_encode(random_bytes(32)));
+    assertUnavailable(static fn() => $cipher->encrypt('secret', 1), 'not a key file');
+});
+
+test('a key inside the installation or document root or a relative path is refused', function (): void {
+    assertUnavailable(fn() => (new TwoFactorKeyFile($this->root . '/include/two-factor.key', $this->root))->generate(), 'outside the installation');
+    assertUnavailable(fn() => (new TwoFactorKeyFile($this->directory . '/web/x/two-factor.key', '/nonexistent', $this->directory . '/web'))->generate(), 'outside the installation');
+    assertUnavailable(fn() => (new TwoFactorKeyFile('two-factor.key', $this->root))->generate(), 'absolute path');
+    assertUnavailable(fn() => (new TwoFactorKeyFile($this->directory . '/new/../../' . basename($this->root) . '/x/two-factor.key', $this->root))->generate(), '. or .. components');
+    expect($this->directory . '/new')->not->toBeDirectory()
+        ->and($this->root . '/include/two-factor.key')->not->toBeFile();
+
+    // A symbolic link in a parent that does not exist yet is resolved first.
+    symlink($this->root, $this->directory . '/into-root');
+    assertUnavailable(fn() => (new TwoFactorKeyFile($this->directory . '/into-root/new-directory/two-factor.key', $this->root))->generate(), 'outside the installation');
+    expect($this->root . '/new-directory')->not->toBeDirectory();
+
+    // A symbolic link that resolves into the installation is refused when read.
+    $file = new TwoFactorKeyFile($this->directory . '/link.key', $this->root);
+    symlink($this->root . '/include/config.php.dist', $this->directory . '/link.key');
+    assertUnavailable(static fn() => $file->keys(), 'outside the installation');
+});
+
+test('secrets are bound to their account and to the key', function (): void {
+    $file = new TwoFactorKeyFile($this->directory . '/two-factor.key', $this->root);
+    $file->generate();
+    $cipher = new SodiumSecretCipher($file);
+
+    $first = $cipher->encrypt('0123456789abcdefghij', 7);
+    expect($cipher->encrypt('0123456789abcdefghij', 7))->not->toBe($first, 'a fresh nonce each time')
+        ->and($first)->not->toContain('0123456789abcdefghij')
+        ->and($cipher->decrypt($first, 7))->toBe('0123456789abcdefghij')
+        ->and($cipher->isCurrent($first))->toBeTrue();
+    assertUnavailable(static fn() => $cipher->decrypt($first, 8), 'did not decrypt for its account');
+    $tampered = $first;
+    $tampered[strlen($tampered) - 1] = chr(ord($tampered[strlen($tampered) - 1]) ^ 1);
+    assertUnavailable(static fn() => $cipher->decrypt($tampered, 7), 'did not decrypt');
+    assertUnavailable(static fn() => $cipher->decrypt('short', 7), 'malformed');
+
+    // Another key cannot read it, and says so rather than returning garbage.
+    rename($file->path(), $this->directory . '/old.key');
+    $file->generate();
+    $file->reload();
+    assertUnavailable(static fn() => $cipher->decrypt($first, 7), 'not in the key file');
+});
+
+test('a rotation encrypts with the next key and reads both until it completes', function (): void {
+    $file = new TwoFactorKeyFile($this->directory . '/two-factor.key', $this->root);
+    $file->generate();
+    $cipher = new SodiumSecretCipher($file);
+    $old = $cipher->encrypt('secret-under-the-old-key', 3);
+
+    $file->prepareRotation();
+    expect($file->rotationInProgress())->toBeTrue()
+        ->and(fileperms($file->path() . TwoFactorKeyFile::NEXT_SUFFIX) & 0o777)->toBe(0o600);
+    $new = $cipher->encrypt('secret-under-the-new-key', 4);
+    expect($cipher->isCurrent($old))->toBeFalse()
+        ->and($cipher->isCurrent($new))->toBeTrue()
+        ->and($cipher->decrypt($old, 3))->toBe('secret-under-the-old-key');
+
+    $next = (string) file_get_contents($file->path() . TwoFactorKeyFile::NEXT_SUFFIX);
+    $file->prepareRotation();
+    expect(file_get_contents($file->path() . TwoFactorKeyFile::NEXT_SUFFIX))->toBe($next, 'a resumed rotation keeps its next key');
+
+    $file->completeRotation();
+    expect($file->rotationInProgress())->toBeFalse()
+        ->and(file_get_contents($file->path()))->toBe($next)
+        ->and($cipher->decrypt($new, 4))->toBe('secret-under-the-new-key');
+    assertUnavailable(static fn() => $cipher->decrypt($old, 3), 'not in the key file');
+});
+
+test('a rotation that cannot replace the old key keeps it and can be completed later', function (): void {
+    requireFilePermissions();
+    $file = new TwoFactorKeyFile($this->directory . '/keys/two-factor.key', $this->root);
+    $file->generate();
+    $old = (string) file_get_contents($file->path());
+    $file->prepareRotation();
+    $next = (string) file_get_contents($file->path() . TwoFactorKeyFile::NEXT_SUFFIX);
+
+    chmod($this->directory . '/keys', 0o500);
+    try {
+        assertUnavailable(static fn() => $file->completeRotation(), 'the old key is unchanged');
+    } finally {
+        chmod($this->directory . '/keys', 0o700);
     }
 
-    protected function tearDown(): void
-    {
-        (new Filesystem())->remove($this->directory);
-    }
+    expect(file_get_contents($file->path()))->toBe($old)
+        ->and($file->rotationInProgress())->toBeTrue();
+    $file->completeRotation();
+    expect(file_get_contents($file->path()))->toBe($next);
+});
 
-    public function testGenerateCreatesAPrivateKeyOnceAndNeverReplacesIt(): void
-    {
-        $file = new TwoFactorKeyFile($this->directory . '/keys/two-factor.key', $this->root);
+test('a key is not created in a directory that cannot be written', function (): void {
+    requireFilePermissions();
+    mkdir($this->directory . '/read-only', 0o500);
+    $file = new TwoFactorKeyFile($this->directory . '/read-only/two-factor.key', $this->root);
 
-        self::assertTrue($file->generate());
-        self::assertSame(0o700, fileperms($this->directory . '/keys') & 0o777);
-        self::assertSame(0o600, fileperms($file->path()) & 0o777);
-        $contents = (string) file_get_contents($file->path());
-        self::assertMatchesRegularExpression('#\Akadupul-two-factor-key v1 [A-Za-z0-9+/]{43}=\n\z#', $contents);
-        self::assertFalse($file->generate());
-        self::assertSame($contents, file_get_contents($file->path()));
-        self::assertSame([$file->path()], glob($this->directory . '/keys/{,.}*two-factor*', GLOB_BRACE), 'no temporary file is left');
-    }
+    assertUnavailable(static fn() => $file->generate(), 'could not be written in');
+    expect($file->path())->not->toBeFile();
 
-    public function testAMissingUnreadableOrInvalidKeyFailsClosed(): void
-    {
-        $path = $this->directory . '/two-factor.key';
-        $cipher = new SodiumSecretCipher(new TwoFactorKeyFile($path, $this->root));
-        $this->assertUnavailable(static fn() => $cipher->encrypt('secret', 1), 'missing or unreadable');
+    $nested = new TwoFactorKeyFile($this->directory . '/read-only/keys/two-factor.key', $this->root);
+    assertUnavailable(static fn() => $nested->generate(), 'could not be created');
+    expect($this->directory . '/read-only/keys')->not->toBeDirectory();
+});
 
-        file_put_contents($path, 'kadupul-two-factor-key v1 ' . base64_encode(random_bytes(32)) . "\n");
-        chmod($path, 0o604);
-        $this->assertUnavailable(static fn() => $cipher->encrypt('secret', 1), 'accessible to other users');
-        chmod($path, 0o640);
-        $this->assertUnavailable(static fn() => $cipher->encrypt('secret', 1), 'or its group');
-
-        chmod($path, 0o600);
-        file_put_contents($path, 'kadupul-two-factor-key v1 ' . base64_encode(random_bytes(16)) . "\n");
-        $this->assertUnavailable(static fn() => $cipher->encrypt('secret', 1), 'does not hold a valid key');
-
-        file_put_contents($path, base64_encode(random_bytes(32)));
-        $this->assertUnavailable(static fn() => $cipher->encrypt('secret', 1), 'not a key file');
-    }
-
-    public function testAKeyInsideTheInstallationOrDocumentRootOrARelativePathIsRefused(): void
-    {
-        $this->assertUnavailable(fn() => (new TwoFactorKeyFile($this->root . '/include/two-factor.key', $this->root))->generate(), 'outside the installation');
-        $this->assertUnavailable(fn() => (new TwoFactorKeyFile($this->directory . '/web/x/two-factor.key', '/nonexistent', $this->directory . '/web'))->generate(), 'outside the installation');
-        $this->assertUnavailable(fn() => (new TwoFactorKeyFile('two-factor.key', $this->root))->generate(), 'absolute path');
-        $this->assertUnavailable(fn() => (new TwoFactorKeyFile($this->directory . '/new/../../' . basename($this->root) . '/x/two-factor.key', $this->root))->generate(), '. or .. components');
-        self::assertDirectoryDoesNotExist($this->directory . '/new');
-        self::assertFileDoesNotExist($this->root . '/include/two-factor.key');
-
-        // A symbolic link in a parent that does not exist yet is resolved first.
-        symlink($this->root, $this->directory . '/into-root');
-        $this->assertUnavailable(fn() => (new TwoFactorKeyFile($this->directory . '/into-root/new-directory/two-factor.key', $this->root))->generate(), 'outside the installation');
-        self::assertDirectoryDoesNotExist($this->root . '/new-directory');
-
-        // A symbolic link that resolves into the installation is refused when read.
-        $file = new TwoFactorKeyFile($this->directory . '/link.key', $this->root);
-        symlink($this->root . '/include/config.php.dist', $this->directory . '/link.key');
-        $this->assertUnavailable(static fn() => $file->keys(), 'outside the installation');
-    }
-
-    public function testSecretsAreBoundToTheirAccountAndToTheKey(): void
-    {
-        $file = new TwoFactorKeyFile($this->directory . '/two-factor.key', $this->root);
-        $file->generate();
-        $cipher = new SodiumSecretCipher($file);
-
-        $first = $cipher->encrypt('0123456789abcdefghij', 7);
-        self::assertNotSame($first, $cipher->encrypt('0123456789abcdefghij', 7), 'a fresh nonce each time');
-        self::assertStringNotContainsString('0123456789abcdefghij', $first);
-        self::assertSame('0123456789abcdefghij', $cipher->decrypt($first, 7));
-        self::assertTrue($cipher->isCurrent($first));
-        $this->assertUnavailable(static fn() => $cipher->decrypt($first, 8), 'did not decrypt for its account');
-        $tampered = $first;
-        $tampered[strlen($tampered) - 1] = chr(ord($tampered[strlen($tampered) - 1]) ^ 1);
-        $this->assertUnavailable(static fn() => $cipher->decrypt($tampered, 7), 'did not decrypt');
-        $this->assertUnavailable(static fn() => $cipher->decrypt('short', 7), 'malformed');
-
-        // Another key cannot read it, and says so rather than returning garbage.
-        rename($file->path(), $this->directory . '/old.key');
-        $file->generate();
-        $file->reload();
-        $this->assertUnavailable(static fn() => $cipher->decrypt($first, 7), 'not in the key file');
-    }
-
-    public function testARotationEncryptsWithTheNextKeyAndReadsBothUntilItCompletes(): void
-    {
-        $file = new TwoFactorKeyFile($this->directory . '/two-factor.key', $this->root);
-        $file->generate();
-        $cipher = new SodiumSecretCipher($file);
-        $old = $cipher->encrypt('secret-under-the-old-key', 3);
-
-        $file->prepareRotation();
-        self::assertTrue($file->rotationInProgress());
-        self::assertSame(0o600, fileperms($file->path() . TwoFactorKeyFile::NEXT_SUFFIX) & 0o777);
-        $new = $cipher->encrypt('secret-under-the-new-key', 4);
-        self::assertFalse($cipher->isCurrent($old));
-        self::assertTrue($cipher->isCurrent($new));
-        self::assertSame('secret-under-the-old-key', $cipher->decrypt($old, 3));
-
-        $next = (string) file_get_contents($file->path() . TwoFactorKeyFile::NEXT_SUFFIX);
-        $file->prepareRotation();
-        self::assertSame($next, file_get_contents($file->path() . TwoFactorKeyFile::NEXT_SUFFIX), 'a resumed rotation keeps its next key');
-
-        $file->completeRotation();
-        self::assertFalse($file->rotationInProgress());
-        self::assertSame($next, file_get_contents($file->path()));
-        self::assertSame('secret-under-the-new-key', $cipher->decrypt($new, 4));
-        $this->assertUnavailable(static fn() => $cipher->decrypt($old, 3), 'not in the key file');
-    }
-
-    public function testARotationThatCannotReplaceTheOldKeyKeepsItAndCanBeCompletedLater(): void
-    {
-        $this->requireFilePermissions();
-        $file = new TwoFactorKeyFile($this->directory . '/keys/two-factor.key', $this->root);
-        $file->generate();
-        $old = (string) file_get_contents($file->path());
-        $file->prepareRotation();
-        $next = (string) file_get_contents($file->path() . TwoFactorKeyFile::NEXT_SUFFIX);
-
-        chmod($this->directory . '/keys', 0o500);
-        try {
-            $this->assertUnavailable(static fn() => $file->completeRotation(), 'the old key is unchanged');
-        } finally {
-            chmod($this->directory . '/keys', 0o700);
-        }
-
-        self::assertSame($old, file_get_contents($file->path()));
-        self::assertTrue($file->rotationInProgress());
-        $file->completeRotation();
-        self::assertSame($next, file_get_contents($file->path()));
-    }
-
-    public function testAKeyIsNotCreatedInADirectoryThatCannotBeWritten(): void
-    {
-        $this->requireFilePermissions();
-        mkdir($this->directory . '/read-only', 0o500);
-        $file = new TwoFactorKeyFile($this->directory . '/read-only/two-factor.key', $this->root);
-
-        $this->assertUnavailable(static fn() => $file->generate(), 'could not be written in');
-        self::assertFileDoesNotExist($file->path());
-
-        $nested = new TwoFactorKeyFile($this->directory . '/read-only/keys/two-factor.key', $this->root);
-        $this->assertUnavailable(static fn() => $nested->generate(), 'could not be created');
-        self::assertDirectoryDoesNotExist($this->directory . '/read-only/keys');
-    }
-
-    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
-    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
-    public function testAShortWriteLeavesNoKeyAndNoTemporaryFile(): void
-    {
+test('a short write leaves no key and no temporary file', function (): void {
+    isolated(function (): void {
         // A full disk, as the file size limit makes every write to the new file fail.
         [$soft, $hard] = [posix_getrlimit()['soft filesize'], posix_getrlimit()['hard filesize']];
         pcntl_signal(SIGXFSZ, SIG_IGN);
-        self::assertTrue(posix_setrlimit(POSIX_RLIMIT_FSIZE, 0, $hard === 'unlimited' ? POSIX_RLIMIT_INFINITY : (int) $hard));
+        expect(posix_setrlimit(POSIX_RLIMIT_FSIZE, 0, $hard === 'unlimited' ? POSIX_RLIMIT_INFINITY : (int) $hard))->toBeTrue();
         $file = new TwoFactorKeyFile($this->directory . '/two-factor.key', $this->root);
         try {
-            $this->assertUnavailable(static fn() => $file->generate(), 'could not be written in');
+            assertUnavailable(static fn() => $file->generate(), 'could not be written in');
         } finally {
             posix_setrlimit(POSIX_RLIMIT_FSIZE, $soft === 'unlimited' ? POSIX_RLIMIT_INFINITY : (int) $soft, $hard === 'unlimited' ? POSIX_RLIMIT_INFINITY : (int) $hard);
         }
 
-        self::assertSame([], glob($this->directory . '/{,.}*two-factor*', GLOB_BRACE));
+        expect(glob($this->directory . '/{,.}*two-factor*', GLOB_BRACE))->toBe([]);
+    });
+});
+
+test('a rotation refuses a next key path that is a link', function (): void {
+    $file = new TwoFactorKeyFile($this->directory . '/two-factor.key', $this->root);
+    $file->generate();
+    // A dangling link is not a key, and a new key is never written through it.
+    symlink($this->directory . '/elsewhere.key', $file->path() . TwoFactorKeyFile::NEXT_SUFFIX);
+
+    assertUnavailable(static fn() => $file->prepareRotation(), 'could not be stored at');
+    expect($this->directory . '/elsewhere.key')->not->toBeFile()
+        ->and(glob($this->directory . '/{,.}*two-factor*', GLOB_BRACE))->toBe([$file->path(), $file->path() . TwoFactorKeyFile::NEXT_SUFFIX]);
+});
+
+function requireFilePermissions(): void
+{
+    if (function_exists('posix_geteuid') && posix_geteuid() === 0) {
+        test()->markTestSkipped('Directory permissions do not restrict root.');
     }
+}
 
-    public function testARotationRefusesANextKeyPathThatIsALink(): void
-    {
-        $file = new TwoFactorKeyFile($this->directory . '/two-factor.key', $this->root);
-        $file->generate();
-        // A dangling link is not a key, and a new key is never written through it.
-        symlink($this->directory . '/elsewhere.key', $file->path() . TwoFactorKeyFile::NEXT_SUFFIX);
+test('a key root creates is reported and one another account creates is not', function (): void {
+    $message = TwoFactorKeyProvisioning::provision($this->directory . '/root.key', $this->root, 0);
+    expect($message)->toContain('was created by root')
+        ->toContain($this->directory . '/root.key');
+    // Nothing was created the second time, so there is nothing to warn about.
+    expect(TwoFactorKeyProvisioning::provision($this->directory . '/root.key', $this->root, 0))->toBe('')
+        ->and(TwoFactorKeyProvisioning::provision($this->directory . '/web.key', $this->root, 33))->toBe('')
+        ->and(TwoFactorKeyFile::runsAsRoot(0))->toBeTrue()
+        ->and(TwoFactorKeyFile::runsAsRoot(33))->toBeFalse();
+});
 
-        $this->assertUnavailable(static fn() => $file->prepareRotation(), 'could not be stored at');
-        self::assertFileDoesNotExist($this->directory . '/elsewhere.key');
-        self::assertSame([$file->path(), $file->path() . TwoFactorKeyFile::NEXT_SUFFIX], glob($this->directory . '/{,.}*two-factor*', GLOB_BRACE));
-    }
+test('installation provisioning creates the key or reports how to', function (): void {
+    expect(TwoFactorKeyProvisioning::provision($this->directory . '/provisioned.key', $this->root))->toBe('')
+        ->and(fileperms($this->directory . '/provisioned.key') & 0o777)->toBe(0o600)
+        ->and(TwoFactorKeyProvisioning::provision($this->directory . '/provisioned.key', $this->root))->toBe('');
 
-    private function requireFilePermissions(): void
-    {
-        if (function_exists('posix_geteuid') && posix_geteuid() === 0) {
-            self::markTestSkipped('Directory permissions do not restrict root.');
-        }
-    }
+    $message = TwoFactorKeyProvisioning::provision($this->root . '/two-factor.key', $this->root);
+    expect($message)->toContain('kadupul:security:two-factor-key generate')
+        ->and($this->root . '/two-factor.key')->not->toBeFile()
+        ->and(TwoFactorKeyFile::configuredPath(null))->toBe(TwoFactorKeyFile::DEFAULT_PATH)
+        ->and(TwoFactorKeyFile::configuredPath('  '))->toBe(TwoFactorKeyFile::DEFAULT_PATH);
+});
 
-    public function testAKeyRootCreatesIsReportedAndOneAnotherAccountCreatesIsNot(): void
-    {
-        $message = TwoFactorKeyProvisioning::provision($this->directory . '/root.key', $this->root, 0);
-        self::assertStringContainsString('was created by root', $message);
-        self::assertStringContainsString($this->directory . '/root.key', $message);
-        // Nothing was created the second time, so there is nothing to warn about.
-        self::assertSame('', TwoFactorKeyProvisioning::provision($this->directory . '/root.key', $this->root, 0));
-        self::assertSame('', TwoFactorKeyProvisioning::provision($this->directory . '/web.key', $this->root, 33));
-        self::assertTrue(TwoFactorKeyFile::runsAsRoot(0));
-        self::assertFalse(TwoFactorKeyFile::runsAsRoot(33));
-    }
+test('installation provisioning reads config php and skips collectors', function (): void {
+    $key = $this->directory . '/from-config.key';
+    $installation = $this->directory . '/installation';
+    mkdir($installation, 0o700);
+    expect(TwoFactorKeyProvisioning::forInstallation($installation))->toContain('include/config.php could not be read');
 
-    public function testInstallationProvisioningCreatesTheKeyOrReportsHowTo(): void
-    {
-        self::assertSame('', TwoFactorKeyProvisioning::provision($this->directory . '/provisioned.key', $this->root));
-        self::assertSame(0o600, fileperms($this->directory . '/provisioned.key') & 0o777);
-        self::assertSame('', TwoFactorKeyProvisioning::provision($this->directory . '/provisioned.key', $this->root));
+    mkdir($installation . '/include', 0o700, true);
+    file_put_contents($installation . '/include/config.php', "<?php\n\$poller_id = 2;\n\$path_two_factor_key = " . var_export($key, true) . ";\n");
+    expect(TwoFactorKeyProvisioning::forInstallation($installation))->toBe('')
+        ->and($key)->not->toBeFile('a remote collector receives the primary key; it never creates one');
 
-        $message = TwoFactorKeyProvisioning::provision($this->root . '/two-factor.key', $this->root);
-        self::assertStringContainsString('kadupul:security:two-factor-key generate', $message);
-        self::assertFileDoesNotExist($this->root . '/two-factor.key');
-        self::assertSame(TwoFactorKeyFile::DEFAULT_PATH, TwoFactorKeyFile::configuredPath(null));
-        self::assertSame(TwoFactorKeyFile::DEFAULT_PATH, TwoFactorKeyFile::configuredPath('  '));
-    }
+    file_put_contents($installation . '/include/config.php', "<?php\n\$poller_id = 'remote';\n\$path_two_factor_key = " . var_export($key, true) . ";\n");
+    expect(TwoFactorKeyProvisioning::forInstallation($installation))->toBe('')
+        ->and($key)->not->toBeFile('global.php treats a non-numeric collector ID as a collector too');
 
-    public function testInstallationProvisioningReadsConfigPhpAndSkipsCollectors(): void
-    {
-        $key = $this->directory . '/from-config.key';
-        $installation = $this->directory . '/installation';
-        mkdir($installation, 0o700);
-        self::assertStringContainsString('include/config.php could not be read', TwoFactorKeyProvisioning::forInstallation($installation));
+    file_put_contents($installation . '/include/config.php', "<?php\n\$poller_id = 1;\n\$path_two_factor_key = " . var_export($key, true) . ";\n");
+    expect(TwoFactorKeyProvisioning::forInstallation($installation))->toBe('')
+        ->and(fileperms($key) & 0o777)->toBe(0o600);
+});
 
-        mkdir($installation . '/include', 0o700, true);
-        file_put_contents($installation . '/include/config.php', "<?php\n\$poller_id = 2;\n\$path_two_factor_key = " . var_export($key, true) . ";\n");
-        self::assertSame('', TwoFactorKeyProvisioning::forInstallation($installation));
-        self::assertFileDoesNotExist($key, 'a remote collector receives the primary key; it never creates one');
-
-        file_put_contents($installation . '/include/config.php', "<?php\n\$poller_id = 'remote';\n\$path_two_factor_key = " . var_export($key, true) . ";\n");
-        self::assertSame('', TwoFactorKeyProvisioning::forInstallation($installation));
-        self::assertFileDoesNotExist($key, 'global.php treats a non-numeric collector ID as a collector too');
-
-        file_put_contents($installation . '/include/config.php', "<?php\n\$poller_id = 1;\n\$path_two_factor_key = " . var_export($key, true) . ";\n");
-        self::assertSame('', TwoFactorKeyProvisioning::forInstallation($installation));
-        self::assertSame(0o600, fileperms($key) & 0o777);
-    }
-
-    /** @param \Closure(): mixed $operation */
-    private function assertUnavailable(\Closure $operation, string $message): void
-    {
-        try {
-            $operation();
-            self::fail('Expected the second factor to be unavailable: ' . $message);
-        } catch (TwoFactorUnavailable $error) {
-            self::assertStringContainsString($message, $error->getMessage());
-        }
-    }
+/** @param \Closure(): mixed $operation */
+function assertUnavailable(\Closure $operation, string $message): void
+{
+    expect(fn() => $operation())->toThrow(function (TwoFactorUnavailable $error) use (&$message): void {
+        expect($error->getMessage())->toContain($message);
+    }, message: 'Expected the second factor to be unavailable: ' . $message);
 }

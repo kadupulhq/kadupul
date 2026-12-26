@@ -7,8 +7,6 @@
 
 namespace Kadupul\Tests;
 
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/../Helpers/PhpSource.php';
@@ -19,15 +17,19 @@ require_once __DIR__ . '/../Helpers/PhpSource.php';
  * and executed against a fixture tree. Each test runs alone because the
  * registry is a function-level static.
  */
-final class LegacyJavaScriptOptInTest extends TestCase
+abstract class LegacyJavaScriptOptInFixture extends TestCase
 {
-    private const array LEGACY = ['chart', 'dygraphs', 'sparkline', 'colorpicker'];
+    protected const array LEGACY = ['chart', 'dygraphs', 'sparkline', 'colorpicker'];
 
-    private string $base;
-    private string $logged = '';
+    protected string $base;
+
+    protected string $logged = '';
 
     protected function setUp(): void
     {
+        if (!\Kadupul\Tests\inIsolatedProcess()) {
+            return;
+        }
         $root = dirname(__DIR__, 2);
         $this->base = sys_get_temp_dir() . '/kadupul-legacy-js-' . bin2hex(random_bytes(6));
 
@@ -106,6 +108,9 @@ final class LegacyJavaScriptOptInTest extends TestCase
 
     protected function tearDown(): void
     {
+        if (!\Kadupul\Tests\inIsolatedProcess()) {
+            return;
+        }
         chdir(dirname(__DIR__, 2));
         $files = new \RecursiveIteratorIterator(
             new \RecursiveDirectoryIterator($this->base, \FilesystemIterator::SKIP_DOTS),
@@ -117,167 +122,7 @@ final class LegacyJavaScriptOptInTest extends TestCase
         rmdir($this->base);
     }
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testHeadBlockKeepsItsOrderAsyncFlagsAndStylesheets(): void
-    {
-        self::assertSame($this->render('modern', self::LEGACY), $this->head());
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testRequestsDoNotAddOrRepeatTagsWhileLoadedGlobally(): void
-    {
-        $before = '';
-        foreach (self::LEGACY as $name) {
-            ob_start();
-            html_require_legacy_js($name);
-            $before .= ob_get_clean();
-        }
-
-        $head = $this->head();
-
-        ob_start();
-        foreach (self::LEGACY as $name) {
-            html_require_legacy_js($name);
-            html_require_legacy_js($name);
-        }
-        $after = ob_get_clean();
-
-        self::assertSame('', $before . $after);
-        self::assertSame($this->render('modern', self::LEGACY), $head);
-        self::assertSame([], $GLOBALS['legacyJsLog']);
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testUnknownNamesEmitNothingAndAreLogged(): void
-    {
-        ob_start();
-        foreach (['Chart', 'chart.js', '', "sparkline\n<script>", 'jquery'] as $name) {
-            html_require_legacy_js($name);
-        }
-        $output = ob_get_clean();
-
-        self::assertSame('', $output);
-        self::assertSame($this->render('modern', self::LEGACY), $this->head());
-        self::assertCount(5, $GLOBALS['legacyJsLog']);
-        self::assertStringStartsWith('WARNING: Unknown legacy JavaScript library requested: ', $GLOBALS['legacyJsLog'][0][0]);
-        self::assertSame(5, $GLOBALS['legacyJsLog'][0][2]);
-        self::assertStringNotContainsString("\n", $GLOBALS['legacyJsLog'][3][0]);
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testOnDemandHeadOmitsLibrariesNobodyRequested(): void
-    {
-        define('KADUPUL_LEGACY_JS_ON_DEMAND', true);
-
-        self::assertSame($this->render('modern', []), $this->head());
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testOnDemandHeadEmitsRequestedLibrariesAtTheirUsualSlots(): void
-    {
-        define('KADUPUL_LEGACY_JS_ON_DEMAND', true);
-
-        html_require_legacy_js('colorpicker');
-        html_require_legacy_js('sparkline');
-        html_require_legacy_js('colorpicker');
-        html_require_legacy_js('unknown');
-
-        self::assertSame($this->render('modern', ['sparkline', 'colorpicker']), $this->head());
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testOnDemandRequestAfterTheHeadPrintsOnceWithItsStylesheetAndLanguageFile(): void
-    {
-        define('KADUPUL_LEGACY_JS_ON_DEMAND', true);
-
-        $this->head();
-
-        ob_start();
-        html_require_legacy_js('colorpicker');
-        html_require_legacy_js('colorpicker');
-        $late = ob_get_clean();
-
-        $expected = '';
-        foreach ($this->expected('modern', ['colorpicker']) as [$name, , $tag]) {
-            $expected .= $name === 'colorpicker' ? $tag : '';
-        }
-
-        self::assertSame($expected, $late);
-        self::assertSame(3, substr_count($late, PHP_EOL));
-        self::assertStringContainsString('jquery.colorpicker.css', $late);
-        self::assertStringContainsString('colorpicker-lang.js', $late);
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testOnDemandRequestForALibraryTheHeadAlreadyPrintedAddsNothing(): void
-    {
-        define('KADUPUL_LEGACY_JS_ON_DEMAND', true);
-
-        html_require_legacy_js('chart');
-        $this->head();
-
-        ob_start();
-        html_require_legacy_js('chart');
-        self::assertSame('', ob_get_clean());
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testOnDemandPartialResponseEmitsAtTheCallSiteOnceWithTheNonce(): void
-    {
-        define('KADUPUL_LEGACY_JS_ON_DEMAND', true);
-        $GLOBALS['legacyJsRequest'] = ['header' => 'false'];
-
-        ob_start();
-        html_require_legacy_js('sparkline');
-        html_require_legacy_js('sparkline');
-        $partial = ob_get_clean();
-
-        $expected = '';
-        foreach ($this->expected('modern', ['sparkline']) as [$name, , $tag]) {
-            $expected .= $name === 'sparkline' ? $tag : '';
-        }
-
-        self::assertSame($expected, $partial);
-        self::assertStringContainsString('nonce="fixture"', $partial);
-        self::assertStringContainsString(' async></script>', $partial);
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testPartialResponseStaysEmptyWhileLoadedGlobally(): void
-    {
-        $GLOBALS['legacyJsRequest'] = ['header' => 'false'];
-
-        ob_start();
-        html_require_legacy_js('chart');
-
-        self::assertSame('', ob_get_clean());
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testExplicitHeaderTrueWaitsForTheHeadSlot(): void
-    {
-        define('KADUPUL_LEGACY_JS_ON_DEMAND', true);
-        $GLOBALS['legacyJsRequest'] = ['header' => 'true'];
-
-        ob_start();
-        html_require_legacy_js('chart');
-        $before = ob_get_clean();
-
-        self::assertSame('', $before);
-        self::assertSame($this->render('modern', ['chart']), $this->head());
-    }
-
-    private function head(): string
+    protected function head(): string
     {
         ob_start();
         legacy_js_head_block('modern');
@@ -286,7 +131,7 @@ final class LegacyJavaScriptOptInTest extends TestCase
     }
 
     /** Expected head output with only $libraries present among the four legacy ones. */
-    private function render(string $theme, array $libraries): string
+    protected function render(string $theme, array $libraries): string
     {
         $out = '';
         foreach ($this->expected($theme, $libraries) as [, , $tag]) {
@@ -303,7 +148,7 @@ final class LegacyJavaScriptOptInTest extends TestCase
      *
      * @return list<array{0: ?string, 1: string, 2: string}>
      */
-    private function expected(string $theme, array $libraries): array
+    protected function expected(string $theme, array $libraries): array
     {
         $css = static fn(string $path): string => "<link href='/kadupul/" . $path . '?' . md5('/* ' . $path . " */\n") . "' type='text/css' rel='stylesheet'>" . PHP_EOL;
         $js = static fn(string $path, bool $async): string => "<script type='text/javascript' nonce=\"fixture\" src='/kadupul/" . $path . '?' . md5('/* ' . $path . " */\n") . "'" . ($async ? ' async' : '') . '></script>' . PHP_EOL;
@@ -370,3 +215,155 @@ final class LegacyJavaScriptOptInTest extends TestCase
         return $result;
     }
 }
+
+pest()->extend(LegacyJavaScriptOptInFixture::class);
+
+test('head block keeps its order async flags and stylesheets', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        expect($this->head())->toBe($this->render('modern', self::LEGACY));
+    });
+});
+
+test('requests do not add or repeat tags while loaded globally', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        $before = '';
+        foreach (self::LEGACY as $name) {
+            ob_start();
+            html_require_legacy_js($name);
+            $before .= ob_get_clean();
+        }
+
+        $head = $this->head();
+
+        ob_start();
+        foreach (self::LEGACY as $name) {
+            html_require_legacy_js($name);
+            html_require_legacy_js($name);
+        }
+        $after = ob_get_clean();
+
+        expect($before . $after)->toBe('');
+        expect($head)->toBe($this->render('modern', self::LEGACY));
+        expect($GLOBALS['legacyJsLog'])->toBe([]);
+    });
+});
+
+test('unknown names emit nothing and are logged', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        ob_start();
+        foreach (['Chart', 'chart.js', '', "sparkline\n<script>", 'jquery'] as $name) {
+            html_require_legacy_js($name);
+        }
+        $output = ob_get_clean();
+
+        expect($output)->toBe('');
+        expect($this->head())->toBe($this->render('modern', self::LEGACY));
+        expect($GLOBALS['legacyJsLog'])->toHaveCount(5);
+        self::assertStringStartsWith('WARNING: Unknown legacy JavaScript library requested: ', $GLOBALS['legacyJsLog'][0][0]);
+        expect($GLOBALS['legacyJsLog'][0][2])->toBe(5);
+        self::assertStringNotContainsString("\n", $GLOBALS['legacyJsLog'][3][0]);
+    });
+});
+
+test('on demand head omits libraries nobody requested', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        define('KADUPUL_LEGACY_JS_ON_DEMAND', true);
+
+        expect($this->head())->toBe($this->render('modern', []));
+    });
+});
+
+test('on demand head emits requested libraries at their usual slots', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        define('KADUPUL_LEGACY_JS_ON_DEMAND', true);
+
+        html_require_legacy_js('colorpicker');
+        html_require_legacy_js('sparkline');
+        html_require_legacy_js('colorpicker');
+        html_require_legacy_js('unknown');
+
+        expect($this->head())->toBe($this->render('modern', ['sparkline', 'colorpicker']));
+    });
+});
+
+test('on demand request after the head prints once with its stylesheet and language file', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        define('KADUPUL_LEGACY_JS_ON_DEMAND', true);
+
+        $this->head();
+
+        ob_start();
+        html_require_legacy_js('colorpicker');
+        html_require_legacy_js('colorpicker');
+        $late = ob_get_clean();
+
+        $expected = '';
+        foreach ($this->expected('modern', ['colorpicker']) as [$name, , $tag]) {
+            $expected .= $name === 'colorpicker' ? $tag : '';
+        }
+
+        expect($late)->toBe($expected);
+        expect(substr_count($late, PHP_EOL))->toBe(3);
+        expect($late)->toContain('jquery.colorpicker.css');
+        expect($late)->toContain('colorpicker-lang.js');
+    });
+});
+
+test('on demand request for a library the head already printed adds nothing', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        define('KADUPUL_LEGACY_JS_ON_DEMAND', true);
+
+        html_require_legacy_js('chart');
+        $this->head();
+
+        ob_start();
+        html_require_legacy_js('chart');
+        expect(ob_get_clean())->toBe('');
+    });
+});
+
+test('on demand partial response emits at the call site once with the nonce', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        define('KADUPUL_LEGACY_JS_ON_DEMAND', true);
+        $GLOBALS['legacyJsRequest'] = ['header' => 'false'];
+
+        ob_start();
+        html_require_legacy_js('sparkline');
+        html_require_legacy_js('sparkline');
+        $partial = ob_get_clean();
+
+        $expected = '';
+        foreach ($this->expected('modern', ['sparkline']) as [$name, , $tag]) {
+            $expected .= $name === 'sparkline' ? $tag : '';
+        }
+
+        expect($partial)->toBe($expected);
+        expect($partial)->toContain('nonce="fixture"');
+        expect($partial)->toContain(' async></script>');
+    });
+});
+
+test('partial response stays empty while loaded globally', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        $GLOBALS['legacyJsRequest'] = ['header' => 'false'];
+
+        ob_start();
+        html_require_legacy_js('chart');
+
+        expect(ob_get_clean())->toBe('');
+    });
+});
+
+test('explicit header true waits for the head slot', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        define('KADUPUL_LEGACY_JS_ON_DEMAND', true);
+        $GLOBALS['legacyJsRequest'] = ['header' => 'true'];
+
+        ob_start();
+        html_require_legacy_js('chart');
+        $before = ob_get_clean();
+
+        expect($before)->toBe('');
+        expect($this->head())->toBe($this->render('modern', ['chart']));
+    });
+});

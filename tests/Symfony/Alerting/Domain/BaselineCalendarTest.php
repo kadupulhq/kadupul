@@ -7,73 +7,65 @@
 
 declare(strict_types=1);
 
-namespace Kadupul\Tests\Alerting\Domain;
+namespace Kadupul\Tests\Alerting\Domain\BaselineCalendar;
 
 use Kadupul\Alerting\Domain\Rule\BaselineCalendar;
 use Kadupul\Alerting\Domain\Rule\BaselineRule;
-use PHPUnit\Framework\TestCase;
 
-final class BaselineCalendarTest extends TestCase
+function at(string $local, string $zone): int
 {
-    private static function at(string $local, string $zone): int
-    {
-        return (new \DateTimeImmutable($local, new \DateTimeZone($zone)))->getTimestamp();
-    }
-
-    public function testTheSameHourOfTheWeekIsTheSameWallClockHourAcrossADaylightSavingChange(): void
-    {
-        $zone = 'America/New_York';
-        $calendar = new BaselineCalendar(new \DateTimeZone($zone));
-        // Clocks went forward at 02:00 on Sunday 8 March 2026.
-        $before = self::at('2026-03-02 09:30:00', $zone); // Monday, EST (UTC-5)
-        $after = self::at('2026-03-09 09:10:00', $zone);  // Monday, EDT (UTC-4)
-
-        // Only 167 real hours apart, yet the same hour of the week.
-        self::assertSame(167 * 3600 - 20 * 60, $after - $before);
-        self::assertSame($calendar->wallHour($before), $calendar->wallHour($after) - 168);
-        self::assertSame($calendar->wallHour($before), $calendar->priorWeeks($calendar->wallHour($after))[0]);
-        self::assertSame(9, $calendar->hourOfWeek($after), 'Monday 09:00 is hour 9 of the week.');
-        self::assertSame($calendar->hourOfWeek($before), $calendar->hourOfWeek($after));
-
-        // In UTC the two are different hours of the week: UTC would mix 09:00 and 10:00 local.
-        $utc = new BaselineCalendar(new \DateTimeZone('UTC'));
-        self::assertNotSame($utc->hourOfWeek($before), $utc->hourOfWeek($after));
-    }
-
-    public function testTheSkippedAndRepeatedHoursOfADaylightSavingChange(): void
-    {
-        $zone = 'America/New_York';
-        $calendar = new BaselineCalendar(new \DateTimeZone($zone));
-
-        // Spring forward: 01:59 EST is followed by 03:00 EDT, so wall hour 02 has no instant.
-        $lastEst = self::at('2026-03-08 01:59:00', $zone);
-        self::assertSame($calendar->wallHour($lastEst) + 2, $calendar->wallHour($lastEst + 60));
-
-        // Fall back on 1 November 2026: both 01:xx hours are the same wall-clock hour and share one bucket.
-        $firstOne = self::at('2026-11-01 01:30:00 EDT', $zone);
-        $secondOne = $firstOne + 3600;
-        self::assertSame('01:30 EST', (new \DateTimeImmutable('@' . $secondOne))->setTimezone(new \DateTimeZone($zone))->format('H:i T'));
-        self::assertSame($calendar->wallHour($firstOne), $calendar->wallHour($secondOne));
-    }
-
-    public function testHourOfWeekStartsOnMonday(): void
-    {
-        $calendar = new BaselineCalendar(new \DateTimeZone('Europe/Berlin'));
-
-        self::assertSame(0, $calendar->hourOfWeek(self::at('2026-11-09 00:15:00', 'Europe/Berlin')));
-        self::assertSame(167, $calendar->hourOfWeek(self::at('2026-11-15 23:59:59', 'Europe/Berlin')));
-        self::assertSame(24 * 3 + 14, $calendar->hourOfWeek(self::at('2026-11-12 14:00:00', 'Europe/Berlin')));
-        self::assertSame('Europe/Berlin', $calendar->timeZone->getName());
-    }
-
-    public function testPriorWeeksAreTheHistoryKeptNewestFirst(): void
-    {
-        $calendar = new BaselineCalendar(new \DateTimeZone('UTC'));
-
-        $weeks = $calendar->priorWeeks(10_000);
-        self::assertCount(BaselineRule::HISTORY_WEEKS, $weeks);
-        self::assertSame(8, BaselineRule::HISTORY_WEEKS);
-        self::assertSame([9832, 9664, 9496, 9328, 9160, 8992, 8824, 8656], $weeks);
-        self::assertSame(10_000 - 168 * 8, $calendar->oldestKept(10_000));
-    }
+    return (new \DateTimeImmutable($local, new \DateTimeZone($zone)))->getTimestamp();
 }
+
+test('the same hour of the week is the same wall clock hour across a daylight saving change', function (): void {
+    $zone = 'America/New_York';
+    $calendar = new BaselineCalendar(new \DateTimeZone($zone));
+    // Clocks went forward at 02:00 on Sunday 8 March 2026.
+    $before = at('2026-03-02 09:30:00', $zone); // Monday, EST (UTC-5)
+    $after = at('2026-03-09 09:10:00', $zone);  // Monday, EDT (UTC-4)
+
+    // Only 167 real hours apart, yet the same hour of the week.
+    expect($after - $before)->toBe(167 * 3600 - 20 * 60)
+        ->and($calendar->wallHour($after) - 168)->toBe($calendar->wallHour($before))
+        ->and($calendar->priorWeeks($calendar->wallHour($after))[0])->toBe($calendar->wallHour($before))
+        ->and($calendar->hourOfWeek($after))->toBe(9, 'Monday 09:00 is hour 9 of the week.')
+        ->and($calendar->hourOfWeek($after))->toBe($calendar->hourOfWeek($before));
+
+    // In UTC the two are different hours of the week: UTC would mix 09:00 and 10:00 local.
+    $utc = new BaselineCalendar(new \DateTimeZone('UTC'));
+    expect($utc->hourOfWeek($after))->not->toBe($utc->hourOfWeek($before));
+});
+
+test('the skipped and repeated hours of a daylight saving change', function (): void {
+    $zone = 'America/New_York';
+    $calendar = new BaselineCalendar(new \DateTimeZone($zone));
+
+    // Spring forward: 01:59 EST is followed by 03:00 EDT, so wall hour 02 has no instant.
+    $lastEst = at('2026-03-08 01:59:00', $zone);
+    expect($calendar->wallHour($lastEst + 60))->toBe($calendar->wallHour($lastEst) + 2);
+
+    // Fall back on 1 November 2026: both 01:xx hours are the same wall-clock hour and share one bucket.
+    $firstOne = at('2026-11-01 01:30:00 EDT', $zone);
+    $secondOne = $firstOne + 3600;
+    expect((new \DateTimeImmutable('@' . $secondOne))->setTimezone(new \DateTimeZone($zone))->format('H:i T'))->toBe('01:30 EST')
+        ->and($calendar->wallHour($secondOne))->toBe($calendar->wallHour($firstOne));
+});
+
+test('hour of week starts on monday', function (): void {
+    $calendar = new BaselineCalendar(new \DateTimeZone('Europe/Berlin'));
+
+    expect($calendar->hourOfWeek(at('2026-11-09 00:15:00', 'Europe/Berlin')))->toBe(0)
+        ->and($calendar->hourOfWeek(at('2026-11-15 23:59:59', 'Europe/Berlin')))->toBe(167)
+        ->and($calendar->hourOfWeek(at('2026-11-12 14:00:00', 'Europe/Berlin')))->toBe(24 * 3 + 14)
+        ->and($calendar->timeZone->getName())->toBe('Europe/Berlin');
+});
+
+test('prior weeks are the history kept newest first', function (): void {
+    $calendar = new BaselineCalendar(new \DateTimeZone('UTC'));
+
+    $weeks = $calendar->priorWeeks(10_000);
+    expect($weeks)->toHaveCount(BaselineRule::HISTORY_WEEKS)
+        ->and(BaselineRule::HISTORY_WEEKS)->toBe(8)
+        ->and($weeks)->toBe([9832, 9664, 9496, 9328, 9160, 8992, 8824, 8656])
+        ->and($calendar->oldestKept(10_000))->toBe(10_000 - 168 * 8);
+});

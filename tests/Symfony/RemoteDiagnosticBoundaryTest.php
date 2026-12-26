@@ -1,22 +1,18 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\RemoteDiagnosticBoundary;
 
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\Process\Process;
 
-final class RemoteDiagnosticBoundaryTest extends TestCase
-{
-    #[DataProvider('operations')]
-    public function testCollectorBoundaryNeverReturnsRawCredentials(string $operation, bool $failure, bool $skip = false, bool $authorized = true): void
-    {
-        $script = <<<'SCRIPT'
+test('collector boundary never returns raw credentials', function (string $operation, bool $failure, bool $skip = false, bool $authorized = true): void {
+    $script = <<<'SCRIPT'
 require 'include/vendor/autoload.php';
 $source = file_get_contents('remote_agent.php');
 $start = strpos($source, 'function remote_inventory_diagnostics(');
@@ -41,36 +37,34 @@ remote_inventory_diagnostics($operation);
 $body = ob_get_clean();
 echo json_encode(['status' => http_response_code(), 'body' => json_decode($body, true, 32, JSON_THROW_ON_ERROR), 'session_clean' => !isset($_SESSION['debug_log']), 'config_clean' => !isset($config['debug_log'])], JSON_THROW_ON_ERROR);
 SCRIPT;
-        $process = new Process([PHP_BINARY, '-r', '$operation=' . var_export($operation, true) . ';$failure=' . var_export($failure, true) . ';$skip=' . var_export($skip, true) . ';$authorized=' . var_export($authorized, true) . ';' . $script], dirname(__DIR__, 2));
-        $process->mustRun();
-        self::assertStringNotContainsString('previous-secret', $process->getOutput());
-        self::assertStringNotContainsString('before-rotation', $process->getOutput());
-        self::assertStringNotContainsString('after-rotation', $process->getOutput());
-        $result = json_decode($process->getOutput(), true, 32, JSON_THROW_ON_ERROR);
-        self::assertSame(!$authorized ? 403 : ($failure ? 502 : 200), $result['status']);
-        self::assertTrue($result['session_clean']);
-        self::assertTrue($result['config_clean']);
-        if ($failure || !$authorized) {
-            self::assertSame(['error' => 'diagnostics_unavailable'], $result['body']);
+    $process = new Process([PHP_BINARY, '-r', '$operation=' . var_export($operation, true) . ';$failure=' . var_export($failure, true) . ';$skip=' . var_export($skip, true) . ';$authorized=' . var_export($authorized, true) . ';' . $script], dirname(__DIR__, 2));
+    $process->mustRun();
+    expect($process->getOutput())->not->toContain('previous-secret')
+        ->and($process->getOutput())->not->toContain('before-rotation')
+        ->and($process->getOutput())->not->toContain('after-rotation');
+    $result = json_decode($process->getOutput(), true, 32, JSON_THROW_ON_ERROR);
+    expect($result['status'])->toBe(!$authorized ? 403 : ($failure ? 502 : 200))
+        ->and($result['session_clean'])->toBeTrue()
+        ->and($result['config_clean'])->toBeTrue();
+    if ($failure || !$authorized) {
+        expect($result['body'])->toBe(['error' => 'diagnostics_unavailable']);
+    } else {
+        expect($result['body']['diagnostics_sanitized'])->toBeTrue();
+        if ($skip) {
+            expect($result['body']['data_query'])->toBe([]);
         } else {
-            self::assertTrue($result['body']['diagnostics_sanitized']);
-            if ($skip) {
-                self::assertSame([], $result['body']['data_query']);
-            } else {
-                self::assertSame('[redacted] [redacted]', $operation === 'ping' ? $result['body']['output'] : $result['body']['data_query'][0]);
-            }
+            expect($operation === 'ping' ? $result['body']['output'] : $result['body']['data_query'][0])->toBe('[redacted] [redacted]');
         }
     }
+})->with('operations');
 
-    public static function operations(): iterable
-    {
-        yield 'foreign collector query denied before diagnostics' => ['runquery', false, false, false];
-        yield 'foreign collector ping denied before diagnostics' => ['ping', false, false, false];
-        yield 'early-return query discards stale diagnostics' => ['runquery', false, true];
-        foreach (['ping', 'runquery'] as $operation) {
-            foreach ([false, true] as $failure) {
-                yield [$operation, $failure];
-            }
+dataset('operations', function (): iterable {
+    yield 'foreign collector query denied before diagnostics' => ['runquery', false, false, false];
+    yield 'foreign collector ping denied before diagnostics' => ['ping', false, false, false];
+    yield 'early-return query discards stale diagnostics' => ['runquery', false, true];
+    foreach (['ping', 'runquery'] as $operation) {
+        foreach ([false, true] as $failure) {
+            yield [$operation, $failure];
         }
     }
-}
+});

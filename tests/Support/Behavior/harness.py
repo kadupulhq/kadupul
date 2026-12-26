@@ -962,6 +962,47 @@ def validate_base_image(base_image, role):
         raise RuntimeError(f'Unpinned {role} base image provenance')
 
 
+def validate_capture(role, manifest):
+    if not isinstance(manifest, dict) or manifest.get('complete') is not True:
+        raise RuntimeError(f'Cannot compare incomplete {role} run')
+    if type(manifest.get('format')) is not int or manifest['format'] != 2:
+        raise RuntimeError(f'Missing or unsupported {role} manifest format')
+    if not isinstance(manifest.get('target'), str) or not manifest['target'].strip():
+        raise RuntimeError(f'Missing or invalid {role} target')
+    if 'error' not in manifest or manifest['error'] is not None or manifest.get('inventory_missing'):
+        raise RuntimeError(f'Cannot compare failed {role} run')
+    if not isinstance(manifest.get('php'), str) or not re.fullmatch(r'\d+\.\d+', manifest['php']):
+        raise RuntimeError(f'Missing or invalid {role} PHP runtime')
+    validate_base_image(manifest.get('base_image'), role)
+    images = manifest.get('application_images')
+    if not isinstance(images, dict) or set(images) != {'web', 'snmp', 'db'} or any(
+            not isinstance(value, str) or not re.fullmatch(r'sha256:[0-9a-f]{64}', value)
+            for value in images.values()):
+        raise RuntimeError(f'Missing or invalid {role} application image provenance')
+    scenarios = manifest.get('scenarios')
+    if not isinstance(scenarios, dict) or set(scenarios) != EXPECTED_SCENARIOS:
+        names = set(scenarios) if isinstance(scenarios, dict) else set()
+        raise RuntimeError(f'Invalid {role} scenario inventory: missing={sorted(EXPECTED_SCENARIOS - names)}; unexpected={sorted(names - EXPECTED_SCENARIOS)}')
+    def digest(value, lengths=(64,)):
+        return isinstance(value, str) and len(value) in lengths and re.fullmatch(r'[0-9a-f]+', value)
+    provenance = manifest.get('provenance')
+    if not digest(manifest.get('revision'), (40, 64)) or not digest(manifest.get('schema_sha256')) or not isinstance(provenance, dict):
+        raise RuntimeError(f'Missing or invalid {role} application provenance')
+    if not digest(provenance.get('harness_revision'), (40, 64)) or not digest(provenance.get('harness_sha256')):
+        raise RuntimeError(f'Missing or invalid {role} harness provenance')
+    for key in ('harness_dirty', 'application_dirty'):
+        if not isinstance(provenance.get(key), bool):
+            raise RuntimeError(f'Missing or invalid {role} provenance {key}')
+    for key in ('harness_inputs_sha256', 'application_inputs_sha256'):
+        inputs = provenance.get(key)
+        if not isinstance(inputs, dict) or not REQUIRED_INPUTS.issubset(inputs) or not all(isinstance(name, str) and name and digest(value) for name, value in inputs.items()):
+            raise RuntimeError(f'Missing or invalid {role} provenance {key}')
+    if provenance['harness_inputs_sha256']['tests/Support/Behavior/harness.py'] != provenance['harness_sha256']:
+        raise RuntimeError(f'Inconsistent {role} harness source hash')
+    if provenance['harness_inputs_sha256'] != provenance['application_inputs_sha256']:
+        raise RuntimeError(f'Inconsistent {role} application/controller input hashes')
+
+
 def compare(args):
     root = Path(getattr(args, 'results_root', None) or CONTROLLER_ROOT / 'tests/behavior/results')
     paths = {'baseline': root / args.baseline / 'observations.json',
@@ -974,44 +1015,7 @@ def compare(args):
     repeat = captures.get('repeat')
     manifests = list(captures.items())
     for role, manifest in manifests:
-        if not isinstance(manifest, dict) or manifest.get('complete') is not True:
-            raise RuntimeError(f'Cannot compare incomplete {role} run')
-        if type(manifest.get('format')) is not int or manifest['format'] != 2:
-            raise RuntimeError(f'Missing or unsupported {role} manifest format')
-        if not isinstance(manifest.get('target'), str) or not manifest['target'].strip():
-            raise RuntimeError(f'Missing or invalid {role} target')
-        if 'error' not in manifest or manifest['error'] is not None or manifest.get('inventory_missing'):
-            raise RuntimeError(f'Cannot compare failed {role} run')
-        if not isinstance(manifest.get('php'), str) or not re.fullmatch(r'\d+\.\d+', manifest['php']):
-            raise RuntimeError(f'Missing or invalid {role} PHP runtime')
-        validate_base_image(manifest.get('base_image'), role)
-        images = manifest.get('application_images')
-        if not isinstance(images, dict) or set(images) != {'web', 'snmp', 'db'} or any(
-                not isinstance(value, str) or not re.fullmatch(r'sha256:[0-9a-f]{64}', value)
-                for value in images.values()):
-            raise RuntimeError(f'Missing or invalid {role} application image provenance')
-        scenarios = manifest.get('scenarios')
-        if not isinstance(scenarios, dict) or set(scenarios) != EXPECTED_SCENARIOS:
-            names = set(scenarios) if isinstance(scenarios, dict) else set()
-            raise RuntimeError(f'Invalid {role} scenario inventory: missing={sorted(EXPECTED_SCENARIOS - names)}; unexpected={sorted(names - EXPECTED_SCENARIOS)}')
-        def digest(value, lengths=(64,)):
-            return isinstance(value, str) and len(value) in lengths and re.fullmatch(r'[0-9a-f]+', value)
-        provenance = manifest.get('provenance')
-        if not digest(manifest.get('revision'), (40, 64)) or not digest(manifest.get('schema_sha256')) or not isinstance(provenance, dict):
-            raise RuntimeError(f'Missing or invalid {role} application provenance')
-        if not digest(provenance.get('harness_revision'), (40, 64)) or not digest(provenance.get('harness_sha256')):
-            raise RuntimeError(f'Missing or invalid {role} harness provenance')
-        for key in ('harness_dirty', 'application_dirty'):
-            if not isinstance(provenance.get(key), bool):
-                raise RuntimeError(f'Missing or invalid {role} provenance {key}')
-        for key in ('harness_inputs_sha256', 'application_inputs_sha256'):
-            inputs = provenance.get(key)
-            if not isinstance(inputs, dict) or not REQUIRED_INPUTS.issubset(inputs) or not all(isinstance(name, str) and name and digest(value) for name, value in inputs.items()):
-                raise RuntimeError(f'Missing or invalid {role} provenance {key}')
-        if provenance['harness_inputs_sha256']['tests/Support/Behavior/harness.py'] != provenance['harness_sha256']:
-            raise RuntimeError(f'Inconsistent {role} harness source hash')
-        if provenance['harness_inputs_sha256'] != provenance['application_inputs_sha256']:
-            raise RuntimeError(f'Inconsistent {role} application/controller input hashes')
+        validate_capture(role, manifest)
     approvals = json.loads(Path(args.approvals).read_text()) if args.approvals else {}
     report = []
     controller = source_provenance()

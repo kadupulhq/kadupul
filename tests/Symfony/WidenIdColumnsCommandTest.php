@@ -34,16 +34,19 @@ use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Process\Process;
 
-final class WidenIdColumnsCommandTest extends TestCase
+abstract class WidenIdColumnsCommandFixture extends TestCase
 {
     use ConsoleOperatorDatabase;
+
     use MaintenanceOperator;
 
-    private const string HEADER = "NOTE: Fixing MediumInt Columns for Local Database\n";
+    protected const string HEADER = "NOTE: Fixing MediumInt Columns for Local Database\n";
 
-    private string $root;
-    private Connection $db;
-    private CliPresentation $presentation;
+    protected string $root;
+
+    protected Connection $db;
+
+    protected CliPresentation $presentation;
 
     protected function setUp(): void
     {
@@ -54,9 +57,9 @@ final class WidenIdColumnsCommandTest extends TestCase
     }
 
     /** The fresh schema plus table a, whose graph_id is still mediumint. */
-    private function tester(bool $ok = true, ?\Throwable $failure = null): CommandTester
+    protected function tester(bool $ok = true, ?\Throwable $failure = null): CommandTester
     {
-        $schema = WidenIdColumnsTest::freshSchema();
+        $schema = WidenIdColumnsFixture::freshSchema();
         $schema['a'] = [new ColumnDefinition('graph_id', 'mediumint(8) unsigned', false, '0', '')];
         $widening = $this->createStub(ColumnWidening::class);
         if ($failure === null) {
@@ -74,164 +77,148 @@ final class WidenIdColumnsCommandTest extends TestCase
         return new CommandTester(new Command(null, $command));
     }
 
-    private function versionLine(): string
+    protected function versionLine(): string
     {
         return 'Kadupul Fix Database Range Issue, Version 1.3.0 (DB: 1.3.0), Copyright (C) 2004-2031 The Cacti Group';
     }
-
-    public function testLegacyOutputMatchesTheOriginal(): void
-    {
-        $this->presentation->forLegacy(LegacyRequest::Run);
-        $tester = $this->tester();
-        self::assertSame(0, $tester->execute([]));
-        self::assertSame(self::HEADER . "NOTE: Column widths adjusted on 1 Tables!\n", $tester->getDisplay());
-    }
-
-    public function testLegacyDebugLinesFollowTheOriginalOrder(): void
-    {
-        $this->presentation->forLegacy(LegacyRequest::Run);
-        $tester = $this->tester(false);
-        // fix_mediumint.php exited 0 whatever its statements did.
-        self::assertSame(0, $tester->execute(['--debug' => true]));
-        $display = $tester->getDisplay();
-        self::assertStringStartsWith(self::HEADER
-            . "DEBUG: Column data_template_data_id in Table data_input_data already converted.\n"
-            . "DEBUG: Column id in Table data_template_data already converted.\n", $display);
-        self::assertStringEndsWith("DEBUG: Updating Table a.\nNOTE: Column widths adjusted on 1 Tables!\n", $display);
-    }
-
-    public function testLegacyDebugReportsAMissingNamedColumn(): void
-    {
-        $this->presentation->forLegacy(LegacyRequest::Run);
-        $widening = $this->createStub(ColumnWidening::class);
-        $widening->method('catalog')->willReturn(new ColumnCatalog([]));
-        $widen = new WidenIdColumns(new MaintenanceTarget(new CliConsoleAccess($this->db, $this->db), $this->createStub(DatabaseMaintenance::class)), $widening, $this->recordingAudit());
-        $tester = new CommandTester(new Command(null, new WidenIdColumnsCommand($widen, new InstallationVersion($this->root, $this->db, new Filesystem(), new MockClock()), $this->presentation, new ResultRenderer())));
-        self::assertSame(0, $tester->execute(['--debug' => true]));
-        self::assertStringStartsWith(self::HEADER . "DEBUG: ERROR: Attributes missing for data_input_data and column data_template_data_id.\n", $tester->getDisplay());
-        self::assertStringEndsWith("NOTE: Column widths adjusted on 0 Tables!\n", $tester->getDisplay());
-    }
-
-    public function testLegacyDebugNamesASkippedColumn(): void
-    {
-        $report = new WideningReport(false, false, [['table' => 't', 'column' => 'graph_id', 'event' => WideningEvent::Skipped, 'statement' => null]]);
-        self::assertSame(
-            ['NOTE: Fixing MediumInt Columns for Local Database', 'DEBUG: Column graph_id in Table t is generated or invisible, skipped.', 'NOTE: Column widths adjusted on 0 Tables!'],
-            (new WidenIdColumnsLegacyArguments())->report($report, true)
-        );
-    }
-
-    public function testLegacyHelpAndVersionMatchTheOriginal(): void
-    {
-        $this->presentation->forLegacy(LegacyRequest::Help);
-        $tester = $this->tester();
-        self::assertSame(0, $tester->execute([]));
-        self::assertSame($this->versionLine() . "\n"
-            . "usage: fix_mediumint.php [--debug]\n\n"
-            . "Options:\n"
-            . "--debug    - Display verbose output during execution\n"
-            . "--local    - Perform the action on the Remote Data Collector if run from there\n\n"
-            . "This utility is used to increase the size of key Kadupul columns to accomodate\n"
-            . "systems with over a million graphs and that have been in service for years.\n"
-            . "After some long amount of time, Kadupul can run out of auto_increment fields.\n", $tester->getDisplay());
-        $this->presentation->forLegacy(LegacyRequest::Version);
-        self::assertSame(0, $tester->execute([]));
-        self::assertSame($this->versionLine() . "\n", $tester->getDisplay());
-    }
-
-    public function testJsonReportsAFailedStatementWithExitOne(): void
-    {
-        $tester = $this->tester(false);
-        self::assertSame(1, $tester->execute(['--json' => true]));
-        self::assertSame(['status' => 'partial', 'database' => 'local', 'dry_run' => false, 'adjusted' => 1,
-            'tables' => [['name' => 'a', 'result' => 'failed', 'statement' => 'ALTER TABLE `a` x']]], json_decode($tester->getDisplay(), true));
-    }
-
-    public function testJsonReportsASuccessfulRun(): void
-    {
-        $tester = $this->tester();
-        self::assertSame(0, $tester->execute(['--json' => true]));
-        self::assertSame(['status' => 'ok', 'database' => 'local', 'dry_run' => false, 'adjusted' => 1,
-            'tables' => [['name' => 'a', 'result' => 'widened', 'statement' => 'ALTER TABLE `a` x']]], json_decode($tester->getDisplay(), true));
-    }
-
-    public function testHumanDryRunListsTheStatement(): void
-    {
-        $tester = $this->tester();
-        self::assertSame(0, $tester->execute(['--dry-run' => true]));
-        self::assertStringContainsString('a: planned (ALTER TABLE `a` x)', $tester->getDisplay());
-        self::assertStringContainsString('[OK] Planned id column changes in 1 tables.', $tester->getDisplay());
-    }
-
-    public function testHumanRunReportsWidenedAndFailedTables(): void
-    {
-        $tester = $this->tester();
-        self::assertSame(0, $tester->execute([]));
-        self::assertStringContainsString('a: widened', $tester->getDisplay());
-        self::assertStringContainsString('[OK] Widened id columns in 1 tables.', $tester->getDisplay());
-        $tester = $this->tester(false);
-        self::assertSame(1, $tester->execute([]));
-        self::assertStringContainsString('a: failed', $tester->getDisplay());
-        self::assertStringContainsString('[WARNING] Widened id columns in 0 tables; 1 failed.', $tester->getDisplay());
-    }
-
-    public function testHumanRunWithNothingToWiden(): void
-    {
-        $widening = $this->createStub(ColumnWidening::class);
-        $widening->method('catalog')->willReturn(new ColumnCatalog(WidenIdColumnsTest::freshSchema()));
-        $widen = new WidenIdColumns(new MaintenanceTarget(new CliConsoleAccess($this->db, $this->db), $this->createStub(DatabaseMaintenance::class)), $widening, $this->recordingAudit());
-        $tester = new CommandTester(new Command(null, new WidenIdColumnsCommand($widen, new InstallationVersion($this->root, $this->db, new Filesystem(), new MockClock()), $this->presentation, new ResultRenderer())));
-        self::assertSame(0, $tester->execute([]));
-        self::assertStringContainsString('[OK] No id column needed widening.', $tester->getDisplay());
-    }
-
-    public function testAnOperatorWithoutTheUpgradeRealmIsRefused(): void
-    {
-        $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 26');
-        // Realm 26 still has a holder, so the Settings/Utilities fallback stays closed.
-        $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (2, 26)');
-        $this->presentation->forLegacy(LegacyRequest::Run);
-        $tester = $this->tester();
-        self::assertSame(1, $tester->execute([]));
-        self::assertSame("ERROR: Unknown or unauthorized operator\n", $tester->getDisplay());
-    }
-
-    public function testAnEmptyOperatorIsAUsageError(): void
-    {
-        $tester = $this->tester();
-        self::assertSame(Command::INVALID, $tester->execute(['--as' => ''], ['capture_stderr_separately' => true]));
-        self::assertStringContainsString('The --as option needs an operator name.', $tester->getErrorOutput());
-    }
-
-    public function testFailureTextNeverLeaksDatabaseDetails(): void
-    {
-        $tester = $this->tester(true, new \RuntimeException('SQLSTATE[HY000] secret-host:3306'));
-        self::assertSame(1, $tester->execute(['--json' => true]));
-        self::assertSame(['status' => 'failed', 'error' => 'Column widening failed'], json_decode($tester->getDisplay(), true));
-    }
-
-    public function testEveryOriginalFlagIsMapped(): void
-    {
-        $map = new WidenIdColumnsLegacyArguments();
-        self::assertSame([['--debug' => true], null], $map->translate(['-d']));
-        self::assertSame([['--debug' => true, '--local' => true], null], $map->translate(['--debug', '--local']));
-        self::assertSame(['ERROR: Invalid Parameter --x', ''], $map->invalid('--x'));
-        // No original flag took --installer.
-        try {
-            $map->translate(['--installer']);
-            self::fail('--installer was accepted.');
-        } catch (InvalidLegacyArgument) {
-        }
-    }
-
-    public function testHelpListsNoHiddenShimOptions(): void
-    {
-        $process = new Process([PHP_BINARY, 'bin/console', 'help', 'kadupul:database:widen-id-columns'], dirname(__DIR__, 2), ['APP_ENV' => 'test', 'APP_DEBUG' => '1']);
-        $process->mustRun();
-        $help = $process->getOutput();
-        foreach (['--local', '--debug', '--as=AS', '--dry-run', '--json'] as $expected) {
-            self::assertStringContainsString($expected, $help);
-        }
-        self::assertStringNotContainsString('legacy-', $help);
-    }
 }
+
+pest()->extend(WidenIdColumnsCommandFixture::class);
+
+test('legacy output matches the original', function (): void {
+    $this->presentation->forLegacy(LegacyRequest::Run);
+    $tester = $this->tester();
+    expect($tester->execute([]))->toBe(0);
+    expect($tester->getDisplay())->toBe(self::HEADER . "NOTE: Column widths adjusted on 1 Tables!\n");
+});
+
+test('legacy debug lines follow the original order', function (): void {
+    $this->presentation->forLegacy(LegacyRequest::Run);
+    $tester = $this->tester(false);
+    // fix_mediumint.php exited 0 whatever its statements did.
+    expect($tester->execute(['--debug' => true]))->toBe(0);
+    $display = $tester->getDisplay();
+    self::assertStringStartsWith(self::HEADER
+        . "DEBUG: Column data_template_data_id in Table data_input_data already converted.\n"
+        . "DEBUG: Column id in Table data_template_data already converted.\n", $display);
+    self::assertStringEndsWith("DEBUG: Updating Table a.\nNOTE: Column widths adjusted on 1 Tables!\n", $display);
+});
+
+test('legacy debug reports a missing named column', function (): void {
+    $this->presentation->forLegacy(LegacyRequest::Run);
+    $widening = $this->createStub(ColumnWidening::class);
+    $widening->method('catalog')->willReturn(new ColumnCatalog([]));
+    $widen = new WidenIdColumns(new MaintenanceTarget(new CliConsoleAccess($this->db, $this->db), $this->createStub(DatabaseMaintenance::class)), $widening, $this->recordingAudit());
+    $tester = new CommandTester(new Command(null, new WidenIdColumnsCommand($widen, new InstallationVersion($this->root, $this->db, new Filesystem(), new MockClock()), $this->presentation, new ResultRenderer())));
+    expect($tester->execute(['--debug' => true]))->toBe(0);
+    self::assertStringStartsWith(self::HEADER . "DEBUG: ERROR: Attributes missing for data_input_data and column data_template_data_id.\n", $tester->getDisplay());
+    self::assertStringEndsWith("NOTE: Column widths adjusted on 0 Tables!\n", $tester->getDisplay());
+});
+
+test('legacy debug names a skipped column', function (): void {
+    $report = new WideningReport(false, false, [['table' => 't', 'column' => 'graph_id', 'event' => WideningEvent::Skipped, 'statement' => null]]);
+    expect((new WidenIdColumnsLegacyArguments())->report($report, true))->toBe(['NOTE: Fixing MediumInt Columns for Local Database', 'DEBUG: Column graph_id in Table t is generated or invisible, skipped.', 'NOTE: Column widths adjusted on 0 Tables!']);
+});
+
+test('legacy help and version match the original', function (): void {
+    $this->presentation->forLegacy(LegacyRequest::Help);
+    $tester = $this->tester();
+    expect($tester->execute([]))->toBe(0);
+    expect($tester->getDisplay())->toBe($this->versionLine() . "\n"
+        . "usage: fix_mediumint.php [--debug]\n\n"
+        . "Options:\n"
+        . "--debug    - Display verbose output during execution\n"
+        . "--local    - Perform the action on the Remote Data Collector if run from there\n\n"
+        . "This utility is used to increase the size of key Kadupul columns to accomodate\n"
+        . "systems with over a million graphs and that have been in service for years.\n"
+        . "After some long amount of time, Kadupul can run out of auto_increment fields.\n");
+    $this->presentation->forLegacy(LegacyRequest::Version);
+    expect($tester->execute([]))->toBe(0);
+    expect($tester->getDisplay())->toBe($this->versionLine() . "\n");
+});
+
+test('json reports a failed statement with exit one', function (): void {
+    $tester = $this->tester(false);
+    expect($tester->execute(['--json' => true]))->toBe(1);
+    expect(json_decode($tester->getDisplay(), true))->toBe(['status' => 'partial', 'database' => 'local', 'dry_run' => false, 'adjusted' => 1,
+        'tables' => [['name' => 'a', 'result' => 'failed', 'statement' => 'ALTER TABLE `a` x']]]);
+});
+
+test('json reports a successful run', function (): void {
+    $tester = $this->tester();
+    expect($tester->execute(['--json' => true]))->toBe(0);
+    expect(json_decode($tester->getDisplay(), true))->toBe(['status' => 'ok', 'database' => 'local', 'dry_run' => false, 'adjusted' => 1,
+        'tables' => [['name' => 'a', 'result' => 'widened', 'statement' => 'ALTER TABLE `a` x']]]);
+});
+
+test('human dry run lists the statement', function (): void {
+    $tester = $this->tester();
+    expect($tester->execute(['--dry-run' => true]))->toBe(0);
+    expect($tester->getDisplay())->toContain('a: planned (ALTER TABLE `a` x)');
+    expect($tester->getDisplay())->toContain('[OK] Planned id column changes in 1 tables.');
+});
+
+test('human run reports widened and failed tables', function (): void {
+    $tester = $this->tester();
+    expect($tester->execute([]))->toBe(0);
+    expect($tester->getDisplay())->toContain('a: widened');
+    expect($tester->getDisplay())->toContain('[OK] Widened id columns in 1 tables.');
+    $tester = $this->tester(false);
+    expect($tester->execute([]))->toBe(1);
+    expect($tester->getDisplay())->toContain('a: failed');
+    expect($tester->getDisplay())->toContain('[WARNING] Widened id columns in 0 tables; 1 failed.');
+});
+
+test('human run with nothing to widen', function (): void {
+    $widening = $this->createStub(ColumnWidening::class);
+    $widening->method('catalog')->willReturn(new ColumnCatalog(WidenIdColumnsFixture::freshSchema()));
+    $widen = new WidenIdColumns(new MaintenanceTarget(new CliConsoleAccess($this->db, $this->db), $this->createStub(DatabaseMaintenance::class)), $widening, $this->recordingAudit());
+    $tester = new CommandTester(new Command(null, new WidenIdColumnsCommand($widen, new InstallationVersion($this->root, $this->db, new Filesystem(), new MockClock()), $this->presentation, new ResultRenderer())));
+    expect($tester->execute([]))->toBe(0);
+    expect($tester->getDisplay())->toContain('[OK] No id column needed widening.');
+});
+
+test('an operator without the upgrade realm is refused', function (): void {
+    $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 26');
+    // Realm 26 still has a holder, so the Settings/Utilities fallback stays closed.
+    $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (2, 26)');
+    $this->presentation->forLegacy(LegacyRequest::Run);
+    $tester = $this->tester();
+    expect($tester->execute([]))->toBe(1);
+    expect($tester->getDisplay())->toBe("ERROR: Unknown or unauthorized operator\n");
+});
+
+test('an empty operator is a usage error', function (): void {
+    $tester = $this->tester();
+    expect($tester->execute(['--as' => ''], ['capture_stderr_separately' => true]))->toBe(Command::INVALID);
+    expect($tester->getErrorOutput())->toContain('The --as option needs an operator name.');
+});
+
+test('failure text never leaks database details', function (): void {
+    $tester = $this->tester(true, new \RuntimeException('SQLSTATE[HY000] secret-host:3306'));
+    expect($tester->execute(['--json' => true]))->toBe(1);
+    expect(json_decode($tester->getDisplay(), true))->toBe(['status' => 'failed', 'error' => 'Column widening failed']);
+});
+
+test('every original flag is mapped', function (): void {
+    $map = new WidenIdColumnsLegacyArguments();
+    expect($map->translate(['-d']))->toBe([['--debug' => true], null]);
+    expect($map->translate(['--debug', '--local']))->toBe([['--debug' => true, '--local' => true], null]);
+    expect($map->invalid('--x'))->toBe(['ERROR: Invalid Parameter --x', '']);
+    // No original flag took --installer.
+    try {
+        $map->translate(['--installer']);
+        self::fail('--installer was accepted.');
+    } catch (InvalidLegacyArgument) {
+    }
+});
+
+test('help lists no hidden shim options', function (): void {
+    $process = new Process([PHP_BINARY, 'bin/console', 'help', 'kadupul:database:widen-id-columns'], dirname(__DIR__, 2), ['APP_ENV' => 'test', 'APP_DEBUG' => '1']);
+    $process->mustRun();
+    $help = $process->getOutput();
+    foreach (['--local', '--debug', '--as=AS', '--dry-run', '--json'] as $expected) {
+        expect($help)->toContain($expected);
+    }
+    self::assertStringNotContainsString('legacy-', $help);
+});

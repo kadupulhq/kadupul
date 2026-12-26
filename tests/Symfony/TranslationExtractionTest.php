@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 use Kadupul\Kernel;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Translation\MessageCatalogue;
 use Symfony\Component\Yaml\Yaml;
@@ -24,27 +23,27 @@ use Symfony\Component\Yaml\Yaml;
  * templates pass keys through variables, which the extractor cannot see, so an
  * English entry that is not extracted may still be used.
  */
-final class TranslationExtractionTest extends TestCase
+abstract class TranslationExtractionFixture extends TestCase
 {
-    private const ROOT = __DIR__ . '/../..';
+    protected const ROOT = __DIR__ . '/../..';
 
     /**
      * Shared templates that translate with a domain variable. The extractor files
      * their keys under "_undefined"; each caller's domain must hold them.
      */
-    private const SHARED_TEMPLATES = ['_action_confirm.html.twig', '_item_delete.html.twig', '_list.html.twig', 'identity_access/_partly_changed.html.twig'];
+    protected const SHARED_TEMPLATES = ['_action_confirm.html.twig', '_item_delete.html.twig', '_list.html.twig', 'identity_access/_partly_changed.html.twig'];
 
     /** @var array<string, array<string, string>>|null domain => key => key, as the extractor found them */
-    private static ?array $extracted = null;
+    protected static ?array $extracted = null;
 
     /** @var array<string, array<string, string>> */
-    private static array $yaml = [];
+    protected static array $yaml = [];
 
     /** @var array<string, array<string, list<string>>> domain => key => source files */
-    private static array $sources = [];
+    protected static array $sources = [];
 
     /** @return array<string, array<string, string>> */
-    private static function extracted(): array
+    protected static function extracted(): array
     {
         if (self::$extracted !== null) {
             return self::$extracted;
@@ -84,7 +83,7 @@ final class TranslationExtractionTest extends TestCase
      *
      * @return array<string, string>|null null when the domain has no English YAML catalog
      */
-    private static function yaml(string $domain): ?array
+    protected static function yaml(string $domain): ?array
     {
         $file = self::ROOT . '/config/translations/' . $domain . '.en.yaml';
         if (!is_file($file)) {
@@ -118,97 +117,13 @@ final class TranslationExtractionTest extends TestCase
         }
     }
 
-    #[DataProvider('yamlDomains')]
-    public function testEveryExtractedKeyHasAnEnglishEntry(string $domain): void
-    {
-        $missing = array_values(array_diff(array_keys(self::extracted()[$domain] ?? []), array_keys(self::yaml($domain) ?? [])));
-
-        self::assertSame([], $missing, $domain . '.en.yaml lacks keys the code uses; add them to every locale file of the domain');
-    }
-
-    public function testDomainsWithoutAnEnglishCatalogAreAccountedFor(): void
-    {
-        // "console" is served from the shipped gettext catalogs through the module
-        // fallback (ConsoleTranslations), not from YAML, so it is out of scope here.
-        // "messages" (no domain given) and "_undefined" (a domain variable) are resolved below.
-        $handled = ['console', 'messages', '_undefined'];
-        foreach ($handled as $domain) {
-            self::assertNull(self::yaml($domain), $domain . ' now has a YAML catalog; check it like the other domains');
-        }
-        $unknown = array_values(array_diff(array_keys(self::extracted()), $handled, array_map(static fn(array $row): string => $row[0], iterator_to_array(self::yamlDomains(), false))));
-
-        self::assertSame([], $unknown, 'Extracted domains with no English YAML catalog');
-    }
-
-    public function testMessagesDomainKeysResolveToARealDomainThatHoldsThem(): void
-    {
-        // Twig has no source metadata and uses the template default domain, so a key
-        // that reaches "messages" from a template has no domain at all; PHP calls
-        // must pass a domain, directly or through a class constant the extractor does
-        // not evaluate.
-        $problems = [];
-        foreach (self::extracted()['messages'] ?? [] as $key) {
-            $files = array_values(array_unique(self::$sources['messages'][$key] ?? []));
-            if ($files === []) {
-                $problems[] = '"' . $key . '" is translated with no domain (a template without trans_default_domain, or a call with no domain)';
-                continue;
-            }
-            $calls = 0;
-            foreach ($files as $file) {
-                foreach (self::phpCallDomains($file, $key) as $domain) {
-                    ++$calls;
-                    if ($domain === null) {
-                        $problems[] = '"' . $key . '" in ' . self::relative($file) . ' passes no resolvable domain';
-                    } elseif (!isset(self::yaml($domain)[$key])) {
-                        $problems[] = '"' . $key . '" in ' . self::relative($file) . ' resolves to domain "' . $domain . '", whose en.yaml lacks it';
-                    }
-                }
-            }
-            if ($calls === 0) {
-                $problems[] = '"' . $key . '" was extracted from ' . implode(', ', array_map(self::relative(...), $files)) . ' but no trans() call with that key was found there';
-            }
-        }
-
-        self::assertSame([], $problems);
-    }
-
-    public function testUndefinedDomainKeysAreHeldByEveryCallerOfTheSharedTemplates(): void
-    {
-        $keys = [];
-        $problems = [];
-        foreach (self::SHARED_TEMPLATES as $shared) {
-            $source = (string) file_get_contents(self::ROOT . '/templates/' . $shared);
-            self::assertGreaterThan(0, preg_match_all("/'((?:[^'\\\\]|\\\\.)+)'\\|trans\\(\\{[^}]*\\},\\s*domain\\)/", $source, $matches), $shared . ' translates nothing with the domain variable');
-            $callers = 0;
-            foreach (self::callerDomains($shared, $source) as $caller => $uses) {
-                ++$callers;
-                foreach ($uses as [$domain, $used]) {
-                    foreach ($used as $key) {
-                        if (!isset(self::yaml($domain)[$key])) {
-                            $problems[] = $caller . ' shows "' . $key . '" through ' . $shared . ' in domain "' . $domain . '", whose en.yaml lacks it';
-                        }
-                    }
-                }
-            }
-            self::assertGreaterThan(0, $callers, 'No template uses ' . $shared);
-            array_push($keys, ...$matches[1]);
-        }
-        $extracted = array_keys(self::extracted()['_undefined'] ?? []);
-        sort($keys);
-        $keys = array_values(array_unique($keys));
-        sort($extracted);
-
-        self::assertSame($keys, $extracted, 'The shared templates and the "_undefined" extraction disagree; list the new shared template');
-        self::assertSame([], $problems);
-    }
-
     /**
      * Calls to trans() with $key as the message in one PHP file, each reduced to its
      * domain: the literal, a class constant of that file, or null when absent or unknown.
      *
      * @return list<string|null>
      */
-    private static function phpCallDomains(string $file, string $key): array
+    protected static function phpCallDomains(string $file, string $key): array
     {
         $tokens = array_values(array_filter(\PhpToken::tokenize((string) file_get_contents($file)), static fn(\PhpToken $token): bool => !$token->isIgnorable()));
         $domains = [];
@@ -251,7 +166,7 @@ final class TranslationExtractionTest extends TestCase
      * @param list<\PhpToken> $argument
      * @param list<\PhpToken> $tokens
      */
-    private static function domainOf(array $argument, array $tokens): ?string
+    protected static function domainOf(array $argument, array $tokens): ?string
     {
         $texts = array_map(static fn(\PhpToken $token): string => $token->text, $argument);
         if (count($argument) === 1 && $argument[0]->is(T_CONSTANT_ENCAPSED_STRING)) {
@@ -268,7 +183,7 @@ final class TranslationExtractionTest extends TestCase
         return null;
     }
 
-    private static function literal(string $text): string
+    protected static function literal(string $text): string
     {
         $quote = $text[0];
         $body = substr($text, 1, -1);
@@ -282,7 +197,7 @@ final class TranslationExtractionTest extends TestCase
      *
      * @return iterable<string, list<array{string, list<string>}>>
      */
-    private static function callerDomains(string $shared, string $source): iterable
+    protected static function callerDomains(string $shared, string $source): iterable
     {
         $keyed = [];
         if ($shared === '_list.html.twig') {
@@ -335,7 +250,7 @@ final class TranslationExtractionTest extends TestCase
     }
 
     /** @return list<string> top-level arguments of the Twig call whose opening parenthesis precedes $start */
-    private static function twigArguments(string $template, int $start): array
+    protected static function twigArguments(string $template, int $start): array
     {
         $arguments = [''];
         $depth = 0;
@@ -366,10 +281,93 @@ final class TranslationExtractionTest extends TestCase
         self::fail('Unterminated Twig call');
     }
 
-    private static function relative(string $path): string
+    protected static function relative(string $path): string
     {
         $root = realpath(self::ROOT);
 
         return $root !== false && str_starts_with($path, $root . '/') ? substr($path, strlen($root) + 1) : $path;
     }
 }
+
+pest()->extend(TranslationExtractionFixture::class);
+
+dataset('yaml domains', TranslationExtractionFixture::yamlDomains(...));
+
+test('every extracted key has an english entry', function (string $domain): void {
+    $missing = array_values(array_diff(array_keys(self::extracted()[$domain] ?? []), array_keys(self::yaml($domain) ?? [])));
+
+    expect($missing)->toBe([], $domain . '.en.yaml lacks keys the code uses; add them to every locale file of the domain');
+})->with('yaml domains');
+
+test('domains without an english catalog are accounted for', function (): void {
+    // "console" is served from the shipped gettext catalogs through the module
+    // fallback (ConsoleTranslations), not from YAML, so it is out of scope here.
+    // "messages" (no domain given) and "_undefined" (a domain variable) are resolved below.
+    $handled = ['console', 'messages', '_undefined'];
+    foreach ($handled as $domain) {
+        expect(self::yaml($domain))->toBeNull($domain . ' now has a YAML catalog; check it like the other domains');
+    }
+    $unknown = array_values(array_diff(array_keys(self::extracted()), $handled, array_map(static fn(array $row): string => $row[0], iterator_to_array(self::yamlDomains(), false))));
+
+    expect($unknown)->toBe([], 'Extracted domains with no English YAML catalog');
+});
+
+test('messages domain keys resolve to a real domain that holds them', function (): void {
+    // Twig has no source metadata and uses the template default domain, so a key
+    // that reaches "messages" from a template has no domain at all; PHP calls
+    // must pass a domain, directly or through a class constant the extractor does
+    // not evaluate.
+    $problems = [];
+    foreach (self::extracted()['messages'] ?? [] as $key) {
+        $files = array_values(array_unique(self::$sources['messages'][$key] ?? []));
+        if ($files === []) {
+            $problems[] = '"' . $key . '" is translated with no domain (a template without trans_default_domain, or a call with no domain)';
+            continue;
+        }
+        $calls = 0;
+        foreach ($files as $file) {
+            foreach (self::phpCallDomains($file, $key) as $domain) {
+                ++$calls;
+                if ($domain === null) {
+                    $problems[] = '"' . $key . '" in ' . self::relative($file) . ' passes no resolvable domain';
+                } elseif (!isset(self::yaml($domain)[$key])) {
+                    $problems[] = '"' . $key . '" in ' . self::relative($file) . ' resolves to domain "' . $domain . '", whose en.yaml lacks it';
+                }
+            }
+        }
+        if ($calls === 0) {
+            $problems[] = '"' . $key . '" was extracted from ' . implode(', ', array_map(self::relative(...), $files)) . ' but no trans() call with that key was found there';
+        }
+    }
+
+    expect($problems)->toBe([]);
+});
+
+test('undefined domain keys are held by every caller of the shared templates', function (): void {
+    $keys = [];
+    $problems = [];
+    foreach (self::SHARED_TEMPLATES as $shared) {
+        $source = (string) file_get_contents(self::ROOT . '/templates/' . $shared);
+        expect(preg_match_all("/'((?:[^'\\\\]|\\\\.)+)'\\|trans\\(\\{[^}]*\\},\\s*domain\\)/", $source, $matches))->toBeGreaterThan(0, $shared . ' translates nothing with the domain variable');
+        $callers = 0;
+        foreach (self::callerDomains($shared, $source) as $caller => $uses) {
+            ++$callers;
+            foreach ($uses as [$domain, $used]) {
+                foreach ($used as $key) {
+                    if (!isset(self::yaml($domain)[$key])) {
+                        $problems[] = $caller . ' shows "' . $key . '" through ' . $shared . ' in domain "' . $domain . '", whose en.yaml lacks it';
+                    }
+                }
+            }
+        }
+        expect($callers)->toBeGreaterThan(0, 'No template uses ' . $shared);
+        array_push($keys, ...$matches[1]);
+    }
+    $extracted = array_keys(self::extracted()['_undefined'] ?? []);
+    sort($keys);
+    $keys = array_values(array_unique($keys));
+    sort($extracted);
+
+    expect($extracted)->toBe($keys, 'The shared templates and the "_undefined" extraction disagree; list the new shared template');
+    expect($problems)->toBe([]);
+});

@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\TreeAlgebraProcedural;
 
 use Kadupul\Graphing\Application\Command\AddTreeNode;
 use Kadupul\Graphing\Application\Command\GraphCommandAccess;
@@ -19,16 +19,11 @@ use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Contract\CollectorTopology;
 use Kadupul\IdentityAccess\Contract\ConsoleOperator;
 use Kadupul\IdentityAccess\Contract\OperatorDatabase;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use PHPUnit\Framework\TestCase;
 
-#[RunTestsInSeparateProcesses]
-#[PreserveGlobalState(false)]
-final class TreeAlgebraProceduralTest extends TestCase
-{
-    public function testAddTreeNodeRejectsOverflowedParentDigitStringBeforeCatalogLookup(): void
-    {
+use function Kadupul\Tests\isolated;
+
+test('add tree node rejects overflowed parent digit string before catalog lookup', function (): void {
+    isolated(function (): void {
         $operator = $this->createMock(ConsoleOperator::class);
         $operator->method('actor')->willReturn(new Actor(1, 'admin'));
         $operator->method('canManageTrees')->willReturn(true);
@@ -36,20 +31,21 @@ final class TreeAlgebraProceduralTest extends TestCase
 
         $catalog = $this->createMock(TreeCatalog::class);
         $catalog->method('treeExists')->willReturn(true);
-        $catalog->expects(self::never())->method('findItem');
+        $catalog->expects($this->never())->method('findItem');
 
         $writer = $this->createMock(TreeWriter::class);
-        $writer->expects(self::never())->method('createNode');
+        $writer->expects($this->never())->method('createNode');
 
         $command = new AddTreeNode($access, $catalog, $writer);
         $result = $command(false, 'admin', 'header', 'manual', '1', '999999999999999999999999', 'Overflow', '0', '0', '0', '1');
 
-        self::assertSame(TreeNodeCreation::BAD_PARENT, $result->status);
-        self::assertSame(OperatorDatabase::Local, $result->database);
-    }
+        expect($result->status)->toBe(TreeNodeCreation::BAD_PARENT)
+            ->and($result->database)->toBe(OperatorDatabase::Local);
+    });
+});
 
-    public function testProceduralTreeSortingOrphanCompactionCycleGuardsAndAutomationIsolation(): void
-    {
+test('procedural tree sorting orphan compaction cycle guards and automation isolation', function (): void {
+    isolated(function (): void {
         $root = dirname(__DIR__, 2);
         require_once $root . '/include/global_constants.php';
         require_once $root . '/tests/Helpers/PhpSource.php';
@@ -155,37 +151,37 @@ PHP);
         \TreeProceduralHarness\api_tree_sort_recursive(0, 1);
         $positions = $db->query('SELECT id, position FROM graph_tree_items WHERE graph_tree_id = 1 ORDER BY position')->fetchAll(\PDO::FETCH_KEY_PAIR);
         // Alpha (2) -> 1, Zulu (1) -> 2, Orphan site '' (3) -> 3, Berlin site (4) -> 4, Orphan host (5) -> 5, Orphan graph (6) -> 6.
-        self::assertSame([2 => 1, 1 => 2, 3 => 3, 4 => 4, 5 => 5, 6 => 6], array_map('intval', $positions));
+        expect(array_map('intval', $positions))->toBe([2 => 1, 1 => 2, 3 => 3, 4 => 4, 5 => 5, 6 => 6]);
 
         // 2. Cycle guards terminate cleanly across ordering, dropdowns, emptiness checks and report expansion.
         $db->exec("INSERT INTO graph_tree VALUES (2, 'Cyclic', 'on', 2, 2)");
         $db->exec("INSERT INTO graph_tree_items (id, graph_tree_id, parent, position, title, sort_children_type) VALUES
             (20, 2, 21, 1, 'Cycle A', 0),
             (21, 2, 20, 1, 'Cycle B', 0)");
-        self::assertSame(1, \TreeProceduralHarness\api_tree_get_branch_ordering(20));
-        self::assertTrue(\TreeProceduralHarness\is_tree_branch_empty(2, 20));
+        expect(\TreeProceduralHarness\api_tree_get_branch_ordering(20))->toBe(1)
+            ->and(\TreeProceduralHarness\is_tree_branch_empty(2, 20))->toBeTrue();
         $report = ['user_id' => 7];
         $reportItem = ['tree_id' => 2, 'graph_name_regexp' => ''];
-        self::assertSame('', \TreeProceduralHarness\expand_branch($report, $reportItem, 20, 1, true));
+        expect(\TreeProceduralHarness\expand_branch($report, $reportItem, 20, 1, true))->toBe('');
 
         ob_start();
         \TreeProceduralHarness\grow_dropdown_tree(1, 0, 'parent_id', '');
         $dropdown = (string) ob_get_clean();
         // Dropdown includes only titled headers Alpha and Zulu, excluding site/host/graph rows.
-        self::assertStringContainsString('Alpha', $dropdown);
-        self::assertStringContainsString('Zulu', $dropdown);
-        self::assertStringNotContainsString("value='4'", $dropdown);
+        expect($dropdown)->toContain('Alpha')
+            ->toContain('Zulu')
+            ->not->toContain("value='4'");
 
         // 3. process_tree_settings rejects invalid/missing/foreign branch_id and persists valid branch_id.
         foreach ([['hide' => '1'], ['hide' => '1', 'branch_id' => '0'], ['hide' => '1', 'branch_id' => 'bad'], ['hide' => '1', 'branch_id' => '20']] as $badReq) {
             $GLOBALS['proc_tree_req'] = $badReq;
             \TreeProceduralHarness\process_tree_settings();
         }
-        self::assertSame(0, (int) $db->query('SELECT COUNT(*) FROM settings_tree')->fetchColumn());
+        expect((int) $db->query('SELECT COUNT(*) FROM settings_tree')->fetchColumn())->toBe(0);
 
         $GLOBALS['proc_tree_req'] = ['hide' => '1', 'branch_id' => '2'];
         \TreeProceduralHarness\process_tree_settings();
-        self::assertSame('1', (string) $db->query('SELECT status FROM settings_tree WHERE user_id = 7 AND graph_tree_item_id = 2')->fetchColumn());
+        expect((string) $db->query('SELECT status FROM settings_tree WHERE user_id = 7 AND graph_tree_item_id = 2')->fetchColumn())->toBe('1');
 
         // 4. Tree automation rules isolate per-rule failures so subsequent active rules still execute.
         $db->exec("INSERT INTO automation_tree_rules VALUES
@@ -194,10 +190,10 @@ PHP);
             (3, 'Broken Graph Rule', 999, 0, 2, 1, 'on'),
             (4, 'Healthy Graph Rule', 1, 2, 2, 1, 'on')");
 
-        self::assertFalse(\TreeProceduralHarness\automation_execute_device_create_tree(5));
-        self::assertSame(1, (int) $db->query('SELECT COUNT(*) FROM graph_tree_items WHERE graph_tree_id = 1 AND parent = 2 AND host_id = 5')->fetchColumn());
+        expect(\TreeProceduralHarness\automation_execute_device_create_tree(5))->toBeFalse()
+            ->and((int) $db->query('SELECT COUNT(*) FROM graph_tree_items WHERE graph_tree_id = 1 AND parent = 2 AND host_id = 5')->fetchColumn())->toBe(1);
 
-        self::assertFalse(\TreeProceduralHarness\automation_execute_graph_create_tree(9));
-        self::assertSame(1, (int) $db->query('SELECT COUNT(*) FROM graph_tree_items WHERE graph_tree_id = 1 AND parent = 2 AND local_graph_id = 9')->fetchColumn());
-    }
-}
+        expect(\TreeProceduralHarness\automation_execute_graph_create_tree(9))->toBeFalse()
+            ->and((int) $db->query('SELECT COUNT(*) FROM graph_tree_items WHERE graph_tree_id = 1 AND parent = 2 AND local_graph_id = 9')->fetchColumn())->toBe(1);
+    });
+});

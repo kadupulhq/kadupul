@@ -7,42 +7,34 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\ConsoleExtensionRuntime;
 
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\Process\Process;
 
-final class ConsoleExtensionRuntimeTest extends TestCase
-{
-    public static function modes(): iterable
-    {
-        yield 'modern full page' => ['modern', [], 1, ['show_tree', 'show_list', 'show_preview'], true, true];
-        yield 'classic full page' => ['classic', [], 1, ['show_tree', 'show_list', 'show_preview'], true, true];
-        yield 'explicit full page' => ['modern', ['header' => 'true'], 1, ['show_list'], true, true];
-        yield 'body fragment' => ['modern', ['header' => 'false'], 1, ['show_list'], false, false];
-        yield 'header fragment' => ['modern', ['headercontent' => '1'], 1, ['show_list'], false, false];
-        yield 'authentication disabled' => ['modern', [], 0, ['show_list'], true, false];
-        yield 'null page title hook' => ['modern', ['null_title' => '1'], 1, ['show_list'], true, true];
-    }
+dataset('modes', function (): iterable {
+    yield 'modern full page' => ['modern', [], 1, ['show_tree', 'show_list', 'show_preview'], true, true];
+    yield 'classic full page' => ['classic', [], 1, ['show_tree', 'show_list', 'show_preview'], true, true];
+    yield 'explicit full page' => ['modern', ['header' => 'true'], 1, ['show_list'], true, true];
+    yield 'body fragment' => ['modern', ['header' => 'false'], 1, ['show_list'], false, false];
+    yield 'header fragment' => ['modern', ['headercontent' => '1'], 1, ['show_list'], false, false];
+    yield 'authentication disabled' => ['modern', [], 0, ['show_list'], true, false];
+    yield 'null page title hook' => ['modern', ['null_title' => '1'], 1, ['show_list'], true, true];
+});
 
-    /** @param array<string, string> $query @param list<string> $views */
-    #[DataProvider('modes')]
-    public function testPrintedNativeChromeIsCapturedWithoutLeakingIntoWorkerOutput(string $theme, array $query, int $authentication, array $views, bool $graphTabs, bool $login): void
-    {
-        $root = dirname(__DIR__, 2);
-        require_once $root . '/tests/Helpers/PhpSource.php';
-        $html = file_get_contents($root . '/lib/html.php');
-        $functions = file_get_contents($root . '/lib/functions.php');
-        self::assertNotFalse($html);
-        self::assertNotFalse($functions);
-        $native = \test_php_function_source($functions, 'draw_login_status');
-        foreach (['html_graph_tabs_right', 'html_escape_charset', 'html_escape'] as $name) {
-            $native .= "\n" . \test_php_function_source($html, $name);
-        }
-        $program = 'require "include/vendor/autoload.php"; eval(' . var_export($native, true) . ');'
-            . '$fixture = ' . var_export(compact('theme', 'query', 'authentication', 'views'), true) . ';'
-            . <<<'PHP'
+test('printed native chrome is captured without leaking into worker output', function (string $theme, array $query, int $authentication, array $views, bool $graphTabs, bool $login): void {
+    $root = dirname(__DIR__, 2);
+    require_once $root . '/tests/Helpers/PhpSource.php';
+    $html = file_get_contents($root . '/lib/html.php');
+    $functions = file_get_contents($root . '/lib/functions.php');
+    expect($html)->not->toBeFalse()
+        ->and($functions)->not->toBeFalse();
+    $native = \test_php_function_source($functions, 'draw_login_status');
+    foreach (['html_graph_tabs_right', 'html_escape_charset', 'html_escape'] as $name) {
+        $native .= "\n" . \test_php_function_source($html, $name);
+    }
+    $program = 'require "include/vendor/autoload.php"; eval(' . var_export($native, true) . ');'
+        . '$fixture = ' . var_export(compact('theme', 'query', 'authentication', 'views'), true) . ';'
+        . <<<'PHP'
 // Only environmental dependencies are fixtures. The two native renderers,
 // their escaping helpers, the adapter and session-footer include are real.
 $config = ['url_path' => '/kadupul/', 'poller_id' => 1, 'cacti_version' => '1.3.0', 'cacti_server_os' => 'unix'];
@@ -85,37 +77,36 @@ $result = (new \Kadupul\Platform\Infrastructure\Legacy\ConsoleExtensionRuntime()
 $leaked = ob_get_clean();
 echo json_encode(['result' => $result, 'leaked' => $leaked, 'hooks' => $GLOBALS['hooks']], JSON_THROW_ON_ERROR);
 PHP;
-        $process = new Process([PHP_BINARY, '-d', 'error_reporting=-1', '-r', $program], $root);
-        $process->setTimeout(15);
-        $process->run();
-        self::assertSame(0, $process->getExitCode(), $process->getErrorOutput());
-        self::assertSame('', $process->getErrorOutput());
-        $observed = json_decode($process->getOutput(), true, 512, JSON_THROW_ON_ERROR);
-        self::assertSame('', $observed['leaked']);
-        $chrome = $observed['result']['chrome'];
-        self::assertSame(isset($query['null_title']) ? '' : 'Console', $chrome['title']);
-        if ($graphTabs) {
-            $document = new \DOMDocument();
-            @$document->loadHTML($chrome['graph_tabs'], LIBXML_NONET);
-            $xpath = new \DOMXPath($document);
-            foreach (['show_tree' => 'treeview', 'show_list' => 'listview', 'show_preview' => 'preview'] as $permission => $id) {
-                self::assertSame(in_array($permission, $views, true) ? 1 : 0, $xpath->query('//a[@id="' . $id . '"]')->length);
-            }
-        } else {
-            self::assertSame('', $chrome['graph_tabs']);
+    $process = new Process([PHP_BINARY, '-d', 'error_reporting=-1', '-r', $program], $root);
+    $process->setTimeout(15);
+    $process->run();
+    expect($process->getExitCode())->toBe(0, $process->getErrorOutput())
+        ->and($process->getErrorOutput())->toBe('');
+    $observed = json_decode($process->getOutput(), true, 512, JSON_THROW_ON_ERROR);
+    expect($observed['leaked'])->toBe('');
+    $chrome = $observed['result']['chrome'];
+    expect($chrome['title'])->toBe(isset($query['null_title']) ? '' : 'Console');
+    if ($graphTabs) {
+        $document = new \DOMDocument();
+        @$document->loadHTML($chrome['graph_tabs'], LIBXML_NONET);
+        $xpath = new \DOMXPath($document);
+        foreach (['show_tree' => 'treeview', 'show_list' => 'listview', 'show_preview' => 'preview'] as $permission => $id) {
+            expect($xpath->query('//a[@id="' . $id . '"]')->length)->toBe(in_array($permission, $views, true) ? 1 : 0);
         }
-        if ($login) {
-            $document = new \DOMDocument();
-            @$document->loadHTML('<div>' . $chrome['login'], LIBXML_NONET);
-            $xpath = new \DOMXPath($document);
-            self::assertSame('<operator&test>', $xpath->query('//*[@id="user"]')->item(0)?->textContent);
-            self::assertSame(1, $xpath->query('//a[@href="/kadupul/logout.php"]')->length);
-            self::assertSame(0, $xpath->query('//operator')->length);
-        } else {
-            self::assertSame('', $chrome['login']);
-        }
-        foreach (['nav_login_before', 'nav_login_after'] as $hook) {
-            self::assertSame($login ? 1 : 0, count(array_filter($observed['hooks'], static fn(string $called): bool => $called === $hook)));
-        }
+    } else {
+        expect($chrome['graph_tabs'])->toBe('');
     }
-}
+    if ($login) {
+        $document = new \DOMDocument();
+        @$document->loadHTML('<div>' . $chrome['login'], LIBXML_NONET);
+        $xpath = new \DOMXPath($document);
+        expect($xpath->query('//*[@id="user"]')->item(0)?->textContent)->toBe('<operator&test>')
+            ->and($xpath->query('//a[@href="/kadupul/logout.php"]')->length)->toBe(1)
+            ->and($xpath->query('//operator')->length)->toBe(0);
+    } else {
+        expect($chrome['login'])->toBe('');
+    }
+    foreach (['nav_login_before', 'nav_login_after'] as $hook) {
+        expect(count(array_filter($observed['hooks'], static fn(string $called): bool => $called === $hook)))->toBe($login ? 1 : 0);
+    }
+})->with('modes');

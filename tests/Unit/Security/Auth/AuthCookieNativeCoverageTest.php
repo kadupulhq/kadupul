@@ -7,27 +7,11 @@ use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/../../../Helpers/PestCodeCoverageCompatibility.php';
 
-final class AuthCookieNativeCoverageTest extends TestCase
+abstract class AuthCookieNativeCoverageFixture extends TestCase
 {
     use \PestCodeCoverageCompatibility;
 
-    private static bool $coverageEvidenceChecked = false;
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('lockoutChecks')]
-    public function testSharedLockoutGatePreservesPolicyIdentityAndCallerErrors(array $scenario, bool $locked, bool $queried): void
-    {
-        $state = $this->runCookie(['operation' => 'lockout-check'] + $scenario);
-        self::assertSame($locked, $state['result']);
-        self::assertSame($locked || ($scenario['prior_error'] ?? false), $state['error']);
-        self::assertSame($locked ? 'Your account has been locked.  Please contact your Administrator.' : ($scenario['prior_message'] ?? ''), $state['error_message']);
-        self::assertSame($queried ? [[$scenario['username'] ?? 'alice', $scenario['account_realm'] ?? 0]] : [], $state['lockout_queries']);
-        self::assertSame([], $state['events']);
-        self::assertSame([], $state['audit']);
-        self::assertSame([42 => 0, 43 => 0, 44 => 0], $state['failed_attempts']);
-        foreach ($state['rows'] as $row) {
-            self::assertSame($state['old_hash'], $row['token']);
-        }
-    }
+    protected static bool $coverageEvidenceChecked = false;
 
     public static function lockoutChecks(): iterable
     {
@@ -46,22 +30,6 @@ final class AuthCookieNativeCoverageTest extends TestCase
         foreach ([true, '1', '3.9'] as $index => $limit) {
             yield 'enabled threshold ' . $index => [['locked' => 'on', 'config' => ['secpass_lockfailed' => $limit]], true, true];
         }
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('recoveries')]
-    public function testTimedLockoutRecoveryPreservesIdentityAndNewFailures(array $scenario, bool $cleared, bool $queried = true): void
-    {
-        $scenario += ['config' => ['secpass_lockfailed' => 3, 'secpass_unlocktime' => 1]];
-        $state = $this->runCookie(['operation' => 'recover-lockout', 'locked' => 'on'] + $scenario);
-        $account = $state['accounts'][($scenario['principal'] ?? 42) === 43 ? 1 : 0];
-        self::assertNull($state['result']);
-        self::assertSame($cleared ? '' : 'on', $account['locked']);
-        self::assertSame($cleared ? 0 : ($scenario['failures'] ?? 3) + (int) ($scenario['failure_after_read'] ?? false), $account['failed_attempts']);
-        self::assertSame($queried ? [[$scenario['username'] ?? 'alice', $scenario['account_realm'] ?? 0]] : [], $state['recovery_queries']);
-        self::assertSame([], $state['events']);
-        self::assertSame([], $state['audit']);
-        self::assertNull($state['issued']);
-        self::assertSame(0, $state['accounts'][2]['failed_attempts']);
     }
 
     public static function recoveries(): iterable
@@ -83,44 +51,6 @@ final class AuthCookieNativeCoverageTest extends TestCase
         yield 'one day cap' => [['age' => 86410, 'config' => ['secpass_lockfailed' => 3, 'secpass_unlocktime' => 3000]], true];
     }
 
-    public function testLockoutIsRecheckedBeforeRememberMeRotation(): void
-    {
-        $state = $this->runCookie(['lock_during_restore' => true]);
-        self::assertFalse($state['result']);
-        self::assertTrue($state['error']);
-        self::assertSame([['alice', 0]], $state['lockout_queries']);
-        self::assertNull($state['issued']);
-        self::assertSame([], $state['events']);
-        self::assertSame([], $state['audit']);
-        foreach ($state['rows'] as $row) {
-            self::assertSame($state['old_hash'], $row['token']);
-        }
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('acceptedCookies')]
-    public function testAValidCookieRotatesOnlyItsPersistedPrincipalAndAuditsTheActualIdentity(array $scenario, int $principal, int $realm): void
-    {
-        $state = $this->runCookie($scenario);
-        self::assertSame($principal, $state['result']);
-        self::assertSame(array('clear', 'issue'), $state['events']);
-        self::assertCount(isset($scenario['identity']) && is_numeric($scenario['identity']) ? 0 : 2, $state['identity_queries']);
-        if ($state['identity_queries'] !== array()) {
-            foreach ($state['identity_queries'] as $lookup) {
-                self::assertSame(isset($scenario['realm']) ? array('alice', (string) $realm) : array('alice'), $lookup['params']);
-            }
-        }
-        self::assertSame($principal, $state['issued']['id']);
-        self::assertSame($realm, $state['issued']['realm']);
-        self::assertMatchesRegularExpression('/\Av1\.[0-9a-f]{64}\.[0-9a-f]{64}\z/D', $state['issued']['token']);
-        $parts = explode('.', $state['issued']['token']);
-        self::assertSame(hash_hmac('sha256', $parts[1], hash('sha256', '')), $parts[2]);
-        self::assertSame(array(array('user_id' => $principal, 'result' => 2)), $state['audit']);
-        self::assertCount(3, $state['rows']);
-        foreach ($state['rows'] as $row) {
-            self::assertSame($row['user_id'] === $principal ? hash('sha512', $state['issued']['token']) : $state['old_hash'], $row['token']);
-        }
-    }
-
     public static function acceptedCookies(): array
     {
         return array(
@@ -132,29 +62,6 @@ final class AuthCookieNativeCoverageTest extends TestCase
             'current generation token' => array(array('token' => 'v1.' . str_repeat('a', 64) . '.' . hash_hmac('sha256', str_repeat('a', 64), hash('sha256', ''))), 42, 0),
             'token written within the cookie lifetime' => array(array('age_days' => 29), 42, 0),
         );
-    }
-
-    public function testFailedTokenRotationDoesNotAuthenticateOrRecordSuccess(): void
-    {
-        $state = $this->runCookie(['refuse_insert' => true]);
-        self::assertFalse($state['result']);
-        self::assertNull($state['issued']);
-        self::assertSame(['clear'], $state['events']);
-        self::assertSame([], $state['audit']);
-        self::assertSame([43, 44], array_column($state['rows'], 'user_id'));
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('refusedCookies')]
-    public function testARefusedCookieCannotRotateCredentialsOrCreateAnAuthenticationAudit(array $scenario): void
-    {
-        $state = $this->runCookie($scenario);
-        self::assertFalse($state['result']);
-        self::assertNull($state['issued']);
-        self::assertSame(array(), $state['events']);
-        self::assertSame(array(), $state['audit']);
-        foreach ($state['rows'] as $row) {
-            self::assertSame($state['old_hash'], $row['token']);
-        }
     }
 
     public static function refusedCookies(): array
@@ -178,31 +85,9 @@ final class AuthCookieNativeCoverageTest extends TestCase
         );
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('revokedCookies')]
-    public function testClearingAUsernameCookieRevokesOnlyItsRealmAndLeavesOtherTokens(array $scenario, int $principal): void
-    {
-        $state = $this->runCookie(array_merge($scenario, array('operation' => 'clear')));
-        self::assertSame(array_values(array_diff(array(42, 43, 44), array($principal))), array_column($state['rows'], 'user_id'));
-        self::assertSame(array('clear'), $state['events']);
-        self::assertCount(isset($scenario['identity']) ? 0 : 1, $state['identity_queries']);
-        self::assertNull($state['issued']);
-        self::assertSame(array(), $state['audit']);
-    }
-
     public static function revokedCookies(): array
     {
         return array('legacy local' => array(array(), 42), 'explicit local' => array(array('realm' => '0,'), 42), 'explicit domain' => array(array('realm' => '3,'), 43), 'numeric local bypasses name lookup' => array(array('identity' => '42'), 42), 'numeric domain bypasses name lookup' => array(array('identity' => '43', 'realm' => '3,'), 43));
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('missingClearIdentities')]
-    public function testClearingAnUnresolvedUsernameDoesNotRevokeOtherAccounts(array $scenario): void
-    {
-        $state = $this->runCookie(['operation' => 'clear'] + $scenario);
-        self::assertSame([42,43,44], array_column($state['rows'], 'user_id'));
-        self::assertSame([], $state['events']);
-        self::assertNull($state['issued']);
-        self::assertSame([], $state['audit']);
-        self::assertCount(1, $state['identity_queries']);
     }
 
     public static function missingClearIdentities(): array
@@ -210,68 +95,14 @@ final class AuthCookieNativeCoverageTest extends TestCase
         return [[['identity' => 'unknown']], [['realm' => '4,']]];
     }
 
-    public function testBasicAccountLookupUsesItsRecordedRealmWithoutCookieRotation(): void
-    {
-        $state = $this->runCookie(['operation' => 'basic']);
-        self::assertSame(43, $state['result']['id']);
-        self::assertSame(2, $state['result']['realm']);
-        self::assertSame([], $state['events']);
-        self::assertSame([], $state['audit']);
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('localPasswordCases')]
-    public function testLocalPasswordVerificationAndLockoutStayInTheLocalRealm(string $password, bool $accepted, int $failed, bool $legacy = false): void
-    {
-        $state = $this->runCookie(['operation' => 'local-password','password' => $password,'legacy_schema' => $legacy,'config' => ['secpass_lockfailed' => $legacy ? 0 : 3]]);
-        self::assertSame($accepted ? 42 : null, $state['result']['id'] ?? null);
-        self::assertSame(!$accepted, $state['error']);
-        self::assertSame($failed, $state['failed_attempts'][42]);
-        self::assertSame(0, $state['failed_attempts'][43]);
-        self::assertSame([], $state['events']);
-    }
-
     public static function localPasswordCases(): array
     {
         return [['test-password',true,0], ['wrong-test-password',false,1], ['',false,1], ['test-password',true,0,true], ['wrong-test-password',false,0,true], ['',false,0,true]];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('historyCases')]
-    public function testNativePasswordHistoryEnforcesCurrentAndRetainedHashesButExpiresOldHashes(string $password, int $history, bool $allowed): void
-    {
-        $state = $this->runCookie(['operation' => 'password-history','password' => $password,'config' => ['secpass_history' => $history]]);
-        self::assertSame($allowed, $state['result']);
-        self::assertSame([], $state['events']);
-        self::assertSame([], $state['audit']);
-    }
-
     public static function historyCases(): array
     {
         return [['current-test-password',1,false], ['retained-test-password',1,false], ['expired-test-password',1,true], ['new-test-password',2,true], ['retained-test-password',0,true]];
-    }
-
-    public function testDirectoryCnSearchUsesOnlyItsConfiguredDomainRow(): void
-    {
-        $state = $this->runCookie(['operation' => 'domain-cn']);
-        self::assertSame(['error_num' => 0,'cn' => ['cn' => 'Fixture User','mail' => 'fixture@example.invalid']], $state['result']);
-        self::assertSame([], $state['events']);
-        $missing = $this->runCookie(['operation' => 'domain-cn','directory_realm' => 1004]);
-        self::assertSame([['username' => 'alice','host' => 'fixture.example','cn' => ['cn','mail']]], $state['directory_calls']);
-        self::assertFalse($missing['result']);
-        self::assertSame([], $missing['directory_calls']);
-        self::assertSame([], $missing['events']);
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('domainCases')]
-    public function testDirectoryLoginBindsBeforeAcceptingOnlyTheConfiguredRealmAndScopesLockout(array $scenario, ?int $principal, bool $error, array $events, int $failures): void
-    {
-        $state = $this->runCookie(array_merge($scenario, array('operation' => 'domain')));
-        self::assertSame($principal, $state['result']['id'] ?? null);
-        self::assertSame($error, $state['error']);
-        self::assertSame($events, $state['events']);
-        self::assertSame($failures, $state['failed_attempts'][43]);
-        self::assertSame(0, $state['failed_attempts'][42]);
-        self::assertSame(0, $state['failed_attempts'][44]);
-        self::assertNull($state['issued']);
     }
 
     public static function domainCases(): array
@@ -286,7 +117,7 @@ final class AuthCookieNativeCoverageTest extends TestCase
         );
     }
 
-    private function runCookie(array $scenario): array
+    protected function runCookie(array $scenario): array
     {
         $root = dirname(__DIR__, 4);
         $directory = sys_get_temp_dir() . '/native-auth-cookie-' . bin2hex(random_bytes(8));
@@ -335,3 +166,170 @@ final class AuthCookieNativeCoverageTest extends TestCase
         }
     }
 }
+
+pest()->extend(AuthCookieNativeCoverageFixture::class);
+
+dataset('lockout checks', AuthCookieNativeCoverageFixture::lockoutChecks(...));
+
+dataset('recoveries', AuthCookieNativeCoverageFixture::recoveries(...));
+
+dataset('accepted cookies', AuthCookieNativeCoverageFixture::acceptedCookies(...));
+
+dataset('refused cookies', AuthCookieNativeCoverageFixture::refusedCookies(...));
+
+dataset('revoked cookies', AuthCookieNativeCoverageFixture::revokedCookies(...));
+
+dataset('missing clear identities', AuthCookieNativeCoverageFixture::missingClearIdentities(...));
+
+dataset('local password cases', AuthCookieNativeCoverageFixture::localPasswordCases(...));
+
+dataset('history cases', AuthCookieNativeCoverageFixture::historyCases(...));
+
+dataset('domain cases', AuthCookieNativeCoverageFixture::domainCases(...));
+
+test('shared lockout gate preserves policy identity and caller errors', function (array $scenario, bool $locked, bool $queried): void {
+    $state = $this->runCookie(['operation' => 'lockout-check'] + $scenario);
+    expect($state['result'])->toBe($locked);
+    expect($state['error'])->toBe($locked || ($scenario['prior_error'] ?? false));
+    expect($state['error_message'])->toBe($locked ? 'Your account has been locked.  Please contact your Administrator.' : ($scenario['prior_message'] ?? ''));
+    expect($state['lockout_queries'])->toBe($queried ? [[$scenario['username'] ?? 'alice', $scenario['account_realm'] ?? 0]] : []);
+    expect($state['events'])->toBe([]);
+    expect($state['audit'])->toBe([]);
+    expect($state['failed_attempts'])->toBe([42 => 0, 43 => 0, 44 => 0]);
+    foreach ($state['rows'] as $row) {
+        expect($row['token'])->toBe($state['old_hash']);
+    }
+})->with('lockout checks');
+
+test('timed lockout recovery preserves identity and new failures', function (array $scenario, bool $cleared, bool $queried = true): void {
+    $scenario += ['config' => ['secpass_lockfailed' => 3, 'secpass_unlocktime' => 1]];
+    $state = $this->runCookie(['operation' => 'recover-lockout', 'locked' => 'on'] + $scenario);
+    $account = $state['accounts'][($scenario['principal'] ?? 42) === 43 ? 1 : 0];
+    expect($state['result'])->toBeNull();
+    expect($account['locked'])->toBe($cleared ? '' : 'on');
+    expect($account['failed_attempts'])->toBe($cleared ? 0 : ($scenario['failures'] ?? 3) + (int) ($scenario['failure_after_read'] ?? false));
+    expect($state['recovery_queries'])->toBe($queried ? [[$scenario['username'] ?? 'alice', $scenario['account_realm'] ?? 0]] : []);
+    expect($state['events'])->toBe([]);
+    expect($state['audit'])->toBe([]);
+    expect($state['issued'])->toBeNull();
+    expect($state['accounts'][2]['failed_attempts'])->toBe(0);
+})->with('recoveries');
+
+test('lockout is rechecked before remember me rotation', function (): void {
+    $state = $this->runCookie(['lock_during_restore' => true]);
+    expect($state['result'])->toBeFalse();
+    expect($state['error'])->toBeTrue();
+    expect($state['lockout_queries'])->toBe([['alice', 0]]);
+    expect($state['issued'])->toBeNull();
+    expect($state['events'])->toBe([]);
+    expect($state['audit'])->toBe([]);
+    foreach ($state['rows'] as $row) {
+        expect($row['token'])->toBe($state['old_hash']);
+    }
+});
+
+test('a valid cookie rotates only its persisted principal and audits the actual identity', function (array $scenario, int $principal, int $realm): void {
+    $state = $this->runCookie($scenario);
+    expect($state['result'])->toBe($principal);
+    expect($state['events'])->toBe(array('clear', 'issue'));
+    expect($state['identity_queries'])->toHaveCount(isset($scenario['identity']) && is_numeric($scenario['identity']) ? 0 : 2);
+    if ($state['identity_queries'] !== array()) {
+        foreach ($state['identity_queries'] as $lookup) {
+            expect($lookup['params'])->toBe(isset($scenario['realm']) ? array('alice', (string) $realm) : array('alice'));
+        }
+    }
+    expect($state['issued']['id'])->toBe($principal);
+    expect($state['issued']['realm'])->toBe($realm);
+    self::assertMatchesRegularExpression('/\Av1\.[0-9a-f]{64}\.[0-9a-f]{64}\z/D', $state['issued']['token']);
+    $parts = explode('.', $state['issued']['token']);
+    expect($parts[2])->toBe(hash_hmac('sha256', $parts[1], hash('sha256', '')));
+    expect($state['audit'])->toBe(array(array('user_id' => $principal, 'result' => 2)));
+    expect($state['rows'])->toHaveCount(3);
+    foreach ($state['rows'] as $row) {
+        expect($row['token'])->toBe($row['user_id'] === $principal ? hash('sha512', $state['issued']['token']) : $state['old_hash']);
+    }
+})->with('accepted cookies');
+
+test('failed token rotation does not authenticate or record success', function (): void {
+    $state = $this->runCookie(['refuse_insert' => true]);
+    expect($state['result'])->toBeFalse();
+    expect($state['issued'])->toBeNull();
+    expect($state['events'])->toBe(['clear']);
+    expect($state['audit'])->toBe([]);
+    expect(array_column($state['rows'], 'user_id'))->toBe([43, 44]);
+});
+
+test('a refused cookie cannot rotate credentials or create an authentication audit', function (array $scenario): void {
+    $state = $this->runCookie($scenario);
+    expect($state['result'])->toBeFalse();
+    expect($state['issued'])->toBeNull();
+    expect($state['events'])->toBe(array());
+    expect($state['audit'])->toBe(array());
+    foreach ($state['rows'] as $row) {
+        expect($row['token'])->toBe($state['old_hash']);
+    }
+})->with('refused cookies');
+
+test('clearing a username cookie revokes only its realm and leaves other tokens', function (array $scenario, int $principal): void {
+    $state = $this->runCookie(array_merge($scenario, array('operation' => 'clear')));
+    expect(array_column($state['rows'], 'user_id'))->toBe(array_values(array_diff(array(42, 43, 44), array($principal))));
+    expect($state['events'])->toBe(array('clear'));
+    expect($state['identity_queries'])->toHaveCount(isset($scenario['identity']) ? 0 : 1);
+    expect($state['issued'])->toBeNull();
+    expect($state['audit'])->toBe(array());
+})->with('revoked cookies');
+
+test('clearing an unresolved username does not revoke other accounts', function (array $scenario): void {
+    $state = $this->runCookie(['operation' => 'clear'] + $scenario);
+    expect(array_column($state['rows'], 'user_id'))->toBe([42,43,44]);
+    expect($state['events'])->toBe([]);
+    expect($state['issued'])->toBeNull();
+    expect($state['audit'])->toBe([]);
+    expect($state['identity_queries'])->toHaveCount(1);
+})->with('missing clear identities');
+
+test('basic account lookup uses its recorded realm without cookie rotation', function (): void {
+    $state = $this->runCookie(['operation' => 'basic']);
+    expect($state['result']['id'])->toBe(43);
+    expect($state['result']['realm'])->toBe(2);
+    expect($state['events'])->toBe([]);
+    expect($state['audit'])->toBe([]);
+});
+
+test('local password verification and lockout stay in the local realm', function (string $password, bool $accepted, int $failed, bool $legacy = false): void {
+    $state = $this->runCookie(['operation' => 'local-password','password' => $password,'legacy_schema' => $legacy,'config' => ['secpass_lockfailed' => $legacy ? 0 : 3]]);
+    expect($state['result']['id'] ?? null)->toBe($accepted ? 42 : null);
+    expect($state['error'])->toBe(!$accepted);
+    expect($state['failed_attempts'][42])->toBe($failed);
+    expect($state['failed_attempts'][43])->toBe(0);
+    expect($state['events'])->toBe([]);
+})->with('local password cases');
+
+test('native password history enforces current and retained hashes but expires old hashes', function (string $password, int $history, bool $allowed): void {
+    $state = $this->runCookie(['operation' => 'password-history','password' => $password,'config' => ['secpass_history' => $history]]);
+    expect($state['result'])->toBe($allowed);
+    expect($state['events'])->toBe([]);
+    expect($state['audit'])->toBe([]);
+})->with('history cases');
+
+test('directory cn search uses only its configured domain row', function (): void {
+    $state = $this->runCookie(['operation' => 'domain-cn']);
+    expect($state['result'])->toBe(['error_num' => 0,'cn' => ['cn' => 'Fixture User','mail' => 'fixture@example.invalid']]);
+    expect($state['events'])->toBe([]);
+    $missing = $this->runCookie(['operation' => 'domain-cn','directory_realm' => 1004]);
+    expect($state['directory_calls'])->toBe([['username' => 'alice','host' => 'fixture.example','cn' => ['cn','mail']]]);
+    expect($missing['result'])->toBeFalse();
+    expect($missing['directory_calls'])->toBe([]);
+    expect($missing['events'])->toBe([]);
+});
+
+test('directory login binds before accepting only the configured realm and scopes lockout', function (array $scenario, ?int $principal, bool $error, array $events, int $failures): void {
+    $state = $this->runCookie(array_merge($scenario, array('operation' => 'domain')));
+    expect($state['result']['id'] ?? null)->toBe($principal);
+    expect($state['error'])->toBe($error);
+    expect($state['events'])->toBe($events);
+    expect($state['failed_attempts'][43])->toBe($failures);
+    expect($state['failed_attempts'][42])->toBe(0);
+    expect($state['failed_attempts'][44])->toBe(0);
+    expect($state['issued'])->toBeNull();
+})->with('domain cases');

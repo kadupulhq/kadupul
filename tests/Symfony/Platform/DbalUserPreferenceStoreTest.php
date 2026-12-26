@@ -7,42 +7,31 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests\Platform;
+namespace Kadupul\Tests\Platform\DbalUserPreferenceStore;
 
-use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Kadupul\Platform\Infrastructure\Persistence\DbalUserPreferenceStore;
-use PHPUnit\Framework\TestCase;
 
-final class DbalUserPreferenceStoreTest extends TestCase
-{
-    private Connection $database;
-    private DbalUserPreferenceStore $store;
+beforeEach(function (): void {
+    $this->database = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    $this->database->executeStatement('CREATE TABLE settings_user (user_id INTEGER NOT NULL, name TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY (user_id, name))');
+    $this->store = new DbalUserPreferenceStore($this->database);
+});
 
-    protected function setUp(): void
-    {
-        $this->database = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
-        $this->database->executeStatement('CREATE TABLE settings_user (user_id INTEGER NOT NULL, name TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY (user_id, name))');
-        $this->store = new DbalUserPreferenceStore($this->database);
-    }
+test('reads writes updates and removes user preference', function (): void {
+    expect($this->store->get(7, 'selected_theme'))->toBeNull();
 
-    public function testReadsWritesUpdatesAndRemovesUserPreference(): void
-    {
-        $this->assertNull($this->store->get(7, 'selected_theme'));
+    $this->store->set(7, 'selected_theme', 'dark');
+    expect($this->store->get(7, 'selected_theme'))->toBe('dark');
 
-        $this->store->set(7, 'selected_theme', 'dark');
-        $this->assertSame('dark', $this->store->get(7, 'selected_theme'));
+    $this->store->set(7, 'selected_theme', 'modern');
+    expect($this->store->get(7, 'selected_theme'))->toBe('modern');
 
-        $this->store->set(7, 'selected_theme', 'modern');
-        $this->assertSame('modern', $this->store->get(7, 'selected_theme'));
+    $this->store->remove(7, 'selected_theme');
+    expect($this->store->get(7, 'selected_theme'))->toBeNull();
+});
 
-        $this->store->remove(7, 'selected_theme');
-        $this->assertNull($this->store->get(7, 'selected_theme'));
-    }
-
-    public function testRejectsOutOfRangeUserId(): void
-    {
-        $this->expectException(\InvalidArgumentException::class);
-        $this->store->set(-1, 'selected_theme', 'modern');
-    }
-}
+test('rejects out of range user id', function (): void {
+    $this->expectException(\InvalidArgumentException::class);
+    $this->store->set(-1, 'selected_theme', 'modern');
+});

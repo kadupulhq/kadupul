@@ -11,7 +11,6 @@ namespace Kadupul\Tests;
 
 require_once __DIR__ . '/NativeWorkerCandidate.php';
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -21,7 +20,7 @@ use PHPUnit\Framework\TestCase;
  * behind when one of them could not be stored. A plugin of the copy calls the
  * tree library itself, which the editors do only after their own checks.
  */
-final class GraphTreePlacementWorkerNativeTest extends TestCase
+abstract class GraphTreePlacementWorkerNativeFixture extends TestCase
 {
     use NativeWorkerCandidate;
 
@@ -81,155 +80,13 @@ final class GraphTreePlacementWorkerNativeTest extends TestCase
         yield 'aggregate graphs' => ['aggregate', [103, 104], 'invalid', 'Choose one of the offered destination branches.'];
     }
 
-    /** @param list<int> $graphs */
-    #[DataProvider('editors')]
-    public function testGraphsArePlacedOnceInABranchThatTheEditorOffers(string $editor, array $graphs, string $refused, string $refusal): void
-    {
-        [$trees, $branches, $revisions] = $this->offered($editor, $graphs);
-        self::assertSame([3 => 'Main', 4 => 'Mine'], $trees, 'not a tree that another account edits or that is hidden');
-        self::assertSame($editor === 'graph' ? [0 => '[Root]', 10 => 'North', 11 => 'North / Racks'] : [0 => '[Root]', 10 => '- North', 11 => '- - Racks'], $branches);
-
-        self::assertSame([0, 'ok'], array_slice($this->place($editor, $revisions, 3, 11), 0, 2));
-        self::assertSame([(string) $graphs[1] => '1', (string) $graphs[0] => '2'], $this->placed(11), 'sorted by title, as the tree asks');
-        $before = $this->items();
-        self::assertSame([0, 'ok'], array_slice($this->place($editor, $revisions, 3, 11), 0, 2));
-        self::assertSame($before, $this->items(), 'graphs that are there already');
-        self::assertSame([0, 'ok'], array_slice($this->place($editor, $revisions, 4, 0), 0, 2));
-        self::assertSame([(string) $graphs[0] => '2', (string) $graphs[1] => '3'], $this->placed(0), 'at the end of the root, in the order given');
-
-        $before = $this->items();
-        foreach ([
-            'below the root' => [3, -1, 'tree_item_id'], 'a branch of another tree' => [3, 40, 'tree_item_id'], 'a device' => [3, 12, 'tree_item_id'],
-            'a branch without a title' => [3, 13, 'tree_item_id'], 'a tree that another account edits' => [5, 50, 'tree_id'],
-        ] as $case => [$tree, $branch, $field]) {
-            [$status, $answer, $result] = $this->place($editor, $revisions, $tree, $branch);
-            self::assertSame([1, $refused], [$status, $answer], $case);
-            self::assertSame([$field === 'tree_id' ? 'Another user has locked this tree. Unlock it before placing graphs.' : $refusal, $field], [$result['message'], $result['field']], $case);
-        }
-        foreach (['a hidden tree' => 6, 'a missing tree' => 99, 'no tree' => 0] as $case => $tree) {
-            self::assertSame([1, 'denied'], array_slice($this->place($editor, $revisions, $tree, 0), 0, 2), $case);
-        }
-        self::assertSame($before, $this->items());
-
-        // The first graph is stored and the second refused, so neither may stay.
-        $this->db->exec("CREATE TRIGGER refuse_write BEFORE INSERT ON graph_tree_items FOR EACH ROW BEGIN IF NEW.local_graph_id = $graphs[1] THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused'; END IF; END");
-        self::assertSame([1, 'failed'], array_slice($this->place($editor, $revisions, 3, 10), 0, 2));
-        self::assertSame($before, $this->items());
-        // A column that an incomplete upgrade did not add makes the save answer false, without a database error.
-        $this->db->exec('DROP TRIGGER refuse_write; ALTER TABLE graph_tree_items DROP COLUMN host_grouping_type');
-        $before = $this->items();
-        self::assertSame([1, 'failed'], array_slice($this->place($editor, $revisions, 3, 10), 0, 2));
-        self::assertSame($before, $this->items());
-    }
-
-    public function testATreeRuleThatFailsDoesNotStopTheNextOne(): void
-    {
-        // Rules 1 to 3 add a branch below one that is gone, the item there, and the item to a device. Rules 4 and 5 have a header without a title. Rule 6 is complete, for graphs and for devices.
-        $this->db->exec("DELETE FROM automation_tree_rules;
-            DELETE FROM automation_tree_rule_items;
-            DELETE FROM automation_match_rule_items");
-        foreach ([2 => 0, 3 => 10] as $type => $rule) {
-            $this->db->exec("INSERT INTO automation_tree_rules (id, name, tree_id, tree_item_id, leaf_type, host_grouping_type, enabled) VALUES
-                    ($rule + 1, 'Lost branch', 3, 99, $type, 1, 'on'), ($rule + 2, 'Lost place', 3, 98, $type, 1, 'on'), ($rule + 3, 'Device', 3, 12, $type, 1, 'on'),
-                    ($rule + 4, 'Empty', 3, 10, $type, 1, 'on'), ($rule + 5, 'Blank', 3, 10, $type, 1, 'on'), ($rule + 6, 'Whole', 3, 10, $type, 1, 'on'), ($rule + 7, 'Off', 4, 0, $type, 1, '');
-                INSERT INTO automation_tree_rule_items (rule_id, sequence, field, sort_type, search_pattern) VALUES ($rule + 1, 1, '0', 1, 'Never'), ($rule + 4, 1, '0', 1, ''), ($rule + 5, 1, '0', 1, '  '), ($rule + 6, 1, '0', 1, 'Rule $type');
-                INSERT INTO automation_match_rule_items (rule_id, rule_type, sequence, operation, field, operator, pattern)
-                    SELECT id, 3, 1, 0, 'h.description', 1, 'Core' FROM automation_tree_rules WHERE leaf_type = $type");
-        }
-
-        $before = $this->items();
-        self::assertSame([1, 'failed'], array_slice($this->apply('graph', 'apply-automation', $this->offered('graph', [101])[2], []), 0, 2));
-        self::assertSame($before, $this->items(), 'the page places all graphs or none');
-        // The poller goes on with the next rule.
-        self::assertSame([['', 'false'], ['', 'false']], $this->called([['automation_execute_graph_create_tree', 101], ['automation_execute_device_create_tree', 12]]), 'a failed rule is reported');
-
-        $added = array_values(array_filter($this->items(), static fn(array $item): bool => (int) $item['id'] > 50));
-        self::assertSame(
-            [['10', 'Rule 2', '0', '0'], [$added[0]['id'], '', '101', '0'], ['10', 'Rule 3', '0', '0'], [$added[2]['id'], '', '0', '12']],
-            array_map(static fn(array $item): array => [$item['parent'], $item['title'], $item['local_graph_id'], $item['host_id']], $added)
-        );
-    }
-
-    public function testAPluginCannotBreakATree(): void
-    {
-        $before = $this->items();
-        $log = self::$candidate . '/log/cacti.log';
-        file_put_contents($log, '');
-
-        $answers = $this->called([
-            ['api_tree_copy_node', 3, 'thost:12', 'tbranch:12', 0], ['api_tree_copy_node', 3, 'tbranch:11', '#', 0], ['api_tree_copy_node', 3, 'tsite:99', '#', 0],
-            ['api_tree_create_node', 3, 'tbranch:12', 0, 'New'], ['api_tree_move_node', 3, 'tbranch:11', 'tbranch:12', 0], ['api_tree_move_node', 3, 'tbranch:10', 'tbranch:11', 0],
-            ['api_tree_rename_node', 3, 'tbranch:10', " \t"], ['api_tree_rename_node', 3, 'tbranch:12_thost:12', 'Device'],
-            ['api_tree_delete_node', 3, 'tbranch:99'], ['api_tree_delete_node', 3, 'tbranch:40'], ['api_tree_sort_branch', 99, 3],
-            ['api_tree_item_save', 99, 3, 1, 0, 'Missing', 0, 0, 0, 1, 0, false], ['api_tree_item_save', 40, 3, 1, 0, 'Of another tree', 0, 0, 0, 1, 0, false],
-            ['api_tree_item_save', 10, 3, 1, 11, 'Below itself', 0, 0, 0, 1, 0, false],
-        ]);
-
-        self::assertSame($before, $this->items());
-        self::assertSame([
-            ['', 'null'], ['', 'null'], ['', 'null'], ['', 'false'], ['', 'null'], ['', 'null'],
-            ['{"id":"tbranch:10","result":"false"}', 'null'], ['{"id":"tbranch:12_thost:12","result":"true"}', 'null'],
-            ['', 'null'], ['', 'null'], ['', 'null'], ['', 'false'], ['', 'false'], ['', 'false'],
-        ], $answers);
-        preg_match_all('/ERROR: (.+), Function \w+/', (string) file_get_contents($log), $reasons);
-        self::assertSame([
-            "Copy node destination BranchID:'12' is not a header branch", 'Copy node requires a site, host, or graph', "Copy node SiteID:'99' does not exist",
-            "Parent BranchID:'12' is not a header branch in TreeID:'3'", "Destination Parent BranchID:'12' is not a header branch",
-            "Cannot move BranchID:'10' under itself or a descendant", "Empty branch title for NodeID: 'tbranch:10'",
-        ], $reasons[1]);
-    }
-
-    public function testAPluginGetsNoNodeThatWasNotSaved(): void
-    {
-        $this->db->exec('ALTER TABLE graph_tree_items DROP COLUMN host_grouping_type');
-        $before = $this->items();
-
-        self::assertSame([['', 'false'], ['', 'null']], $this->called([['api_tree_create_node', 3, '#', 0, 'New'], ['api_tree_copy_node', 3, 'thost:12', 'tbranch:10', 0]]));
-        self::assertSame($before, $this->items());
-    }
-
-    public function testAPluginCanChangeAnItemAndStartAtABranchThatHoldsItself(): void
-    {
-        $this->db->exec("INSERT INTO graph_tree_items (id, parent, position, graph_tree_id, title, local_graph_id, site_id) VALUES
-            (14, 10, 7, 3, 'Alpha & <b>', 0, 0), (15, 0, 4, 3, 'Site', 0, 1), (23, 21, 8, 3, 'Inside the ring', 0, 0)");
-
-        $form = ['config' => ['no_form_tag' => true], 'fields' => ['tree_item_id' => ['method' => 'drop_tree', 'friendly_name' => 'Branch', 'description' => '', 'tree_id' => 3, 'value' => 11]]];
-        [$saved, $sorted, $options, $page] = $this->called([
-            ['api_tree_item_save', 11, 3, 1, 10, 'Zeta', 0, 0, 0, 1, 3, false], ['api_tree_sort_recursive', 20, 3],
-            ['grow_dropdown_tree', 3, 20], ['draw_edit_form', $form],
-        ]);
-
-        self::assertSame(['', '"11"'], $saved);
-        self::assertSame([['14', '1', 'Alpha & <b>', '0'], ['11', '2', 'Zeta', '3']], $this->db->query('SELECT id, position, title, sort_children_type FROM graph_tree_items WHERE parent = 10 ORDER BY position')->fetchAll(\PDO::FETCH_NUM));
-        self::assertSame(['', 'null'], $sorted);
-        self::assertSame(['20' => '1', '23' => '2'], $this->db->query('SELECT id, position FROM graph_tree_items WHERE parent = 21 ORDER BY position')->fetchAll(\PDO::FETCH_KEY_PAIR));
-        self::assertSame("<option value='21'>- Ring b</option><option value='20'>-- Ring a</option><option value='23'>-- Inside the ring</option>", $options[0]);
-        self::assertSame(1, preg_match('~<select.+</select>~s', $page[0], $select));
-        self::assertSame("<select name='tree_item_id' id='tree_item_id'>\n<option value='0'>[root]</option>\n<option value='10'>- North</option>"
-            . "<option value='14'>-- Alpha &amp; &lt;b&gt;</option><option value='11' selected>-- Zeta</option></select>", $select[0]);
-    }
-
-    public function testAReportOfBranchesThatHoldEachOtherShowsBothAndEnds(): void
-    {
-        $this->db->exec("INSERT INTO graph_tree_items (parent, position, graph_tree_id, title, local_graph_id) VALUES (20, 2, 3, '', 101), (21, 2, 3, '', 102);
-            INSERT INTO reports (id, user_id, name, cformat, format_file, font_size, alignment, graph_linked, intrvl, `count`, `offset`, mailtime, subject, from_name, from_email, email, bcc, attachment_type, graph_height, graph_width, graph_columns, thumbnails, lastsent, enabled)
-                VALUES (1, 9, 'Ring', '', '', 16, 1, '', 1, 1, 0, 0, '', '', '', '', '', 1, 150, 300, 1, '', 0, 'on');
-            INSERT INTO reports_items (report_id, item_type, tree_id, branch_id, tree_cascade, graph_name_regexp, timespan, align, item_text, font_size, sequence) VALUES (1, 3, 3, 20, 'on', '', 7, 1, '', 10, 1)");
-
-        [[, $report]] = $this->called([['reports_generate_html', 1, 1]]);
-
-        preg_match_all('/local_graph_id=(\d+)/', (string) json_decode($report, true), $graphs);
-        // A branch repeats its graphs for each branch below it, as it always did.
-        self::assertSame(['101', '102'], array_values(array_unique($graphs[1])));
-    }
-
     /**
      * Lets the plugin call functions of the application, in this order, after a change of Graph 101.
      *
      * @param list<list<mixed>> $calls each a function and its arguments
      * @return list<array{string, string}> what each one printed and returned
      */
-    private function called(array $calls): array
+    protected function called(array $calls): array
     {
         $this->db->exec("CREATE TABLE probe_calls (id int AUTO_INCREMENT PRIMARY KEY, name varchar(64) NOT NULL, arguments text NOT NULL, output text, result text) CHARSET utf8mb4;
             INSERT INTO plugin_config (directory, name, status, author, webpage, version) VALUES ('treeprobe', 'Tree probe', 1, 'Fixture', '', '1.0');
@@ -249,7 +106,7 @@ final class GraphTreePlacementWorkerNativeTest extends TestCase
      * @param list<int> $graphs
      * @return array{array<int, string>, array<int, string>, array<int, string>} the trees, the branches of tree 3 and the revisions
      */
-    private function offered(string $editor, array $graphs): array
+    protected function offered(string $editor, array $graphs): array
     {
         [$status, $answer] = $this->worker($editor, 'select', ['operation' => 'place-on-tree', 'ids' => $graphs, 'tree_id' => 3]);
         self::assertSame([0, 'ok'], [$status, $answer['status']], json_encode($answer, JSON_THROW_ON_ERROR));
@@ -266,7 +123,7 @@ final class GraphTreePlacementWorkerNativeTest extends TestCase
      * @param array<int, string> $revisions
      * @return array{int, string, array<string, mixed>}
      */
-    private function place(string $editor, array $revisions, int $tree, int $branch): array
+    protected function place(string $editor, array $revisions, int $tree, int $branch): array
     {
         return $this->apply($editor, 'place-on-tree', $revisions, ['tree_id' => $tree, 'tree_item_id' => $branch]);
     }
@@ -276,7 +133,7 @@ final class GraphTreePlacementWorkerNativeTest extends TestCase
      * @param array<string, int> $options
      * @return array{int, string, array<string, mixed>}
      */
-    private function apply(string $editor, string $operation, array $revisions, array $options): array
+    protected function apply(string $editor, string $operation, array $revisions, array $options): array
     {
         [$status, $answer] = $this->worker($editor, 'apply', ['operation' => $operation, 'revisions' => $revisions, 'options' => $options]);
 
@@ -287,7 +144,7 @@ final class GraphTreePlacementWorkerNativeTest extends TestCase
      * @param array<string, mixed> $payload
      * @return array{int, array<string, mixed>}
      */
-    private function worker(string $editor, string $action, array $payload): array
+    protected function worker(string $editor, string $action, array $payload): array
     {
         return $editor === 'graph'
             ? $this->runWorker('bin/legacy-graph-editor.php', 'KADUPUL_GRAPH_EDITOR_RESULT', 9, $action, $payload)
@@ -295,14 +152,150 @@ final class GraphTreePlacementWorkerNativeTest extends TestCase
     }
 
     /** @return array<string, string> the position of each graph of a branch, in their order */
-    private function placed(int $parent): array
+    protected function placed(int $parent): array
     {
         return $this->db->query("SELECT local_graph_id, position FROM graph_tree_items WHERE parent = $parent AND local_graph_id > 0 ORDER BY position, id")->fetchAll(\PDO::FETCH_KEY_PAIR);
     }
 
     /** @return list<array<string, ?string>> */
-    private function items(): array
+    protected function items(): array
     {
         return $this->db->query('SELECT * FROM graph_tree_items ORDER BY id')->fetchAll(\PDO::FETCH_ASSOC);
     }
 }
+
+pest()->extend(GraphTreePlacementWorkerNativeFixture::class);
+
+dataset('editors', GraphTreePlacementWorkerNativeFixture::editors(...));
+
+/** @param list<int> $graphs */
+test('graphs are placed once in a branch that the editor offers', function (string $editor, array $graphs, string $refused, string $refusal): void {
+    [$trees, $branches, $revisions] = $this->offered($editor, $graphs);
+    expect($trees)->toBe([3 => 'Main', 4 => 'Mine'], 'not a tree that another account edits or that is hidden');
+    expect($branches)->toBe($editor === 'graph' ? [0 => '[Root]', 10 => 'North', 11 => 'North / Racks'] : [0 => '[Root]', 10 => '- North', 11 => '- - Racks']);
+
+    expect(array_slice($this->place($editor, $revisions, 3, 11), 0, 2))->toBe([0, 'ok']);
+    expect($this->placed(11))->toBe([(string) $graphs[1] => '1', (string) $graphs[0] => '2'], 'sorted by title, as the tree asks');
+    $before = $this->items();
+    expect(array_slice($this->place($editor, $revisions, 3, 11), 0, 2))->toBe([0, 'ok']);
+    expect($this->items())->toBe($before, 'graphs that are there already');
+    expect(array_slice($this->place($editor, $revisions, 4, 0), 0, 2))->toBe([0, 'ok']);
+    expect($this->placed(0))->toBe([(string) $graphs[0] => '2', (string) $graphs[1] => '3'], 'at the end of the root, in the order given');
+
+    $before = $this->items();
+    foreach ([
+        'below the root' => [3, -1, 'tree_item_id'], 'a branch of another tree' => [3, 40, 'tree_item_id'], 'a device' => [3, 12, 'tree_item_id'],
+        'a branch without a title' => [3, 13, 'tree_item_id'], 'a tree that another account edits' => [5, 50, 'tree_id'],
+    ] as $case => [$tree, $branch, $field]) {
+        [$status, $answer, $result] = $this->place($editor, $revisions, $tree, $branch);
+        expect([$status, $answer])->toBe([1, $refused], $case);
+        expect([$result['message'], $result['field']])->toBe([$field === 'tree_id' ? 'Another user has locked this tree. Unlock it before placing graphs.' : $refusal, $field], $case);
+    }
+    foreach (['a hidden tree' => 6, 'a missing tree' => 99, 'no tree' => 0] as $case => $tree) {
+        expect(array_slice($this->place($editor, $revisions, $tree, 0), 0, 2))->toBe([1, 'denied'], $case);
+    }
+    expect($this->items())->toBe($before);
+
+    // The first graph is stored and the second refused, so neither may stay.
+    $this->db->exec("CREATE TRIGGER refuse_write BEFORE INSERT ON graph_tree_items FOR EACH ROW BEGIN IF NEW.local_graph_id = $graphs[1] THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused'; END IF; END");
+    expect(array_slice($this->place($editor, $revisions, 3, 10), 0, 2))->toBe([1, 'failed']);
+    expect($this->items())->toBe($before);
+    // A column that an incomplete upgrade did not add makes the save answer false, without a database error.
+    $this->db->exec('DROP TRIGGER refuse_write; ALTER TABLE graph_tree_items DROP COLUMN host_grouping_type');
+    $before = $this->items();
+    expect(array_slice($this->place($editor, $revisions, 3, 10), 0, 2))->toBe([1, 'failed']);
+    expect($this->items())->toBe($before);
+})->with('editors');
+
+test('a tree rule that fails does not stop the next one', function (): void {
+    // Rules 1 to 3 add a branch below one that is gone, the item there, and the item to a device. Rules 4 and 5 have a header without a title. Rule 6 is complete, for graphs and for devices.
+    $this->db->exec("DELETE FROM automation_tree_rules;
+        DELETE FROM automation_tree_rule_items;
+        DELETE FROM automation_match_rule_items");
+    foreach ([2 => 0, 3 => 10] as $type => $rule) {
+        $this->db->exec("INSERT INTO automation_tree_rules (id, name, tree_id, tree_item_id, leaf_type, host_grouping_type, enabled) VALUES
+                ($rule + 1, 'Lost branch', 3, 99, $type, 1, 'on'), ($rule + 2, 'Lost place', 3, 98, $type, 1, 'on'), ($rule + 3, 'Device', 3, 12, $type, 1, 'on'),
+                ($rule + 4, 'Empty', 3, 10, $type, 1, 'on'), ($rule + 5, 'Blank', 3, 10, $type, 1, 'on'), ($rule + 6, 'Whole', 3, 10, $type, 1, 'on'), ($rule + 7, 'Off', 4, 0, $type, 1, '');
+            INSERT INTO automation_tree_rule_items (rule_id, sequence, field, sort_type, search_pattern) VALUES ($rule + 1, 1, '0', 1, 'Never'), ($rule + 4, 1, '0', 1, ''), ($rule + 5, 1, '0', 1, '  '), ($rule + 6, 1, '0', 1, 'Rule $type');
+            INSERT INTO automation_match_rule_items (rule_id, rule_type, sequence, operation, field, operator, pattern)
+                SELECT id, 3, 1, 0, 'h.description', 1, 'Core' FROM automation_tree_rules WHERE leaf_type = $type");
+    }
+
+    $before = $this->items();
+    expect(array_slice($this->apply('graph', 'apply-automation', $this->offered('graph', [101])[2], []), 0, 2))->toBe([1, 'failed']);
+    expect($this->items())->toBe($before, 'the page places all graphs or none');
+    // The poller goes on with the next rule.
+    expect($this->called([['automation_execute_graph_create_tree', 101], ['automation_execute_device_create_tree', 12]]))->toBe([['', 'false'], ['', 'false']], 'a failed rule is reported');
+
+    $added = array_values(array_filter($this->items(), static fn(array $item): bool => (int) $item['id'] > 50));
+    expect(array_map(static fn(array $item): array => [$item['parent'], $item['title'], $item['local_graph_id'], $item['host_id']], $added))->toBe([['10', 'Rule 2', '0', '0'], [$added[0]['id'], '', '101', '0'], ['10', 'Rule 3', '0', '0'], [$added[2]['id'], '', '0', '12']]);
+});
+
+test('a plugin cannot break a tree', function (): void {
+    $before = $this->items();
+    $log = self::$candidate . '/log/cacti.log';
+    file_put_contents($log, '');
+
+    $answers = $this->called([
+        ['api_tree_copy_node', 3, 'thost:12', 'tbranch:12', 0], ['api_tree_copy_node', 3, 'tbranch:11', '#', 0], ['api_tree_copy_node', 3, 'tsite:99', '#', 0],
+        ['api_tree_create_node', 3, 'tbranch:12', 0, 'New'], ['api_tree_move_node', 3, 'tbranch:11', 'tbranch:12', 0], ['api_tree_move_node', 3, 'tbranch:10', 'tbranch:11', 0],
+        ['api_tree_rename_node', 3, 'tbranch:10', " \t"], ['api_tree_rename_node', 3, 'tbranch:12_thost:12', 'Device'],
+        ['api_tree_delete_node', 3, 'tbranch:99'], ['api_tree_delete_node', 3, 'tbranch:40'], ['api_tree_sort_branch', 99, 3],
+        ['api_tree_item_save', 99, 3, 1, 0, 'Missing', 0, 0, 0, 1, 0, false], ['api_tree_item_save', 40, 3, 1, 0, 'Of another tree', 0, 0, 0, 1, 0, false],
+        ['api_tree_item_save', 10, 3, 1, 11, 'Below itself', 0, 0, 0, 1, 0, false],
+    ]);
+
+    expect($this->items())->toBe($before);
+    expect($answers)->toBe([
+        ['', 'null'], ['', 'null'], ['', 'null'], ['', 'false'], ['', 'null'], ['', 'null'],
+        ['{"id":"tbranch:10","result":"false"}', 'null'], ['{"id":"tbranch:12_thost:12","result":"true"}', 'null'],
+        ['', 'null'], ['', 'null'], ['', 'null'], ['', 'false'], ['', 'false'], ['', 'false'],
+    ]);
+    preg_match_all('/ERROR: (.+), Function \w+/', (string) file_get_contents($log), $reasons);
+    expect($reasons[1])->toBe([
+        "Copy node destination BranchID:'12' is not a header branch", 'Copy node requires a site, host, or graph', "Copy node SiteID:'99' does not exist",
+        "Parent BranchID:'12' is not a header branch in TreeID:'3'", "Destination Parent BranchID:'12' is not a header branch",
+        "Cannot move BranchID:'10' under itself or a descendant", "Empty branch title for NodeID: 'tbranch:10'",
+    ]);
+});
+
+test('a plugin gets no node that was not saved', function (): void {
+    $this->db->exec('ALTER TABLE graph_tree_items DROP COLUMN host_grouping_type');
+    $before = $this->items();
+
+    expect($this->called([['api_tree_create_node', 3, '#', 0, 'New'], ['api_tree_copy_node', 3, 'thost:12', 'tbranch:10', 0]]))->toBe([['', 'false'], ['', 'null']]);
+    expect($this->items())->toBe($before);
+});
+
+test('a plugin can change an item and start at a branch that holds itself', function (): void {
+    $this->db->exec("INSERT INTO graph_tree_items (id, parent, position, graph_tree_id, title, local_graph_id, site_id) VALUES
+        (14, 10, 7, 3, 'Alpha & <b>', 0, 0), (15, 0, 4, 3, 'Site', 0, 1), (23, 21, 8, 3, 'Inside the ring', 0, 0)");
+
+    $form = ['config' => ['no_form_tag' => true], 'fields' => ['tree_item_id' => ['method' => 'drop_tree', 'friendly_name' => 'Branch', 'description' => '', 'tree_id' => 3, 'value' => 11]]];
+    [$saved, $sorted, $options, $page] = $this->called([
+        ['api_tree_item_save', 11, 3, 1, 10, 'Zeta', 0, 0, 0, 1, 3, false], ['api_tree_sort_recursive', 20, 3],
+        ['grow_dropdown_tree', 3, 20], ['draw_edit_form', $form],
+    ]);
+
+    expect($saved)->toBe(['', '"11"']);
+    expect($this->db->query('SELECT id, position, title, sort_children_type FROM graph_tree_items WHERE parent = 10 ORDER BY position')->fetchAll(\PDO::FETCH_NUM))->toBe([['14', '1', 'Alpha & <b>', '0'], ['11', '2', 'Zeta', '3']]);
+    expect($sorted)->toBe(['', 'null']);
+    expect($this->db->query('SELECT id, position FROM graph_tree_items WHERE parent = 21 ORDER BY position')->fetchAll(\PDO::FETCH_KEY_PAIR))->toBe(['20' => '1', '23' => '2']);
+    expect($options[0])->toBe("<option value='21'>- Ring b</option><option value='20'>-- Ring a</option><option value='23'>-- Inside the ring</option>");
+    expect(preg_match('~<select.+</select>~s', $page[0], $select))->toBe(1);
+    expect($select[0])->toBe("<select name='tree_item_id' id='tree_item_id'>\n<option value='0'>[root]</option>\n<option value='10'>- North</option>"
+        . "<option value='14'>-- Alpha &amp; &lt;b&gt;</option><option value='11' selected>-- Zeta</option></select>");
+});
+
+test('a report of branches that hold each other shows both and ends', function (): void {
+    $this->db->exec("INSERT INTO graph_tree_items (parent, position, graph_tree_id, title, local_graph_id) VALUES (20, 2, 3, '', 101), (21, 2, 3, '', 102);
+        INSERT INTO reports (id, user_id, name, cformat, format_file, font_size, alignment, graph_linked, intrvl, `count`, `offset`, mailtime, subject, from_name, from_email, email, bcc, attachment_type, graph_height, graph_width, graph_columns, thumbnails, lastsent, enabled)
+            VALUES (1, 9, 'Ring', '', '', 16, 1, '', 1, 1, 0, 0, '', '', '', '', '', 1, 150, 300, 1, '', 0, 'on');
+        INSERT INTO reports_items (report_id, item_type, tree_id, branch_id, tree_cascade, graph_name_regexp, timespan, align, item_text, font_size, sequence) VALUES (1, 3, 3, 20, 'on', '', 7, 1, '', 10, 1)");
+
+    [[, $report]] = $this->called([['reports_generate_html', 1, 1]]);
+
+    preg_match_all('/local_graph_id=(\d+)/', (string) json_decode($report, true), $graphs);
+    // A branch repeats its graphs for each branch below it, as it always did.
+    expect(array_values(array_unique($graphs[1])))->toBe(['101', '102']);
+});

@@ -5,4 +5,8 @@
 
 require_once __DIR__ . '/../Helpers/BoostRecoveryContract.php';
 
-final class BoostRecoveryDeliveryTest extends BoostRecoveryContract {}
+abstract class BoostRecoveryDeliveryFixture extends BoostRecoveryContract {}
+
+pest()->extend(BoostRecoveryDeliveryFixture::class);
+
+registerBoostRecoveryContract();

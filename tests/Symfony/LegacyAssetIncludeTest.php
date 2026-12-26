@@ -7,8 +7,6 @@
 
 namespace Kadupul\Tests;
 
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -16,15 +14,19 @@ use PHPUnit\Framework\TestCase;
  * and without a compiled manifest. Each test runs alone because the manifest
  * reader is cached in a function-level static for the rest of the request.
  */
-final class LegacyAssetIncludeTest extends TestCase
+abstract class LegacyAssetIncludeFixture extends TestCase
 {
-    private const string JS = "window.fixture = 'script';\n";
-    private const string CSS = "body { color: red; }\n";
+    protected const string JS = "window.fixture = 'script';\n";
 
-    private string $base;
+    protected const string CSS = "body { color: red; }\n";
+
+    protected string $base;
 
     protected function setUp(): void
     {
+        if (!\Kadupul\Tests\inIsolatedProcess()) {
+            return;
+        }
         $this->base = sys_get_temp_dir() . '/kadupul-includes-' . bin2hex(random_bytes(6));
         foreach (['include/js', 'include/themes/modern', 'public/assets'] as $directory) {
             mkdir($this->base . '/' . $directory, 0o777, true);
@@ -58,6 +60,9 @@ final class LegacyAssetIncludeTest extends TestCase
 
     protected function tearDown(): void
     {
+        if (!\Kadupul\Tests\inIsolatedProcess()) {
+            return;
+        }
         chdir(dirname(__DIR__, 2));
         $files = new \RecursiveIteratorIterator(
             new \RecursiveDirectoryIterator($this->base, \FilesystemIterator::SKIP_DOTS),
@@ -69,76 +74,55 @@ final class LegacyAssetIncludeTest extends TestCase
         rmdir($this->base);
     }
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testCompiledIncludesUseTheDigestedPathWithoutAQuery(): void
+    /** @param array<string, string> $entries */
+    protected function writeManifest(array $entries): void
     {
+        file_put_contents($this->base . '/public/assets/manifest.json', json_encode($entries, JSON_THROW_ON_ERROR));
+    }
+}
+
+pest()->extend(LegacyAssetIncludeFixture::class);
+
+test('compiled includes use the digested path without a query', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $this->writeManifest([
             'include/js/fixture.js' => '/assets/include/js/fixture-Ab3dE9x.js',
             'include/themes/modern/main.css' => '/assets/include/themes/modern/main-Qz_9-1a.css',
         ]);
 
-        self::assertSame(
-            "<link href='/kadupul/public/assets/include/themes/modern/main-Qz_9-1a.css' type='text/css' rel='stylesheet'>" . PHP_EOL,
-            get_md5_include_css('include/themes/modern/main.css'),
-        );
-        self::assertSame(
-            "<script type='text/javascript' nonce=\"fixture\" src='/kadupul/public/assets/include/js/fixture-Ab3dE9x.js'></script>" . PHP_EOL,
-            get_md5_include_js('include/js/fixture.js'),
-        );
-        self::assertSame(
-            "<script type='text/javascript' nonce=\"fixture\" src='/kadupul/public/assets/include/js/fixture-Ab3dE9x.js' async></script>" . PHP_EOL,
-            get_md5_include_js('include/js/fixture.js', true),
-        );
-    }
+        expect(get_md5_include_css('include/themes/modern/main.css'))->toBe("<link href='/kadupul/public/assets/include/themes/modern/main-Qz_9-1a.css' type='text/css' rel='stylesheet'>" . PHP_EOL);
+        expect(get_md5_include_js('include/js/fixture.js'))->toBe("<script type='text/javascript' nonce=\"fixture\" src='/kadupul/public/assets/include/js/fixture-Ab3dE9x.js'></script>" . PHP_EOL);
+        expect(get_md5_include_js('include/js/fixture.js', true))->toBe("<script type='text/javascript' nonce=\"fixture\" src='/kadupul/public/assets/include/js/fixture-Ab3dE9x.js' async></script>" . PHP_EOL);
+    });
+});
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testWithoutAManifestIncludesKeepTheMd5Query(): void
-    {
-        self::assertSame(
-            "<link href='/kadupul/include/themes/modern/main.css?" . md5(self::CSS) . "' type='text/css' rel='stylesheet'>" . PHP_EOL,
-            get_md5_include_css('include/themes/modern/main.css'),
-        );
-        self::assertSame(
-            "<script type='text/javascript' nonce=\"fixture\" src='/kadupul/include/js/fixture.js?" . md5(self::JS) . "' async></script>" . PHP_EOL,
-            get_md5_include_js('include/js/fixture.js', true),
-        );
-    }
+test('without a manifest includes keep the md5 query', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        expect(get_md5_include_css('include/themes/modern/main.css'))->toBe("<link href='/kadupul/include/themes/modern/main.css?" . md5(self::CSS) . "' type='text/css' rel='stylesheet'>" . PHP_EOL);
+        expect(get_md5_include_js('include/js/fixture.js', true))->toBe("<script type='text/javascript' nonce=\"fixture\" src='/kadupul/include/js/fixture.js?" . md5(self::JS) . "' async></script>" . PHP_EOL);
+    });
+});
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testUnmappedIncludeKeepsTheMd5QueryBesideCompiledOnes(): void
-    {
+test('unmapped include keeps the md5 query beside compiled ones', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $this->writeManifest(['include/themes/modern/main.css' => '/assets/include/themes/modern/main-Qz_9-1a.css']);
 
-        self::assertSame(
-            "<link href='/kadupul/include/themes/custom.css?" . md5(self::CSS) . "' type='text/css' rel='stylesheet'>" . PHP_EOL,
-            get_md5_include_css('include/themes/custom.css'),
-        );
-        self::assertSame(
-            "<script type='text/javascript' nonce=\"fixture\" src='/kadupul/include/js/fixture.js?" . md5(self::JS) . "'></script>" . PHP_EOL,
-            get_md5_include_js('include/js/fixture.js'),
-        );
-        self::assertStringContainsString('public/assets/include/themes/modern/main-Qz_9-1a.css', get_md5_include_css('include/themes/modern/main.css'));
-    }
+        expect(get_md5_include_css('include/themes/custom.css'))->toBe("<link href='/kadupul/include/themes/custom.css?" . md5(self::CSS) . "' type='text/css' rel='stylesheet'>" . PHP_EOL);
+        expect(get_md5_include_js('include/js/fixture.js'))->toBe("<script type='text/javascript' nonce=\"fixture\" src='/kadupul/include/js/fixture.js?" . md5(self::JS) . "'></script>" . PHP_EOL);
+        expect(get_md5_include_css('include/themes/modern/main.css'))->toContain('public/assets/include/themes/modern/main-Qz_9-1a.css');
+    });
+});
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testMalformedManifestFallsBackToTheMd5Query(): void
-    {
+test('malformed manifest falls back to the md5 query', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         file_put_contents($this->base . '/public/assets/manifest.json', '{"include/js/fixture.js": ');
 
-        self::assertSame(
-            "<script type='text/javascript' nonce=\"fixture\" src='/kadupul/include/js/fixture.js?" . md5(self::JS) . "'></script>" . PHP_EOL,
-            get_md5_include_js('include/js/fixture.js'),
-        );
-    }
+        expect(get_md5_include_js('include/js/fixture.js'))->toBe("<script type='text/javascript' nonce=\"fixture\" src='/kadupul/include/js/fixture.js?" . md5(self::JS) . "'></script>" . PHP_EOL);
+    });
+});
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testMissingIncludeEmitsNothingEvenWhenTheManifestMapsIt(): void
-    {
+test('missing include emits nothing even when the manifest maps it', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         // Keep the real notification debounce within its configured interval.
         $GLOBALS['config']['config_options_array'] = [
             'debounce_missing:include/js/removed.js' => time(),
@@ -146,13 +130,7 @@ final class LegacyAssetIncludeTest extends TestCase
         ];
         $this->writeManifest(['include/js/removed.js' => '/assets/include/js/removed-Ab3dE9x.js']);
 
-        self::assertSame('', get_md5_include_js('include/js/removed.js'));
-        self::assertSame('', get_md5_include_css('include/themes/modern/removed.css'));
-    }
-
-    /** @param array<string, string> $entries */
-    private function writeManifest(array $entries): void
-    {
-        file_put_contents($this->base . '/public/assets/manifest.json', json_encode($entries, JSON_THROW_ON_ERROR));
-    }
-}
+        expect(get_md5_include_js('include/js/removed.js'))->toBe('');
+        expect(get_md5_include_css('include/themes/modern/removed.css'))->toBe('');
+    });
+});

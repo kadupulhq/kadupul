@@ -15,14 +15,11 @@ use Kadupul\IdentityAccess\Infrastructure\Legacy\NativeAuthenticationSession;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Tests\Fixtures\RealMariaDb;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
-final class AboutAuthenticationStorageTest extends TestCase
+abstract class AboutAuthenticationStorageFixture extends TestCase
 {
     use RealMariaDb;
 
@@ -36,12 +33,14 @@ final class AboutAuthenticationStorageTest extends TestCase
         yield 'remembered cache temporary InnoDB' => ['user_auth_cache', true];
         yield 'MyISAM comment cannot claim InnoDB' => ['user_log', false, true];
     }
+}
 
-    #[DataProvider('participants')]
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testActualRestorationRequiresPersistentParticipants(?string $shadow, bool $remembered, bool $spoofedEngine = false): void
-    {
+pest()->extend(AboutAuthenticationStorageFixture::class);
+
+dataset('participants', AboutAuthenticationStorageFixture::participants(...));
+
+test('actual restoration requires persistent participants', function (?string $shadow, bool $remembered, bool $spoofedEngine = false): void {
+    \Kadupul\Tests\isolated(function () use ($shadow, $remembered, $spoofedEngine): void {
         $connection = $this->realMariaDb();
         $db = $connection->getNativeConnection();
         $schema = 'about_restore_' . bin2hex(random_bytes(6));
@@ -55,10 +54,10 @@ final class AboutAuthenticationStorageTest extends TestCase
             $schemaMode = implode(',', array_diff(explode(',', $mode), ['NO_ZERO_DATE', 'NO_ZERO_IN_DATE']));
             $db->exec('SET SESSION sql_mode = ' . $db->quote($schemaMode));
             $sql = file_get_contents(dirname(__DIR__, 2) . '/cacti.sql');
-            self::assertIsString($sql);
+            expect($sql)->toBeString();
             $tables = ['settings', 'user_auth', 'settings_user', 'user_log', 'sessions', 'user_auth_cache'];
             foreach ($tables as $table) {
-                self::assertSame(1, preg_match('/^CREATE TABLE `?' . preg_quote($table, '/') . '`? \(.*?^\) ENGINE=InnoDB[^;]*;/ms', $sql, $match));
+                expect(preg_match('/^CREATE TABLE `?' . preg_quote($table, '/') . '`? \(.*?^\) ENGINE=InnoDB[^;]*;/ms', $sql, $match))->toBe(1);
                 $db->exec($match[0]);
             }
             $db->exec('SET SESSION sql_mode = ' . $db->quote($mode));
@@ -111,18 +110,18 @@ final class AboutAuthenticationStorageTest extends TestCase
             } catch (\RuntimeException $caught) {
                 $error = $caught;
             }
-            self::assertFalse($db->inTransaction());
+            expect($db->inTransaction())->toBeFalse();
             if ($shadow === null) {
-                self::assertNull($error);
-                self::assertSame(42, $actor?->id);
-                self::assertSame(1, (int) $observed->query('SELECT COUNT(*) FROM sessions')->fetchColumn());
-                self::assertStringContainsString('sess_user_credential|s:64:"' . \auth_session_credential_key('') . '";', $observed->query('SELECT data FROM sessions')->fetchColumn());
-                self::assertSame(1, (int) $observed->query('SELECT COUNT(*) FROM user_log')->fetchColumn());
+                expect($error)->toBeNull();
+                expect($actor?->id)->toBe(42);
+                expect((int) $observed->query('SELECT COUNT(*) FROM sessions')->fetchColumn())->toBe(1);
+                expect($observed->query('SELECT data FROM sessions')->fetchColumn())->toContain('sess_user_credential|s:64:"' . \auth_session_credential_key('') . '";');
+                expect((int) $observed->query('SELECT COUNT(*) FROM user_log')->fetchColumn())->toBe(1);
             } else {
-                self::assertInstanceOf(\RuntimeException::class, $error);
-                self::assertSame('Browser authentication requires transactional tables.', $error->getMessage());
-                self::assertNull($actor);
-                self::assertSame($before, $snapshot());
+                expect($error)->toBeInstanceOf(\RuntimeException::class);
+                expect($error->getMessage())->toBe('Browser authentication requires transactional tables.');
+                expect($actor)->toBeNull();
+                expect($snapshot())->toBe($before);
             }
         } finally {
             if ($db->inTransaction()) {
@@ -132,5 +131,5 @@ final class AboutAuthenticationStorageTest extends TestCase
             $db->exec('DROP DATABASE `' . $schema . '`');
             $connection->close();
         }
-    }
-}
+    });
+})->with('participants');

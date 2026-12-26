@@ -20,12 +20,12 @@ use Symfony\Component\Process\Process;
  */
 trait NativeLegacyInstallation
 {
-    private ?\PDO $database = null;
-    private string $schema = '';
-    private string $directory = '';
+    protected ?\PDO $database = null;
+    protected string $schema = '';
+    protected string $directory = '';
 
     /** Skips the test unless KADUPUL_TEST_MYSQL_DSN names a server. */
-    private function installLegacy(string $prefix, array $workers): void
+    protected function installLegacy(string $prefix, array $workers): void
     {
         $dsn = getenv('KADUPUL_TEST_MYSQL_DSN');
         if (!is_string($dsn) || $dsn === '') {
@@ -87,13 +87,13 @@ trait NativeLegacyInstallation
     }
 
     /** The DSN of the disposable schema, for a connection of the test's own. */
-    private function installationDsn(): string
+    protected function installationDsn(): string
     {
         return preg_replace('/;dbname=[^;]*/', '', (string) getenv('KADUPUL_TEST_MYSQL_DSN')) . ';dbname=' . $this->schema;
     }
 
     /** Runs PHP that the test itself wrote into the copy, which is nothing to measure. */
-    private function runProbe(string $script, string $stdin = ''): Process
+    protected function runProbe(string $script, string $stdin = ''): Process
     {
         $process = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', $this->directory . '/bin/' . $script], $this->directory, null, $stdin, 120);
         $process->run();
@@ -101,17 +101,17 @@ trait NativeLegacyInstallation
         return $process;
     }
 
-    private function runLegacyScript(string $script, string $stdin): Process
+    protected function runLegacyScript(string $script, string $stdin): Process
     {
         return (new ApplicationWorker($this->directory, 'bin/' . $script))->run($stdin);
     }
 
-    private function requestWorkerOverHttp(string $script): string
+    protected function requestWorkerOverHttp(string $script): string
     {
         return (new ApplicationWorker($this->directory, 'bin/' . $script))->request();
     }
 
-    private function uninstallLegacy(array $extraDirectories = []): void
+    protected function uninstallLegacy(array $extraDirectories = []): void
     {
         if ($this->database !== null && $this->schema !== '') {
             $this->database->exec('DROP DATABASE `' . $this->schema . '`');

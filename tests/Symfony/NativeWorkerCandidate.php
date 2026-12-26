@@ -21,16 +21,16 @@ use Symfony\Component\Process\Process;
  */
 trait NativeWorkerCandidate
 {
-    private static ?\PDO $administrator = null;
-    private static string $candidate = '';
-    private static string $directory = '';
-    private static string $dsn = '';
+    protected static ?\PDO $administrator = null;
+    protected static string $candidate = '';
+    protected static string $directory = '';
+    protected static string $dsn = '';
     /** @var list<string> libraries the candidate holds only in part */
-    private static array $reducedLibraries = [];
-    private ?\PDO $db = null;
-    private string $schema = '';
+    protected static array $reducedLibraries = [];
+    protected ?\PDO $db = null;
+    protected string $schema = '';
 
-    private static function prepareCandidate(string $name, string $worker): void
+    protected static function prepareCandidate(string $name, string $worker): void
     {
         $dsn = getenv('KADUPUL_TEST_MYSQL_DSN');
         if (!is_string($dsn) || !str_starts_with($dsn, 'mysql:')) {
@@ -65,7 +65,7 @@ trait NativeWorkerCandidate
         self::$administrator = null;
     }
 
-    private function createSchema(string $prefix): void
+    protected function createSchema(string $prefix): void
     {
         if (self::$administrator === null) {
             self::markTestSkipped('Native MySQL/MariaDB DSN is required.');
@@ -99,7 +99,7 @@ trait NativeWorkerCandidate
      *
      * @return list<string>
      */
-    private static function statements(string $script): array
+    protected static function statements(string $script): array
     {
         $statements = [];
         $delimiter = ';';
@@ -129,7 +129,7 @@ trait NativeWorkerCandidate
      * @param array<string, mixed> $payload
      * @return array{int, array<string, mixed>}
      */
-    private function runWorker(string $worker, string $marker, int $actor, string $action, array $payload, int $id = 0, string $poller = '1'): array
+    protected function runWorker(string $worker, string $marker, int $actor, string $action, array $payload, int $id = 0, string $poller = '1'): array
     {
         $nonce = bin2hex(random_bytes(16));
         $process = (new ApplicationWorker(self::$candidate, $worker, self::$reducedLibraries))->run(

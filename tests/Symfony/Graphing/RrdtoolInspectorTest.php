@@ -7,71 +7,58 @@
 
 declare(strict_types=1);
 
-namespace Kadupul\Tests\Graphing;
+namespace Kadupul\Tests\Graphing\RrdtoolInspector;
 
 use Kadupul\Graphing\Application\Port\RrdTarget;
 use Kadupul\Graphing\Application\Port\StorageRejected;
 use Kadupul\Graphing\Infrastructure\Rrd\RrdtoolInspector;
 use Kadupul\Graphing\Infrastructure\Rrd\RrdtoolProcess;
 use Kadupul\Telemetry\Contract\RejectionReason;
-use PHPUnit\Framework\TestCase;
+use Kadupul\Tests\Graphing\GraphingSamples;
+use Kadupul\Tests\Graphing\TemporaryRrdRoot;
 
-final class RrdtoolInspectorTest extends TestCase
+beforeEach(function (): void {
+    $this->rrdtool = TemporaryRrdRoot::rrdtoolOrSkip($this);
+    $this->root = TemporaryRrdRoot::create();
+});
+
+afterEach(function (): void {
+    if (isset($this->root)) {
+        $this->root->remove();
+    }
+});
+
+test('it reports each data source type and the last update', function (): void {
+    $file = $this->root->createRrd($this->rrdtool, 'mixed.rrd', [
+        'DS:traffic_in:COUNTER:600:0:U',
+        'DS:temp:GAUGE:600:U:U',
+        'DS:delta:DERIVE:600:U:U',
+        'DS:events:ABSOLUTE:600:0:U',
+    ]);
+
+    $info = inspector()->inspect(new RrdTarget($file));
+
+    expect($info->lastUpdate)->toBe(GraphingSamples::EPOCH)
+        ->and($info->dataSourceTypes)->toBe(['traffic_in' => 'COUNTER', 'temp' => 'GAUGE', 'delta' => 'DERIVE', 'events' => 'ABSOLUTE']);
+});
+
+test('a missing file is target missing', function (): void {
+    assertRejected(RejectionReason::TargetMissing, $this->root->path . '/absent.rrd');
+});
+
+test('a file rrdtool cannot read is a storage failure without its path', function (): void {
+    assertRejected(RejectionReason::StorageFailure, $this->root->write('garbage.rrd', 'not an rrd file'));
+});
+
+function inspector(): RrdtoolInspector
 {
-    private TemporaryRrdRoot $root;
-    private string $rrdtool;
+    return new RrdtoolInspector(new RrdtoolProcess(test()->rrdtool));
+}
 
-    protected function setUp(): void
-    {
-        $this->rrdtool = TemporaryRrdRoot::rrdtoolOrSkip($this);
-        $this->root = TemporaryRrdRoot::create();
-    }
-
-    protected function tearDown(): void
-    {
-        if (isset($this->root)) {
-            $this->root->remove();
-        }
-    }
-
-    public function testItReportsEachDataSourceTypeAndTheLastUpdate(): void
-    {
-        $file = $this->root->createRrd($this->rrdtool, 'mixed.rrd', [
-            'DS:traffic_in:COUNTER:600:0:U',
-            'DS:temp:GAUGE:600:U:U',
-            'DS:delta:DERIVE:600:U:U',
-            'DS:events:ABSOLUTE:600:0:U',
-        ]);
-
-        $info = $this->inspector()->inspect(new RrdTarget($file));
-
-        self::assertSame(GraphingSamples::EPOCH, $info->lastUpdate);
-        self::assertSame(['traffic_in' => 'COUNTER', 'temp' => 'GAUGE', 'delta' => 'DERIVE', 'events' => 'ABSOLUTE'], $info->dataSourceTypes);
-    }
-
-    public function testAMissingFileIsTargetMissing(): void
-    {
-        $this->assertRejected(RejectionReason::TargetMissing, $this->root->path . '/absent.rrd');
-    }
-
-    public function testAFileRrdtoolCannotReadIsAStorageFailureWithoutItsPath(): void
-    {
-        $this->assertRejected(RejectionReason::StorageFailure, $this->root->write('garbage.rrd', 'not an rrd file'));
-    }
-
-    private function inspector(): RrdtoolInspector
-    {
-        return new RrdtoolInspector(new RrdtoolProcess($this->rrdtool));
-    }
-
-    private function assertRejected(RejectionReason $reason, string $file): void
-    {
-        try {
-            $this->inspector()->inspect(new RrdTarget($file));
-            self::fail('The file was inspected.');
-        } catch (StorageRejected $e) {
-            self::assertSame($reason, $e->reason);
-            self::assertStringNotContainsString('/', $e->getMessage());
-        }
-    }
+function assertRejected(RejectionReason $reason, string $file): void
+{
+    expect(fn() => inspector()->inspect(new RrdTarget($file)))->toThrow(function (StorageRejected $e) use (&$reason): void {
+        expect($e->reason)->toBe($reason)
+            ->and($e->getMessage())->not->toContain('/');
+    }, message: 'The file was inspected.');
 }

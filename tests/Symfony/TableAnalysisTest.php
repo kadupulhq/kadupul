@@ -1,66 +1,55 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\TableAnalysis;
 
 use Kadupul\Platform\Application\ReadModel\AnalysisOutcome;
 use Kadupul\Platform\Application\ReadModel\AnalysisReport;
 use Kadupul\Platform\Application\ReadModel\TableAnalysis;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
-final class TableAnalysisTest extends TestCase
-{
-    #[DataProvider('outcomes')]
-    public function testOutcomePreservesTheJsonContract(AnalysisOutcome $outcome, bool $ok): void
-    {
-        $table = new TableAnalysis('host', $outcome);
-        self::assertSame($ok, $table->succeeded());
-        self::assertSame(['name' => 'host', 'ok' => $ok], $table->toArray());
-        self::assertSame('{"name":"host","ok":' . ($ok ? 'true' : 'false') . '}', json_encode($table->toArray(), JSON_THROW_ON_ERROR));
-    }
+test('outcome preserves the json contract', function (AnalysisOutcome $outcome, bool $ok): void {
+    $table = new TableAnalysis('host', $outcome);
+    expect($table->succeeded())->toBe($ok)
+        ->and($table->toArray())->toBe(['name' => 'host', 'ok' => $ok])
+        ->and(json_encode($table->toArray(), JSON_THROW_ON_ERROR))->toBe('{"name":"host","ok":' . ($ok ? 'true' : 'false') . '}');
+})->with('outcomes');
 
-    public static function outcomes(): iterable
-    {
-        yield 'success' => [AnalysisOutcome::Succeeded, true];
-        yield 'failure' => [AnalysisOutcome::Failed, false];
-    }
+dataset('outcomes', function (): iterable {
+    yield 'success' => [AnalysisOutcome::Succeeded, true];
+    yield 'failure' => [AnalysisOutcome::Failed, false];
+});
 
-    #[DataProvider('propertyChanges')]
-    public function testPropertiesCannotBeChanged(string $property, string|AnalysisOutcome $value): void
-    {
-        $table = new TableAnalysis('host', AnalysisOutcome::Succeeded);
-        $this->expectException(\Error::class);
-        $this->expectExceptionMessage('Cannot modify readonly property');
-        $table->$property = $value;
-    }
+test('properties cannot be changed', function (string $property, string|AnalysisOutcome $value): void {
+    $table = new TableAnalysis('host', AnalysisOutcome::Succeeded);
+    $this->expectException(\Error::class);
+    $this->expectExceptionMessage('Cannot modify readonly property');
+    $table->$property = $value;
+})->with('property changes');
 
-    public static function propertyChanges(): iterable
-    {
-        yield 'name' => ['name', 'settings'];
-        yield 'outcome' => ['outcome', AnalysisOutcome::Failed];
-    }
+dataset('property changes', function (): iterable {
+    yield 'name' => ['name', 'settings'];
+    yield 'outcome' => ['outcome', AnalysisOutcome::Failed];
+});
 
-    public function testSerializationCannotMutateTheResult(): void
-    {
-        $table = new TableAnalysis('host', AnalysisOutcome::Succeeded);
-        $serialized = $table->toArray();
-        $serialized['name'] = 'settings';
-        $serialized['ok'] = false;
-        self::assertSame(['name' => 'host', 'ok' => true], $table->toArray());
-    }
+test('serialization cannot mutate the result', function (): void {
+    $table = new TableAnalysis('host', AnalysisOutcome::Succeeded);
+    $serialized = $table->toArray();
+    $serialized['name'] = 'settings';
+    $serialized['ok'] = false;
+    expect($table->toArray())->toBe(['name' => 'host', 'ok' => true]);
+});
 
-    public function testReportCountsFailuresAndKeepsTableOrder(): void
-    {
-        $tables = [new TableAnalysis('settings', AnalysisOutcome::Failed), new TableAnalysis('host', AnalysisOutcome::Succeeded), new TableAnalysis('poller', AnalysisOutcome::Failed)];
-        $report = new AnalysisReport(false, false, $tables, 0);
-        self::assertSame(2, $report->failed());
-        self::assertSame($tables, $report->tables);
-        self::assertSame(0, (new AnalysisReport(false, false, [], 0))->failed());
-        self::assertSame(0, (new AnalysisReport(false, false, [$tables[1]], 0))->failed());
-    }
-}
+test('report counts failures and keeps table order', function (): void {
+    $tables = [new TableAnalysis('settings', AnalysisOutcome::Failed), new TableAnalysis('host', AnalysisOutcome::Succeeded), new TableAnalysis('poller', AnalysisOutcome::Failed)];
+    $report = new AnalysisReport(false, false, $tables, 0);
+    expect($report->failed())->toBe(2)
+        ->and($report->tables)->toBe($tables)
+        ->and((new AnalysisReport(false, false, [], 0))->failed())->toBe(0)
+        ->and((new AnalysisReport(false, false, [$tables[1]], 0))->failed())->toBe(0);
+});

@@ -124,7 +124,7 @@
         "post-update-cmd": [
             "@php tools/dependencies/install-legacy.php"
         ],
-        "test": "@php include/vendor/bin/phpunit --configuration phpunit-symfony.xml",
+        "test": "@php tests/vendor/bin/pest --test-directory=. --configuration phpunit-symfony.xml --fail-on-empty-test-suite",
         "phpstan": [
             "@putenv APP_ENV=dev",
             "@putenv APP_DEBUG=1",

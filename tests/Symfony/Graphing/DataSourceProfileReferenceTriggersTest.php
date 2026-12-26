@@ -7,31 +7,22 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests\Graphing;
+namespace Kadupul\Tests\Graphing\DataSourceProfileReferenceTriggers;
 
 use Kadupul\Graphing\Infrastructure\Persistence\DataSourceProfileReferenceTriggers;
-use PHPUnit\Framework\TestCase;
 
-final class DataSourceProfileReferenceTriggersTest extends TestCase
-{
-    public function testDefinitionsMatchLegacyIntegrityHelper(): void
-    {
-        require_once dirname(__DIR__, 3) . '/lib/data_source_profile_integrity.php';
+test('definitions match legacy integrity helper', function (): void {
+    require_once dirname(__DIR__, 3) . '/lib/data_source_profile_integrity.php';
 
-        $this->assertSame(
-            \data_source_profile_reference_triggers(),
-            DataSourceProfileReferenceTriggers::definitions(),
-        );
-    }
+    expect(DataSourceProfileReferenceTriggers::definitions())->toBe(\data_source_profile_reference_triggers());
+});
 
-    public function testCustomIdentifiersAreValidated(): void
-    {
-        $definitions = DataSourceProfileReferenceTriggers::definitions('custom_profiles', 'custom_data', 'custom_prefix', 'custom_rra', 'custom_cf');
-        $this->assertCount(8, $definitions);
-        $this->assertArrayHasKey('custom_prefix_insert', $definitions);
-        $this->assertSame('custom_data', $definitions['custom_prefix_insert']['table']);
+test('custom identifiers are validated', function (): void {
+    $definitions = DataSourceProfileReferenceTriggers::definitions('custom_profiles', 'custom_data', 'custom_prefix', 'custom_rra', 'custom_cf');
+    expect($definitions)->toHaveCount(8);
+    \PHPUnit\Framework\Assert::assertArrayHasKey('custom_prefix_insert', $definitions);
+    expect($definitions['custom_prefix_insert']['table'])->toBe('custom_data');
 
-        $this->expectException(\InvalidArgumentException::class);
-        DataSourceProfileReferenceTriggers::definitions('bad-identifier');
-    }
-}
+    $this->expectException(\InvalidArgumentException::class);
+    DataSourceProfileReferenceTriggers::definitions('bad-identifier');
+});

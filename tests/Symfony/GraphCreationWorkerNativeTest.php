@@ -13,7 +13,6 @@ require_once __DIR__ . '/NativeWorkerCandidate.php';
 require_once __DIR__ . '/UnremovableWorkerBuffer.php';
 
 use Kadupul\Graphing\Domain\GraphCreationPreference;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -22,12 +21,13 @@ use PHPUnit\Framework\TestCase;
  * DeviceGraphCallerNativeTest ran against graphs_new.php and graphs.php, on
  * stored rows: the refusal of a device must leave nothing behind.
  */
-final class GraphCreationWorkerNativeTest extends TestCase
+abstract class GraphCreationWorkerNativeFixture extends TestCase
 {
     use NativeWorkerCandidate;
+
     use UnremovableWorkerBuffer;
 
-    private const array TABLES = [
+    protected const array TABLES = [
         'graph_local' => 'id', 'graph_templates_graph' => 'id', 'graph_templates_item' => 'id', 'data_local' => 'id', 'data_template_data' => 'id',
         'data_template_rrd' => 'id', 'host_snmp_query' => 'host_id, snmp_query_id', 'host_snmp_cache' => 'host_id, snmp_query_id, field_name, snmp_index',
         'probe_queries' => 'host_id, snmp_query_id',
@@ -92,7 +92,7 @@ final class GraphCreationWorkerNativeTest extends TestCase
             INSERT INTO graph_templates_item (id, hash, local_graph_id, graph_template_id, task_item_id, graph_type_id, sequence) VALUES (501, '', 0, 5, 601, 4, 1)");
     }
 
-    private function policy(string $case): void
+    protected function policy(string $case): void
     {
         $change = match ($case) {
             'user' => '',
@@ -112,37 +112,6 @@ final class GraphCreationWorkerNativeTest extends TestCase
         yield 'no permitted device' => ['no device', 0, 'New Graphs for None Host Type'];
     }
 
-    #[DataProvider('defaultPages')]
-    public function testTheDefaultPageChoosesAPermittedDeviceAndNamesNoOther(string $policy, int $device, string $heading): void
-    {
-        $this->policy($policy);
-        [$status, $answer] = $this->creator('catalog', ['host_explicit' => false], 0);
-
-        self::assertSame([0, 'ok', $device], [$status, $answer['status'], $answer['result']['host_id'] ?? null], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertStringContainsString($heading, $answer['result']['header']);
-        self::assertStringNotContainsString('denied device', json_encode($answer, JSON_THROW_ON_ERROR));
-    }
-
-    public function testThePageOfADeniedDeviceIsRefused(): void
-    {
-        [$status, $answer] = $this->creator('catalog', ['host_explicit' => true], 13);
-
-        self::assertSame([1, 'denied', []], [$status, $answer['status'], $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
-    }
-
-    /**
-     * The old pages served an installation without authentication (auth_method 0)
-     * and offered it every device. The migrated workers serve no such actor.
-     */
-    public function testWithoutAuthenticationNothingIsServedOrCreated(): void
-    {
-        $this->db->exec("UPDATE settings SET value = '0' WHERE name = 'auth_method'");
-        $before = $this->state();
-        self::assertSame('denied', $this->creator('catalog', ['host_explicit' => false], 0)[1]['status']);
-        self::assertSame('denied', $this->creator('create', ['template_ids' => [5]], 12)[1]['status']);
-        self::assertSame($before, $this->state());
-    }
-
     /** @return iterable<string, array{string, int, bool}> policy, device, allowed */
     public static function creations(): iterable
     {
@@ -153,65 +122,13 @@ final class GraphCreationWorkerNativeTest extends TestCase
         yield 'permitted by an allow-all policy' => ['allow all but two', 12, true];
     }
 
-    #[DataProvider('creations')]
-    public function testATemplateGraphIsCreatedOnlyOnAPermittedDevice(string $policy, int $device, bool $allowed): void
-    {
-        $this->policy($policy);
-        $before = $this->state();
-        [$status, $answer] = $this->creator('create', ['template_ids' => [5]], $device);
-
-        if (!$allowed) {
-            self::assertSame([1, 'denied', []], [$status, $answer['status'], $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
-            self::assertSame($before, $this->state());
-
-            return;
-        }
-        self::assertSame([0, 'ok', ['created' => 1, 'prompts' => []]], [$status, $answer['status'], $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
-        $this->assertCreatedOn($device);
-    }
-
-    public function testNothingIsSavedForADeniedDeviceWhoeverAsks(): void
-    {
-        $before = $this->state();
-        // A caller that did not check the device, which the worker does before it saves.
-        $this->db->exec("INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES ('queryprobe', 'config_form', 'setup.php', 'queryprobe_save', 1)");
-        self::assertSame('ok', $this->creator('catalog', ['host_explicit' => true], 12)[1]['status']);
-
-        $state = $this->state();
-        self::assertSame([['host_id' => '13', 'snmp_query_id' => '0']], $state['probe_queries']);
-        self::assertSame($before, array_replace($state, ['probe_queries' => []]));
-        self::assertStringContainsString('Graph creation rejected for a device the current user cannot access.', (string) file_get_contents(self::$candidate . '/log/cacti.log'));
-    }
-
-    public function testADeviceBelowZeroIsNoCommand(): void
-    {
-        $before = $this->state();
-        [$status, $answer] = $this->creator('create', ['template_ids' => [5]], -1);
-
-        self::assertSame([1, 'rejected'], [$status, $answer['status']]);
-        self::assertSame($before, $this->state());
-    }
-
-    public function testATemplateWithPromptsCreatesNothingUntilTheyAreSubmitted(): void
-    {
-        $this->db->exec("UPDATE graph_templates_graph SET t_title = 'on' WHERE id = 5");
-        $before = $this->state();
-        [$status, $answer] = $this->creator('create', ['template_ids' => [5]], 12);
-        self::assertSame([0, 'ok', 0, ['g_0_5_title']], [$status, $answer['status'], $answer['result']['created'], array_column($answer['result']['prompts'], 'key')], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame($before, $this->state());
-
-        [, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ['g_0_5_title' => 'Chosen'], 'overrides_submitted' => true], 12);
-        self::assertSame(1, $answer['result']['created'], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame('Chosen', $this->db->query('SELECT title FROM graph_templates_graph WHERE local_graph_id > 0')->fetchColumn());
-    }
-
     /**
      * Graph template 5 leaves two fields and three inputs of its item to each graph, and data template 3 its name, its
      * state, the upper limit and the output of its item, and six values of data input 90, two of them credentials. The
      * device supplies the host name. Graph type 71 of data query 7 makes graphs of the same template and has suggested
      * values for the title, the name and the upper limit.
      */
-    private function open(): void
+    protected function open(): void
     {
         $this->db->exec("UPDATE graph_templates_graph SET t_title = 'on', t_auto_scale = 'on', auto_scale = 'on' WHERE id = 5;
             UPDATE graph_templates_item SET hash = 'a501', color_id = 9, text_format = 'Used', alpha = '80' WHERE id = 501;
@@ -235,7 +152,7 @@ final class GraphCreationWorkerNativeTest extends TestCase
      * @param array<string, mixed> $selection
      * @return array<string, array<string, mixed>> the prompts, by the key their value is sent back under
      */
-    private function prompts(array $selection): array
+    protected function prompts(array $selection): array
     {
         $before = $this->state();
         [$status, $answer] = $this->creator('create', $selection, 12);
@@ -245,44 +162,6 @@ final class GraphCreationWorkerNativeTest extends TestCase
         return array_column($answer['result']['prompts'], null, 'key');
     }
 
-    public function testEachValueTheTemplatesLeaveOpenIsOfferedAsTheyHaveIt(): void
-    {
-        $this->open();
-        $prompts = $this->prompts(['template_ids' => [5]]);
-        self::assertSame([
-            'g_0_5_title' => ['Title (--title) (Native template)', 'text', 'Template'],
-            'g_0_5_auto_scale' => ['Auto Scale (Native template)', 'checkbox', 'on'],
-            'gi_0_5_84_alpha' => ['Opacity (Native template)', 'choice', '80'],
-            'gi_0_5_82_color_id' => ['Line color (Native template)', 'choice', '9'],
-            'gi_0_5_81_text_format' => ['Text (Native template)', 'text', 'Used'],
-            'd_0_5_3_name' => ['Name (Source)', 'text', 'Disk'],
-            'd_0_5_3_active' => ['Data Source Active (Source)', 'checkbox', 'on'],
-            'di_0_5_3_601_rrd_maximum' => ['Maximum Value ("U" for No Maximum) (value)', 'text', '100'],
-            'di_0_5_3_601_data_input_field_id' => ['Output Field (value)', 'choice', '904'],
-            'c_0_5_3_902' => ['Community (Source)', 'credential', ''],
-            'c_0_5_3_903' => ['Index value (Source)', 'text', ''],
-            'c_0_5_3_901' => ['Path (Source)', 'text', '/var'],
-            'c_0_5_3_906' => ['Output type (Source)', 'text', ''],
-            'c_0_5_3_908' => ['Login (Source)', 'credential', ''],
-            'c_0_5_3_909' => ['Port (Source)', 'text', '1161'],
-        ], array_map(static fn(array $prompt): array => [$prompt['label'], $prompt['kind'], $prompt['value']], $prompts));
-        // The page says which credential the template has, and nothing more of it.
-        self::assertSame(['c_0_5_3_902'], array_keys(array_filter($prompts, static fn(array $prompt): bool => $prompt['stored'])));
-        self::assertStringNotContainsString('hidden', json_encode($prompts, JSON_THROW_ON_ERROR));
-        self::assertSame(['0' => 'Not Selected', '904' => 'used - Used'], $prompts['di_0_5_3_601_data_input_field_id']['choices']);
-        // A stored value that no list offers stays the selected one.
-        self::assertSame(['#80', 'None'], [$prompts['gi_0_5_84_alpha']['choices']['80'], $prompts['gi_0_5_82_color_id']['choices']['0']]);
-        self::assertSame([[], 255], [$prompts['g_0_5_title']['choices'], $prompts['g_0_5_title']['max_length']]);
-
-    }
-
-    public function testADataQueryFillsTheValuesItSuggestsItself(): void
-    {
-        $this->open();
-        $selection = ['queries' => [7 => ['graph_type_id' => 71, 'indexes' => [md5('1')]]]];
-        self::assertSame(['g_7_5_auto_scale', 'gi_7_5_84_alpha', 'gi_7_5_82_color_id', 'gi_7_5_81_text_format', 'd_7_5_3_active', 'di_7_5_3_601_data_input_field_id', 'c_7_5_3_902', 'c_7_5_3_901', 'c_7_5_3_908', 'c_7_5_3_909'], array_keys($this->prompts($selection)));
-    }
-
     /** @return iterable<string, array{string, array<string, mixed>, array{string, string, string}}> key prefix, selection, the title, name and upper limit of the new graph */
     public static function untouchedForms(): iterable
     {
@@ -290,29 +169,8 @@ final class GraphCreationWorkerNativeTest extends TestCase
         yield 'a data query' => ['7', ['queries' => [7 => ['graph_type_id' => 71, 'indexes' => [md5('1')]]]], ['Suggested title', 'Suggested name', '1000']];
     }
 
-    /**
-     * @param array<string, mixed> $selection
-     * @param array{string, string, string} $names
-     */
-    #[DataProvider('untouchedForms')]
-    public function testAnUntouchedFormKeepsTheValuesOfTheTemplates(string $prefix, array $selection, array $names): void
-    {
-        $this->open();
-        $values = array_column($this->prompts($selection), 'value', 'key');
-        [$status, $answer] = $this->creator('create', $selection + ['overrides' => $values, 'overrides_submitted' => true], 12);
-        self::assertSame([0, ['created' => 1, 'prompts' => []]], [$status, $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame([$names[0], 'on', '9', 'Used', '80', $names[1], 'on', $names[2], '904', '/var', 'of the template', 'hidden', 'b.invalid', '', '1161'], array_values($this->created()));
-
-        // What the user enters is stored instead, and an unchecked box clears its field.
-        $values = ["c_{$prefix}_5_3_902" => 'mine', "c_{$prefix}_5_3_908" => 'entered', "c_{$prefix}_5_3_909" => '',"g_{$prefix}_5_auto_scale" => '', "gi_{$prefix}_5_82_color_id" => '7', "gi_{$prefix}_5_81_text_format" => 'Mine', "d_{$prefix}_5_3_active" => '', "c_{$prefix}_5_3_901" => '/srv'] + $values;
-        $this->db->exec('DELETE FROM graph_local; DELETE FROM data_local; DELETE FROM data_template_data WHERE local_data_id > 0; DELETE FROM data_template_rrd WHERE local_data_id > 0');
-        [, $answer] = $this->creator('create', $selection + ['overrides' => $values, 'overrides_submitted' => true], 12);
-        self::assertSame(['created' => 1, 'prompts' => []], $answer['result'], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame([$names[0], '', '7', 'Mine', '80', $names[1], '', $names[2], '904', '/srv', 'of the template', 'mine', 'b.invalid', 'entered', ''], array_values($this->created()));
-    }
-
     /** @return array<string, ?string> the values of the graph created last that the templates leave open */
-    private function created(): array
+    protected function created(): array
     {
         return $this->db->query('SELECT gtg.title, gtg.auto_scale, gti.color_id, gti.text_format, gti.alpha, dtd.name, dtd.active, dtr.rrd_maximum, dtr.data_input_field_id, path.value AS path, fixed.value AS fixed, community.value AS community, host.value AS host, login.value AS login, port.value AS port
             FROM graph_local gl INNER JOIN graph_templates_graph gtg ON gtg.local_graph_id = gl.id INNER JOIN graph_templates_item gti ON gti.local_graph_id = gl.id
@@ -321,46 +179,6 @@ final class GraphCreationWorkerNativeTest extends TestCase
             INNER JOIN data_input_data community ON community.data_template_data_id = dtd.id AND community.data_input_field_id = 902 INNER JOIN data_input_data host ON host.data_template_data_id = dtd.id AND host.data_input_field_id = 907
             INNER JOIN data_input_data login ON login.data_template_data_id = dtd.id AND login.data_input_field_id = 908 INNER JOIN data_input_data port ON port.data_template_data_id = dtd.id AND port.data_input_field_id = 909
             ORDER BY gl.id DESC LIMIT 1')->fetch(\PDO::FETCH_ASSOC);
-    }
-
-    public function testAValueTheDataInputRefusesCreatesNothingAndIsLoggedUnlessItIsACredential(): void
-    {
-        $this->open();
-        $log = self::$candidate . '/log/refused-values.log';
-        $this->db->prepare("REPLACE INTO settings (name, value) VALUES ('log_validation', 'on'), ('log_destination', '1'), ('path_cactilog', ?)")->execute([$log]);
-        $asked = $this->prompts(['template_ids' => [5]]);
-        $before = $this->state();
-        foreach (['901' => ['no path', 'no path', []], '902' => ['SECRET 1', '', ['c_0_5_3_902']]] as $field => [$value, $shown, $retype]) {
-            [$status, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ['g_0_5_title' => 'Chosen', "c_0_5_3_$field" => $value], 'overrides_submitted' => true], 12);
-            self::assertSame([1, 'rejected', 'Unable to create Graphs with the submitted values.', ["c_0_5_3_$field"], $retype], [$status, $answer['status'], $answer['result']['message'], $answer['result']['refused'], $answer['result']['retype']], json_encode($answer, JSON_THROW_ON_ERROR));
-            // The same values are asked for again, with the answers.
-            $again = $asked;
-            $again['g_0_5_title']['value'] = 'Chosen';
-            $again["c_0_5_3_$field"]['value'] = $shown;
-            self::assertSame($again, array_column($answer['result']['prompts'], null, 'key'));
-            self::assertStringNotContainsString('SECRET', json_encode($answer, JSON_THROW_ON_ERROR));
-        }
-        // A credential is not sent back, so one that was answered has to be typed again; one left blank does not.
-        [, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ['c_0_5_3_901' => 'no path', 'c_0_5_3_902' => 'typed', 'c_0_5_3_908' => ''], 'overrides_submitted' => true], 12);
-        self::assertSame([['c_0_5_3_901'], ['c_0_5_3_902']], [$answer['result']['refused'], $answer['result']['retype']], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertStringNotContainsString('typed', json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame($before, $this->state());
-        $logged = (string) file_get_contents($log);
-        unlink($log);
-        self::assertStringContainsString("Variable 'c_0_5_3_901' with Value 'no path'", $logged);
-        self::assertStringContainsString("Variable 'c_0_5_3_902'", $logged);
-        self::assertStringNotContainsString('SECRET', $logged);
-    }
-
-    public function testOnlyWhatTheTemplatesLeaveOpenIsTakenFromThePage(): void
-    {
-        $this->open();
-        [$status, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ['c_0_5_3_909' => '1200', 'c_0_5_3_905' => 'posted', 'g_0_5_height' => '900', 'd_0_5_3_rrd_step' => '60', 'c_0_5_3_901' => ['/tmp']], 'overrides_submitted' => true], 12);
-        self::assertSame([0, 1], [$status, $answer['result']['created'] ?? null], json_encode($answer, JSON_THROW_ON_ERROR));
-        $created = $this->created();
-        self::assertSame(['1200', 'of the template', '/var'], [$created['port'], $created['fixed'], $created['path']]);
-        $settings = fn(string $graph, string $source): array => $this->db->query("SELECT gtg.height, dtd.rrd_step FROM graph_templates_graph gtg, data_template_data dtd WHERE gtg.$graph AND dtd.$source")->fetchAll(\PDO::FETCH_NUM);
-        self::assertSame($settings('id = 5', 'id = 3'), $settings('local_graph_id > 0', 'local_data_id > 0'));
     }
 
     /** @return iterable<string, array{string, string, string, bool}> */
@@ -374,28 +192,6 @@ final class GraphCreationWorkerNativeTest extends TestCase
         yield 'port' => ['Port', 'port', 'snmp_port', false];
     }
 
-    #[DataProvider('customFields')]
-    public function testACredentialIsKnownByItsTypeOrEitherName(string $name, string $variable, string $type, bool $credential): void
-    {
-        $this->open();
-        $this->db->prepare('UPDATE data_input_fields SET name = ?, data_name = ?, type_code = ? WHERE id = 909')->execute([$name, $variable, $type]);
-        $prompt = $this->prompts(['template_ids' => [5]])['c_0_5_3_909'];
-        self::assertSame($credential ? ['credential', '', true] : ['text', '1161', false], [$prompt['kind'], $prompt['value'], $prompt['stored']]);
-    }
-
-    public function testTheTraceOfDataSourcesHoldsNoCredential(): void
-    {
-        $this->open();
-        $log = self::$candidate . '/log/trace.log';
-        $this->db->prepare("REPLACE INTO settings (name, value) VALUES ('data_source_trace', 'on'), ('log_destination', '1'), ('path_cactilog', ?)")->execute([$log]);
-        $this->db->exec("UPDATE graph_templates SET test_source = 'on' WHERE id = 5; UPDATE data_template_rrd SET hash = 'r601' WHERE id = 601");
-        $this->creator('create', ['template_ids' => [5], 'overrides' => ['c_0_5_3_902' => 'typed', 'c_0_5_3_908' => 'secret'], 'overrides_submitted' => true], 12);
-        $logged = (string) file_get_contents($log);
-        unlink($log);
-        self::assertStringContainsString('DSTRACE Data source trace omitted, as it can hold credentials', $logged);
-        self::assertDoesNotMatchRegularExpression('/hidden|typed|secret/', $logged);
-    }
-
     /**
      * The page of device 12 with data query 7, whose definition is a copy of the interface one with another order.
      *
@@ -403,7 +199,7 @@ final class GraphCreationWorkerNativeTest extends TestCase
      * @param array<string, mixed> $filters
      * @return array<string, mixed>
      */
-    private function page(array $filters = [], array $indexes = [], string $order = 'numeric'): array
+    protected function page(array $filters = [], array $indexes = [], string $order = 'numeric'): array
     {
         if ($indexes !== []) {
             $xml = file_get_contents(self::$candidate . '/resource/snmp_queries/interface.xml');
@@ -432,108 +228,12 @@ final class GraphCreationWorkerNativeTest extends TestCase
     }
 
     /**
-     * @param list<string> $indexes
-     * @param list<string> $expected
-     */
-    #[DataProvider('indexOrders')]
-    public function testTheRowsOfADataQueryFollowItsOrder(string $order, array $indexes, array $expected): void
-    {
-        $query = $this->page([], $indexes, $order)['data_queries'][0];
-        self::assertSame($expected, self::shown($query));
-        self::assertSame(array_map(md5(...), $expected), array_column($query['rows'], 'encoded_index'));
-    }
-
-    /**
      * @param array<string, mixed> $query
      * @return list<string> the index in each row
      */
-    private static function shown(array $query): array
+    protected static function shown(array $query): array
     {
         return array_map(static fn(array $row): string => $row['cells'][0], $query['rows']);
-    }
-
-    public function testADataQueryIsListedByPageAndFilter(): void
-    {
-        $indexes = array_map(strval(...), range(1, 12));
-        $seen = [];
-        foreach ([[1, true], [2, true], [3, false]] as [$page, $next]) {
-            $query = $this->page(['rows' => 5, 'query_pages' => [7 => $page]], $page === 1 ? $indexes : [])['data_queries'][0];
-            self::assertSame([$page, $next], [$query['page'], $query['has_next']]);
-            $seen = [...$seen, ...self::shown($query)];
-        }
-        self::assertSame($indexes, $seen);
-        // Past the last page, for example after a reload with fewer rows, the list starts again.
-        $query = $this->page(['rows' => 5, 'query_pages' => [7 => 9]])['data_queries'][0];
-        self::assertSame([1, true, ['1', '2', '3', '4', '5']], [$query['page'], $query['has_next'], self::shown($query)]);
-        $query = $this->page(['rows' => 5, 'filter' => 'nothing', 'query_pages' => [7 => 9]])['data_queries'][0];
-        self::assertSame([1, false, []], [$query['page'], $query['has_next'], $query['rows']]);
-
-        foreach ([['port 1', ['1', '10', '11', '12']], ['port 12', ['12']], ["' OR 1", []]] as [$filter, $expected]) {
-            $page = $this->page(['filter' => $filter]);
-            self::assertSame([$filter, $expected, false], [$page['filter'], self::shown($page['data_queries'][0]), $page['data_queries'][0]['xml_error']]);
-        }
-        // Without a number of rows the user's own page size counts, and without that the one of the installation.
-        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('num_rows_table', '11')");
-        self::assertSame([11, true], [$this->page()['effective_rows'], $this->page()['data_queries'][0]['has_next']]);
-        $this->db->exec("REPLACE INTO settings_user (user_id, name, value) VALUES (9, 'num_rows_table', '20')");
-        self::assertSame([20, false], [$this->page()['effective_rows'], $this->page()['data_queries'][0]['has_next']]);
-    }
-
-    public function testTheListShowsWhatTheDeviceHasAndWhatIsCreated(): void
-    {
-        $this->open();
-        $this->db->exec("INSERT INTO graph_templates (id, hash, name, multiple, test_source) VALUES (6, 'a6', 'Memory', '', ''), (8, 'a8', 'Many times', 'on', ''), (10, 'a10', 'Not on the device', '', '');
-            INSERT INTO host_graph (host_id, graph_template_id) VALUES (12, 6), (12, 8);
-            INSERT INTO host_template (id, hash, name) VALUES (4, 'h4', 'Router'); UPDATE host SET host_template_id = 4 WHERE id = 12;
-            INSERT INTO snmp_query_graph (id, hash, snmp_query_id, name, graph_template_id) VALUES (72, 'd72', 7, 'Errors', 5);
-            INSERT INTO graph_local (id, graph_template_id, host_id, snmp_query_id, snmp_query_graph_id, snmp_index) VALUES (301, 6, 12, 0, 0, ''), (302, 8, 12, 0, 0, ''), (303, 5, 12, 7, 71, '1'), (304, 5, 13, 7, 72, '1')");
-        $page = $this->page([], ['1', '2']);
-        self::assertSame(['New Graphs for [ B allowed device ] (b.invalid Router)', -2], [$page['header'], $page['graph_type']]);
-        self::assertSame([0, 12], array_column($page['devices'], 'id'));
-        self::assertSame([-2 => 'All', -1 => 'Graph Template Based', 7 => 'Probe query'], array_column($page['graph_types'], 'name', 'id'));
-        // A template that a data query uses or that the device has already is not offered again, unless it may be used many times.
-        self::assertSame(['Many times', 'Not on the device'], array_column($page['available_templates'], 'name'));
-        self::assertSame([['id' => 8, 'name' => 'Many times', 'created' => false], ['id' => 6, 'name' => 'Memory', 'created' => true]], $page['host_templates']);
-        $query = $page['data_queries'][0];
-        self::assertSame([[['id' => 72, 'name' => 'Errors'], ['id' => 71, 'name' => 'In/Out Bits']], 72], [$query['graph_types'], $query['selected_graph_type']]);
-        self::assertSame([false, false], array_column($query['rows'], 'created'), 'the other device has the graph of this type');
-
-        // The type that the user made the default, and the rows that have a graph of it.
-        foreach ([['71', 71, [true, false]], ['99', 72, [false, false]]] as [$stored, $selected, $created]) {
-            $this->db->exec("REPLACE INTO settings_user (user_id, name, value) VALUES (9, 'default_sgg_7', '$stored')");
-            $query = $this->page()['data_queries'][0];
-            self::assertSame([$selected, $created], [$query['selected_graph_type'], array_column($query['rows'], 'created')], "default type $stored");
-        }
-        self::assertSame(['Memory'], array_column($this->page(['filter' => 'emo'])['host_templates'], 'name'));
-    }
-
-    public function testTheGraphTypeLimitsTheListAndIsRemembered(): void
-    {
-        $lists = fn(array $filters = []): array => array_map(static fn(mixed $value): mixed => is_array($value) ? $value !== [] : $value, array_intersect_key($this->page($filters), ['graph_type' => 0, 'available_templates' => 0, 'data_queries' => 0]));
-        $all = ['graph_type' => -2, 'available_templates' => true, 'data_queries' => true];
-        self::assertSame($all, $lists());
-        self::assertSame(['graph_type' => -1, 'available_templates' => true, 'data_queries' => false], $lists(['graph_type' => -1]));
-        self::assertSame(['graph_type' => 7, 'available_templates' => false, 'data_queries' => true], $lists(['graph_type' => 7]));
-        self::assertSame($all, $lists(['graph_type' => 8]), 'a data query the device does not have');
-        foreach (['7' => 7, '-1' => -1, '0' => -2, '-3' => -2] as $stored => $expected) {
-            $this->db->exec("REPLACE INTO settings_user (user_id, name, value) VALUES (9, 'graph_type', '$stored')");
-            self::assertSame($expected, $lists()['graph_type'], "stored graph type $stored");
-        }
-        // One query of two.
-        $this->db->exec("INSERT INTO snmp_query (id, hash, xml_path, name, description, graph_template_id, data_input_id) VALUES (8, '8', '<path_cacti>/resource/snmp_queries/missing.xml', 'Broken query', '', 0, 90); INSERT INTO host_snmp_query (host_id, snmp_query_id) VALUES (12, 8)");
-        self::assertSame([['Broken query', true, []], ['Probe query', false, ['unchanged']]], array_map(static fn(array $query): array => [$query['name'], $query['xml_error'], array_map(static fn(array $row): string => $row['cells'][1], $query['rows'])], $this->page(['graph_type' => -2])['data_queries']));
-        self::assertSame(['Probe query'], array_column($this->page(['graph_type' => 7])['data_queries'], 'name'));
-    }
-
-    public function testEachSelectedRowOfADataQueryGetsItsGraph(): void
-    {
-        $this->open();
-        $this->page([], ['1', '2', '3']);
-        $selection = ['queries' => [7 => ['graph_type_id' => 71, 'indexes' => [md5('3'), md5('1')]]]];
-        [, $answer] = $this->creator('create', $selection + ['overrides' => array_column($this->prompts($selection), 'value', 'key'), 'overrides_submitted' => true], 12);
-        self::assertSame(['created' => 2, 'prompts' => []], $answer['result'], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame([['5', '12', '7', '71', '1'], ['5', '12', '7', '71', '3']], $this->db->query('SELECT graph_template_id, host_id, snmp_query_id, snmp_query_graph_id, snmp_index FROM graph_local ORDER BY snmp_index')->fetchAll(\PDO::FETCH_NUM));
-        self::assertSame([true, false, true], array_column($this->page()['data_queries'][0]['rows'], 'created'));
     }
 
     /** @return iterable<string, array{array<string, mixed>, string}> */
@@ -548,46 +248,6 @@ final class GraphCreationWorkerNativeTest extends TestCase
         yield 'a graph type of another data query' => [['template_ids' => [5], 'queries' => [8 => ['graph_type_id' => 71, 'indexes' => [md5('1')]]], 'overrides_submitted' => true], 'Select a valid Data Query Graph Type.'];
     }
 
-    /** @param array<string, mixed> $selection */
-    #[DataProvider('refusedSelections')]
-    public function testARefusedSelectionCreatesNothing(array $selection, string $message): void
-    {
-        $this->open();
-        $before = $this->state();
-        [$status, $answer] = $this->creator('create', $selection, 12);
-        self::assertSame([1, 'rejected', $message], [$status, $answer['status'], $answer['result']['message'] ?? null], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame($before, $this->state());
-    }
-
-    public function testTheChoicesOfThePageAreStoredForTheUserAlone(): void
-    {
-        $this->open();
-        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('num_rows_table', '40')");
-        $stored = fn(): array => $this->db->query("SELECT CONCAT(user_id, ' ', name), value FROM settings_user ORDER BY name")->fetchAll(\PDO::FETCH_KEY_PAIR);
-        $save = function (?GraphCreationPreference $choice): array {
-            [$status, $answer] = $this->creator('preference', ['settings' => $choice->settings, 'query' => $choice->query, 'item' => $choice->item], 0);
-
-            return [$status, $answer['status'], $answer['result']['message'] ?? null];
-        };
-        self::assertSame([0, 'ok', null], $save(GraphCreationPreference::filters(100, -1, [100])));
-        self::assertSame(['9 graph_type' => '-1', '9 num_rows_table' => '100'], $stored());
-        self::assertSame([0, 'ok', null], $save(GraphCreationPreference::filters(-1, 7, [100])));
-        self::assertSame([0, 'ok', null], $save(GraphCreationPreference::query(7, 71)));
-        $expected = ['9 default_sgg_7' => '71', '9 graph_type' => '7', '9 num_rows_table' => '40'];
-        self::assertSame($expected, $stored());
-
-        foreach ([GraphCreationPreference::filters(100, 8, [100]), GraphCreationPreference::query(7, 72), GraphCreationPreference::query(8, 71)] as $missing) {
-            self::assertSame([1, 'rejected', 'Selected Data Query option does not exist.'], $save($missing));
-        }
-        self::assertSame($expected, $stored());
-    }
-
-    public function testAnAnswerThatCannotBeSeparatedFromOtherOutputIsNoSuccess(): void
-    {
-        [$status, $answer] = self::withUnremovableBuffer(fn(): array => $this->creator('catalog', ['host_explicit' => true], 12));
-        self::assertSame([1, 'failed', []], [$status, $answer['status'], $answer['result']]);
-    }
-
     /** @return iterable<string, array{int, string}> */
     public static function queryReloads(): iterable
     {
@@ -597,43 +257,11 @@ final class GraphCreationWorkerNativeTest extends TestCase
         yield 'below zero' => [-1, 'rejected'];
     }
 
-    #[DataProvider('queryReloads')]
-    public function testADataQueryRunsOnlyForAPermittedDevice(int $device, string $expected): void
-    {
-        $before = $this->state();
-        [, $answer] = $this->creator('reload_query', ['query_id' => 7], $device);
-
-        self::assertSame($expected, $answer['status'], json_encode($answer, JSON_THROW_ON_ERROR));
-        if ($expected === 'ok') {
-            self::assertSame(['reloaded' => true], $answer['result']);
-            self::assertSame([['host_id' => '12', 'snmp_query_id' => '7']], $this->state()['probe_queries']);
-            // The interfaces are sorted by their number. The other device's query and cache are left alone.
-            self::assertSame(['ifIndex', ''], array_column($this->state()['host_snmp_query'], 'sort_field'));
-            $other = static fn(array $state): array => array_map(static fn(string $table): array => array_values(array_filter($state[$table], static fn(array $row): bool => $row['host_id'] === '13')), ['host_snmp_query', 'host_snmp_cache']);
-            self::assertSame([1, 2], array_map(count(...), $other($before)));
-            self::assertSame($other($before), $other($this->state()));
-
-            return;
-        }
-        self::assertSame($before, $this->state());
-    }
-
     /** @return iterable<string, array{string}> */
     public static function devicesThatAreNotAsked(): iterable
     {
         yield 'disabled' => ["disabled = 'on'"];
         yield 'down' => ['status = 1'];
-    }
-
-    #[DataProvider('devicesThatAreNotAsked')]
-    public function testADataQueryThatWasLeftOutIsNotCalledReloaded(string $state): void
-    {
-        $this->db->exec("UPDATE host SET $state WHERE id = 12");
-        $before = $this->state();
-        [, $answer] = $this->creator('reload_query', ['query_id' => 7], 12);
-
-        self::assertSame(['ok', ['reloaded' => false]], [$answer['status'], $answer['result']]);
-        self::assertSame($before, $this->state());
     }
 
     /** @return iterable<string, array{string}> */
@@ -642,26 +270,6 @@ final class GraphCreationWorkerNativeTest extends TestCase
         // The library catches the refusal, writes it to the log and answers false.
         yield 'the database refuses a statement' => ["CREATE TRIGGER refuse_reindex BEFORE UPDATE ON host_snmp_query FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused'"];
         yield 'nothing answers the query' => ["UPDATE plugin_hooks SET status = 0 WHERE name = 'queryprobe'"];
-    }
-
-    #[DataProvider('failedQueryRuns')]
-    public function testADataQueryRunThatDidNotCompleteIsNoSuccess(string $change): void
-    {
-        $this->db->exec($change);
-        $before = $this->state();
-        [$status, $answer] = $this->creator('reload_query', ['query_id' => 7], 12);
-
-        self::assertSame([1, 'failed'], [$status, $answer['status']], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame($before, $this->state());
-    }
-
-    public function testADataQueryTheDeviceDoesNotHaveIsNotRun(): void
-    {
-        $this->db->exec('DELETE FROM host_snmp_query WHERE host_id = 12');
-        [$status, $answer] = $this->creator('reload_query', ['query_id' => 7], 12);
-
-        self::assertSame([1, 'not_found', ['message' => 'Data Query is not associated with the selected Device.']], [$status, $answer['status'], $answer['result']]);
-        self::assertSame([], $this->state()['probe_queries']);
     }
 
     /** @return iterable<string, array{int, bool}> */
@@ -673,24 +281,8 @@ final class GraphCreationWorkerNativeTest extends TestCase
         yield 'below zero' => [-1, false];
     }
 
-    #[DataProvider('directCreations')]
-    public function testTheGraphEditorCreatesFromATemplateOnlyOnAPermittedDevice(int $device, bool $allowed): void
-    {
-        $before = $this->state();
-        [$status, $answer] = $this->runWorker('bin/legacy-graph-editor.php', 'KADUPUL_GRAPH_EDITOR_RESULT', 9, 'save', ['settings' => ['template_spec' => '5', 'host_id' => $device], 'revision' => ''], 0);
-
-        if (!$allowed) {
-            self::assertSame([1, 'denied', []], [$status, $answer['status'], $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
-            self::assertSame($before, $this->state());
-
-            return;
-        }
-        self::assertSame([0, 'ok', $device], [$status, $answer['status'], $answer['result']['host_id'] ?? null], json_encode($answer, JSON_THROW_ON_ERROR));
-        $this->assertCreatedOn($device);
-    }
-
     /** One graph and its one data source, both on the device. */
-    private function assertCreatedOn(int $device): void
+    protected function assertCreatedOn(int $device): void
     {
         $state = $this->state();
         self::assertSame([(string) $device], array_column($state['graph_local'], 'host_id'));
@@ -701,13 +293,13 @@ final class GraphCreationWorkerNativeTest extends TestCase
      * @param array<string, mixed> $payload
      * @return array{int, array<string, mixed>}
      */
-    private function creator(string $action, array $payload, int $device): array
+    protected function creator(string $action, array $payload, int $device): array
     {
         return $this->runWorker('bin/legacy-graph-create.php', 'KADUPUL_GRAPH_CREATE_RESULT', 9, $action, $payload, $device);
     }
 
     /** @return array<string, list<array<string, ?string>>> */
-    private function state(): array
+    protected function state(): array
     {
         $state = [];
         foreach (self::TABLES as $table => $order) {
@@ -717,3 +309,395 @@ final class GraphCreationWorkerNativeTest extends TestCase
         return $state;
     }
 }
+
+pest()->extend(GraphCreationWorkerNativeFixture::class);
+
+dataset('default pages', GraphCreationWorkerNativeFixture::defaultPages(...));
+
+dataset('creations', GraphCreationWorkerNativeFixture::creations(...));
+
+dataset('untouched forms', GraphCreationWorkerNativeFixture::untouchedForms(...));
+
+dataset('custom fields', GraphCreationWorkerNativeFixture::customFields(...));
+
+dataset('index orders', GraphCreationWorkerNativeFixture::indexOrders(...));
+
+dataset('refused selections', GraphCreationWorkerNativeFixture::refusedSelections(...));
+
+dataset('query reloads', GraphCreationWorkerNativeFixture::queryReloads(...));
+
+dataset('devices that are not asked', GraphCreationWorkerNativeFixture::devicesThatAreNotAsked(...));
+
+dataset('failed query runs', GraphCreationWorkerNativeFixture::failedQueryRuns(...));
+
+dataset('direct creations', GraphCreationWorkerNativeFixture::directCreations(...));
+
+test('the default page chooses a permitted device and names no other', function (string $policy, int $device, string $heading): void {
+    $this->policy($policy);
+    [$status, $answer] = $this->creator('catalog', ['host_explicit' => false], 0);
+
+    expect([$status, $answer['status'], $answer['result']['host_id'] ?? null])->toBe([0, 'ok', $device], json_encode($answer, JSON_THROW_ON_ERROR));
+    expect($answer['result']['header'])->toContain($heading);
+    self::assertStringNotContainsString('denied device', json_encode($answer, JSON_THROW_ON_ERROR));
+})->with('default pages');
+
+test('the page of a denied device is refused', function (): void {
+    [$status, $answer] = $this->creator('catalog', ['host_explicit' => true], 13);
+
+    expect([$status, $answer['status'], $answer['result']])->toBe([1, 'denied', []], json_encode($answer, JSON_THROW_ON_ERROR));
+});
+
+/**
+ * The old pages served an installation without authentication (auth_method 0)
+ * and offered it every device. The migrated workers serve no such actor.
+ */
+test('without authentication nothing is served or created', function (): void {
+    $this->db->exec("UPDATE settings SET value = '0' WHERE name = 'auth_method'");
+    $before = $this->state();
+    expect($this->creator('catalog', ['host_explicit' => false], 0)[1]['status'])->toBe('denied');
+    expect($this->creator('create', ['template_ids' => [5]], 12)[1]['status'])->toBe('denied');
+    expect($this->state())->toBe($before);
+});
+
+test('a template graph is created only on a permitted device', function (string $policy, int $device, bool $allowed): void {
+    $this->policy($policy);
+    $before = $this->state();
+    [$status, $answer] = $this->creator('create', ['template_ids' => [5]], $device);
+
+    if (!$allowed) {
+        expect([$status, $answer['status'], $answer['result']])->toBe([1, 'denied', []], json_encode($answer, JSON_THROW_ON_ERROR));
+        expect($this->state())->toBe($before);
+
+        return;
+    }
+    expect([$status, $answer['status'], $answer['result']])->toBe([0, 'ok', ['created' => 1, 'prompts' => []]], json_encode($answer, JSON_THROW_ON_ERROR));
+    $this->assertCreatedOn($device);
+})->with('creations');
+
+test('nothing is saved for a denied device whoever asks', function (): void {
+    $before = $this->state();
+    // A caller that did not check the device, which the worker does before it saves.
+    $this->db->exec("INSERT INTO plugin_hooks (name, hook, file, `function`, status) VALUES ('queryprobe', 'config_form', 'setup.php', 'queryprobe_save', 1)");
+    expect($this->creator('catalog', ['host_explicit' => true], 12)[1]['status'])->toBe('ok');
+
+    $state = $this->state();
+    expect($state['probe_queries'])->toBe([['host_id' => '13', 'snmp_query_id' => '0']]);
+    expect(array_replace($state, ['probe_queries' => []]))->toBe($before);
+    expect((string) file_get_contents(self::$candidate . '/log/cacti.log'))->toContain('Graph creation rejected for a device the current user cannot access.');
+});
+
+test('a device below zero is no command', function (): void {
+    $before = $this->state();
+    [$status, $answer] = $this->creator('create', ['template_ids' => [5]], -1);
+
+    expect([$status, $answer['status']])->toBe([1, 'rejected']);
+    expect($this->state())->toBe($before);
+});
+
+test('a template with prompts creates nothing until they are submitted', function (): void {
+    $this->db->exec("UPDATE graph_templates_graph SET t_title = 'on' WHERE id = 5");
+    $before = $this->state();
+    [$status, $answer] = $this->creator('create', ['template_ids' => [5]], 12);
+    expect([$status, $answer['status'], $answer['result']['created'], array_column($answer['result']['prompts'], 'key')])->toBe([0, 'ok', 0, ['g_0_5_title']], json_encode($answer, JSON_THROW_ON_ERROR));
+    expect($this->state())->toBe($before);
+
+    [, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ['g_0_5_title' => 'Chosen'], 'overrides_submitted' => true], 12);
+    expect($answer['result']['created'])->toBe(1, json_encode($answer, JSON_THROW_ON_ERROR));
+    expect($this->db->query('SELECT title FROM graph_templates_graph WHERE local_graph_id > 0')->fetchColumn())->toBe('Chosen');
+});
+
+test('each value the templates leave open is offered as they have it', function (): void {
+    $this->open();
+    $prompts = $this->prompts(['template_ids' => [5]]);
+    expect(array_map(static fn(array $prompt): array => [$prompt['label'], $prompt['kind'], $prompt['value']], $prompts))->toBe([
+        'g_0_5_title' => ['Title (--title) (Native template)', 'text', 'Template'],
+        'g_0_5_auto_scale' => ['Auto Scale (Native template)', 'checkbox', 'on'],
+        'gi_0_5_84_alpha' => ['Opacity (Native template)', 'choice', '80'],
+        'gi_0_5_82_color_id' => ['Line color (Native template)', 'choice', '9'],
+        'gi_0_5_81_text_format' => ['Text (Native template)', 'text', 'Used'],
+        'd_0_5_3_name' => ['Name (Source)', 'text', 'Disk'],
+        'd_0_5_3_active' => ['Data Source Active (Source)', 'checkbox', 'on'],
+        'di_0_5_3_601_rrd_maximum' => ['Maximum Value ("U" for No Maximum) (value)', 'text', '100'],
+        'di_0_5_3_601_data_input_field_id' => ['Output Field (value)', 'choice', '904'],
+        'c_0_5_3_902' => ['Community (Source)', 'credential', ''],
+        'c_0_5_3_903' => ['Index value (Source)', 'text', ''],
+        'c_0_5_3_901' => ['Path (Source)', 'text', '/var'],
+        'c_0_5_3_906' => ['Output type (Source)', 'text', ''],
+        'c_0_5_3_908' => ['Login (Source)', 'credential', ''],
+        'c_0_5_3_909' => ['Port (Source)', 'text', '1161'],
+    ]);
+    // The page says which credential the template has, and nothing more of it.
+    expect(array_keys(array_filter($prompts, static fn(array $prompt): bool => $prompt['stored'])))->toBe(['c_0_5_3_902']);
+    self::assertStringNotContainsString('hidden', json_encode($prompts, JSON_THROW_ON_ERROR));
+    expect($prompts['di_0_5_3_601_data_input_field_id']['choices'])->toBe(['0' => 'Not Selected', '904' => 'used - Used']);
+    // A stored value that no list offers stays the selected one.
+    expect([$prompts['gi_0_5_84_alpha']['choices']['80'], $prompts['gi_0_5_82_color_id']['choices']['0']])->toBe(['#80', 'None']);
+    expect([$prompts['g_0_5_title']['choices'], $prompts['g_0_5_title']['max_length']])->toBe([[], 255]);
+});
+
+test('a data query fills the values it suggests itself', function (): void {
+    $this->open();
+    $selection = ['queries' => [7 => ['graph_type_id' => 71, 'indexes' => [md5('1')]]]];
+    expect(array_keys($this->prompts($selection)))->toBe(['g_7_5_auto_scale', 'gi_7_5_84_alpha', 'gi_7_5_82_color_id', 'gi_7_5_81_text_format', 'd_7_5_3_active', 'di_7_5_3_601_data_input_field_id', 'c_7_5_3_902', 'c_7_5_3_901', 'c_7_5_3_908', 'c_7_5_3_909']);
+});
+
+/**
+ * @param array<string, mixed> $selection
+ * @param array{string, string, string} $names
+ */
+test('an untouched form keeps the values of the templates', function (string $prefix, array $selection, array $names): void {
+    $this->open();
+    $values = array_column($this->prompts($selection), 'value', 'key');
+    [$status, $answer] = $this->creator('create', $selection + ['overrides' => $values, 'overrides_submitted' => true], 12);
+    expect([$status, $answer['result']])->toBe([0, ['created' => 1, 'prompts' => []]], json_encode($answer, JSON_THROW_ON_ERROR));
+    expect(array_values($this->created()))->toBe([$names[0], 'on', '9', 'Used', '80', $names[1], 'on', $names[2], '904', '/var', 'of the template', 'hidden', 'b.invalid', '', '1161']);
+
+    // What the user enters is stored instead, and an unchecked box clears its field.
+    $values = ["c_{$prefix}_5_3_902" => 'mine', "c_{$prefix}_5_3_908" => 'entered', "c_{$prefix}_5_3_909" => '',"g_{$prefix}_5_auto_scale" => '', "gi_{$prefix}_5_82_color_id" => '7', "gi_{$prefix}_5_81_text_format" => 'Mine', "d_{$prefix}_5_3_active" => '', "c_{$prefix}_5_3_901" => '/srv'] + $values;
+    $this->db->exec('DELETE FROM graph_local; DELETE FROM data_local; DELETE FROM data_template_data WHERE local_data_id > 0; DELETE FROM data_template_rrd WHERE local_data_id > 0');
+    [, $answer] = $this->creator('create', $selection + ['overrides' => $values, 'overrides_submitted' => true], 12);
+    expect($answer['result'])->toBe(['created' => 1, 'prompts' => []], json_encode($answer, JSON_THROW_ON_ERROR));
+    expect(array_values($this->created()))->toBe([$names[0], '', '7', 'Mine', '80', $names[1], '', $names[2], '904', '/srv', 'of the template', 'mine', 'b.invalid', 'entered', '']);
+})->with('untouched forms');
+
+test('a value the data input refuses creates nothing and is logged unless it is a credential', function (): void {
+    $this->open();
+    $log = self::$candidate . '/log/refused-values.log';
+    $this->db->prepare("REPLACE INTO settings (name, value) VALUES ('log_validation', 'on'), ('log_destination', '1'), ('path_cactilog', ?)")->execute([$log]);
+    $asked = $this->prompts(['template_ids' => [5]]);
+    $before = $this->state();
+    foreach (['901' => ['no path', 'no path', []], '902' => ['SECRET 1', '', ['c_0_5_3_902']]] as $field => [$value, $shown, $retype]) {
+        [$status, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ['g_0_5_title' => 'Chosen', "c_0_5_3_$field" => $value], 'overrides_submitted' => true], 12);
+        expect([$status, $answer['status'], $answer['result']['message'], $answer['result']['refused'], $answer['result']['retype']])->toBe([1, 'rejected', 'Unable to create Graphs with the submitted values.', ["c_0_5_3_$field"], $retype], json_encode($answer, JSON_THROW_ON_ERROR));
+        // The same values are asked for again, with the answers.
+        $again = $asked;
+        $again['g_0_5_title']['value'] = 'Chosen';
+        $again["c_0_5_3_$field"]['value'] = $shown;
+        expect(array_column($answer['result']['prompts'], null, 'key'))->toBe($again);
+        self::assertStringNotContainsString('SECRET', json_encode($answer, JSON_THROW_ON_ERROR));
+    }
+    // A credential is not sent back, so one that was answered has to be typed again; one left blank does not.
+    [, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ['c_0_5_3_901' => 'no path', 'c_0_5_3_902' => 'typed', 'c_0_5_3_908' => ''], 'overrides_submitted' => true], 12);
+    expect([$answer['result']['refused'], $answer['result']['retype']])->toBe([['c_0_5_3_901'], ['c_0_5_3_902']], json_encode($answer, JSON_THROW_ON_ERROR));
+    self::assertStringNotContainsString('typed', json_encode($answer, JSON_THROW_ON_ERROR));
+    expect($this->state())->toBe($before);
+    $logged = (string) file_get_contents($log);
+    unlink($log);
+    expect($logged)->toContain("Variable 'c_0_5_3_901' with Value 'no path'");
+    expect($logged)->toContain("Variable 'c_0_5_3_902'");
+    self::assertStringNotContainsString('SECRET', $logged);
+});
+
+test('only what the templates leave open is taken from the page', function (): void {
+    $this->open();
+    [$status, $answer] = $this->creator('create', ['template_ids' => [5], 'overrides' => ['c_0_5_3_909' => '1200', 'c_0_5_3_905' => 'posted', 'g_0_5_height' => '900', 'd_0_5_3_rrd_step' => '60', 'c_0_5_3_901' => ['/tmp']], 'overrides_submitted' => true], 12);
+    expect([$status, $answer['result']['created'] ?? null])->toBe([0, 1], json_encode($answer, JSON_THROW_ON_ERROR));
+    $created = $this->created();
+    expect([$created['port'], $created['fixed'], $created['path']])->toBe(['1200', 'of the template', '/var']);
+    $settings = fn(string $graph, string $source): array => $this->db->query("SELECT gtg.height, dtd.rrd_step FROM graph_templates_graph gtg, data_template_data dtd WHERE gtg.$graph AND dtd.$source")->fetchAll(\PDO::FETCH_NUM);
+    expect($settings('local_graph_id > 0', 'local_data_id > 0'))->toBe($settings('id = 5', 'id = 3'));
+});
+
+test('a credential is known by its type or either name', function (string $name, string $variable, string $type, bool $credential): void {
+    $this->open();
+    $this->db->prepare('UPDATE data_input_fields SET name = ?, data_name = ?, type_code = ? WHERE id = 909')->execute([$name, $variable, $type]);
+    $prompt = $this->prompts(['template_ids' => [5]])['c_0_5_3_909'];
+    expect([$prompt['kind'], $prompt['value'], $prompt['stored']])->toBe($credential ? ['credential', '', true] : ['text', '1161', false]);
+})->with('custom fields');
+
+test('the trace of data sources holds no credential', function (): void {
+    $this->open();
+    $log = self::$candidate . '/log/trace.log';
+    $this->db->prepare("REPLACE INTO settings (name, value) VALUES ('data_source_trace', 'on'), ('log_destination', '1'), ('path_cactilog', ?)")->execute([$log]);
+    $this->db->exec("UPDATE graph_templates SET test_source = 'on' WHERE id = 5; UPDATE data_template_rrd SET hash = 'r601' WHERE id = 601");
+    $this->creator('create', ['template_ids' => [5], 'overrides' => ['c_0_5_3_902' => 'typed', 'c_0_5_3_908' => 'secret'], 'overrides_submitted' => true], 12);
+    $logged = (string) file_get_contents($log);
+    unlink($log);
+    expect($logged)->toContain('DSTRACE Data source trace omitted, as it can hold credentials');
+    self::assertDoesNotMatchRegularExpression('/hidden|typed|secret/', $logged);
+});
+
+/**
+ * @param list<string> $indexes
+ * @param list<string> $expected
+ */
+test('the rows of a data query follow its order', function (string $order, array $indexes, array $expected): void {
+    $query = $this->page([], $indexes, $order)['data_queries'][0];
+    expect(self::shown($query))->toBe($expected);
+    expect(array_column($query['rows'], 'encoded_index'))->toBe(array_map(md5(...), $expected));
+})->with('index orders');
+
+test('a data query is listed by page and filter', function (): void {
+    $indexes = array_map(strval(...), range(1, 12));
+    $seen = [];
+    foreach ([[1, true], [2, true], [3, false]] as [$page, $next]) {
+        $query = $this->page(['rows' => 5, 'query_pages' => [7 => $page]], $page === 1 ? $indexes : [])['data_queries'][0];
+        expect([$query['page'], $query['has_next']])->toBe([$page, $next]);
+        $seen = [...$seen, ...self::shown($query)];
+    }
+    expect($seen)->toBe($indexes);
+    // Past the last page, for example after a reload with fewer rows, the list starts again.
+    $query = $this->page(['rows' => 5, 'query_pages' => [7 => 9]])['data_queries'][0];
+    expect([$query['page'], $query['has_next'], self::shown($query)])->toBe([1, true, ['1', '2', '3', '4', '5']]);
+    $query = $this->page(['rows' => 5, 'filter' => 'nothing', 'query_pages' => [7 => 9]])['data_queries'][0];
+    expect([$query['page'], $query['has_next'], $query['rows']])->toBe([1, false, []]);
+
+    foreach ([['port 1', ['1', '10', '11', '12']], ['port 12', ['12']], ["' OR 1", []]] as [$filter, $expected]) {
+        $page = $this->page(['filter' => $filter]);
+        expect([$page['filter'], self::shown($page['data_queries'][0]), $page['data_queries'][0]['xml_error']])->toBe([$filter, $expected, false]);
+    }
+    // Without a number of rows the user's own page size counts, and without that the one of the installation.
+    $this->db->exec("REPLACE INTO settings (name, value) VALUES ('num_rows_table', '11')");
+    expect([$this->page()['effective_rows'], $this->page()['data_queries'][0]['has_next']])->toBe([11, true]);
+    $this->db->exec("REPLACE INTO settings_user (user_id, name, value) VALUES (9, 'num_rows_table', '20')");
+    expect([$this->page()['effective_rows'], $this->page()['data_queries'][0]['has_next']])->toBe([20, false]);
+});
+
+test('the list shows what the device has and what is created', function (): void {
+    $this->open();
+    $this->db->exec("INSERT INTO graph_templates (id, hash, name, multiple, test_source) VALUES (6, 'a6', 'Memory', '', ''), (8, 'a8', 'Many times', 'on', ''), (10, 'a10', 'Not on the device', '', '');
+        INSERT INTO host_graph (host_id, graph_template_id) VALUES (12, 6), (12, 8);
+        INSERT INTO host_template (id, hash, name) VALUES (4, 'h4', 'Router'); UPDATE host SET host_template_id = 4 WHERE id = 12;
+        INSERT INTO snmp_query_graph (id, hash, snmp_query_id, name, graph_template_id) VALUES (72, 'd72', 7, 'Errors', 5);
+        INSERT INTO graph_local (id, graph_template_id, host_id, snmp_query_id, snmp_query_graph_id, snmp_index) VALUES (301, 6, 12, 0, 0, ''), (302, 8, 12, 0, 0, ''), (303, 5, 12, 7, 71, '1'), (304, 5, 13, 7, 72, '1')");
+    $page = $this->page([], ['1', '2']);
+    expect([$page['header'], $page['graph_type']])->toBe(['New Graphs for [ B allowed device ] (b.invalid Router)', -2]);
+    expect(array_column($page['devices'], 'id'))->toBe([0, 12]);
+    expect(array_column($page['graph_types'], 'name', 'id'))->toBe([-2 => 'All', -1 => 'Graph Template Based', 7 => 'Probe query']);
+    // A template that a data query uses or that the device has already is not offered again, unless it may be used many times.
+    expect(array_column($page['available_templates'], 'name'))->toBe(['Many times', 'Not on the device']);
+    expect($page['host_templates'])->toBe([['id' => 8, 'name' => 'Many times', 'created' => false], ['id' => 6, 'name' => 'Memory', 'created' => true]]);
+    $query = $page['data_queries'][0];
+    expect([$query['graph_types'], $query['selected_graph_type']])->toBe([[['id' => 72, 'name' => 'Errors'], ['id' => 71, 'name' => 'In/Out Bits']], 72]);
+    expect(array_column($query['rows'], 'created'))->toBe([false, false], 'the other device has the graph of this type');
+
+    // The type that the user made the default, and the rows that have a graph of it.
+    foreach ([['71', 71, [true, false]], ['99', 72, [false, false]]] as [$stored, $selected, $created]) {
+        $this->db->exec("REPLACE INTO settings_user (user_id, name, value) VALUES (9, 'default_sgg_7', '$stored')");
+        $query = $this->page()['data_queries'][0];
+        expect([$query['selected_graph_type'], array_column($query['rows'], 'created')])->toBe([$selected, $created], "default type $stored");
+    }
+    expect(array_column($this->page(['filter' => 'emo'])['host_templates'], 'name'))->toBe(['Memory']);
+});
+
+test('the graph type limits the list and is remembered', function (): void {
+    $lists = fn(array $filters = []): array => array_map(static fn(mixed $value): mixed => is_array($value) ? $value !== [] : $value, array_intersect_key($this->page($filters), ['graph_type' => 0, 'available_templates' => 0, 'data_queries' => 0]));
+    $all = ['graph_type' => -2, 'available_templates' => true, 'data_queries' => true];
+    expect($lists())->toBe($all);
+    expect($lists(['graph_type' => -1]))->toBe(['graph_type' => -1, 'available_templates' => true, 'data_queries' => false]);
+    expect($lists(['graph_type' => 7]))->toBe(['graph_type' => 7, 'available_templates' => false, 'data_queries' => true]);
+    expect($lists(['graph_type' => 8]))->toBe($all, 'a data query the device does not have');
+    foreach (['7' => 7, '-1' => -1, '0' => -2, '-3' => -2] as $stored => $expected) {
+        $this->db->exec("REPLACE INTO settings_user (user_id, name, value) VALUES (9, 'graph_type', '$stored')");
+        expect($lists()['graph_type'])->toBe($expected, "stored graph type $stored");
+    }
+    // One query of two.
+    $this->db->exec("INSERT INTO snmp_query (id, hash, xml_path, name, description, graph_template_id, data_input_id) VALUES (8, '8', '<path_cacti>/resource/snmp_queries/missing.xml', 'Broken query', '', 0, 90); INSERT INTO host_snmp_query (host_id, snmp_query_id) VALUES (12, 8)");
+    expect(array_map(static fn(array $query): array => [$query['name'], $query['xml_error'], array_map(static fn(array $row): string => $row['cells'][1], $query['rows'])], $this->page(['graph_type' => -2])['data_queries']))->toBe([['Broken query', true, []], ['Probe query', false, ['unchanged']]]);
+    expect(array_column($this->page(['graph_type' => 7])['data_queries'], 'name'))->toBe(['Probe query']);
+});
+
+test('each selected row of a data query gets its graph', function (): void {
+    $this->open();
+    $this->page([], ['1', '2', '3']);
+    $selection = ['queries' => [7 => ['graph_type_id' => 71, 'indexes' => [md5('3'), md5('1')]]]];
+    [, $answer] = $this->creator('create', $selection + ['overrides' => array_column($this->prompts($selection), 'value', 'key'), 'overrides_submitted' => true], 12);
+    expect($answer['result'])->toBe(['created' => 2, 'prompts' => []], json_encode($answer, JSON_THROW_ON_ERROR));
+    expect($this->db->query('SELECT graph_template_id, host_id, snmp_query_id, snmp_query_graph_id, snmp_index FROM graph_local ORDER BY snmp_index')->fetchAll(\PDO::FETCH_NUM))->toBe([['5', '12', '7', '71', '1'], ['5', '12', '7', '71', '3']]);
+    expect(array_column($this->page()['data_queries'][0]['rows'], 'created'))->toBe([true, false, true]);
+});
+
+/** @param array<string, mixed> $selection */
+test('a refused selection creates nothing', function (array $selection, string $message): void {
+    $this->open();
+    $before = $this->state();
+    [$status, $answer] = $this->creator('create', $selection, 12);
+    expect([$status, $answer['status'], $answer['result']['message'] ?? null])->toBe([1, 'rejected', $message], json_encode($answer, JSON_THROW_ON_ERROR));
+    expect($this->state())->toBe($before);
+})->with('refused selections');
+
+test('the choices of the page are stored for the user alone', function (): void {
+    $this->open();
+    $this->db->exec("REPLACE INTO settings (name, value) VALUES ('num_rows_table', '40')");
+    $stored = fn(): array => $this->db->query("SELECT CONCAT(user_id, ' ', name), value FROM settings_user ORDER BY name")->fetchAll(\PDO::FETCH_KEY_PAIR);
+    $save = function (?GraphCreationPreference $choice): array {
+        [$status, $answer] = $this->creator('preference', ['settings' => $choice->settings, 'query' => $choice->query, 'item' => $choice->item], 0);
+
+        return [$status, $answer['status'], $answer['result']['message'] ?? null];
+    };
+    expect($save(GraphCreationPreference::filters(100, -1, [100])))->toBe([0, 'ok', null]);
+    expect($stored())->toBe(['9 graph_type' => '-1', '9 num_rows_table' => '100']);
+    expect($save(GraphCreationPreference::filters(-1, 7, [100])))->toBe([0, 'ok', null]);
+    expect($save(GraphCreationPreference::query(7, 71)))->toBe([0, 'ok', null]);
+    $expected = ['9 default_sgg_7' => '71', '9 graph_type' => '7', '9 num_rows_table' => '40'];
+    expect($stored())->toBe($expected);
+
+    foreach ([GraphCreationPreference::filters(100, 8, [100]), GraphCreationPreference::query(7, 72), GraphCreationPreference::query(8, 71)] as $missing) {
+        expect($save($missing))->toBe([1, 'rejected', 'Selected Data Query option does not exist.']);
+    }
+    expect($stored())->toBe($expected);
+});
+
+test('an answer that cannot be separated from other output is no success', function (): void {
+    [$status, $answer] = self::withUnremovableBuffer(fn(): array => $this->creator('catalog', ['host_explicit' => true], 12));
+    expect([$status, $answer['status'], $answer['result']])->toBe([1, 'failed', []]);
+});
+
+test('a data query runs only for a permitted device', function (int $device, string $expected): void {
+    $before = $this->state();
+    [, $answer] = $this->creator('reload_query', ['query_id' => 7], $device);
+
+    expect($answer['status'])->toBe($expected, json_encode($answer, JSON_THROW_ON_ERROR));
+    if ($expected === 'ok') {
+        expect($answer['result'])->toBe(['reloaded' => true]);
+        expect($this->state()['probe_queries'])->toBe([['host_id' => '12', 'snmp_query_id' => '7']]);
+        // The interfaces are sorted by their number. The other device's query and cache are left alone.
+        expect(array_column($this->state()['host_snmp_query'], 'sort_field'))->toBe(['ifIndex', '']);
+        $other = static fn(array $state): array => array_map(static fn(string $table): array => array_values(array_filter($state[$table], static fn(array $row): bool => $row['host_id'] === '13')), ['host_snmp_query', 'host_snmp_cache']);
+        expect(array_map(count(...), $other($before)))->toBe([1, 2]);
+        expect($other($this->state()))->toBe($other($before));
+
+        return;
+    }
+    expect($this->state())->toBe($before);
+})->with('query reloads');
+
+test('a data query that was left out is not called reloaded', function (string $state): void {
+    $this->db->exec("UPDATE host SET $state WHERE id = 12");
+    $before = $this->state();
+    [, $answer] = $this->creator('reload_query', ['query_id' => 7], 12);
+
+    expect([$answer['status'], $answer['result']])->toBe(['ok', ['reloaded' => false]]);
+    expect($this->state())->toBe($before);
+})->with('devices that are not asked');
+
+test('a data query run that did not complete is no success', function (string $change): void {
+    $this->db->exec($change);
+    $before = $this->state();
+    [$status, $answer] = $this->creator('reload_query', ['query_id' => 7], 12);
+
+    expect([$status, $answer['status']])->toBe([1, 'failed'], json_encode($answer, JSON_THROW_ON_ERROR));
+    expect($this->state())->toBe($before);
+})->with('failed query runs');
+
+test('a data query the device does not have is not run', function (): void {
+    $this->db->exec('DELETE FROM host_snmp_query WHERE host_id = 12');
+    [$status, $answer] = $this->creator('reload_query', ['query_id' => 7], 12);
+
+    expect([$status, $answer['status'], $answer['result']])->toBe([1, 'not_found', ['message' => 'Data Query is not associated with the selected Device.']]);
+    expect($this->state()['probe_queries'])->toBe([]);
+});
+
+test('the graph editor creates from a template only on a permitted device', function (int $device, bool $allowed): void {
+    $before = $this->state();
+    [$status, $answer] = $this->runWorker('bin/legacy-graph-editor.php', 'KADUPUL_GRAPH_EDITOR_RESULT', 9, 'save', ['settings' => ['template_spec' => '5', 'host_id' => $device], 'revision' => ''], 0);
+
+    if (!$allowed) {
+        expect([$status, $answer['status'], $answer['result']])->toBe([1, 'denied', []], json_encode($answer, JSON_THROW_ON_ERROR));
+        expect($this->state())->toBe($before);
+
+        return;
+    }
+    expect([$status, $answer['status'], $answer['result']['host_id'] ?? null])->toBe([0, 'ok', $device], json_encode($answer, JSON_THROW_ON_ERROR));
+    $this->assertCreatedOn($device);
+})->with('direct creations');

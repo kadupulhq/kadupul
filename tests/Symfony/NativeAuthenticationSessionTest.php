@@ -7,55 +7,50 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+namespace Kadupul\Tests\NativeAuthenticationSession;
+
+use ArgumentCountError;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\NativeAuthenticationSession;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
-use PHPUnit\Framework\TestCase;
+use RuntimeException;
 use Symfony\Component\HttpFoundation\Request;
 
-final class NativeAuthenticationSessionTest extends TestCase
+use function Kadupul\Tests\isolated;
+
+dataset('longer ids', function (): iterable {
+    yield '48 characters' => [48];
+    yield '64 characters' => [64];
+});
+
+function configureSidLength(int $length): void
 {
-    public static function longerIds(): iterable
-    {
-        yield '48 characters' => [48];
-        yield '64 characters' => [64];
-    }
-
-    private function configureSidLength(int $length): void
-    {
-        $deprecations = [];
-        set_error_handler(static function (int $severity, string $message) use (&$deprecations): bool {
-            if ($severity === E_DEPRECATED && str_contains($message, 'session.sid_length')) {
-                $deprecations[] = $message;
-                return true;
-            }
-            return false;
-        }, E_DEPRECATED);
-        try {
-            self::assertNotFalse(ini_set('session.sid_length', (string) $length));
-        } finally {
-            restore_error_handler();
+    $deprecations = [];
+    set_error_handler(static function (int $severity, string $message) use (&$deprecations): bool {
+        if ($severity === E_DEPRECATED && str_contains($message, 'session.sid_length')) {
+            $deprecations[] = $message;
+            return true;
         }
-        // PHP 8.4 deprecates changing this existing supported setting.
-        self::assertCount(1, $deprecations);
+        return false;
+    }, E_DEPRECATED);
+    try {
+        expect(ini_set('session.sid_length', (string) $length))->not->toBeFalse();
+    } finally {
+        restore_error_handler();
     }
+    // PHP 8.4 deprecates changing this existing supported setting.
+    expect($deprecations)->toHaveCount(1);
+}
 
-    public static function databasePersistenceOutcomes(): iterable
-    {
-        yield 'confirmed insert' => ['valid', true];
-        yield 'silent failed insert' => ['silent', false];
-        yield 'throwing failed insert' => ['throw', false];
-        yield 'unconfirmed zero-row insert' => ['ignored', false];
-    }
+dataset('database persistence outcomes', function (): iterable {
+    yield 'confirmed insert' => ['valid', true];
+    yield 'silent failed insert' => ['silent', false];
+    yield 'throwing failed insert' => ['throw', false];
+    yield 'unconfirmed zero-row insert' => ['ignored', false];
+});
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    #[DataProvider('databasePersistenceOutcomes')]
-    public function testActualDatabaseSessionCloseRequiresConfirmedPersistence(string $mode, bool $admitted): void
-    {
+test('actual database session close requires confirmed persistence', function (string $mode, bool $admitted): void {
+    isolated(function () use ($mode, $admitted): void {
         $pdo = new \PDO('sqlite::memory:');
         $pdo->setAttribute(\PDO::ATTR_ERRMODE, $mode === 'silent' ? \PDO::ERRMODE_SILENT : \PDO::ERRMODE_EXCEPTION);
         $pdo->exec('CREATE TABLE sessions (id TEXT PRIMARY KEY, remote_addr TEXT, access INTEGER, data TEXT, user_id INTEGER, user_agent TEXT)');
@@ -72,141 +67,122 @@ final class NativeAuthenticationSessionTest extends TestCase
         try {
             try {
                 $id = $sessions->establish(9, $request, '127.0.0.1', hash('sha256', 'fixture-password'));
-                self::assertTrue($admitted, 'Failed native persistence must never publish a credential.');
-                self::assertSame(PHP_SESSION_NONE, session_status());
-                self::assertSame(1, (int) $pdo->query('SELECT COUNT(*) FROM sessions')->fetchColumn());
-                self::assertStringContainsString('sess_user_id|i:9;', (string) $pdo->query('SELECT data FROM sessions')->fetchColumn());
-                self::assertStringContainsString('sess_user_credential|s:64:"' . hash('sha256', 'fixture-password') . '";', (string) $pdo->query('SELECT data FROM sessions')->fetchColumn());
+                expect($admitted)->toBeTrue('Failed native persistence must never publish a credential.')
+                    ->and(session_status())->toBe(PHP_SESSION_NONE)
+                    ->and((int) $pdo->query('SELECT COUNT(*) FROM sessions')->fetchColumn())->toBe(1)
+                    ->and((string) $pdo->query('SELECT data FROM sessions')->fetchColumn())->toContain('sess_user_id|i:9;')
+                    ->and((string) $pdo->query('SELECT data FROM sessions')->fetchColumn())->toContain('sess_user_credential|s:64:"' . hash('sha256', 'fixture-password') . '";');
                 $sessions->publish($id, $request);
                 $sessions->revoke($id, $request);
             } catch (\Throwable $failure) {
                 if ($admitted || $failure instanceof \PHPUnit\Framework\AssertionFailedError) {
                     throw $failure;
                 }
-                self::assertInstanceOf(\RuntimeException::class, $failure);
-                self::assertSame(PHP_SESSION_NONE, session_status());
+                expect($failure)->toBeInstanceOf(\RuntimeException::class)
+                    ->and(session_status())->toBe(PHP_SESSION_NONE);
             }
-            self::assertSame(0, (int) $pdo->query('SELECT COUNT(*) FROM sessions')->fetchColumn());
+            expect((int) $pdo->query('SELECT COUNT(*) FROM sessions')->fetchColumn())->toBe(0);
         } finally {
             if (session_status() === PHP_SESSION_ACTIVE) {
                 session_abort();
             }
         }
-    }
+    });
+})->with('database persistence outcomes');
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    #[DataProvider('longerIds')]
-    public function testLongConfiguredFileIdPersistsPublishesAndRevokes(int $length): void
-    {
-        $this->configureSidLength($length);
+test('long configured file id persists publishes and revokes', function (int $length): void {
+    isolated(function () use ($length): void {
+        configureSidLength($length);
         $directory = sys_get_temp_dir() . '/about-long-sid-' . bin2hex(random_bytes(8));
         mkdir($directory);
         session_save_path($directory);
         $configuration = $this->createMock(LegacyConfiguration::class);
         $configuration->method('values')->willReturn(['root' => $directory, 'session_name' => 'AboutLongUnit', 'database_sessions' => false, 'url_path' => '/', 'cookie_domain' => '']);
         $database = $this->createMock(DatabaseConnection::class);
-        $database->expects(self::never())->method('get');
+        $database->expects($this->never())->method('get');
         $sessions = new NativeAuthenticationSession($configuration, $database);
         $request = Request::create('/about');
         try {
             $id = $sessions->establish(9, $request, '127.0.0.1', hash('sha256', 'fixture-password'));
-            self::assertSame($length, strlen($id));
-            self::assertStringContainsString('sess_user_id|i:9;', file_get_contents($directory . '/sess_' . $id));
-            self::assertStringContainsString('sess_user_credential|s:64:"' . hash('sha256', 'fixture-password') . '";', file_get_contents($directory . '/sess_' . $id));
+            expect(strlen($id))->toBe($length)
+                ->and(file_get_contents($directory . '/sess_' . $id))->toContain('sess_user_id|i:9;')
+                ->and(file_get_contents($directory . '/sess_' . $id))->toContain('sess_user_credential|s:64:"' . hash('sha256', 'fixture-password') . '";');
             $sessions->publish($id, $request);
             $sessions->revoke($id, $request);
-            self::assertSame([], glob($directory . '/sess_*'));
+            expect(glob($directory . '/sess_*'))->toBe([]);
         } finally {
             foreach (glob($directory . '/sess_*') as $file) {
                 unlink($file);
             }
             rmdir($directory);
         }
-    }
+    });
+})->with('longer ids');
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    #[DataProvider('longerIds')]
-    public function testDatabaseCapacityRefusesLongConfigurationBeforePersistence(int $length): void
-    {
-        $this->configureSidLength($length);
+test('database capacity refuses long configuration before persistence', function (int $length): void {
+    isolated(function () use ($length): void {
+        configureSidLength($length);
         $configuration = $this->createMock(LegacyConfiguration::class);
         $configuration->method('values')->willReturn(['database_sessions' => true]);
         $database = $this->createMock(DatabaseConnection::class);
-        $database->expects(self::never())->method('get');
-        try {
-            (new NativeAuthenticationSession($configuration, $database))->establish(9, Request::create('/about'), '127.0.0.1', hash('sha256', 'fixture-password'));
-            self::fail('A configured ID larger than VARCHAR(32) must be refused.');
-        } catch (RuntimeException $failure) {
-            self::assertSame('Configured authentication session ID exceeds storage capacity.', $failure->getMessage());
-            self::assertSame(PHP_SESSION_NONE, session_status());
-            self::assertSame('', session_id());
-        }
-    }
+        $database->expects($this->never())->method('get');
+        expect(fn() => (new NativeAuthenticationSession($configuration, $database))->establish(9, Request::create('/about'), '127.0.0.1', hash('sha256', 'fixture-password')))->toThrow(function (RuntimeException $failure): void {
+            expect($failure->getMessage())->toBe('Configured authentication session ID exceeds storage capacity.')
+                ->and(session_status())->toBe(PHP_SESSION_NONE)
+                ->and(session_id())->toBe('');
+        }, message: 'A configured ID larger than VARCHAR(32) must be refused.');
+    });
+})->with('longer ids');
 
-    public static function invalidCredentials(): iterable
-    {
-        yield 'empty' => [''];
-        yield 'short' => ['generation'];
-        yield 'uppercase' => [str_repeat('A', 64)];
-        yield 'nonhexadecimal' => [str_repeat('g', 64)];
-        yield 'trailing whitespace' => [str_repeat('a', 64) . ' '];
-    }
+dataset('invalid credentials', function (): iterable {
+    yield 'empty' => [''];
+    yield 'short' => ['generation'];
+    yield 'uppercase' => [str_repeat('A', 64)];
+    yield 'nonhexadecimal' => [str_repeat('g', 64)];
+    yield 'trailing whitespace' => [str_repeat('a', 64) . ' '];
+});
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    #[DataProvider('invalidCredentials')]
-    public function testMalformedCredentialIsRefusedBeforeAnySessionWrite(string $credential): void
-    {
+test('malformed credential is refused before any session write', function (string $credential): void {
+    isolated(function () use ($credential): void {
         $configuration = $this->createMock(LegacyConfiguration::class);
-        $configuration->expects(self::never())->method('values');
+        $configuration->expects($this->never())->method('values');
         $database = $this->createMock(DatabaseConnection::class);
-        $database->expects(self::never())->method('get');
-        try {
-            (new NativeAuthenticationSession($configuration, $database))->establish(9, Request::create('/about'), '127.0.0.1', $credential);
-            self::fail('A malformed generation must not initialize or write a session.');
-        } catch (RuntimeException $failure) {
-            self::assertSame('Authentication session cannot be established.', $failure->getMessage());
-            self::assertSame(PHP_SESSION_NONE, session_status());
-            self::assertSame('', session_id());
-        }
-    }
+        $database->expects($this->never())->method('get');
+        expect(fn() => (new NativeAuthenticationSession($configuration, $database))->establish(9, Request::create('/about'), '127.0.0.1', $credential))->toThrow(function (RuntimeException $failure): void {
+            expect($failure->getMessage())->toBe('Authentication session cannot be established.')
+                ->and(session_status())->toBe(PHP_SESSION_NONE)
+                ->and(session_id())->toBe('');
+        }, message: 'A malformed generation must not initialize or write a session.');
+    });
+})->with('invalid credentials');
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testOmittedCredentialCannotUseTheFormerSessionApi(): void
-    {
+test('omitted credential cannot use the former session api', function (): void {
+    isolated(function (): void {
         $configuration = $this->createMock(LegacyConfiguration::class);
-        $configuration->expects(self::never())->method('values');
+        $configuration->expects($this->never())->method('values');
         $database = $this->createMock(DatabaseConnection::class);
-        $database->expects(self::never())->method('get');
+        $database->expects($this->never())->method('get');
         try {
             (new NativeAuthenticationSession($configuration, $database))->establish(9, Request::create('/about'), '127.0.0.1');
-            self::fail('An omitted generation must not initialize or write a session.');
+            $this->fail('An omitted generation must not initialize or write a session.');
         } catch (ArgumentCountError) {
-            self::assertSame(PHP_SESSION_NONE, session_status());
-            self::assertSame('', session_id());
+            expect(session_status())->toBe(PHP_SESSION_NONE)
+                ->and(session_id())->toBe('');
         }
-    }
+    });
+});
 
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testAnInstallationWithoutASessionNameStartsNoSession(): void
-    {
+test('an installation without a session name starts no session', function (): void {
+    isolated(function (): void {
         $configuration = $this->createMock(LegacyConfiguration::class);
         $configuration->method('values')->willReturn(['root' => sys_get_temp_dir(), 'database_sessions' => false, 'url_path' => '/', 'cookie_domain' => '']);
         $database = $this->createMock(DatabaseConnection::class);
-        $database->expects(self::never())->method('get');
-        ini_set('session.sid_length', '48');
+        $database->expects($this->never())->method('get');
+        configureSidLength(48);
 
-        try {
-            (new NativeAuthenticationSession($configuration, $database))->establish(9, Request::create('/about'), '127.0.0.1', str_repeat('a', 64));
-            self::fail('A session was started under no name.');
-        } catch (RuntimeException $failure) {
-            self::assertSame('Authentication session name is not configured.', $failure->getMessage());
-            self::assertSame(PHP_SESSION_NONE, session_status());
-        }
-    }
-}
+        expect(fn() => (new NativeAuthenticationSession($configuration, $database))->establish(9, Request::create('/about'), '127.0.0.1', str_repeat('a', 64)))->toThrow(function (RuntimeException $failure): void {
+            expect($failure->getMessage())->toBe('Authentication session name is not configured.')
+                ->and(session_status())->toBe(PHP_SESSION_NONE);
+        }, message: 'A session was started under no name.');
+    });
+});

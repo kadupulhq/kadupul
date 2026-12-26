@@ -35,23 +35,22 @@ use Kadupul\Platform\Infrastructure\Persistence\CactiSchemaFile;
 use Kadupul\Platform\Infrastructure\Persistence\DbalTableConversion;
 use Kadupul\Platform\Infrastructure\Persistence\MaintenanceConnections;
 use Kadupul\Tests\Fixtures\RealMariaDb;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\Filesystem\Filesystem;
 
-final class InstallerTableConversionTest extends TestCase
+abstract class InstallerTableConversionFixture extends TestCase
 {
     use RealMariaDb;
 
-    private const string HEADER = "NOTE: Repairing Tables for Local Database\nConverting Database Tables to InnoDB and  utf8 with less than '1000000' Records\n";
+    protected const string HEADER = "NOTE: Repairing Tables for Local Database\nConverting Database Tables to InnoDB and  utf8 with less than '1000000' Records\n";
 
     /** A local database with a MyISAM "host", a converted "settings" and a "big" table over the row limit. */
-    private function conversion(bool $ok = true, bool $innodb = true, bool $filePerTable = true): TableConversion&MockObject
+    protected function conversion(bool $ok = true, bool $innodb = true, bool $filePerTable = true): TableConversion&MockObject
     {
         $conversion = $this->createMock(TableConversion::class);
-        $conversion->method('tableStatuses')->with(DatabaseTarget::Local)->willReturn(new TableCatalog([
+        $conversion->expects(test()->atLeastOnce())->method('tableStatuses')->with(DatabaseTarget::Local)->willReturn(new TableCatalog([
             'host' => new TableStatus('MyISAM', 'latin1_swedish_ci', 'Compact', 2),
             'settings' => new TableStatus('InnoDB', 'utf8mb4_unicode_ci', 'Dynamic', 40),
             'big' => new TableStatus('MyISAM', 'latin1_swedish_ci', 'Fixed', 1000000),
@@ -64,48 +63,9 @@ final class InstallerTableConversionTest extends TestCase
         return $conversion;
     }
 
-    private function adapter(TableConversion $conversion): InstallerTableConversion
+    protected function adapter(TableConversion $conversion): InstallerTableConversion
     {
         return new InstallerTableConversion($conversion, new TableConversionStep($conversion));
-    }
-
-    public function testItConvertsATableWithNoOperatorPresent(): void
-    {
-        $conversion = $this->conversion();
-        // The installer's own flags: --utf8 --innodb --dynamic, on the local database.
-        $conversion->expects(self::once())->method('convert')
-            ->with(DatabaseTarget::Local, 'host', new TableChange(true, TableCharset::Utf8mb4, true))
-            ->willReturn(true);
-        $result = $this->adapter($conversion)->convert('host');
-        self::assertTrue($result->dequeues());
-        self::assertSame(self::HEADER . "Converting Table > 'host' Successful\n", $result->output);
-        // Nothing that could name or check an operator, or audit one, is wired in.
-        $parameters = array_map(
-            static fn(\ReflectionParameter $parameter): string => (string) $parameter->getType(),
-            (new \ReflectionMethod(InstallerTableConversion::class, '__construct'))->getParameters(),
-        );
-        self::assertSame([TableConversion::class, TableConversionStep::class], $parameters);
-    }
-
-    public function testTheCliPathStillRefusesWithoutAnOperator(): void
-    {
-        // An installation with no admin_user and no accounts: nobody can be the operator.
-        $db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
-        foreach ([
-            'CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)',
-            'CREATE TABLE user_auth (id INTEGER PRIMARY KEY, username TEXT, enabled TEXT, locked TEXT, must_change_password TEXT)',
-            'CREATE TABLE user_auth_realm (user_id INTEGER, realm_id INTEGER)',
-            'CREATE TABLE user_auth_group (id INTEGER, enabled TEXT)',
-            'CREATE TABLE user_auth_group_members (group_id INTEGER, user_id INTEGER)',
-            'CREATE TABLE user_auth_group_realm (group_id INTEGER, realm_id INTEGER)',
-        ] as $statement) {
-            $db->executeStatement($statement);
-        }
-        $conversion = $this->createMock(TableConversion::class);
-        $conversion->expects(self::never())->method(self::anything());
-        $convert = new ConvertTables(new MaintenanceTarget(new CliConsoleAccess($db, $db), $this->createStub(DatabaseMaintenance::class)), $conversion, new TableConversionStep($conversion), new SchemaChangeAudit($this->createStub(AuditTrail::class)));
-        $this->expectException(InstallationAccessDenied::class);
-        $convert(new ConversionOptions([ConversionFlag::Utf8, ConversionFlag::Innodb, ConversionFlag::Dynamic], 'host', [], '1000000'), false, null, true);
     }
 
     /**
@@ -123,98 +83,131 @@ final class InstallerTableConversionTest extends TestCase
         yield 'too large' => ['big', true, false, "Skipping Table > 'big' too many rows '1000000'\n"];
         yield 'not listed' => ['Host', true, false, "Converting Table > 'Host' Failed\n"];
     }
-
-    #[DataProvider('tables')]
-    public function testEachTableResultMapsToTheInstallersDecision(string $table, bool $ok, bool $dequeues, string $line): void
-    {
-        $result = $this->adapter($this->conversion($ok))->convert($table);
-        self::assertSame($dequeues, $result->dequeues());
-        self::assertSame(self::HEADER . $line, $result->output);
-    }
-
-    public function testEveryTableResultIsMapped(): void
-    {
-        $options = new ConversionOptions([ConversionFlag::Utf8, ConversionFlag::Innodb, ConversionFlag::Dynamic], 'host', [], '1000000');
-        foreach (TableResult::cases() as $case) {
-            $outcome = new TableOutcome('host', $case, 2, null, true);
-            if ($case === TableResult::Planned) {
-                // The installer always applies; a plan reaching it is a bug, and
-                // InstallerTableConversion::run() turns it into a kept table.
-                try {
-                    InstallerTableResult::table($outcome, $options);
-                    self::fail('A planned table must not reach the installer.');
-                } catch (\LogicException) {
-                    continue;
-                }
-            }
-            self::assertSame($case === TableResult::Converted, InstallerTableResult::table($outcome, $options)->dequeues(), $case->value);
-        }
-    }
-
-    public function testWhatStopsInnodbWorkKeepsTheTableQueued(): void
-    {
-        $conversion = $this->conversion(true, false);
-        $conversion->expects(self::never())->method('convert');
-        $result = $this->adapter($conversion)->convert('host');
-        self::assertFalse($result->dequeues());
-        self::assertSame(self::HEADER . "InnoDB Engine is not enabled\n", $result->output);
-        // The original printed this refusal without a newline, and the log line kept that.
-        $result = $this->adapter($this->conversion(true, true, false))->convert('host');
-        self::assertFalse($result->dequeues());
-        self::assertSame(self::HEADER . 'innodb_file_per_table not enabled', $result->output);
-        $this->expectException(\LogicException::class);
-        InstallerTableResult::stopped(ConversionOutcome::Completed, new ConversionOptions([ConversionFlag::Utf8], null, [], '1000000'));
-    }
-
-    public function testAFailureKeepsTheTableQueuedAndNamesOnlyTheExceptionClass(): void
-    {
-        $result = InstallerTableResult::failed(new \RuntimeException("SQLSTATE[28000] Access denied for user 'cacti'@'db.internal'"));
-        self::assertFalse($result->dequeues());
-        self::assertSame("ERROR: Table conversion failed\n", $result->output);
-        // lib/installer.php logs this at normal verbosity, so it must never carry the message.
-        self::assertSame(\RuntimeException::class, $result->error);
-        self::assertNull($this->adapter($this->conversion())->convert('host')->error);
-    }
-
-    public function testRunFailsClosedWhenTheInstallationCannotBeRead(): void
-    {
-        if (is_file(dirname(__DIR__, 2) . '/include/config.php')) {
-            self::markTestSkipped('This checkout has an include/config.php, so run() would reach a real database.');
-        }
-        // With no include/config.php the local connection cannot be configured.
-        $result = InstallerTableConversion::run('host');
-        self::assertFalse($result->dequeues());
-        self::assertSame("ERROR: Table conversion failed\n", $result->output);
-        self::assertSame(\RuntimeException::class, $result->error);
-    }
-
-    public function testTheProductionContainerExposesTheAdapterToTheInstaller(): void
-    {
-        $kernel = new Kernel('prod', false);
-        try {
-            $kernel->boot();
-            self::assertInstanceOf(InstallerTableConversion::class, $kernel->getContainer()->get(InstallerTableConversion::class));
-        } finally {
-            $kernel->shutdown();
-        }
-    }
-
-    public function testAgainstARealMariaDb(): void
-    {
-        $db = $this->realMariaDb();
-        $root = sys_get_temp_dir() . '/kadupul-installer-convert-' . bin2hex(random_bytes(8));
-        try {
-            $db->executeStatement('DROP TABLE IF EXISTS kadupul_installer_probe');
-            $db->executeStatement("CREATE TABLE kadupul_installer_probe (id INT UNSIGNED NOT NULL PRIMARY KEY) ENGINE=MyISAM DEFAULT CHARSET=latin1 ROW_FORMAT=COMPACT");
-            $conversion = new DbalTableConversion(new CactiSchemaFile($root, new Filesystem()), new MaintenanceConnections($db, $db, new LegacyOperatorLog($root, new Filesystem(), new MockClock())));
-            $result = $this->adapter($conversion)->convert('kadupul_installer_probe');
-            self::assertSame(self::HEADER . "Converting Table > 'kadupul_installer_probe' Successful\n", $result->output);
-            self::assertTrue($result->dequeues());
-            $status = $conversion->tableStatuses(DatabaseTarget::Local)->status('kadupul_installer_probe');
-            self::assertSame(['InnoDB', 'utf8mb4_unicode_ci', 'Dynamic'], [$status?->engine, $status?->collation, $status?->rowFormat]);
-        } finally {
-            $db->executeStatement('DROP TABLE IF EXISTS kadupul_installer_probe');
-            (new Filesystem())->remove($root);
-        }
-    }
 }
+
+pest()->extend(InstallerTableConversionFixture::class);
+
+dataset('tables', InstallerTableConversionFixture::tables(...));
+
+test('it converts a table with no operator present', function (): void {
+    $conversion = $this->conversion();
+    // The installer's own flags: --utf8 --innodb --dynamic, on the local database.
+    $conversion->expects(self::once())->method('convert')
+        ->with(DatabaseTarget::Local, 'host', new TableChange(true, TableCharset::Utf8mb4, true))
+        ->willReturn(true);
+    $result = $this->adapter($conversion)->convert('host');
+    expect($result->dequeues())->toBeTrue();
+    expect($result->output)->toBe(self::HEADER . "Converting Table > 'host' Successful\n");
+    // Nothing that could name or check an operator, or audit one, is wired in.
+    $parameters = array_map(
+        static fn(\ReflectionParameter $parameter): string => (string) $parameter->getType(),
+        (new \ReflectionMethod(InstallerTableConversion::class, '__construct'))->getParameters(),
+    );
+    expect($parameters)->toBe([TableConversion::class, TableConversionStep::class]);
+});
+
+test('the cli path still refuses without an operator', function (): void {
+    // An installation with no admin_user and no accounts: nobody can be the operator.
+    $db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    foreach ([
+        'CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)',
+        'CREATE TABLE user_auth (id INTEGER PRIMARY KEY, username TEXT, enabled TEXT, locked TEXT, must_change_password TEXT)',
+        'CREATE TABLE user_auth_realm (user_id INTEGER, realm_id INTEGER)',
+        'CREATE TABLE user_auth_group (id INTEGER, enabled TEXT)',
+        'CREATE TABLE user_auth_group_members (group_id INTEGER, user_id INTEGER)',
+        'CREATE TABLE user_auth_group_realm (group_id INTEGER, realm_id INTEGER)',
+    ] as $statement) {
+        $db->executeStatement($statement);
+    }
+    $conversion = $this->createMock(TableConversion::class);
+    $conversion->expects(self::never())->method(self::anything());
+    $convert = new ConvertTables(new MaintenanceTarget(new CliConsoleAccess($db, $db), $this->createStub(DatabaseMaintenance::class)), $conversion, new TableConversionStep($conversion), new SchemaChangeAudit($this->createStub(AuditTrail::class)));
+    $this->expectException(InstallationAccessDenied::class);
+    $convert(new ConversionOptions([ConversionFlag::Utf8, ConversionFlag::Innodb, ConversionFlag::Dynamic], 'host', [], '1000000'), false, null, true);
+});
+
+test('each table result maps to the installers decision', function (string $table, bool $ok, bool $dequeues, string $line): void {
+    $result = $this->adapter($this->conversion($ok))->convert($table);
+    expect($result->dequeues())->toBe($dequeues);
+    expect($result->output)->toBe(self::HEADER . $line);
+})->with('tables');
+
+test('every table result is mapped', function (): void {
+    $options = new ConversionOptions([ConversionFlag::Utf8, ConversionFlag::Innodb, ConversionFlag::Dynamic], 'host', [], '1000000');
+    foreach (TableResult::cases() as $case) {
+        $outcome = new TableOutcome('host', $case, 2, null, true);
+        if ($case === TableResult::Planned) {
+            // The installer always applies; a plan reaching it is a bug, and
+            // InstallerTableConversion::run() turns it into a kept table.
+            try {
+                InstallerTableResult::table($outcome, $options);
+                self::fail('A planned table must not reach the installer.');
+            } catch (\LogicException) {
+                continue;
+            }
+        }
+        expect(InstallerTableResult::table($outcome, $options)->dequeues())->toBe($case === TableResult::Converted, $case->value);
+    }
+});
+
+test('what stops innodb work keeps the table queued', function (): void {
+    $conversion = $this->conversion(true, false);
+    $conversion->expects(self::never())->method('convert');
+    $result = $this->adapter($conversion)->convert('host');
+    expect($result->dequeues())->toBeFalse();
+    expect($result->output)->toBe(self::HEADER . "InnoDB Engine is not enabled\n");
+    // The original printed this refusal without a newline, and the log line kept that.
+    $result = $this->adapter($this->conversion(true, true, false))->convert('host');
+    expect($result->dequeues())->toBeFalse();
+    expect($result->output)->toBe(self::HEADER . 'innodb_file_per_table not enabled');
+    $this->expectException(\LogicException::class);
+    InstallerTableResult::stopped(ConversionOutcome::Completed, new ConversionOptions([ConversionFlag::Utf8], null, [], '1000000'));
+});
+
+test('a failure keeps the table queued and names only the exception class', function (): void {
+    $result = InstallerTableResult::failed(new \RuntimeException("SQLSTATE[28000] Access denied for user 'cacti'@'db.internal'"));
+    expect($result->dequeues())->toBeFalse();
+    expect($result->output)->toBe("ERROR: Table conversion failed\n");
+    // lib/installer.php logs this at normal verbosity, so it must never carry the message.
+    expect($result->error)->toBe(\RuntimeException::class);
+    expect($this->adapter($this->conversion())->convert('host')->error)->toBeNull();
+});
+
+test('run fails closed when the installation cannot be read', function (): void {
+    if (is_file(dirname(__DIR__, 2) . '/include/config.php')) {
+        self::markTestSkipped('This checkout has an include/config.php, so run() would reach a real database.');
+    }
+    // With no include/config.php the local connection cannot be configured.
+    $result = InstallerTableConversion::run('host');
+    expect($result->dequeues())->toBeFalse();
+    expect($result->output)->toBe("ERROR: Table conversion failed\n");
+    expect($result->error)->toBe(\RuntimeException::class);
+});
+
+test('the production container exposes the adapter to the installer', function (): void {
+    $kernel = new Kernel('prod', false);
+    try {
+        $kernel->boot();
+        expect($kernel->getContainer()->get(InstallerTableConversion::class))->toBeInstanceOf(InstallerTableConversion::class);
+    } finally {
+        $kernel->shutdown();
+    }
+});
+
+test('against a real maria db', function (): void {
+    $db = $this->realMariaDb();
+    $root = sys_get_temp_dir() . '/kadupul-installer-convert-' . bin2hex(random_bytes(8));
+    try {
+        $db->executeStatement('DROP TABLE IF EXISTS kadupul_installer_probe');
+        $db->executeStatement("CREATE TABLE kadupul_installer_probe (id INT UNSIGNED NOT NULL PRIMARY KEY) ENGINE=MyISAM DEFAULT CHARSET=latin1 ROW_FORMAT=COMPACT");
+        $conversion = new DbalTableConversion(new CactiSchemaFile($root, new Filesystem()), new MaintenanceConnections($db, $db, new LegacyOperatorLog($root, new Filesystem(), new MockClock())));
+        $result = $this->adapter($conversion)->convert('kadupul_installer_probe');
+        expect($result->output)->toBe(self::HEADER . "Converting Table > 'kadupul_installer_probe' Successful\n");
+        expect($result->dequeues())->toBeTrue();
+        $status = $conversion->tableStatuses(DatabaseTarget::Local)->status('kadupul_installer_probe');
+        expect([$status?->engine, $status?->collation, $status?->rowFormat])->toBe(['InnoDB', 'utf8mb4_unicode_ci', 'Dynamic']);
+    } finally {
+        $db->executeStatement('DROP TABLE IF EXISTS kadupul_installer_probe');
+        (new Filesystem())->remove($root);
+    }
+});

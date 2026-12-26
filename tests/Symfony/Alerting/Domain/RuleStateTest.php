@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace Kadupul\Tests\Alerting\Domain;
+namespace Kadupul\Tests\Alerting\Domain\RuleState;
 
 use Kadupul\Alerting\Domain\Evaluation\InvalidRuleState;
 use Kadupul\Alerting\Domain\Evaluation\RuleState;
@@ -15,238 +15,216 @@ use Kadupul\Alerting\Domain\Evaluation\Transition;
 use Kadupul\Alerting\Domain\Evaluation\Verdict;
 use Kadupul\Alerting\Domain\Rule\Comparator;
 use Kadupul\Alerting\Domain\Rule\ThresholdRule;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
-final class RuleStateTest extends TestCase
+beforeEach(function (): void {
+    $this->time = 1000;
+});
+
+/** Counts one verdict from the next, newer observation. */
+function feed(RuleState $state, Verdict $verdict, ThresholdRule $rule): Transition
 {
-    private int $time = 1000;
-
-    /** Counts one verdict from the next, newer observation. */
-    private function feed(RuleState $state, Verdict $verdict, ThresholdRule $rule): Transition
-    {
-        return $verdict === Verdict::Unknown ? $state->markUnknown() : $state->advanceAt($verdict, $rule, ++$this->time);
-    }
-
-    /** Feed values through evaluate() and advanceAt(), the way the evaluator does. */
-    private function step(RuleState $state, ThresholdRule $rule, ?float $value): Transition
-    {
-        return $this->feed($state, $rule->evaluate($value, $state->isOpen()), $rule);
-    }
-
-    public function testBreachOpensOnlyAfterForCycles(): void
-    {
-        $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 3);
-        $state = new RuleState();
-
-        self::assertSame(Transition::None, $this->feed($state, Verdict::Breach, $rule));
-        self::assertSame(Transition::None, $this->feed($state, Verdict::Breach, $rule));
-        self::assertFalse($state->isOpen());
-        self::assertSame(Transition::Opened, $this->feed($state, Verdict::Breach, $rule));
-        self::assertTrue($state->isOpen());
-        self::assertSame(Transition::None, $this->feed($state, Verdict::Breach, $rule));
-    }
-
-    public function testAnOkVerdictResetsTheBreachRun(): void
-    {
-        $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 2);
-        $state = new RuleState();
-
-        $this->feed($state, Verdict::Breach, $rule);
-        $this->feed($state, Verdict::Ok, $rule);
-
-        self::assertSame(Transition::None, $this->feed($state, Verdict::Breach, $rule));
-        self::assertSame(Transition::Opened, $this->feed($state, Verdict::Breach, $rule));
-    }
-
-    public function testHysteresisHoldsOpenBetweenClearAndTrigger(): void
-    {
-        $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 1);
-        $state = new RuleState();
-
-        self::assertSame(Transition::Opened, $this->step($state, $rule, 95.0));
-        self::assertSame(Transition::None, $this->step($state, $rule, 85.0));
-        self::assertTrue($state->isOpen());
-        self::assertSame(Transition::Recovered, $this->step($state, $rule, 70.0));
-        self::assertFalse($state->isOpen());
-    }
-
-    public function testRecoveryNeedsForCyclesConsecutiveOkVerdicts(): void
-    {
-        $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 2);
-        $state = new RuleState();
-        $this->feed($state, Verdict::Breach, $rule);
-        $this->feed($state, Verdict::Breach, $rule);
-
-        self::assertSame(Transition::None, $this->step($state, $rule, 70.0));
-        // A value between the thresholds holds the counters rather than resetting them.
-        self::assertSame(Transition::None, $this->step($state, $rule, 85.0));
-        self::assertSame(Transition::Recovered, $this->step($state, $rule, 70.0));
-    }
-
-    public function testFlappingAroundThresholdOpensOnce(): void
-    {
-        $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 1);
-        $state = new RuleState();
-        $transitions = [];
-
-        foreach ([91.0, 89.0, 91.0, 89.0, 91.0] as $value) {
-            $transitions[] = $this->step($state, $rule, $value);
-        }
-
-        self::assertSame(1, count(array_filter($transitions, static fn(Transition $t): bool => $t === Transition::Opened)));
-        self::assertNotContains(Transition::Recovered, $transitions);
-    }
-
-    public function testUnknownNeverRecoversAnOpenIncident(): void
-    {
-        $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 1);
-        $state = new RuleState();
-        $this->step($state, $rule, 95.0);
-
-        self::assertSame(Transition::BecameUnknown, $this->step($state, $rule, null));
-        self::assertTrue($state->isOpen());
-        // Still unknown: reported once, not on every cycle.
-        self::assertSame(Transition::None, $this->step($state, $rule, null));
-        self::assertTrue($state->isOpen());
-        // Unknown did not count as ok, but for_cycles is 1, so one real ok recovers.
-        self::assertSame(Transition::Recovered, $this->step($state, $rule, 70.0));
-    }
-
-    public function testUnknownLeavesCountersAndClosedStateAlone(): void
-    {
-        $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 2);
-        $state = new RuleState();
-
-        $this->feed($state, Verdict::Breach, $rule);
-        self::assertSame(Transition::None, $state->markUnknown());
-        self::assertFalse($state->isUnknown(), 'Only an open incident is marked unknown.');
-        self::assertSame(Transition::Opened, $this->feed($state, Verdict::Breach, $rule));
-    }
-
-    /** @return array{RuleState, ThresholdRule} */
-    private function openIncident(int $forCycles): array
-    {
-        $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, $forCycles);
-        $state = new RuleState();
-        for ($i = 0; $i < $forCycles; ++$i) {
-            $this->feed($state, Verdict::Breach, $rule);
-        }
-        self::assertTrue($state->isOpen());
-
-        return [$state, $rule];
-    }
-
-    public function testABreachResetsTheRecoveryRun(): void
-    {
-        [$state, $rule] = $this->openIncident(2);
-
-        self::assertSame(Transition::None, $this->feed($state, Verdict::Ok, $rule));
-        self::assertSame(Transition::None, $this->feed($state, Verdict::Breach, $rule));
-        self::assertSame(Transition::None, $this->feed($state, Verdict::Ok, $rule));
-        self::assertTrue($state->isOpen());
-        self::assertSame(Transition::Recovered, $this->feed($state, Verdict::Ok, $rule));
-    }
-
-    public function testUnknownNeitherCountsAsOkNorResetsTheRecoveryRun(): void
-    {
-        // ADR 0011 decision 4: unknown does not change the consecutive counters.
-        [$state, $rule] = $this->openIncident(2);
-
-        self::assertSame(Transition::None, $this->feed($state, Verdict::Ok, $rule));
-        self::assertSame(Transition::BecameUnknown, $state->markUnknown());
-        self::assertSame(1, $state->consecutiveOks());
-        self::assertSame(Transition::Recovered, $this->feed($state, Verdict::Ok, $rule));
-    }
-
-    public function testAHoldEndsAnUnknownRun(): void
-    {
-        [$state, $rule] = $this->openIncident(2);
-
-        self::assertSame(Transition::BecameUnknown, $state->markUnknown());
-        self::assertSame(Transition::None, $this->feed($state, Verdict::Hold, $rule));
-        self::assertSame(Transition::BecameUnknown, $state->markUnknown());
-    }
-
-    public function testAnObservationNotNewerThanTheLastCountedIsIgnored(): void
-    {
-        $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 2);
-        $state = new RuleState();
-
-        self::assertTrue($state->isNewer(100));
-        self::assertSame(Transition::None, $state->advanceAt(Verdict::Breach, $rule, 100));
-        self::assertSame(100, $state->lastObservedAt());
-        self::assertFalse($state->isNewer(100));
-        self::assertSame(Transition::None, $state->advanceAt(Verdict::Breach, $rule, 100));
-        self::assertSame(Transition::None, $state->advanceAt(Verdict::Breach, $rule, 99));
-        self::assertSame(1, $state->consecutiveBreaches());
-        self::assertSame(100, $state->lastObservedAt());
-        self::assertSame(Transition::Opened, $state->advanceAt(Verdict::Breach, $rule, 101));
-    }
-
-    public function testUnknownLeavesTheLastObservationTime(): void
-    {
-        $state = new RuleState(true, 1, 0, false, 100);
-
-        $state->markUnknown();
-
-        self::assertSame(100, $state->lastObservedAt());
-    }
-
-    public function testAnUnknownVerdictNeedsMarkUnknownNotAnObservationTime(): void
-    {
-        $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 1);
-        $state = new RuleState();
-
-        try {
-            $state->advanceAt(Verdict::Unknown, $rule, 100);
-            self::fail('An unknown verdict was counted as an observation.');
-        } catch (\InvalidArgumentException) {
-            self::assertNull($state->lastObservedAt());
-        }
-    }
-
-    public function testCountersSaturateInsteadOfOverflowingTheColumn(): void
-    {
-        $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 1);
-        $state = new RuleState(true, RuleState::COUNTER_LIMIT, 0, false, 100);
-
-        self::assertSame(Transition::None, $state->advanceAt(Verdict::Breach, $rule, 101));
-        self::assertSame(RuleState::COUNTER_LIMIT, $state->consecutiveBreaches());
-        self::assertSame(101, $state->lastObservedAt());
-    }
-
-    public function testEqualityComparesEveryField(): void
-    {
-        $state = new RuleState(true, 2, 0, true, 100);
-
-        self::assertTrue($state->equals(new RuleState(true, 2, 0, true, 100)));
-        self::assertFalse($state->equals(new RuleState(true, 2, 0, false, 100)));
-        self::assertFalse($state->equals(new RuleState(true, 3, 0, true, 100)));
-        self::assertFalse($state->equals(new RuleState(true, 2, 0, true, 101)));
-        self::assertFalse($state->equals(new RuleState(false, 2, 0, false, 100)));
-        self::assertFalse((new RuleState(true, 0, 1, false, 100))->equals(new RuleState(true, 0, 2, false, 100)));
-    }
-
-    /** @return iterable<string, array{bool, int, int, bool, ?int}> */
-    public static function impossibleStates(): iterable
-    {
-        yield 'negative breach count' => [false, -1, 0, false, 100];
-        yield 'negative ok count' => [true, 0, -1, false, 100];
-        yield 'breach count above the column' => [true, RuleState::COUNTER_LIMIT + 1, 0, false, 100];
-        yield 'ok count above the column' => [true, 0, RuleState::COUNTER_LIMIT + 1, false, 100];
-        yield 'closed with an ok run' => [false, 0, 1, false, 100];
-        yield 'unknown while closed' => [false, 0, 0, true, 100];
-        yield 'breach and ok runs at once' => [true, 1, 1, false, 100];
-        yield 'open with no observation' => [true, 1, 0, false, null];
-        yield 'counted with no observation' => [false, 1, 0, false, null];
-        yield 'negative observation time' => [false, 0, 0, false, -1];
-    }
-
-    #[DataProvider('impossibleStates')]
-    public function testRefusesAStateNoVerdictSequenceCanReach(bool $open, int $breaches, int $oks, bool $unknown, ?int $lastObservedAt): void
-    {
-        $this->expectException(InvalidRuleState::class);
-        new RuleState($open, $breaches, $oks, $unknown, $lastObservedAt);
-    }
+    return $verdict === Verdict::Unknown ? $state->markUnknown() : $state->advanceAt($verdict, $rule, ++test()->time);
 }
+
+/** Feed values through evaluate() and advanceAt(), the way the evaluator does. */
+function step(RuleState $state, ThresholdRule $rule, ?float $value): Transition
+{
+    return feed($state, $rule->evaluate($value, $state->isOpen()), $rule);
+}
+
+test('breach opens only after for cycles', function (): void {
+    $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 3);
+    $state = new RuleState();
+
+    expect(feed($state, Verdict::Breach, $rule))->toBe(Transition::None)
+        ->and(feed($state, Verdict::Breach, $rule))->toBe(Transition::None)
+        ->and($state->isOpen())->toBeFalse()
+        ->and(feed($state, Verdict::Breach, $rule))->toBe(Transition::Opened)
+        ->and($state->isOpen())->toBeTrue()
+        ->and(feed($state, Verdict::Breach, $rule))->toBe(Transition::None);
+});
+
+test('an ok verdict resets the breach run', function (): void {
+    $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 2);
+    $state = new RuleState();
+
+    feed($state, Verdict::Breach, $rule);
+    feed($state, Verdict::Ok, $rule);
+
+    expect(feed($state, Verdict::Breach, $rule))->toBe(Transition::None)
+        ->and(feed($state, Verdict::Breach, $rule))->toBe(Transition::Opened);
+});
+
+test('hysteresis holds open between clear and trigger', function (): void {
+    $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 1);
+    $state = new RuleState();
+
+    expect(step($state, $rule, 95.0))->toBe(Transition::Opened)
+        ->and(step($state, $rule, 85.0))->toBe(Transition::None)
+        ->and($state->isOpen())->toBeTrue()
+        ->and(step($state, $rule, 70.0))->toBe(Transition::Recovered)
+        ->and($state->isOpen())->toBeFalse();
+});
+
+test('recovery needs for cycles consecutive ok verdicts', function (): void {
+    $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 2);
+    $state = new RuleState();
+    feed($state, Verdict::Breach, $rule);
+    feed($state, Verdict::Breach, $rule);
+
+    expect(step($state, $rule, 70.0))->toBe(Transition::None);
+    // A value between the thresholds holds the counters rather than resetting them.
+    expect(step($state, $rule, 85.0))->toBe(Transition::None)
+        ->and(step($state, $rule, 70.0))->toBe(Transition::Recovered);
+});
+
+test('flapping around threshold opens once', function (): void {
+    $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 1);
+    $state = new RuleState();
+    $transitions = [];
+
+    foreach ([91.0, 89.0, 91.0, 89.0, 91.0] as $value) {
+        $transitions[] = step($state, $rule, $value);
+    }
+
+    expect(count(array_filter($transitions, static fn(Transition $t): bool => $t === Transition::Opened)))->toBe(1)
+        ->and($transitions)->not->toContain(Transition::Recovered);
+});
+
+test('unknown never recovers an open incident', function (): void {
+    $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 1);
+    $state = new RuleState();
+    step($state, $rule, 95.0);
+
+    expect(step($state, $rule, null))->toBe(Transition::BecameUnknown)
+        ->and($state->isOpen())->toBeTrue();
+    // Still unknown: reported once, not on every cycle.
+    expect(step($state, $rule, null))->toBe(Transition::None)
+        ->and($state->isOpen())->toBeTrue();
+    // Unknown did not count as ok, but for_cycles is 1, so one real ok recovers.
+    expect(step($state, $rule, 70.0))->toBe(Transition::Recovered);
+});
+
+test('unknown leaves counters and closed state alone', function (): void {
+    $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 2);
+    $state = new RuleState();
+
+    feed($state, Verdict::Breach, $rule);
+    expect($state->markUnknown())->toBe(Transition::None)
+        ->and($state->isUnknown())->toBeFalse('Only an open incident is marked unknown.')
+        ->and(feed($state, Verdict::Breach, $rule))->toBe(Transition::Opened);
+});
+
+/** @return array{RuleState, ThresholdRule} */
+function openIncident(int $forCycles): array
+{
+    $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, $forCycles);
+    $state = new RuleState();
+    for ($i = 0; $i < $forCycles; ++$i) {
+        feed($state, Verdict::Breach, $rule);
+    }
+    expect($state->isOpen())->toBeTrue();
+
+    return [$state, $rule];
+}
+
+test('a breach resets the recovery run', function (): void {
+    [$state, $rule] = openIncident(2);
+
+    expect(feed($state, Verdict::Ok, $rule))->toBe(Transition::None)
+        ->and(feed($state, Verdict::Breach, $rule))->toBe(Transition::None)
+        ->and(feed($state, Verdict::Ok, $rule))->toBe(Transition::None)
+        ->and($state->isOpen())->toBeTrue()
+        ->and(feed($state, Verdict::Ok, $rule))->toBe(Transition::Recovered);
+});
+
+test('unknown neither counts as ok nor resets the recovery run', function (): void {
+    // ADR 0011 decision 4: unknown does not change the consecutive counters.
+    [$state, $rule] = openIncident(2);
+
+    expect(feed($state, Verdict::Ok, $rule))->toBe(Transition::None)
+        ->and($state->markUnknown())->toBe(Transition::BecameUnknown)
+        ->and($state->consecutiveOks())->toBe(1)
+        ->and(feed($state, Verdict::Ok, $rule))->toBe(Transition::Recovered);
+});
+
+test('a hold ends an unknown run', function (): void {
+    [$state, $rule] = openIncident(2);
+
+    expect($state->markUnknown())->toBe(Transition::BecameUnknown)
+        ->and(feed($state, Verdict::Hold, $rule))->toBe(Transition::None)
+        ->and($state->markUnknown())->toBe(Transition::BecameUnknown);
+});
+
+test('an observation not newer than the last counted is ignored', function (): void {
+    $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 2);
+    $state = new RuleState();
+
+    expect($state->isNewer(100))->toBeTrue()
+        ->and($state->advanceAt(Verdict::Breach, $rule, 100))->toBe(Transition::None)
+        ->and($state->lastObservedAt())->toBe(100)
+        ->and($state->isNewer(100))->toBeFalse()
+        ->and($state->advanceAt(Verdict::Breach, $rule, 100))->toBe(Transition::None)
+        ->and($state->advanceAt(Verdict::Breach, $rule, 99))->toBe(Transition::None)
+        ->and($state->consecutiveBreaches())->toBe(1)
+        ->and($state->lastObservedAt())->toBe(100);
+    expect($state->advanceAt(Verdict::Breach, $rule, 101))->toBe(Transition::Opened);
+});
+
+test('unknown leaves the last observation time', function (): void {
+    $state = new RuleState(true, 1, 0, false, 100);
+
+    $state->markUnknown();
+
+    expect($state->lastObservedAt())->toBe(100);
+});
+
+test('an unknown verdict needs mark unknown not an observation time', function (): void {
+    $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 1);
+    $state = new RuleState();
+
+    try {
+        $state->advanceAt(Verdict::Unknown, $rule, 100);
+        $this->fail('An unknown verdict was counted as an observation.');
+    } catch (\InvalidArgumentException) {
+        expect($state->lastObservedAt())->toBeNull();
+    }
+});
+
+test('counters saturate instead of overflowing the column', function (): void {
+    $rule = new ThresholdRule(Comparator::GreaterThan, 90.0, 80.0, 1);
+    $state = new RuleState(true, RuleState::COUNTER_LIMIT, 0, false, 100);
+
+    expect($state->advanceAt(Verdict::Breach, $rule, 101))->toBe(Transition::None)
+        ->and($state->consecutiveBreaches())->toBe(RuleState::COUNTER_LIMIT)
+        ->and($state->lastObservedAt())->toBe(101);
+});
+
+test('equality compares every field', function (): void {
+    $state = new RuleState(true, 2, 0, true, 100);
+
+    expect($state->equals(new RuleState(true, 2, 0, true, 100)))->toBeTrue()
+        ->and($state->equals(new RuleState(true, 2, 0, false, 100)))->toBeFalse()
+        ->and($state->equals(new RuleState(true, 3, 0, true, 100)))->toBeFalse()
+        ->and($state->equals(new RuleState(true, 2, 0, true, 101)))->toBeFalse()
+        ->and($state->equals(new RuleState(false, 2, 0, false, 100)))->toBeFalse()
+        ->and((new RuleState(true, 0, 1, false, 100))->equals(new RuleState(true, 0, 2, false, 100)))->toBeFalse();
+});
+
+dataset('impossible states', function (): iterable {
+    yield 'negative breach count' => [false, -1, 0, false, 100];
+    yield 'negative ok count' => [true, 0, -1, false, 100];
+    yield 'breach count above the column' => [true, RuleState::COUNTER_LIMIT + 1, 0, false, 100];
+    yield 'ok count above the column' => [true, 0, RuleState::COUNTER_LIMIT + 1, false, 100];
+    yield 'closed with an ok run' => [false, 0, 1, false, 100];
+    yield 'unknown while closed' => [false, 0, 0, true, 100];
+    yield 'breach and ok runs at once' => [true, 1, 1, false, 100];
+    yield 'open with no observation' => [true, 1, 0, false, null];
+    yield 'counted with no observation' => [false, 1, 0, false, null];
+    yield 'negative observation time' => [false, 0, 0, false, -1];
+});
+
+test('refuses a state no verdict sequence can reach', function (bool $open, int $breaches, int $oks, bool $unknown, ?int $lastObservedAt): void {
+    $this->expectException(InvalidRuleState::class);
+    new RuleState($open, $breaches, $oks, $unknown, $lastObservedAt);
+})->with('impossible states');

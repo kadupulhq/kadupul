@@ -5,20 +5,22 @@
 
 require_once __DIR__ . '/../Helpers/ProfileDeletionContract.php';
 
-final class ProfileDeletionNativeTest extends ProfileDeletionContract
-{
-    public function testCollectorCopiesWholeTableGroupsThroughTheNativeEntryPoint(): void
-    {
-        foreach (array('all', 'auth', 'plugins', 'data') as $class) {
-            $state = $this->runNative(array('collector' => 'bulk', 'entrypoint' => true, 'class' => $class));
-            self::assertTrue($state['result']);
-            $queries = array_column($state['calls'], 1);
-            foreach (array('automation_graph_rule_items' => 'all', 'plugin_config' => 'plugins', 'user_auth' => 'auth') as $table => $group) {
-                self::assertSame($class === 'all' || $class === $group, in_array('SELECT * FROM ' . $table, $queries, true), $class . ':' . $table);
-            }
+abstract class ProfileDeletionNativeFixture extends ProfileDeletionContract {}
+
+pest()->extend(ProfileDeletionNativeFixture::class);
+
+registerProfileDeletionContract();
+
+test('collector copies whole table groups through the native entry point', function (): void {
+    foreach (array('all', 'auth', 'plugins', 'data') as $class) {
+        $state = $this->runNative(array('collector' => 'bulk', 'entrypoint' => true, 'class' => $class));
+        expect($state['result'])->toBeTrue();
+        $queries = array_column($state['calls'], 1);
+        foreach (array('automation_graph_rule_items' => 'all', 'plugin_config' => 'plugins', 'user_auth' => 'auth') as $table => $group) {
+            expect(in_array('SELECT * FROM ' . $table, $queries, true))->toBe($class === 'all' || $class === $group, $class . ':' . $table);
         }
-        $failed = $this->runNative(array('collector' => 'bulk', 'entrypoint' => true, 'class' => 'plugins', 'failure' => 'read-plugin_config'));
-        self::assertFalse($failed['result']);
-        self::assertContains('on', $failed['sync']);
     }
-}
+    $failed = $this->runNative(array('collector' => 'bulk', 'entrypoint' => true, 'class' => 'plugins', 'failure' => 'read-plugin_config'));
+    expect($failed['result'])->toBeFalse();
+    self::assertContains('on', $failed['sync']);
+});

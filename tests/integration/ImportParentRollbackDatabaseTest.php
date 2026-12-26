@@ -19,6 +19,8 @@ use PDO;
 use PDOException;
 
 require_once dirname(__DIR__) . '/Helpers/PhpSource.php';
+require_once dirname(__DIR__) . '/Helpers/SpikekillPathFunctions.php';
+\loadSpikekillPathFunctions();
 
 $root = dirname(__DIR__, 2);
 

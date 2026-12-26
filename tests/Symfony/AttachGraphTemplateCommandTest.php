@@ -31,13 +31,15 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 
-final class AttachGraphTemplateCommandTest extends TestCase
+abstract class AttachGraphTemplateCommandFixture extends TestCase
 {
     use ConsoleOperatorDatabase;
 
-    private string $root;
-    private Connection $db;
-    private CliPresentation $presentation;
+    protected string $root;
+
+    protected Connection $db;
+
+    protected CliPresentation $presentation;
 
     protected function setUp(): void
     {
@@ -47,7 +49,7 @@ final class AttachGraphTemplateCommandTest extends TestCase
         $this->presentation->forLegacy(LegacyRequest::Run);
     }
 
-    private function tester(InMemoryGraphTemplateAssignment $assignment): CommandTester
+    protected function tester(InMemoryGraphTemplateAssignment $assignment): CommandTester
     {
         $access = new GraphCommandAccess(new CliConsoleAccess($this->db, $this->db), $this->createStub(CollectorTopology::class), $this->createStub(AuditTrail::class));
         $version = new InstallationVersion($this->root, $this->db, new Filesystem(), new MockClock('2031-06-01 00:00:00'));
@@ -55,93 +57,88 @@ final class AttachGraphTemplateCommandTest extends TestCase
 
         return new CommandTester(new Command(null, $command));
     }
-
-    public function testSuccessEchoesTheIdsAsTyped(): void
-    {
-        $assignment = new InMemoryGraphTemplateAssignment();
-        $tester = $this->tester($assignment);
-
-        self::assertSame(0, $tester->execute(['--host-id' => ' 7e0 ', '--graph-template-id' => '3']));
-        self::assertSame("Success: Graph Template associated for host: (7e0: core1) - graph-template: (3: Traffic)\n", $tester->getDisplay());
-        self::assertSame([[7, 3]], $assignment->attached);
-    }
-
-    public function testEachRefusalPrintsTheOriginalLineAndExitsOne(): void
-    {
-        $assignment = new InMemoryGraphTemplateAssignment();
-        $tester = $this->tester($assignment);
-        $cases = [
-            [['--host-id' => '8', '--graph-template-id' => '3'], "ERROR: Unknown Host Id (8)\n"],
-            [['--host-id' => '7', '--graph-template-id' => '99'], "ERROR: Unknown Graph Template Id (99)\n"],
-            [['--host-id' => '7', '--graph-template-id' => '4'], "ERROR: Graph Template is already associated for host: (7: core1) - graph-template: (4: Errors)\n"],
-            [['--host-id' => 'x', '--graph-template-id' => '3'], "ERROR: You must supply a valid host-id to run this script!\n"],
-            [['--host-id' => '7', '--graph-template-id' => ' x'], "ERROR: You must supply a numeric graph-template-id for all hosts!\n"],
-            [['--graph-template-id' => '3'], "ERROR: You must supply a valid host-id for all hosts!\n"],
-            [['--host-id' => '7'], "ERROR: You must supply a valid data-query-id for all hosts!\n"],
-        ];
-        foreach ($cases as [$arguments, $expected]) {
-            self::assertSame(1, $tester->execute($arguments), json_encode($arguments, JSON_THROW_ON_ERROR));
-            self::assertSame($expected, $tester->getDisplay());
-        }
-        self::assertSame([], $assignment->attached);
-    }
-
-    public function testAFailedWorkerPrintsTheFailureLine(): void
-    {
-        $tester = $this->tester(new InMemoryGraphTemplateAssignment(fails: true));
-
-        self::assertSame(1, $tester->execute(['--host-id' => '7', '--graph-template-id' => '3']));
-        self::assertSame("ERROR: Failed to add this graph template for host: (7: core1) - graph-template: (3: Traffic)\n", $tester->getDisplay());
-    }
-
-    public function testTheListModesPrintTheirTablesAndQuietDropsTheFrame(): void
-    {
-        $tester = $this->tester(new InMemoryGraphTemplateAssignment());
-
-        self::assertSame(0, $tester->execute(['--list-hosts' => true]));
-        self::assertSame("Known Devices: (id, hostname, template, description)\n7\tcore1\t2\tCore router\n\n", $tester->getDisplay());
-        self::assertSame(0, $tester->execute(['--list-graph-templates' => true, '--no-headers' => true]));
-        self::assertSame("3\tTraffic\n4\tErrors\n", $tester->getDisplay());
-        // A bad id stops the run before any list, and devices win over graph templates.
-        self::assertSame(1, $tester->execute(['--list-hosts' => true, '--host-id' => 'x']));
-        self::assertSame(0, $tester->execute(['--list-graph-templates' => true, '--list-hosts' => true]));
-        self::assertStringStartsWith('Known Devices:', $tester->getDisplay());
-    }
-
-    public function testTheOperatorNeedsTheDevicesRealmInEveryMode(): void
-    {
-        $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 3');
-        $assignment = new InMemoryGraphTemplateAssignment();
-        $tester = $this->tester($assignment);
-
-        foreach ([['--host-id' => '7', '--graph-template-id' => '3'], ['--list-hosts' => true], ['--list-graph-templates' => true]] as $arguments) {
-            self::assertSame(1, $tester->execute($arguments + ['--json' => true]));
-            self::assertSame('denied', json_decode($tester->getDisplay(), true)['status']);
-        }
-        self::assertSame([], $assignment->attached);
-    }
-
-    public function testJsonReportsTheOutcomeAndBinConsoleRejectsBadInputAsInvalid(): void
-    {
-        $tester = $this->tester(new InMemoryGraphTemplateAssignment());
-        self::assertSame(0, $tester->execute(['--host-id' => '7', '--graph-template-id' => '3', '--json' => true]));
-        $json = json_decode($tester->getDisplay(), true);
-        self::assertSame(['attached', 7, 3], [$json['status'], $json['device']['id'], $json['graph_template']['id']]);
-
-        $this->presentation = new CliPresentation();
-        self::assertSame(Command::INVALID, $this->tester(new InMemoryGraphTemplateAssignment())->execute(['--host-id' => 'x']));
-    }
-
-    public function testTheOldArgumentsAreReadAsGetoptDidNotAsTheBaseMapDoes(): void
-    {
-        $arguments = new AttachGraphTemplateLegacyArguments();
-
-        self::assertSame([['--host-id' => '7', '--list-hosts' => true, '--no-headers' => true], null], $arguments->translate(['-d', '--host-id=7', '--list-hosts=yes', '--quiet']));
-        self::assertSame([['--host-id' => ''], null], $arguments->translate(['--host-id', '--graph-template-id=3']), 'a bare id is empty, and the run stops at it');
-        self::assertSame(LegacyRequest::Help, $arguments->translate([])[1]);
-        self::assertSame(LegacyRequest::Version, $arguments->translate(['-d', '-V'])[1]);
-        self::assertSame(['ERROR: Invalid Argument: (--bogus)', ''], $arguments->invalid('--bogus=1'));
-        $this->expectException(InvalidLegacyArgument::class);
-        $arguments->translate(['--bogus']);
-    }
 }
+
+pest()->extend(AttachGraphTemplateCommandFixture::class);
+
+test('success echoes the ids as typed', function (): void {
+    $assignment = new InMemoryGraphTemplateAssignment();
+    $tester = $this->tester($assignment);
+
+    expect($tester->execute(['--host-id' => ' 7e0 ', '--graph-template-id' => '3']))->toBe(0);
+    expect($tester->getDisplay())->toBe("Success: Graph Template associated for host: (7e0: core1) - graph-template: (3: Traffic)\n");
+    expect($assignment->attached)->toBe([[7, 3]]);
+});
+
+test('each refusal prints the original line and exits one', function (): void {
+    $assignment = new InMemoryGraphTemplateAssignment();
+    $tester = $this->tester($assignment);
+    $cases = [
+        [['--host-id' => '8', '--graph-template-id' => '3'], "ERROR: Unknown Host Id (8)\n"],
+        [['--host-id' => '7', '--graph-template-id' => '99'], "ERROR: Unknown Graph Template Id (99)\n"],
+        [['--host-id' => '7', '--graph-template-id' => '4'], "ERROR: Graph Template is already associated for host: (7: core1) - graph-template: (4: Errors)\n"],
+        [['--host-id' => 'x', '--graph-template-id' => '3'], "ERROR: You must supply a valid host-id to run this script!\n"],
+        [['--host-id' => '7', '--graph-template-id' => ' x'], "ERROR: You must supply a numeric graph-template-id for all hosts!\n"],
+        [['--graph-template-id' => '3'], "ERROR: You must supply a valid host-id for all hosts!\n"],
+        [['--host-id' => '7'], "ERROR: You must supply a valid data-query-id for all hosts!\n"],
+    ];
+    foreach ($cases as [$arguments, $expected]) {
+        expect($tester->execute($arguments))->toBe(1, json_encode($arguments, JSON_THROW_ON_ERROR));
+        expect($tester->getDisplay())->toBe($expected);
+    }
+    expect($assignment->attached)->toBe([]);
+});
+
+test('a failed worker prints the failure line', function (): void {
+    $tester = $this->tester(new InMemoryGraphTemplateAssignment(fails: true));
+
+    expect($tester->execute(['--host-id' => '7', '--graph-template-id' => '3']))->toBe(1);
+    expect($tester->getDisplay())->toBe("ERROR: Failed to add this graph template for host: (7: core1) - graph-template: (3: Traffic)\n");
+});
+
+test('the list modes print their tables and quiet drops the frame', function (): void {
+    $tester = $this->tester(new InMemoryGraphTemplateAssignment());
+
+    expect($tester->execute(['--list-hosts' => true]))->toBe(0);
+    expect($tester->getDisplay())->toBe("Known Devices: (id, hostname, template, description)\n7\tcore1\t2\tCore router\n\n");
+    expect($tester->execute(['--list-graph-templates' => true, '--no-headers' => true]))->toBe(0);
+    expect($tester->getDisplay())->toBe("3\tTraffic\n4\tErrors\n");
+    // A bad id stops the run before any list, and devices win over graph templates.
+    expect($tester->execute(['--list-hosts' => true, '--host-id' => 'x']))->toBe(1);
+    expect($tester->execute(['--list-graph-templates' => true, '--list-hosts' => true]))->toBe(0);
+    self::assertStringStartsWith('Known Devices:', $tester->getDisplay());
+});
+
+test('the operator needs the devices realm in every mode', function (): void {
+    $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 3');
+    $assignment = new InMemoryGraphTemplateAssignment();
+    $tester = $this->tester($assignment);
+
+    foreach ([['--host-id' => '7', '--graph-template-id' => '3'], ['--list-hosts' => true], ['--list-graph-templates' => true]] as $arguments) {
+        expect($tester->execute($arguments + ['--json' => true]))->toBe(1);
+        expect(json_decode($tester->getDisplay(), true)['status'])->toBe('denied');
+    }
+    expect($assignment->attached)->toBe([]);
+});
+
+test('json reports the outcome and bin console rejects bad input as invalid', function (): void {
+    $tester = $this->tester(new InMemoryGraphTemplateAssignment());
+    expect($tester->execute(['--host-id' => '7', '--graph-template-id' => '3', '--json' => true]))->toBe(0);
+    $json = json_decode($tester->getDisplay(), true);
+    expect([$json['status'], $json['device']['id'], $json['graph_template']['id']])->toBe(['attached', 7, 3]);
+
+    $this->presentation = new CliPresentation();
+    expect($this->tester(new InMemoryGraphTemplateAssignment())->execute(['--host-id' => 'x']))->toBe(Command::INVALID);
+});
+
+test('the old arguments are read as getopt did not as the base map does', function (): void {
+    $arguments = new AttachGraphTemplateLegacyArguments();
+
+    expect($arguments->translate(['-d', '--host-id=7', '--list-hosts=yes', '--quiet']))->toBe([['--host-id' => '7', '--list-hosts' => true, '--no-headers' => true], null]);
+    expect($arguments->translate(['--host-id', '--graph-template-id=3']))->toBe([['--host-id' => ''], null], 'a bare id is empty, and the run stops at it');
+    expect($arguments->translate([])[1])->toBe(LegacyRequest::Help);
+    expect($arguments->translate(['-d', '-V'])[1])->toBe(LegacyRequest::Version);
+    expect($arguments->invalid('--bogus=1'))->toBe(['ERROR: Invalid Argument: (--bogus)', '']);
+    $this->expectException(InvalidLegacyArgument::class);
+    $arguments->translate(['--bogus']);
+});

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -7,15 +9,13 @@
 
 namespace Kadupul\Tests\ReviewedGraphPurge;
 
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
 require_once __DIR__ . '/../Helpers/PhpSource.php';
 $source = file_get_contents(__DIR__ . '/../../lib/api_graph.php');
 // Fixed first-party function only; no request or external input is executable.
-eval('namespace ' . __NAMESPACE__ . '; use RuntimeException;' . \test_php_function_source($source, 'api_delete_graphs')); // nosemgrep: php.lang.security.eval-use.eval-use
-
+eval('namespace ' . __NAMESPACE__ . '; use RuntimeException;' . \test_php_function_source($source, 'api_delete_graphs'));
+// nosemgrep: php.lang.security.eval-use.eval-use
 function api_graph_remove_bad_graphs(&$ids) {}
 function api_graph_remove_aggregate_items($ids, $rejectAggregates = false)
 {
@@ -53,42 +53,36 @@ function set_config_option($key, $value)
     $GLOBALS['reviewed_graph_marker'] = $key;
 }
 
-final class ReviewedGraphPurgeTest extends TestCase
-{
-    #[DataProvider('scopes')]
-    public function testPurgeCannotDiscoverUnreviewedSources(array $discovered, ?array $reviewed, bool $accepted): void
-    {
-        $GLOBALS['reviewed_graph_query'] = 0;
-        $GLOBALS['reviewed_graph_discovered'] = $discovered;
-        $GLOBALS['reviewed_graph_deleted_data'] = [];
-        $GLOBALS['reviewed_graph_deleted_graphs'] = [];
-        $GLOBALS['reviewed_graph_marker'] = null;
-        $GLOBALS['reviewed_graph_propagate_remote'] = null;
-        $GLOBALS['reviewed_graph_reject_aggregates'] = [];
-        $graphs = [7];
-        try {
-            api_delete_graphs($graphs, 2, $reviewed, static function (): void {});
-            self::assertTrue($accepted, 'Unreviewed data reached the destructive lifecycle');
-        } catch (RuntimeException $error) {
-            self::assertFalse($accepted);
-            self::assertSame('Graph data-source scope changed', $error->getMessage());
-        }
-        self::assertSame($accepted ? $discovered : [], $GLOBALS['reviewed_graph_deleted_data']);
-        self::assertSame($accepted ? [7] : [], $GLOBALS['reviewed_graph_deleted_graphs']);
-        self::assertSame($accepted ? 'time_last_change_graph' : null, $GLOBALS['reviewed_graph_marker']);
-        self::assertSame(array_fill(0, $accepted ? 2 : 1, $reviewed !== null), $GLOBALS['reviewed_graph_reject_aggregates']);
-        if ($accepted && $discovered !== []) {
-            self::assertSame($reviewed === null, $GLOBALS['reviewed_graph_propagate_remote']);
-        }
+test('purge cannot discover unreviewed sources', function (array $discovered, ?array $reviewed, bool $accepted): void {
+    $GLOBALS['reviewed_graph_query'] = 0;
+    $GLOBALS['reviewed_graph_discovered'] = $discovered;
+    $GLOBALS['reviewed_graph_deleted_data'] = [];
+    $GLOBALS['reviewed_graph_deleted_graphs'] = [];
+    $GLOBALS['reviewed_graph_marker'] = null;
+    $GLOBALS['reviewed_graph_propagate_remote'] = null;
+    $GLOBALS['reviewed_graph_reject_aggregates'] = [];
+    $graphs = [7];
+    try {
+        api_delete_graphs($graphs, 2, $reviewed, static function (): void {});
+        expect($accepted)->toBeTrue('Unreviewed data reached the destructive lifecycle');
+    } catch (RuntimeException $error) {
+        expect($accepted)->toBeFalse()
+            ->and($error->getMessage())->toBe('Graph data-source scope changed');
     }
+    expect($GLOBALS['reviewed_graph_deleted_data'])->toBe($accepted ? $discovered : [])
+        ->and($GLOBALS['reviewed_graph_deleted_graphs'])->toBe($accepted ? [7] : [])
+        ->and($GLOBALS['reviewed_graph_marker'])->toBe($accepted ? 'time_last_change_graph' : null)
+        ->and($GLOBALS['reviewed_graph_reject_aggregates'])->toBe(array_fill(0, $accepted ? 2 : 1, $reviewed !== null));
+    if ($accepted && $discovered !== []) {
+        expect($GLOBALS['reviewed_graph_propagate_remote'])->toBe($reviewed === null);
+    }
+})->with('scopes');
 
-    public static function scopes(): iterable
-    {
-        yield 'new link to outside source' => [[10, 99], [10], false];
-        yield 'new link on empty reviewed scope' => [[99], [], false];
-        yield 'reviewed source' => [[10], [10], true];
-        yield 'ungraphed reviewed source remains for later cleanup' => [[10], [10, 20], true];
-        yield 'no source links' => [[], [], true];
-        yield 'legacy caller retains discovery behavior' => [[10, 99], null, true];
-    }
-}
+dataset('scopes', function (): iterable {
+    yield 'new link to outside source' => [[10, 99], [10], false];
+    yield 'new link on empty reviewed scope' => [[99], [], false];
+    yield 'reviewed source' => [[10], [10], true];
+    yield 'ungraphed reviewed source remains for later cleanup' => [[10], [10, 20], true];
+    yield 'no source links' => [[], [], true];
+    yield 'legacy caller retains discovery behavior' => [[10, 99], null, true];
+});

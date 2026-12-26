@@ -7,52 +7,41 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\ReportMailtime;
 
 use Kadupul\Reporting\Domain\ReportMailtime;
-use PHPUnit\Framework\TestCase;
 
-/** The next-send rule reports_form_save() applied, at a fixed clock in UTC. */
-final class ReportMailtimeTest extends TestCase
-{
-    /** 2026-12-07 12:00:00 UTC */
-    private const int NOW = 1796644800;
+// The next-send rule reports_form_save() applied, at a fixed clock in UTC.
 
-    private string $timezone;
+/** 2026-12-07 12:00:00 UTC */
+const NOW = 1796644800;
 
-    protected function setUp(): void
-    {
-        $this->timezone = date_default_timezone_get();
-        date_default_timezone_set('UTC');
-    }
+beforeEach(function (): void {
+    $this->timezone = date_default_timezone_get();
+    date_default_timezone_set('UTC');
+});
 
-    protected function tearDown(): void
-    {
-        date_default_timezone_set($this->timezone);
-    }
+afterEach(function (): void {
+    date_default_timezone_set($this->timezone);
+});
 
-    public function testAnUnreadableTimeMeansNow(): void
-    {
-        self::assertEquals(new ReportMailtime(self::NOW, false), ReportMailtime::resolve('not a time', self::NOW, 300));
-    }
+test('an unreadable time means now', function (): void {
+    expect(ReportMailtime::resolve('not a time', NOW, 300))->toEqual(new ReportMailtime(NOW, false));
+});
 
-    public function testATimeWithinOnePollingIntervalIsKept(): void
-    {
-        // 11:55 plus a five-minute interval reaches now, so it is not yet past.
-        self::assertEquals(new ReportMailtime(1796644500, false), ReportMailtime::resolve('2026-12-07 11:55', self::NOW, 300));
-        self::assertEquals(new ReportMailtime(1796727600, false), ReportMailtime::resolve('2026-12-08 11:00', self::NOW, 300));
-    }
+test('a time within one polling interval is kept', function (): void {
+    // 11:55 plus a five-minute interval reaches now, so it is not yet past.
+    expect(ReportMailtime::resolve('2026-12-07 11:55', NOW, 300))->toEqual(new ReportMailtime(1796644500, false))
+        ->and(ReportMailtime::resolve('2026-12-08 11:00', NOW, 300))->toEqual(new ReportMailtime(1796727600, false));
+});
 
-    public function testATimePastTodayMovesToTheSameTimeTomorrow(): void
-    {
-        self::assertEquals(new ReportMailtime(1796727600, true), ReportMailtime::resolve('2026-12-07 11:00', self::NOW, 300));
-        // A minute outside the interval is already past.
-        self::assertEquals(new ReportMailtime(1796644500 + 86400 - 60, true), ReportMailtime::resolve('2026-12-07 11:54', self::NOW, 300));
-    }
+test('a time past today moves to the same time tomorrow', function (): void {
+    expect(ReportMailtime::resolve('2026-12-07 11:00', NOW, 300))->toEqual(new ReportMailtime(1796727600, true));
+    // A minute outside the interval is already past.
+    expect(ReportMailtime::resolve('2026-12-07 11:54', NOW, 300))->toEqual(new ReportMailtime(1796644500 + 86400 - 60, true));
+});
 
-    public function testAnOlderTimeKeepsOnlyItsClockTimeTomorrow(): void
-    {
-        self::assertEquals(new ReportMailtime(1796722215, true), ReportMailtime::resolve('2026-11-01 09:30:15', self::NOW, 300));
-        self::assertEquals(new ReportMailtime(1796722215, true), ReportMailtime::resolve('2001-01-01 09:30:15', self::NOW, 60));
-    }
-}
+test('an older time keeps only its clock time tomorrow', function (): void {
+    expect(ReportMailtime::resolve('2026-11-01 09:30:15', NOW, 300))->toEqual(new ReportMailtime(1796722215, true))
+        ->and(ReportMailtime::resolve('2001-01-01 09:30:15', NOW, 60))->toEqual(new ReportMailtime(1796722215, true));
+});

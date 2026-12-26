@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace Kadupul\Tests\Monitoring;
+namespace Kadupul\Tests\Monitoring\ResolveBinding;
 
 use Kadupul\Monitoring\Application\Port\BindingRepository;
 use Kadupul\Monitoring\Application\ResolveBinding;
@@ -27,172 +27,151 @@ use Kadupul\Monitoring\Infrastructure\Persistence\InMemoryBindingRepository;
 use Kadupul\Monitoring\Infrastructure\Persistence\WriterOwnershipRegistry;
 use Kadupul\Telemetry\Contract\MetricId;
 use Kadupul\Telemetry\Contract\ResourceId;
+use Kadupul\Tests\Monitoring\BindingFixture;
 use Kadupul\Tests\Monitoring\Fakes\FixedWriterOwnershipProbe;
-use PHPUnit\Framework\TestCase;
 
-final class ResolveBindingTest extends TestCase
-{
-    private InMemoryBindingRepository $bindings;
-    private FixedWriterOwnershipProbe $legacy;
-    private WriterOwnershipRegistry $owners;
+beforeEach(function (): void {
+    $this->bindings = new InMemoryBindingRepository();
+    $this->legacy = new FixedWriterOwnershipProbe();
+    $this->owners = new WriterOwnershipRegistry($this->legacy);
+});
 
-    protected function setUp(): void
-    {
-        $this->bindings = new InMemoryBindingRepository();
-        $this->legacy = new FixedWriterOwnershipProbe();
-        $this->owners = new WriterOwnershipRegistry($this->legacy);
+test('a missing binding does not resolve', function (): void {
+    $resolution = resolve();
+
+    expect($resolution->status)->toBe(ResolutionStatus::NoBinding)
+        ->and($resolution->isResolved())->toBeFalse()
+        ->and($resolution->storage)->toBeNull()
+        ->and($resolution->ownership)->toBeNull()
+        ->and($resolution->bindingId)->toBeNull()
+        ->and($resolution->reason)->toContain('No binding')
+        ->and($resolution->metric->toString())->toBe('interface.in_octets')
+        ->and($resolution->resource->toString())->toBe('interface/eth0');
+});
+
+test('a proposed or rejected binding is not approved and carries no storage', function (): void {
+    $this->bindings->save(BindingFixture::binding());
+    expect(resolve()->status)->toBe(ResolutionStatus::NotApproved);
+
+    $this->bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Rejected));
+    $resolution = resolve();
+
+    expect($resolution->status)->toBe(ResolutionStatus::NotApproved)
+        ->and($resolution->storage)->toBeNull()
+        ->and($resolution->bindingId)->toBe(BindingFixture::key()->bindingId())
+        ->and($resolution->reason)->toContain('rejected');
+});
+
+test('an approved legacy field resolves but stays owned by the legacy poller', function (): void {
+    $this->bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Approved));
+    $this->legacy->owners[BindingFixture::field()->toString()] = WriterOwnership::LegacyPoller;
+
+    $resolution = resolve();
+
+    expect($resolution->status)->toBe(ResolutionStatus::Resolved)
+        ->and($resolution->ownership)->toBe(ContractWriterOwnership::LegacyPoller)
+        ->and($resolution->permitsModelDrivenWrites())->toBeFalse()
+        ->and($resolution->rrdDataSourceName)->toBe('traffic_in')
+        ->and($resolution->rrdDataSourceType)->toBe(ContractRrdDataSourceType::Counter)
+        ->and($resolution->packName)->toBe('openconfig-interfaces')
+        ->and($resolution->packVersion)->toBe('1.0.0');
+});
+
+test('only an explicit claim makes a field model driven', function (): void {
+    $this->bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Approved));
+    expect(resolve()->ownership)->toBe(ContractWriterOwnership::Unassigned);
+
+    expect($this->owners->claim(BindingFixture::field()))->toBe(WriterOwnership::ModelDriven)
+        ->and($this->owners->claim(BindingFixture::field()))->toBe(WriterOwnership::ModelDriven, 'claiming again is a no-op');
+
+    $resolution = resolve();
+    expect($resolution->ownership)->toBe(ContractWriterOwnership::ModelDriven)
+        ->and($resolution->permitsModelDrivenWrites())->toBeTrue();
+});
+
+test('a claim on a legacy field is refused', function (): void {
+    foreach ([WriterOwnership::LegacyPoller, WriterOwnership::Conflict] as $legacy) {
+        $this->legacy->owners[BindingFixture::field()->toString()] = $legacy;
+        expect(fn() => $this->owners->claim(BindingFixture::field()))->toThrow(function (OwnershipClaimRefused $e): void {
+            expect($e->getMessage())->toContain('no handoff');
+        }, message: 'Claimed a field reported as ' . $legacy->value);
     }
+    expect($this->owners->claims())->toBe([]);
+});
 
-    public function testAMissingBindingDoesNotResolve(): void
-    {
-        $resolution = $this->resolve();
+test('when both sides claim the field it is a conflict', function (): void {
+    $this->bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Approved)->withStatus(BindingStatus::Verified));
+    $this->owners->claim(BindingFixture::field());
+    $this->legacy->owners[BindingFixture::field()->toString()] = WriterOwnership::LegacyPoller;
 
-        self::assertSame(ResolutionStatus::NoBinding, $resolution->status);
-        self::assertFalse($resolution->isResolved());
-        self::assertNull($resolution->storage);
-        self::assertNull($resolution->ownership);
-        self::assertNull($resolution->bindingId);
-        self::assertStringContainsString('No binding', $resolution->reason);
-        self::assertSame('interface.in_octets', $resolution->metric->toString());
-        self::assertSame('interface/eth0', $resolution->resource->toString());
-    }
+    expect($this->owners->claim(BindingFixture::field()))->toBe(WriterOwnership::Conflict)
+        ->and(resolve()->ownership)->toBe(ContractWriterOwnership::Conflict)
+        ->and(resolve()->permitsModelDrivenWrites())->toBeFalse();
+});
 
-    public function testAProposedOrRejectedBindingIsNotApprovedAndCarriesNoStorage(): void
-    {
-        $this->bindings->save(BindingFixture::binding());
-        self::assertSame(ResolutionStatus::NotApproved, $this->resolve()->status);
+test('duplicate stored bindings are ambiguous not picked', function (): void {
+    $approved = BindingFixture::binding()->withStatus(BindingStatus::Approved);
+    $duplicates = new class ([$approved, BindingFixture::binding(field: BindingFixture::field(8, 'traffic_in'))->withStatus(BindingStatus::Approved)]) implements BindingRepository {
+        /** @param list<MetricBinding> $found */
+        public function __construct(private readonly array $found) {}
 
-        $this->bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Rejected));
-        $resolution = $this->resolve();
-
-        self::assertSame(ResolutionStatus::NotApproved, $resolution->status);
-        self::assertNull($resolution->storage);
-        self::assertSame(BindingFixture::key()->bindingId(), $resolution->bindingId);
-        self::assertStringContainsString('rejected', $resolution->reason);
-    }
-
-    public function testAnApprovedLegacyFieldResolvesButStaysOwnedByTheLegacyPoller(): void
-    {
-        $this->bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Approved));
-        $this->legacy->owners[BindingFixture::field()->toString()] = WriterOwnership::LegacyPoller;
-
-        $resolution = $this->resolve();
-
-        self::assertSame(ResolutionStatus::Resolved, $resolution->status);
-        self::assertSame(ContractWriterOwnership::LegacyPoller, $resolution->ownership);
-        self::assertFalse($resolution->permitsModelDrivenWrites());
-        self::assertSame('traffic_in', $resolution->rrdDataSourceName);
-        self::assertSame(ContractRrdDataSourceType::Counter, $resolution->rrdDataSourceType);
-        self::assertSame('openconfig-interfaces', $resolution->packName);
-        self::assertSame('1.0.0', $resolution->packVersion);
-    }
-
-    public function testOnlyAnExplicitClaimMakesAFieldModelDriven(): void
-    {
-        $this->bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Approved));
-        self::assertSame(ContractWriterOwnership::Unassigned, $this->resolve()->ownership);
-
-        self::assertSame(WriterOwnership::ModelDriven, $this->owners->claim(BindingFixture::field()));
-        self::assertSame(WriterOwnership::ModelDriven, $this->owners->claim(BindingFixture::field()), 'claiming again is a no-op');
-
-        $resolution = $this->resolve();
-        self::assertSame(ContractWriterOwnership::ModelDriven, $resolution->ownership);
-        self::assertTrue($resolution->permitsModelDrivenWrites());
-    }
-
-    public function testAClaimOnALegacyFieldIsRefused(): void
-    {
-        foreach ([WriterOwnership::LegacyPoller, WriterOwnership::Conflict] as $legacy) {
-            $this->legacy->owners[BindingFixture::field()->toString()] = $legacy;
-            try {
-                $this->owners->claim(BindingFixture::field());
-                self::fail('Claimed a field reported as ' . $legacy->value);
-            } catch (OwnershipClaimRefused $e) {
-                self::assertStringContainsString('no handoff', $e->getMessage());
-            }
+        public function matching(BindingKey $key): array
+        {
+            return $this->found;
         }
-        self::assertSame([], $this->owners->claims());
-    }
 
-    public function testWhenBothSidesClaimTheFieldItIsAConflict(): void
-    {
-        $this->bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Approved)->withStatus(BindingStatus::Verified));
-        $this->owners->claim(BindingFixture::field());
-        $this->legacy->owners[BindingFixture::field()->toString()] = WriterOwnership::LegacyPoller;
+        public function writingTo(StorageField $field): array
+        {
+            return [];
+        }
 
-        self::assertSame(WriterOwnership::Conflict, $this->owners->claim(BindingFixture::field()));
-        self::assertSame(ContractWriterOwnership::Conflict, $this->resolve()->ownership);
-        self::assertFalse($this->resolve()->permitsModelDrivenWrites());
-    }
+        public function forDevice(int $deviceId): array
+        {
+            return $this->found;
+        }
 
-    public function testDuplicateStoredBindingsAreAmbiguousNotPicked(): void
-    {
-        $approved = BindingFixture::binding()->withStatus(BindingStatus::Approved);
-        $duplicates = new class ([$approved, BindingFixture::binding(field: BindingFixture::field(8, 'traffic_in'))->withStatus(BindingStatus::Approved)]) implements BindingRepository {
-            /** @param list<MetricBinding> $found */
-            public function __construct(private readonly array $found) {}
+        public function save(MetricBinding $binding): void
+        {
+            throw new \LogicException('Resolution must not write.');
+        }
+    };
 
-            public function matching(BindingKey $key): array
-            {
-                return $this->found;
-            }
+    $resolution = (new ResolveBinding($duplicates, $this->owners))->resolve(42, new MetricId('interface.in_octets'), new ResourceId('interface', 'eth0'), 'snmp');
 
-            public function writingTo(StorageField $field): array
-            {
-                return [];
-            }
+    expect($resolution->status)->toBe(ResolutionStatus::Ambiguous)
+        ->and($resolution->storage)->toBeNull()
+        ->and($resolution->reason)->toContain('7:traffic_in')
+        ->toContain('8:traffic_in');
+});
 
-            public function forDevice(int $deviceId): array
-            {
-                return $this->found;
-            }
+test('an invalid request is reported as no binding', function (): void {
+    $resolution = (new ResolveBinding($this->bindings, $this->owners))->resolve(42, new MetricId('interface.in_octets'), new ResourceId('interface', 'eth0'), 'telnet');
 
-            public function save(MetricBinding $binding): void
-            {
-                throw new \LogicException('Resolution must not write.');
-            }
-        };
+    expect($resolution->status)->toBe(ResolutionStatus::NoBinding)
+        ->and($resolution->reason)->toContain('telnet');
+});
 
-        $resolution = (new ResolveBinding($duplicates, $this->owners))->resolve(42, new MetricId('interface.in_octets'), new ResourceId('interface', 'eth0'), 'snmp');
+test('the storage reference names the file opaquely and never a path', function (): void {
+    $this->bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Approved));
+    $this->bindings->save(BindingFixture::binding(key: BindingFixture::key(metric: 'interface.out_octets'), field: BindingFixture::field(7, 'traffic_out'))->withStatus(BindingStatus::Approved));
 
-        self::assertSame(ResolutionStatus::Ambiguous, $resolution->status);
-        self::assertNull($resolution->storage);
-        self::assertStringContainsString('7:traffic_in', $resolution->reason);
-        self::assertStringContainsString('8:traffic_in', $resolution->reason);
-    }
+    $in = resolve();
+    $out = resolve('interface.out_octets');
 
-    public function testAnInvalidRequestIsReportedAsNoBinding(): void
-    {
-        $resolution = (new ResolveBinding($this->bindings, $this->owners))->resolve(42, new MetricId('interface.in_octets'), new ResourceId('interface', 'eth0'), 'telnet');
+    expect($in->storage)->not->toBeNull()
+        ->and($out->storage)->not->toBeNull()
+        ->and($in->storage->equals($out->storage))->toBeTrue('two fields of one RRD file share the file reference')
+        ->and($out->rrdDataSourceName)->not->toBe($in->rrdDataSourceName)
+        ->and($in->storage->toString())->not->toMatch('/path_rra|\.rrd|\//');
+});
 
-        self::assertSame(ResolutionStatus::NoBinding, $resolution->status);
-        self::assertStringContainsString('telnet', $resolution->reason);
-    }
+test('contract enums mirror the domain enums', function (): void {
+    expect(array_column(ContractWriterOwnership::cases(), 'value'))->toBe(array_column(WriterOwnership::cases(), 'value'))
+        ->and(array_column(ContractRrdDataSourceType::cases(), 'value'))->toBe(array_column(RrdDataSourceType::cases(), 'value'))
+        ->and(new ResolveBinding($this->bindings, $this->owners))->toBeInstanceOf(BindingCatalog::class);
+});
 
-    public function testTheStorageReferenceNamesTheFileOpaquelyAndNeverAPath(): void
-    {
-        $this->bindings->save(BindingFixture::binding()->withStatus(BindingStatus::Approved));
-        $this->bindings->save(BindingFixture::binding(key: BindingFixture::key(metric: 'interface.out_octets'), field: BindingFixture::field(7, 'traffic_out'))->withStatus(BindingStatus::Approved));
-
-        $in = $this->resolve();
-        $out = $this->resolve('interface.out_octets');
-
-        self::assertNotNull($in->storage);
-        self::assertNotNull($out->storage);
-        self::assertTrue($in->storage->equals($out->storage), 'two fields of one RRD file share the file reference');
-        self::assertNotSame($in->rrdDataSourceName, $out->rrdDataSourceName);
-        self::assertDoesNotMatchRegularExpression('/path_rra|\.rrd|\//', $in->storage->toString());
-    }
-
-    public function testContractEnumsMirrorTheDomainEnums(): void
-    {
-        self::assertSame(array_column(WriterOwnership::cases(), 'value'), array_column(ContractWriterOwnership::cases(), 'value'));
-        self::assertSame(array_column(RrdDataSourceType::cases(), 'value'), array_column(ContractRrdDataSourceType::cases(), 'value'));
-        self::assertInstanceOf(BindingCatalog::class, new ResolveBinding($this->bindings, $this->owners));
-    }
-
-    private function resolve(string $metric = 'interface.in_octets'): BindingResolution
-    {
-        return (new ResolveBinding($this->bindings, $this->owners))->resolve(42, new MetricId($metric), new ResourceId('interface', 'eth0'), 'snmp');
-    }
+function resolve(string $metric = 'interface.in_octets'): BindingResolution
+{
+    return (new ResolveBinding(test()->bindings, test()->owners))->resolve(42, new MetricId($metric), new ResourceId('interface', 'eth0'), 'snmp');
 }

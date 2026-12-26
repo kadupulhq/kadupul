@@ -5,4 +5,8 @@
 
 require_once dirname(__DIR__, 2) . '/Helpers/GraphItemOrderingContract.php';
 
-final class ThemeOrderingCoverageTest extends GraphItemOrderingContract {}
+abstract class ThemeOrderingCoverageFixture extends GraphItemOrderingContract {}
+
+pest()->extend(ThemeOrderingCoverageFixture::class);
+
+registerGraphItemOrderingContract();

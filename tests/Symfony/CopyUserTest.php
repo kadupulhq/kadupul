@@ -20,12 +20,12 @@ use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Contract\CollectorTopology;
 use Kadupul\IdentityAccess\Contract\ConsoleOperator;
 use Kadupul\IdentityAccess\Contract\OperatorDatabase;
-use PHPUnit\Framework\TestCase;
 
-final class CopyUserTest extends TestCase
+trait CopyUserFixture
 {
     /** @var list<AuditEvent> */
     private array $events = [];
+
     /** @var list<string> */
     private array $copies = [];
 
@@ -67,68 +67,62 @@ final class CopyUserTest extends TestCase
 
         return new CopyUser(new UserCommandAccess($operator, $topology, $trail), $copier);
     }
-
-    public function testItCopiesAndAuditsTheNewAccountByHash(): void
-    {
-        $report = ($this->useCase(['tpl']))('tpl', 'new user', false, null, true);
-
-        self::assertSame(UserCopyOutcome::Copied, $report->outcome);
-        self::assertSame(OperatorDatabase::Local, $report->database);
-        self::assertFalse($report->dryRun);
-        self::assertSame(['Local:tpl>new user'], $this->copies);
-        self::assertSame('local:' . hash('sha256', 'new user'), $this->events[0]->targetId);
-        self::assertSame(AuditEvent::SUCCEEDED, $this->events[0]->outcome);
-    }
-
-    public function testAMissingTemplateChangesNothing(): void
-    {
-        self::assertSame(UserCopyOutcome::TemplateMissing, ($this->useCase([]))('tpl', 'new', false, null, true)->outcome);
-        self::assertSame([], $this->copies);
-        self::assertSame([], $this->events);
-    }
-
-    public function testAnExistingNewUserIsNotOverwritten(): void
-    {
-        self::assertSame(UserCopyOutcome::NewUserExists, ($this->useCase(['tpl', 'new']))('tpl', 'new', false, null, true)->outcome);
-        self::assertSame([], $this->copies);
-    }
-
-    public function testADryRunPlansWithoutCopyingOrAuditing(): void
-    {
-        self::assertSame(UserCopyOutcome::Planned, ($this->useCase(['tpl']))('tpl', 'new', false, null, false)->outcome);
-        self::assertSame([], $this->copies);
-        self::assertSame([], $this->events);
-    }
-
-    public function testAFailedCopyIsReportedAndAuditedAsFailed(): void
-    {
-        self::assertSame(UserCopyOutcome::NotCopied, ($this->useCase(['tpl'], false, false))('tpl', 'new', false, null, true)->outcome);
-        self::assertSame(AuditEvent::FAILED, $this->events[0]->outcome);
-    }
-
-    public function testASuccessWithoutTheNewAccountIsNotACopy(): void
-    {
-        // The original re-read the account after user_copy() and failed when it was absent.
-        self::assertSame(UserCopyOutcome::NotCopied, ($this->useCase(['tpl'], true, false))('tpl', 'new', false, null, true)->outcome);
-    }
-
-    public function testACollectorCopiesOnTheMainDatabaseUnlessLocal(): void
-    {
-        ($this->useCase(['tpl'], collector: true))('tpl', 'a', false, null, true);
-        ($this->useCase(['tpl'], collector: true))('tpl', 'b', true, null, true);
-
-        self::assertSame(['Main:tpl>a', 'Local:tpl>b'], $this->copies);
-    }
-
-    public function testWithoutRealm1NothingIsReadOrCopied(): void
-    {
-        try {
-            ($this->useCase(['tpl'], manage: false))('tpl', 'new', false, null, true);
-            self::fail('The refusal was not raised.');
-        } catch (UserManagementDenied) {
-        }
-
-        self::assertSame([], $this->copies);
-        self::assertSame(AuditEvent::DENIED, $this->events[0]->outcome);
-    }
 }
+
+pest()->use(CopyUserFixture::class);
+
+test('it copies and audits the new account by hash', function (): void {
+    $report = ($this->useCase(['tpl']))('tpl', 'new user', false, null, true);
+
+    expect($report->outcome)->toBe(UserCopyOutcome::Copied);
+    expect($report->database)->toBe(OperatorDatabase::Local);
+    expect($report->dryRun)->toBeFalse();
+    expect($this->copies)->toBe(['Local:tpl>new user']);
+    expect($this->events[0]->targetId)->toBe('local:' . hash('sha256', 'new user'));
+    expect($this->events[0]->outcome)->toBe(AuditEvent::SUCCEEDED);
+});
+
+test('a missing template changes nothing', function (): void {
+    expect(($this->useCase([]))('tpl', 'new', false, null, true)->outcome)->toBe(UserCopyOutcome::TemplateMissing);
+    expect($this->copies)->toBe([]);
+    expect($this->events)->toBe([]);
+});
+
+test('an existing new user is not overwritten', function (): void {
+    expect(($this->useCase(['tpl', 'new']))('tpl', 'new', false, null, true)->outcome)->toBe(UserCopyOutcome::NewUserExists);
+    expect($this->copies)->toBe([]);
+});
+
+test('a dry run plans without copying or auditing', function (): void {
+    expect(($this->useCase(['tpl']))('tpl', 'new', false, null, false)->outcome)->toBe(UserCopyOutcome::Planned);
+    expect($this->copies)->toBe([]);
+    expect($this->events)->toBe([]);
+});
+
+test('a failed copy is reported and audited as failed', function (): void {
+    expect(($this->useCase(['tpl'], false, false))('tpl', 'new', false, null, true)->outcome)->toBe(UserCopyOutcome::NotCopied);
+    expect($this->events[0]->outcome)->toBe(AuditEvent::FAILED);
+});
+
+test('a success without the new account is not a copy', function (): void {
+    // The original re-read the account after user_copy() and failed when it was absent.
+    expect(($this->useCase(['tpl'], true, false))('tpl', 'new', false, null, true)->outcome)->toBe(UserCopyOutcome::NotCopied);
+});
+
+test('a collector copies on the main database unless local', function (): void {
+    ($this->useCase(['tpl'], collector: true))('tpl', 'a', false, null, true);
+    ($this->useCase(['tpl'], collector: true))('tpl', 'b', true, null, true);
+
+    expect($this->copies)->toBe(['Main:tpl>a', 'Local:tpl>b']);
+});
+
+test('without realm1 nothing is read or copied', function (): void {
+    try {
+        ($this->useCase(['tpl'], manage: false))('tpl', 'new', false, null, true);
+        self::fail('The refusal was not raised.');
+    } catch (UserManagementDenied) {
+    }
+
+    expect($this->copies)->toBe([]);
+    expect($this->events[0]->outcome)->toBe(AuditEvent::DENIED);
+});

@@ -77,8 +77,12 @@ function db_execute_prepared($sql, $params)
     $statement = $GLOBALS['ack_db']->prepare($sql);
     return $statement->execute($params);
 }
-function rrdtool_function_update($updates, $pipe = false, &$completed = null)
+function rrdtool_function_update($updates, $pipe = false, &$completed = null, &$rejected = null, $rraBase = null)
 {
+    $rejected = [];
+    if ($GLOBALS['ack_table'] === 'poller_output_realtime') {
+        expect($rraBase)->toBe($GLOBALS['ack_dir']);
+    }
     $GLOBALS['ack_updates'] = $updates;
     // A new timestamp arrives after selection but before the write completes.
     $GLOBALS['ack_db']->exec("INSERT INTO " . $GLOBALS['ack_table'] . " VALUES (1,'value','2020-01-02','43'" . ($GLOBALS['ack_table'] === 'poller_output_realtime' ? ',1' : '') . ")");
@@ -93,6 +97,8 @@ function rrdtool_function_update($updates, $pipe = false, &$completed = null)
     return $GLOBALS['ack_result'];
 }
 beforeEach(function () {
+    $this->pollerKeys = ['ack_db', 'ack_dir', 'ack_result', 'ack_table', 'ack_updates', 'config', 'debug'];
+    $this->savedPollerGlobals = array_intersect_key($GLOBALS, array_flip($this->pollerKeys));
     foreach (array('SQL_NO_CACHE' => '','POLLER_VERBOSITY_HIGH' => 4) as $key => $value) {
         if (!defined($key)) {
             define($key, $value);
@@ -112,9 +118,19 @@ beforeEach(function () {
     $GLOBALS['ack_db']->exec('CREATE TABLE poller_output_realtime(local_data_id INTEGER,rrd_name TEXT,time TEXT,output TEXT,poller_id INTEGER)');
 });
 afterEach(function () {
-    foreach (glob($GLOBALS['ack_dir'] . '/*') as $file) {
-        unlink($file);
-    }rmdir($GLOBALS['ack_dir']);
+    try {
+        foreach (glob($GLOBALS['ack_dir'] . '/*') as $file) {
+            unlink($file);
+        }
+        rmdir($GLOBALS['ack_dir']);
+    } finally {
+        foreach ($this->pollerKeys as $key) {
+            unset($GLOBALS[$key]);
+            if (array_key_exists($key, $this->savedPollerGlobals)) {
+                $GLOBALS[$key] = $this->savedPollerGlobals[$key];
+            }
+        }
+    }
 });
 test('normal and realtime processors delete only acknowledged samples and retain concurrent arrivals', function ($realtime, $result) {
     $GLOBALS['ack_table'] = $realtime ? 'poller_output_realtime' : 'poller_output';

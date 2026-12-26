@@ -5,7 +5,7 @@
 
 require_once __DIR__ . '/../Helpers/GraphItemOrderingContract.php';
 
-final class GraphItemOrderingDatabaseTest extends GraphItemOrderingContract
+abstract class GraphItemOrderingDatabaseFixture extends GraphItemOrderingContract
 {
     protected function setUp(): void
     {
@@ -19,3 +19,7 @@ final class GraphItemOrderingDatabaseTest extends GraphItemOrderingContract
         return true;
     }
 }
+
+pest()->extend(GraphItemOrderingDatabaseFixture::class);
+
+registerGraphItemOrderingContract();

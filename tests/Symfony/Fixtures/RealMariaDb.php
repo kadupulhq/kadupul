@@ -17,7 +17,7 @@ use Doctrine\DBAL\DriverManager;
  */
 trait RealMariaDb
 {
-    private function realMariaDb(bool $administrative = false): Connection
+    protected function realMariaDb(bool $administrative = false): Connection
     {
         $dsn = getenv('KADUPUL_TEST_MYSQL_DSN');
         if ($dsn === false || $dsn === '') {

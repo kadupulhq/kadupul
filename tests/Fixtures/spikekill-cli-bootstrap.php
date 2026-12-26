@@ -43,4 +43,5 @@ function get_execution_user()
     return get_current_user();
 }
 define('POLLER_VERBOSITY_DEBUG', 0);
-require getenv('SPIKE_TEST_ROOT') . '/tests/Helpers/SpikekillPathFunctions.php';
+require_once getenv('SPIKE_TEST_ROOT') . '/tests/Helpers/SpikekillPathFunctions.php';
+loadSpikekillPathFunctions();

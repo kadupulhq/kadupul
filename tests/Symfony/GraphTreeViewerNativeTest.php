@@ -21,11 +21,11 @@ use Symfony\Component\Process\Process;
  * web server, as the guest account, for trees that hold a branch without a
  * parent and two branches that hold each other. Each request must end.
  */
-final class GraphTreeViewerNativeTest extends TestCase
+abstract class GraphTreeViewerNativeFixture extends TestCase
 {
     use NativeWorkerCandidate;
 
-    private const int GUEST = 7;
+    protected const int GUEST = 7;
 
     public static function setUpBeforeClass(): void
     {
@@ -51,57 +51,6 @@ final class GraphTreeViewerNativeTest extends TestCase
                 (40, 0, 1, 4, 'Elsewhere', 0)");
     }
 
-    public function testABranchIsRememberedAsOpenOnlyForATreeThatTheViewerSees(): void
-    {
-        $this->db->exec("INSERT INTO graph_tree_items (id, parent, position, graph_tree_id, title) VALUES (50, 0, 1, 5, 'Off'), (60, 0, 1, 6, 'Secret')");
-        $query = 'action=ajax_search&str=nothing&hide=';
-        $this->visit([$query . '1&branch_id=10', $query . '1&branch_id=40', $query . '0&branch_id=10']);
-        $stored = [['7', '10', '0'], ['7', '40', '1']];
-        self::assertSame($stored, $this->remembered());
-
-        $this->visit([
-            $query . '1', $query . '1&branch_id[]=11', $query . '1&branch_id=x', $query . '1&branch_id=0', $query . '1&branch_id=00', $query . '1&branch_id=-11',
-            $query . '1&branch_id=99', $query . '1&branch_id=50', $query . '1&branch_id=60', $query . '2&branch_id=11',
-        ]);
-        $this->db->exec("UPDATE user_auth SET graph_settings = '' WHERE id = 7");
-        $this->visit([$query . '1&branch_id=11']);
-        self::assertSame($stored, $this->remembered());
-    }
-
-    public function testEveryWalkToTheRootEnds(): void
-    {
-        $pages = $this->visit([
-            'inner' => 'action=tree&hyper=true&node=tbranch-11', 'ring' => 'action=tree&hyper=true&node=tbranch-20', 'lost' => 'action=tree&hyper=true&node=tbranch-30',
-            'all' => 'action=ajax_search&str=', 'some' => 'action=ajax_search&str=Ring', 'found' => 'action=ajax_search&str=Racks',
-        ]);
-
-        foreach (['inner' => ['tbranch-10', 'tbranch-11'], 'ring' => ['tbranch-21', 'tbranch-20'], 'lost' => ['tbranch-99', 'tbranch-30']] as $page => $path) {
-            self::assertStringContainsString('var nodes = ' . json_encode(['tree_anchor-3_anchor', ...$path], JSON_THROW_ON_ERROR) . ';', $pages[$page]);
-        }
-        self::assertSame(['tree_anchor-3', 'tbranch-10', 'tbranch-11', 'tree_anchor-4'], json_decode($pages['all'], true));
-        self::assertSame([], json_decode($pages['some'], true));
-        self::assertSame(['tree_anchor-3', 'tbranch-10'], json_decode($pages['found'], true));
-    }
-
-    public function testADeviceIsNamedByTheBranchesAboveIt(): void
-    {
-        $this->db->exec("INSERT INTO graph_tree_items (id, parent, position, graph_tree_id, title, host_id) VALUES (22, 21, 2, 3, '', 12), (31, 99, 2, 3, '', 12)");
-        $pages = $this->visit(['inner' => 'action=tree_content&node=tbranch-13', 'ring' => 'action=tree_content&node=tbranch-22', 'lost' => 'action=tree_content&node=tbranch-31']);
-
-        foreach (['inner' => 'Leaf: Racks-> Leaf: North-> ', 'ring' => 'Leaf: Ring b-> Leaf: Ring a-> ', 'lost' => ''] as $page => $branches) {
-            self::assertSame(1, preg_match('~<strong>Tree:.*?</td>~s', $pages[$page], $title), $page);
-            self::assertSame('Tree: Main-> ' . $branches . 'Device: Core', html_entity_decode(strip_tags($title[0])), $page);
-        }
-    }
-
-    public function testBranchesThatHoldEachOtherAreEmptyUntilOneHoldsSomethingVisible(): void
-    {
-        $query = 'action=get_node&tree_id=0&id=tbranch-20';
-        self::assertStringNotContainsString('Ring b', $this->visit([$query])[0]);
-        $this->db->exec("INSERT INTO graph_tree_items (id, parent, position, graph_tree_id, title, host_id) VALUES (22, 20, 2, 3, '', 12)");
-        self::assertStringContainsString('Ring b', $this->visit([$query])[0]);
-    }
-
     /**
      * Requests the page once for each query, and gives the bodies.
      *
@@ -109,7 +58,7 @@ final class GraphTreeViewerNativeTest extends TestCase
      * @param array<K, string> $queries
      * @return array<K, string>
      */
-    private function visit(array $queries): array
+    protected function visit(array $queries): array
     {
         $socket = stream_socket_server('tcp://127.0.0.1:0');
         self::assertIsResource($socket);
@@ -155,8 +104,57 @@ final class GraphTreeViewerNativeTest extends TestCase
     }
 
     /** @return list<array<int, string>> */
-    private function remembered(): array
+    protected function remembered(): array
     {
         return $this->db->query('SELECT user_id, graph_tree_item_id, status FROM settings_tree WHERE user_id = ' . self::GUEST . ' ORDER BY graph_tree_item_id')->fetchAll(\PDO::FETCH_NUM);
     }
 }
+
+pest()->extend(GraphTreeViewerNativeFixture::class);
+
+test('a branch is remembered as open only for a tree that the viewer sees', function (): void {
+    $this->db->exec("INSERT INTO graph_tree_items (id, parent, position, graph_tree_id, title) VALUES (50, 0, 1, 5, 'Off'), (60, 0, 1, 6, 'Secret')");
+    $query = 'action=ajax_search&str=nothing&hide=';
+    $this->visit([$query . '1&branch_id=10', $query . '1&branch_id=40', $query . '0&branch_id=10']);
+    $stored = [['7', '10', '0'], ['7', '40', '1']];
+    expect($this->remembered())->toBe($stored);
+
+    $this->visit([
+        $query . '1', $query . '1&branch_id[]=11', $query . '1&branch_id=x', $query . '1&branch_id=0', $query . '1&branch_id=00', $query . '1&branch_id=-11',
+        $query . '1&branch_id=99', $query . '1&branch_id=50', $query . '1&branch_id=60', $query . '2&branch_id=11',
+    ]);
+    $this->db->exec("UPDATE user_auth SET graph_settings = '' WHERE id = 7");
+    $this->visit([$query . '1&branch_id=11']);
+    expect($this->remembered())->toBe($stored);
+});
+
+test('every walk to the root ends', function (): void {
+    $pages = $this->visit([
+        'inner' => 'action=tree&hyper=true&node=tbranch-11', 'ring' => 'action=tree&hyper=true&node=tbranch-20', 'lost' => 'action=tree&hyper=true&node=tbranch-30',
+        'all' => 'action=ajax_search&str=', 'some' => 'action=ajax_search&str=Ring', 'found' => 'action=ajax_search&str=Racks',
+    ]);
+
+    foreach (['inner' => ['tbranch-10', 'tbranch-11'], 'ring' => ['tbranch-21', 'tbranch-20'], 'lost' => ['tbranch-99', 'tbranch-30']] as $page => $path) {
+        expect($pages[$page])->toContain('var nodes = ' . json_encode(['tree_anchor-3_anchor', ...$path], JSON_THROW_ON_ERROR) . ';');
+    }
+    expect(json_decode($pages['all'], true))->toBe(['tree_anchor-3', 'tbranch-10', 'tbranch-11', 'tree_anchor-4']);
+    expect(json_decode($pages['some'], true))->toBe([]);
+    expect(json_decode($pages['found'], true))->toBe(['tree_anchor-3', 'tbranch-10']);
+});
+
+test('a device is named by the branches above it', function (): void {
+    $this->db->exec("INSERT INTO graph_tree_items (id, parent, position, graph_tree_id, title, host_id) VALUES (22, 21, 2, 3, '', 12), (31, 99, 2, 3, '', 12)");
+    $pages = $this->visit(['inner' => 'action=tree_content&node=tbranch-13', 'ring' => 'action=tree_content&node=tbranch-22', 'lost' => 'action=tree_content&node=tbranch-31']);
+
+    foreach (['inner' => 'Leaf: Racks-> Leaf: North-> ', 'ring' => 'Leaf: Ring b-> Leaf: Ring a-> ', 'lost' => ''] as $page => $branches) {
+        expect(preg_match('~<strong>Tree:.*?</td>~s', $pages[$page], $title))->toBe(1, $page);
+        expect(html_entity_decode(strip_tags($title[0])))->toBe('Tree: Main-> ' . $branches . 'Device: Core', $page);
+    }
+});
+
+test('branches that hold each other are empty until one holds something visible', function (): void {
+    $query = 'action=get_node&tree_id=0&id=tbranch-20';
+    self::assertStringNotContainsString('Ring b', $this->visit([$query])[0]);
+    $this->db->exec("INSERT INTO graph_tree_items (id, parent, position, graph_tree_id, title, host_id) VALUES (22, 20, 2, 3, '', 12)");
+    expect($this->visit([$query])[0])->toContain('Ring b');
+});

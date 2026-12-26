@@ -22,12 +22,14 @@ require_once dirname(__DIR__) . '/Helpers/PhpSource.php';
  * public directory and checks what html_common_header() would then emit.
  * Needs the browser build (npm run build), as CI runs it before this suite.
  */
-final class CompiledLegacyAssetsTest extends TestCase
+abstract class CompiledLegacyAssetsFixture extends TestCase
 {
-    private static string $root;
-    private static string $public;
+    protected static string $root;
+
+    protected static string $public;
+
     /** @var array<string, string> */
-    private static array $entries;
+    protected static array $entries;
 
     public static function setUpBeforeClass(): void
     {
@@ -87,92 +89,8 @@ final class CompiledLegacyAssetsTest extends TestCase
         rmdir(self::$public);
     }
 
-    public function testEveryHeaderIncludeResolvesThroughTheManifest(): void
-    {
-        $manifest = new CompiledAssetManifest(self::$public . '/assets/manifest.json', 'public');
-        $checked = 0;
-        foreach (self::themes() as $theme) {
-            foreach (self::headerIncludes($theme) as $include) {
-                // AssetMapper exclusions are global, so the one vendor stylesheet
-                // (flag-icons) cannot be mapped without mapping all of include/vendor.
-                if (str_starts_with($include, 'include/vendor/')) {
-                    self::assertNull($manifest->publicPath($include), $include);
-                    continue;
-                }
-                $compiled = $manifest->publicPath($include);
-                self::assertNotNull($compiled, $theme . ': ' . $include . ' has no compiled copy');
-                self::assertFileExists(self::compiledFile($compiled));
-                ++$checked;
-            }
-        }
-        // 12 theme stylesheets and 28 scripts per theme, minus flag-icons.
-        self::assertGreaterThanOrEqual(39 * count(self::themes()), $checked);
-    }
-
-    public function testCompiledStylesheetsReferenceOnlyCompiledFiles(): void
-    {
-        $pending = [];
-        foreach (self::themes() as $theme) {
-            foreach (self::headerIncludes($theme) as $include) {
-                if (str_ends_with($include, '.css') && isset(self::$entries[$include])) {
-                    $pending[] = self::$public . self::$entries[$include];
-                }
-            }
-        }
-
-        $seen = [];
-        $fonts = [];
-        while ($pending !== []) {
-            $file = array_pop($pending);
-            if (isset($seen[$file])) {
-                continue;
-            }
-            $seen[$file] = true;
-            preg_match_all('~(?:url\(\s*|@import\s+(?!url\())["\']?(?!data:|#|%23)([^"\')\s]+)["\']?~', (string) file_get_contents($file), $matches);
-            foreach ($matches[1] as $reference) {
-                self::assertStringNotContainsString('?', $reference, $file . ' keeps a query on ' . $reference);
-                $target = self::normalize(dirname($file) . '/' . $reference);
-                self::assertFileExists($target, $file . ' references ' . $reference);
-                self::assertMatchesRegularExpression('~-[\w-]{7}\.\w+$~', basename($target), $reference . ' is not digested');
-                if (str_ends_with($target, '.css')) {
-                    $pending[] = $target;
-                }
-                if (str_ends_with($target, '.woff2')) {
-                    $fonts[basename($target)] = true;
-                }
-            }
-        }
-
-        self::assertCount(4, $fonts, 'Font Awesome fonts reachable from the compiled stylesheet');
-        self::assertArrayHasKey(self::$public . self::$entries['include/themes/midwinter/css/media/core.css'], $seen, 'midwinter imports resolve to compiled files');
-    }
-
-    public function testCompiledScriptsAreByteIdenticalToTheirSources(): void
-    {
-        $scripts = 0;
-        foreach (self::$entries as $logical => $public) {
-            if (str_ends_with($logical, '.js')) {
-                self::assertFileEquals(self::$root . '/' . $logical, self::$public . $public, $logical);
-                ++$scripts;
-            }
-        }
-        self::assertGreaterThan(30, $scripts);
-    }
-
-    public function testPrivateAndOperatorFilesStayOutOfTheManifest(): void
-    {
-        foreach (array_keys(self::$entries) as $logical) {
-            self::assertStringEndsNotWith('.php', $logical);
-            self::assertDoesNotMatchRegularExpression('~^include/(vendor|content|fonts)/|^include/(config|global|plugins)|^include/cacti_version$~', $logical);
-        }
-        self::assertArrayNotHasKey('include/themes/custom.css', self::$entries);
-        self::assertArrayHasKey('include/layout.js', self::$entries);
-        // Modules compiled from frontend/ are fingerprinted like any other script.
-        self::assertMatchesRegularExpression('~\A/assets/include/js/app/permission-denied-[A-Za-z0-9_-]+\.js\z~', self::$entries['include/js/app/permission-denied.js'] ?? '');
-    }
-
     /** @return list<string> */
-    private static function themes(): array
+    protected static function themes(): array
     {
         $themes = array_map(static fn(string $css): string => basename(dirname($css)), glob(self::$root . '/include/themes/*/main.css') ?: []);
         sort($themes);
@@ -181,7 +99,7 @@ final class CompiledLegacyAssetsTest extends TestCase
     }
 
     /** @return list<string> */
-    private static function headerIncludes(string $theme): array
+    protected static function headerIncludes(string $theme): array
     {
         $source = test_php_function_source((string) file_get_contents(self::$root . '/lib/html.php'), 'html_common_header');
         preg_match_all("~get_md5_include_(?:css|js)\\('([^']*)'(?:\\s*\\.\\s*\\\$selectedTheme\\s*\\.\\s*'([^']*)')?~", $source, $matches, PREG_SET_ORDER);
@@ -208,14 +126,14 @@ final class CompiledLegacyAssetsTest extends TestCase
         return $includes;
     }
 
-    private static function compiledFile(string $webPath): string
+    protected static function compiledFile(string $webPath): string
     {
         self::assertStringStartsWith('public/assets/', $webPath);
 
         return self::$public . substr($webPath, strlen('public'));
     }
 
-    private static function normalize(string $path): string
+    protected static function normalize(string $path): string
     {
         $parts = [];
         foreach (explode('/', $path) as $part) {
@@ -229,3 +147,85 @@ final class CompiledLegacyAssetsTest extends TestCase
         return implode('/', $parts);
     }
 }
+
+pest()->extend(CompiledLegacyAssetsFixture::class);
+
+test('every header include resolves through the manifest', function (): void {
+    $manifest = new CompiledAssetManifest(self::$public . '/assets/manifest.json', 'public');
+    $checked = 0;
+    foreach (self::themes() as $theme) {
+        foreach (self::headerIncludes($theme) as $include) {
+            // AssetMapper exclusions are global, so the one vendor stylesheet
+            // (flag-icons) cannot be mapped without mapping all of include/vendor.
+            if (str_starts_with($include, 'include/vendor/')) {
+                expect($manifest->publicPath($include))->toBeNull($include);
+                continue;
+            }
+            $compiled = $manifest->publicPath($include);
+            self::assertNotNull($compiled, $theme . ': ' . $include . ' has no compiled copy');
+            self::assertFileExists(self::compiledFile($compiled));
+            ++$checked;
+        }
+    }
+    // 12 theme stylesheets and 28 scripts per theme, minus flag-icons.
+    self::assertGreaterThanOrEqual(39 * count(self::themes()), $checked);
+});
+
+test('compiled stylesheets reference only compiled files', function (): void {
+    $pending = [];
+    foreach (self::themes() as $theme) {
+        foreach (self::headerIncludes($theme) as $include) {
+            if (str_ends_with($include, '.css') && isset(self::$entries[$include])) {
+                $pending[] = self::$public . self::$entries[$include];
+            }
+        }
+    }
+
+    $seen = [];
+    $fonts = [];
+    while ($pending !== []) {
+        $file = array_pop($pending);
+        if (isset($seen[$file])) {
+            continue;
+        }
+        $seen[$file] = true;
+        preg_match_all('~(?:url\(\s*|@import\s+(?!url\())["\']?(?!data:|#|%23)([^"\')\s]+)["\']?~', (string) file_get_contents($file), $matches);
+        foreach ($matches[1] as $reference) {
+            self::assertStringNotContainsString('?', $reference, $file . ' keeps a query on ' . $reference);
+            $target = self::normalize(dirname($file) . '/' . $reference);
+            self::assertFileExists($target, $file . ' references ' . $reference);
+            self::assertMatchesRegularExpression('~-[\w-]{7}\.\w+$~', basename($target), $reference . ' is not digested');
+            if (str_ends_with($target, '.css')) {
+                $pending[] = $target;
+            }
+            if (str_ends_with($target, '.woff2')) {
+                $fonts[basename($target)] = true;
+            }
+        }
+    }
+
+    expect($fonts)->toHaveCount(4, 'Font Awesome fonts reachable from the compiled stylesheet');
+    self::assertArrayHasKey(self::$public . self::$entries['include/themes/midwinter/css/media/core.css'], $seen, 'midwinter imports resolve to compiled files');
+});
+
+test('compiled scripts are byte identical to their sources', function (): void {
+    $scripts = 0;
+    foreach (self::$entries as $logical => $public) {
+        if (str_ends_with($logical, '.js')) {
+            self::assertFileEquals(self::$root . '/' . $logical, self::$public . $public, $logical);
+            ++$scripts;
+        }
+    }
+    expect($scripts)->toBeGreaterThan(30);
+});
+
+test('private and operator files stay out of the manifest', function (): void {
+    foreach (array_keys(self::$entries) as $logical) {
+        self::assertStringEndsNotWith('.php', $logical);
+        self::assertDoesNotMatchRegularExpression('~^include/(vendor|content|fonts)/|^include/(config|global|plugins)|^include/cacti_version$~', $logical);
+    }
+    self::assertArrayNotHasKey('include/themes/custom.css', self::$entries);
+    self::assertArrayHasKey('include/layout.js', self::$entries);
+    // Modules compiled from frontend/ are fingerprinted like any other script.
+    self::assertMatchesRegularExpression('~\A/assets/include/js/app/permission-denied-[A-Za-z0-9_-]+\.js\z~', self::$entries['include/js/app/permission-denied.js'] ?? '');
+});

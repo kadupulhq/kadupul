@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\AggregateTemplateEditorGateway;
 
 use Kadupul\Graphing\Application\Query\AggregateTemplateAccessDenied;
 use Kadupul\Graphing\Domain\AggregateTemplateConflict;
@@ -19,209 +19,181 @@ use Kadupul\Graphing\Infrastructure\Legacy\LegacyAggregateTemplateEditorGateway;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\DatabaseConnection;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
-/** An editor answer counts only when it is framed, bound to this request, well formed and from a process that exited 0. */
-final class AggregateTemplateEditorGatewayTest extends TestCase
-{
-    private const string REVISION = 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc';
+// An editor answer counts only when it is framed, bound to this request, well formed and from a process that exited 0.
 
-    /** @var list<string> */
-    private array $directories = [];
+const REVISION = 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc';
 
-    protected function tearDown(): void
-    {
-        foreach ($this->directories as $directory) {
-            foreach (['bin/legacy-aggregate-template-editor.php', 'mode.json', 'command.json'] as $file) {
-                if (is_file($directory . '/' . $file)) {
-                    unlink($directory . '/' . $file);
-                }
+beforeEach(function (): void {
+    $this->directories = [];
+});
+
+afterEach(function (): void {
+    foreach ($this->directories as $directory) {
+        foreach (['bin/legacy-aggregate-template-editor.php', 'mode.json', 'command.json'] as $file) {
+            if (is_file($directory . '/' . $file)) {
+                unlink($directory . '/' . $file);
             }
-            rmdir($directory . '/bin');
-            rmdir($directory);
         }
+        rmdir($directory . '/bin');
+        rmdir($directory);
     }
+});
 
-    public function testAnExistingTemplateIsReadInOneCallAndVerified(): void
-    {
-        [$gateway, , $directory] = $this->gateway('ok');
-        $form = $gateway->find(9, 3);
-        self::assertSame([3, self::REVISION, 2, 'Traffic'], [$form['template']['id'], $form['revision'], $form['graphs'], $form['graph_template']['name']]);
-        $command = $this->command($directory);
-        self::assertSame([9, 'find', 3, []], [$command['actor'], $command['action'], $command['id'], $command['payload']]);
+test('an existing template is read in one call and verified', function (): void {
+    [$gateway, , $directory] = gateway('ok');
+    $form = $gateway->find(9, 3);
+    expect([$form['template']['id'], $form['revision'], $form['graphs'], $form['graph_template']['name']])->toBe([3, REVISION, 2, 'Traffic']);
+    $command = command($directory);
+    expect([$command['actor'], $command['action'], $command['id'], $command['payload']])->toBe([9, 'find', 3, []]);
+});
+
+test('the first step of a new template lists the graph templates and the second opens the form', function (): void {
+    [$gateway, , $directory] = gateway('ok');
+    $first = $gateway->find(9, 0);
+    expect([$first['template'], $first['graph_template'], $first['revision']])->toBe([null, null, ''])
+        ->and(array_values(array_intersect_key(command($directory), array_flip(['actor', 'action', 'id', 'payload']))))->toBe([9, 'find', 0, []]);
+    $second = $gateway->find(9, 0, 4);
+    expect($second['graph_template']['id'])->toBe(4)
+        ->and(command($directory)['payload'])->toBe(['graph_template_id' => 4]);
+});
+
+test('an unverifiable form is not returned', function (string $mode, int $id, int $graphTemplateId): void {
+    [$gateway] = gateway($mode);
+    $this->expectException(\RuntimeException::class);
+    $gateway->find(9, $id, $graphTemplateId);
+})->with('unverifiable forms');
+
+dataset('unverifiable forms', function (): iterable {
+    yield 'template for another id' => ['find_id', 3, 0];
+    yield 'template of another graph template' => ['find_graph_template', 3, 0];
+    yield 'template not an object' => ['find_template_scalar', 3, 0];
+    yield 'template for a new one' => ['find_new_template', 0, 0];
+    yield 'no template for an existing one' => ['find_no_template', 3, 0];
+    yield 'no graph template for an existing one' => ['find_no_chosen', 3, 0];
+    yield 'another graph template than chosen' => ['find_other_chosen', 0, 4];
+    yield 'graph template without an id' => ['find_chosen_id', 0, 4];
+    yield 'revision missing' => ['find_revision', 3, 0];
+    yield 'revision of a new template' => ['find_new_revision', 0, 0];
+    yield 'graphs negative' => ['find_graphs', 3, 0];
+    yield 'list not a list' => ['find_list', 3, 0];
+    yield 'fields missing' => ['find_fields', 3, 0];
+    yield 'helpers missing' => ['find_helpers', 3, 0];
+    yield 'choices missing' => ['find_choices', 3, 0];
+});
+
+test('a save is audited with its target and passes the edit exactly', function (): void {
+    $edit = edit();
+    [$gateway, $audit, $directory] = gateway('ok');
+    $saved = $gateway->save(9, 3, $edit, REVISION);
+    expect([$saved->id, $saved->changed, $saved->graphs, $saved->nothingToRegenerate()])->toBe([3, true, 2, false]);
+    $command = command($directory);
+    expect([$command['actor'], $command['action'], $command['id'], $command['payload']])->toBe([9, 'save', 3, ['settings' => $edit->toArray(), 'revision' => REVISION]])
+        ->and(array_map(static fn(AuditEvent $event): array => [$event->action, $event->targetId, $event->outcome], $audit->events))->toBe([['aggregate-template.save', '3', AuditEvent::SUCCEEDED]]);
+});
+
+test('a new template is audited as new until it has an id', function (): void {
+    [$gateway, $audit] = gateway('new');
+    $saved = $gateway->save(9, 0, edit(), null);
+    expect([$saved->id, $saved->changed, $saved->graphs, $saved->nothingToRegenerate()])->toBe([7, true, 0, true])
+        ->and($audit->events[0]->targetId)->toBe('7');
+    [$gateway, $audit] = gateway('conflict');
+    try {
+        $gateway->save(9, 0, edit(), null);
+        $this->fail('A refused save was confirmed.');
+    } catch (AggregateTemplateConflict) {
+        expect($audit->events[0]->targetId)->toBe('new');
     }
+});
 
-    public function testTheFirstStepOfANewTemplateListsTheGraphTemplatesAndTheSecondOpensTheForm(): void
-    {
-        [$gateway, , $directory] = $this->gateway('ok');
-        $first = $gateway->find(9, 0);
-        self::assertSame([null, null, ''], [$first['template'], $first['graph_template'], $first['revision']]);
-        self::assertSame([9, 'find', 0, []], array_values(array_intersect_key($this->command($directory), array_flip(['actor', 'action', 'id', 'payload']))));
-        $second = $gateway->find(9, 0, 4);
-        self::assertSame(4, $second['graph_template']['id']);
-        self::assertSame(['graph_template_id' => 4], $this->command($directory)['payload']);
+test('an unchanged save is not a regeneration', function (): void {
+    [$gateway] = gateway('unchanged');
+    $saved = $gateway->save(9, 3, edit(), REVISION);
+    expect([$saved->changed, $saved->graphs, $saved->nothingToRegenerate()])->toBe([false, 0, false]);
+});
+
+test('refused answers cannot confirm a save', function (string $mode, string $exception, string $outcome): void {
+    [$gateway, $audit] = gateway($mode);
+    expect(fn() => $gateway->save(9, 3, edit(), REVISION))->toThrow(function (\Throwable $error) use (&$exception, &$mode): void {
+        expect($error)->toBeInstanceOf($exception, $mode);
+    }, message: 'A refused answer confirmed the save.');
+    expect($audit->events)->toHaveCount(1)
+        ->and($audit->events[0]->outcome)->toBe($outcome);
+})->with('refusals');
+
+dataset('refusals', function (): iterable {
+    foreach (['actor', 'action', 'request_id', 'nonce', 'result', 'missing', 'garbage', 'failed', 'exit', 'save_id', 'save_other_id', 'save_changed', 'save_graphs', 'save_unchanged_graphs'] as $mode) {
+        yield $mode => [$mode, \RuntimeException::class, AuditEvent::FAILED];
     }
+    yield 'grant denied' => ['denied', AggregateTemplateAccessDenied::class, AuditEvent::DENIED];
+    yield 'stale revision' => ['conflict', AggregateTemplateConflict::class, AuditEvent::FAILED];
+    yield 'missing template' => ['not_found', AggregateTemplateNotFound::class, AuditEvent::FAILED];
+    yield 'refused input' => ['invalid', AggregateTemplateRejected::class, AuditEvent::FAILED];
+    yield 'regeneration failed' => ['regeneration_failed', AggregateTemplateRegenerationFailed::class, AuditEvent::FAILED];
+});
 
-    #[DataProvider('unverifiableForms')]
-    public function testAnUnverifiableFormIsNotReturned(string $mode, int $id, int $graphTemplateId): void
-    {
-        [$gateway] = $this->gateway($mode);
-        $this->expectException(\RuntimeException::class);
-        $gateway->find(9, $id, $graphTemplateId);
+test('the workers refusal keeps its field and parameters', function (): void {
+    [$gateway] = gateway('invalid');
+    try {
+        $gateway->save(9, 3, edit(), REVISION);
+        $this->fail('A refused save was confirmed.');
+    } catch (AggregateTemplateRejected $error) {
+        expect([$error->getMessage(), $error->parameters, $error->field])->toBe(['Enter at most %count% characters.', ['%count%' => '64'], 'name']);
     }
+    [$gateway] = gateway('invalid_blank');
+    expect(fn() => $gateway->save(9, 3, edit(), REVISION))->toThrow(function (AggregateTemplateRejected $error): void {
+        expect([$error->getMessage(), $error->parameters, $error->field])->toBe(['Invalid command.', [], null]);
+    }, message: 'A refused save was confirmed.');
+});
 
-    /** @return iterable<string, array{string, int, int}> */
-    public static function unverifiableForms(): iterable
-    {
-        yield 'template for another id' => ['find_id', 3, 0];
-        yield 'template of another graph template' => ['find_graph_template', 3, 0];
-        yield 'template not an object' => ['find_template_scalar', 3, 0];
-        yield 'template for a new one' => ['find_new_template', 0, 0];
-        yield 'no template for an existing one' => ['find_no_template', 3, 0];
-        yield 'no graph template for an existing one' => ['find_no_chosen', 3, 0];
-        yield 'another graph template than chosen' => ['find_other_chosen', 0, 4];
-        yield 'graph template without an id' => ['find_chosen_id', 0, 4];
-        yield 'revision missing' => ['find_revision', 3, 0];
-        yield 'revision of a new template' => ['find_new_revision', 0, 0];
-        yield 'graphs negative' => ['find_graphs', 3, 0];
-        yield 'list not a list' => ['find_list', 3, 0];
-        yield 'fields missing' => ['find_fields', 3, 0];
-        yield 'helpers missing' => ['find_helpers', 3, 0];
-        yield 'choices missing' => ['find_choices', 3, 0];
-    }
+test('an audit failure does not change a confirmed save', function (): void {
+    [$gateway, $audit] = gateway('ok');
+    $audit->failing = true;
+    expect($gateway->save(9, 3, edit(), REVISION)->id)->toBe(3)
+        ->and($audit->events)->toBe([]);
+});
 
-    public function testASaveIsAuditedWithItsTargetAndPassesTheEditExactly(): void
-    {
-        $edit = $this->edit();
-        [$gateway, $audit, $directory] = $this->gateway('ok');
-        $saved = $gateway->save(9, 3, $edit, self::REVISION);
-        self::assertSame([3, true, 2, false], [$saved->id, $saved->changed, $saved->graphs, $saved->nothingToRegenerate()]);
-        $command = $this->command($directory);
-        self::assertSame([9, 'save', 3, ['settings' => $edit->toArray(), 'revision' => self::REVISION]], [$command['actor'], $command['action'], $command['id'], $command['payload']]);
-        self::assertSame([['aggregate-template.save', '3', AuditEvent::SUCCEEDED]], array_map(static fn(AuditEvent $event): array => [$event->action, $event->targetId, $event->outcome], $audit->events));
-    }
+test('a hung worker is not confirmed', function (): void {
+    [, $audit, $directory] = gateway('hang');
+    $short = new LegacyAggregateTemplateEditorGateway(database(), $audit, $directory, 1.0);
+    $started = microtime(true);
+    expect(fn() => $short->find(9, 3))->toThrow(function (\RuntimeException $error): void {
+        expect($error)->not->toBeInstanceOf(AggregateTemplateConflict::class);
+    }, message: 'A worker that never answered was confirmed.');
+    expect(microtime(true) - $started)->toBeLessThan(10.0);
+});
 
-    public function testANewTemplateIsAuditedAsNewUntilItHasAnId(): void
-    {
-        [$gateway, $audit] = $this->gateway('new');
-        $saved = $gateway->save(9, 0, $this->edit(), null);
-        self::assertSame([7, true, 0, true], [$saved->id, $saved->changed, $saved->graphs, $saved->nothingToRegenerate()]);
-        self::assertSame('7', $audit->events[0]->targetId);
-        [$gateway, $audit] = $this->gateway('conflict');
-        try {
-            $gateway->save(9, 0, $this->edit(), null);
-            self::fail('A refused save was confirmed.');
-        } catch (AggregateTemplateConflict) {
-            self::assertSame('new', $audit->events[0]->targetId);
-        }
-    }
+function edit(): AggregateTemplateEdit
+{
+    return AggregateTemplateEdit::fromArray(['name' => 'Edge', 'graph_template_id' => 1, 'gprint_prefix' => '', 'gprint_format' => false, 'graph_type' => 8, 'total' => 1, 'total_type' => 1,
+        'total_prefix' => '', 'order_type' => 1, 'parameters' => ['height' => ['override' => true, 'value' => '120']], 'items' => [5 => ['color_template' => 0, 'skip' => false, 'total' => true]]]);
+}
 
-    public function testAnUnchangedSaveIsNotARegeneration(): void
-    {
-        [$gateway] = $this->gateway('unchanged');
-        $saved = $gateway->save(9, 3, $this->edit(), self::REVISION);
-        self::assertSame([false, 0, false], [$saved->changed, $saved->graphs, $saved->nothingToRegenerate()]);
-    }
+/** @return array<string, mixed> */
+function command(string $directory): array
+{
+    return json_decode((string) file_get_contents($directory . '/command.json'), true, 16, JSON_THROW_ON_ERROR);
+}
 
-    #[DataProvider('refusals')]
-    public function testRefusedAnswersCannotConfirmASave(string $mode, string $exception, string $outcome): void
-    {
-        [$gateway, $audit] = $this->gateway($mode);
-        try {
-            $gateway->save(9, 3, $this->edit(), self::REVISION);
-            self::fail('A refused answer confirmed the save.');
-        } catch (\Throwable $error) {
-            self::assertInstanceOf($exception, $error, $mode);
-        }
-        self::assertCount(1, $audit->events);
-        self::assertSame($outcome, $audit->events[0]->outcome);
-    }
+function database(): DatabaseConnection
+{
+    $pdo = new \PDO('sqlite::memory:');
+    $pdo->exec('CREATE TABLE settings(name TEXT, value TEXT)');
+    $pdo->prepare('INSERT INTO settings VALUES (?, ?)')->execute(['path_php_binary', PHP_BINARY]);
+    $database = test()->createMock(DatabaseConnection::class);
+    $database->method('get')->willReturn($pdo);
 
-    /** @return iterable<string, array{string, class-string<\Throwable>, string}> */
-    public static function refusals(): iterable
-    {
-        foreach (['actor', 'action', 'request_id', 'nonce', 'result', 'missing', 'garbage', 'failed', 'exit', 'save_id', 'save_other_id', 'save_changed', 'save_graphs', 'save_unchanged_graphs'] as $mode) {
-            yield $mode => [$mode, \RuntimeException::class, AuditEvent::FAILED];
-        }
-        yield 'grant denied' => ['denied', AggregateTemplateAccessDenied::class, AuditEvent::DENIED];
-        yield 'stale revision' => ['conflict', AggregateTemplateConflict::class, AuditEvent::FAILED];
-        yield 'missing template' => ['not_found', AggregateTemplateNotFound::class, AuditEvent::FAILED];
-        yield 'refused input' => ['invalid', AggregateTemplateRejected::class, AuditEvent::FAILED];
-        yield 'regeneration failed' => ['regeneration_failed', AggregateTemplateRegenerationFailed::class, AuditEvent::FAILED];
-    }
+    return $database;
+}
 
-    public function testTheWorkersRefusalKeepsItsFieldAndParameters(): void
-    {
-        [$gateway] = $this->gateway('invalid');
-        try {
-            $gateway->save(9, 3, $this->edit(), self::REVISION);
-            self::fail('A refused save was confirmed.');
-        } catch (AggregateTemplateRejected $error) {
-            self::assertSame(['Enter at most %count% characters.', ['%count%' => '64'], 'name'], [$error->getMessage(), $error->parameters, $error->field]);
-        }
-        [$gateway] = $this->gateway('invalid_blank');
-        try {
-            $gateway->save(9, 3, $this->edit(), self::REVISION);
-            self::fail('A refused save was confirmed.');
-        } catch (AggregateTemplateRejected $error) {
-            self::assertSame(['Invalid command.', [], null], [$error->getMessage(), $error->parameters, $error->field]);
-        }
-    }
-
-    public function testAnAuditFailureDoesNotChangeAConfirmedSave(): void
-    {
-        [$gateway, $audit] = $this->gateway('ok');
-        $audit->failing = true;
-        self::assertSame(3, $gateway->save(9, 3, $this->edit(), self::REVISION)->id);
-        self::assertSame([], $audit->events);
-    }
-
-    public function testAHungWorkerIsNotConfirmed(): void
-    {
-        [, $audit, $directory] = $this->gateway('hang');
-        $short = new LegacyAggregateTemplateEditorGateway($this->database(), $audit, $directory, 1.0);
-        $started = microtime(true);
-        try {
-            $short->find(9, 3);
-            self::fail('A worker that never answered was confirmed.');
-        } catch (\RuntimeException $error) {
-            self::assertNotInstanceOf(AggregateTemplateConflict::class, $error);
-        }
-        self::assertLessThan(10.0, microtime(true) - $started);
-    }
-
-    private function edit(): AggregateTemplateEdit
-    {
-        return AggregateTemplateEdit::fromArray(['name' => 'Edge', 'graph_template_id' => 1, 'gprint_prefix' => '', 'gprint_format' => false, 'graph_type' => 8, 'total' => 1, 'total_type' => 1,
-            'total_prefix' => '', 'order_type' => 1, 'parameters' => ['height' => ['override' => true, 'value' => '120']], 'items' => [5 => ['color_template' => 0, 'skip' => false, 'total' => true]]]);
-    }
-
-    /** @return array<string, mixed> */
-    private function command(string $directory): array
-    {
-        return json_decode((string) file_get_contents($directory . '/command.json'), true, 16, JSON_THROW_ON_ERROR);
-    }
-
-    private function database(): DatabaseConnection
-    {
-        $pdo = new \PDO('sqlite::memory:');
-        $pdo->exec('CREATE TABLE settings(name TEXT, value TEXT)');
-        $pdo->prepare('INSERT INTO settings VALUES (?, ?)')->execute(['path_php_binary', PHP_BINARY]);
-        $database = $this->createMock(DatabaseConnection::class);
-        $database->method('get')->willReturn($pdo);
-
-        return $database;
-    }
-
-    /** @return array{LegacyAggregateTemplateEditorGateway, object{events: list<AuditEvent>, failing: bool}, string} */
-    private function gateway(string $mode): array
-    {
-        $directory = sys_get_temp_dir() . '/aggregate-template-editor-' . bin2hex(random_bytes(8));
-        mkdir($directory . '/bin', 0700, true);
-        $this->directories[] = $directory;
-        file_put_contents($directory . '/mode.json', json_encode($mode, JSON_THROW_ON_ERROR));
-        file_put_contents($directory . '/bin/legacy-aggregate-template-editor.php', <<<'PHP'
+/** @return array{LegacyAggregateTemplateEditorGateway, object{events: list<AuditEvent>, failing: bool}, string} */
+function gateway(string $mode): array
+{
+    $directory = sys_get_temp_dir() . '/aggregate-template-editor-' . bin2hex(random_bytes(8));
+    mkdir($directory . '/bin', 0700, true);
+    test()->directories = [...test()->directories, $directory];
+    file_put_contents($directory . '/mode.json', json_encode($mode, JSON_THROW_ON_ERROR));
+    file_put_contents($directory . '/bin/legacy-aggregate-template-editor.php', <<<'PHP'
 <?php
 $input = stream_get_contents(STDIN);
 file_put_contents('command.json', $input);
@@ -268,20 +240,19 @@ if ($mode === 'garbage') { echo "KADUPUL_AGGREGATE_TEMPLATE_RESULT={not json}\n"
 echo "legacy output\n", 'KADUPUL_AGGREGATE_TEMPLATE_RESULT=', json_encode($r), PHP_EOL;
 exit($mode === 'exit' ? 1 : 0);
 PHP);
-        $audit = new class implements AuditTrail {
-            /** @var list<AuditEvent> */
-            public array $events = [];
-            public bool $failing = false;
+    $audit = new class implements AuditTrail {
+        /** @var list<AuditEvent> */
+        public array $events = [];
+        public bool $failing = false;
 
-            public function record(AuditEvent $event): void
-            {
-                if ($this->failing) {
-                    throw new \RuntimeException('audit store down');
-                }
-                $this->events[] = $event;
+        public function record(AuditEvent $event): void
+        {
+            if ($this->failing) {
+                throw new \RuntimeException('audit store down');
             }
-        };
+            $this->events[] = $event;
+        }
+    };
 
-        return [new LegacyAggregateTemplateEditorGateway($this->database(), $audit, $directory), $audit, $directory];
-    }
+    return [new LegacyAggregateTemplateEditorGateway(database(), $audit, $directory), $audit, $directory];
 }

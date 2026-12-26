@@ -15,20 +15,22 @@ use Kadupul\IdentityAccess\Infrastructure\Legacy\NativeAdministrativeActorPolicy
 use Kadupul\Tests\Fixtures\RealMariaDb;
 use PDO;
 use PHPUnit\Framework\TestCase;
-use PHPUnit\Framework\Attributes\DataProvider;
 use Kadupul\Tests\Fixtures\AdministrativePolicyFaultPdo;
 
 require_once __DIR__ . '/Fixtures/RealMariaDb.php';
 require_once __DIR__ . '/Fixtures/AdministrativePolicyFaultPdo.php';
 
-final class NativeAdministrativeActorPolicyTest extends TestCase
+abstract class NativeAdministrativeActorPolicyFixture extends TestCase
 {
     use RealMariaDb;
 
-    private ?Connection $database = null;
-    private string $schema = '';
-    private bool $created = false;
-    private string $credential;
+    protected ?Connection $database = null;
+
+    protected string $schema = '';
+
+    protected bool $created = false;
+
+    protected string $credential;
 
     protected function setUp(): void
     {
@@ -66,196 +68,6 @@ final class NativeAdministrativeActorPolicyTest extends TestCase
         }
     }
 
-    public function testSuccessfulPolicyDoesNotOwnTheCallerTransaction(): void
-    {
-        $pdo = $this->pdo();
-        $pdo->beginTransaction();
-        $pdo->exec("INSERT INTO settings (name,value) VALUES ('caller_work','kept')");
-        $actor = (new NativeAdministrativeActorPolicy($pdo, 15))->authorize(42, $this->credential);
-        self::assertSame(42, $actor->id);
-        self::assertSame('operator', $actor->username);
-        self::assertTrue($pdo->inTransaction());
-        self::assertSame('kept', $this->database->fetchOne("SELECT value FROM settings WHERE name='caller_work'"));
-        $pdo->rollBack();
-        self::assertFalse($this->database->fetchOne("SELECT value FROM settings WHERE name='caller_work'"));
-    }
-
-    public function testDirectAndEnabledGroupGrantsAreRequiredWithoutCaching(): void
-    {
-        $pdo = $this->pdo();
-        $pdo->beginTransaction();
-        $policy = new NativeAdministrativeActorPolicy($pdo, 15);
-        self::assertTrue($this->admitted($policy));
-        $pdo->exec('DELETE FROM user_auth_realm WHERE user_id=42 AND realm_id=15');
-        self::assertFalse($this->admitted($policy));
-        $pdo->exec("INSERT INTO user_auth_group (id,name,enabled) VALUES (5,'Operators','on')");
-        $pdo->exec('INSERT INTO user_auth_group_members (group_id,user_id) VALUES (5,42)');
-        $pdo->exec('INSERT INTO user_auth_group_realm (group_id,realm_id) VALUES (5,15)');
-        self::assertTrue($this->admitted($policy));
-        $pdo->exec("UPDATE user_auth_group SET enabled='' WHERE id=5");
-        self::assertFalse($this->admitted($policy));
-        $pdo->exec('INSERT INTO user_auth_realm (user_id,realm_id) VALUES (42,15)');
-        $pdo->exec('DELETE FROM user_auth_realm WHERE user_id=42 AND realm_id=8');
-        self::assertFalse($this->admitted($policy));
-        self::assertTrue($pdo->inTransaction());
-    }
-
-    public function testFeatureRealmCannotBeSubstitutedWithAnotherAdministrativeRealm(): void
-    {
-        $pdo = $this->pdo();
-        $pdo->beginTransaction();
-        $policy = new NativeAdministrativeActorPolicy($pdo, 1);
-        self::assertFalse($this->admitted($policy));
-        $pdo->exec('INSERT INTO user_auth_realm (user_id,realm_id) VALUES (42,1)');
-        self::assertTrue($this->admitted($policy));
-    }
-
-    public function testCredentialRevocationIsDeniedAndTransparentRehashBindingSurvives(): void
-    {
-        $pdo = $this->pdo();
-        $pdo->beginTransaction();
-        $policy = new NativeAdministrativeActorPolicy($pdo, 15);
-        self::assertTrue($this->admitted($policy));
-        $newPassword = str_repeat('c', 32);
-        $this->database->executeStatement('UPDATE user_auth SET password=? WHERE id=42', [$newPassword]);
-        self::assertFalse($this->admitted($policy));
-        $this->database->executeStatement(
-            'INSERT INTO settings_user (user_id,name,value) VALUES (42,?,?)',
-            ['auth_credential_generation', \auth_session_credential_key($newPassword) . ':' . $this->credential]
-        );
-        self::assertTrue($this->admitted($policy));
-        $this->database->executeStatement(
-            'UPDATE settings_user SET value=? WHERE user_id=42 AND name=?',
-            [\auth_session_credential_key($newPassword) . ':' . str_repeat('d', 64), 'auth_credential_generation']
-        );
-        self::assertFalse($this->admitted($policy));
-    }
-
-    public function testMutableAccountAndGuestPoliciesAreRechecked(): void
-    {
-        $pdo = $this->pdo();
-        $pdo->beginTransaction();
-        $policy = new NativeAdministrativeActorPolicy($pdo, 15);
-        foreach (["enabled=''", "locked='on'", "must_change_password='on',password_change='on'"] as $change) {
-            $pdo->exec('UPDATE user_auth SET ' . $change . ' WHERE id=42');
-            self::assertFalse($this->admitted($policy), $change);
-            $pdo->exec("UPDATE user_auth SET enabled='on',locked='',must_change_password='',password_change='' WHERE id=42");
-            self::assertTrue($this->admitted($policy));
-        }
-        foreach (['42', 'operator'] as $guest) {
-            $this->database->executeStatement("UPDATE settings SET value=? WHERE name='guest_user'", [$guest]);
-            self::assertFalse($this->admitted($policy));
-        }
-        $pdo->exec("UPDATE settings SET value='0' WHERE name='guest_user'");
-        foreach (['0', '1.0', 'invalid'] as $method) {
-            $this->database->executeStatement("UPDATE settings SET value=? WHERE name='auth_method'", [$method]);
-            self::assertFalse($this->admitted($policy));
-        }
-        $pdo->exec("DELETE FROM settings WHERE name IN ('guest_user','auth_method')");
-        self::assertTrue($this->admitted($policy));
-        $pdo->exec('DELETE FROM user_auth WHERE id=42');
-        self::assertFalse($this->admitted($policy));
-    }
-
-    public function testTemporaryRoleShadowIsRejectedBeforeAnyPolicyDecision(): void
-    {
-        $pdo = $this->pdo();
-        $pdo->exec('CREATE TEMPORARY TABLE user_auth_realm (user_id int unsigned NOT NULL, realm_id int unsigned NOT NULL) ENGINE=InnoDB');
-        $pdo->beginTransaction();
-        $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('Administrative policy requires persistent InnoDB participants.');
-        (new NativeAdministrativeActorPolicy($pdo, 15))->authorize(42, $this->credential);
-    }
-
-    public function testNonTransactionalCredentialMappingIsRejected(): void
-    {
-        $pdo = $this->pdo();
-        $pdo->exec('ALTER TABLE user_auth_realm ENGINE=MyISAM');
-        $pdo->beginTransaction();
-        $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('Administrative policy requires persistent InnoDB participants.');
-        (new NativeAdministrativeActorPolicy($pdo, 15))->authorize(42, $this->credential);
-    }
-
-    public function testActiveTransactionIsMandatory(): void
-    {
-        $this->expectException(\LogicException::class);
-        (new NativeAdministrativeActorPolicy($this->pdo(), 15))->authorize(42, $this->credential);
-    }
-
-    public function testCredentialReadFailureDoesNotExposeStoredPasswordInExceptionArguments(): void
-    {
-        $pdo = $this->pdo();
-        $pdo->beginTransaction();
-        $connection = new AdministrativePolicyFaultPdo($pdo, 'credential_prepare');
-        $previous = ini_set('zend.exception_ignore_args', '0');
-        self::assertNotFalse($previous);
-        try {
-            try {
-                (new NativeAdministrativeActorPolicy($connection, 15))->authorize(42, $this->credential);
-                self::fail('A failed credential read was admitted.');
-            } catch (\RuntimeException $error) {
-                self::assertTrue($connection->injected);
-                self::assertTrue($pdo->inTransaction());
-                $frames = array_values(array_filter($error->getTrace(), static fn(array $frame): bool => $frame['function'] === 'auth_session_credential_generation'));
-                self::assertCount(1, $frames);
-                self::assertInstanceOf(\SensitiveParameterValue::class, $frames[0]['args'][1] ?? null);
-            }
-        } finally {
-            ini_set('zend.exception_ignore_args', $previous);
-        }
-    }
-
-    public function testMalformedCredentialsAreDeniedBeforeInspectingAnInactiveConnection(): void
-    {
-        $policy = new NativeAdministrativeActorPolicy($this->pdo(), 15);
-        foreach ([[0, $this->credential], [-1, $this->credential], [42, ''], [42, str_repeat('a', 63)],
-            [42, str_repeat('A', 64)], [42, str_repeat('z', 64)], [42, str_repeat('a', 65)]] as [$actor, $credential]) {
-            try {
-                $policy->authorize($actor, $credential);
-                self::fail('Malformed actor or credential was admitted.');
-            } catch (UserManagementDenied) {
-                self::assertFalse($this->pdo()->inTransaction());
-            }
-        }
-    }
-
-    public function testAnInvalidConfiguredRealmIsRejected(): void
-    {
-        $this->expectException(\InvalidArgumentException::class);
-        new NativeAdministrativeActorPolicy($this->pdo(), 0);
-    }
-
-    public function testUnsupportedDatabaseCannotBeMistakenForAnAdmittedMysqlSession(): void
-    {
-        $connection = new PDO('sqlite::memory:');
-        $connection->beginTransaction();
-        $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('Administrative mutation authorization requires MySQL or MariaDB.');
-        (new NativeAdministrativeActorPolicy($connection, 15))->authorize(42, $this->credential);
-    }
-
-    #[DataProvider('unconfirmedReads')]
-    public function testUnconfirmedReadDoesNotAdmitOrRollBackCallerWork(string $fault, string $message): void
-    {
-        $pdo = $this->pdo();
-        $pdo->beginTransaction();
-        $pdo->exec("INSERT INTO settings (name,value) VALUES ('caller_work','kept')");
-        self::assertSame(42, (new NativeAdministrativeActorPolicy($pdo, 15))->authorize(42, $this->credential)->id);
-        $connection = new AdministrativePolicyFaultPdo($pdo, $fault);
-        try {
-            (new NativeAdministrativeActorPolicy($connection, 15))->authorize(42, $this->credential);
-            self::fail('An unconfirmed read must not authorize a mutation.');
-        } catch (\RuntimeException $error) {
-            self::assertSame($message, $error->getMessage());
-        }
-        self::assertTrue($connection->injected, 'The selected driver stage must actually execute.');
-        self::assertTrue($pdo->inTransaction());
-        self::assertSame('kept', $this->database->fetchOne("SELECT value FROM settings WHERE name='caller_work'"));
-        $pdo->rollBack();
-        self::assertFalse($this->database->fetchOne("SELECT value FROM settings WHERE name='caller_work'"));
-    }
-
     public static function unconfirmedReads(): iterable
     {
         yield 'late fetch SQLSTATE' => ['late_fetch', 'Administrative policy read could not be confirmed.'];
@@ -267,7 +79,7 @@ final class NativeAdministrativeActorPolicyTest extends TestCase
         yield 'unconfirmed metadata close' => ['definition_close', 'Administrative policy metadata read could not be confirmed.'];
     }
 
-    private function admitted(NativeAdministrativeActorPolicy $policy): bool
+    protected function admitted(NativeAdministrativeActorPolicy $policy): bool
     {
         try {
             $policy->authorize(42, $this->credential);
@@ -277,7 +89,7 @@ final class NativeAdministrativeActorPolicyTest extends TestCase
         }
     }
 
-    private function pdo(): PDO
+    protected function pdo(): PDO
     {
         self::assertInstanceOf(Connection::class, $this->database);
         $connection = $this->database->getNativeConnection();
@@ -285,3 +97,183 @@ final class NativeAdministrativeActorPolicyTest extends TestCase
         return $connection;
     }
 }
+
+pest()->extend(NativeAdministrativeActorPolicyFixture::class);
+
+dataset('unconfirmed reads', NativeAdministrativeActorPolicyFixture::unconfirmedReads(...));
+
+test('successful policy does not own the caller transaction', function (): void {
+    $pdo = $this->pdo();
+    $pdo->beginTransaction();
+    $pdo->exec("INSERT INTO settings (name,value) VALUES ('caller_work','kept')");
+    $actor = (new NativeAdministrativeActorPolicy($pdo, 15))->authorize(42, $this->credential);
+    expect($actor->id)->toBe(42);
+    expect($actor->username)->toBe('operator');
+    expect($pdo->inTransaction())->toBeTrue();
+    expect($this->database->fetchOne("SELECT value FROM settings WHERE name='caller_work'"))->toBe('kept');
+    $pdo->rollBack();
+    expect($this->database->fetchOne("SELECT value FROM settings WHERE name='caller_work'"))->toBeFalse();
+});
+
+test('direct and enabled group grants are required without caching', function (): void {
+    $pdo = $this->pdo();
+    $pdo->beginTransaction();
+    $policy = new NativeAdministrativeActorPolicy($pdo, 15);
+    expect($this->admitted($policy))->toBeTrue();
+    $pdo->exec('DELETE FROM user_auth_realm WHERE user_id=42 AND realm_id=15');
+    expect($this->admitted($policy))->toBeFalse();
+    $pdo->exec("INSERT INTO user_auth_group (id,name,enabled) VALUES (5,'Operators','on')");
+    $pdo->exec('INSERT INTO user_auth_group_members (group_id,user_id) VALUES (5,42)');
+    $pdo->exec('INSERT INTO user_auth_group_realm (group_id,realm_id) VALUES (5,15)');
+    expect($this->admitted($policy))->toBeTrue();
+    $pdo->exec("UPDATE user_auth_group SET enabled='' WHERE id=5");
+    expect($this->admitted($policy))->toBeFalse();
+    $pdo->exec('INSERT INTO user_auth_realm (user_id,realm_id) VALUES (42,15)');
+    $pdo->exec('DELETE FROM user_auth_realm WHERE user_id=42 AND realm_id=8');
+    expect($this->admitted($policy))->toBeFalse();
+    expect($pdo->inTransaction())->toBeTrue();
+});
+
+test('feature realm cannot be substituted with another administrative realm', function (): void {
+    $pdo = $this->pdo();
+    $pdo->beginTransaction();
+    $policy = new NativeAdministrativeActorPolicy($pdo, 1);
+    expect($this->admitted($policy))->toBeFalse();
+    $pdo->exec('INSERT INTO user_auth_realm (user_id,realm_id) VALUES (42,1)');
+    expect($this->admitted($policy))->toBeTrue();
+});
+
+test('credential revocation is denied and transparent rehash binding survives', function (): void {
+    $pdo = $this->pdo();
+    $pdo->beginTransaction();
+    $policy = new NativeAdministrativeActorPolicy($pdo, 15);
+    expect($this->admitted($policy))->toBeTrue();
+    $newPassword = str_repeat('c', 32);
+    $this->database->executeStatement('UPDATE user_auth SET password=? WHERE id=42', [$newPassword]);
+    expect($this->admitted($policy))->toBeFalse();
+    $this->database->executeStatement(
+        'INSERT INTO settings_user (user_id,name,value) VALUES (42,?,?)',
+        ['auth_credential_generation', \auth_session_credential_key($newPassword) . ':' . $this->credential]
+    );
+    expect($this->admitted($policy))->toBeTrue();
+    $this->database->executeStatement(
+        'UPDATE settings_user SET value=? WHERE user_id=42 AND name=?',
+        [\auth_session_credential_key($newPassword) . ':' . str_repeat('d', 64), 'auth_credential_generation']
+    );
+    expect($this->admitted($policy))->toBeFalse();
+});
+
+test('mutable account and guest policies are rechecked', function (): void {
+    $pdo = $this->pdo();
+    $pdo->beginTransaction();
+    $policy = new NativeAdministrativeActorPolicy($pdo, 15);
+    foreach (["enabled=''", "locked='on'", "must_change_password='on',password_change='on'"] as $change) {
+        $pdo->exec('UPDATE user_auth SET ' . $change . ' WHERE id=42');
+        expect($this->admitted($policy))->toBeFalse($change);
+        $pdo->exec("UPDATE user_auth SET enabled='on',locked='',must_change_password='',password_change='' WHERE id=42");
+        expect($this->admitted($policy))->toBeTrue();
+    }
+    foreach (['42', 'operator'] as $guest) {
+        $this->database->executeStatement("UPDATE settings SET value=? WHERE name='guest_user'", [$guest]);
+        expect($this->admitted($policy))->toBeFalse();
+    }
+    $pdo->exec("UPDATE settings SET value='0' WHERE name='guest_user'");
+    foreach (['0', '1.0', 'invalid'] as $method) {
+        $this->database->executeStatement("UPDATE settings SET value=? WHERE name='auth_method'", [$method]);
+        expect($this->admitted($policy))->toBeFalse();
+    }
+    $pdo->exec("DELETE FROM settings WHERE name IN ('guest_user','auth_method')");
+    expect($this->admitted($policy))->toBeTrue();
+    $pdo->exec('DELETE FROM user_auth WHERE id=42');
+    expect($this->admitted($policy))->toBeFalse();
+});
+
+test('temporary role shadow is rejected before any policy decision', function (): void {
+    $pdo = $this->pdo();
+    $pdo->exec('CREATE TEMPORARY TABLE user_auth_realm (user_id int unsigned NOT NULL, realm_id int unsigned NOT NULL) ENGINE=InnoDB');
+    $pdo->beginTransaction();
+    $this->expectException(\RuntimeException::class);
+    $this->expectExceptionMessage('Administrative policy requires persistent InnoDB participants.');
+    (new NativeAdministrativeActorPolicy($pdo, 15))->authorize(42, $this->credential);
+});
+
+test('non transactional credential mapping is rejected', function (): void {
+    $pdo = $this->pdo();
+    $pdo->exec('ALTER TABLE user_auth_realm ENGINE=MyISAM');
+    $pdo->beginTransaction();
+    $this->expectException(\RuntimeException::class);
+    $this->expectExceptionMessage('Administrative policy requires persistent InnoDB participants.');
+    (new NativeAdministrativeActorPolicy($pdo, 15))->authorize(42, $this->credential);
+});
+
+test('active transaction is mandatory', function (): void {
+    $this->expectException(\LogicException::class);
+    (new NativeAdministrativeActorPolicy($this->pdo(), 15))->authorize(42, $this->credential);
+});
+
+test('credential read failure does not expose stored password in exception arguments', function (): void {
+    $pdo = $this->pdo();
+    $pdo->beginTransaction();
+    $connection = new AdministrativePolicyFaultPdo($pdo, 'credential_prepare');
+    $previous = ini_set('zend.exception_ignore_args', '0');
+    self::assertNotFalse($previous);
+    try {
+        try {
+            (new NativeAdministrativeActorPolicy($connection, 15))->authorize(42, $this->credential);
+            self::fail('A failed credential read was admitted.');
+        } catch (\RuntimeException $error) {
+            expect($connection->injected)->toBeTrue();
+            expect($pdo->inTransaction())->toBeTrue();
+            $frames = array_values(array_filter($error->getTrace(), static fn(array $frame): bool => $frame['function'] === 'auth_session_credential_generation'));
+            expect($frames)->toHaveCount(1);
+            expect($frames[0]['args'][1] ?? null)->toBeInstanceOf(\SensitiveParameterValue::class);
+        }
+    } finally {
+        ini_set('zend.exception_ignore_args', $previous);
+    }
+});
+
+test('malformed credentials are denied before inspecting an inactive connection', function (): void {
+    $policy = new NativeAdministrativeActorPolicy($this->pdo(), 15);
+    foreach ([[0, $this->credential], [-1, $this->credential], [42, ''], [42, str_repeat('a', 63)],
+        [42, str_repeat('A', 64)], [42, str_repeat('z', 64)], [42, str_repeat('a', 65)]] as [$actor, $credential]) {
+        try {
+            $policy->authorize($actor, $credential);
+            self::fail('Malformed actor or credential was admitted.');
+        } catch (UserManagementDenied) {
+            expect($this->pdo()->inTransaction())->toBeFalse();
+        }
+    }
+});
+
+test('an invalid configured realm is rejected', function (): void {
+    $this->expectException(\InvalidArgumentException::class);
+    new NativeAdministrativeActorPolicy($this->pdo(), 0);
+});
+
+test('unsupported database cannot be mistaken for an admitted mysql session', function (): void {
+    $connection = new PDO('sqlite::memory:');
+    $connection->beginTransaction();
+    $this->expectException(\RuntimeException::class);
+    $this->expectExceptionMessage('Administrative mutation authorization requires MySQL or MariaDB.');
+    (new NativeAdministrativeActorPolicy($connection, 15))->authorize(42, $this->credential);
+});
+
+test('unconfirmed read does not admit or roll back caller work', function (string $fault, string $message): void {
+    $pdo = $this->pdo();
+    $pdo->beginTransaction();
+    $pdo->exec("INSERT INTO settings (name,value) VALUES ('caller_work','kept')");
+    expect((new NativeAdministrativeActorPolicy($pdo, 15))->authorize(42, $this->credential)->id)->toBe(42);
+    $connection = new AdministrativePolicyFaultPdo($pdo, $fault);
+    try {
+        (new NativeAdministrativeActorPolicy($connection, 15))->authorize(42, $this->credential);
+        self::fail('An unconfirmed read must not authorize a mutation.');
+    } catch (\RuntimeException $error) {
+        expect($error->getMessage())->toBe($message);
+    }
+    expect($connection->injected)->toBeTrue('The selected driver stage must actually execute.');
+    expect($pdo->inTransaction())->toBeTrue();
+    expect($this->database->fetchOne("SELECT value FROM settings WHERE name='caller_work'"))->toBe('kept');
+    $pdo->rollBack();
+    expect($this->database->fetchOne("SELECT value FROM settings WHERE name='caller_work'"))->toBeFalse();
+})->with('unconfirmed reads');

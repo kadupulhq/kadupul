@@ -19,11 +19,11 @@ help: ## Show available targets
 .PHONY: test
 test: test-characterization ## Run the behavioral suite
 
-# composer test runs the Symfony PHPUnit suite. Pest installs separately
+# composer test runs the Symfony Pest suite. Pest installs separately
 # from tests/composer.json; see tests/README.md for all runner boundaries.
 
 .PHONY: test-symfony test-legacy test-database test-unit-coverage test-javascript test-themes test-runner-contracts
-test-symfony: ## Run the Symfony suite with application PHPUnit 13
+test-symfony: ## Run the Symfony suite with Pest 5 and PHPUnit 13
 	./tests/bin/run symfony
 test-legacy: ## Run the explicit legacy regression suites with Pest 5
 	./tests/bin/run legacy
@@ -106,3 +106,40 @@ clean: ## Remove harness results and stop any stray compose projects
 		| grep -o '"Name":"kadupul-behavior[^"]*"' \
 		| cut -d'"' -f4 \
 		| xargs -I{} docker compose -p {} -f tests/behavior/compose.yml down --volumes --remove-orphans 2>/dev/null || true
+
+.PHONY: test-parity test-migration-checks
+test-parity: ## Compare RRD updates and graph tokens with legacy implementations
+	python3 tests/Support/Parity/check.py
+
+test-migration-checks: ## Verify migration guards, discovery and clone counts
+	python3 -m unittest discover -s tests/Support/Parity
+	python3 tests/tools/migration_discovery.py
+	php tests/tools/test_duplication.php --check --target
+	python3 tests/Support/Parity/metrics.py
+	python3 tests/Support/Parity/scorecard.py
+
+.PHONY: test-mutation-full
+test-mutation-full: ## Include all src mutants, including uncovered code
+	python3 tests/tools/mutation_full.py
+
+.PHONY: test-parity-golden
+test-parity-golden: ## Compare a fresh ordered capture with reviewed Cacti and Kadupul goldens
+	@start=$$(date +%s) || exit 1; status=0; \
+	$(BEHAVIOR) --target kadupul || status=$$?; \
+	python3 tests/Support/Parity/golden.py --since "$$start" || exit 1; \
+	exit "$$status"
+
+.PHONY: test-migration-analysis
+test-migration-analysis: ## Check Pest support with strict rules and the test container
+	APP_ENV=test APP_DEBUG=1 php bin/console cache:warmup
+	php include/vendor/bin/phpstan analyse --no-progress --configuration=tests/tools/phpstan-migration.neon --memory-limit=2G tests/Support/Parity tests/Expectations.php tests/Helpers/Isolated.php tests/tools/test_duplication.php tests/Symfony/CatalogRouteFixture.php tests/bin/infection-pest.php
+
+.PHONY: test-parity-functions
+test-parity-functions: ## Replay named cases against Cacti 1.2.31 and Kadupul in independent Compose projects
+	PHP_VERSION=8.4 python3 tests/Support/Parity/functions.py
+
+.PHONY: test-migration-coverage
+test-migration-coverage: ## Compare matched PCOV unit reports produced by the two worktrees
+	python3 tests/Support/Parity/clover.py --baseline-root "$(BASELINE_ROOT)" \
+		--baseline "$(BASELINE_CLOVER)" --baseline-since "$(BASELINE_SINCE)" \
+		--current "$(CURRENT_CLOVER)" --current-since "$(CURRENT_SINCE)"

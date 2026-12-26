@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\ConsoleHomeQuery;
 
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\AuthenticatedAccess;
@@ -19,55 +19,43 @@ use Kadupul\Platform\Application\Query\ViewConsoleHome;
 use Kadupul\Platform\Application\ReadModel\ConsoleCollectorStatus;
 use Kadupul\Platform\Application\ReadModel\ConsoleHomeContent as Content;
 use Kadupul\Platform\Application\ReadModel\ProductRelease;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
-final class ConsoleHomeQueryTest extends TestCase
-{
-    public static function refusedActors(): iterable
-    {
-        yield 'anonymous' => [null, null, true];
-        yield 'no console realm' => [new Actor(3, 'operator'), null, false];
-        yield 'identity changed between checks' => [new Actor(3, 'operator'), new Actor(4, 'other'), false];
-    }
+dataset('refused actors', function (): iterable {
+    yield 'anonymous' => [null, null, true];
+    yield 'no console realm' => [new Actor(3, 'operator'), null, false];
+    yield 'identity changed between checks' => [new Actor(3, 'operator'), new Actor(4, 'other'), false];
+});
 
-    #[DataProvider('refusedActors')]
-    public function testRefusedVisitorsCannotReadHomeContentOrRelease(?Actor $actor, ?Actor $consoleActor, bool $anonymous): void
-    {
-        $authenticated = $this->createMock(AuthenticatedAccess::class);
-        $authenticated->method('authenticatedActor')->willReturn($actor);
-        $console = $this->createMock(ConsoleAccess::class);
-        $console->method('consoleActor')->willReturn($consoleActor);
-        $content = $this->createMock(ConsoleHomeContent::class);
-        $content->expects(self::never())->method('forActor');
-        $version = $this->createMock(ProductVersion::class);
-        $version->expects(self::never())->method('release');
+test('refused visitors cannot read home content or release', function (?Actor $actor, ?Actor $consoleActor, bool $anonymous): void {
+    $authenticated = $this->createMock(AuthenticatedAccess::class);
+    $authenticated->method('authenticatedActor')->willReturn($actor);
+    $console = $this->createMock(ConsoleAccess::class);
+    $console->method('consoleActor')->willReturn($consoleActor);
+    $content = $this->createMock(ConsoleHomeContent::class);
+    $content->expects($this->never())->method('forActor');
+    $version = $this->createMock(ProductVersion::class);
+    $version->expects($this->never())->method('release');
 
-        try {
-            (new ViewConsoleHome($authenticated, $console, $content, $version))();
-            self::fail('Expected denied access.');
-        } catch (ConsoleHomeAccessDenied $denied) {
-            self::assertSame($anonymous, $denied->anonymous);
-        }
-    }
+    expect(fn() => (new ViewConsoleHome($authenticated, $console, $content, $version))())->toThrow(function (ConsoleHomeAccessDenied $denied) use (&$anonymous): void {
+        expect($denied->anonymous)->toBe($anonymous);
+    }, message: 'Expected denied access.');
+})->with('refused actors');
 
-    public function testAuthorizedConsoleReceivesTheCollectorStateWithoutHttpOrSessionDependencies(): void
-    {
-        $actor = new Actor(3, 'operator');
-        $authenticated = $this->createMock(AuthenticatedAccess::class);
-        $authenticated->method('authenticatedActor')->willReturn($actor);
-        $console = $this->createMock(ConsoleAccess::class);
-        $console->method('consoleActor')->willReturn($actor);
-        $status = new Content(false, new ConsoleCollectorStatus('recovery', 37));
-        $content = $this->createMock(ConsoleHomeContent::class);
-        $content->expects(self::once())->method('forActor')->with($actor)->willReturn($status);
-        $release = new ProductRelease('1.3.0', '1');
-        $version = $this->createMock(ProductVersion::class);
-        $version->method('release')->willReturn($release);
+test('authorized console receives the collector state without http or session dependencies', function (): void {
+    $actor = new Actor(3, 'operator');
+    $authenticated = $this->createMock(AuthenticatedAccess::class);
+    $authenticated->method('authenticatedActor')->willReturn($actor);
+    $console = $this->createMock(ConsoleAccess::class);
+    $console->method('consoleActor')->willReturn($actor);
+    $status = new Content(false, new ConsoleCollectorStatus('recovery', 37));
+    $content = $this->createMock(ConsoleHomeContent::class);
+    $content->expects($this->once())->method('forActor')->with($actor)->willReturn($status);
+    $release = new ProductRelease('1.3.0', '1');
+    $version = $this->createMock(ProductVersion::class);
+    $version->method('release')->willReturn($release);
 
-        $home = (new ViewConsoleHome($authenticated, $console, $content, $version))();
+    $home = (new ViewConsoleHome($authenticated, $console, $content, $version))();
 
-        self::assertSame($release, $home->release);
-        self::assertSame($status, $home->content);
-    }
-}
+    expect($home->release)->toBe($release)
+        ->and($home->content)->toBe($status);
+});

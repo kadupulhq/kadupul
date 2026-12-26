@@ -20,9 +20,9 @@ use Kadupul\IdentityAccess\Domain\UserDomainEdit;
 trait UserDomainRecords
 {
     /** The search password of domain 3, which no page may show. */
-    private const string STORED_VALUE = 'stored-bind-example';
+    protected const string STORED_VALUE = 'stored-bind-example';
 
-    private function userDomainDatabase(): Connection
+    protected function userDomainDatabase(): Connection
     {
         $database = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
         foreach ([
@@ -42,7 +42,7 @@ trait UserDomainRecords
         return $database;
     }
 
-    private function addUserDomains(Connection $database): void
+    protected function addUserDomains(Connection $database): void
     {
         foreach (['ldap_server' => 'ldap.default.test', 'ldap_port' => '389', 'ldap_port_ssl' => '636'] as $name => $value) {
             $database->insert('settings', ['name' => $name, 'value' => $value]);
@@ -65,13 +65,13 @@ trait UserDomainRecords
     }
 
     /** @return list<list<array<string, mixed>>> every row that a domain change may touch, to compare before and after a refusal */
-    private function userDomainRecords(Connection $database): array
+    protected function userDomainRecords(Connection $database): array
     {
         return array_map(static fn(string $table): array => $database->fetchAllAssociative('SELECT * FROM ' . $table), ['user_domains', 'user_domains_ldap', 'user_auth']);
     }
 
     /** @param array<string, mixed> $changes the properties that differ from a plain directory */
-    private static function edit(array $changes = []): UserDomainEdit
+    protected static function edit(array $changes = []): UserDomainEdit
     {
         return new UserDomainEdit(...array_replace([
             'domainName' => 'Directory', 'type' => 1, 'userId' => 0, 'enabled' => true, 'server' => 'ldap.example.test', 'port' => 389, 'portSsl' => 636, 'protoVersion' => 3,

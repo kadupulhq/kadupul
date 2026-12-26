@@ -30,13 +30,15 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 
-final class AddDataSourceCommandTest extends TestCase
+abstract class AddDataSourceCommandFixture extends TestCase
 {
     use ConsoleOperatorDatabase;
 
-    private string $root;
-    private Connection $db;
-    private CliPresentation $presentation;
+    protected string $root;
+
+    protected Connection $db;
+
+    protected CliPresentation $presentation;
 
     protected function setUp(): void
     {
@@ -46,7 +48,7 @@ final class AddDataSourceCommandTest extends TestCase
         $this->presentation->forLegacy(LegacyRequest::Run);
     }
 
-    private function tester(InMemoryDataSourceCreation $creation): CommandTester
+    protected function tester(InMemoryDataSourceCreation $creation): CommandTester
     {
         $access = new GraphCommandAccess(new CliConsoleAccess($this->db, $this->db), $this->createStub(CollectorTopology::class), $this->createStub(AuditTrail::class));
         $version = new InstallationVersion($this->root, $this->db, new Filesystem(), new MockClock('2031-06-01 00:00:00'));
@@ -54,108 +56,103 @@ final class AddDataSourceCommandTest extends TestCase
 
         return new CommandTester(new Command(null, $command));
     }
-
-    public function testSuccessPrintsTheNewIdAndPushesOutUnlessTheDeviceIsTheTextZero(): void
-    {
-        $creation = new InMemoryDataSourceCreation();
-        $tester = $this->tester($creation);
-
-        self::assertSame(0, $tester->execute(['--host-id' => ' 7e0 ', '--data-template-id' => '3']));
-        self::assertSame("DS Added - DS[41]\n", $tester->getDisplay());
-        self::assertSame(0, $tester->execute(['--host-id' => '0', '--data-template-id' => ' 3']));
-        self::assertSame(0, $tester->execute(['--host-id' => '0.0', '--data-template-id' => '0']));
-        self::assertSame([[7, 3, true], [0, 3, false], [0, 0, true]], $creation->created);
-    }
-
-    public function testEachRefusalPrintsTheOriginalLineAndExitsOne(): void
-    {
-        $creation = new InMemoryDataSourceCreation();
-        $tester = $this->tester($creation);
-        $ok = ['--host-id' => '7', '--data-template-id' => '3'];
-        $cases = [
-            [['--host-id' => '8'] + $ok, "ERROR: Unknown Host Id (8)\n"],
-            [['--data-template-id' => '99'] + $ok, "ERROR: Unknown Data Template Id (99)\n"],
-            [['--host-id' => 'x'] + $ok, "ERROR: You must supply a valid host-id to run this script!\n"],
-            [['--host-id' => ''] + $ok, "ERROR: You must supply a valid host-id to run this script!\n"],
-            [['--data-template-id' => ' x'] + $ok, "ERROR: You must supply a numeric data-template-id!\n"],
-            [['--data-template-id' => ''] + $ok, "ERROR: You must supply a numeric data-template-id!\n"],
-            [array_diff_key($ok, ['--host-id' => 1]), "ERROR: You must supply a valid host-id!\n"],
-            [array_diff_key($ok, ['--data-template-id' => 1]), "ERROR: You must supply a valid data-template-id!\n"],
-            [[], "ERROR: You must supply a valid host-id!\n"],
-        ];
-        foreach ($cases as [$arguments, $expected]) {
-            self::assertSame(1, $tester->execute($arguments), json_encode($arguments, JSON_THROW_ON_ERROR));
-            self::assertSame($expected, $tester->getDisplay());
-        }
-        self::assertSame([], $creation->created);
-    }
-
-    public function testAFailedWorkerPrintsTheFailureLine(): void
-    {
-        $tester = $this->tester(new InMemoryDataSourceCreation(fails: true));
-
-        self::assertSame(1, $tester->execute(['--host-id' => '7', '--data-template-id' => '3']));
-        self::assertSame("ERROR: Failed to add the data source for host (7) data template (3)\n", $tester->getDisplay());
-    }
-
-    public function testTheOperatorNeedsTheDevicesRealm(): void
-    {
-        $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 3');
-        $creation = new InMemoryDataSourceCreation();
-        $tester = $this->tester($creation);
-
-        self::assertSame(1, $tester->execute(['--host-id' => '7', '--data-template-id' => '3', '--json' => true]));
-        self::assertSame('denied', json_decode($tester->getDisplay(), true)['status']);
-        self::assertSame([], $creation->created);
-    }
-
-    public function testJsonReportsTheOutcomeAndBinConsoleRejectsBadInputAsInvalid(): void
-    {
-        $tester = $this->tester(new InMemoryDataSourceCreation());
-        self::assertSame(0, $tester->execute(['--host-id' => '7', '--data-template-id' => '3', '--json' => true]));
-        $json = json_decode($tester->getDisplay(), true);
-        self::assertSame(['added', 41, 7, 3], [$json['status'], $json['data_source_id'], $json['device']['id'], $json['data_template']['id']]);
-        self::assertSame(1, $tester->execute(['--host-id' => '8', '--data-template-id' => '3', '--json' => true]));
-        $json = json_decode($tester->getDisplay(), true);
-        self::assertSame(['unknown_device', null, null], [$json['status'], $json['data_source_id'], $json['device']]);
-
-        $this->presentation = new CliPresentation();
-        foreach ([['--host-id' => 'x'], ['--data-template-id' => 'x'], ['--host-id' => '7'], ['--data-template-id' => '3']] as $arguments) {
-            self::assertSame(Command::INVALID, $this->tester(new InMemoryDataSourceCreation())->execute($arguments), json_encode($arguments, JSON_THROW_ON_ERROR));
-        }
-    }
-
-    public function testTheOldArgumentsAreReadAsTheScriptDidNotAsTheBaseMapDoes(): void
-    {
-        $arguments = new AddDataSourceLegacyArguments();
-
-        self::assertSame([['--host-id' => '7', '--data-template-id' => '3'], null], $arguments->translate(['--host-id=7', '--data-template-id=3']));
-        self::assertSame([['--host-id' => ''], null], $arguments->translate(['--host-id', '--data-template-id=3']), 'a bare id is empty, and the run stops at it');
-        self::assertSame([['--data-template-id' => 'x'], null], $arguments->translate(['--data-template-id=x', '--host-id=y', '--bogus']), 'the first bad value ends the run, even before an unknown flag');
-        self::assertSame([['--host-id' => ' 7 ', '--data-template-id' => ' 3'], null], $arguments->translate(['--host-id= 7 ', '--data-template-id= 3']), 'the device id is trimmed to test it, and sent as typed');
-        self::assertSame([['--data-template-id' => ' 3 '], null], $arguments->translate(['--data-template-id= 3 ']));
-        self::assertSame([[], null], $arguments->translate([]), 'no arguments is not a help request');
-        self::assertSame(LegacyRequest::Help, $arguments->translate(['--help', '--host-id=x'])[1]);
-        self::assertSame(LegacyRequest::Version, $arguments->translate(['-V', '--bogus'])[1]);
-        self::assertSame(LegacyRequest::Help, $arguments->translate(['-h=1'])[1]);
-        self::assertSame(['ERROR: Invalid Parameter --bogus=1', ''], $arguments->invalid('--bogus=1'));
-        foreach (['-d', '--quiet', '--list-hosts', '=1'] as $unknown) {
-            try {
-                $arguments->translate([$unknown]);
-                self::fail($unknown . ' was accepted.');
-            } catch (InvalidLegacyArgument) {
-                self::assertTrue(true);
-            }
-        }
-    }
-
-    public function testTheHelpIsTheOriginalsWordForWord(): void
-    {
-        self::assertSame([
-            'usage: add_datasource.php --host-id=[ID] --data-template-id=[ID]', '',
-            'Kadupul utility for adding datasources via a command line interface.', '',
-            '--host-id=id - The host id',
-            '--data-template-id=id - The numerical ID of the data template to be added',
-        ], (new AddDataSourceLegacyArguments())->help());
-    }
 }
+
+pest()->extend(AddDataSourceCommandFixture::class);
+
+test('success prints the new id and pushes out unless the device is the text zero', function (): void {
+    $creation = new InMemoryDataSourceCreation();
+    $tester = $this->tester($creation);
+
+    expect($tester->execute(['--host-id' => ' 7e0 ', '--data-template-id' => '3']))->toBe(0);
+    expect($tester->getDisplay())->toBe("DS Added - DS[41]\n");
+    expect($tester->execute(['--host-id' => '0', '--data-template-id' => ' 3']))->toBe(0);
+    expect($tester->execute(['--host-id' => '0.0', '--data-template-id' => '0']))->toBe(0);
+    expect($creation->created)->toBe([[7, 3, true], [0, 3, false], [0, 0, true]]);
+});
+
+test('each refusal prints the original line and exits one', function (): void {
+    $creation = new InMemoryDataSourceCreation();
+    $tester = $this->tester($creation);
+    $ok = ['--host-id' => '7', '--data-template-id' => '3'];
+    $cases = [
+        [['--host-id' => '8'] + $ok, "ERROR: Unknown Host Id (8)\n"],
+        [['--data-template-id' => '99'] + $ok, "ERROR: Unknown Data Template Id (99)\n"],
+        [['--host-id' => 'x'] + $ok, "ERROR: You must supply a valid host-id to run this script!\n"],
+        [['--host-id' => ''] + $ok, "ERROR: You must supply a valid host-id to run this script!\n"],
+        [['--data-template-id' => ' x'] + $ok, "ERROR: You must supply a numeric data-template-id!\n"],
+        [['--data-template-id' => ''] + $ok, "ERROR: You must supply a numeric data-template-id!\n"],
+        [array_diff_key($ok, ['--host-id' => 1]), "ERROR: You must supply a valid host-id!\n"],
+        [array_diff_key($ok, ['--data-template-id' => 1]), "ERROR: You must supply a valid data-template-id!\n"],
+        [[], "ERROR: You must supply a valid host-id!\n"],
+    ];
+    foreach ($cases as [$arguments, $expected]) {
+        expect($tester->execute($arguments))->toBe(1, json_encode($arguments, JSON_THROW_ON_ERROR));
+        expect($tester->getDisplay())->toBe($expected);
+    }
+    expect($creation->created)->toBe([]);
+});
+
+test('a failed worker prints the failure line', function (): void {
+    $tester = $this->tester(new InMemoryDataSourceCreation(fails: true));
+
+    expect($tester->execute(['--host-id' => '7', '--data-template-id' => '3']))->toBe(1);
+    expect($tester->getDisplay())->toBe("ERROR: Failed to add the data source for host (7) data template (3)\n");
+});
+
+test('the operator needs the devices realm', function (): void {
+    $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 3');
+    $creation = new InMemoryDataSourceCreation();
+    $tester = $this->tester($creation);
+
+    expect($tester->execute(['--host-id' => '7', '--data-template-id' => '3', '--json' => true]))->toBe(1);
+    expect(json_decode($tester->getDisplay(), true)['status'])->toBe('denied');
+    expect($creation->created)->toBe([]);
+});
+
+test('json reports the outcome and bin console rejects bad input as invalid', function (): void {
+    $tester = $this->tester(new InMemoryDataSourceCreation());
+    expect($tester->execute(['--host-id' => '7', '--data-template-id' => '3', '--json' => true]))->toBe(0);
+    $json = json_decode($tester->getDisplay(), true);
+    expect([$json['status'], $json['data_source_id'], $json['device']['id'], $json['data_template']['id']])->toBe(['added', 41, 7, 3]);
+    expect($tester->execute(['--host-id' => '8', '--data-template-id' => '3', '--json' => true]))->toBe(1);
+    $json = json_decode($tester->getDisplay(), true);
+    expect([$json['status'], $json['data_source_id'], $json['device']])->toBe(['unknown_device', null, null]);
+
+    $this->presentation = new CliPresentation();
+    foreach ([['--host-id' => 'x'], ['--data-template-id' => 'x'], ['--host-id' => '7'], ['--data-template-id' => '3']] as $arguments) {
+        expect($this->tester(new InMemoryDataSourceCreation())->execute($arguments))->toBe(Command::INVALID, json_encode($arguments, JSON_THROW_ON_ERROR));
+    }
+});
+
+test('the old arguments are read as the script did not as the base map does', function (): void {
+    $arguments = new AddDataSourceLegacyArguments();
+
+    expect($arguments->translate(['--host-id=7', '--data-template-id=3']))->toBe([['--host-id' => '7', '--data-template-id' => '3'], null]);
+    expect($arguments->translate(['--host-id', '--data-template-id=3']))->toBe([['--host-id' => ''], null], 'a bare id is empty, and the run stops at it');
+    expect($arguments->translate(['--data-template-id=x', '--host-id=y', '--bogus']))->toBe([['--data-template-id' => 'x'], null], 'the first bad value ends the run, even before an unknown flag');
+    expect($arguments->translate(['--host-id= 7 ', '--data-template-id= 3']))->toBe([['--host-id' => ' 7 ', '--data-template-id' => ' 3'], null], 'the device id is trimmed to test it, and sent as typed');
+    expect($arguments->translate(['--data-template-id= 3 ']))->toBe([['--data-template-id' => ' 3 '], null]);
+    expect($arguments->translate([]))->toBe([[], null], 'no arguments is not a help request');
+    expect($arguments->translate(['--help', '--host-id=x'])[1])->toBe(LegacyRequest::Help);
+    expect($arguments->translate(['-V', '--bogus'])[1])->toBe(LegacyRequest::Version);
+    expect($arguments->translate(['-h=1'])[1])->toBe(LegacyRequest::Help);
+    expect($arguments->invalid('--bogus=1'))->toBe(['ERROR: Invalid Parameter --bogus=1', '']);
+    foreach (['-d', '--quiet', '--list-hosts', '=1'] as $unknown) {
+        try {
+            $arguments->translate([$unknown]);
+            self::fail($unknown . ' was accepted.');
+        } catch (InvalidLegacyArgument) {
+            expect(true)->toBeTrue();
+        }
+    }
+});
+
+test('the help is the originals word for word', function (): void {
+    expect((new AddDataSourceLegacyArguments())->help())->toBe([
+        'usage: add_datasource.php --host-id=[ID] --data-template-id=[ID]', '',
+        'Kadupul utility for adding datasources via a command line interface.', '',
+        '--host-id=id - The host id',
+        '--data-template-id=id - The numerical ID of the data template to be added',
+    ]);
+});

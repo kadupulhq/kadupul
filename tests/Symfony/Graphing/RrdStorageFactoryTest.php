@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace Kadupul\Tests\Graphing;
+namespace Kadupul\Tests\Graphing\RrdStorageFactory;
 
 use Kadupul\Graphing\Application\Port\RrdTarget;
 use Kadupul\Graphing\Application\Port\StorageRejected;
@@ -20,54 +20,43 @@ use Kadupul\Graphing\Infrastructure\Rrd\RrdtoolUpdater;
 use Kadupul\Graphing\Infrastructure\Rrd\UnconfiguredRrdStorage;
 use Kadupul\Monitoring\Contract\StorageReference;
 use Kadupul\Telemetry\Contract\RejectionReason;
-use PHPUnit\Framework\TestCase;
 
-final class RrdStorageFactoryTest extends TestCase
-{
-    public function testEmptySettingsGiveTheRefusingStandIn(): void
-    {
-        $factory = new RrdStorageFactory();
+test('empty settings give the refusing stand in', function (): void {
+    $factory = new RrdStorageFactory();
 
-        self::assertInstanceOf(UnconfiguredRrdStorage::class, $factory->locator('', []));
-        self::assertInstanceOf(UnconfiguredRrdStorage::class, $factory->inspector(''));
-        self::assertInstanceOf(UnconfiguredRrdStorage::class, $factory->updater(''));
+    expect($factory->locator('', []))->toBeInstanceOf(UnconfiguredRrdStorage::class)
+        ->and($factory->inspector(''))->toBeInstanceOf(UnconfiguredRrdStorage::class)
+        ->and($factory->updater(''))->toBeInstanceOf(UnconfiguredRrdStorage::class);
+});
+
+test('the stand in refuses every storage call', function (): void {
+    $storage = new UnconfiguredRrdStorage();
+    $target = new RrdTarget('/nowhere/x.rrd');
+    $calls = [
+        static fn() => $storage->locate(new StorageReference('local-data:7')),
+        static fn() => $storage->inspect($target),
+        static fn() => $storage->update($target, new RrdCommand('update', ['--template', 'a', '1:2'])),
+    ];
+    foreach ($calls as $call) {
+        expect(fn() => $call())->toThrow(function (StorageRejected $e): void {
+            expect($e->reason)->toBe(RejectionReason::StorageFailure)
+                ->and($e->getMessage())->toContain('not configured')
+                ->and($e->getMessage())->not->toContain('/');
+        }, message: 'Unconfigured storage must refuse.');
     }
+});
 
-    public function testTheStandInRefusesEveryStorageCall(): void
-    {
-        $storage = new UnconfiguredRrdStorage();
-        $target = new RrdTarget('/nowhere/x.rrd');
-        $calls = [
-            static fn() => $storage->locate(new StorageReference('local-data:7')),
-            static fn() => $storage->inspect($target),
-            static fn() => $storage->update($target, new RrdCommand('update', ['--template', 'a', '1:2'])),
-        ];
-        foreach ($calls as $call) {
-            try {
-                $call();
-                self::fail('Unconfigured storage must refuse.');
-            } catch (StorageRejected $e) {
-                self::assertSame(RejectionReason::StorageFailure, $e->reason);
-                self::assertStringContainsString('not configured', $e->getMessage());
-                self::assertStringNotContainsString('/', $e->getMessage());
-            }
-        }
-    }
+test('configured settings give the real adapters', function (): void {
+    $root = sys_get_temp_dir();
+    $binary = PHP_BINARY;
+    $factory = new RrdStorageFactory();
 
-    public function testConfiguredSettingsGiveTheRealAdapters(): void
-    {
-        $root = sys_get_temp_dir();
-        $binary = PHP_BINARY;
-        $factory = new RrdStorageFactory();
+    expect($factory->locator($root, []))->toBeInstanceOf(ConfiguredRootTargetLocator::class)
+        ->and($factory->inspector($binary))->toBeInstanceOf(RrdtoolInspector::class)
+        ->and($factory->updater($binary))->toBeInstanceOf(RrdtoolUpdater::class);
+});
 
-        self::assertInstanceOf(ConfiguredRootTargetLocator::class, $factory->locator($root, []));
-        self::assertInstanceOf(RrdtoolInspector::class, $factory->inspector($binary));
-        self::assertInstanceOf(RrdtoolUpdater::class, $factory->updater($binary));
-    }
-
-    public function testAnInvalidNonEmptySettingFailsLoudlyInsteadOfDisablingStorage(): void
-    {
-        $this->expectException(InvalidRrdConfiguration::class);
-        (new RrdStorageFactory())->inspector('rrdtool');
-    }
-}
+test('an invalid non empty setting fails loudly instead of disabling storage', function (): void {
+    $this->expectException(InvalidRrdConfiguration::class);
+    (new RrdStorageFactory())->inspector('rrdtool');
+});

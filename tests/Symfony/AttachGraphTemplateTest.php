@@ -20,78 +20,74 @@ use Kadupul\Tests\Fixtures\ConsoleOperatorDatabase;
 use Kadupul\Tests\Fixtures\InMemoryGraphTemplateAssignment;
 use PHPUnit\Framework\TestCase;
 
-final class AttachGraphTemplateTest extends TestCase
+abstract class AttachGraphTemplateFixture extends TestCase
 {
     use ConsoleOperatorDatabase;
 
-    private \Doctrine\DBAL\Connection $db;
+    protected \Doctrine\DBAL\Connection $db;
 
     protected function setUp(): void
     {
         $this->db = $this->operatorDatabase(8, 3);
     }
 
-    private function useCase(InMemoryGraphTemplateAssignment $assignment): AttachGraphTemplate
+    protected function useCase(InMemoryGraphTemplateAssignment $assignment): AttachGraphTemplate
     {
         $access = new GraphCommandAccess(new CliConsoleAccess($this->db, $this->db), $this->createStub(CollectorTopology::class), $this->createStub(AuditTrail::class));
 
         return new AttachGraphTemplate($access, $assignment, $assignment);
     }
-
-    public function testItAssociatesAKnownTemplateWithAKnownDevice(): void
-    {
-        $assignment = new InMemoryGraphTemplateAssignment();
-        $result = ($this->useCase($assignment))(false, null, '7', '3');
-
-        self::assertTrue($result->succeeded());
-        self::assertSame([[7, 3]], $assignment->attached);
-        self::assertSame(['core1', 'Traffic'], [$result->device?->hostname, $result->template?->name]);
-    }
-
-    public function testADeviceIdThatIsNumericButWrittenAsAFloatStillFindsTheDevice(): void
-    {
-        self::assertTrue((($this->useCase(new InMemoryGraphTemplateAssignment()))(false, null, '7e0', '3'))->succeeded());
-    }
-
-    public function testAnUnknownDeviceOrTemplateIsRefusedBeforeAnythingIsWritten(): void
-    {
-        $assignment = new InMemoryGraphTemplateAssignment();
-
-        self::assertSame(GraphTemplateAttachment::UNKNOWN_DEVICE, ($this->useCase($assignment))(false, null, '8', '3')->status);
-        self::assertSame(GraphTemplateAttachment::UNKNOWN_TEMPLATE, ($this->useCase($assignment))(false, null, '7', '99')->status);
-        self::assertSame([], $assignment->attached);
-    }
-
-    public function testAnExistingAssociationIsRefusedAndNotRewritten(): void
-    {
-        $assignment = new InMemoryGraphTemplateAssignment();
-        $result = ($this->useCase($assignment))(false, null, '7', '4');
-
-        self::assertSame(GraphTemplateAttachment::ALREADY, $result->status);
-        self::assertFalse($result->succeeded());
-        self::assertSame([], $assignment->attached);
-    }
-
-    public function testAFailedWorkerIsReportedNotThrown(): void
-    {
-        $assignment = new InMemoryGraphTemplateAssignment(fails: true);
-        $result = ($this->useCase($assignment))(false, null, '7', '3');
-
-        self::assertSame(GraphTemplateAttachment::FAILED, $result->status);
-        self::assertSame([[7, 3]], $assignment->attached);
-    }
-
-    public function testGraphsAloneAreNotEnoughBecauseTheWebPageIsHostPhp(): void
-    {
-        $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 3');
-        $this->db->executeStatement('INSERT INTO user_auth_realm (user_id, realm_id) VALUES (1, 5)');
-        $assignment = new InMemoryGraphTemplateAssignment();
-
-        $this->expectException(GraphManagementDenied::class);
-        try {
-            ($this->useCase($assignment))(false, null, '7', '3');
-        } finally {
-            self::assertSame([], $assignment->attached);
-        }
-    }
 }
+
+pest()->extend(AttachGraphTemplateFixture::class);
+
+test('it associates a known template with a known device', function (): void {
+    $assignment = new InMemoryGraphTemplateAssignment();
+    $result = ($this->useCase($assignment))(false, null, '7', '3');
+
+    expect($result->succeeded())->toBeTrue();
+    expect($assignment->attached)->toBe([[7, 3]]);
+    expect([$result->device?->hostname, $result->template?->name])->toBe(['core1', 'Traffic']);
+});
+
+test('a device id that is numeric but written as a float still finds the device', function (): void {
+    expect((($this->useCase(new InMemoryGraphTemplateAssignment()))(false, null, '7e0', '3'))->succeeded())->toBeTrue();
+});
+
+test('an unknown device or template is refused before anything is written', function (): void {
+    $assignment = new InMemoryGraphTemplateAssignment();
+
+    expect(($this->useCase($assignment))(false, null, '8', '3')->status)->toBe(GraphTemplateAttachment::UNKNOWN_DEVICE);
+    expect(($this->useCase($assignment))(false, null, '7', '99')->status)->toBe(GraphTemplateAttachment::UNKNOWN_TEMPLATE);
+    expect($assignment->attached)->toBe([]);
+});
+
+test('an existing association is refused and not rewritten', function (): void {
+    $assignment = new InMemoryGraphTemplateAssignment();
+    $result = ($this->useCase($assignment))(false, null, '7', '4');
+
+    expect($result->status)->toBe(GraphTemplateAttachment::ALREADY);
+    expect($result->succeeded())->toBeFalse();
+    expect($assignment->attached)->toBe([]);
+});
+
+test('a failed worker is reported not thrown', function (): void {
+    $assignment = new InMemoryGraphTemplateAssignment(fails: true);
+    $result = ($this->useCase($assignment))(false, null, '7', '3');
+
+    expect($result->status)->toBe(GraphTemplateAttachment::FAILED);
+    expect($assignment->attached)->toBe([[7, 3]]);
+});
+
+test('graphs alone are not enough because the web page is host php', function (): void {
+    $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 3');
+    $this->db->executeStatement('INSERT INTO user_auth_realm (user_id, realm_id) VALUES (1, 5)');
+    $assignment = new InMemoryGraphTemplateAssignment();
+
+    $this->expectException(GraphManagementDenied::class);
+    try {
+        ($this->useCase($assignment))(false, null, '7', '3');
+    } finally {
+        expect($assignment->attached)->toBe([]);
+    }
+});

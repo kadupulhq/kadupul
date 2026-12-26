@@ -13,10 +13,11 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 
 /** ReportStoreTest on the shipped cacti.sql tables in MySQL or MariaDB, in strict mode, with row locks. */
-final class ReportStoreNativeTest extends ReportStoreTest
+abstract class ReportStoreNativeFixture extends ReportStoreFixture
 {
-    private ?\PDO $admin = null;
-    private ?string $schema = null;
+    protected ?\PDO $admin = null;
+
+    protected ?string $schema = null;
 
     protected function connection(): Connection
     {
@@ -57,3 +58,7 @@ final class ReportStoreNativeTest extends ReportStoreTest
         }
     }
 }
+
+pest()->extend(ReportStoreNativeFixture::class);
+
+registerReportStoreTest();

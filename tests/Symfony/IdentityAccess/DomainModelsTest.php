@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests\IdentityAccess;
+namespace Kadupul\Tests\IdentityAccess\DomainModels;
 
 use Kadupul\IdentityAccess\Domain\AuthDomain;
 use Kadupul\IdentityAccess\Domain\AuthMethod;
@@ -27,192 +27,181 @@ use Kadupul\IdentityAccess\Domain\RememberedToken;
 use Kadupul\IdentityAccess\Domain\User;
 use Kadupul\IdentityAccess\Domain\UserGroup;
 use Kadupul\IdentityAccess\Domain\VisibilityDefault;
-use PHPUnit\Framework\TestCase;
 
-final class DomainModelsTest extends TestCase
-{
-    public function testAuthRealmSecurityAttributesAndClassification(): void
-    {
-        $this->assertSame('KADUPUL_REALM_15', AuthRealm::SettingsUtilities->securityAttribute());
-        $this->assertSame(AuthRealm::SettingsUtilities, AuthRealm::fromSecurityAttribute('KADUPUL_REALM_15'));
-        $this->assertSame(AuthRealm::SpikeHandling, AuthRealm::fromSecurityAttribute('KADUPUL_REALM_1043'));
-        $this->assertNull(AuthRealm::fromSecurityAttribute('KADUPUL_REALM_99999'));
-        $this->assertNull(AuthRealm::fromSecurityAttribute('ROLE_USER'));
-        $this->assertTrue(AuthRealm::UsersGroups->requiresConsoleAccess());
-        $this->assertFalse(AuthRealm::ViewGraphs->requiresConsoleAccess());
-        $this->assertSame('Console Access', AuthRealm::ConsoleAccess->label());
-    }
+test('auth realm security attributes and classification', function (): void {
+    expect(AuthRealm::SettingsUtilities->securityAttribute())->toBe('KADUPUL_REALM_15')
+        ->and(AuthRealm::fromSecurityAttribute('KADUPUL_REALM_15'))->toBe(AuthRealm::SettingsUtilities)
+        ->and(AuthRealm::fromSecurityAttribute('KADUPUL_REALM_1043'))->toBe(AuthRealm::SpikeHandling)
+        ->and(AuthRealm::fromSecurityAttribute('KADUPUL_REALM_99999'))->toBeNull()
+        ->and(AuthRealm::fromSecurityAttribute('ROLE_USER'))->toBeNull()
+        ->and(AuthRealm::UsersGroups->requiresConsoleAccess())->toBeTrue()
+        ->and(AuthRealm::ViewGraphs->requiresConsoleAccess())->toBeFalse()
+        ->and(AuthRealm::ConsoleAccess->label())->toBe('Console Access');
+});
 
-    public function testAuthMethodAndDirectoryEnums(): void
-    {
-        $this->assertFalse(AuthMethod::Builtin->supportsDirectoryAuthentication());
-        $this->assertTrue(AuthMethod::Builtin->supportsLocalPassword());
-        $this->assertFalse(AuthMethod::WebBasic->supportsLocalPassword());
-        $this->assertTrue(AuthMethod::Ldap->supportsDirectoryAuthentication());
-        $this->assertTrue(AuthMethod::MultipleDomains->supportsDirectoryAuthentication());
+test('auth method and directory enums', function (): void {
+    expect(AuthMethod::Builtin->supportsDirectoryAuthentication())->toBeFalse()
+        ->and(AuthMethod::Builtin->supportsLocalPassword())->toBeTrue()
+        ->and(AuthMethod::WebBasic->supportsLocalPassword())->toBeFalse()
+        ->and(AuthMethod::Ldap->supportsDirectoryAuthentication())->toBeTrue()
+        ->and(AuthMethod::MultipleDomains->supportsDirectoryAuthentication())->toBeTrue();
 
-        $this->assertSame('Active Directory', DirectoryType::ActiveDirectory->label());
-        $this->assertSame('ldaps', LdapEncryption::Ldaps->scheme());
-        $this->assertTrue(LdapEncryption::StartTls->usesTls());
-        $this->assertFalse(LdapEncryption::None->usesTls());
-        $this->assertFalse(LdapSearchMode::NoSearching->requiresSearch());
-        $this->assertTrue(LdapSearchMode::SpecificSearching->requiresSearch());
-        $this->assertSame(LdapTlsCertRequirement::Demand, LdapTlsCertRequirement::fromStored(null));
-        $this->assertSame(LdapTlsCertRequirement::Demand, LdapTlsCertRequirement::fromStored('invalid'));
-        $this->assertSame(LdapTlsCertRequirement::Never, LdapTlsCertRequirement::fromStored('0'));
-        $this->assertSame('demand', LdapTlsCertRequirement::Demand->openLdapOptionName());
-        $this->assertSame(VisibilityDefault::Allow, VisibilityDefault::fromStored('1'));
-        $this->assertSame(GraphAuthMode::Permissive, GraphAuthMode::fromStored(false));
-        $this->assertSame(GraphAuthMode::Restrictive, GraphAuthMode::fromStored('2'));
-    }
+    expect(DirectoryType::ActiveDirectory->label())->toBe('Active Directory')
+        ->and(LdapEncryption::Ldaps->scheme())->toBe('ldaps')
+        ->and(LdapEncryption::StartTls->usesTls())->toBeTrue()
+        ->and(LdapEncryption::None->usesTls())->toBeFalse()
+        ->and(LdapSearchMode::NoSearching->requiresSearch())->toBeFalse()
+        ->and(LdapSearchMode::SpecificSearching->requiresSearch())->toBeTrue()
+        ->and(LdapTlsCertRequirement::fromStored(null))->toBe(LdapTlsCertRequirement::Demand)
+        ->and(LdapTlsCertRequirement::fromStored('invalid'))->toBe(LdapTlsCertRequirement::Demand);
+    expect(LdapTlsCertRequirement::fromStored('0'))->toBe(LdapTlsCertRequirement::Never)
+        ->and(LdapTlsCertRequirement::Demand->openLdapOptionName())->toBe('demand')
+        ->and(VisibilityDefault::fromStored('1'))->toBe(VisibilityDefault::Allow)
+        ->and(GraphAuthMode::fromStored(false))->toBe(GraphAuthMode::Permissive)
+        ->and(GraphAuthMode::fromStored('2'))->toBe(GraphAuthMode::Restrictive);
+});
 
-    public function testCredentialGenerationLifecycleAndMapping(): void
-    {
-        $gen = CredentialGeneration::generate();
-        $this->assertSame(64, strlen($gen->toHex()));
-        $this->assertTrue($gen->matches($gen->toHex()));
-        $this->assertFalse($gen->matches('not-hex'));
+test('credential generation lifecycle and mapping', function (): void {
+    $gen = CredentialGeneration::generate();
+    expect(strlen($gen->toHex()))->toBe(64)
+        ->and($gen->matches($gen->toHex()))->toBeTrue()
+        ->and($gen->matches('not-hex'))->toBeFalse();
 
-        $mapping = $gen->mappingFor('stored-hash-1');
-        $resolved = CredentialGeneration::resolveFromMapping('stored-hash-1', $mapping);
-        $this->assertTrue($gen->matches($resolved));
+    $mapping = $gen->mappingFor('stored-hash-1');
+    $resolved = CredentialGeneration::resolveFromMapping('stored-hash-1', $mapping);
+    expect($gen->matches($resolved))->toBeTrue();
 
-        // Mismatched password fingerprint falls back to the password's own SHA-256.
-        $fallback = CredentialGeneration::resolveFromMapping('different-hash', $mapping);
-        $this->assertSame(CredentialGeneration::passwordFingerprint('different-hash'), $fallback->toHex());
+    // Mismatched password fingerprint falls back to the password's own SHA-256.
+    $fallback = CredentialGeneration::resolveFromMapping('different-hash', $mapping);
+    expect($fallback->toHex())->toBe(CredentialGeneration::passwordFingerprint('different-hash'));
 
-        $this->expectException(\InvalidArgumentException::class);
-        CredentialGeneration::fromHex('UPPERCASE_NOT_ALLOWED');
-    }
+    $this->expectException(\InvalidArgumentException::class);
+    CredentialGeneration::fromHex('UPPERCASE_NOT_ALLOWED');
+});
 
-    public function testRememberedTokenV1HmacBindingAndCookieParsing(): void
-    {
-        $gen1 = CredentialGeneration::generate();
-        $gen2 = CredentialGeneration::generate();
+test('remembered token v1 hmac binding and cookie parsing', function (): void {
+    $gen1 = CredentialGeneration::generate();
+    $gen2 = CredentialGeneration::generate();
 
-        $token = RememberedToken::issue($gen1);
-        $this->assertTrue($token->isVersioned());
-        $this->assertTrue($token->isValidForGeneration($gen1));
-        $this->assertFalse($token->isValidForGeneration($gen2));
-        $this->assertSame(hash('sha512', $token->raw()), $token->storageHash());
+    $token = RememberedToken::issue($gen1);
+    expect($token->isVersioned())->toBeTrue()
+        ->and($token->isValidForGeneration($gen1))->toBeTrue()
+        ->and($token->isValidForGeneration($gen2))->toBeFalse()
+        ->and($token->storageHash())->toBe(hash('sha512', $token->raw()));
 
-        $cookie = $token->formatCookie(42, 0);
-        $parsed = RememberedToken::parseCookie($cookie);
-        $this->assertNotNull($parsed);
-        $this->assertSame('42', $parsed['identity']);
-        $this->assertSame(0, $parsed['realm']);
-        $this->assertTrue($parsed['token']->isValidForGeneration($gen1));
+    $cookie = $token->formatCookie(42, 0);
+    $parsed = RememberedToken::parseCookie($cookie);
+    expect($parsed)->not->toBeNull()
+        ->and($parsed['identity'])->toBe('42')
+        ->and($parsed['realm'])->toBe(0)
+        ->and($parsed['token']->isValidForGeneration($gen1))->toBeTrue();
 
-        // Two-part legacy cookie defaults to realm 0 and unversioned tokens pass only when allowed.
-        $legacyParsed = RememberedToken::parseCookie('admin,' . str_repeat('f', 64));
-        $this->assertNotNull($legacyParsed);
-        $this->assertSame(0, $legacyParsed['realm']);
-        $this->assertFalse($legacyParsed['token']->isVersioned());
-        $this->assertTrue($legacyParsed['token']->isValidForGeneration($gen1, false));
-        $this->assertFalse($legacyParsed['token']->isValidForGeneration($gen1, true));
+    // Two-part legacy cookie defaults to realm 0 and unversioned tokens pass only when allowed.
+    $legacyParsed = RememberedToken::parseCookie('admin,' . str_repeat('f', 64));
+    expect($legacyParsed)->not->toBeNull()
+        ->and($legacyParsed['realm'])->toBe(0)
+        ->and($legacyParsed['token']->isVersioned())->toBeFalse()
+        ->and($legacyParsed['token']->isValidForGeneration($gen1, false))->toBeTrue()
+        ->and($legacyParsed['token']->isValidForGeneration($gen1, true))->toBeFalse();
 
-        // Malformed v1 token is always rejected.
-        $malformedV1 = RememberedToken::fromRaw('v1.short.bad');
-        $this->assertFalse($malformedV1->isValidForGeneration($gen1));
-        $this->assertNull(RememberedToken::parseCookie('broken'));
-    }
+    // Malformed v1 token is always rejected.
+    $malformedV1 = RememberedToken::fromRaw('v1.short.bad');
+    expect($malformedV1->isValidForGeneration($gen1))->toBeFalse()
+        ->and(RememberedToken::parseCookie('broken'))->toBeNull();
+});
 
-    public function testLdapDirectoryConfigInvariantsAndUri(): void
-    {
-        $config = new LdapDirectoryConfig(
-            server: 'ldap.example.internal',
-            port: 389,
-            sslPort: 636,
-            encryption: LdapEncryption::Ldaps,
-            searchMode: LdapSearchMode::SpecificSearching,
-            bindDn: 'cn=bind,dc=example,dc=internal',
-            bindPassword: 'secret-bind-password',
-        );
+test('ldap directory config invariants and uri', function (): void {
+    $config = new LdapDirectoryConfig(
+        server: 'ldap.example.internal',
+        port: 389,
+        sslPort: 636,
+        encryption: LdapEncryption::Ldaps,
+        searchMode: LdapSearchMode::SpecificSearching,
+        bindDn: 'cn=bind,dc=example,dc=internal',
+        bindPassword: 'secret-bind-password',
+    );
 
-        $this->assertSame(636, $config->effectivePort());
-        $this->assertSame('ldaps://ldap.example.internal:636', $config->connectionUri());
-        $this->assertTrue($config->usesSearchThenBind());
-        $this->assertFalse($config->usesStartTls());
-        $this->assertSame('secret-bind-password', $config->bindPassword());
-        $this->assertSame(1007, LdapDirectoryConfig::accountRealmForDomain(7));
+    expect($config->effectivePort())->toBe(636)
+        ->and($config->connectionUri())->toBe('ldaps://ldap.example.internal:636')
+        ->and($config->usesSearchThenBind())->toBeTrue()
+        ->and($config->usesStartTls())->toBeFalse()
+        ->and($config->bindPassword())->toBe('secret-bind-password')
+        ->and(LdapDirectoryConfig::accountRealmForDomain(7))->toBe(1007);
 
-        $this->expectException(\InvalidArgumentException::class);
-        new LdapDirectoryConfig(server: 'ldap.example.internal', groupRequire: true, groupDn: '');
-    }
+    $this->expectException(\InvalidArgumentException::class);
+    new LdapDirectoryConfig(server: 'ldap.example.internal', groupRequire: true, groupDn: '');
+});
 
-    public function testUserAggregateLifecycleAndEvents(): void
-    {
-        $gen1 = CredentialGeneration::generate();
-        $gen2 = CredentialGeneration::generate();
-        $now = new \DateTimeImmutable('2026-11-26T12:00:00Z');
+test('user aggregate lifecycle and events', function (): void {
+    $gen1 = CredentialGeneration::generate();
+    $gen2 = CredentialGeneration::generate();
+    $now = new \DateTimeImmutable('2026-11-26T12:00:00Z');
 
-        $user = new User(
-            id: 7,
-            username: 'alice',
-            accountRealm: 0,
-            credentialGeneration: $gen1,
-            mustChangePassword: true,
-            passwordChangeAllowed: true,
-            directRealms: [8],
-        );
+    $user = new User(
+        id: 7,
+        username: 'alice',
+        accountRealm: 0,
+        credentialGeneration: $gen1,
+        mustChangePassword: true,
+        passwordChangeAllowed: true,
+        directRealms: [8],
+    );
 
-        $this->assertTrue($user->isEligibleForLogin());
-        $this->assertFalse($user->isEligibleForLogin(true));
-        $this->assertTrue($user->requiresForcedPasswordChange());
-        $this->assertTrue($user->hasDirectRealm(AuthRealm::ConsoleAccess));
+    expect($user->isEligibleForLogin())->toBeTrue()
+        ->and($user->isEligibleForLogin(true))->toBeFalse()
+        ->and($user->requiresForcedPasswordChange())->toBeTrue()
+        ->and($user->hasDirectRealm(AuthRealm::ConsoleAccess))->toBeTrue();
 
-        $user->grantRealm(AuthRealm::SitesDevicesData, $now);
-        $user->revokeRealm(AuthRealm::ConsoleAccess, $now);
-        $user->recordAuthentication(AuthMethod::Builtin, '192.0.2.10', $now);
-        $user->completePasswordChange($gen2, $now);
+    $user->grantRealm(AuthRealm::SitesDevicesData, $now);
+    $user->revokeRealm(AuthRealm::ConsoleAccess, $now);
+    $user->recordAuthentication(AuthMethod::Builtin, '192.0.2.10', $now);
+    $user->completePasswordChange($gen2, $now);
 
-        $this->assertFalse($user->mustChangePassword);
-        $this->assertTrue($user->credentialGeneration->matches($gen2));
-        $this->assertSame([AuthRealm::SitesDevicesData->value], $user->directRealms);
+    expect($user->mustChangePassword)->toBeFalse()
+        ->and($user->credentialGeneration->matches($gen2))->toBeTrue()
+        ->and($user->directRealms)->toBe([AuthRealm::SitesDevicesData->value]);
 
-        $events = $user->releaseEvents();
-        $this->assertCount(4, $events);
-        $this->assertInstanceOf(RealmGrantChanged::class, $events[0]);
-        $this->assertTrue($events[0]->granted);
-        $this->assertInstanceOf(RealmGrantChanged::class, $events[1]);
-        $this->assertFalse($events[1]->granted);
-        $this->assertInstanceOf(UserAuthenticated::class, $events[2]);
-        $this->assertInstanceOf(CredentialsRevoked::class, $events[3]);
-        $this->assertSame([], $user->releaseEvents());
+    $events = $user->releaseEvents();
+    expect($events)->toHaveCount(4)
+        ->and($events[0])->toBeInstanceOf(RealmGrantChanged::class)
+        ->and($events[0]->granted)->toBeTrue()
+        ->and($events[1])->toBeInstanceOf(RealmGrantChanged::class)
+        ->and($events[1]->granted)->toBeFalse()
+        ->and($events[2])->toBeInstanceOf(UserAuthenticated::class)
+        ->and($events[3])->toBeInstanceOf(CredentialsRevoked::class)
+        ->and($user->releaseEvents())->toBe([]);
 
-        $policy = new LockoutPolicy(2, 10);
-        $this->assertFalse($user->recordFailedLogin($policy, 1000));
-        $this->assertTrue($user->recordFailedLogin($policy, 1010));
-        $this->assertTrue($user->locked);
-        $this->assertFalse($user->recoverLockout($policy, 1610)); // boundary: elapsed == window (600)
-        $this->assertTrue($user->recoverLockout($policy, 1611));
-        $this->assertFalse($user->locked);
-        $this->assertSame(0, $user->failedAttempts);
-    }
+    $policy = new LockoutPolicy(2, 10);
+    expect($user->recordFailedLogin($policy, 1000))->toBeFalse()
+        ->and($user->recordFailedLogin($policy, 1010))->toBeTrue()
+        ->and($user->locked)->toBeTrue()
+        ->and($user->recoverLockout($policy, 1610))->toBeFalse(); // boundary: elapsed == window (600)
+    expect($user->recoverLockout($policy, 1611))->toBeTrue()
+        ->and($user->locked)->toBeFalse()
+        ->and($user->failedAttempts)->toBe(0);
+});
 
-    public function testUserGroupAndAuthDomainAggregates(): void
-    {
-        $now = new \DateTimeImmutable('2026-11-26T12:00:00Z');
-        $group = new UserGroup(id: 3, name: 'Operators', realms: [8]);
-        $group->grantRealm(AuthRealm::Graphs, $now);
-        $group->addMember(42);
+test('user group and auth domain aggregates', function (): void {
+    $now = new \DateTimeImmutable('2026-11-26T12:00:00Z');
+    $group = new UserGroup(id: 3, name: 'Operators', realms: [8]);
+    $group->grantRealm(AuthRealm::Graphs, $now);
+    $group->addMember(42);
 
-        $this->assertTrue($group->hasEffectiveRealm(AuthRealm::Graphs));
-        $this->assertTrue($group->containsMember(42));
-        $group->disable();
-        $this->assertFalse($group->hasEffectiveRealm(AuthRealm::Graphs));
-        $this->assertCount(1, $group->releaseEvents());
+    expect($group->hasEffectiveRealm(AuthRealm::Graphs))->toBeTrue()
+        ->and($group->containsMember(42))->toBeTrue();
+    $group->disable();
+    expect($group->hasEffectiveRealm(AuthRealm::Graphs))->toBeFalse()
+        ->and($group->releaseEvents())->toHaveCount(1);
 
-        $domain = new AuthDomain(
-            id: 5,
-            name: 'CorpAD',
-            type: DirectoryType::ActiveDirectory,
-            ldapConfig: new LdapDirectoryConfig(server: 'ad.example.internal'),
-        );
-        $this->assertSame(1005, $domain->accountRealm());
-        $domain->markAsDefault();
-        $this->assertTrue($domain->isDefault);
-        $domain->disable();
-        $this->assertFalse($domain->enabled);
-    }
-}
+    $domain = new AuthDomain(
+        id: 5,
+        name: 'CorpAD',
+        type: DirectoryType::ActiveDirectory,
+        ldapConfig: new LdapDirectoryConfig(server: 'ad.example.internal'),
+    );
+    expect($domain->accountRealm())->toBe(1005);
+    $domain->markAsDefault();
+    expect($domain->isDefault)->toBeTrue();
+    $domain->disable();
+    expect($domain->enabled)->toBeFalse();
+});

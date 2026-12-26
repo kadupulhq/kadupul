@@ -5,25 +5,20 @@ declare(strict_types=1);
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\CsrfFailureSessionRotation;
 
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\Process\Process;
 
-/**
- * A logout POST whose token has expired goes through the configured CSRF
- * failure callback before logout.php runs. The callback moves the visitor to
- * a new session identifier; the identifier the request arrived with must not
- * remain stored or signed in afterwards, in either session engine.
- */
-final class CsrfFailureSessionRotationTest extends TestCase
-{
-    // Runs in a child process: one request signs in and stores its session,
-    // the next posts a logout with an expired token to the configured callback.
-    // argv: repository root, session engine, scratch directory for the files
-    // engine and the result.
-    private const CHILD = <<<'PHP'
+// A logout POST whose token has expired goes through the configured CSRF
+// failure callback before logout.php runs. The callback moves the visitor to
+// a new session identifier; the identifier the request arrived with must not
+// remain stored or signed in afterwards, in either session engine.
+
+// Runs in a child process: one request signs in and stores its session,
+// the next posts a logout with an expired token to the configured callback.
+// argv: repository root, session engine, scratch directory for the files
+// engine and the result.
+const CHILD = <<<'PHP'
 [, $root, $engine, $scratch] = $argv;
 $config = ['base_path' => $root, 'library_path' => $root . '/lib', 'include_path' => $root . '/include',
     'url_path' => '/kadupul/', 'is_web' => true, 'proxy_headers' => [], 'config_options_array' => ['log_verbosity' => 0, 'selective_debug' => '']];
@@ -109,26 +104,23 @@ register_shutdown_function(static function () use ($previous, $before, $stored, 
 kadupul_csrf_enforce();
 PHP;
 
-    public static function engines(): iterable
-    {
-        yield 'files' => ['files'];
-        yield 'database' => ['database'];
-    }
+dataset('engines', function (): iterable {
+    yield 'files' => ['files'];
+    yield 'database' => ['database'];
+});
 
-    #[DataProvider('engines')]
-    public function testExpiredLogoutTokenLeavesNoSessionUnderThePreviousIdentifier(string $engine): void
-    {
-        if ($engine === 'database' && getenv('KADUPUL_TEST_MYSQL_DSN') === false) {
-            self::markTestSkipped('Set KADUPUL_TEST_MYSQL_DSN for isolated real-schema tests.');
-        }
-        $scratch = sys_get_temp_dir() . '/csrf-rotation-' . bin2hex(random_bytes(8));
-        mkdir($scratch, 0700);
-        try {
-            $process = new Process([PHP_BINARY, '-d', 'error_reporting=E_ALL & ~E_DEPRECATED', '-r', self::CHILD, dirname(__DIR__, 2), $engine, $scratch], timeout: 60);
-            $process->run();
-            self::assertSame('', $process->getErrorOutput());
-            self::assertSame(0, $process->getExitCode());
-            self::assertSame([
+test('expired logout token leaves no session under the previous identifier', function (string $engine): void {
+    if ($engine === 'database' && getenv('KADUPUL_TEST_MYSQL_DSN') === false) {
+        $this->markTestSkipped('Set KADUPUL_TEST_MYSQL_DSN for isolated real-schema tests.');
+    }
+    $scratch = sys_get_temp_dir() . '/csrf-rotation-' . bin2hex(random_bytes(8));
+    mkdir($scratch, 0700);
+    try {
+        $process = new Process([PHP_BINARY, '-d', 'error_reporting=E_ALL & ~E_DEPRECATED', '-r', CHILD, dirname(__DIR__, 2), $engine, $scratch], timeout: 60);
+        $process->run();
+        expect($process->getErrorOutput())->toBe('')
+            ->and($process->getExitCode())->toBe(0)
+            ->and(json_decode((string) @file_get_contents($scratch . '/result.json'), true, flags: JSON_THROW_ON_ERROR))->toBe([
                 'callback' => true,
                 'rotated' => true,
                 'stored before' => true,
@@ -136,14 +128,13 @@ PHP;
                 'current stored' => true,
                 'previous signed in' => false,
                 'current signed in' => true,
-            ], json_decode((string) @file_get_contents($scratch . '/result.json'), true, flags: JSON_THROW_ON_ERROR));
-        } finally {
-            foreach (glob($scratch . '/{,.}*', GLOB_BRACE) ?: [] as $file) {
-                if (is_file($file)) {
-                    unlink($file);
-                }
+            ]);
+    } finally {
+        foreach (glob($scratch . '/{,.}*', GLOB_BRACE) ?: [] as $file) {
+            if (is_file($file)) {
+                unlink($file);
             }
-            rmdir($scratch);
         }
+        rmdir($scratch);
     }
-}
+})->with('engines');

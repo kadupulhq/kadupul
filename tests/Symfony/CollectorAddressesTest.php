@@ -7,63 +7,54 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\CollectorAddresses;
 
 use Kadupul\Collection\Domain\CollectorAddresses;
-use PHPUnit\Framework\TestCase;
 
-final class CollectorAddressesTest extends TestCase
+test('an address with a reverse name is compared by name and address', function (): void {
+    $addresses = CollectorAddresses::of('192.0.2.10', static fn(string $ip): string => 'edge.example.net', unexpected(...), unexpected(...));
+    expect($addresses->addresses)->toBe(['192.0.2.10'])
+        ->and($addresses->hostnames)->toBe(['edge.example.net']);
+});
+
+test('an unresolved address is compared only as an address', function (): void {
+    $addresses = CollectorAddresses::of('fe80::1%eth0', static fn(string $ip): string => $ip, unexpected(...), unexpected(...));
+    expect($addresses->addresses)->toBe(['fe80::1%eth0'])
+        ->and($addresses->hostnames)->toBe([]);
+});
+
+test('a qualified name adds its forward address and dns records', function (): void {
+    $addresses = CollectorAddresses::of(
+        'edge.example.net',
+        unexpected(...),
+        static fn(string $name): string => '192.0.2.10',
+        static fn(string $name): array => [
+            ['host' => 'edge.example.net', 'ip' => '192.0.2.10'],
+            ['host' => 'alias.example.net', 'ip' => '192.0.2.11'],
+            ['host' => ['not', 'a', 'string'], 'ipv6' => '2001:db8::1'],
+        ],
+    );
+    expect($addresses->addresses)->toBe(['192.0.2.10', '192.0.2.11'])
+        ->and($addresses->hostnames)->toBe(['edge.example.net', 'alias.example.net']);
+});
+
+test('an unresolved qualified name is compared only by name', function (): void {
+    $addresses = CollectorAddresses::of("edge.example.net' OR '1'='1", unexpected(...), static fn(string $name): string => $name, static fn(string $name): array => []);
+    expect($addresses->addresses)->toBe([])
+        ->and($addresses->hostnames)->toBe(["edge.example.net' OR '1'='1"]);
+});
+
+test('a short name is compared by name and its forward address', function (): void {
+    $resolved = CollectorAddresses::of('edge', unexpected(...), static fn(string $name): string => '192.0.2.10', unexpected(...));
+    expect($resolved->addresses)->toBe(['192.0.2.10'])
+        ->and($resolved->hostnames)->toBe(['edge']);
+
+    $unresolved = CollectorAddresses::of('edge', unexpected(...), static fn(string $name): string => $name, unexpected(...));
+    expect($unresolved->addresses)->toBe([])
+        ->and($unresolved->hostnames)->toBe(['edge']);
+});
+
+function unexpected(string $value): never
 {
-    public function testAnAddressWithAReverseNameIsComparedByNameAndAddress(): void
-    {
-        $addresses = CollectorAddresses::of('192.0.2.10', static fn(string $ip): string => 'edge.example.net', self::unexpected(...), self::unexpected(...));
-        self::assertSame(['192.0.2.10'], $addresses->addresses);
-        self::assertSame(['edge.example.net'], $addresses->hostnames);
-    }
-
-    public function testAnUnresolvedAddressIsComparedOnlyAsAnAddress(): void
-    {
-        $addresses = CollectorAddresses::of('fe80::1%eth0', static fn(string $ip): string => $ip, self::unexpected(...), self::unexpected(...));
-        self::assertSame(['fe80::1%eth0'], $addresses->addresses);
-        self::assertSame([], $addresses->hostnames);
-    }
-
-    public function testAQualifiedNameAddsItsForwardAddressAndDnsRecords(): void
-    {
-        $addresses = CollectorAddresses::of(
-            'edge.example.net',
-            self::unexpected(...),
-            static fn(string $name): string => '192.0.2.10',
-            static fn(string $name): array => [
-                ['host' => 'edge.example.net', 'ip' => '192.0.2.10'],
-                ['host' => 'alias.example.net', 'ip' => '192.0.2.11'],
-                ['host' => ['not', 'a', 'string'], 'ipv6' => '2001:db8::1'],
-            ],
-        );
-        self::assertSame(['192.0.2.10', '192.0.2.11'], $addresses->addresses);
-        self::assertSame(['edge.example.net', 'alias.example.net'], $addresses->hostnames);
-    }
-
-    public function testAnUnresolvedQualifiedNameIsComparedOnlyByName(): void
-    {
-        $addresses = CollectorAddresses::of("edge.example.net' OR '1'='1", self::unexpected(...), static fn(string $name): string => $name, static fn(string $name): array => []);
-        self::assertSame([], $addresses->addresses);
-        self::assertSame(["edge.example.net' OR '1'='1"], $addresses->hostnames);
-    }
-
-    public function testAShortNameIsComparedByNameAndItsForwardAddress(): void
-    {
-        $resolved = CollectorAddresses::of('edge', self::unexpected(...), static fn(string $name): string => '192.0.2.10', self::unexpected(...));
-        self::assertSame(['192.0.2.10'], $resolved->addresses);
-        self::assertSame(['edge'], $resolved->hostnames);
-
-        $unresolved = CollectorAddresses::of('edge', self::unexpected(...), static fn(string $name): string => $name, self::unexpected(...));
-        self::assertSame([], $unresolved->addresses);
-        self::assertSame(['edge'], $unresolved->hostnames);
-    }
-
-    private static function unexpected(string $value): never
-    {
-        throw new \LogicException('Unexpected lookup of ' . $value);
-    }
+    throw new \LogicException('Unexpected lookup of ' . $value);
 }
