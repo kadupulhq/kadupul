@@ -47,10 +47,10 @@ function graph_detail_exists(): bool
     return (bool) $exists;
 }
 
-function graph_detail_missing(): void
+function graph_detail_missing(\Twig\Environment $twig): void
 {
     top_graph_header();
-    print '<strong><font class="txtErrorTextBox">' . __('GRAPH DOES NOT EXIST') . '</font></strong>';
+    print $twig->load('graphing/display/detail.html.twig')->renderBlock('missing', ['message' => __('GRAPH DOES NOT EXIST')]);
     bottom_footer();
 }
 
