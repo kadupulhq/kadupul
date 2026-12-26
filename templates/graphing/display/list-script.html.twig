@@ -4,7 +4,7 @@
 {% block start %}
 <script type='text/javascript' nonce="{{ nonce }}">
 var refreshMSeconds=999999999;
-var graph_list_array = {{ ids }};
+var graph_list_array = {{ ids|json_encode }};
 
 function clearFilter() {
 	strURL = 'graph_view.php?action=list&header=false&clear=1';
@@ -84,7 +84,7 @@ function url_graph(strNavURL) {
 			}
 		});
 
-		var graphList = {{ selection }};
+		var graphList = "{{ ids|join(',') }}";
 		strURL = '&demon=1&graph_list=' + encodeURIComponent(graphList) + '&graph_add=' + strAdd + '&graph_remove=' + strDel;
 
 		return strNavURL + strURL;

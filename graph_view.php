@@ -801,13 +801,10 @@ function graph_view_list(\Twig\Environment $twig, \Kadupul\Graphing\Infrastructu
     ]);
 
     $script = $twig->load('graphing/display/list-script.html.twig');
-    $list = get_request_var('graph_list');
-    $ids = array_values(array_filter(array_map('intval', explode(',', $list))));
-    $flags = JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR;
+    // Both JavaScript representations come from the same list of integer IDs.
     print $script->renderBlock('start', [
         'nonce' => CactiSecureHeaders::getNonce(),
-        'ids' => new \Twig\Markup(json_encode($ids, $flags), 'UTF-8'),
-        'selection' => new \Twig\Markup(json_encode($list, $flags), 'UTF-8'),
+        'ids' => array_keys($graph_list),
         'preview' => __('Preview Mode'),
         'title' => __('Add Selected Graphs to Report'),
         'cancel' => __('Cancel'),

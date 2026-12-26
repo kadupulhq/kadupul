@@ -38,6 +38,8 @@ test('native list flow keeps request session and rendered values consistent', fu
         ->and($xpath->query('//x'))->toHaveCount(0)
         ->and($result['html'])->not->toContain('<script>alert')
         ->toMatch('/var graphList = ("[^"\r\n]*");/');
+    preg_match('/var graph_list_array = (\[[0-9,]*\]);/', $result['html'], $array);
+    expect(json_decode($array[1], true, 512, JSON_THROW_ON_ERROR))->toBe($expected === '' ? [] : array_map('intval', explode(',', $expected)));
     preg_match('/var graphList = ("[^"\r\n]*");/', $result['html'], $match);
     expect(json_decode($match[1], true, 512, JSON_THROW_ON_ERROR))->toBe($expected)
         ->and($result['html'])->toContain('encodeURIComponent(graphList)');
@@ -50,6 +52,7 @@ dataset('lists', function (): array {
     return array(
         'ordered unique addition' => array(array('request' => array('page' => 1, 'graph_list' => '3,1,3', 'graph_add' => '2')), '3,1,2'),
         'empty list' => array(array('request' => array('page' => 1, 'graph_list' => '')), ''),
+        'zero alongside another ID' => array(array('request' => array('page' => 1, 'graph_list' => '0,2')), '0,2'),
         'leading zero' => array(array('request' => array('page' => 1, 'graph_list' => '05,5')), '5'),
         'remove last' => array(array('request' => array('page' => 1, 'graph_list' => '5', 'graph_remove' => '5'), 'session' => array('sess_gl_graph_list' => '5')), ''),
         'paging preserves session' => array(array('request' => array('page' => 2), 'session' => array('sess_gl_graph_list' => '1,2')), '1,2'),
