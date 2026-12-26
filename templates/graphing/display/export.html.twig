@@ -42,7 +42,7 @@ $(function() {
     $('#csvExport').tablesorter({
         widgets: ['zebra'],
         widgetZebra: { css: ['even', 'odd'] },
-        headerTemplate: '<div class="textSubHeaderDark">{content} {icon}</div>',
+        headerTemplate: $('<div>').addClass('textSubHeaderDark').text('{content} {icon}')[0].outerHTML,
         cssIconAsc: iconClass('sort-asc'),
         cssIconDesc: iconClass('sort-desc'),
         cssIconNone: iconClass('sort'),
