@@ -9,31 +9,11 @@ use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__, 1) . '/Helpers/PestCodeCoverageCompatibility.php';
 
-final class PermissionAssociationsNativeTest extends TestCase
+abstract class PermissionAssociationsNativeFixture extends TestCase
 {
     use \PestCodeCoverageCompatibility;
 
-    private static array $coverageEvidenceChecked = array();
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('associations')]
-    public function testNativeAssociationWritesPreserveOtherItemsAndSubjects(string $page, string $flag, int $type, bool $add): void
-    {
-        $result = $this->render(array('page' => $page, 'association' => $flag, 'type' => $type, 'add' => $add));
-        $expected = $add ? array(array('subject' => 7, 'item' => 41), array('subject' => 7, 'item' => 42), array('subject' => 7, 'item' => 43), array('subject' => 77, 'item' => 41))
-            : array(array('subject' => 7, 'item' => 42), array('subject' => 77, 'item' => 41));
-        self::assertSame($expected, $result['rows']);
-        $writes = array_values(array_filter($result['queries'], static fn(array $query): bool => str_starts_with($query[0], 'REPLACE INTO') || str_starts_with($query[0], 'DELETE FROM')));
-        self::assertCount(2, $writes);
-        self::assertSame($add ? array() : array(1, 0), $result['delete_counts']);
-        self::assertCacheExpiration($result, $page === 'user_admin.php' ? array(7)
-            : ($type === 0 ? ($add ? array(41, 43) : array(41)) : array(41, 42)));
-        if ($page === 'user_group_admin.php' && $type === 0 && !$add) {
-            self::assertGreaterThan(0, (int) $result['epochs'][41]);
-            foreach (array(7, 42, 43, 77) as $unaffected) {
-                self::assertSame(0, (int) $result['epochs'][$unaffected]);
-            }
-        }
-    }
+    protected static array $coverageEvidenceChecked = array();
 
     public static function associations(): array
     {
@@ -49,58 +29,8 @@ final class PermissionAssociationsNativeTest extends TestCase
         return $cases;
     }
 
-    public function testExplicitSelectionDoesNotReadAmbientPostFields(): void
-    {
-        foreach (array('user_admin.php', 'user_group_admin.php') as $page) {
-            foreach (array('associate_graph' => 1, $page === 'user_admin.php' ? 'associate_groups' : 'associate_member' => 0) as $flag => $type) {
-                foreach (array(false, true) as $add) {
-                    foreach (array(array(), array('chk_42', 'chk_invalid', 'chk_41_extra', 41)) as $fields) {
-                        $result = $this->render(array('page' => $page, 'association' => $flag, 'type' => $type, 'add' => $add, 'submitted_fields' => $fields));
-                        // The fixture's ambient POST selects 41 and 43. Only the
-                        // explicit field list may select 42 for this operation.
-                        $expected = array(array('subject' => 7, 'item' => 41), array('subject' => 77, 'item' => 41));
-                        if ($add || $fields === array()) {
-                            array_splice($expected, 1, 0, array(array('subject' => 7, 'item' => 42)));
-                        }
-                        self::assertSame($expected, $result['rows']);
-                        $writes = array_values(array_filter($result['queries'], static fn(array $query): bool => str_starts_with($query[0], 'REPLACE INTO') || str_starts_with($query[0], 'DELETE FROM')));
-                        self::assertCount($fields === array() ? 0 : 1, $writes);
-                        self::assertCacheExpiration($result, $fields === array() ? array()
-                            : ($page === 'user_admin.php' ? array(7) : ($type === 0 ? array(42) : array(41, 42))));
-                        if ($fields !== array()) {
-                            self::assertSame(array(7, 42, ...($type === 0 ? array() : array($type))), $writes[0][1]);
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    public function testOtherActionsDoNotWriteAssociations(): void
-    {
-        foreach (array('user_admin.php', 'user_group_admin.php') as $page) {
-            $result = $this->render(array('page' => $page, 'no_association' => true, 'unrelated_association' => '1'));
-            self::assertNull($result['tab']);
-            self::assertSame(array(), $result['queries']);
-            self::assertCacheExpiration($result, array());
-        }
-    }
-
-    public function testRejectedCacheExpiryPreservesPermissionsEpochsAndAllRememberedLogins(): void
-    {
-        foreach (array('user_admin.php', 'user_group_admin.php') as $page) {
-            $scenario = array('page' => $page, 'association' => 'associate_host', 'type' => 3, 'add' => true);
-            $admitted = $this->render($scenario);
-            self::assertCacheExpiration($admitted, $page === 'user_admin.php' ? array(7) : array(41, 42));
-            $failed = $this->render($scenario + array('fail_cache_expiry' => true), true);
-            self::assertSame(array(array('subject' => 7, 'item' => 41), array('subject' => 7, 'item' => 42), array('subject' => 77, 'item' => 41)), $failed['rows']);
-            self::assertSame(array(0, 0, 0, 0, 0), array_map('intval', array_values($failed['epochs'])));
-            self::assertCacheExpiration($failed, array());
-        }
-    }
-
     /** @param list<int> $expired */
-    private static function assertCacheExpiration(array $result, array $expired): void
+    protected static function assertCacheExpiration(array $result, array $expired): void
     {
         self::assertSame(array(7, 41, 42, 43, 77), array_map('intval', array_keys($result['cache_before'])));
         self::assertSame(array(2, 2, 2, 2, 2), array_map('count', array_values($result['cache_before'])));
@@ -111,7 +41,7 @@ final class PermissionAssociationsNativeTest extends TestCase
         self::assertSame($expected, $result['cache_after']);
     }
 
-    private function render(array $scenario, bool $failureExpected = false): array
+    protected function render(array $scenario, bool $failureExpected = false): array
     {
         $root = dirname(__DIR__, 2);
         $directory = sys_get_temp_dir() . '/permission-associations-' . bin2hex(random_bytes(8));
@@ -161,3 +91,72 @@ final class PermissionAssociationsNativeTest extends TestCase
         }
     }
 }
+
+pest()->extend(PermissionAssociationsNativeFixture::class);
+
+dataset('associations', PermissionAssociationsNativeFixture::associations(...));
+
+test('native association writes preserve other items and subjects', function (string $page, string $flag, int $type, bool $add): void {
+    $result = $this->render(array('page' => $page, 'association' => $flag, 'type' => $type, 'add' => $add));
+    $expected = $add ? array(array('subject' => 7, 'item' => 41), array('subject' => 7, 'item' => 42), array('subject' => 7, 'item' => 43), array('subject' => 77, 'item' => 41))
+        : array(array('subject' => 7, 'item' => 42), array('subject' => 77, 'item' => 41));
+    expect($result['rows'])->toBe($expected);
+    $writes = array_values(array_filter($result['queries'], static fn(array $query): bool => str_starts_with($query[0], 'REPLACE INTO') || str_starts_with($query[0], 'DELETE FROM')));
+    expect($writes)->toHaveCount(2);
+    expect($result['delete_counts'])->toBe($add ? array() : array(1, 0));
+    self::assertCacheExpiration($result, $page === 'user_admin.php' ? array(7)
+        : ($type === 0 ? ($add ? array(41, 43) : array(41)) : array(41, 42)));
+    if ($page === 'user_group_admin.php' && $type === 0 && !$add) {
+        expect((int) $result['epochs'][41])->toBeGreaterThan(0);
+        foreach (array(7, 42, 43, 77) as $unaffected) {
+            expect((int) $result['epochs'][$unaffected])->toBe(0);
+        }
+    }
+})->with('associations');
+
+test('explicit selection does not read ambient post fields', function (): void {
+    foreach (array('user_admin.php', 'user_group_admin.php') as $page) {
+        foreach (array('associate_graph' => 1, $page === 'user_admin.php' ? 'associate_groups' : 'associate_member' => 0) as $flag => $type) {
+            foreach (array(false, true) as $add) {
+                foreach (array(array(), array('chk_42', 'chk_invalid', 'chk_41_extra', 41)) as $fields) {
+                    $result = $this->render(array('page' => $page, 'association' => $flag, 'type' => $type, 'add' => $add, 'submitted_fields' => $fields));
+                    // The fixture's ambient POST selects 41 and 43. Only the
+                    // explicit field list may select 42 for this operation.
+                    $expected = array(array('subject' => 7, 'item' => 41), array('subject' => 77, 'item' => 41));
+                    if ($add || $fields === array()) {
+                        array_splice($expected, 1, 0, array(array('subject' => 7, 'item' => 42)));
+                    }
+                    expect($result['rows'])->toBe($expected);
+                    $writes = array_values(array_filter($result['queries'], static fn(array $query): bool => str_starts_with($query[0], 'REPLACE INTO') || str_starts_with($query[0], 'DELETE FROM')));
+                    expect($writes)->toHaveCount($fields === array() ? 0 : 1);
+                    self::assertCacheExpiration($result, $fields === array() ? array()
+                        : ($page === 'user_admin.php' ? array(7) : ($type === 0 ? array(42) : array(41, 42))));
+                    if ($fields !== array()) {
+                        expect($writes[0][1])->toBe(array(7, 42, ...($type === 0 ? array() : array($type))));
+                    }
+                }
+            }
+        }
+    }
+});
+
+test('other actions do not write associations', function (): void {
+    foreach (array('user_admin.php', 'user_group_admin.php') as $page) {
+        $result = $this->render(array('page' => $page, 'no_association' => true, 'unrelated_association' => '1'));
+        expect($result['tab'])->toBeNull();
+        expect($result['queries'])->toBe(array());
+        self::assertCacheExpiration($result, array());
+    }
+});
+
+test('rejected cache expiry preserves permissions epochs and all remembered logins', function (): void {
+    foreach (array('user_admin.php', 'user_group_admin.php') as $page) {
+        $scenario = array('page' => $page, 'association' => 'associate_host', 'type' => 3, 'add' => true);
+        $admitted = $this->render($scenario);
+        self::assertCacheExpiration($admitted, $page === 'user_admin.php' ? array(7) : array(41, 42));
+        $failed = $this->render($scenario + array('fail_cache_expiry' => true), true);
+        expect($failed['rows'])->toBe(array(array('subject' => 7, 'item' => 41), array('subject' => 7, 'item' => 42), array('subject' => 77, 'item' => 41)));
+        expect(array_map('intval', array_values($failed['epochs'])))->toBe(array(0, 0, 0, 0, 0));
+        self::assertCacheExpiration($failed, array());
+    }
+});

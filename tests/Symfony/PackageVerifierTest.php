@@ -13,7 +13,6 @@ use Kadupul\Platform\Infrastructure\Package\PackageRejected;
 use Kadupul\Platform\Infrastructure\Package\PackageVerifier;
 use Kadupul\Platform\Infrastructure\Package\TrustedPackageKeys;
 use Kadupul\Platform\Infrastructure\Package\VerifiedPackage;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -21,14 +20,14 @@ use PHPUnit\Framework\TestCase;
  * the built-in keys before any XML parser sees it (GHSA-8w9r-xmpr-5q3v keeps
  * keys below 2048 bits out).
  */
-final class PackageVerifierTest extends TestCase
+abstract class PackageVerifierFixture extends TestCase
 {
-    private const string BUNDLED = __DIR__ . '/../../install/templates/';
+    protected const string BUNDLED = __DIR__ . '/../../install/templates/';
 
     /** @var array<int, \OpenSSLAsymmetricKey> */
-    private static array $keys = [];
+    protected static array $keys = [];
 
-    private string $directory;
+    protected string $directory;
 
     protected function setUp(): void
     {
@@ -52,43 +51,6 @@ final class PackageVerifierTest extends TestCase
         }
     }
 
-    #[DataProvider('bundledPackages')]
-    public function testEveryBundledPackageVerifiesWithTheBuiltInKeys(string $path): void
-    {
-        $package = (new PackageVerifier())->verify($path);
-
-        self::assertContains($package->publicKey, [TrustedPackageKeys::CACTI, TrustedPackageKeys::KADUPUL]);
-        self::assertNotSame('', $package->details()['name']);
-    }
-
-    public function testASignedPackageParsesAndServesItsVerifiedFiles(): void
-    {
-        $key = self::key(2048);
-        $package = $this->verifier($key)->verifyBytes(self::sign(self::document($key, [
-            'scripts/ss_test.php' => '<?php echo 1;',
-            'resource/snmp_queries/q.xml' => '<query/>',
-        ]), $key));
-
-        self::assertSame('Fixture', $package->details()['name']);
-        self::assertSame('Prior to 1.2.23', $package->details()['version']);
-        self::assertSame('<?php echo 1;', $package->file('scripts/ss_test.php'));
-        self::assertSame('<?php echo 1;', $package->file('/scripts\\ss_test.php'));
-        self::assertSame('<query/>', $package->file('resource/snmp_queries/q.xml'));
-        $this->expectException(PackageRejected::class);
-        $package->file('scripts/missing.php');
-    }
-
-    public function testAFileWhoseOwnSignatureFailsIsNotServed(): void
-    {
-        $key = self::key(2048);
-        $document = self::document($key, ['scripts/ss_test.php' => '<?php echo 1;']);
-        $document = str_replace(base64_encode('<?php echo 1;'), base64_encode('<?php echo 2;'), $document);
-        $package = $this->verifier($key)->verifyBytes(self::sign($document, $key));
-
-        $this->expectExceptionObject(new PackageRejected('The package file signature does not verify.'));
-        $package->file('scripts/ss_test.php');
-    }
-
     /** @return iterable<string, array{\Closure(string, \OpenSSLAsymmetricKey): string, string}> */
     public static function damagedPackages(): iterable
     {
@@ -104,149 +66,19 @@ final class PackageVerifierTest extends TestCase
         yield 'empty package' => [static fn(): string => '', $line];
     }
 
-    /** @param \Closure(string, \OpenSSLAsymmetricKey): string $damage */
-    #[DataProvider('damagedPackages')]
-    public function testADamagedPackageIsRefusedBeforeParsing(\Closure $damage, string $reason): void
-    {
-        $key = self::key(2048);
-        $signed = self::sign(self::document($key), $key);
-
-        $this->expectExceptionObject(new PackageRejected($reason));
-        $this->verifier($key)->verifyBytes($damage($signed, $key));
-    }
-
-    public function testAPackageSignedByAnUntrustedKeyIsRefused(): void
-    {
-        $other = self::key(3072);
-
-        $this->expectExceptionObject(new PackageRejected('File has been Tampered with, or is not signed by a built-in trusted key.'));
-        $this->verifier(self::key(2048))->verifyBytes(self::sign(self::document($other), $other));
-    }
-
-    public function testATrustedEntryThatIsNotAKeyIsPassedOver(): void
-    {
-        $key = self::key(2048);
-        $signed = self::sign(self::document($key), $key);
-
-        $package = (new PackageVerifier(['not a key', "-----BEGIN PUBLIC KEY-----\nAAAA\n-----END PUBLIC KEY-----", self::pem($key)]))->verifyBytes($signed);
-        self::assertSame(self::pem($key), $package->publicKey);
-        self::assertFalse(openssl_error_string(), 'The unreadable entries leave nothing in the OpenSSL error queue');
-
-        $this->expectExceptionObject(new PackageRejected('File has been Tampered with, or is not signed by a built-in trusted key.'));
-        (new PackageVerifier(['not a key']))->verifyBytes($signed);
-    }
-
-    public function testAKeyBelow2048BitsNeverVerifiesEvenWhenTrusted(): void
-    {
-        $weak = self::key(1024);
-
-        $this->expectExceptionObject(new PackageRejected('The package signing key is 1024 bits (minimum 2048 required).'));
-        $this->verifier($weak)->verifyBytes(self::sign(self::document($weak), $weak));
-    }
-
-    public function testTheBuiltIn512BitCactiKeyIsNotAccepted(): void
-    {
-        $details = openssl_pkey_get_details(openssl_pkey_get_public(TrustedPackageKeys::CACTI_LEGACY));
-        self::assertIsArray($details);
-        self::assertLessThan(PackageVerifier::MINIMUM_KEY_BITS, $details['bits']);
-        self::assertContains(TrustedPackageKeys::CACTI_LEGACY, TrustedPackageKeys::all());
-    }
-
-    public function testThePackageMustDeclareTheKeyThatSignedIt(): void
-    {
-        $key = self::key(2048);
-        $other = self::key(3072);
-        $package = (new PackageVerifier([self::pem($key), self::pem($other)]))->verifyBytes(self::sign(self::document($other), $key));
-
-        $this->expectExceptionObject(new PackageRejected('The package does not declare the key that signed it.'));
-        $package->toArray();
-    }
-
-    public function testASignedDocumentTypeIsRefusedWithoutFetchingIt(): void
-    {
-        $listener = stream_socket_server('tcp://127.0.0.1:0', $errno, $error);
-        self::assertNotFalse($listener, $error);
-        $address = (string) stream_socket_get_name($listener, false);
-        $key = self::key(2048);
-        $document = '<!DOCTYPE xml SYSTEM "http://' . $address . "/external.dtd\">\n" . self::document($key);
-        try {
-            $package = $this->verifier($key)->verifyBytes(self::sign($document, $key));
-            try {
-                $package->toArray();
-                self::fail('A document type was parsed.');
-            } catch (PackageRejected $rejected) {
-                self::assertSame('The package declares a document type.', $rejected->getMessage());
-            }
-            $read = [$listener];
-            $write = $except = null;
-            self::assertSame(0, stream_select($read, $write, $except, 0));
-        } finally {
-            fclose($listener);
-        }
-    }
-
-    public function testMalformedSignedXmlIsRefused(): void
-    {
-        $key = self::key(2048);
-        $package = $this->verifier($key)->verifyBytes(self::sign("<xml>\n   <info>\n   <signature></signature>\n", $key));
-
-        $this->expectExceptionObject(new PackageRejected('Unable to parse the package XML.'));
-        $package->toArray();
-    }
-
-    public function testReadingStopsAtTheExpandedSizeLimit(): void
-    {
-        $path = $this->directory . '/large.xml.gz';
-        file_put_contents($path, gzencode(str_repeat('<!-- padding -->', 4096)));
-
-        try {
-            (new PackageVerifier([], 1024))->verify($path);
-            self::fail('An oversized package was read.');
-        } catch (PackageRejected $rejected) {
-            self::assertSame('Kadupul Package ' . $path . ' expands beyond 1024 bytes and was not read.', $rejected->getMessage());
-        }
-        foreach ([$this->directory . '/missing.xml.gz' => 'Unable to open', $this->write('empty.xml.gz', '') => 'Unable to read'] as $file => $message) {
-            try {
-                PackageVerifier::read($file, 1024);
-                self::fail('An unreadable package was read.');
-            } catch (PackageRejected $rejected) {
-                self::assertStringStartsWith($message . ' Kadupul Package', $rejected->getMessage());
-            }
-        }
-        self::assertSame('<xml/>', PackageVerifier::read($this->write('small.xml.gz', (string) gzencode('<xml/>')), 1024));
-    }
-
-    public function testACompressedStreamThatStopsDecodingIsRefused(): void
-    {
-        $lines = implode("\n", array_map(static fn(int $line): string => hash('sha256', (string) $line), range(1, 4000)));
-        $compressed = (string) gzencode($lines);
-        self::assertGreaterThan(8192, strlen($compressed));
-        // The gzip header is intact, so the stream opens; the damage is met while reading.
-        $damaged = $this->write('damaged.xml.gz', substr_replace($compressed, str_repeat("\xff", 512), 4096, 512));
-
-        $this->expectExceptionObject(new PackageRejected('Unable to read Kadupul Package ' . $damaged));
-        PackageVerifier::read($damaged, PackageVerifier::DEFAULT_MAX_EXPANDED_BYTES);
-    }
-
-    public function testAVerifiedPackageNormalizesFileNames(): void
-    {
-        self::assertSame('plugins/thold/scripts/a.php', VerifiedPackage::normalize('\\plugins\\thold\\scripts\\a.php'));
-        self::assertSame('scripts/a.php', VerifiedPackage::normalize('//scripts/a.php'));
-    }
-
-    private function verifier(\OpenSSLAsymmetricKey $key): PackageVerifier
+    protected function verifier(\OpenSSLAsymmetricKey $key): PackageVerifier
     {
         return new PackageVerifier([self::pem($key)]);
     }
 
-    private function write(string $name, string $bytes): string
+    protected function write(string $name, string $bytes): string
     {
         file_put_contents($this->directory . '/' . $name, $bytes);
 
         return $this->directory . '/' . $name;
     }
 
-    private static function key(int $bits): \OpenSSLAsymmetricKey
+    protected static function key(int $bits): \OpenSSLAsymmetricKey
     {
         if (!isset(self::$keys[$bits])) {
             $key = openssl_pkey_new(['private_key_bits' => $bits, 'private_key_type' => OPENSSL_KEYTYPE_RSA]);
@@ -257,13 +89,13 @@ final class PackageVerifierTest extends TestCase
         return self::$keys[$bits];
     }
 
-    private static function pem(\OpenSSLAsymmetricKey $key): string
+    protected static function pem(\OpenSSLAsymmetricKey $key): string
     {
         return trim(openssl_pkey_get_details($key)['key']);
     }
 
     /** @param array<string, string> $files */
-    private static function document(\OpenSSLAsymmetricKey $key, array $files = []): string
+    protected static function document(\OpenSSLAsymmetricKey $key, array $files = []): string
     {
         $entries = '';
         foreach ($files as $name => $data) {
@@ -276,10 +108,167 @@ final class PackageVerifierTest extends TestCase
     }
 
     /** Signs the document with its signature line blanked, as kadupul:package:sign does. */
-    private static function sign(string $document, \OpenSSLAsymmetricKey $key): string
+    protected static function sign(string $document, \OpenSSLAsymmetricKey $key): string
     {
         self::assertTrue(openssl_sign($document, $signature, $key, OPENSSL_ALGO_SHA256));
 
         return str_replace('<signature></signature>', '<signature>' . base64_encode($signature) . '</signature>', $document);
     }
 }
+
+pest()->extend(PackageVerifierFixture::class);
+
+dataset('bundled packages', PackageVerifierFixture::bundledPackages(...));
+
+dataset('damaged packages', PackageVerifierFixture::damagedPackages(...));
+
+test('every bundled package verifies with the built in keys', function (string $path): void {
+    $package = (new PackageVerifier())->verify($path);
+
+    self::assertContains($package->publicKey, [TrustedPackageKeys::CACTI, TrustedPackageKeys::KADUPUL]);
+    self::assertNotSame('', $package->details()['name']);
+})->with('bundled packages');
+
+test('a signed package parses and serves its verified files', function (): void {
+    $key = self::key(2048);
+    $package = $this->verifier($key)->verifyBytes(self::sign(self::document($key, [
+        'scripts/ss_test.php' => '<?php echo 1;',
+        'resource/snmp_queries/q.xml' => '<query/>',
+    ]), $key));
+
+    expect($package->details()['name'])->toBe('Fixture');
+    expect($package->details()['version'])->toBe('Prior to 1.2.23');
+    expect($package->file('scripts/ss_test.php'))->toBe('<?php echo 1;');
+    expect($package->file('/scripts\\ss_test.php'))->toBe('<?php echo 1;');
+    expect($package->file('resource/snmp_queries/q.xml'))->toBe('<query/>');
+    $this->expectException(PackageRejected::class);
+    $package->file('scripts/missing.php');
+});
+
+test('a file whose own signature fails is not served', function (): void {
+    $key = self::key(2048);
+    $document = self::document($key, ['scripts/ss_test.php' => '<?php echo 1;']);
+    $document = str_replace(base64_encode('<?php echo 1;'), base64_encode('<?php echo 2;'), $document);
+    $package = $this->verifier($key)->verifyBytes(self::sign($document, $key));
+
+    $this->expectExceptionObject(new PackageRejected('The package file signature does not verify.'));
+    $package->file('scripts/ss_test.php');
+});
+
+/** @param \Closure(string, \OpenSSLAsymmetricKey): string $damage */
+test('a damaged package is refused before parsing', function (\Closure $damage, string $reason): void {
+    $key = self::key(2048);
+    $signed = self::sign(self::document($key), $key);
+
+    $this->expectExceptionObject(new PackageRejected($reason));
+    $this->verifier($key)->verifyBytes($damage($signed, $key));
+})->with('damaged packages');
+
+test('a package signed by an untrusted key is refused', function (): void {
+    $other = self::key(3072);
+
+    $this->expectExceptionObject(new PackageRejected('File has been Tampered with, or is not signed by a built-in trusted key.'));
+    $this->verifier(self::key(2048))->verifyBytes(self::sign(self::document($other), $other));
+});
+
+test('a trusted entry that is not a key is passed over', function (): void {
+    $key = self::key(2048);
+    $signed = self::sign(self::document($key), $key);
+
+    $package = (new PackageVerifier(['not a key', "-----BEGIN PUBLIC KEY-----\nAAAA\n-----END PUBLIC KEY-----", self::pem($key)]))->verifyBytes($signed);
+    expect($package->publicKey)->toBe(self::pem($key));
+    expect(openssl_error_string())->toBeFalse('The unreadable entries leave nothing in the OpenSSL error queue');
+
+    $this->expectExceptionObject(new PackageRejected('File has been Tampered with, or is not signed by a built-in trusted key.'));
+    (new PackageVerifier(['not a key']))->verifyBytes($signed);
+});
+
+test('a key below 2048 bits never verifies even when trusted', function (): void {
+    $weak = self::key(1024);
+
+    $this->expectExceptionObject(new PackageRejected('The package signing key is 1024 bits (minimum 2048 required).'));
+    $this->verifier($weak)->verifyBytes(self::sign(self::document($weak), $weak));
+});
+
+test('the built in 512 bit cacti key is not accepted', function (): void {
+    $details = openssl_pkey_get_details(openssl_pkey_get_public(TrustedPackageKeys::CACTI_LEGACY));
+    expect($details)->toBeArray();
+    self::assertLessThan(PackageVerifier::MINIMUM_KEY_BITS, $details['bits']);
+    self::assertContains(TrustedPackageKeys::CACTI_LEGACY, TrustedPackageKeys::all());
+});
+
+test('the package must declare the key that signed it', function (): void {
+    $key = self::key(2048);
+    $other = self::key(3072);
+    $package = (new PackageVerifier([self::pem($key), self::pem($other)]))->verifyBytes(self::sign(self::document($other), $key));
+
+    $this->expectExceptionObject(new PackageRejected('The package does not declare the key that signed it.'));
+    $package->toArray();
+});
+
+test('a signed document type is refused without fetching it', function (): void {
+    $listener = stream_socket_server('tcp://127.0.0.1:0', $errno, $error);
+    self::assertNotFalse($listener, $error);
+    $address = (string) stream_socket_get_name($listener, false);
+    $key = self::key(2048);
+    $document = '<!DOCTYPE xml SYSTEM "http://' . $address . "/external.dtd\">\n" . self::document($key);
+    try {
+        $package = $this->verifier($key)->verifyBytes(self::sign($document, $key));
+        try {
+            $package->toArray();
+            self::fail('A document type was parsed.');
+        } catch (PackageRejected $rejected) {
+            expect($rejected->getMessage())->toBe('The package declares a document type.');
+        }
+        $read = [$listener];
+        $write = $except = null;
+        expect(stream_select($read, $write, $except, 0))->toBe(0);
+    } finally {
+        fclose($listener);
+    }
+});
+
+test('malformed signed xml is refused', function (): void {
+    $key = self::key(2048);
+    $package = $this->verifier($key)->verifyBytes(self::sign("<xml>\n   <info>\n   <signature></signature>\n", $key));
+
+    $this->expectExceptionObject(new PackageRejected('Unable to parse the package XML.'));
+    $package->toArray();
+});
+
+test('reading stops at the expanded size limit', function (): void {
+    $path = $this->directory . '/large.xml.gz';
+    file_put_contents($path, gzencode(str_repeat('<!-- padding -->', 4096)));
+
+    try {
+        (new PackageVerifier([], 1024))->verify($path);
+        self::fail('An oversized package was read.');
+    } catch (PackageRejected $rejected) {
+        expect($rejected->getMessage())->toBe('Kadupul Package ' . $path . ' expands beyond 1024 bytes and was not read.');
+    }
+    foreach ([$this->directory . '/missing.xml.gz' => 'Unable to open', $this->write('empty.xml.gz', '') => 'Unable to read'] as $file => $message) {
+        try {
+            PackageVerifier::read($file, 1024);
+            self::fail('An unreadable package was read.');
+        } catch (PackageRejected $rejected) {
+            self::assertStringStartsWith($message . ' Kadupul Package', $rejected->getMessage());
+        }
+    }
+    expect(PackageVerifier::read($this->write('small.xml.gz', (string) gzencode('<xml/>')), 1024))->toBe('<xml/>');
+});
+
+test('a compressed stream that stops decoding is refused', function (): void {
+    $lines = implode("\n", array_map(static fn(int $line): string => hash('sha256', (string) $line), range(1, 4000)));
+    $compressed = (string) gzencode($lines);
+    expect(strlen($compressed))->toBeGreaterThan(8192);
+    // The gzip header is intact, so the stream opens; the damage is met while reading.
+    $damaged = $this->write('damaged.xml.gz', substr_replace($compressed, str_repeat("\xff", 512), 4096, 512));
+
+    $this->expectExceptionObject(new PackageRejected('Unable to read Kadupul Package ' . $damaged));
+    PackageVerifier::read($damaged, PackageVerifier::DEFAULT_MAX_EXPANDED_BYTES);
+});
+
+test('a verified package normalizes file names', function (): void {
+    expect(VerifiedPackage::normalize('\\plugins\\thold\\scripts\\a.php'))->toBe('plugins/thold/scripts/a.php');
+    expect(VerifiedPackage::normalize('//scripts/a.php'))->toBe('scripts/a.php');
+});

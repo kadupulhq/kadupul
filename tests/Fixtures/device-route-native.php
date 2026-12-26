@@ -50,13 +50,29 @@ if ($scenario['kind'] === 'presentation') {
 }
 
 if ($scenario['kind'] === 'destinations') {
-    $config = '<?xml version="1.0"?><phpunit cacheResult="false" failOnWarning="true" failOnRisky="true"><php><env name="APP_ENV" value="test"/><env name="APP_SECRET" value="owned-device-route-fixture"/></php><testsuites><testsuite name="active device destinations">';
+    $config = '<?xml version="1.0"?><phpunit recordTestRunHistory="false" failOnWarning="true" failOnRisky="true"><php><env name="APP_ENV" value="test"/><env name="APP_SECRET" value="owned-device-route-fixture"/></php><testsuites><testsuite name="active device destinations">';
     foreach (DeviceRouteCoverageRegistration::SUITES as $suite) {
         $config .= '<file>' . $root . '/tests/Symfony/' . $suite . '.php</file>';
     }
     $config .= '</testsuite></testsuites></phpunit>';
     file_put_contents($directory . '/phpunit.xml', $config);
-    $exit = (new PHPUnit\TextUI\Application())->run(['phpunit', '--configuration', $directory . '/phpunit.xml', '--no-coverage', '--colors=never', '--log-junit', $directory . '/junit.xml']);
+    // Keep the same process so the native coverage recorder sees controller calls.
+    $arguments = ['pest', '--display-phpunit-deprecations', '--configuration', $directory . '/phpunit.xml', '--no-coverage', '--colors=never', '--log-junit', $directory . '/junit.xml'];
+    $level = ob_get_level();
+    $suite = Pest\TestSuite::getInstance($root . '/tests', '.');
+    $kernel = Pest\Kernel::boot(
+        $suite,
+        new Symfony\Component\Console\Input\ArgvInput($arguments),
+        new Symfony\Component\Console\Output\ConsoleOutput(),
+    );
+    try {
+        $exit = $kernel->handle($arguments, $arguments);
+    } finally {
+        $kernel->terminate();
+        while (ob_get_level() > $level) {
+            ob_end_flush();
+        }
+    }
     if ($exit !== 0) {
         throw new RuntimeException('Active destination regressions failed with status ' . $exit);
     }

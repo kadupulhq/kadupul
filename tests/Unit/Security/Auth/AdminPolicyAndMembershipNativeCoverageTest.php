@@ -7,25 +7,11 @@ use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__, 3) . '/Helpers/PestCodeCoverageCompatibility.php';
 
-final class AdminPolicyAndMembershipNativeCoverageTest extends TestCase
+abstract class AdminPolicyAndMembershipNativeCoverageFixture extends TestCase
 {
     use \PestCodeCoverageCompatibility;
 
-    private static bool $coverageEvidenceChecked = false;
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('policyCases')]
-    public function testPolicyUpdateChangesOnlyPostedPoliciesForTheTarget(bool $group, array $policies, bool $self = false): void
-    {
-        $state = $this->runController(array('group' => $group, 'operation' => 'policy', 'policies' => $policies, 'self' => $self));
-        foreach ($state['policies'] as $row) {
-            foreach (array('policy_graphs', 'policy_trees', 'policy_hosts', 'policy_graph_templates') as $policy) {
-                self::assertSame($row['id'] === 42 ? ($policies[$policy] ?? 1) : 1, $row[$policy]);
-            }
-        }
-        self::assertCount(12, $state['permissions']);
-        $this->assertInvalidation($state, $group, $policies !== array(), $self);
-        self::assertSame('', $state['output']);
-    }
+    protected static bool $coverageEvidenceChecked = false;
 
     public static function policyCases(): array
     {
@@ -38,24 +24,12 @@ final class AdminPolicyAndMembershipNativeCoverageTest extends TestCase
         );
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('failedWriteCases')]
-    public function testFailedAuthorizationWritesLeavePermissionEpochsUnchanged(bool $group): void
-    {
-        $state = $this->runController(array('group' => $group, 'operation' => 'policy', 'policies' => array('policy_graphs' => 2), 'write_error' => true));
-        $this->assertInvalidation($state, $group, false, false);
-        self::assertCount(12, $state['permissions']);
-        self::assertSame(array(false), $state['policy_writes'], 'A failed write is reported, so that the worker answers "failed".');
-        foreach ($state['policies'] as $row) {
-            self::assertSame(1, $row['policy_graphs']);
-        }
-    }
-
     public static function failedWriteCases(): array
     {
         return array('user policy failure' => array(false), 'group policy failure' => array(true));
     }
 
-    private function assertInvalidation(array $state, bool $group, bool $changed, bool $self): void
+    protected function assertInvalidation(array $state, bool $group, bool $changed, bool $self): void
     {
         foreach ($state['reset'] as $account) {
             if ($changed && ($account['id'] === 42 || ($group && $account['id'] === 44))) {
@@ -69,7 +43,7 @@ final class AdminPolicyAndMembershipNativeCoverageTest extends TestCase
         self::assertSame($self && $changed && !$group ? array('sess_user_id' => 42, 'sess_user_perms_key' => 0) : $state['initial_session'], $state['session']);
     }
 
-    private function runController(array $scenario): array
+    protected function runController(array $scenario): array
     {
         $root = dirname(__DIR__, 4);
         $directory = sys_get_temp_dir() . '/admin-permission-' . bin2hex(random_bytes(8));
@@ -121,3 +95,31 @@ final class AdminPolicyAndMembershipNativeCoverageTest extends TestCase
         }
     }
 }
+
+pest()->extend(AdminPolicyAndMembershipNativeCoverageFixture::class);
+
+dataset('policy cases', AdminPolicyAndMembershipNativeCoverageFixture::policyCases(...));
+
+dataset('failed write cases', AdminPolicyAndMembershipNativeCoverageFixture::failedWriteCases(...));
+
+test('policy update changes only posted policies for the target', function (bool $group, array $policies, bool $self = false): void {
+    $state = $this->runController(array('group' => $group, 'operation' => 'policy', 'policies' => $policies, 'self' => $self));
+    foreach ($state['policies'] as $row) {
+        foreach (array('policy_graphs', 'policy_trees', 'policy_hosts', 'policy_graph_templates') as $policy) {
+            expect($row[$policy])->toBe($row['id'] === 42 ? ($policies[$policy] ?? 1) : 1);
+        }
+    }
+    expect($state['permissions'])->toHaveCount(12);
+    $this->assertInvalidation($state, $group, $policies !== array(), $self);
+    expect($state['output'])->toBe('');
+})->with('policy cases');
+
+test('failed authorization writes leave permission epochs unchanged', function (bool $group): void {
+    $state = $this->runController(array('group' => $group, 'operation' => 'policy', 'policies' => array('policy_graphs' => 2), 'write_error' => true));
+    $this->assertInvalidation($state, $group, false, false);
+    expect($state['permissions'])->toHaveCount(12);
+    expect($state['policy_writes'])->toBe(array(false), 'A failed write is reported, so that the worker answers "failed".');
+    foreach ($state['policies'] as $row) {
+        expect($row['policy_graphs'])->toBe(1);
+    }
+})->with('failed write cases');

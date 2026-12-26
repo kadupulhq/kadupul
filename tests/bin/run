@@ -17,8 +17,10 @@ case "$suite" in
             'See tests/README.md for prerequisites and separate CI coverage jobs.'
         exit 0 ;;
     symfony)
-        require_file include/vendor/bin/phpunit
-        exec mise exec -- php include/vendor/bin/phpunit --configuration phpunit-symfony.xml --fail-on-empty-test-suite "$@" ;;
+        require_file include/vendor/autoload.php
+        require_file tests/vendor/bin/pest
+        require_file phpunit-symfony.xml
+        exec mise exec -- php tests/vendor/bin/pest --test-directory=. --configuration phpunit-symfony.xml --fail-on-empty-test-suite "$@" ;;
     legacy|database|unit-coverage)
         require_file tests/vendor/bin/pest
         case "$suite" in

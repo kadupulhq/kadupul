@@ -13,15 +13,15 @@ use PHPUnit\Framework\TestCase;
  * paths of the helpers. Recorded before that state moved behind
  * LegacyConnectionRegistry; any change here is a contract change.
  */
-final class DatabaseConnectionStateDatabaseTest extends TestCase
+abstract class DatabaseConnectionStateDatabaseFixture extends TestCase
 {
-    private static ?PDO $admin = null;
+    protected static ?PDO $admin = null;
 
     /** @var array{local: string, main: string} */
-    private static array $schemas;
+    protected static array $schemas;
 
     /** @var array<string, array<string, mixed>> */
-    private static array $runs = [];
+    protected static array $runs = [];
 
     public static function setUpBeforeClass(): void
     {
@@ -41,7 +41,7 @@ final class DatabaseConnectionStateDatabaseTest extends TestCase
     }
 
     /** cacti.sql as the installer reads it, DELIMITER blocks included. */
-    private static function seed(PDO $database): void
+    protected static function seed(PDO $database): void
     {
         $delimiter = ';';
         $buffer = '';
@@ -80,102 +80,8 @@ final class DatabaseConnectionStateDatabaseTest extends TestCase
         }
     }
 
-    public function testTheMainPollerBootstrapsOneDefaultSession(): void
-    {
-        $state = $this->runNative('bootstrap', ['poller_id' => 1]);
-        self::assertSame($this->localGlobals() + $this->collectorGlobals(null) + ['local_db_cnn_id' => ['null', null], 'remote_db_cnn_id' => ['null', null], 'conn_mode' => ['null', null]], $state['globals']);
-        self::assertSame('online', $state['connection']);
-        self::assertSame('string', $state['cacti_db_version']);
-        self::assertSame([], $state['database_error_codes']);
-        self::assertSame(['{host}:{port}:{local}' => 'default'], $state['sessions']);
-        self::assertSame([$this->details('{local}')], $state['details']);
-        self::assertSame('local', $state['default_database']);
-        // Only a collector switches; the main poller keeps its session.
-        self::assertSame(['false', 'local'], [$state['force_remote'], $state['default_after_force']]);
-    }
-
-    public function testAnOnlineCollectorHoldsBothSessionsAndDefaultsToLocalOnTheCommandLine(): void
-    {
-        $state = $this->runNative('bootstrap', ['poller_id' => 2, 'remote' => true]);
-        self::assertSame($this->localGlobals() + $this->collectorGlobals('{port}') + ['local_db_cnn_id' => 'PDO local', 'remote_db_cnn_id' => 'PDO remote', 'conn_mode' => ['null', null]], $state['globals']);
-        self::assertSame('online', $state['connection']);
-        self::assertSame([], $state['database_error_codes']);
-        self::assertSame(['{host}:{port}:{local}' => 'local', '{host}:{port}:{main}' => 'remote'], $state['sessions']);
-        self::assertSame([$this->details('{local}'), $this->details('{main}')], $state['details']);
-        self::assertSame('local', $state['default_database']);
-        self::assertSame(['true', 'main'], [$state['force_remote'], $state['default_after_force']]);
-    }
-
-    public function testACollectorThatCannotReachTheMainServerIsOffline(): void
-    {
-        $state = $this->runNative('bootstrap', ['poller_id' => 2, 'remote' => true, 'remote_port' => '1']);
-        self::assertSame($this->localGlobals() + $this->collectorGlobals('1') + ['local_db_cnn_id' => 'PDO local', 'remote_db_cnn_id' => ['bool', false], 'conn_mode' => ['null', null]], $state['globals']);
-        self::assertSame('offline', $state['connection']);
-        // global.php's default of two retries: three attempts.
-        self::assertSame([2002, 2002, 2002], $state['database_error_codes']);
-        self::assertSame(['{host}:{port}:{local}' => 'local'], $state['sessions']);
-        self::assertSame([$this->details('{local}')], $state['details']);
-        self::assertSame('local', $state['default_database']);
-        // The switch still runs and leaves the default key holding false.
-        self::assertSame(['true', 'false'], [$state['force_remote'], $state['default_after_force']]);
-    }
-
-    public function testAForcedOfflineCollectorNeverConnectsToTheMainServer(): void
-    {
-        $state = $this->runNative('bootstrap', ['poller_id' => 2, 'remote' => true, 'conn_mode' => 'offline']);
-        self::assertSame($this->localGlobals() + $this->collectorGlobals('{port}') + ['local_db_cnn_id' => 'PDO local', 'remote_db_cnn_id' => ['null', null], 'conn_mode' => ['string', 'offline']], $state['globals']);
-        self::assertSame('offline', $state['connection']);
-        self::assertSame([], $state['database_error_codes']);
-        self::assertSame(['{host}:{port}:{local}' => 'local'], $state['sessions']);
-        self::assertSame(['true', 'false'], [$state['force_remote'], $state['default_after_force']]);
-    }
-
-    public function testConnectRegistersTheSessionAndItsReconnectSettings(): void
-    {
-        $connect = $this->runNative('helpers', [])['connect'];
-        self::assertSame(['type' => 'PDO', 'cached' => true, 'total_queries_after_connect' => 0, 'errmode' => PDO::ERRMODE_SILENT, 'persistent' => false, 'default_database' => 'local', 'config_read' => false], array_diff_key($connect, array_flip(['sql_mode', 'charset', 'sessions', 'details'])));
-        self::assertContains('ALLOW_INVALID_DATES', $connect['sql_mode']);
-        self::assertSame([], array_intersect(['STRICT_TRANS_TABLES', 'STRICT_ALL_TABLES', 'TRADITIONAL', 'NO_ZERO_DATE', 'NO_ZERO_IN_DATE', 'ONLY_FULL_GROUP_BY', 'NO_AUTO_VALUE_ON_ZERO'], $connect['sql_mode']));
-        self::assertContains($connect['charset'], ['utf8', 'utf8mb3']);
-        self::assertSame(['{host}:{port}:{local}' => 'local'], $connect['sessions']);
-        self::assertSame([$this->details('{local}')], $connect['details']);
-    }
-
-    public function testASecondConnectionKeepsItsOwnKeyAndTheDefaultFollowsTheGlobals(): void
-    {
-        $remote = $this->runNative('helpers', [])['remote'];
-        self::assertSame(['type' => 'PDO', 'distinct' => true, 'persistent' => true, 'default_before_override' => 'local', 'explicit' => true], array_slice($remote, 0, 5, true));
-        self::assertSame(['{host}:{port}:{local}' => 'local', '{host}:{port}:{main}' => 'remote'], $remote['sessions']);
-        self::assertSame([$this->details('{local}'), $this->details('{main}')], $remote['details']);
-        self::assertSame(['main', 'true', 'main', 'true', 'local'], [$remote['default_after_override'], $remote['force'], $remote['default_after_force'], $remote['local'], $remote['default_after_local']]);
-    }
-
-    public function testARefusedConnectionRecordsEachAttemptWithoutTheCredentials(): void
-    {
-        self::assertSame(['result' => 'false', 'codes' => [2002, 2002], 'leaks' => false, 'sessions_unchanged' => true], $this->runNative('helpers', [])['refused']);
-        self::assertSame(['result' => true, 'sessions_unchanged' => true, 'config_read' => true], $this->runNative('helpers', [])['check_alive']);
-    }
-
-    public function testADroppedSessionIsReplacedFromConfigWhileTheFailingCallReturnsFalse(): void
-    {
-        $reconnect = $this->runNative('helpers', [])['reconnect'];
-        // Level 2 is POLLER_VERBOSITY_LOW.
-        $warning = ['WARNING: The DB has gone away during a query.  Retry to connect and query in 5 seconds.', 'DBCALL', 2];
-        self::assertSame(['dropped' => 'false', 'logged' => array_fill(0, 5, $warning), 'error' => 'DB Cell Failed!, Error 2006: MySQL server has gone away', 'config_read' => true, 'replaced' => true, 'next' => 42, 'new_session' => true, 'remote_kept' => true], array_diff_key($reconnect, array_flip(['sessions', 'details'])));
-        self::assertSame(['{host}:{port}:{local}' => 'replacement', '{host}:{port}:{main}' => 'remote'], $reconnect['sessions']);
-        // Each of the five retries reconnects, and every handle it replaces
-        // stays registered (and open) in $database_details: local, main and
-        // five replacements.
-        self::assertCount(7, $reconnect['details']);
-    }
-
-    public function testCloseReleasesTheDefaultKeyAndAPassedHandle(): void
-    {
-        self::assertSame(['default' => true, 'session' => 'null', 'after' => 'false', 'error' => 'DB Cell -- No connection found', 'again' => false, 'explicit' => true, 'explicit_after' => 'null', 'remote_still_open' => true], $this->runNative('helpers', [])['close']);
-    }
-
     /** @return array<string, mixed> the database_* globals global.php leaves from config.php */
-    private function localGlobals(): array
+    protected function localGlobals(): array
     {
         return [
             'database_type' => ['string', 'mysql'], 'database_default' => ['string', '{local}'], 'database_hostname' => ['string', '{host}'],
@@ -186,7 +92,7 @@ final class DatabaseConnectionStateDatabaseTest extends TestCase
     }
 
     /** @return array<string, mixed> the rdatabase_* globals, unset on the main poller */
-    private function collectorGlobals(?string $port): array
+    protected function collectorGlobals(?string $port): array
     {
         $names = ['type', 'default', 'hostname', 'username', 'password', 'port', 'retries', 'ssl', 'ssl_key', 'ssl_cert', 'ssl_ca'];
         if ($port === null) {
@@ -203,7 +109,7 @@ final class DatabaseConnectionStateDatabaseTest extends TestCase
     }
 
     /** @return array<string, mixed> one $database_details entry as db_connect_real() writes it */
-    private function details(string $schema): array
+    protected function details(string $schema): array
     {
         return [
             'database_conn' => 'own handle', 'database_hostname' => ['string', '{host}'], 'database_username' => ['string', '{user}'],
@@ -215,7 +121,7 @@ final class DatabaseConnectionStateDatabaseTest extends TestCase
     }
 
     /** @return array<string, mixed> */
-    private function runNative(string $mode, array $options): array
+    protected function runNative(string $mode, array $options): array
     {
         $options += self::$schemas;
         $key = $mode . json_encode($options);
@@ -237,3 +143,90 @@ final class DatabaseConnectionStateDatabaseTest extends TestCase
         return self::$runs[$key] = json_decode((string) $output, true, 512, JSON_THROW_ON_ERROR);
     }
 }
+
+pest()->extend(DatabaseConnectionStateDatabaseFixture::class);
+
+test('the main poller bootstraps one default session', function (): void {
+    $state = $this->runNative('bootstrap', ['poller_id' => 1]);
+    expect($state['globals'])->toBe($this->localGlobals() + $this->collectorGlobals(null) + ['local_db_cnn_id' => ['null', null], 'remote_db_cnn_id' => ['null', null], 'conn_mode' => ['null', null]]);
+    expect($state['connection'])->toBe('online');
+    expect($state['cacti_db_version'])->toBe('string');
+    expect($state['database_error_codes'])->toBe([]);
+    expect($state['sessions'])->toBe(['{host}:{port}:{local}' => 'default']);
+    expect($state['details'])->toBe([$this->details('{local}')]);
+    expect($state['default_database'])->toBe('local');
+    // Only a collector switches; the main poller keeps its session.
+    expect([$state['force_remote'], $state['default_after_force']])->toBe(['false', 'local']);
+});
+
+test('an online collector holds both sessions and defaults to local on the command line', function (): void {
+    $state = $this->runNative('bootstrap', ['poller_id' => 2, 'remote' => true]);
+    expect($state['globals'])->toBe($this->localGlobals() + $this->collectorGlobals('{port}') + ['local_db_cnn_id' => 'PDO local', 'remote_db_cnn_id' => 'PDO remote', 'conn_mode' => ['null', null]]);
+    expect($state['connection'])->toBe('online');
+    expect($state['database_error_codes'])->toBe([]);
+    expect($state['sessions'])->toBe(['{host}:{port}:{local}' => 'local', '{host}:{port}:{main}' => 'remote']);
+    expect($state['details'])->toBe([$this->details('{local}'), $this->details('{main}')]);
+    expect($state['default_database'])->toBe('local');
+    expect([$state['force_remote'], $state['default_after_force']])->toBe(['true', 'main']);
+});
+
+test('a collector that cannot reach the main server is offline', function (): void {
+    $state = $this->runNative('bootstrap', ['poller_id' => 2, 'remote' => true, 'remote_port' => '1']);
+    expect($state['globals'])->toBe($this->localGlobals() + $this->collectorGlobals('1') + ['local_db_cnn_id' => 'PDO local', 'remote_db_cnn_id' => ['bool', false], 'conn_mode' => ['null', null]]);
+    expect($state['connection'])->toBe('offline');
+    // global.php's default of two retries: three attempts.
+    expect($state['database_error_codes'])->toBe([2002, 2002, 2002]);
+    expect($state['sessions'])->toBe(['{host}:{port}:{local}' => 'local']);
+    expect($state['details'])->toBe([$this->details('{local}')]);
+    expect($state['default_database'])->toBe('local');
+    // The switch still runs and leaves the default key holding false.
+    expect([$state['force_remote'], $state['default_after_force']])->toBe(['true', 'false']);
+});
+
+test('a forced offline collector never connects to the main server', function (): void {
+    $state = $this->runNative('bootstrap', ['poller_id' => 2, 'remote' => true, 'conn_mode' => 'offline']);
+    expect($state['globals'])->toBe($this->localGlobals() + $this->collectorGlobals('{port}') + ['local_db_cnn_id' => 'PDO local', 'remote_db_cnn_id' => ['null', null], 'conn_mode' => ['string', 'offline']]);
+    expect($state['connection'])->toBe('offline');
+    expect($state['database_error_codes'])->toBe([]);
+    expect($state['sessions'])->toBe(['{host}:{port}:{local}' => 'local']);
+    expect([$state['force_remote'], $state['default_after_force']])->toBe(['true', 'false']);
+});
+
+test('connect registers the session and its reconnect settings', function (): void {
+    $connect = $this->runNative('helpers', [])['connect'];
+    expect(array_diff_key($connect, array_flip(['sql_mode', 'charset', 'sessions', 'details'])))->toBe(['type' => 'PDO', 'cached' => true, 'total_queries_after_connect' => 0, 'errmode' => PDO::ERRMODE_SILENT, 'persistent' => false, 'default_database' => 'local', 'config_read' => false]);
+    self::assertContains('ALLOW_INVALID_DATES', $connect['sql_mode']);
+    expect(array_intersect(['STRICT_TRANS_TABLES', 'STRICT_ALL_TABLES', 'TRADITIONAL', 'NO_ZERO_DATE', 'NO_ZERO_IN_DATE', 'ONLY_FULL_GROUP_BY', 'NO_AUTO_VALUE_ON_ZERO'], $connect['sql_mode']))->toBe([]);
+    self::assertContains($connect['charset'], ['utf8', 'utf8mb3']);
+    expect($connect['sessions'])->toBe(['{host}:{port}:{local}' => 'local']);
+    expect($connect['details'])->toBe([$this->details('{local}')]);
+});
+
+test('a second connection keeps its own key and the default follows the globals', function (): void {
+    $remote = $this->runNative('helpers', [])['remote'];
+    expect(array_slice($remote, 0, 5, true))->toBe(['type' => 'PDO', 'distinct' => true, 'persistent' => true, 'default_before_override' => 'local', 'explicit' => true]);
+    expect($remote['sessions'])->toBe(['{host}:{port}:{local}' => 'local', '{host}:{port}:{main}' => 'remote']);
+    expect($remote['details'])->toBe([$this->details('{local}'), $this->details('{main}')]);
+    expect([$remote['default_after_override'], $remote['force'], $remote['default_after_force'], $remote['local'], $remote['default_after_local']])->toBe(['main', 'true', 'main', 'true', 'local']);
+});
+
+test('a refused connection records each attempt without the credentials', function (): void {
+    expect($this->runNative('helpers', [])['refused'])->toBe(['result' => 'false', 'codes' => [2002, 2002], 'leaks' => false, 'sessions_unchanged' => true]);
+    expect($this->runNative('helpers', [])['check_alive'])->toBe(['result' => true, 'sessions_unchanged' => true, 'config_read' => true]);
+});
+
+test('a dropped session is replaced from config while the failing call returns false', function (): void {
+    $reconnect = $this->runNative('helpers', [])['reconnect'];
+    // Level 2 is POLLER_VERBOSITY_LOW.
+    $warning = ['WARNING: The DB has gone away during a query.  Retry to connect and query in 5 seconds.', 'DBCALL', 2];
+    expect(array_diff_key($reconnect, array_flip(['sessions', 'details'])))->toBe(['dropped' => 'false', 'logged' => array_fill(0, 5, $warning), 'error' => 'DB Cell Failed!, Error 2006: MySQL server has gone away', 'config_read' => true, 'replaced' => true, 'next' => 42, 'new_session' => true, 'remote_kept' => true]);
+    expect($reconnect['sessions'])->toBe(['{host}:{port}:{local}' => 'replacement', '{host}:{port}:{main}' => 'remote']);
+    // Each of the five retries reconnects, and every handle it replaces
+    // stays registered (and open) in $database_details: local, main and
+    // five replacements.
+    expect($reconnect['details'])->toHaveCount(7);
+});
+
+test('close releases the default key and a passed handle', function (): void {
+    expect($this->runNative('helpers', [])['close'])->toBe(['default' => true, 'session' => 'null', 'after' => 'false', 'error' => 'DB Cell -- No connection found', 'again' => false, 'explicit' => true, 'explicit_after' => 'null', 'remote_still_open' => true]);
+});

@@ -17,10 +17,10 @@ trait ShippedTables
 {
     use RealMariaDb;
 
-    private ?Connection $shippedTables = null;
+    protected ?Connection $shippedTables = null;
 
     /** @param list<string> $tables */
-    private function shippedTables(array $tables): Connection
+    protected function shippedTables(array $tables): Connection
     {
         $database = $this->realMariaDb(true);
         $schema = 'shipped_' . bin2hex(random_bytes(8));
@@ -38,7 +38,7 @@ trait ShippedTables
     }
 
     /** Another session on the same schema. */
-    private function otherSession(): Connection
+    protected function otherSession(): Connection
     {
         $session = $this->realMariaDb(true);
         $schema = $this->shippedTables?->fetchOne('SELECT DATABASE()');

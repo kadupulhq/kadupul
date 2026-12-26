@@ -7,54 +7,33 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests\IdentityAccess;
+namespace Kadupul\Tests\IdentityAccess\SessionSnapshotTokens;
 
 use Kadupul\IdentityAccess\Infrastructure\Legacy\SessionSnapshotTokens;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Csrf\Exception\TokenNotFoundException;
 
-final class SessionSnapshotTokensTest extends TestCase
-{
-    private const array TOKENS = ['page' => 'stored', 'blank' => '', 'list' => ['stored']];
+const TOKENS = ['page' => 'stored', 'blank' => '', 'list' => ['stored']];
 
-    public function testOnlyAStoredTokenIsFound(): void
-    {
-        $tokens = new SessionSnapshotTokens(self::TOKENS);
-        self::assertTrue($tokens->hasToken('page'));
-        self::assertSame('stored', $tokens->getToken('page'));
-        foreach (['blank', 'list', 'missing'] as $id) {
-            self::assertFalse($tokens->hasToken($id), $id);
-            try {
-                $tokens->getToken($id);
-                self::fail('A token was found: ' . $id);
-            } catch (TokenNotFoundException) {
-            }
-        }
+test('only a stored token is found', function (): void {
+    $tokens = new SessionSnapshotTokens(TOKENS);
+    expect($tokens->hasToken('page'))->toBeTrue()
+        ->and($tokens->getToken('page'))->toBe('stored');
+    foreach (['blank', 'list', 'missing'] as $id) {
+        expect($tokens->hasToken($id))->toBeFalse($id);
+        expect(fn() => $tokens->getToken($id))->toThrow(TokenNotFoundException::class, message: 'A token was found: ' . $id);
     }
+});
 
-    /** @return iterable<string, array{\Closure(SessionSnapshotTokens): mixed}> */
-    public static function changes(): iterable
-    {
-        yield 'set' => [static fn(SessionSnapshotTokens $tokens) => $tokens->setToken('page', 'other')];
-        yield 'remove' => [static fn(SessionSnapshotTokens $tokens) => $tokens->removeToken('page')];
-    }
+dataset('changes', function (): iterable {
+    yield 'set' => [static fn(SessionSnapshotTokens $tokens) => $tokens->setToken('page', 'other')];
+    yield 'remove' => [static fn(SessionSnapshotTokens $tokens) => $tokens->removeToken('page')];
+});
 
-    /**
-     * The session is closed: a change that seemed to work would be lost.
-     *
-     * @param \Closure(SessionSnapshotTokens): mixed $change
-     */
-    #[DataProvider('changes')]
-    public function testATokenIsNeverChanged(\Closure $change): void
-    {
-        $tokens = new SessionSnapshotTokens(self::TOKENS);
-        try {
-            $change($tokens);
-            self::fail('The snapshot was changed.');
-        } catch (\LogicException $error) {
-            self::assertSame('A session snapshot is read-only.', $error->getMessage());
-        }
-        self::assertSame('stored', $tokens->getToken('page'));
-    }
-}
+// The session is closed: a change that seemed to work would be lost.
+test('a token is never changed', function (\Closure $change): void {
+    $tokens = new SessionSnapshotTokens(TOKENS);
+    expect(fn() => $change($tokens))->toThrow(function (\LogicException $error): void {
+        expect($error->getMessage())->toBe('A session snapshot is read-only.');
+    }, message: 'The snapshot was changed.');
+    expect($tokens->getToken('page'))->toBe('stored');
+})->with('changes');

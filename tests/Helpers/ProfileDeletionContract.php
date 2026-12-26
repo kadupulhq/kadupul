@@ -16,69 +16,6 @@ abstract class ProfileDeletionContract extends TestCase
         return false;
     }
 
-    public function testProfileReferenceIndexUpgradeIsIdempotent(): void
-    {
-        $state = $this->runNative(array('upgrade' => true));
-        self::assertContains('data_source_profile_id', $state['indexes']);
-        self::assertCount(1, array_filter($state['calls'], static fn($sql) => $sql === 'ALTER TABLE data_template_data ADD INDEX data_source_profile_id (data_source_profile_id)'));
-        self::assertSame(2, $state['runs']);
-        self::assertCount(8, array_filter($state['calls'], static fn($sql) => str_starts_with($sql, 'CREATE TRIGGER')));
-        if ($this->useMysql()) {
-            self::assertSame('MUL', $state['audit']['liveKey']);
-            self::assertSame($state['audit']['liveKey'], $state['audit']['baselineKey']);
-            self::assertSame(1, $state['audit']['recognized']);
-            self::assertSame('data_source_profile_id', $state['audit']['index']['Column_name']);
-            self::assertSame('BTREE', $state['audit']['index']['Index_type']);
-            self::assertSame('', $state['audit']['index']['Null']);
-        }
-    }
-
-    public function testReferenceGuardInstallationFailureStopsUpgrade(): void
-    {
-        $state = $this->runNative(array('upgrade' => true, 'guard_failure' => true));
-        self::assertStringContainsString('could not be installed', $state['upgrade_error']);
-        self::assertStringContainsString('TRIGGER privileges', $state['upgrade_error']);
-    }
-
-    public function testIncompleteReferenceIndexStopsUpgrade(): void
-    {
-        foreach (array('wrong-column', 'unique', 'hidden', 'create-failure') as $failure) {
-            $state = $this->runNative(array('upgrade' => true, 'index_failure' => $failure));
-            self::assertStringContainsString('reference index is missing or incompatible', $state['upgrade_error']);
-            self::assertStringContainsString('rerun the upgrade', $state['upgrade_error']);
-        }
-    }
-
-    public function testReferenceGuardsMatchFreshSchemaAndFailClosed(): void
-    {
-        $state = $this->runNative(array('guard_unit' => true));
-        self::assertTrue($state['fresh']);
-        self::assertTrue($state['valid']);
-        self::assertSame(array_fill(0, 9, true), $state['refusals']);
-        self::assertSame(array(true, true, true), $state['engineRefusals']);
-        self::assertSame(array(true, true, true), $state['invalidIdentifiers']);
-    }
-
-    public function testAuditBaselinePreservesProfileReferenceIndex(): void
-    {
-        $baseline = new PDO('sqlite::memory:');
-        $baseline->exec('CREATE TABLE table_indexes (idx_table_name, idx_non_unique, idx_key_name, idx_seq_in_index, idx_column_name, idx_collation, idx_cardinality, idx_sub_part, idx_packed, idx_null, idx_index_type, idx_comment)');
-        $baseline->exec('CREATE TABLE table_columns (table_name, table_sequence, table_field, table_type, table_null, table_key, table_default, table_extra, table_collation)');
-        foreach (file(dirname(__DIR__, 2) . '/docs/audit_schema.sql') as $statement) {
-            if (str_starts_with($statement, 'INSERT INTO `table_indexes`') || str_starts_with($statement, 'INSERT INTO `table_columns`')) {
-                $baseline->exec($statement);
-            }
-        }
-        $state = $this->runNative(array('upgrade' => true));
-        self::assertContains('data_source_profile_id', $state['indexes']);
-        foreach (array_intersect($state['indexes'], array('data_source_profile_id')) as $index) {
-            $query = $baseline->prepare('SELECT idx_column_name, idx_non_unique, idx_seq_in_index, idx_index_type FROM table_indexes WHERE idx_table_name = ? AND idx_key_name = ?');
-            $query->execute(array('data_template_data', $index));
-            self::assertSame(array('idx_column_name' => 'data_source_profile_id', 'idx_non_unique' => 1, 'idx_seq_in_index' => 1, 'idx_index_type' => 'BTREE'), $query->fetch(PDO::FETCH_ASSOC));
-        }
-        self::assertSame('MUL', $baseline->query("SELECT table_key FROM table_columns WHERE table_name = 'data_template_data' AND table_field = 'data_source_profile_id'")->fetchColumn());
-    }
-
     /** @return list<string> */
     public static function collectorCoverageSources(): array
     {
@@ -142,4 +79,65 @@ abstract class ProfileDeletionContract extends TestCase
             rmdir($directory);
         }
     }
+}
+
+function registerProfileDeletionContract(): void
+{
+    test('profile reference index upgrade is idempotent', function (): void {
+        $state = $this->runNative(array('upgrade' => true));
+        self::assertContains('data_source_profile_id', $state['indexes']);
+        expect(array_filter($state['calls'], static fn($sql) => $sql === 'ALTER TABLE data_template_data ADD INDEX data_source_profile_id (data_source_profile_id)'))->toHaveCount(1);
+        expect($state['runs'])->toBe(2);
+        expect(array_filter($state['calls'], static fn($sql) => str_starts_with($sql, 'CREATE TRIGGER')))->toHaveCount(8);
+        if ($this->useMysql()) {
+            expect($state['audit']['liveKey'])->toBe('MUL');
+            expect($state['audit']['baselineKey'])->toBe($state['audit']['liveKey']);
+            expect($state['audit']['recognized'])->toBe(1);
+            expect($state['audit']['index']['Column_name'])->toBe('data_source_profile_id');
+            expect($state['audit']['index']['Index_type'])->toBe('BTREE');
+            expect($state['audit']['index']['Null'])->toBe('');
+        }
+    });
+
+    test('reference guard installation failure stops upgrade', function (): void {
+        $state = $this->runNative(array('upgrade' => true, 'guard_failure' => true));
+        expect($state['upgrade_error'])->toContain('could not be installed');
+        expect($state['upgrade_error'])->toContain('TRIGGER privileges');
+    });
+
+    test('incomplete reference index stops upgrade', function (): void {
+        foreach (array('wrong-column', 'unique', 'hidden', 'create-failure') as $failure) {
+            $state = $this->runNative(array('upgrade' => true, 'index_failure' => $failure));
+            expect($state['upgrade_error'])->toContain('reference index is missing or incompatible');
+            expect($state['upgrade_error'])->toContain('rerun the upgrade');
+        }
+    });
+
+    test('reference guards match fresh schema and fail closed', function (): void {
+        $state = $this->runNative(array('guard_unit' => true));
+        expect($state['fresh'])->toBeTrue();
+        expect($state['valid'])->toBeTrue();
+        expect($state['refusals'])->toBe(array_fill(0, 9, true));
+        expect($state['engineRefusals'])->toBe(array(true, true, true));
+        expect($state['invalidIdentifiers'])->toBe(array(true, true, true));
+    });
+
+    test('audit baseline preserves profile reference index', function (): void {
+        $baseline = new PDO('sqlite::memory:');
+        $baseline->exec('CREATE TABLE table_indexes (idx_table_name, idx_non_unique, idx_key_name, idx_seq_in_index, idx_column_name, idx_collation, idx_cardinality, idx_sub_part, idx_packed, idx_null, idx_index_type, idx_comment)');
+        $baseline->exec('CREATE TABLE table_columns (table_name, table_sequence, table_field, table_type, table_null, table_key, table_default, table_extra, table_collation)');
+        foreach (file(dirname(__DIR__, 2) . '/docs/audit_schema.sql') as $statement) {
+            if (str_starts_with($statement, 'INSERT INTO `table_indexes`') || str_starts_with($statement, 'INSERT INTO `table_columns`')) {
+                $baseline->exec($statement);
+            }
+        }
+        $state = $this->runNative(array('upgrade' => true));
+        self::assertContains('data_source_profile_id', $state['indexes']);
+        foreach (array_intersect($state['indexes'], array('data_source_profile_id')) as $index) {
+            $query = $baseline->prepare('SELECT idx_column_name, idx_non_unique, idx_seq_in_index, idx_index_type FROM table_indexes WHERE idx_table_name = ? AND idx_key_name = ?');
+            $query->execute(array('data_template_data', $index));
+            expect($query->fetch(PDO::FETCH_ASSOC))->toBe(array('idx_column_name' => 'data_source_profile_id', 'idx_non_unique' => 1, 'idx_seq_in_index' => 1, 'idx_index_type' => 'BTREE'));
+        }
+        expect($baseline->query("SELECT table_key FROM table_columns WHERE table_name = 'data_template_data' AND table_field = 'data_source_profile_id'")->fetchColumn())->toBe('MUL');
+    });
 }

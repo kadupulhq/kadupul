@@ -8,8 +8,8 @@ separate tests that fail consistently from tests whose result changes between
 runs of the same code. The flaky-tests workflow runs the suite several times,
 in file order and in seeded random order, and passes every report here.
 
-A test is flaky when it fails or errors in one run and passes or is skipped in
-another. A test that fails in every run is reported separately: that is a broken test,
+A test is flaky when its outcome changes across equivalent runs, including
+a switch between skipped and passed. A test that fails in every run is reported separately: that is a broken test,
 not a flaky one. A report that is missing, unreadable or empty, or runs that
 disagree on which tests exist, is a tool error rather than a clean result.
 
@@ -78,9 +78,8 @@ def compare(reports: list[Path]) -> tuple[list[tuple[str, list[str]]], list[str]
     for run in runs:
         for name, result in run.items():
             by_test[name].append(result)
-    # A failure in some runs only is flaky, whether the other runs passed or skipped: an
-    # environment-dependent skip hides a failure as well as an order-dependent pass does.
-    flaky = sorted((name, results) for name, results in by_test.items() if FAILED in results and len(set(results)) > 1)
+    # Missing prerequisites in one worker must remain visible even when no assertion fails.
+    flaky = sorted((name, results) for name, results in by_test.items() if len(set(results)) > 1)
     failing = sorted(name for name, results in by_test.items() if all(result == FAILED for result in results))
     return flaky, failing, len(names)
 

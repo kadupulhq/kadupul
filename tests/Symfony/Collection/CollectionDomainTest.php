@@ -7,96 +7,85 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests\Collection;
+namespace Kadupul\Tests\Collection\CollectionDomain;
 
 use Kadupul\Collection\Domain\CollectorDeletionPolicy;
 use Kadupul\Collection\Domain\CollectorId;
 use Kadupul\Collection\Domain\CollectorStatus;
 use Kadupul\Collection\Domain\PollingInterval;
 use Kadupul\Collection\Domain\SnmpVersion;
-use PHPUnit\Framework\TestCase;
 
-final class CollectionDomainTest extends TestCase
-{
-    public function testCollectorIdEnforcesBoundsAndPrimaryIdentity(): void
-    {
-        $primary = CollectorId::primary();
-        $this->assertSame(1, $primary->toInt());
-        $this->assertTrue($primary->isPrimary());
-        $this->assertTrue($primary->equals(CollectorId::fromInt(1)));
+test('collector id enforces bounds and primary identity', function (): void {
+    $primary = CollectorId::primary();
+    expect($primary->toInt())->toBe(1)
+        ->and($primary->isPrimary())->toBeTrue()
+        ->and($primary->equals(CollectorId::fromInt(1)))->toBeTrue();
 
-        $remote = CollectorId::fromInt(4);
-        $this->assertFalse($remote->isPrimary());
-        $this->assertSame(4, $remote->toInt());
+    $remote = CollectorId::fromInt(4);
+    expect($remote->isPrimary())->toBeFalse()
+        ->and($remote->toInt())->toBe(4);
 
-        $this->expectException(\InvalidArgumentException::class);
-        CollectorId::fromInt(0);
-    }
+    $this->expectException(\InvalidArgumentException::class);
+    CollectorId::fromInt(0);
+});
 
-    public function testCollectorIdRejectsOverflow(): void
-    {
-        $this->expectException(\InvalidArgumentException::class);
-        CollectorId::fromInt(65536);
-    }
+test('collector id rejects overflow', function (): void {
+    $this->expectException(\InvalidArgumentException::class);
+    CollectorId::fromInt(65536);
+});
 
-    public function testCollectorStatusHealthAndLabels(): void
-    {
-        $this->assertTrue(CollectorStatus::Running->isHealthy());
-        $this->assertTrue(CollectorStatus::Idle->isHealthy());
-        $this->assertTrue(CollectorStatus::Heartbeat->isHealthy());
-        $this->assertFalse(CollectorStatus::Down->isHealthy());
-        $this->assertFalse(CollectorStatus::Disabled->isHealthy());
-        $this->assertFalse(CollectorStatus::New->isHealthy());
-        $this->assertFalse(CollectorStatus::Recovering->isHealthy());
-        $this->assertSame('idle', CollectorStatus::Idle->label());
-        $this->assertSame('recovering', CollectorStatus::Recovering->label());
-    }
+test('collector status health and labels', function (): void {
+    expect(CollectorStatus::Running->isHealthy())->toBeTrue()
+        ->and(CollectorStatus::Idle->isHealthy())->toBeTrue()
+        ->and(CollectorStatus::Heartbeat->isHealthy())->toBeTrue()
+        ->and(CollectorStatus::Down->isHealthy())->toBeFalse()
+        ->and(CollectorStatus::Disabled->isHealthy())->toBeFalse()
+        ->and(CollectorStatus::New->isHealthy())->toBeFalse()
+        ->and(CollectorStatus::Recovering->isHealthy())->toBeFalse()
+        ->and(CollectorStatus::Idle->label())->toBe('idle');
+    expect(CollectorStatus::Recovering->label())->toBe('recovering');
+});
 
-    public function testSnmpVersionCapabilities(): void
-    {
-        $this->assertFalse(SnmpVersion::None->isEnabled());
-        $this->assertTrue(SnmpVersion::V1->usesCommunityString());
-        $this->assertTrue(SnmpVersion::V2c->usesCommunityString());
-        $this->assertFalse(SnmpVersion::V3->usesCommunityString());
-        $this->assertTrue(SnmpVersion::V3->usesUsm());
-        $this->assertFalse(SnmpVersion::V2c->usesUsm());
-    }
+test('snmp version capabilities', function (): void {
+    expect(SnmpVersion::None->isEnabled())->toBeFalse()
+        ->and(SnmpVersion::V1->usesCommunityString())->toBeTrue()
+        ->and(SnmpVersion::V2c->usesCommunityString())->toBeTrue()
+        ->and(SnmpVersion::V3->usesCommunityString())->toBeFalse()
+        ->and(SnmpVersion::V3->usesUsm())->toBeTrue()
+        ->and(SnmpVersion::V2c->usesUsm())->toBeFalse();
+});
 
-    public function testPollingIntervalBoundsAndStandardValues(): void
-    {
-        $default = PollingInterval::default();
-        $this->assertSame(300, $default->seconds());
-        $this->assertTrue($default->isStandard());
-        $this->assertTrue($default->equals(PollingInterval::fromSeconds(300)));
+test('polling interval bounds and standard values', function (): void {
+    $default = PollingInterval::default();
+    expect($default->seconds())->toBe(300)
+        ->and($default->isStandard())->toBeTrue()
+        ->and($default->equals(PollingInterval::fromSeconds(300)))->toBeTrue();
 
-        $custom = PollingInterval::fromSeconds(45);
-        $this->assertFalse($custom->isStandard());
+    $custom = PollingInterval::fromSeconds(45);
+    expect($custom->isStandard())->toBeFalse();
 
-        $this->expectException(\InvalidArgumentException::class);
-        PollingInterval::fromSeconds(0);
-    }
+    $this->expectException(\InvalidArgumentException::class);
+    PollingInterval::fromSeconds(0);
+});
 
-    public function testCollectorDeletionPolicyProtectsPrimaryCollector(): void
-    {
-        $policy = new CollectorDeletionPolicy();
-        $primary = CollectorId::primary();
-        $remote = CollectorId::fromInt(2);
+test('collector deletion policy protects primary collector', function (): void {
+    $policy = new CollectorDeletionPolicy();
+    $primary = CollectorId::primary();
+    $remote = CollectorId::fromInt(2);
 
-        $this->assertFalse($policy->canDelete($primary));
-        $this->assertFalse($policy->canDisable($primary));
-        $this->assertTrue($policy->canDelete($remote));
-        $this->assertTrue($policy->canDisable($remote));
+    expect($policy->canDelete($primary))->toBeFalse()
+        ->and($policy->canDisable($primary))->toBeFalse()
+        ->and($policy->canDelete($remote))->toBeTrue()
+        ->and($policy->canDisable($remote))->toBeTrue();
 
-        $policy->assertDeletable($remote);
-        $policy->assertDisableable($remote);
+    $policy->assertDeletable($remote);
+    $policy->assertDisableable($remote);
 
-        $this->expectException(\DomainException::class);
-        $policy->assertDeletable($primary);
-    }
+    $this->expectException(\DomainException::class);
+    $policy->assertDeletable($primary);
+});
 
-    public function testCollectorDeletionPolicyRefusesDisablingPrimaryCollector(): void
-    {
-        $this->expectException(\DomainException::class);
-        (new CollectorDeletionPolicy())->assertDisableable(CollectorId::primary());
-    }
-}
+test('collector deletion policy refuses disabling primary collector', function (): void {
+    $this->expectException(\DomainException::class);
+    (new CollectorDeletionPolicy())->assertDisableable(CollectorId::primary());
+});

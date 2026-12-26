@@ -11,7 +11,6 @@ namespace Kadupul\Tests;
 
 require_once __DIR__ . '/SqliteWorkerCandidate.php';
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -20,11 +19,11 @@ use PHPUnit\Framework\TestCase;
  * Graphs may be opened or changed, which template input columns are written, and
  * what an aggregate Graph that could not be created leaves behind.
  */
-final class GraphEditorWorkerAccessTest extends TestCase
+abstract class GraphEditorWorkerAccessFixture extends TestCase
 {
     use SqliteWorkerCandidate;
 
-    private const string STAND_INS = <<<'PHP'
+    protected const string STAND_INS = <<<'PHP'
 
         $graph_item_types = [4 => 'LINE1'];
         $consolidation_functions = [1 => 'AVERAGE'];
@@ -53,7 +52,7 @@ final class GraphEditorWorkerAccessTest extends TestCase
         PHP;
 
     // User 9 may use the console and Graphs, tree 1 but not tree 2, and neither Graph 13 nor the device of Graph 14.
-    private const string SCHEMA = <<<'SQL'
+    protected const string SCHEMA = <<<'SQL'
         CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT);
         INSERT INTO settings VALUES ('auth_method', '1'), ('grds_creation_method', '1');
         CREATE TABLE user_auth (id INTEGER, username TEXT, enabled TEXT, locked TEXT, must_change_password TEXT, password_change TEXT, policy_trees INTEGER, reset_perms INTEGER);
@@ -89,7 +88,7 @@ final class GraphEditorWorkerAccessTest extends TestCase
         CREATE TABLE listeners (listener TEXT, code TEXT, graphs TEXT);
         SQL;
 
-    private const array COLUMNS = [
+    protected const array COLUMNS = [
         'title', 'vertical_label', 'image_format_id', 'height', 'width', 'slope_mode', 'auto_scale', 'auto_scale_opts', 'auto_scale_log', 'scale_log_units',
         'auto_scale_rigid', 'auto_padding', 'base_value', 'unit_value', 'unit_exponent_value', 'upper_limit', 'lower_limit', 'alt_y_grid', 'right_axis',
         'right_axis_label', 'right_axis_format', 'right_axis_formatter', 'left_axis_formatter', 'no_gridfit', 'unit_length', 'tab_width', 'dynamic_labels',
@@ -119,21 +118,6 @@ final class GraphEditorWorkerAccessTest extends TestCase
             SELECT id + 200, 0, id, 4, 'Before', '120', '500', '1000' FROM graph_local;");
     }
 
-    public function testGraphsArePlacedUnderABranchOfATreeTheUserMayUse(): void
-    {
-        [$status, $answer] = $this->place(1, 10);
-
-        self::assertSame([0, 'ok', ['applied' => 2]], [$status, $answer['status'], $answer['result']]);
-        self::assertSame(
-            [['graph_tree_id' => '1', 'parent' => '10', 'local_graph_id' => '11'], ['graph_tree_id' => '1', 'parent' => '10', 'local_graph_id' => '12']],
-            $this->rows('SELECT graph_tree_id, parent, local_graph_id FROM graph_tree_items WHERE local_graph_id > 0 ORDER BY id'),
-        );
-        self::assertSame(
-            [['listener' => 'snmp', 'code' => 'tr_1', 'graphs' => '11,12'], ['listener' => 'graphs_action_bottom', 'code' => 'tr_1', 'graphs' => '11,12']],
-            $this->rows('SELECT * FROM listeners'),
-        );
-    }
-
     /** @return iterable<string, array{int, int, string, array<string, mixed>}> tree, branch, status, result */
     public static function refusedPlacements(): iterable
     {
@@ -143,28 +127,6 @@ final class GraphEditorWorkerAccessTest extends TestCase
         yield 'no tree' => [0, 0, 'denied', []];
         yield 'a branch of another tree' => [1, 20, 'rejected', $foreign];
         yield 'a branch that does not exist' => [1, 99, 'rejected', $foreign];
-    }
-
-    /** @param array<string, mixed> $result */
-    #[DataProvider('refusedPlacements')]
-    public function testARefusedPlacementPlacesNothing(int $tree, int $branch, string $refusal, array $result): void
-    {
-        $before = $this->state();
-        [$status, $answer] = $this->place($tree, $branch);
-
-        self::assertSame([1, $refusal, $result], [$status, $answer['status'], $answer['result']]);
-        self::assertSame($before, $this->state());
-    }
-
-    public function testOnlyTreesTheUserMayUseAreOffered(): void
-    {
-        [, $answer] = $this->worker('select', ['operation' => 'place-on-tree', 'ids' => [11], 'tree_id' => 0]);
-        self::assertSame('ok', $answer['status']);
-        self::assertSame([1 => 'Allowed'], $answer['result']['trees']);
-        self::assertSame(['[Root]', 'Allowed branch'], array_values($answer['result']['branches']));
-
-        [, $answer] = $this->worker('select', ['operation' => 'place-on-tree', 'ids' => [11], 'tree_id' => 2]);
-        self::assertSame(['denied', []], [$answer['status'], $answer['result']]);
     }
 
     /** @return iterable<string, array{string, int, array<string, mixed>, string}> action, Graph, payload, status */
@@ -186,65 +148,12 @@ final class GraphEditorWorkerAccessTest extends TestCase
         }
     }
 
-    /** @param array<string, mixed> $payload */
-    #[DataProvider('unreachableGraphs')]
-    public function testAGraphOutsideTheUsersScopeIsNeitherShownNorChanged(string $action, int $graph, array $payload, string $refusal): void
-    {
-        // A correct revision, so the scope is what refuses the request.
-        if (isset($payload['revisions'])) {
-            $payload['revisions'] = [11 => $this->revision(11)] + array_fill_keys(array_keys($payload['revisions']), $this->revision(14));
-        } elseif ($graph > 0) {
-            $payload['revision'] = $graph === 99 ? '' : $this->revision($graph);
-        }
-        $before = $this->state();
-        [$status, $answer] = $this->worker($action, $payload, $graph);
-
-        self::assertSame([1, $refusal], [$status, $answer['status']]);
-        self::assertSame($refusal === 'denied' ? [] : ['message'], array_keys($answer['result']));
-        self::assertSame($before, $this->state());
-    }
-
     /** @return iterable<string, array{int, string, int}> Graph, chosen template, device */
     public static function savesOfATemplate(): iterable
     {
         yield 'the same template' => [11, '4', 7];
         yield 'a change to the template' => [11, '5', 7];
         yield 'a new Graph' => [0, '4', 7];
-    }
-
-    #[DataProvider('savesOfATemplate')]
-    public function testATemplateWithAnUnknownInputColumnStoresNothing(int $graph, string $template, int $device): void
-    {
-        foreach (['text_format, unapproved()', 'local_graph_id', 'TEXT_FORMAT', ''] as $column) {
-            $this->db->exec('DELETE FROM graph_template_input WHERE id = 8');
-            $this->db->prepare('INSERT INTO graph_template_input VALUES (8, ?, ?)')->execute([$template, $column]);
-            $before = $this->state();
-            [$status, $answer] = $this->save($graph, $template, $device, []);
-
-            self::assertSame([1, 'rejected', 'Graph Template contains an unsupported input definition.'], [$status, $answer['status'], $answer['result']['message'] ?? null], $column);
-            self::assertSame($before, $this->state());
-        }
-    }
-
-    public function testAnInputValueIsStoredAsTypedOnTheItemsOfTheGraph(): void
-    {
-        [$status, $answer] = $this->save(11, '4', 7, [3 => "safe' quoted", 6 => '5']);
-
-        self::assertSame([0, 'ok', true], [$status, $answer['status'], $answer['result']['changed'] ?? null], json_encode($answer, JSON_THROW_ON_ERROR));
-        self::assertSame(
-            [['id' => '111', 'text_format' => "safe' quoted", 'color_id' => '5'], ['id' => '112', 'text_format' => 'Before', 'color_id' => '1']],
-            $this->rows('SELECT id, text_format, color_id FROM graph_templates_item WHERE id < 113 ORDER BY id'),
-        );
-    }
-
-    public function testAnInputValueItsColumnRefusesStoresNothing(): void
-    {
-        $before = $this->state();
-        [$status, $answer] = $this->save(11, '4', 7, [3 => 'After', 6 => '5 OR 1=1']);
-
-        self::assertSame([1, 'rejected'], [$status, $answer['status']]);
-        self::assertSame(['message' => 'A Graph Item Input contains an invalid value.', 'field' => 'inp_6', 'parameters' => []], $answer['result']);
-        self::assertSame($before, $this->state());
     }
 
     /** @return iterable<string, array{int}> */
@@ -255,42 +164,14 @@ final class GraphEditorWorkerAccessTest extends TestCase
         yield 'negative' => [-1];
     }
 
-    #[DataProvider('refusedDevices')]
-    public function testAGraphIsNotSavedForADeviceTheUserMayNotUse(int $device): void
-    {
-        foreach ([0, 11] as $graph) {
-            $before = $this->state();
-            [$status, $answer] = $this->save($graph, '4', $device, []);
-
-            self::assertSame([1, 'denied', []], [$status, $answer['status'], $answer['result']]);
-            self::assertSame($before, $this->state());
-        }
-    }
-
-    public function testAnAggregateGraphThatCouldNotBeCreatedLeavesNothingBehind(): void
-    {
-        $before = $this->state();
-        [$status, $answer] = $this->aggregate();
-
-        self::assertSame([1, 'failed', ['error' => 'RuntimeException']], [$status, $answer['status'], $answer['result']]);
-        self::assertSame($before, $this->state());
-
-        // The control: the same request, with creation confirmed.
-        $this->db->exec("INSERT INTO settings VALUES ('fixture_aggregate', 'created')");
-        [$status, $answer] = $this->aggregate();
-
-        self::assertSame([0, 'ok', ['applied' => 2, 'aggregate_graph_id' => 15]], [$status, $answer['status'], $answer['result']]);
-        self::assertSame([['id' => '15']], $this->rows('SELECT id FROM graph_local WHERE id > 14'));
-    }
-
     /** @return array{int, array<string, mixed>} */
-    private function aggregate(): array
+    protected function aggregate(): array
     {
         return $this->worker('apply', ['operation' => 'create-aggregate', 'revisions' => [11 => $this->revision(11), 12 => $this->revision(12)], 'options' => ['title_format' => 'Aggregate']]);
     }
 
     /** @return array{int, array<string, mixed>} */
-    private function place(int $tree, int $branch): array
+    protected function place(int $tree, int $branch): array
     {
         return $this->worker('apply', ['operation' => 'place-on-tree', 'revisions' => [11 => $this->revision(11), 12 => $this->revision(12)], 'options' => ['tree_id' => $tree, 'tree_item_id' => $branch]]);
     }
@@ -299,7 +180,7 @@ final class GraphEditorWorkerAccessTest extends TestCase
      * @param array<int, string> $inputs
      * @return array{int, array<string, mixed>}
      */
-    private function save(int $graph, string $template, int $device, array $inputs): array
+    protected function save(int $graph, string $template, int $device, array $inputs): array
     {
         $settings = ['template_spec' => $template, 'host_id' => $device, 'graph_fields' => ['title' => 'After'], 'input_values' => $inputs];
 
@@ -307,7 +188,7 @@ final class GraphEditorWorkerAccessTest extends TestCase
     }
 
     /** What the editor was given for the Graph, computed as the worker does. */
-    private function revision(int $graph): string
+    protected function revision(int $graph): string
     {
         return \Kadupul\Graphing\Domain\GraphEdit::revision([
             'local' => array_map(strval(...), $this->rows("SELECT id, graph_template_id, host_id, snmp_query_id, snmp_query_graph_id, snmp_index FROM graph_local WHERE id = $graph")[0]),
@@ -320,13 +201,13 @@ final class GraphEditorWorkerAccessTest extends TestCase
      * @param array<string, mixed> $payload
      * @return array{int, array<string, mixed>}
      */
-    private function worker(string $action, array $payload, int $id = 0): array
+    protected function worker(string $action, array $payload, int $id = 0): array
     {
         return $this->runWorker('bin/legacy-graph-editor.php', 'KADUPUL_GRAPH_EDITOR_RESULT', 9, $action, $payload, $id);
     }
 
     /** @return array<string, list<array<string, ?string>>> */
-    private function state(): array
+    protected function state(): array
     {
         $state = [];
         foreach (['graph_local', 'graph_templates_graph', 'graph_templates_item', 'graph_tree_items', 'listeners'] as $table) {
@@ -336,3 +217,109 @@ final class GraphEditorWorkerAccessTest extends TestCase
         return $state;
     }
 }
+
+pest()->extend(GraphEditorWorkerAccessFixture::class);
+
+dataset('refused placements', GraphEditorWorkerAccessFixture::refusedPlacements(...));
+
+dataset('unreachable graphs', GraphEditorWorkerAccessFixture::unreachableGraphs(...));
+
+dataset('saves of a template', GraphEditorWorkerAccessFixture::savesOfATemplate(...));
+
+dataset('refused devices', GraphEditorWorkerAccessFixture::refusedDevices(...));
+
+test('graphs are placed under a branch of a tree the user may use', function (): void {
+    [$status, $answer] = $this->place(1, 10);
+
+    expect([$status, $answer['status'], $answer['result']])->toBe([0, 'ok', ['applied' => 2]]);
+    expect($this->rows('SELECT graph_tree_id, parent, local_graph_id FROM graph_tree_items WHERE local_graph_id > 0 ORDER BY id'))->toBe([['graph_tree_id' => '1', 'parent' => '10', 'local_graph_id' => '11'], ['graph_tree_id' => '1', 'parent' => '10', 'local_graph_id' => '12']]);
+    expect($this->rows('SELECT * FROM listeners'))->toBe([['listener' => 'snmp', 'code' => 'tr_1', 'graphs' => '11,12'], ['listener' => 'graphs_action_bottom', 'code' => 'tr_1', 'graphs' => '11,12']]);
+});
+
+/** @param array<string, mixed> $result */
+test('a refused placement places nothing', function (int $tree, int $branch, string $refusal, array $result): void {
+    $before = $this->state();
+    [$status, $answer] = $this->place($tree, $branch);
+
+    expect([$status, $answer['status'], $answer['result']])->toBe([1, $refusal, $result]);
+    expect($this->state())->toBe($before);
+})->with('refused placements');
+
+test('only trees the user may use are offered', function (): void {
+    [, $answer] = $this->worker('select', ['operation' => 'place-on-tree', 'ids' => [11], 'tree_id' => 0]);
+    expect($answer['status'])->toBe('ok');
+    expect($answer['result']['trees'])->toBe([1 => 'Allowed']);
+    expect(array_values($answer['result']['branches']))->toBe(['[Root]', 'Allowed branch']);
+
+    [, $answer] = $this->worker('select', ['operation' => 'place-on-tree', 'ids' => [11], 'tree_id' => 2]);
+    expect([$answer['status'], $answer['result']])->toBe(['denied', []]);
+});
+
+/** @param array<string, mixed> $payload */
+test('a graph outside the users scope is neither shown nor changed', function (string $action, int $graph, array $payload, string $refusal): void {
+    // A correct revision, so the scope is what refuses the request.
+    if (isset($payload['revisions'])) {
+        $payload['revisions'] = [11 => $this->revision(11)] + array_fill_keys(array_keys($payload['revisions']), $this->revision(14));
+    } elseif ($graph > 0) {
+        $payload['revision'] = $graph === 99 ? '' : $this->revision($graph);
+    }
+    $before = $this->state();
+    [$status, $answer] = $this->worker($action, $payload, $graph);
+
+    expect([$status, $answer['status']])->toBe([1, $refusal]);
+    expect(array_keys($answer['result']))->toBe($refusal === 'denied' ? [] : ['message']);
+    expect($this->state())->toBe($before);
+})->with('unreachable graphs');
+
+test('a template with an unknown input column stores nothing', function (int $graph, string $template, int $device): void {
+    foreach (['text_format, unapproved()', 'local_graph_id', 'TEXT_FORMAT', ''] as $column) {
+        $this->db->exec('DELETE FROM graph_template_input WHERE id = 8');
+        $this->db->prepare('INSERT INTO graph_template_input VALUES (8, ?, ?)')->execute([$template, $column]);
+        $before = $this->state();
+        [$status, $answer] = $this->save($graph, $template, $device, []);
+
+        expect([$status, $answer['status'], $answer['result']['message'] ?? null])->toBe([1, 'rejected', 'Graph Template contains an unsupported input definition.'], $column);
+        expect($this->state())->toBe($before);
+    }
+})->with('saves of a template');
+
+test('an input value is stored as typed on the items of the graph', function (): void {
+    [$status, $answer] = $this->save(11, '4', 7, [3 => "safe' quoted", 6 => '5']);
+
+    expect([$status, $answer['status'], $answer['result']['changed'] ?? null])->toBe([0, 'ok', true], json_encode($answer, JSON_THROW_ON_ERROR));
+    expect($this->rows('SELECT id, text_format, color_id FROM graph_templates_item WHERE id < 113 ORDER BY id'))->toBe([['id' => '111', 'text_format' => "safe' quoted", 'color_id' => '5'], ['id' => '112', 'text_format' => 'Before', 'color_id' => '1']]);
+});
+
+test('an input value its column refuses stores nothing', function (): void {
+    $before = $this->state();
+    [$status, $answer] = $this->save(11, '4', 7, [3 => 'After', 6 => '5 OR 1=1']);
+
+    expect([$status, $answer['status']])->toBe([1, 'rejected']);
+    expect($answer['result'])->toBe(['message' => 'A Graph Item Input contains an invalid value.', 'field' => 'inp_6', 'parameters' => []]);
+    expect($this->state())->toBe($before);
+});
+
+test('a graph is not saved for a device the user may not use', function (int $device): void {
+    foreach ([0, 11] as $graph) {
+        $before = $this->state();
+        [$status, $answer] = $this->save($graph, '4', $device, []);
+
+        expect([$status, $answer['status'], $answer['result']])->toBe([1, 'denied', []]);
+        expect($this->state())->toBe($before);
+    }
+})->with('refused devices');
+
+test('an aggregate graph that could not be created leaves nothing behind', function (): void {
+    $before = $this->state();
+    [$status, $answer] = $this->aggregate();
+
+    expect([$status, $answer['status'], $answer['result']])->toBe([1, 'failed', ['error' => 'RuntimeException']]);
+    expect($this->state())->toBe($before);
+
+    // The control: the same request, with creation confirmed.
+    $this->db->exec("INSERT INTO settings VALUES ('fixture_aggregate', 'created')");
+    [$status, $answer] = $this->aggregate();
+
+    expect([$status, $answer['status'], $answer['result']])->toBe([0, 'ok', ['applied' => 2, 'aggregate_graph_id' => 15]]);
+    expect($this->rows('SELECT id FROM graph_local WHERE id > 14'))->toBe([['id' => '15']]);
+});

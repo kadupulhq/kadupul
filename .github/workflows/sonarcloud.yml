@@ -216,11 +216,11 @@ jobs:
         run: |
           set -euo pipefail
           test -x "$RRDTOOL_TEST_BINARY"
-          php -d error_reporting=24575 vendor/bin/pest --test-directory=. --configuration phpunit-coverage.xml \
+          php -d memory_limit=2G vendor/bin/pest --test-directory=. --configuration phpunit-coverage.xml \
             --colors=never --list-tests > "$RUNNER_TEMP/pest-tests.txt"
           filter=$(php tools/pest_shard_filter.php "$SHARD" "$SHARDS" < "$RUNNER_TEMP/pest-tests.txt")
-          php -d error_reporting=24575 -d pcov.directory="$GITHUB_WORKSPACE" \
-            -d pcov.exclude='~/(include/vendor|tests)/~' \
+          php -d memory_limit=2G -d pcov.directory="$GITHUB_WORKSPACE" \
+            -d pcov.exclude='~/(include/vendor|tests/vendor)/~' \
             vendor/bin/pest --test-directory=. --fail-on-empty-test-suite --configuration phpunit-coverage.xml \
             --filter "$filter" --coverage-php coverage.php
           test -s coverage.php
@@ -339,6 +339,7 @@ jobs:
           fi
           php tests/Support/Behavior/merge_unit_coverage_shards.php tests/coverage.php "${shards[@]}"
           test -s tests/coverage.php
+          php tests/Support/Parity/children.php tests/coverage.php
 
       - name: Set up integration runner
         uses: ./.github/actions/setup-mise # zizmor: ignore[self-repository]
@@ -504,7 +505,7 @@ jobs:
         run: |
           php -d pcov.directory="$GITHUB_WORKSPACE" \
             -d pcov.exclude='~/(include/vendor|tests|var)/~' \
-            include/vendor/bin/phpunit --configuration phpunit-symfony.xml --coverage-php var/symfony-coverage.php
+            tests/vendor/bin/pest --test-directory=. --fail-on-empty-test-suite --configuration phpunit-symfony.xml --coverage-php var/symfony-coverage.php
           test -s var/symfony-coverage.php
 
       - name: Set up integration runner

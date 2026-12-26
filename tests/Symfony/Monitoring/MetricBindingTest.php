@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace Kadupul\Tests\Monitoring;
+namespace Kadupul\Tests\Monitoring\MetricBinding;
 
 use Kadupul\Monitoring\Domain\BindingConflict;
 use Kadupul\Monitoring\Domain\BindingKey;
@@ -24,165 +24,130 @@ use Kadupul\Monitoring\Domain\RrdDataSourceType;
 use Kadupul\Monitoring\Domain\StorageField;
 use Kadupul\Telemetry\Contract\MetricId;
 use Kadupul\Telemetry\Contract\ResourceId;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
+use Kadupul\Tests\Monitoring\BindingFixture;
 
-final class MetricBindingTest extends TestCase
-{
-    public function testDataSourceNamesFollowRrdtoolRules(): void
-    {
-        foreach (['a', 'traffic_in', 'Traffic-In_64', str_repeat('x', 19)] as $valid) {
-            self::assertSame($valid, (new RrdDataSourceName($valid))->value);
-        }
-        foreach (['', str_repeat('x', 20), 'traffic in', 'traffic.in', "traffic_in\n", 'trafic/in', 'é'] as $invalid) {
-            try {
-                new RrdDataSourceName($invalid);
-                self::fail('Accepted data-source name ' . json_encode($invalid));
-            } catch (InvalidBinding $e) {
-                self::assertStringContainsString('1 to 19', $e->getMessage());
-            }
-        }
+test('data source names follow rrdtool rules', function (): void {
+    foreach (['a', 'traffic_in', 'Traffic-In_64', str_repeat('x', 19)] as $valid) {
+        expect((new RrdDataSourceName($valid))->value)->toBe($valid);
+    }
+    foreach (['', str_repeat('x', 20), 'traffic in', 'traffic.in', "traffic_in\n", 'trafic/in', 'é'] as $invalid) {
+        expect(fn() => new RrdDataSourceName($invalid))->toThrow(function (InvalidBinding $e): void {
+            expect($e->getMessage())->toContain('1 to 19');
+        }, message: 'Accepted data-source name ' . json_encode($invalid));
+    }
+});
+
+test('a storage field is the local data id and the data source name together', function (): void {
+    $in = BindingFixture::field(7, 'traffic_in');
+    $out = BindingFixture::field(7, 'traffic_out');
+
+    expect($in->equals($out))->toBeFalse('two data sources in one RRD file are different fields')
+        ->and($in->equals(BindingFixture::field(7, 'traffic_in')))->toBeTrue()
+        ->and($in->equals(BindingFixture::field(8, 'traffic_in')))->toBeFalse()
+        ->and($out->localDataId)->toBe($in->localDataId);
+
+    $this->expectException(InvalidBinding::class);
+    new StorageField(0, new RrdDataSourceName('traffic_in'));
+});
+
+test('the identity key is device metric resource and protocol', function (): void {
+    $key = BindingFixture::key();
+
+    expect($key->equals(BindingFixture::key()))->toBeTrue()
+        ->and($key->equals(BindingFixture::key(deviceId: 43)))->toBeFalse()
+        ->and($key->equals(BindingFixture::key(metric: 'interface.out_octets')))->toBeFalse()
+        ->and($key->equals(BindingFixture::key(identity: 'eth1')))->toBeFalse()
+        ->and($key->equals(BindingFixture::key(protocol: 'gnmi')))->toBeFalse()
+        ->and(BindingFixture::key()->bindingId())->toBe($key->bindingId())
+        ->and($key->bindingId())->toMatch('/^bnd-[0-9a-f]{32}$/D')
+        ->and(BindingFixture::key(identity: 'eth1')->bindingId())->not->toBe($key->bindingId());
+    // A resource identity may contain the separator; the id must not collide.
+    expect((new BindingKey(42, new MetricId('interface.in_octets'), new ResourceId('interface', 'a'), 'snmp'))->bindingId())->not->toBe((new BindingKey(42, new MetricId('interface.in_octets'), new ResourceId('interface', 'a/b'), 'snmp'))->bindingId());
+});
+
+test('a key refuses an unknown protocol or device', function (): void {
+    foreach ([[0, 'snmp'], [42, 'telnet'], [42, '']] as [$device, $protocol]) {
+        expect(fn() => new BindingKey($device, new MetricId('interface.in_octets'), new ResourceId('interface', 'eth0'), $protocol))->toThrow(InvalidBinding::class, message: 'Accepted ' . $device . ' ' . $protocol);
+    }
+});
+
+test('definition equality ignores lifecycle but not storage or type', function (): void {
+    $binding = BindingFixture::binding();
+
+    expect($binding->definitionEquals($binding->withStatus(BindingStatus::Approved)))->toBeTrue()
+        ->and($binding->definitionEquals(BindingFixture::binding(provenance: new BindingProvenance(BindingOrigin::Operator, 'admin', new \DateTimeImmutable('2026-10-24T00:00:00Z')))))->toBeTrue()
+        ->and($binding->definitionEquals(BindingFixture::binding(field: BindingFixture::field(7, 'traffic_out'))))->toBeFalse()
+        ->and($binding->definitionEquals(BindingFixture::binding(type: RrdDataSourceType::Derive)))->toBeFalse()
+        ->and($binding->definitionEquals(BindingFixture::binding(packVersion: '1.1.0')))->toBeFalse();
+});
+
+test('status moves only along the lifecycle', function (): void {
+    $approved = BindingFixture::binding()->withStatus(BindingStatus::Approved);
+    expect($approved->status)->toBe(BindingStatus::Approved)
+        ->and($approved->withStatus(BindingStatus::Verified)->status)->toBe(BindingStatus::Verified);
+
+    $this->expectException(BindingTransitionRejected::class);
+    $this->expectExceptionMessage('proposed to verified');
+    BindingFixture::binding()->withStatus(BindingStatus::Verified);
+});
+
+test('a binding needs a valid pack version and provenance detail', function (): void {
+    foreach ([static fn() => BindingFixture::binding(packVersion: 'one'), static fn() => new BindingProvenance(BindingOrigin::LegacyDiscovered, ' ', new \DateTimeImmutable())] as $make) {
+        expect(fn() => $make())->toThrow(\InvalidArgumentException::class, message: 'Accepted an invalid binding');
+    }
+    $provenance = new BindingProvenance(BindingOrigin::ModelDriven, 'planner', new \DateTimeImmutable('2026-10-23T16:05:00+02:00'));
+    expect($provenance->recordedAt->format(DATE_ATOM))->toBe('2026-10-23T14:05:00+00:00');
+});
+
+test('only a confirmed match can bind', function (): void {
+    $field = BindingFixture::field(7, 'traffic_in');
+    $confirmed = new BindingMatch(MatchConfidence::Confirmed, ['ifName eth0 matches'], $field, RrdDataSourceType::Counter);
+
+    expect($confirmed->canBind())->toBeTrue();
+    foreach ([MatchConfidence::Ambiguous, MatchConfidence::Heuristic, MatchConfidence::None] as $confidence) {
+        expect((new BindingMatch($confidence, ['why'], null, null))->canBind())->toBeFalse($confidence->value);
     }
 
-    public function testAStorageFieldIsTheLocalDataIdAndTheDataSourceNameTogether(): void
-    {
-        $in = BindingFixture::field(7, 'traffic_in');
-        $out = BindingFixture::field(7, 'traffic_out');
+    $this->expectException(InvalidBinding::class);
+    new BindingMatch(MatchConfidence::Confirmed, ['no field'], null, null);
+});
 
-        self::assertFalse($in->equals($out), 'two data sources in one RRD file are different fields');
-        self::assertTrue($in->equals(BindingFixture::field(7, 'traffic_in')));
-        self::assertFalse($in->equals(BindingFixture::field(8, 'traffic_in')));
-        self::assertSame($in->localDataId, $out->localDataId);
+test('a match always explains itself', function (): void {
+    $this->expectException(InvalidBinding::class);
+    new BindingMatch(MatchConfidence::None, [], null, null);
+});
 
-        $this->expectException(InvalidBinding::class);
-        new StorageField(0, new RrdDataSourceName('traffic_in'));
+dataset('replacements', function (): iterable {
+    $proposed = BindingFixture::binding();
+    $approved = $proposed->withStatus(BindingStatus::Approved);
+    $rejected = $proposed->withStatus(BindingStatus::Rejected);
+    $other = BindingFixture::binding(field: BindingFixture::field(8, 'traffic_in'));
+
+    yield 'the same binding again' => [$approved, $approved, null];
+    yield 'one step along the lifecycle' => [$proposed, $approved, null];
+    yield 'a stale copy undoing a rejection' => [$rejected, $approved, BindingTransitionRejected::class];
+    yield 'a stale copy undoing an approval' => [$approved, $proposed, BindingTransitionRejected::class];
+    yield 'a new definition over a live binding' => [$approved, $other, BindingConflict::class];
+    yield 'a new definition over a proposed binding' => [$proposed, $other, BindingConflict::class];
+    yield 'a new proposal over a rejected definition' => [$rejected, $other, null];
+    yield 'a new definition approved without a proposal' => [$rejected, $other->withStatus(BindingStatus::Approved), BindingConflict::class];
+    yield 'another key' => [$proposed, BindingFixture::binding(key: BindingFixture::key(identity: 'eth1')), InvalidBinding::class];
+});
+
+test('a stored binding is replaced only along its lifecycle', function (MetricBinding $stored, MetricBinding $replacement, ?string $refusal): void {
+    if ($refusal !== null) {
+        $this->expectException($refusal);
+        $this->expectExceptionMessage($stored->key->bindingId());
     }
+    $replacement->assertMayReplace($stored);
+    expect($refusal)->toBeNull();
+})->with('replacements');
 
-    public function testTheIdentityKeyIsDeviceMetricResourceAndProtocol(): void
-    {
-        $key = BindingFixture::key();
+test('the binding carries the expected data source type', function (): void {
+    $binding = BindingFixture::binding(type: RrdDataSourceType::Gauge);
 
-        self::assertTrue($key->equals(BindingFixture::key()));
-        self::assertFalse($key->equals(BindingFixture::key(deviceId: 43)));
-        self::assertFalse($key->equals(BindingFixture::key(metric: 'interface.out_octets')));
-        self::assertFalse($key->equals(BindingFixture::key(identity: 'eth1')));
-        self::assertFalse($key->equals(BindingFixture::key(protocol: 'gnmi')));
-        self::assertSame($key->bindingId(), BindingFixture::key()->bindingId());
-        self::assertMatchesRegularExpression('/^bnd-[0-9a-f]{32}$/D', $key->bindingId());
-        self::assertNotSame($key->bindingId(), BindingFixture::key(identity: 'eth1')->bindingId());
-        // A resource identity may contain the separator; the id must not collide.
-        self::assertNotSame(
-            (new BindingKey(42, new MetricId('interface.in_octets'), new ResourceId('interface', 'a/b'), 'snmp'))->bindingId(),
-            (new BindingKey(42, new MetricId('interface.in_octets'), new ResourceId('interface', 'a'), 'snmp'))->bindingId(),
-        );
-    }
-
-    public function testAKeyRefusesAnUnknownProtocolOrDevice(): void
-    {
-        foreach ([[0, 'snmp'], [42, 'telnet'], [42, '']] as [$device, $protocol]) {
-            try {
-                new BindingKey($device, new MetricId('interface.in_octets'), new ResourceId('interface', 'eth0'), $protocol);
-                self::fail('Accepted ' . $device . ' ' . $protocol);
-            } catch (InvalidBinding) {
-                self::addToAssertionCount(1);
-            }
-        }
-    }
-
-    public function testDefinitionEqualityIgnoresLifecycleButNotStorageOrType(): void
-    {
-        $binding = BindingFixture::binding();
-
-        self::assertTrue($binding->definitionEquals($binding->withStatus(BindingStatus::Approved)));
-        self::assertTrue($binding->definitionEquals(BindingFixture::binding(provenance: new BindingProvenance(BindingOrigin::Operator, 'admin', new \DateTimeImmutable('2026-10-24T00:00:00Z')))));
-        self::assertFalse($binding->definitionEquals(BindingFixture::binding(field: BindingFixture::field(7, 'traffic_out'))));
-        self::assertFalse($binding->definitionEquals(BindingFixture::binding(type: RrdDataSourceType::Derive)));
-        self::assertFalse($binding->definitionEquals(BindingFixture::binding(packVersion: '1.1.0')));
-    }
-
-    public function testStatusMovesOnlyAlongTheLifecycle(): void
-    {
-        $approved = BindingFixture::binding()->withStatus(BindingStatus::Approved);
-        self::assertSame(BindingStatus::Approved, $approved->status);
-        self::assertSame(BindingStatus::Verified, $approved->withStatus(BindingStatus::Verified)->status);
-
-        $this->expectException(BindingTransitionRejected::class);
-        $this->expectExceptionMessage('proposed to verified');
-        BindingFixture::binding()->withStatus(BindingStatus::Verified);
-    }
-
-    public function testABindingNeedsAValidPackVersionAndProvenanceDetail(): void
-    {
-        foreach ([static fn() => BindingFixture::binding(packVersion: 'one'), static fn() => new BindingProvenance(BindingOrigin::LegacyDiscovered, ' ', new \DateTimeImmutable())] as $make) {
-            try {
-                $make();
-                self::fail('Accepted an invalid binding');
-            } catch (\InvalidArgumentException) {
-                self::addToAssertionCount(1);
-            }
-        }
-        $provenance = new BindingProvenance(BindingOrigin::ModelDriven, 'planner', new \DateTimeImmutable('2026-10-23T16:05:00+02:00'));
-        self::assertSame('2026-10-23T14:05:00+00:00', $provenance->recordedAt->format(DATE_ATOM));
-    }
-
-    public function testOnlyAConfirmedMatchCanBind(): void
-    {
-        $field = BindingFixture::field(7, 'traffic_in');
-        $confirmed = new BindingMatch(MatchConfidence::Confirmed, ['ifName eth0 matches'], $field, RrdDataSourceType::Counter);
-
-        self::assertTrue($confirmed->canBind());
-        foreach ([MatchConfidence::Ambiguous, MatchConfidence::Heuristic, MatchConfidence::None] as $confidence) {
-            self::assertFalse((new BindingMatch($confidence, ['why'], null, null))->canBind(), $confidence->value);
-        }
-
-        $this->expectException(InvalidBinding::class);
-        new BindingMatch(MatchConfidence::Confirmed, ['no field'], null, null);
-    }
-
-    public function testAMatchAlwaysExplainsItself(): void
-    {
-        $this->expectException(InvalidBinding::class);
-        new BindingMatch(MatchConfidence::None, [], null, null);
-    }
-
-    /** @return iterable<string, array{MetricBinding, MetricBinding, ?class-string<\Throwable>}> stored, replacement, refusal */
-    public static function replacements(): iterable
-    {
-        $proposed = BindingFixture::binding();
-        $approved = $proposed->withStatus(BindingStatus::Approved);
-        $rejected = $proposed->withStatus(BindingStatus::Rejected);
-        $other = BindingFixture::binding(field: BindingFixture::field(8, 'traffic_in'));
-
-        yield 'the same binding again' => [$approved, $approved, null];
-        yield 'one step along the lifecycle' => [$proposed, $approved, null];
-        yield 'a stale copy undoing a rejection' => [$rejected, $approved, BindingTransitionRejected::class];
-        yield 'a stale copy undoing an approval' => [$approved, $proposed, BindingTransitionRejected::class];
-        yield 'a new definition over a live binding' => [$approved, $other, BindingConflict::class];
-        yield 'a new definition over a proposed binding' => [$proposed, $other, BindingConflict::class];
-        yield 'a new proposal over a rejected definition' => [$rejected, $other, null];
-        yield 'a new definition approved without a proposal' => [$rejected, $other->withStatus(BindingStatus::Approved), BindingConflict::class];
-        yield 'another key' => [$proposed, BindingFixture::binding(key: BindingFixture::key(identity: 'eth1')), InvalidBinding::class];
-    }
-
-    /** @param ?class-string<\Throwable> $refusal */
-    #[DataProvider('replacements')]
-    public function testAStoredBindingIsReplacedOnlyAlongItsLifecycle(MetricBinding $stored, MetricBinding $replacement, ?string $refusal): void
-    {
-        if ($refusal !== null) {
-            $this->expectException($refusal);
-            $this->expectExceptionMessage($stored->key->bindingId());
-        }
-        $replacement->assertMayReplace($stored);
-        self::assertNull($refusal);
-    }
-
-    public function testTheBindingCarriesTheExpectedDataSourceType(): void
-    {
-        $binding = BindingFixture::binding(type: RrdDataSourceType::Gauge);
-
-        self::assertSame(RrdDataSourceType::Gauge, $binding->expectedType);
-        self::assertSame('GAUGE', $binding->expectedType->value);
-        self::assertNull($binding->lastVerifiedAt);
-        self::assertSame('openconfig-interfaces', $binding->packName);
-    }
-}
+    expect($binding->expectedType)->toBe(RrdDataSourceType::Gauge)
+        ->and($binding->expectedType->value)->toBe('GAUGE')
+        ->and($binding->lastVerifiedAt)->toBeNull()
+        ->and($binding->packName)->toBe('openconfig-interfaces');
+});

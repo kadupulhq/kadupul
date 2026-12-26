@@ -14,9 +14,8 @@ use Kadupul\Platform\Application\Command\MaintenanceRealm;
 use Kadupul\Platform\Application\Command\MaintenanceTarget;
 use Kadupul\Platform\Application\Port\DatabaseTarget;
 use Kadupul\Tests\Fixtures\MaintenanceOperator;
-use PHPUnit\Framework\TestCase;
 
-final class SchemaChangeAuditTest extends TestCase
+trait SchemaChangeAuditFixture
 {
     use MaintenanceOperator;
 
@@ -25,47 +24,45 @@ final class SchemaChangeAuditTest extends TestCase
     {
         return $this->maintenanceTarget(false, false, true, new Actor(7, 'ops'));
     }
-
-    public function testTheDefaultRealmIsStillInstallationUpgrades(): void
-    {
-        // The five-argument callers, ConvertTables and WidenIdColumns, must
-        // keep requiring realm 26.
-        try {
-            $this->recordingAudit()->select($this->utilitiesOnly(), 'database.convert-tables', false, null, true);
-            self::fail('A realm-15 operator passed the realm-26 check.');
-        } catch (InstallationAccessDenied $denied) {
-            self::assertSame(7, $denied->actorId);
-        }
-        self::assertCount(1, $this->events);
-        self::assertSame(['database.convert-tables', 'database', 'local', AuditEvent::DENIED], [$this->events[0]->action, $this->events[0]->targetType, $this->events[0]->targetId, $this->events[0]->outcome]);
-    }
-
-    public function testACallerCanNameTheUtilitiesRealm(): void
-    {
-        $scope = $this->recordingAudit()->select($this->utilitiesOnly(), 'database.audit', false, null, false, MaintenanceRealm::Utilities);
-
-        self::assertSame([DatabaseTarget::Local, 7], [$scope->target, $scope->actor->id]);
-        self::assertSame([], $this->events);
-    }
-
-    public function testAStepRecordsOneMaintenanceEvent(): void
-    {
-        $audit = $this->recordingAudit();
-        $correlation = $audit->correlation();
-
-        $audit->step($correlation, 7, 'database.audit', DatabaseTarget::Main, 'upgrade', true);
-        $audit->step($correlation, 7, 'database.audit', DatabaseTarget::Local, 'audit-schema-export', false);
-
-        self::assertSame([
-            [$correlation, 7, 'database.audit', 'database-maintenance', 'main:upgrade', AuditEvent::ALLOWED, AuditEvent::SUCCEEDED],
-            [$correlation, 7, 'database.audit', 'database-maintenance', 'local:audit-schema-export', AuditEvent::ALLOWED, AuditEvent::FAILED],
-        ], array_map(static fn(AuditEvent $event): array => [$event->correlationId, $event->actorId, $event->action, $event->targetType, $event->targetId, $event->decision, $event->outcome], $this->events));
-    }
-
-    public function testAStepNameTheAuditCannotCarrySurfaces(): void
-    {
-        $this->expectException(\InvalidArgumentException::class);
-
-        $this->recordingAudit()->step($this->recordingAudit()->correlation(), 7, 'database.audit', DatabaseTarget::Local, 'not a step', true);
-    }
 }
+
+pest()->use(SchemaChangeAuditFixture::class);
+
+test('the default realm is still installation upgrades', function (): void {
+    // The five-argument callers, ConvertTables and WidenIdColumns, must
+    // keep requiring realm 26.
+    try {
+        $this->recordingAudit()->select($this->utilitiesOnly(), 'database.convert-tables', false, null, true);
+        self::fail('A realm-15 operator passed the realm-26 check.');
+    } catch (InstallationAccessDenied $denied) {
+        expect($denied->actorId)->toBe(7);
+    }
+    expect($this->events)->toHaveCount(1);
+    expect([$this->events[0]->action, $this->events[0]->targetType, $this->events[0]->targetId, $this->events[0]->outcome])->toBe(['database.convert-tables', 'database', 'local', AuditEvent::DENIED]);
+});
+
+test('a caller can name the utilities realm', function (): void {
+    $scope = $this->recordingAudit()->select($this->utilitiesOnly(), 'database.audit', false, null, false, MaintenanceRealm::Utilities);
+
+    expect([$scope->target, $scope->actor->id])->toBe([DatabaseTarget::Local, 7]);
+    expect($this->events)->toBe([]);
+});
+
+test('a step records one maintenance event', function (): void {
+    $audit = $this->recordingAudit();
+    $correlation = $audit->correlation();
+
+    $audit->step($correlation, 7, 'database.audit', DatabaseTarget::Main, 'upgrade', true);
+    $audit->step($correlation, 7, 'database.audit', DatabaseTarget::Local, 'audit-schema-export', false);
+
+    expect(array_map(static fn(AuditEvent $event): array => [$event->correlationId, $event->actorId, $event->action, $event->targetType, $event->targetId, $event->decision, $event->outcome], $this->events))->toBe([
+        [$correlation, 7, 'database.audit', 'database-maintenance', 'main:upgrade', AuditEvent::ALLOWED, AuditEvent::SUCCEEDED],
+        [$correlation, 7, 'database.audit', 'database-maintenance', 'local:audit-schema-export', AuditEvent::ALLOWED, AuditEvent::FAILED],
+    ]);
+});
+
+test('a step name the audit cannot carry surfaces', function (): void {
+    $this->expectException(\InvalidArgumentException::class);
+
+    $this->recordingAudit()->step($this->recordingAudit()->correlation(), 7, 'database.audit', DatabaseTarget::Local, 'not a step', true);
+});

@@ -7,146 +7,133 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\LogoutMessagePresentation;
 
 use Kadupul\IdentityAccess\Contract\AuthenticatedAccess;
 use Kadupul\Kernel;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Infrastructure\Symfony\LegacyLogoutPage;
 use Kadupul\Platform\Infrastructure\Symfony\NativeLogoutPage;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 
-final class LogoutMessagePresentationTest extends TestCase
-{
-    public function testNestedNativeBuffersAreCollectedWithoutFlushingTheCaller(): void
-    {
-        $level = ob_get_level();
-        ob_start();
-        echo 'head';
-        ob_start(static fn(string $text): string => strtoupper($text));
-        echo 'plugin';
-        $this->assertSame('headPLUGIN', LegacyLogoutPage::finishCapture($level));
-        $this->assertSame($level, ob_get_level());
+test('nested native buffers are collected without flushing the caller', function (): void {
+    $level = ob_get_level();
+    ob_start();
+    echo 'head';
+    ob_start(static fn(string $text): string => strtoupper($text));
+    echo 'plugin';
+    expect(LegacyLogoutPage::finishCapture($level))->toBe('headPLUGIN')
+        ->and(ob_get_level())->toBe($level);
+});
+
+test('closed native capture is rejected', function (): void {
+    $this->expectException(\RuntimeException::class);
+    $this->expectExceptionMessage('Logout extension closed its output boundary.');
+    LegacyLogoutPage::finishCapture(ob_get_level());
+});
+
+test('logout confirmation target uses configured application path', function (): void {
+    $request = Request::create('/monitoring/logout.php', 'GET', [], [], [], ['HTTP_HOST' => 'attacker.example']);
+
+    expect(LegacyLogoutPage::confirmationTarget('/monitoring/'))->toBe('/monitoring/logout.php')
+        ->and($request->getHost())->toBe('attacker.example');
+});
+
+dataset('methods', function (): iterable {
+    yield ['GET'];
+    yield ['HEAD'];
+    yield ['POST'];
+});
+
+test('native handoff retains output and policy without restoring identity', function (string $method): void {
+    $kernel = new Kernel('test', true);
+    try {
+        $kernel->boot();
+        $container = $kernel->getContainer()->get('test.service_container');
+        $database = $this->createMock(DatabaseConnection::class);
+        $database->expects($this->never())->method('get');
+        $container->set(DatabaseConnection::class, $database);
+        $access = $this->createMock(AuthenticatedAccess::class);
+        $access->expects($this->never())->method('authenticatedActor');
+        $container->set(AuthenticatedAccess::class, $access);
+        $page = new NativeLogoutPage(
+            '<title>Déconnexion</title><link rel="stylesheet" href="/monitoring/include/themes/modern/main.css">',
+            '<script nonce="fixture-nonce">window.nativeFooter=true;</script>',
+            'Session terminée <script>not markup</script>',
+            'Fermez le navigateur ou <a href="index.php">Connexion</a>',
+            'Déconnexion automatique',
+            'Version <not-markup>',
+            '2004-2026',
+            'fixture-nonce" onload="alert(1)',
+            ['Content-Security-Policy' => "default-src 'self'; script-src 'nonce-fixture-nonce'"],
+        );
+        $original = Request::create('/monitoring/logout.php?action=timeout', $method, [], ['Cacti' => str_repeat('a', 26), 'cacti_remembers' => 'untrusted'], [], [
+            'SCRIPT_NAME' => '/monitoring/logout.php', 'PHP_SELF' => '/monitoring/logout.php',
+            'SCRIPT_FILENAME' => dirname(__DIR__, 2) . '/logout.php',
+        ]);
+        $request = LegacyLogoutPage::request($original, dirname(__DIR__, 2), $page);
+        expect($request->getBaseUrl())->toBe('/monitoring/app.php')
+            ->and($request->getPathInfo())->toBe('/logout/message');
+        $response = $kernel->handle($request);
+        expect($response->getStatusCode())->toBe(200)
+            ->and($response->headers->hasCacheControlDirective('no-store'))->toBeTrue()
+            ->and($response->headers->get('Content-Security-Policy'))->toBe($page->policies['Content-Security-Policy'])
+            ->and($request->hasSession())->toBeFalse()
+            ->and($response->headers->getCookies())->toBe([]);
+        if ($method === 'HEAD') {
+            expect($response->getContent())->toBe('');
+            return;
+        }
+        $document = new \DOMDocument();
+        @$document->loadHTML('<?xml encoding="utf-8" ?>' . $response->getContent());
+        $xpath = new \DOMXPath($document);
+        expect($document->documentElement->getAttribute('lang'))->toBe('en-US')
+            ->and($document->documentElement->hasAttribute('dir'))->toBeFalse()
+            ->and($xpath->evaluate('string(//h1)'))->toBe('Déconnexion automatique')
+            ->and($xpath->evaluate('string(//div[@class="logoutTitle"]/p[1])'))->toBe($page->message)
+            ->and($xpath->evaluate('string(//div[@class="versionInfo"])'))->toBe('Version <not-markup> | 2004-2026')
+            ->and($xpath->query('//a[@href="index.php" and .="Connexion"]')->length)->toBe(1)
+            ->and($xpath->query('//link[@href="/monitoring/include/themes/modern/main.css"]')->length)->toBe(1)
+            ->and($xpath->query('//script[@nonce="fixture-nonce"]')->length)->toBe(1);
+        expect($xpath->evaluate('string(//script[@type="text/javascript"]/@nonce)'))->toBe('fixture-nonce" onload="alert(1)')
+            ->and($xpath->query('//script[@type="text/javascript"]/@onload')->length)->toBe(0)
+            ->and($xpath->query('//div[@class="logoutTitle"]//script')->length)->toBe(0);
+    } finally {
+        $kernel->shutdown();
     }
+})->with('methods');
 
-    public function testClosedNativeCaptureIsRejected(): void
-    {
-        $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('Logout extension closed its output boundary.');
-        LegacyLogoutPage::finishCapture(ob_get_level());
-    }
-
-    public function testLogoutConfirmationTargetUsesConfiguredApplicationPath(): void
-    {
-        $request = Request::create('/monitoring/logout.php', 'GET', [], [], [], ['HTTP_HOST' => 'attacker.example']);
-
-        $this->assertSame('/monitoring/logout.php', LegacyLogoutPage::confirmationTarget('/monitoring/'));
-        $this->assertSame('attacker.example', $request->getHost());
-    }
-
-    public static function methods(): iterable
-    {
-        yield ['GET'];
-        yield ['HEAD'];
-        yield ['POST'];
-    }
-
-    #[DataProvider('methods')]
-    public function testNativeHandoffRetainsOutputAndPolicyWithoutRestoringIdentity(string $method): void
-    {
-        $kernel = new Kernel('test', true);
-        try {
-            $kernel->boot();
-            $container = $kernel->getContainer()->get('test.service_container');
-            $database = $this->createMock(DatabaseConnection::class);
-            $database->expects($this->never())->method('get');
-            $container->set(DatabaseConnection::class, $database);
-            $access = $this->createMock(AuthenticatedAccess::class);
-            $access->expects($this->never())->method('authenticatedActor');
-            $container->set(AuthenticatedAccess::class, $access);
-            $page = new NativeLogoutPage(
-                '<title>Déconnexion</title><link rel="stylesheet" href="/monitoring/include/themes/modern/main.css">',
-                '<script nonce="fixture-nonce">window.nativeFooter=true;</script>',
-                'Session terminée <script>not markup</script>',
-                'Fermez le navigateur ou <a href="index.php">Connexion</a>',
-                'Déconnexion automatique',
-                'Version <not-markup>',
-                '2004-2026',
-                'fixture-nonce" onload="alert(1)',
-                ['Content-Security-Policy' => "default-src 'self'; script-src 'nonce-fixture-nonce'"],
-            );
-            $original = Request::create('/monitoring/logout.php?action=timeout', $method, [], ['Cacti' => str_repeat('a', 26), 'cacti_remembers' => 'untrusted'], [], [
-                'SCRIPT_NAME' => '/monitoring/logout.php', 'PHP_SELF' => '/monitoring/logout.php',
-                'SCRIPT_FILENAME' => dirname(__DIR__, 2) . '/logout.php',
-            ]);
-            $request = LegacyLogoutPage::request($original, dirname(__DIR__, 2), $page);
-            $this->assertSame('/monitoring/app.php', $request->getBaseUrl());
-            $this->assertSame('/logout/message', $request->getPathInfo());
-            $response = $kernel->handle($request);
-            $this->assertSame(200, $response->getStatusCode());
-            $this->assertTrue($response->headers->hasCacheControlDirective('no-store'));
-            $this->assertSame($page->policies['Content-Security-Policy'], $response->headers->get('Content-Security-Policy'));
-            $this->assertFalse($request->hasSession());
-            $this->assertSame([], $response->headers->getCookies());
-            if ($method === 'HEAD') {
-                $this->assertSame('', $response->getContent());
-                return;
-            }
+test('page language and direction follow the native locale', function (): void {
+    $kernel = new Kernel('test', true);
+    try {
+        $kernel->boot();
+        $twig = $kernel->getContainer()->get('test.service_container')->get('twig');
+        foreach (['he-IL' => 'rtl', 'fr-FR' => null, 'x" onload="alert(1)' => null] as $locale => $direction) {
+            $page = new NativeLogoutPage('', '', '', '', '', '', '', 'nonce', [], null, $locale);
             $document = new \DOMDocument();
-            @$document->loadHTML('<?xml encoding="utf-8" ?>' . $response->getContent());
-            $xpath = new \DOMXPath($document);
-            $this->assertSame('en-US', $document->documentElement->getAttribute('lang'));
-            $this->assertFalse($document->documentElement->hasAttribute('dir'));
-            $this->assertSame('Déconnexion automatique', $xpath->evaluate('string(//h1)'));
-            $this->assertSame($page->message, $xpath->evaluate('string(//div[@class="logoutTitle"]/p[1])'));
-            $this->assertSame('Version <not-markup> | 2004-2026', $xpath->evaluate('string(//div[@class="versionInfo"])'));
-            $this->assertSame(1, $xpath->query('//a[@href="index.php" and .="Connexion"]')->length);
-            $this->assertSame(1, $xpath->query('//link[@href="/monitoring/include/themes/modern/main.css"]')->length);
-            $this->assertSame(1, $xpath->query('//script[@nonce="fixture-nonce"]')->length);
-            $this->assertSame('fixture-nonce" onload="alert(1)', $xpath->evaluate('string(//script[@type="text/javascript"]/@nonce)'));
-            $this->assertSame(0, $xpath->query('//script[@type="text/javascript"]/@onload')->length);
-            $this->assertSame(0, $xpath->query('//div[@class="logoutTitle"]//script')->length);
-        } finally {
-            $kernel->shutdown();
+            @$document->loadHTML($twig->render('platform/logout_message.html.twig', ['page' => $page]));
+            $root = $document->documentElement;
+            expect($root->getAttribute('lang'))->toBe($locale)
+                ->and($root->getAttribute('dir'))->toBe($direction ?? '')
+                ->and($root->hasAttribute('onload'))->toBeFalse();
         }
+    } finally {
+        $kernel->shutdown();
     }
+});
 
-    public function testPageLanguageAndDirectionFollowTheNativeLocale(): void
-    {
-        $kernel = new Kernel('test', true);
-        try {
-            $kernel->boot();
-            $twig = $kernel->getContainer()->get('test.service_container')->get('twig');
-            foreach (['he-IL' => 'rtl', 'fr-FR' => null, 'x" onload="alert(1)' => null] as $locale => $direction) {
-                $page = new NativeLogoutPage('', '', '', '', '', '', '', 'nonce', [], null, $locale);
-                $document = new \DOMDocument();
-                @$document->loadHTML($twig->render('platform/logout_message.html.twig', ['page' => $page]));
-                $root = $document->documentElement;
-                $this->assertSame($locale, $root->getAttribute('lang'));
-                $this->assertSame($direction ?? '', $root->getAttribute('dir'));
-                $this->assertFalse($root->hasAttribute('onload'));
+test('direct requests cannot supply the native handoff', function (): void {
+    $kernel = new Kernel('test', true);
+    try {
+        foreach (['GET', 'HEAD', 'POST'] as $method) {
+            $request = Request::create('/logout/message', $method, [NativeLogoutPage::class => ['message' => 'forged']], [], [], ['HTTP_X_NATIVE_LOGOUT_PAGE' => 'forged']);
+            $response = $kernel->handle($request);
+            expect($response->getStatusCode())->toBe($method === 'POST' ? 405 : 404);
+            if ($method !== 'POST') {
+                expect($response->getContent())->toBe('');
             }
-        } finally {
-            $kernel->shutdown();
         }
+    } finally {
+        $kernel->shutdown();
     }
-
-    public function testDirectRequestsCannotSupplyTheNativeHandoff(): void
-    {
-        $kernel = new Kernel('test', true);
-        try {
-            foreach (['GET', 'HEAD', 'POST'] as $method) {
-                $request = Request::create('/logout/message', $method, [NativeLogoutPage::class => ['message' => 'forged']], [], [], ['HTTP_X_NATIVE_LOGOUT_PAGE' => 'forged']);
-                $response = $kernel->handle($request);
-                $this->assertSame($method === 'POST' ? 405 : 404, $response->getStatusCode());
-                if ($method !== 'POST') {
-                    $this->assertSame('', $response->getContent());
-                }
-            }
-        } finally {
-            $kernel->shutdown();
-        }
-    }
-}
+});

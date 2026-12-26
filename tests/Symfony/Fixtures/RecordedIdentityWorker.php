@@ -30,21 +30,21 @@ use Symfony\Component\HttpFoundation\RequestStack;
 trait RecordedIdentityWorker
 {
     /** @var array<string, mixed> */
-    private array $answer = ['status' => 'ok'];
+    protected array $answer = ['status' => 'ok'];
     /** Whether the process ended well; null when that follows from the status it reported. */
-    private ?bool $processOk = null;
-    private bool $auditAvailable = true;
+    protected ?bool $processOk = null;
+    protected bool $auditAvailable = true;
     /** @var list<array<string, mixed>> each command, with the script that was given it */
-    private array $commands = [];
+    protected array $commands = [];
     /** @var list<array{string, string, string}> action, target, outcome */
-    private array $events = [];
+    protected array $events = [];
     /** @var list<array{int, string}> actor, decision */
-    private array $decisions = [];
-    private ?RequestStack $requests = null;
-    private ?\PDO $sessionDatabase = null;
-    private ?string $sessionDirectory = null;
+    protected array $decisions = [];
+    protected ?RequestStack $requests = null;
+    protected ?\PDO $sessionDatabase = null;
+    protected ?string $sessionDirectory = null;
 
-    private function worker(): LegacyIdentityWorker
+    protected function worker(): LegacyIdentityWorker
     {
         $runner = $this->createStub(LegacyWorkerRunner::class);
         $runner->method('run')->willReturnCallback(function (string $script, string $marker, array $command): array {
@@ -64,7 +64,7 @@ trait RecordedIdentityWorker
         return new LegacyIdentityWorker($runner, $audit, $this->session(), $this->requests());
     }
 
-    private function session(): SharedSession
+    protected function session(): SharedSession
     {
         $database = $this->createStub(DatabaseConnection::class);
         $database->method('get')->willReturn($this->sessionDatabase());
@@ -77,7 +77,7 @@ trait RecordedIdentityWorker
     }
 
     /** The database that the browser session is checked and revoked in. */
-    private function sessionDatabase(): \PDO
+    protected function sessionDatabase(): \PDO
     {
         if ($this->sessionDatabase === null) {
             $this->sessionDatabase = new \PDO('sqlite::memory:');
@@ -88,13 +88,13 @@ trait RecordedIdentityWorker
         return $this->sessionDatabase;
     }
 
-    private function requests(): RequestStack
+    protected function requests(): RequestStack
     {
         return $this->requests ??= new RequestStack();
     }
 
     /** @param array<string, string> $cookies */
-    private function browserRequest(array $cookies = []): void
+    protected function browserRequest(array $cookies = []): void
     {
         $this->requests()->push(Request::create('https://example.test/', 'POST', [], $cookies, [], ['REMOTE_ADDR' => '192.0.2.7', 'HTTP_USER_AGENT' => 'Probe']));
     }
@@ -106,7 +106,7 @@ trait RecordedIdentityWorker
      * @param \Closure(): void $store fills $_SESSION
      * @return string the session id
      */
-    private function browserSession(\Closure $store): string
+    protected function browserSession(\Closure $store): string
     {
         $this->sessionDirectory = (string) realpath(sys_get_temp_dir()) . '/identity-session-' . bin2hex(random_bytes(8));
         self::assertTrue(mkdir($this->sessionDirectory, 0700));
@@ -123,7 +123,7 @@ trait RecordedIdentityWorker
         return $id;
     }
 
-    private function failure(\Closure $call): \Throwable
+    protected function failure(\Closure $call): \Throwable
     {
         try {
             $call();

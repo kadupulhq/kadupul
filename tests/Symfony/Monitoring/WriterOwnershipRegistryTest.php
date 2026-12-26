@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace Kadupul\Tests\Monitoring;
+namespace Kadupul\Tests\Monitoring\WriterOwnershipRegistry;
 
 use Kadupul\Monitoring\Domain\OwnershipClaimRefused;
 use Kadupul\Monitoring\Domain\StorageField;
@@ -15,100 +15,84 @@ use Kadupul\Monitoring\Domain\WriterOwnership;
 use Kadupul\Monitoring\Infrastructure\Persistence\InMemoryWriterClaimStore;
 use Kadupul\Monitoring\Infrastructure\Persistence\WriterClaimStore;
 use Kadupul\Monitoring\Infrastructure\Persistence\WriterOwnershipRegistry;
+use Kadupul\Tests\Monitoring\BindingFixture;
 use Kadupul\Tests\Monitoring\Fakes\FixedWriterOwnershipProbe;
-use PHPUnit\Framework\TestCase;
 
-/** The claim rules, independent of where claims are kept. */
-final class WriterOwnershipRegistryTest extends TestCase
-{
-    private FixedWriterOwnershipProbe $legacy;
-    private InMemoryWriterClaimStore $store;
-    private WriterOwnershipRegistry $registry;
+// The claim rules, independent of where claims are kept.
 
-    protected function setUp(): void
-    {
-        $this->legacy = new FixedWriterOwnershipProbe([BindingFixture::field(7, 'traffic_in')->toString() => WriterOwnership::LegacyPoller]);
-        $this->store = new InMemoryWriterClaimStore();
-        $this->registry = new WriterOwnershipRegistry($this->legacy, $this->store);
-    }
+beforeEach(function (): void {
+    $this->legacy = new FixedWriterOwnershipProbe([BindingFixture::field(7, 'traffic_in')->toString() => WriterOwnership::LegacyPoller]);
+    $this->store = new InMemoryWriterClaimStore();
+    $this->registry = new WriterOwnershipRegistry($this->legacy, $this->store);
+});
 
-    public function testWithoutAClaimTheLegacyAnswerStands(): void
-    {
-        self::assertSame(WriterOwnership::LegacyPoller, $this->registry->ownership(BindingFixture::field(7, 'traffic_in')));
-        self::assertSame(WriterOwnership::Unassigned, $this->registry->ownership(BindingFixture::field(9, 'traffic_in')));
-        self::assertSame([], $this->store->all());
-    }
+test('without a claim the legacy answer stands', function (): void {
+    expect($this->registry->ownership(BindingFixture::field(7, 'traffic_in')))->toBe(WriterOwnership::LegacyPoller)
+        ->and($this->registry->ownership(BindingFixture::field(9, 'traffic_in')))->toBe(WriterOwnership::Unassigned)
+        ->and($this->store->all())->toBe([]);
+});
 
-    public function testALegacyFieldIsRefusedAndNothingIsRecorded(): void
-    {
-        try {
-            $this->registry->claim(BindingFixture::field(7, 'traffic_in'));
-            self::fail('Claimed a field the legacy poller writes.');
-        } catch (OwnershipClaimRefused $e) {
-            self::assertStringContainsString('no handoff', $e->getMessage());
+test('a legacy field is refused and nothing is recorded', function (): void {
+    expect(fn() => $this->registry->claim(BindingFixture::field(7, 'traffic_in')))->toThrow(function (OwnershipClaimRefused $e): void {
+        expect($e->getMessage())->toContain('no handoff');
+    }, message: 'Claimed a field the legacy poller writes.');
+    expect($this->store->all())->toBe([])
+        ->and($this->registry->ownership(BindingFixture::field(7, 'traffic_in')))->toBe(WriterOwnership::LegacyPoller);
+});
+
+test('a claim is kept by the store and seen by another registry', function (): void {
+    $field = BindingFixture::field(9, 'traffic_in');
+
+    expect($this->registry->claim($field))->toBe(WriterOwnership::ModelDriven)
+        ->and((new WriterOwnershipRegistry($this->legacy, $this->store))->ownership($field))->toBe(WriterOwnership::ModelDriven)
+        ->and($this->registry->claim($field))->toBe(WriterOwnership::ModelDriven, 'claiming again changes nothing')
+        ->and($this->store->all())->toHaveCount(1)
+        ->and($this->store->all()[0]->equals($field))->toBeTrue();
+});
+
+test('a claim lost to a concurrent writer reports the stored owner', function (): void {
+    $field = BindingFixture::field(9, 'traffic_in');
+    $raced = new class ($field) implements WriterClaimStore {
+        public int $recorded = 0;
+
+        public function __construct(private StorageField $winner) {}
+
+        public function holds(StorageField $field): bool
+        {
+            // The other writer commits between this check and the insert.
+            return $this->recorded > 0;
         }
-        self::assertSame([], $this->store->all());
-        self::assertSame(WriterOwnership::LegacyPoller, $this->registry->ownership(BindingFixture::field(7, 'traffic_in')));
-    }
 
-    public function testAClaimIsKeptByTheStoreAndSeenByAnotherRegistry(): void
-    {
-        $field = BindingFixture::field(9, 'traffic_in');
+        public function record(StorageField $field): bool
+        {
+            ++$this->recorded;
 
-        self::assertSame(WriterOwnership::ModelDriven, $this->registry->claim($field));
-        self::assertSame(WriterOwnership::ModelDriven, (new WriterOwnershipRegistry($this->legacy, $this->store))->ownership($field));
-        self::assertSame(WriterOwnership::ModelDriven, $this->registry->claim($field), 'claiming again changes nothing');
-        self::assertCount(1, $this->store->all());
-        self::assertTrue($this->store->all()[0]->equals($field));
-    }
+            return false;
+        }
 
-    public function testAClaimLostToAConcurrentWriterReportsTheStoredOwner(): void
-    {
-        $field = BindingFixture::field(9, 'traffic_in');
-        $raced = new class ($field) implements WriterClaimStore {
-            public int $recorded = 0;
+        public function all(): array
+        {
+            return [$this->winner];
+        }
+    };
 
-            public function __construct(private StorageField $winner) {}
+    expect((new WriterOwnershipRegistry($this->legacy, $raced))->claim($field))->toBe(WriterOwnership::ModelDriven)
+        ->and($raced->recorded)->toBe(1);
+});
 
-            public function holds(StorageField $field): bool
-            {
-                // The other writer commits between this check and the insert.
-                return $this->recorded > 0;
-            }
+test('a legacy writer appearing after the claim is a conflict', function (): void {
+    $field = BindingFixture::field(9, 'traffic_in');
+    $this->registry->claim($field);
+    $this->legacy->owners[$field->toString()] = WriterOwnership::LegacyPoller;
 
-            public function record(StorageField $field): bool
-            {
-                ++$this->recorded;
+    expect($this->registry->ownership($field))->toBe(WriterOwnership::Conflict)
+        ->and($this->registry->claim($field))->toBe(WriterOwnership::Conflict);
+});
 
-                return false;
-            }
-
-            public function all(): array
-            {
-                return [$this->winner];
-            }
-        };
-
-        self::assertSame(WriterOwnership::ModelDriven, (new WriterOwnershipRegistry($this->legacy, $raced))->claim($field));
-        self::assertSame(1, $raced->recorded);
-    }
-
-    public function testALegacyWriterAppearingAfterTheClaimIsAConflict(): void
-    {
-        $field = BindingFixture::field(9, 'traffic_in');
-        $this->registry->claim($field);
-        $this->legacy->owners[$field->toString()] = WriterOwnership::LegacyPoller;
-
-        self::assertSame(WriterOwnership::Conflict, $this->registry->ownership($field));
-        self::assertSame(WriterOwnership::Conflict, $this->registry->claim($field));
-    }
-
-    public function testTheInMemoryStoreTellsFieldsOfOneFileApart(): void
-    {
-        self::assertTrue($this->store->record(BindingFixture::field(9, 'traffic_in')));
-        self::assertFalse($this->store->record(BindingFixture::field(9, 'traffic_in')));
-        self::assertFalse($this->store->holds(BindingFixture::field(9, 'Traffic_in')));
-        self::assertTrue($this->store->record(BindingFixture::field(9, 'Traffic_in')));
-        self::assertCount(2, $this->store->all());
-    }
-}
+test('the in memory store tells fields of one file apart', function (): void {
+    expect($this->store->record(BindingFixture::field(9, 'traffic_in')))->toBeTrue()
+        ->and($this->store->record(BindingFixture::field(9, 'traffic_in')))->toBeFalse()
+        ->and($this->store->holds(BindingFixture::field(9, 'Traffic_in')))->toBeFalse()
+        ->and($this->store->record(BindingFixture::field(9, 'Traffic_in')))->toBeTrue()
+        ->and($this->store->all())->toHaveCount(2);
+});

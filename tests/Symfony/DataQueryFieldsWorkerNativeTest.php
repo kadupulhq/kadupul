@@ -21,16 +21,21 @@ use Symfony\Component\Process\Process;
  * include/global.php bootstrap and lib/data_query.php, against a schema loaded
  * from cacti.sql.
  */
-final class DataQueryFieldsWorkerNativeTest extends TestCase
+abstract class DataQueryFieldsWorkerNativeFixture extends TestCase
 {
     use UnremovableWorkerBuffer;
 
-    private static ?\PDO $administrator = null;
-    private static string $candidate = '';
-    private static string $directory = '';
-    private static string $dsn = '';
-    private ?\PDO $db = null;
-    private string $schema = '';
+    protected static ?\PDO $administrator = null;
+
+    protected static string $candidate = '';
+
+    protected static string $directory = '';
+
+    protected static string $dsn = '';
+
+    protected ?\PDO $db = null;
+
+    protected string $schema = '';
 
     public static function setUpBeforeClass(): void
     {
@@ -103,42 +108,8 @@ final class DataQueryFieldsWorkerNativeTest extends TestCase
         $this->db = null;
     }
 
-    public function testTheOutputColumnsOfAResourceXmlFileAreListed(): void
-    {
-        [$status, $answer] = $this->worker('{"snmp_query_id":20}');
-        self::assertSame([0, 'ok', 'found'], [$status, $answer['status'], $answer['result']['xml']]);
-        $fields = $answer['result']['fields'];
-        // Output and input-output columns only, labelled as data_queries.php labelled them.
-        self::assertSame('ifInOctets (Bytes In)', $fields['ifInOctets'] ?? null);
-        self::assertSame('ifOperStatus (Status)', $fields['ifOperStatus'] ?? null);
-        self::assertArrayNotHasKey('ifIndex', $fields);
-        self::assertArrayNotHasKey('ifDescr', $fields);
-    }
-
-    public function testMissingAndOutsideFilesReadAsMissing(): void
-    {
-        foreach ([21, 22, 23, 99] as $id) {
-            [$status, $answer] = $this->worker('{"snmp_query_id":' . $id . '}');
-            self::assertSame([0, 'ok', ['xml' => 'missing', 'fields' => []]], [$status, $answer['status'], $answer['result']], (string) $id);
-        }
-    }
-
-    public function testMalformedCommandsFail(): void
-    {
-        foreach (['', '[]', '{"snmp_query_id":"20"}', '{"snmp_query_id":0}', '{"snmp_query_id":20,"x":1}', '{'] as $command) {
-            [$status, $answer] = $this->worker($command);
-            self::assertSame([1, 'failed', []], [$status, $answer['status'], $answer['result']], $command);
-        }
-    }
-
-    public function testOutputThatCannotBeDroppedLeavesNoAnswer(): void
-    {
-        $process = self::withUnremovableBuffer(fn(): Process => (new ApplicationWorker(self::$candidate, 'bin/legacy-data-query-fields.php'))->run('{"snmp_query_id":20}', ['KADUPUL_DATA_QUERY_TEST_SCHEMA' => $this->schema]));
-        self::assertSame([1, '', ''], [$process->getExitCode(), $process->getOutput(), $process->getErrorOutput()]);
-    }
-
     /** @return array{int, array<string, mixed>} */
-    private function worker(string $command): array
+    protected function worker(string $command): array
     {
         $process = (new ApplicationWorker(self::$candidate, 'bin/legacy-data-query-fields.php'))->run(
             $command,
@@ -150,7 +121,7 @@ final class DataQueryFieldsWorkerNativeTest extends TestCase
         return [(int) $process->getExitCode(), json_decode($match[1], true, 32, JSON_THROW_ON_ERROR)];
     }
 
-    private static function statements(string $script): array
+    protected static function statements(string $script): array
     {
         $statements = [];
         $delimiter = ';';
@@ -176,3 +147,35 @@ final class DataQueryFieldsWorkerNativeTest extends TestCase
         return $statements;
     }
 }
+
+pest()->extend(DataQueryFieldsWorkerNativeFixture::class);
+
+test('the output columns of a resource xml file are listed', function (): void {
+    [$status, $answer] = $this->worker('{"snmp_query_id":20}');
+    expect([$status, $answer['status'], $answer['result']['xml']])->toBe([0, 'ok', 'found']);
+    $fields = $answer['result']['fields'];
+    // Output and input-output columns only, labelled as data_queries.php labelled them.
+    expect($fields['ifInOctets'] ?? null)->toBe('ifInOctets (Bytes In)');
+    expect($fields['ifOperStatus'] ?? null)->toBe('ifOperStatus (Status)');
+    self::assertArrayNotHasKey('ifIndex', $fields);
+    self::assertArrayNotHasKey('ifDescr', $fields);
+});
+
+test('missing and outside files read as missing', function (): void {
+    foreach ([21, 22, 23, 99] as $id) {
+        [$status, $answer] = $this->worker('{"snmp_query_id":' . $id . '}');
+        expect([$status, $answer['status'], $answer['result']])->toBe([0, 'ok', ['xml' => 'missing', 'fields' => []]], (string) $id);
+    }
+});
+
+test('malformed commands fail', function (): void {
+    foreach (['', '[]', '{"snmp_query_id":"20"}', '{"snmp_query_id":0}', '{"snmp_query_id":20,"x":1}', '{'] as $command) {
+        [$status, $answer] = $this->worker($command);
+        expect([$status, $answer['status'], $answer['result']])->toBe([1, 'failed', []], $command);
+    }
+});
+
+test('output that cannot be dropped leaves no answer', function (): void {
+    $process = self::withUnremovableBuffer(fn(): Process => (new ApplicationWorker(self::$candidate, 'bin/legacy-data-query-fields.php'))->run('{"snmp_query_id":20}', ['KADUPUL_DATA_QUERY_TEST_SCHEMA' => $this->schema]));
+    expect([$process->getExitCode(), $process->getOutput(), $process->getErrorOutput()])->toBe([1, '', '']);
+});

@@ -25,19 +25,19 @@ trait LegacyLoginParity
 {
     use RealMariaDb;
 
-    private ?Connection $admin = null;
-    private ?Connection $database = null;
-    private string $schema = '';
-    private string $directory = '';
-    private ?Process $server = null;
-    private int $port = 0;
+    protected ?Connection $admin = null;
+    protected ?Connection $database = null;
+    protected string $schema = '';
+    protected string $directory = '';
+    protected ?Process $server = null;
+    protected int $port = 0;
 
     /**
      * @param list<string>          $tables      cacti.sql tables to create
      * @param array<string, string> $settings    rows for the settings table
      * @param array<string, string> $environment extra router environment
      */
-    private function bootLegacyLogin(string $prefix, array $tables, array $settings, array $environment = []): void
+    protected function bootLegacyLogin(string $prefix, array $tables, array $settings, array $environment = []): void
     {
         $this->admin = $this->realMariaDb(true);
         $parameters = $this->admin->getParams();
@@ -69,7 +69,7 @@ trait LegacyLoginParity
         $this->startServer($parameters, $environment);
     }
 
-    private function tearDownLegacyLogin(): void
+    protected function tearDownLegacyLogin(): void
     {
         $this->server?->stop(0);
         $this->database?->close();
@@ -90,7 +90,7 @@ trait LegacyLoginParity
      * @param array<string, mixed>  $parameters
      * @param array<string, string> $environment
      */
-    private function startServer(array $parameters, array $environment): void
+    protected function startServer(array $parameters, array $environment): void
     {
         $socket = stream_socket_server('tcp://127.0.0.1:0');
         self::assertIsResource($socket);
@@ -128,7 +128,7 @@ trait LegacyLoginParity
      * @param list<string>          $headers
      * @return array{status: int, location: ?string, cookies: array<string, string>, body: string, session: array<string, mixed>, elapsed_ms: int, php_errors: list<string>}
      */
-    private function request(string $path, array $form = [], array $cookies = [], array $headers = [], bool $phpErrorsExpected = false): array
+    protected function request(string $path, array $form = [], array $cookies = [], array $headers = [], bool $phpErrorsExpected = false): array
     {
         @unlink($this->directory . '/state.json');
         $headers[] = 'Host: 127.0.0.1:' . $this->port;
@@ -173,7 +173,7 @@ trait LegacyLoginParity
     }
 
     /** @return list<array{username: string, user_id: int, result: int, ip: string}> */
-    private function userLog(): array
+    protected function userLog(): array
     {
         return array_map(
             static fn(array $row): array => ['username' => (string) $row['username'], 'user_id' => (int) $row['user_id'], 'result' => (int) $row['result'], 'ip' => (string) $row['ip']],
@@ -182,7 +182,7 @@ trait LegacyLoginParity
     }
 
     /** @return list<string> the AUTH lines of cacti.log without their timestamps */
-    private function authLog(): array
+    protected function authLog(): array
     {
         $lines = file($this->directory . '/cacti.log', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
         $auth = [];
@@ -195,7 +195,7 @@ trait LegacyLoginParity
         return $auth;
     }
 
-    private function loginError(string $body): string
+    protected function loginError(string $body): string
     {
         self::assertSame(1, preg_match("#<div class='loginErrors'>\s*(.*?)\s*</div>#s", $body, $match), 'The response is not the login page.');
 

@@ -21,23 +21,33 @@ use Symfony\Component\Process\Process;
  * config_settings and records its global_settings_update calls, and two more
  * schemas stand in for a remote Data Collector's database.
  */
-final class SettingsWorkerNativeTest extends TestCase
+abstract class SettingsWorkerNativeFixture extends TestCase
 {
-    private const int ACTOR = 42;
-    private const int TEMPLATE = 50;
+    protected const int ACTOR = 42;
 
-    private static ?bool $childPcovLoaded = null;
-    private static bool $coverageRejectionsVerified = false;
-    private ?\PDO $database = null;
+    protected const int TEMPLATE = 50;
+
+    protected static ?bool $childPcovLoaded = null;
+
+    protected static bool $coverageRejectionsVerified = false;
+
+    protected ?\PDO $database = null;
+
     /** @var list<string> */
-    private array $schemas = [];
-    private string $schema = '';
-    private string $directory = '';
-    private string $dsn = '';
-    private string $credential = '';
-    private ?string $localDsn = null;
+    protected array $schemas = [];
+
+    protected string $schema = '';
+
+    protected string $directory = '';
+
+    protected string $dsn = '';
+
+    protected string $credential = '';
+
+    protected ?string $localDsn = null;
+
     /** The handed-off session of the previous worker, for cases that span requests. */
-    private ?string $session = null;
+    protected ?string $session = null;
 
     protected function setUp(): void
     {
@@ -147,172 +157,8 @@ final class SettingsWorkerNativeTest extends TestCase
         }
     }
 
-    public function testThePageReadsEveryDeclaredChoiceSourceAndNoStoredSecret(): void
-    {
-        $plugin = $this->answer(['operation' => 'page', 'tab' => 'settingsplug']);
-        self::assertSame('settingsplug', $plugin['page']['tab']);
-        self::assertSame('Settings Fixture', $plugin['page']['tabs']['settingsplug']);
-        $fields = array_column($plugin['page']['fields'], null, 'name');
-        self::assertSame([['value' => '0', 'label' => 'None'], ['value' => '2', 'label' => '0000FF'], ['value' => '1', 'label' => 'FF0000']], $fields['settingsplug_color']['options']);
-        // Only branches: a device row is not a place to put a graph.
-        self::assertSame([['value' => '0', 'label' => '[root]'], ['value' => '7', 'label' => 'Core branch'], ['value' => '8', 'label' => 'Edge']], $fields['settingsplug_branch']['options']);
-        self::assertSame([true, null, ''], [$fields['settingsplug_api_secret']['secret'], $fields['settingsplug_api_secret']['value'], $fields['settingsplug_api_secret']['stored']]);
-        self::assertStringNotContainsString('stored-plugin-secret', json_encode($plugin, JSON_THROW_ON_ERROR));
-
-        $spikes = $this->answer(['operation' => 'page', 'tab' => 'spikes']);
-        $templates = array_column($spikes['page']['fields'], null, 'name')['spikekill_templates'];
-        self::assertSame([['value' => '11', 'label' => 'Interface Traffic']], $templates['options']);
-
-        // Four enabled collectors need Boost, so a stored "on" cannot be cleared.
-        $boost = array_column($this->answer(['operation' => 'page', 'tab' => 'boost'])['page']['fields'], null, 'name');
-        self::assertSame([true, 'on'], [$boost['boost_redirect']['locked'], $boost['boost_redirect']['value']]);
-
-        // Without a tab the worker opens the first one.
-        self::assertSame('general', $this->answer(['operation' => 'page', 'tab' => null])['page']['tab']);
-        self::assertSame([], $this->calls());
-    }
-
-    public function testASaveCommitsRunsTheHooksAndReportsEachCollector(): void
-    {
-        $answer = $this->answer(['operation' => 'save', 'tab' => 'settingsplug', 'fields' => [
-            'settingsplug_color' => '2', 'settingsplug_branch' => '8', 'settingsplug_api_secret' => '', 'settingsplug_api_secret_clear' => 'on',
-        ]]);
-
-        self::assertSame(['saved', false], [$answer['result']['status'], $answer['result']['followup']]);
-        self::assertSame([
-            ['level' => 'warning', 'text' => 'Settings save to Data Collector 3 skipped due to heartbeat.'],
-            ['level' => 'error', 'text' => 'Settings save to Data Collector 4 Failed.'],
-            ['level' => 'error', 'text' => 'Settings save to Data Collector 5 Failed.'],
-            ['level' => 'info', 'text' => 'Save Successful. Settings replicated to Remote Data Collectors.'],
-        ], $answer['result']['messages']);
-        $saved = ['settingsplug_api_secret' => '', 'settingsplug_branch' => '8', 'settingsplug_color' => '2'];
-        self::assertSame($saved, $this->settings($this->schema, 'settingsplug_%'));
-        self::assertSame($saved, $this->settings($this->schemas[1], 'settingsplug_%'));
-        // The hook ran once, saw the saved row, and read the tab as settings.php's request.
-        self::assertSame(['global_settings_update:settingsplug:2'], $this->calls());
-        // The stored tab comes back with the result, since a POST may not start a read worker.
-        self::assertSame('2', array_column($answer['page']['fields'], null, 'name')['settingsplug_color']['value']);
-    }
-
-    public function testTheAuthenticationTabRetiresTheTemplateAndCachedLogins(): void
-    {
-        $answer = $this->answer(['operation' => 'save', 'tab' => 'authentication', 'fields' => ['auth_method' => '2', 'user_template' => (string) self::TEMPLATE]]);
-
-        self::assertSame('saved', $answer['result']['status']);
-        self::assertSame(['auth_method' => '2'], $this->settings($this->schema, 'auth_method'));
-        self::assertSame('', $this->database?->query('SELECT enabled FROM user_auth WHERE id = 50')->fetchColumn());
-        self::assertSame('on', $this->database?->query('SELECT enabled FROM user_auth WHERE id = 42')->fetchColumn());
-        self::assertSame(0, (int) $this->database?->query('SELECT COUNT(*) FROM user_auth_cache')->fetchColumn());
-    }
-
-    public function testAFailedWriteRollsBackTheWholeTabAndRunsNoHook(): void
-    {
-        $this->database?->exec("CREATE TRIGGER settings_fixture_refuse BEFORE UPDATE ON user_auth FOR EACH ROW
-            BEGIN IF NEW.id = 50 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'fixture refusal'; END IF; END");
-        $child = $this->worker(['operation' => 'save', 'tab' => 'authentication', 'fields' => ['auth_method' => '2', 'user_template' => (string) self::TEMPLATE]]);
-
-        self::assertSame(1, $child->getExitCode());
-        self::assertSame('{"status":"failed"}', $child->getOutput());
-        // The settings rows went in first; the refused template update undid them.
-        self::assertSame(['auth_method' => '1'], $this->settings($this->schema, 'auth_method'));
-        self::assertSame('on', $this->database?->query('SELECT enabled FROM user_auth WHERE id = 50')->fetchColumn());
-        self::assertSame(1, (int) $this->database?->query('SELECT COUNT(*) FROM user_auth_cache')->fetchColumn());
-        self::assertSame([], $this->calls());
-    }
-
-    public function testARemoteCollectorKeepsItsPathsInItsOwnDatabase(): void
-    {
-        $this->database?->exec("INSERT INTO `{$this->schemas[2]}`.settings (name, value) VALUES ('path_cactilog', '{$this->directory}/log/local.log')");
-        $page = array_column($this->answer(['operation' => 'page', 'tab' => 'path'], $this->localDsn)['page']['fields'], null, 'name');
-        self::assertSame($this->directory . '/log/local.log', $page['path_cactilog']['value']);
-        self::assertSame('other', $page['path_rrdtool']['method'], 'RRDtool is not required on a remote collector.');
-
-        $logs = ['path_cactilog' => $this->directory . '/log/remote.log', 'path_stderrlog' => $this->directory . '/log/remote_stderr.log'];
-        // The worker probes paths on this collector's own file system.
-        $refused = $this->answer(['operation' => 'save', 'tab' => 'path', 'fields' => $logs + ['rrd_archive' => $this->directory . '/absent',
-            'path_php_binary' => $this->directory . '/absent/php']], $this->localDsn);
-        self::assertSame(['invalid', ['path_php_binary', 'rrd_archive']], [$refused['result']['status'], $refused['result']['invalid']]);
-        self::assertSame(['path_cactilog' => $this->directory . '/log/local.log'], $this->settings($this->schemas[2], 'path\_%log'));
-
-        $answer = $this->answer(['operation' => 'save', 'tab' => 'path', 'fields' => $logs + ['rrd_archive' => $this->directory . '/log',
-            'path_php_binary' => PHP_BINARY]], $this->localDsn);
-        self::assertSame('saved', $answer['result']['status'], json_encode($answer['result'], JSON_THROW_ON_ERROR));
-        self::assertSame([
-            ['level' => 'info', 'text' => 'Path variables on this page were only saved locally.'],
-            ['level' => 'info', 'text' => 'Save Successful.'],
-        ], $answer['result']['messages']);
-        self::assertSame($logs, $this->settings($this->schemas[2], 'path\_%log'));
-        self::assertSame(['path_php_binary' => PHP_BINARY], $this->settings($this->schemas[2], 'path_php_binary'));
-        // rrd_archive is not a path setting by name, so it is shared with the main database.
-        self::assertSame(['rrd_archive' => $this->directory . '/log'], $this->settings($this->schema, 'rrd_archive'));
-        self::assertSame(['path_cactilog' => $this->directory . '/log/cacti.log'], $this->settings($this->schema, 'path_cactilog'));
-        self::assertSame([], $this->settings($this->schemas[1], 'path_%'), 'A collector does not replicate.');
-    }
-
-    public function testTheTestEmailReportsAsTextWithoutTheSmtpPassword(): void
-    {
-        $answer = $this->answer(['operation' => 'test_mail', 'tab' => null]);
-
-        self::assertSame('Checking Configuration...', $answer['lines'][0]);
-        self::assertContains('Method: SMTP', $answer['lines']);
-        self::assertContains('Message Not Sent due to ping failure.', $answer['lines']);
-        self::assertSame('mail', $answer['page']['tab']);
-        self::assertStringNotContainsString('stored-smtp-secret', json_encode($answer, JSON_THROW_ON_ERROR));
-    }
-
-    public function testAPermissionChangeIsAppliedInsteadOfEndingTheWorker(): void
-    {
-        self::assertSame('mail', $this->answer(['operation' => 'page', 'tab' => 'mail'])['page']['tab']);
-        // An administrator changes the account's permissions while it is signed in.
-        $this->database?->exec('UPDATE user_auth SET reset_perms = reset_perms + 1 WHERE id = 42');
-        self::assertSame('mail', $this->answer(['operation' => 'page', 'tab' => 'mail'], reuseSession: true)['page']['tab']);
-        $saved = $this->answer(['operation' => 'save', 'tab' => 'settingsplug', 'fields' => ['settingsplug_color' => '1']], reuseSession: true);
-        self::assertSame('saved', $saved['result']['status']);
-        self::assertSame(['settingsplug_color' => '1'], $this->settings($this->schema, 'settingsplug_color'));
-
-        // A revocation in the same session is applied too, before any write.
-        $this->database?->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 15');
-        $this->database?->exec('UPDATE user_auth SET reset_perms = reset_perms + 1 WHERE id = 42');
-        $revoked = $this->worker(['operation' => 'save', 'tab' => 'settingsplug', 'fields' => ['settingsplug_color' => '2']], body: false, reuseSession: true);
-        self::assertSame([1, '{"status":"failed"}'], [$revoked->getExitCode(), $revoked->getOutput()]);
-        self::assertSame(['settingsplug_color' => '1'], $this->settings($this->schema, 'settingsplug_color'));
-    }
-
-    public function testRefusedCommandsWriteNothing(): void
-    {
-        self::assertSame(
-            ['status' => 'not_found', 'messages' => [], 'invalid' => [], 'followup' => false],
-            $this->answer(['operation' => 'save', 'tab' => 'removed', 'fields' => ['site_name' => 'x']])['result']
-        );
-        // A nested value is outside what a browser form can send.
-        $nested = $this->worker(['operation' => 'save', 'tab' => 'general', 'fields' => ['site_name' => ['a' => 'b']]]);
-        self::assertSame([1, '{"status":"failed"}'], [$nested->getExitCode(), $nested->getOutput()]);
-
-        $this->database?->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 15');
-        $revoked = $this->worker(['operation' => 'save', 'tab' => 'settingsplug', 'fields' => ['settingsplug_color' => '2']], body: false);
-        self::assertSame([1, '{"status":"failed"}'], [$revoked->getExitCode(), $revoked->getOutput()]);
-        // include/auth.php refuses the session before the worker body loads.
-        self::assertSame('bootstrap', json_decode($revoked->getErrorOutput(), true, 4, JSON_THROW_ON_ERROR)['phase']);
-        self::assertSame([], $this->settings($this->schema, 'settingsplug_color'));
-        self::assertSame([], $this->calls());
-    }
-
-    public function testTheExclusionExpressionIsSavedOnlyWhenItCanBeAppliedAsWritten(): void
-    {
-        // include/global_settings.php flags the setting; lib/html_utility.php decides what is usable.
-        $refused = $this->answer(['operation' => 'save', 'tab' => 'visual', 'fields' => ['clog_exclude' => 'Admin|Login']]);
-        self::assertSame(['invalid', ['clog_exclude']], [$refused['result']['status'], $refused['result']['invalid']]);
-        self::assertContains(['level' => 'error', 'text' => 'Save Failed due to field input errors (Check red fields).'], $refused['result']['messages']);
-        self::assertSame([], $this->settings($this->schema, 'clog_exclude'));
-        self::assertSame([], $this->calls());
-
-        $saved = $this->answer(['operation' => 'save', 'tab' => 'visual', 'fields' => ['clog_exclude' => '/(Admin|Login)/']]);
-        self::assertSame('saved', $saved['result']['status'], json_encode($saved['result'], JSON_THROW_ON_ERROR));
-        self::assertSame(['clog_exclude' => '/(Admin|Login)/'], $this->settings($this->schema, 'clog_exclude'));
-    }
-
     /** @param list<string>|null $tables null for every cacti.sql table */
-    private function createSchema(string $schema, ?array $tables): void
+    protected function createSchema(string $schema, ?array $tables): void
     {
         self::assertNotNull($this->database);
         $this->database->exec('CREATE DATABASE `' . $schema . '` CHARACTER SET utf8mb4');
@@ -328,7 +174,7 @@ final class SettingsWorkerNativeTest extends TestCase
         }
     }
 
-    private function plugin(): void
+    protected function plugin(): void
     {
         $log = var_export($this->directory . '/calls.log', true);
         self::assertNotFalse(file_put_contents($this->directory . '/plugins/settingsplug/INFO', "[info]\nname = settingsplug\nlongname = Settings fixture\nversion = 1.0\ncompat = 1.0\nauthor = Fixture\nhomepage = https://example.invalid/\n"));
@@ -350,7 +196,7 @@ final class SettingsWorkerNativeTest extends TestCase
     }
 
     /** @return list<string> */
-    private function calls(): array
+    protected function calls(): array
     {
         $file = $this->directory . '/calls.log';
 
@@ -358,7 +204,7 @@ final class SettingsWorkerNativeTest extends TestCase
     }
 
     /** @return array<string, string> */
-    private function settings(string $schema, string $pattern): array
+    protected function settings(string $schema, string $pattern): array
     {
         $statement = $this->database?->prepare('SELECT name, value FROM `' . $schema . '`.settings WHERE name LIKE ? ORDER BY name');
         self::assertNotNull($statement);
@@ -371,7 +217,7 @@ final class SettingsWorkerNativeTest extends TestCase
      * @param array<string, mixed> $command
      * @return array<string, mixed>
      */
-    private function answer(array $command, ?string $localDsn = null, bool $reuseSession = false): array
+    protected function answer(array $command, ?string $localDsn = null, bool $reuseSession = false): array
     {
         $child = $this->worker($command, $localDsn, reuseSession: $reuseSession);
         self::assertSame(0, $child->getExitCode(), $child->getErrorOutput() . $child->getOutput());
@@ -387,7 +233,7 @@ final class SettingsWorkerNativeTest extends TestCase
      * @param bool $body whether the run reaches lib/settings_worker.php
      * @param bool $reuseSession whether to resume the previous worker's session instead of signing in again
      */
-    private function worker(array $command, ?string $localDsn = null, bool $body = true, bool $reuseSession = false): Process
+    protected function worker(array $command, ?string $localDsn = null, bool $body = true, bool $reuseSession = false): Process
     {
         $environment = [
             'KADUPUL_BROWSER_DENIAL_SOURCE_ROOT' => dirname(__DIR__, 2),
@@ -434,7 +280,7 @@ final class SettingsWorkerNativeTest extends TestCase
         return $child;
     }
 
-    private function importCoverage(string $scenario, bool $body): void
+    protected function importCoverage(string $scenario, bool $body): void
     {
         require_once dirname(__DIR__) . '/Helpers/NativeChildCoverageEvidence.php';
         require_once __DIR__ . '/SettingsWorkerCoverageRegistration.php';
@@ -463,23 +309,23 @@ final class SettingsWorkerNativeTest extends TestCase
         self::assertTrue(unlink($reports[0]));
     }
 
-    private static function user(): string
+    protected static function user(): string
     {
         return getenv('KADUPUL_TEST_MYSQL_ADMIN_USER') ?: 'root';
     }
 
-    private static function password(): string
+    protected static function password(): string
     {
         return getenv('KADUPUL_TEST_MYSQL_ADMIN_PASSWORD') ?: '';
     }
 
-    private static function schemaDsn(string $dsn, string $schema): string
+    protected static function schemaDsn(string $dsn, string $schema): string
     {
         return (string) preg_replace('/;dbname=[^;]*/', '', $dsn) . ';dbname=' . $schema;
     }
 
     /** @return array{string, int} */
-    private static function endpoint(string $dsn): array
+    protected static function endpoint(string $dsn): array
     {
         $host = preg_match('/host=([^;]+)/', $dsn, $match) === 1 ? $match[1] : '127.0.0.1';
         $port = preg_match('/port=([0-9]+)/', $dsn, $match) === 1 ? (int) $match[1] : 3306;
@@ -487,3 +333,157 @@ final class SettingsWorkerNativeTest extends TestCase
         return [$host, $port];
     }
 }
+
+pest()->extend(SettingsWorkerNativeFixture::class);
+
+test('the page reads every declared choice source and no stored secret', function (): void {
+    $plugin = $this->answer(['operation' => 'page', 'tab' => 'settingsplug']);
+    expect($plugin['page']['tab'])->toBe('settingsplug');
+    expect($plugin['page']['tabs']['settingsplug'])->toBe('Settings Fixture');
+    $fields = array_column($plugin['page']['fields'], null, 'name');
+    expect($fields['settingsplug_color']['options'])->toBe([['value' => '0', 'label' => 'None'], ['value' => '2', 'label' => '0000FF'], ['value' => '1', 'label' => 'FF0000']]);
+    // Only branches: a device row is not a place to put a graph.
+    expect($fields['settingsplug_branch']['options'])->toBe([['value' => '0', 'label' => '[root]'], ['value' => '7', 'label' => 'Core branch'], ['value' => '8', 'label' => 'Edge']]);
+    expect([$fields['settingsplug_api_secret']['secret'], $fields['settingsplug_api_secret']['value'], $fields['settingsplug_api_secret']['stored']])->toBe([true, null, '']);
+    self::assertStringNotContainsString('stored-plugin-secret', json_encode($plugin, JSON_THROW_ON_ERROR));
+
+    $spikes = $this->answer(['operation' => 'page', 'tab' => 'spikes']);
+    $templates = array_column($spikes['page']['fields'], null, 'name')['spikekill_templates'];
+    expect($templates['options'])->toBe([['value' => '11', 'label' => 'Interface Traffic']]);
+
+    // Four enabled collectors need Boost, so a stored "on" cannot be cleared.
+    $boost = array_column($this->answer(['operation' => 'page', 'tab' => 'boost'])['page']['fields'], null, 'name');
+    expect([$boost['boost_redirect']['locked'], $boost['boost_redirect']['value']])->toBe([true, 'on']);
+
+    // Without a tab the worker opens the first one.
+    expect($this->answer(['operation' => 'page', 'tab' => null])['page']['tab'])->toBe('general');
+    expect($this->calls())->toBe([]);
+});
+
+test('a save commits runs the hooks and reports each collector', function (): void {
+    $answer = $this->answer(['operation' => 'save', 'tab' => 'settingsplug', 'fields' => [
+        'settingsplug_color' => '2', 'settingsplug_branch' => '8', 'settingsplug_api_secret' => '', 'settingsplug_api_secret_clear' => 'on',
+    ]]);
+
+    expect([$answer['result']['status'], $answer['result']['followup']])->toBe(['saved', false]);
+    expect($answer['result']['messages'])->toBe([
+        ['level' => 'warning', 'text' => 'Settings save to Data Collector 3 skipped due to heartbeat.'],
+        ['level' => 'error', 'text' => 'Settings save to Data Collector 4 Failed.'],
+        ['level' => 'error', 'text' => 'Settings save to Data Collector 5 Failed.'],
+        ['level' => 'info', 'text' => 'Save Successful. Settings replicated to Remote Data Collectors.'],
+    ]);
+    $saved = ['settingsplug_api_secret' => '', 'settingsplug_branch' => '8', 'settingsplug_color' => '2'];
+    expect($this->settings($this->schema, 'settingsplug_%'))->toBe($saved);
+    expect($this->settings($this->schemas[1], 'settingsplug_%'))->toBe($saved);
+    // The hook ran once, saw the saved row, and read the tab as settings.php's request.
+    expect($this->calls())->toBe(['global_settings_update:settingsplug:2']);
+    // The stored tab comes back with the result, since a POST may not start a read worker.
+    expect(array_column($answer['page']['fields'], null, 'name')['settingsplug_color']['value'])->toBe('2');
+});
+
+test('the authentication tab retires the template and cached logins', function (): void {
+    $answer = $this->answer(['operation' => 'save', 'tab' => 'authentication', 'fields' => ['auth_method' => '2', 'user_template' => (string) self::TEMPLATE]]);
+
+    expect($answer['result']['status'])->toBe('saved');
+    expect($this->settings($this->schema, 'auth_method'))->toBe(['auth_method' => '2']);
+    expect($this->database?->query('SELECT enabled FROM user_auth WHERE id = 50')->fetchColumn())->toBe('');
+    expect($this->database?->query('SELECT enabled FROM user_auth WHERE id = 42')->fetchColumn())->toBe('on');
+    expect((int) $this->database?->query('SELECT COUNT(*) FROM user_auth_cache')->fetchColumn())->toBe(0);
+});
+
+test('a failed write rolls back the whole tab and runs no hook', function (): void {
+    $this->database?->exec("CREATE TRIGGER settings_fixture_refuse BEFORE UPDATE ON user_auth FOR EACH ROW
+        BEGIN IF NEW.id = 50 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'fixture refusal'; END IF; END");
+    $child = $this->worker(['operation' => 'save', 'tab' => 'authentication', 'fields' => ['auth_method' => '2', 'user_template' => (string) self::TEMPLATE]]);
+
+    expect($child->getExitCode())->toBe(1);
+    expect($child->getOutput())->toBe('{"status":"failed"}');
+    // The settings rows went in first; the refused template update undid them.
+    expect($this->settings($this->schema, 'auth_method'))->toBe(['auth_method' => '1']);
+    expect($this->database?->query('SELECT enabled FROM user_auth WHERE id = 50')->fetchColumn())->toBe('on');
+    expect((int) $this->database?->query('SELECT COUNT(*) FROM user_auth_cache')->fetchColumn())->toBe(1);
+    expect($this->calls())->toBe([]);
+});
+
+test('a remote collector keeps its paths in its own database', function (): void {
+    $this->database?->exec("INSERT INTO `{$this->schemas[2]}`.settings (name, value) VALUES ('path_cactilog', '{$this->directory}/log/local.log')");
+    $page = array_column($this->answer(['operation' => 'page', 'tab' => 'path'], $this->localDsn)['page']['fields'], null, 'name');
+    expect($page['path_cactilog']['value'])->toBe($this->directory . '/log/local.log');
+    expect($page['path_rrdtool']['method'])->toBe('other', 'RRDtool is not required on a remote collector.');
+
+    $logs = ['path_cactilog' => $this->directory . '/log/remote.log', 'path_stderrlog' => $this->directory . '/log/remote_stderr.log'];
+    // The worker probes paths on this collector's own file system.
+    $refused = $this->answer(['operation' => 'save', 'tab' => 'path', 'fields' => $logs + ['rrd_archive' => $this->directory . '/absent',
+        'path_php_binary' => $this->directory . '/absent/php']], $this->localDsn);
+    expect([$refused['result']['status'], $refused['result']['invalid']])->toBe(['invalid', ['path_php_binary', 'rrd_archive']]);
+    expect($this->settings($this->schemas[2], 'path\_%log'))->toBe(['path_cactilog' => $this->directory . '/log/local.log']);
+
+    $answer = $this->answer(['operation' => 'save', 'tab' => 'path', 'fields' => $logs + ['rrd_archive' => $this->directory . '/log',
+        'path_php_binary' => PHP_BINARY]], $this->localDsn);
+    expect($answer['result']['status'])->toBe('saved', json_encode($answer['result'], JSON_THROW_ON_ERROR));
+    expect($answer['result']['messages'])->toBe([
+        ['level' => 'info', 'text' => 'Path variables on this page were only saved locally.'],
+        ['level' => 'info', 'text' => 'Save Successful.'],
+    ]);
+    expect($this->settings($this->schemas[2], 'path\_%log'))->toBe($logs);
+    expect($this->settings($this->schemas[2], 'path_php_binary'))->toBe(['path_php_binary' => PHP_BINARY]);
+    // rrd_archive is not a path setting by name, so it is shared with the main database.
+    expect($this->settings($this->schema, 'rrd_archive'))->toBe(['rrd_archive' => $this->directory . '/log']);
+    expect($this->settings($this->schema, 'path_cactilog'))->toBe(['path_cactilog' => $this->directory . '/log/cacti.log']);
+    expect($this->settings($this->schemas[1], 'path_%'))->toBe([], 'A collector does not replicate.');
+});
+
+test('the test email reports as text without the smtp password', function (): void {
+    $answer = $this->answer(['operation' => 'test_mail', 'tab' => null]);
+
+    expect($answer['lines'][0])->toBe('Checking Configuration...');
+    self::assertContains('Method: SMTP', $answer['lines']);
+    self::assertContains('Message Not Sent due to ping failure.', $answer['lines']);
+    expect($answer['page']['tab'])->toBe('mail');
+    self::assertStringNotContainsString('stored-smtp-secret', json_encode($answer, JSON_THROW_ON_ERROR));
+});
+
+test('a permission change is applied instead of ending the worker', function (): void {
+    expect($this->answer(['operation' => 'page', 'tab' => 'mail'])['page']['tab'])->toBe('mail');
+    // An administrator changes the account's permissions while it is signed in.
+    $this->database?->exec('UPDATE user_auth SET reset_perms = reset_perms + 1 WHERE id = 42');
+    expect($this->answer(['operation' => 'page', 'tab' => 'mail'], reuseSession: true)['page']['tab'])->toBe('mail');
+    $saved = $this->answer(['operation' => 'save', 'tab' => 'settingsplug', 'fields' => ['settingsplug_color' => '1']], reuseSession: true);
+    expect($saved['result']['status'])->toBe('saved');
+    expect($this->settings($this->schema, 'settingsplug_color'))->toBe(['settingsplug_color' => '1']);
+
+    // A revocation in the same session is applied too, before any write.
+    $this->database?->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 15');
+    $this->database?->exec('UPDATE user_auth SET reset_perms = reset_perms + 1 WHERE id = 42');
+    $revoked = $this->worker(['operation' => 'save', 'tab' => 'settingsplug', 'fields' => ['settingsplug_color' => '2']], body: false, reuseSession: true);
+    expect([$revoked->getExitCode(), $revoked->getOutput()])->toBe([1, '{"status":"failed"}']);
+    expect($this->settings($this->schema, 'settingsplug_color'))->toBe(['settingsplug_color' => '1']);
+});
+
+test('refused commands write nothing', function (): void {
+    expect($this->answer(['operation' => 'save', 'tab' => 'removed', 'fields' => ['site_name' => 'x']])['result'])->toBe(['status' => 'not_found', 'messages' => [], 'invalid' => [], 'followup' => false]);
+    // A nested value is outside what a browser form can send.
+    $nested = $this->worker(['operation' => 'save', 'tab' => 'general', 'fields' => ['site_name' => ['a' => 'b']]]);
+    expect([$nested->getExitCode(), $nested->getOutput()])->toBe([1, '{"status":"failed"}']);
+
+    $this->database?->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 15');
+    $revoked = $this->worker(['operation' => 'save', 'tab' => 'settingsplug', 'fields' => ['settingsplug_color' => '2']], body: false);
+    expect([$revoked->getExitCode(), $revoked->getOutput()])->toBe([1, '{"status":"failed"}']);
+    // include/auth.php refuses the session before the worker body loads.
+    expect(json_decode($revoked->getErrorOutput(), true, 4, JSON_THROW_ON_ERROR)['phase'])->toBe('bootstrap');
+    expect($this->settings($this->schema, 'settingsplug_color'))->toBe([]);
+    expect($this->calls())->toBe([]);
+});
+
+test('the exclusion expression is saved only when it can be applied as written', function (): void {
+    // include/global_settings.php flags the setting; lib/html_utility.php decides what is usable.
+    $refused = $this->answer(['operation' => 'save', 'tab' => 'visual', 'fields' => ['clog_exclude' => 'Admin|Login']]);
+    expect([$refused['result']['status'], $refused['result']['invalid']])->toBe(['invalid', ['clog_exclude']]);
+    self::assertContains(['level' => 'error', 'text' => 'Save Failed due to field input errors (Check red fields).'], $refused['result']['messages']);
+    expect($this->settings($this->schema, 'clog_exclude'))->toBe([]);
+    expect($this->calls())->toBe([]);
+
+    $saved = $this->answer(['operation' => 'save', 'tab' => 'visual', 'fields' => ['clog_exclude' => '/(Admin|Login)/']]);
+    expect($saved['result']['status'])->toBe('saved', json_encode($saved['result'], JSON_THROW_ON_ERROR));
+    expect($this->settings($this->schema, 'clog_exclude'))->toBe(['clog_exclude' => '/(Admin|Login)/']);
+});

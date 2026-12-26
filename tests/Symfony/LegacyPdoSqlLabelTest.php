@@ -7,52 +7,36 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\LegacyPdoSqlLabel;
 
 use Kadupul\Graphing\Infrastructure\Legacy\ColorTemplateSql;
 use Kadupul\Graphing\Infrastructure\Legacy\GprintPresetSql;
-use Kadupul\Graphing\Infrastructure\Legacy\LegacyPdoSql;
 use Kadupul\Graphing\Infrastructure\Legacy\PaletteSql;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
-/** Each Graphing feature keeps naming itself in the failures of the shared PDO confirmation. */
-final class LegacyPdoSqlLabelTest extends TestCase
-{
-    /** @return iterable<string, array{class-string<LegacyPdoSql>, string}> */
-    public static function features(): iterable
-    {
-        yield 'palette' => [PaletteSql::class, 'Color'];
-        yield 'GPRINT presets' => [GprintPresetSql::class, 'GPRINT'];
-        yield 'color templates' => [ColorTemplateSql::class, 'Color template'];
-    }
+// Each Graphing feature keeps naming itself in the failures of the shared PDO confirmation.
 
-    /** @param class-string<LegacyPdoSql> $sql */
-    #[DataProvider('features')]
-    public function testAnUnpreparableStatementNamesTheFeatureAndKeepsTheDriverError(string $sql, string $label): void
-    {
-        $database = new \PDO('sqlite::memory:', null, null, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_SILENT]);
-        try {
-            $sql::execute($database, 'SELECT * FROM missing_table');
-            self::fail('A statement that cannot be prepared was accepted.');
-        } catch (\PDOException $error) {
-            self::assertSame($label . ' database operation could not be confirmed.', $error->getMessage());
-            self::assertSame($database->errorInfo(), $error->errorInfo);
-            self::assertStringNotContainsString('missing_table', $error->getMessage());
-        }
-    }
+dataset('features', function (): iterable {
+    yield 'palette' => [PaletteSql::class, 'Color'];
+    yield 'GPRINT presets' => [GprintPresetSql::class, 'GPRINT'];
+    yield 'color templates' => [ColorTemplateSql::class, 'Color template'];
+});
 
-    /** @param class-string<LegacyPdoSql> $sql */
-    #[DataProvider('features')]
-    public function testAFailedExecutionAndAFailedReadNameTheFeature(string $sql, string $label): void
-    {
-        $database = new \PDO('sqlite::memory:', null, null, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_SILENT]);
-        $database->exec('CREATE TABLE t(id INTEGER PRIMARY KEY)');
-        $statement = $sql::execute($database, 'SELECT id FROM t WHERE id = ?', [1]);
-        self::assertFalse($sql::one($statement));
+test('an unpreparable statement names the feature and keeps the driver error', function (string $sql, string $label): void {
+    $database = new \PDO('sqlite::memory:', null, null, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_SILENT]);
+    expect(fn() => $sql::execute($database, 'SELECT * FROM missing_table'))->toThrow(function (\PDOException $error) use (&$label, &$database): void {
+        expect($error->getMessage())->toBe($label . ' database operation could not be confirmed.')
+            ->and($error->errorInfo)->toBe($database->errorInfo())
+            ->and($error->getMessage())->not->toContain('missing_table');
+    }, message: 'A statement that cannot be prepared was accepted.');
+})->with('features');
 
-        $this->expectException(\PDOException::class);
-        $this->expectExceptionMessage($label . ' database operation could not be confirmed.');
-        $sql::execute($database, 'SELECT id FROM t WHERE id = ?', ['a', 'b']);
-    }
-}
+test('a failed execution and a failed read name the feature', function (string $sql, string $label): void {
+    $database = new \PDO('sqlite::memory:', null, null, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_SILENT]);
+    $database->exec('CREATE TABLE t(id INTEGER PRIMARY KEY)');
+    $statement = $sql::execute($database, 'SELECT id FROM t WHERE id = ?', [1]);
+    expect($sql::one($statement))->toBeFalse();
+
+    $this->expectException(\PDOException::class);
+    $this->expectExceptionMessage($label . ' database operation could not be confirmed.');
+    $sql::execute($database, 'SELECT id FROM t WHERE id = ?', ['a', 'b']);
+})->with('features');

@@ -14,7 +14,7 @@ namespace Kadupul\Tests\LegacyRequestContext {
 
     require_once dirname(__DIR__) . '/Helpers/PhpSource.php';
 
-    final class LegacyRequestContextTest extends TestCase
+    abstract class LegacyRequestContextFixture extends TestCase
     {
         public static function setUpBeforeClass(): void
         {
@@ -33,157 +33,140 @@ namespace Kadupul\Tests\LegacyRequestContext {
             eval(test_php_function_source($source, 'get_current_page'));
             eval(test_php_function_source($source, 'get_browser_query_string'));
         }
+    }
 
-        public function testCurrentPageUsesScriptNameThenFilenameAndPreservesFullPathOption(): void
-        {
-            $context = new LegacyRequestContext();
-            $request = new Request(server: ['SCRIPT_NAME' => '/admin/index.php', 'SCRIPT_FILENAME' => '/srv/fallback.php']);
+    pest()->extend(LegacyRequestContextFixture::class);
 
-            self::assertSame('index.php', $context->currentPage($request));
-            self::assertSame('/admin/index.php', $context->currentPage($request, false));
+    test('current page uses script name then filename and preserves full path option', function (): void {
+        $context = new LegacyRequestContext();
+        $request = new Request(server: ['SCRIPT_NAME' => '/admin/index.php', 'SCRIPT_FILENAME' => '/srv/fallback.php']);
 
-            $fallback = new Request(server: ['SCRIPT_NAME' => '', 'SCRIPT_FILENAME' => '/srv/fallback.php']);
-            self::assertSame('fallback.php', $context->currentPage($fallback));
-            self::assertSame('/srv/fallback.php', $context->currentPage($fallback, false));
-        }
+        expect($context->currentPage($request))->toBe('index.php');
+        expect($context->currentPage($request, false))->toBe('/admin/index.php');
 
-        public function testCurrentPageReturnsFalseWhenNoScriptValueExists(): void
-        {
-            self::assertFalse((new LegacyRequestContext())->currentPage(new Request()));
-        }
+        $fallback = new Request(server: ['SCRIPT_NAME' => '', 'SCRIPT_FILENAME' => '/srv/fallback.php']);
+        expect($context->currentPage($fallback))->toBe('fallback.php');
+        expect($context->currentPage($fallback, false))->toBe('/srv/fallback.php');
+    });
 
-        public function testBrowserQueryStringReturnsOnlyTheRawRequestUri(): void
-        {
-            $context = new LegacyRequestContext();
-            $request = new Request(server: [
+    test('current page returns false when no script value exists', function (): void {
+        expect((new LegacyRequestContext())->currentPage(new Request()))->toBeFalse();
+    });
+
+    test('browser query string returns only the raw request uri', function (): void {
+        $context = new LegacyRequestContext();
+        $request = new Request(server: [
+            'REQUEST_URI' => '/graphs.php?x=1&y=2',
+            'SCRIPT_NAME' => '/index.php',
+            'QUERY_STRING' => 'ignored=1',
+        ]);
+
+        expect($context->browserQueryString($request))->toBe('/graphs.php?x=1&y=2');
+
+        $fallback = new Request(server: ['SCRIPT_NAME' => '/index.php', 'QUERY_STRING' => 'x=1&y=2']);
+        expect($context->browserQueryString($fallback))->toBe('');
+        expect($context->browserQueryString(new Request(server: ['SCRIPT_NAME' => '/index.php'])))->toBe('');
+    });
+
+    test('legacy wrappers retain sanitization and missing page log behavior', function (): void {
+        $source = file_get_contents(dirname(__DIR__, 2) . '/lib/functions.php');
+        expect($source)->toBeString();
+
+        $script = 'require ' . var_export(dirname(__DIR__, 2) . '/include/vendor/autoload.php', true) . ';'
+            . 'function sanitize_uri($uri) { return "sanitized:" . $uri; }'
+            . 'function cacti_log($message) { $GLOBALS["logs"][] = $message; }'
+            . 'eval(' . var_export(test_php_function_source($source, 'get_current_page'), true) . ');'
+            . 'eval(' . var_export(test_php_function_source($source, 'get_browser_query_string'), true) . ');'
+            . '$_SERVER = ["REQUEST_URI" => "/raw.php?a=1&b=2"];'
+            . '$uri = get_browser_query_string();'
+            . '$_SERVER = [];'
+            . '$page = get_current_page();'
+            . '$missingUri = get_browser_query_string();'
+            . 'echo json_encode([$uri, $page, $missingUri, $GLOBALS["logs"]], JSON_THROW_ON_ERROR);';
+        $process = new Process([PHP_BINARY, '-r', $script]);
+        $process->run();
+
+        expect($process->isSuccessful())->toBeTrue($process->getErrorOutput());
+        expect(json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR))->toBe([
+            'sanitized:/raw.php?a=1&b=2',
+            false,
+            'sanitized:',
+            ['ERROR: unable to determine current_page', 'ERROR: unable to determine current_page'],
+        ]);
+    });
+
+    test('legacy wrappers execute request context branches in process', function (): void {
+        $server = $_SERVER;
+        $hadLogs = array_key_exists('legacy_request_context_logs', $GLOBALS);
+        $logs = $GLOBALS['legacy_request_context_logs'] ?? null;
+
+        try {
+            $_SERVER = [
                 'REQUEST_URI' => '/graphs.php?x=1&y=2',
-                'SCRIPT_NAME' => '/index.php',
+                'SCRIPT_NAME' => '/admin/graphs.php',
                 'QUERY_STRING' => 'ignored=1',
-            ]);
+            ];
 
-            self::assertSame('/graphs.php?x=1&y=2', $context->browserQueryString($request));
+            expect(get_browser_query_string())->toBe('sanitized:/graphs.php?x=1&y=2');
+            expect(get_current_page())->toBe('graphs.php');
 
-            $fallback = new Request(server: ['SCRIPT_NAME' => '/index.php', 'QUERY_STRING' => 'x=1&y=2']);
-            self::assertSame('', $context->browserQueryString($fallback));
-            self::assertSame('', $context->browserQueryString(new Request(server: ['SCRIPT_NAME' => '/index.php'])));
-        }
+            $_SERVER = ['SCRIPT_NAME' => '/index.php', 'QUERY_STRING' => 'x=1&y=2'];
+            expect(get_browser_query_string())->toBe('sanitized:index.php?x=1&y=2');
 
-        public function testLegacyWrappersRetainSanitizationAndMissingPageLogBehavior(): void
-        {
-            $source = file_get_contents(dirname(__DIR__, 2) . '/lib/functions.php');
-            self::assertIsString($source);
-
-            $script = 'require ' . var_export(dirname(__DIR__, 2) . '/include/vendor/autoload.php', true) . ';'
-                . 'function sanitize_uri($uri) { return "sanitized:" . $uri; }'
-                . 'function cacti_log($message) { $GLOBALS["logs"][] = $message; }'
-                . 'eval(' . var_export(test_php_function_source($source, 'get_current_page'), true) . ');'
-                . 'eval(' . var_export(test_php_function_source($source, 'get_browser_query_string'), true) . ');'
-                . '$_SERVER = ["REQUEST_URI" => "/raw.php?a=1&b=2"];'
-                . '$uri = get_browser_query_string();'
-                . '$_SERVER = [];'
-                . '$page = get_current_page();'
-                . '$missingUri = get_browser_query_string();'
-                . 'echo json_encode([$uri, $page, $missingUri, $GLOBALS["logs"]], JSON_THROW_ON_ERROR);';
-            $process = new Process([PHP_BINARY, '-r', $script]);
-            $process->run();
-
-            self::assertTrue($process->isSuccessful(), $process->getErrorOutput());
-            self::assertSame(
-                [
-                    'sanitized:/raw.php?a=1&b=2',
-                    false,
-                    'sanitized:',
-                    ['ERROR: unable to determine current_page', 'ERROR: unable to determine current_page'],
-                ],
-                json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR)
-            );
-        }
-
-        public function testLegacyWrappersExecuteRequestContextBranchesInProcess(): void
-        {
-            $server = $_SERVER;
-            $hadLogs = array_key_exists('legacy_request_context_logs', $GLOBALS);
-            $logs = $GLOBALS['legacy_request_context_logs'] ?? null;
-
-            try {
-                $_SERVER = [
-                    'REQUEST_URI' => '/graphs.php?x=1&y=2',
-                    'SCRIPT_NAME' => '/admin/graphs.php',
-                    'QUERY_STRING' => 'ignored=1',
-                ];
-
-                self::assertSame('sanitized:/graphs.php?x=1&y=2', get_browser_query_string());
-                self::assertSame('graphs.php', get_current_page());
-
-                $_SERVER = ['SCRIPT_NAME' => '/index.php', 'QUERY_STRING' => 'x=1&y=2'];
-                self::assertSame('sanitized:index.php?x=1&y=2', get_browser_query_string());
-
-                $_SERVER = [];
-                self::assertFalse(get_current_page());
-                self::assertSame('sanitized:', get_browser_query_string());
-                self::assertSame(
-                    ['ERROR: unable to determine current_page', 'ERROR: unable to determine current_page'],
-                    $GLOBALS['legacy_request_context_logs']
-                );
-            } finally {
-                $_SERVER = $server;
-                if ($hadLogs) {
-                    $GLOBALS['legacy_request_context_logs'] = $logs;
-                } else {
-                    unset($GLOBALS['legacy_request_context_logs']);
-                }
+            $_SERVER = [];
+            expect(get_current_page())->toBeFalse();
+            expect(get_browser_query_string())->toBe('sanitized:');
+            expect($GLOBALS['legacy_request_context_logs'])->toBe(['ERROR: unable to determine current_page', 'ERROR: unable to determine current_page']);
+        } finally {
+            $_SERVER = $server;
+            if ($hadLogs) {
+                $GLOBALS['legacy_request_context_logs'] = $logs;
+            } else {
+                unset($GLOBALS['legacy_request_context_logs']);
             }
         }
+    });
 
-        public function testWrappersFallBackWhenSymfonyExistsWithoutKadupulAutoloading(): void
-        {
-            $source = file_get_contents(dirname(__DIR__, 2) . '/lib/functions.php');
-            self::assertIsString($source);
+    test('wrappers fall back when symfony exists without kadupul autoloading', function (): void {
+        $source = file_get_contents(dirname(__DIR__, 2) . '/lib/functions.php');
+        expect($source)->toBeString();
 
-            $script = 'namespace Symfony\\Component\\HttpFoundation { class Request {} }'
-                . 'namespace { function sanitize_uri($uri) { return "sanitized:" . $uri; }'
-                . 'function cacti_log($message) { $GLOBALS["logs"][] = $message; }'
-                . 'eval(' . var_export(test_php_function_source($source, 'get_current_page'), true) . ');'
-                . 'eval(' . var_export(test_php_function_source($source, 'get_browser_query_string'), true) . ');'
-                . '$_SERVER = ["REQUEST_URI" => "/early.php?a=1", "SCRIPT_NAME" => "/early.php"];'
-                . 'echo json_encode([get_browser_query_string(), get_current_page()], JSON_THROW_ON_ERROR); }';
-            $process = new Process([PHP_BINARY, '-r', $script]);
-            $process->run();
+        $script = 'namespace Symfony\\Component\\HttpFoundation { class Request {} }'
+            . 'namespace { function sanitize_uri($uri) { return "sanitized:" . $uri; }'
+            . 'function cacti_log($message) { $GLOBALS["logs"][] = $message; }'
+            . 'eval(' . var_export(test_php_function_source($source, 'get_current_page'), true) . ');'
+            . 'eval(' . var_export(test_php_function_source($source, 'get_browser_query_string'), true) . ');'
+            . '$_SERVER = ["REQUEST_URI" => "/early.php?a=1", "SCRIPT_NAME" => "/early.php"];'
+            . 'echo json_encode([get_browser_query_string(), get_current_page()], JSON_THROW_ON_ERROR); }';
+        $process = new Process([PHP_BINARY, '-r', $script]);
+        $process->run();
 
-            self::assertTrue($process->isSuccessful(), $process->getErrorOutput());
-            self::assertSame(
-                ['sanitized:/early.php?a=1', 'early.php'],
-                json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR)
-            );
-        }
+        expect($process->isSuccessful())->toBeTrue($process->getErrorOutput());
+        expect(json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR))->toBe(['sanitized:/early.php?a=1', 'early.php']);
+    });
 
-        public function testLegacyWrappersKeepWorkingBeforeComposerAutoloadIsRegistered(): void
-        {
-            $source = file_get_contents(dirname(__DIR__, 2) . '/lib/functions.php');
-            self::assertIsString($source);
+    test('legacy wrappers keep working before composer autoload is registered', function (): void {
+        $source = file_get_contents(dirname(__DIR__, 2) . '/lib/functions.php');
+        expect($source)->toBeString();
 
-            $script = 'function sanitize_uri($uri) { return "sanitized:" . $uri; }'
-                . 'function cacti_log($message) { $GLOBALS["logs"][] = $message; }'
-                . 'eval(' . var_export(test_php_function_source($source, 'get_current_page'), true) . ');'
-                . 'eval(' . var_export(test_php_function_source($source, 'get_browser_query_string'), true) . ');'
-                . '$_SERVER = ["REQUEST_URI" => "/early.php?a=1", "SCRIPT_NAME" => "/early.php"];'
-                . '$uri = get_browser_query_string();'
-                . '$page = get_current_page();'
-                . '$_SERVER = ["SCRIPT_NAME" => "", "SCRIPT_FILENAME" => "/srv/fallback.php", "QUERY_STRING" => "x=1"];'
-                . '$fallbackUri = get_browser_query_string();'
-                . '$fullPath = get_current_page(false);'
-                . '$_SERVER = [];'
-                . '$missingPage = get_current_page();'
-                . '$missingUri = get_browser_query_string();'
-                . 'echo json_encode([$uri, $page, $fallbackUri, $fullPath, $missingPage, $missingUri, $GLOBALS["logs"] ?? []], JSON_THROW_ON_ERROR);';
-            $process = new Process([PHP_BINARY, '-r', $script]);
-            $process->run();
+        $script = 'function sanitize_uri($uri) { return "sanitized:" . $uri; }'
+            . 'function cacti_log($message) { $GLOBALS["logs"][] = $message; }'
+            . 'eval(' . var_export(test_php_function_source($source, 'get_current_page'), true) . ');'
+            . 'eval(' . var_export(test_php_function_source($source, 'get_browser_query_string'), true) . ');'
+            . '$_SERVER = ["REQUEST_URI" => "/early.php?a=1", "SCRIPT_NAME" => "/early.php"];'
+            . '$uri = get_browser_query_string();'
+            . '$page = get_current_page();'
+            . '$_SERVER = ["SCRIPT_NAME" => "", "SCRIPT_FILENAME" => "/srv/fallback.php", "QUERY_STRING" => "x=1"];'
+            . '$fallbackUri = get_browser_query_string();'
+            . '$fullPath = get_current_page(false);'
+            . '$_SERVER = [];'
+            . '$missingPage = get_current_page();'
+            . '$missingUri = get_browser_query_string();'
+            . 'echo json_encode([$uri, $page, $fallbackUri, $fullPath, $missingPage, $missingUri, $GLOBALS["logs"] ?? []], JSON_THROW_ON_ERROR);';
+        $process = new Process([PHP_BINARY, '-r', $script]);
+        $process->run();
 
-            self::assertTrue($process->isSuccessful(), $process->getErrorOutput());
-            self::assertSame(
-                ['sanitized:/early.php?a=1', 'early.php', 'sanitized:fallback.php?x=1', '/srv/fallback.php', false, 'sanitized:', ['ERROR: unable to determine current_page', 'ERROR: unable to determine current_page']],
-                json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR)
-            );
-        }
-    }
+        expect($process->isSuccessful())->toBeTrue($process->getErrorOutput());
+        expect(json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR))->toBe(['sanitized:/early.php?a=1', 'early.php', 'sanitized:fallback.php?x=1', '/srv/fallback.php', false, 'sanitized:', ['ERROR: unable to determine current_page', 'ERROR: unable to determine current_page']]);
+    });
 }

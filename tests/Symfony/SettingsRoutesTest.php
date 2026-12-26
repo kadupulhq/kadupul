@@ -30,21 +30,31 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 
-final class SettingsRoutesTest extends TestCase
+abstract class SettingsRoutesFixture extends TestCase
 {
-    private Kernel $kernel;
-    private ?Actor $actor;
-    private bool $denied = false;
-    private ?InstallationConfiguration $collector = null;
-    private ?string $locale = null;
+    protected Kernel $kernel;
+
+    protected ?Actor $actor;
+
+    protected bool $denied = false;
+
+    protected ?InstallationConfiguration $collector = null;
+
+    protected ?string $locale = null;
+
     /** @var list<array{int, ?string}> */
-    private array $reads = [];
+    protected array $reads = [];
+
     /** @var list<array{int, string, array<string, string|list<string>>}> */
-    private array $saves = [];
-    private int $mails = 0;
-    private ?\Throwable $mailFailure = null;
-    private ?SettingsSaveResult $result = null;
-    private ?\Throwable $saveFailure = null;
+    protected array $saves = [];
+
+    protected int $mails = 0;
+
+    protected ?\Throwable $mailFailure = null;
+
+    protected ?SettingsSaveResult $result = null;
+
+    protected ?\Throwable $saveFailure = null;
 
     protected function setUp(): void
     {
@@ -65,7 +75,7 @@ final class SettingsRoutesTest extends TestCase
         $container->set(SettingsAccess::class, $access);
         // One adapter serves both ports, so a single double replaces it.
         $container->set(LegacySettings::class, new class ($this) implements SettingsCatalog, SettingsEditor {
-            public function __construct(private SettingsRoutesTest $test) {}
+            public function __construct(private SettingsRoutesFixture $test) {}
 
             public function page(int $actorId, ?string $tab): SettingsPage
             {
@@ -90,244 +100,6 @@ final class SettingsRoutesTest extends TestCase
     protected function tearDown(): void
     {
         $this->kernel->shutdown();
-    }
-
-    public function testAnonymousAndUnauthorizedRequestsStopBeforeTheWorker(): void
-    {
-        foreach ([[null, false, 401], [new Actor(42, 'operator'), true, 403]] as [$actor, $denied, $status]) {
-            $this->actor = $actor;
-            $this->denied = $denied;
-            self::assertSame($status, $this->get('/settings')->getStatusCode());
-            self::assertSame($status, $this->get('/settings/mail')->getStatusCode());
-            self::assertSame($status, $this->post('/settings/general', ['site_name' => 'x', '_token' => 'csrf-token'])->getStatusCode());
-            self::assertSame($status, $this->post('/settings/mail/test-email', ['_token' => 'csrf-token'])->getStatusCode());
-            self::assertSame($status, $this->get('/legacy/settings?tab=mail')->getStatusCode());
-        }
-        self::assertSame([], $this->reads);
-        self::assertSame([], $this->saves);
-        self::assertSame(0, $this->mails);
-    }
-
-    public function testThePageEscapesDeclarationsAndNeverRendersSecrets(): void
-    {
-        $response = $this->get('/settings/general');
-        $page = (string) $response->getContent();
-
-        self::assertSame(200, $response->getStatusCode());
-        self::assertSame('no-store, private', $response->headers->get('Cache-Control'));
-        self::assertSame([[42, 'general']], $this->reads);
-        self::assertStringContainsString('Site &lt;b&gt;name&lt;/b&gt;', $page);
-        self::assertStringNotContainsString('Site <b>name</b>', $page);
-        self::assertStringContainsString('value="Kadupul &quot;NOC&quot;"', $page);
-        // Every secret renders as an empty password box with a blank-keeps note.
-        foreach (['settings_smtp_password', 'oauth_client_secret'] as $secret) {
-            self::assertMatchesRegularExpression('/<input type="password" id="setting-' . $secret . '" name="' . $secret . '" value=""/', $page);
-        }
-        self::assertStringContainsString('name="settings_smtp_password_confirm" value=""', $page);
-        self::assertStringNotContainsString('oauth_client_secret_confirm', $page);
-        // Only a text secret offers a clear box; a blank password already keeps its stored value.
-        self::assertStringContainsString('<input type="checkbox" id="setting-oauth_client_secret-clear" name="oauth_client_secret_clear" value="on">', $page);
-        self::assertStringNotContainsString('settings_smtp_password_clear', $page);
-        self::assertStringContainsString('Leave blank to keep the stored value.', $page);
-        // A plugin tab is listed and its field renders like core ones.
-        self::assertStringContainsString('href="/settings/fixture"', $page);
-        self::assertStringContainsString('<option value="b" selected>B</option>', $page);
-        self::assertStringContainsString('<option value="x" selected>X</option>', $page);
-        self::assertStringContainsString('<input type="checkbox" id="setting-boost_redirect" name="boost_redirect" value="on" checked disabled>', $page);
-        // Only rows without any value to save, such as a file upload, are read-only.
-        self::assertStringContainsString('<output id="setting-upload_row">kept</output>', $page);
-        self::assertStringNotContainsString('name="upload_row"', $page);
-        self::assertStringContainsString('name="_token"', $page);
-        // The test email form appears only on the Mail tab.
-        self::assertStringNotContainsString('/settings/mail/test-email', $page);
-        self::assertStringContainsString('action="/settings/mail/test-email"', (string) $this->get('/settings/mail')->getContent());
-        // A HEAD request carries no body.
-        self::assertSame('', (string) $this->kernel->handle(Request::create('/settings/general', 'HEAD'))->getContent());
-    }
-
-    public function testTheDefaultTabIsTheOneTheWorkerChose(): void
-    {
-        self::assertSame(200, $this->get('/settings')->getStatusCode());
-        self::assertSame([[42, null]], $this->reads);
-        // The worker falls back to the first tab for an unknown one; the route reports it as missing.
-        self::assertSame(404, $this->get('/settings/missing')->getStatusCode());
-        self::assertSame(404, $this->get('/settings/' . str_repeat('a', 65))->getStatusCode());
-    }
-
-    public function testASaveNeedsTheTokenAndWellFormedFields(): void
-    {
-        self::assertSame(403, $this->post('/settings/general', ['site_name' => 'x'])->getStatusCode());
-        self::assertSame(403, $this->post('/settings/general', ['site_name' => 'x', '_token' => 'csrf-token'], 'https://evil.example')->getStatusCode());
-        foreach ([
-            'nested list' => ['list' => [['x']]],
-            'keyed list' => ['list' => ['a' => 'x']],
-            'bad name' => ['bad name' => 'x'],
-            'invalid UTF-8' => ['site_name' => "\xff"],
-        ] as $case => $fields) {
-            self::assertSame(400, $this->post('/settings/general', $fields + ['_token' => 'csrf-token'])->getStatusCode(), $case);
-        }
-        self::assertSame(400, $this->post('/settings/general', array_fill_keys(array_map(static fn(int $i): string => 'f' . $i, range(1, 2001)), '') + ['_token' => 'csrf-token'])->getStatusCode());
-        self::assertSame(405, $this->post('/settings', ['_token' => 'csrf-token'])->getStatusCode());
-        self::assertSame([], $this->saves);
-        self::assertSame([], $this->reads);
-    }
-
-    public function testTheClearBoxReachesTheWorkerWithTheBlankSecret(): void
-    {
-        $this->result = new SettingsSaveResult('saved', [['level' => 'info', 'text' => 'Save Successful.']], [], false);
-        $response = $this->post('/settings/mail', ['oauth_client_secret' => '', 'oauth_client_secret_clear' => 'on', '_token' => 'csrf-token']);
-
-        self::assertSame(200, $response->getStatusCode());
-        // The worker applies the clear rule (SettingsWorkerTest); the route passes the box through unchanged.
-        self::assertSame([[42, 'mail', ['oauth_client_secret' => '', 'oauth_client_secret_clear' => 'on']]], $this->saves);
-    }
-
-    public function testASavedTabShowsTheWorkerMessages(): void
-    {
-        $this->result = new SettingsSaveResult('saved', [['level' => 'warning', 'text' => 'Settings save to Data Collector 3 skipped due to heartbeat.'],
-            ['level' => 'info', 'text' => 'Save Successful. <b>']], [], true);
-        $response = $this->post('/settings/general', ['site_name' => 'NOC', 'list' => ['a', 'b'], '_token' => 'csrf-token']);
-        $page = (string) $response->getContent();
-
-        self::assertSame(200, $response->getStatusCode());
-        self::assertSame([[42, 'general', ['site_name' => 'NOC', 'list' => ['a', 'b']]]], $this->saves);
-        self::assertStringContainsString('skipped due to heartbeat.', $page);
-        self::assertStringContainsString('Save Successful. &lt;b&gt;', $page);
-        self::assertStringContainsString('a follow-up step did not complete', $page);
-        // Saved values come from the worker's new page, not the request.
-        self::assertStringContainsString('value="Kadupul &quot;NOC&quot;"', $page);
-    }
-
-    public function testARefusedSaveRedisplaysInputButNotSecrets(): void
-    {
-        $this->result = new SettingsSaveResult('invalid', [['level' => 'error', 'text' => 'Passwords do not match, please retype.']], ['settings_smtp_password', 'site_name'], false);
-        $response = $this->post('/settings/general', ['site_name' => 'typed', 'settings_smtp_password' => 'typed-secret', 'settings_smtp_password_confirm' => 'other',
-            'oauth_client_secret' => 'typed-oauth', '_token' => 'csrf-token']);
-        $page = (string) $response->getContent();
-
-        self::assertSame(422, $response->getStatusCode());
-        self::assertStringContainsString('value="typed"', $page);
-        self::assertStringNotContainsString('typed-secret', $page);
-        self::assertStringNotContainsString('typed-oauth', $page);
-        self::assertMatchesRegularExpression('/name="site_name" value="typed"[^>]*aria-invalid="true"/', $page);
-        // An unchecked box stays unchecked on redisplay instead of reverting to the stored value.
-        self::assertStringContainsString('<input type="checkbox" id="setting-enable_feature" name="enable_feature" value="on">', $page);
-    }
-
-    public function testARefusedSaveRedisplaysGroupBoxesAndMarksTheRadioGroup(): void
-    {
-        $this->result = new SettingsSaveResult('invalid', [['level' => 'error', 'text' => 'Save Failed due to field input errors (Check red fields).']], ['fixture_mode'], false);
-        // Up was stored on; the refused submission cleared it and checked Down.
-        $response = $this->post('/settings/fixture', ['fixture_event_down' => 'on', 'fixture_mode' => 'c', '_token' => 'csrf-token']);
-        $page = (string) $response->getContent();
-
-        self::assertSame(422, $response->getStatusCode());
-        self::assertStringContainsString('<input type="checkbox" id="setting-fixture_event_up" name="fixture_event_up" value="on">', $page);
-        self::assertStringContainsString('<input type="checkbox" id="setting-fixture_event_down" name="fixture_event_down" value="on" checked>', $page);
-        // The radio role has no invalid state; the group carries it instead.
-        self::assertStringContainsString('<fieldset role="radiogroup" aria-invalid="true">', $page);
-        self::assertSame(0, preg_match('/type="radio"[^>]*aria-invalid/', $page));
-
-        $this->result = null;
-        $saved = (string) $this->post('/settings/fixture', ['fixture_mode' => 'b', '_token' => 'csrf-token'])->getContent();
-        // After a save the boxes show the stored values the worker read back.
-        self::assertStringContainsString('<input type="checkbox" id="setting-fixture_event_up" name="fixture_event_up" value="on" checked>', $saved);
-        self::assertStringContainsString('<fieldset role="radiogroup">', $saved);
-    }
-
-    public function testAFailedTestEmailIsNotReportedAsSent(): void
-    {
-        $this->mailFailure = new \RuntimeException('worker failed');
-        $response = $this->post('/settings/mail/test-email', ['_token' => 'csrf-token']);
-
-        self::assertSame(502, $response->getStatusCode());
-        self::assertSame('Test email outcome is uncertain. Check the log before retrying.', $response->getContent());
-        self::assertSame(1, $this->mails);
-    }
-
-    public function testWorkerFailuresAreNotReportedAsSaved(): void
-    {
-        $this->saveFailure = new \RuntimeException('worker failed');
-        $response = $this->post('/settings/general', ['site_name' => 'NOC', '_token' => 'csrf-token']);
-        self::assertSame(502, $response->getStatusCode());
-        self::assertSame('Save outcome is uncertain. Reload before retrying.', $response->getContent());
-
-        $this->saveFailure = null;
-        $this->result = new SettingsSaveResult('not_found', [], [], false);
-        self::assertSame(404, $this->post('/settings/gone', ['_token' => 'csrf-token'])->getStatusCode());
-    }
-
-    public function testTheTestEmailRunsOnlyFromAPostWithItsToken(): void
-    {
-        self::assertSame(405, $this->get('/settings/mail/test-email')->getStatusCode());
-        self::assertSame(403, $this->post('/settings/mail/test-email', [])->getStatusCode());
-        self::assertSame(403, $this->post('/settings/mail/test-email', ['_token' => 'csrf-token'], 'https://evil.example')->getStatusCode());
-        self::assertSame(0, $this->mails);
-
-        $response = $this->post('/settings/mail/test-email', ['_token' => 'csrf-token']);
-        $page = (string) $response->getContent();
-        self::assertSame(200, $response->getStatusCode());
-        self::assertSame(1, $this->mails);
-        self::assertStringContainsString('<output>Checking Configuration...<br>Sending &lt;b&gt;Message&lt;/b&gt;</output>', $page);
-        self::assertStringContainsString('Test Email Results', $page);
-        self::assertStringNotContainsString('role="status"', $page);
-    }
-
-    public function testLegacyLinksOpenTheSymfonyPageAndOldFormsChangeNothing(): void
-    {
-        self::assertSame('/settings', $this->get('/legacy/settings')->headers->get('Location'));
-        self::assertSame('/settings/mail', $this->get('/legacy/settings?tab=mail')->headers->get('Location'));
-        self::assertSame(400, $this->get('/legacy/settings?tab=../x')->getStatusCode());
-        self::assertSame(400, $this->get('/legacy/settings?tab[]=mail')->getStatusCode());
-        self::assertSame(400, $this->get('/legacy/settings?action=edit')->getStatusCode());
-        self::assertSame(405, $this->get('/legacy/settings?action=send_test')->getStatusCode());
-        self::assertSame(409, $this->post('/legacy/settings', ['action' => 'save', 'tab' => 'general', 'site_name' => 'x'])->getStatusCode());
-        self::assertSame([], $this->saves);
-        self::assertSame(0, $this->mails);
-    }
-
-    public function testTheInstallationLocaleTranslatesRefusals(): void
-    {
-        $this->locale = 'fr';
-        $this->denied = true;
-        $container = $this->kernel->getContainer()->get('test.service_container');
-        $pdo = new \PDO('sqlite::memory:');
-        $pdo->exec('CREATE TABLE settings(name TEXT, value TEXT)');
-        $database = $this->createMock(DatabaseConnection::class);
-        $database->method('get')->willReturn($pdo);
-        $container->set(DatabaseConnection::class, $database);
-        $container->set(LocalePreference::class, $this->createMock(LocalePreference::class));
-
-        self::assertSame('Accès refusé.', $this->kernel->handle(Request::create('/settings', 'GET', [], ['Cacti' => 'fixture']))->getContent());
-        $this->denied = false;
-        $response = $this->kernel->handle(Request::create('/settings/general', 'POST', ['_token' => 'csrf-token'], ['Cacti' => 'fixture'], server: ['HTTP_ORIGIN' => 'http://localhost']));
-        self::assertSame(200, $response->getStatusCode());
-        self::assertStringContainsString('Laissez vide pour conserver la valeur enregistrée.', (string) $response->getContent());
-    }
-
-    public function testAnOfflineCollectorGetsAControlledRefusal(): void
-    {
-        $directory = sys_get_temp_dir() . '/kadupul-settings-configuration-' . bin2hex(random_bytes(8));
-        mkdir($directory . '/include', 0700, true);
-        file_put_contents($directory . '/include/config.php', "<?php\n\$poller_id = 2;\n\$conn_mode = 'offline';\n\$database_hostname = 'collector-db';\n\$database_default = 'cacti';\n\$database_username = 'local';\n\$database_password = 'local';\n");
-        try {
-            $this->collector = new InstallationConfiguration($directory, $this->kernel->getContainer()->get('test.service_container')->get(RequestStack::class));
-            foreach (['/settings', '/settings/path', '/legacy/settings'] as $path) {
-                $response = $this->get($path);
-                self::assertSame(503, $response->getStatusCode(), $path);
-                self::assertSame('Settings are unavailable until this Data Collector can reach the main database.', $response->getContent());
-            }
-            $response = $this->post('/settings/mail/test-email', ['_token' => 'csrf-token']);
-            self::assertSame(503, $response->getStatusCode());
-            $response = $this->post('/settings/path', ['_token' => 'csrf-token']);
-            self::assertSame(503, $response->getStatusCode());
-            self::assertSame([], $this->saves);
-            self::assertSame(0, $this->mails);
-        } finally {
-            unlink($directory . '/include/config.php');
-            rmdir($directory . '/include');
-            rmdir($directory);
-        }
     }
 
     public function readPage(int $actor, ?string $tab): SettingsPage
@@ -365,7 +137,7 @@ final class SettingsRoutesTest extends TestCase
         return new SettingsTestEmail(['Checking Configuration...', 'Sending <b>Message</b>'], self::page('mail'));
     }
 
-    private static function page(string $tab): SettingsPage
+    protected static function page(string $tab): SettingsPage
     {
         $tabs = ['general' => 'General', 'mail' => 'Mail/Reporting/DNS', 'fixture' => 'Fixture <Plugin>'];
         if (!isset($tabs[$tab])) {
@@ -390,14 +162,240 @@ final class SettingsRoutesTest extends TestCase
             'local_paths' => 'NOTE: local'], false);
     }
 
-    private function get(string $uri): Response
+    protected function get(string $uri): Response
     {
         return $this->kernel->handle(Request::create($uri));
     }
 
     /** @param array<string, mixed> $fields */
-    private function post(string $uri, array $fields, string $origin = 'http://localhost'): Response
+    protected function post(string $uri, array $fields, string $origin = 'http://localhost'): Response
     {
         return $this->kernel->handle(Request::create($uri, 'POST', $fields, server: ['HTTP_ORIGIN' => $origin]));
     }
 }
+
+pest()->extend(SettingsRoutesFixture::class);
+
+test('anonymous and unauthorized requests stop before the worker', function (): void {
+    foreach ([[null, false, 401], [new Actor(42, 'operator'), true, 403]] as [$actor, $denied, $status]) {
+        $this->actor = $actor;
+        $this->denied = $denied;
+        expect($this->get('/settings')->getStatusCode())->toBe($status);
+        expect($this->get('/settings/mail')->getStatusCode())->toBe($status);
+        expect($this->post('/settings/general', ['site_name' => 'x', '_token' => 'csrf-token'])->getStatusCode())->toBe($status);
+        expect($this->post('/settings/mail/test-email', ['_token' => 'csrf-token'])->getStatusCode())->toBe($status);
+        expect($this->get('/legacy/settings?tab=mail')->getStatusCode())->toBe($status);
+    }
+    expect($this->reads)->toBe([]);
+    expect($this->saves)->toBe([]);
+    expect($this->mails)->toBe(0);
+});
+
+test('the page escapes declarations and never renders secrets', function (): void {
+    $response = $this->get('/settings/general');
+    $page = (string) $response->getContent();
+
+    expect($response->getStatusCode())->toBe(200);
+    expect($response->headers->get('Cache-Control'))->toBe('no-store, private');
+    expect($this->reads)->toBe([[42, 'general']]);
+    expect($page)->toContain('Site &lt;b&gt;name&lt;/b&gt;');
+    self::assertStringNotContainsString('Site <b>name</b>', $page);
+    expect($page)->toContain('value="Kadupul &quot;NOC&quot;"');
+    // Every secret renders as an empty password box with a blank-keeps note.
+    foreach (['settings_smtp_password', 'oauth_client_secret'] as $secret) {
+        self::assertMatchesRegularExpression('/<input type="password" id="setting-' . $secret . '" name="' . $secret . '" value=""/', $page);
+    }
+    expect($page)->toContain('name="settings_smtp_password_confirm" value=""');
+    self::assertStringNotContainsString('oauth_client_secret_confirm', $page);
+    // Only a text secret offers a clear box; a blank password already keeps its stored value.
+    expect($page)->toContain('<input type="checkbox" id="setting-oauth_client_secret-clear" name="oauth_client_secret_clear" value="on">');
+    self::assertStringNotContainsString('settings_smtp_password_clear', $page);
+    expect($page)->toContain('Leave blank to keep the stored value.');
+    // A plugin tab is listed and its field renders like core ones.
+    expect($page)->toContain('href="/settings/fixture"');
+    expect($page)->toContain('<option value="b" selected>B</option>');
+    expect($page)->toContain('<option value="x" selected>X</option>');
+    expect($page)->toContain('<input type="checkbox" id="setting-boost_redirect" name="boost_redirect" value="on" checked disabled>');
+    // Only rows without any value to save, such as a file upload, are read-only.
+    expect($page)->toContain('<output id="setting-upload_row">kept</output>');
+    self::assertStringNotContainsString('name="upload_row"', $page);
+    expect($page)->toContain('name="_token"');
+    // The test email form appears only on the Mail tab.
+    self::assertStringNotContainsString('/settings/mail/test-email', $page);
+    expect((string) $this->get('/settings/mail')->getContent())->toContain('action="/settings/mail/test-email"');
+    // A HEAD request carries no body.
+    expect((string) $this->kernel->handle(Request::create('/settings/general', 'HEAD'))->getContent())->toBe('');
+});
+
+test('the default tab is the one the worker chose', function (): void {
+    expect($this->get('/settings')->getStatusCode())->toBe(200);
+    expect($this->reads)->toBe([[42, null]]);
+    // The worker falls back to the first tab for an unknown one; the route reports it as missing.
+    expect($this->get('/settings/missing')->getStatusCode())->toBe(404);
+    expect($this->get('/settings/' . str_repeat('a', 65))->getStatusCode())->toBe(404);
+});
+
+test('a save needs the token and well formed fields', function (): void {
+    expect($this->post('/settings/general', ['site_name' => 'x'])->getStatusCode())->toBe(403);
+    expect($this->post('/settings/general', ['site_name' => 'x', '_token' => 'csrf-token'], 'https://evil.example')->getStatusCode())->toBe(403);
+    foreach ([
+        'nested list' => ['list' => [['x']]],
+        'keyed list' => ['list' => ['a' => 'x']],
+        'bad name' => ['bad name' => 'x'],
+        'invalid UTF-8' => ['site_name' => "\xff"],
+    ] as $case => $fields) {
+        expect($this->post('/settings/general', $fields + ['_token' => 'csrf-token'])->getStatusCode())->toBe(400, $case);
+    }
+    expect($this->post('/settings/general', array_fill_keys(array_map(static fn(int $i): string => 'f' . $i, range(1, 2001)), '') + ['_token' => 'csrf-token'])->getStatusCode())->toBe(400);
+    expect($this->post('/settings', ['_token' => 'csrf-token'])->getStatusCode())->toBe(405);
+    expect($this->saves)->toBe([]);
+    expect($this->reads)->toBe([]);
+});
+
+test('the clear box reaches the worker with the blank secret', function (): void {
+    $this->result = new SettingsSaveResult('saved', [['level' => 'info', 'text' => 'Save Successful.']], [], false);
+    $response = $this->post('/settings/mail', ['oauth_client_secret' => '', 'oauth_client_secret_clear' => 'on', '_token' => 'csrf-token']);
+
+    expect($response->getStatusCode())->toBe(200);
+    // The worker applies the clear rule (SettingsWorkerTest); the route passes the box through unchanged.
+    expect($this->saves)->toBe([[42, 'mail', ['oauth_client_secret' => '', 'oauth_client_secret_clear' => 'on']]]);
+});
+
+test('a saved tab shows the worker messages', function (): void {
+    $this->result = new SettingsSaveResult('saved', [['level' => 'warning', 'text' => 'Settings save to Data Collector 3 skipped due to heartbeat.'],
+        ['level' => 'info', 'text' => 'Save Successful. <b>']], [], true);
+    $response = $this->post('/settings/general', ['site_name' => 'NOC', 'list' => ['a', 'b'], '_token' => 'csrf-token']);
+    $page = (string) $response->getContent();
+
+    expect($response->getStatusCode())->toBe(200);
+    expect($this->saves)->toBe([[42, 'general', ['site_name' => 'NOC', 'list' => ['a', 'b']]]]);
+    expect($page)->toContain('skipped due to heartbeat.');
+    expect($page)->toContain('Save Successful. &lt;b&gt;');
+    expect($page)->toContain('a follow-up step did not complete');
+    // Saved values come from the worker's new page, not the request.
+    expect($page)->toContain('value="Kadupul &quot;NOC&quot;"');
+});
+
+test('a refused save redisplays input but not secrets', function (): void {
+    $this->result = new SettingsSaveResult('invalid', [['level' => 'error', 'text' => 'Passwords do not match, please retype.']], ['settings_smtp_password', 'site_name'], false);
+    $response = $this->post('/settings/general', ['site_name' => 'typed', 'settings_smtp_password' => 'typed-secret', 'settings_smtp_password_confirm' => 'other',
+        'oauth_client_secret' => 'typed-oauth', '_token' => 'csrf-token']);
+    $page = (string) $response->getContent();
+
+    expect($response->getStatusCode())->toBe(422);
+    expect($page)->toContain('value="typed"');
+    self::assertStringNotContainsString('typed-secret', $page);
+    self::assertStringNotContainsString('typed-oauth', $page);
+    self::assertMatchesRegularExpression('/name="site_name" value="typed"[^>]*aria-invalid="true"/', $page);
+    // An unchecked box stays unchecked on redisplay instead of reverting to the stored value.
+    expect($page)->toContain('<input type="checkbox" id="setting-enable_feature" name="enable_feature" value="on">');
+});
+
+test('a refused save redisplays group boxes and marks the radio group', function (): void {
+    $this->result = new SettingsSaveResult('invalid', [['level' => 'error', 'text' => 'Save Failed due to field input errors (Check red fields).']], ['fixture_mode'], false);
+    // Up was stored on; the refused submission cleared it and checked Down.
+    $response = $this->post('/settings/fixture', ['fixture_event_down' => 'on', 'fixture_mode' => 'c', '_token' => 'csrf-token']);
+    $page = (string) $response->getContent();
+
+    expect($response->getStatusCode())->toBe(422);
+    expect($page)->toContain('<input type="checkbox" id="setting-fixture_event_up" name="fixture_event_up" value="on">');
+    expect($page)->toContain('<input type="checkbox" id="setting-fixture_event_down" name="fixture_event_down" value="on" checked>');
+    // The radio role has no invalid state; the group carries it instead.
+    expect($page)->toContain('<fieldset role="radiogroup" aria-invalid="true">');
+    expect(preg_match('/type="radio"[^>]*aria-invalid/', $page))->toBe(0);
+
+    $this->result = null;
+    $saved = (string) $this->post('/settings/fixture', ['fixture_mode' => 'b', '_token' => 'csrf-token'])->getContent();
+    // After a save the boxes show the stored values the worker read back.
+    expect($saved)->toContain('<input type="checkbox" id="setting-fixture_event_up" name="fixture_event_up" value="on" checked>');
+    expect($saved)->toContain('<fieldset role="radiogroup">');
+});
+
+test('a failed test email is not reported as sent', function (): void {
+    $this->mailFailure = new \RuntimeException('worker failed');
+    $response = $this->post('/settings/mail/test-email', ['_token' => 'csrf-token']);
+
+    expect($response->getStatusCode())->toBe(502);
+    expect($response->getContent())->toBe('Test email outcome is uncertain. Check the log before retrying.');
+    expect($this->mails)->toBe(1);
+});
+
+test('worker failures are not reported as saved', function (): void {
+    $this->saveFailure = new \RuntimeException('worker failed');
+    $response = $this->post('/settings/general', ['site_name' => 'NOC', '_token' => 'csrf-token']);
+    expect($response->getStatusCode())->toBe(502);
+    expect($response->getContent())->toBe('Save outcome is uncertain. Reload before retrying.');
+
+    $this->saveFailure = null;
+    $this->result = new SettingsSaveResult('not_found', [], [], false);
+    expect($this->post('/settings/gone', ['_token' => 'csrf-token'])->getStatusCode())->toBe(404);
+});
+
+test('the test email runs only from a post with its token', function (): void {
+    expect($this->get('/settings/mail/test-email')->getStatusCode())->toBe(405);
+    expect($this->post('/settings/mail/test-email', [])->getStatusCode())->toBe(403);
+    expect($this->post('/settings/mail/test-email', ['_token' => 'csrf-token'], 'https://evil.example')->getStatusCode())->toBe(403);
+    expect($this->mails)->toBe(0);
+
+    $response = $this->post('/settings/mail/test-email', ['_token' => 'csrf-token']);
+    $page = (string) $response->getContent();
+    expect($response->getStatusCode())->toBe(200);
+    expect($this->mails)->toBe(1);
+    expect($page)->toContain('<output>Checking Configuration...<br>Sending &lt;b&gt;Message&lt;/b&gt;</output>');
+    expect($page)->toContain('Test Email Results');
+    self::assertStringNotContainsString('role="status"', $page);
+});
+
+test('legacy links open the symfony page and old forms change nothing', function (): void {
+    expect($this->get('/legacy/settings')->headers->get('Location'))->toBe('/settings');
+    expect($this->get('/legacy/settings?tab=mail')->headers->get('Location'))->toBe('/settings/mail');
+    expect($this->get('/legacy/settings?tab=../x')->getStatusCode())->toBe(400);
+    expect($this->get('/legacy/settings?tab[]=mail')->getStatusCode())->toBe(400);
+    expect($this->get('/legacy/settings?action=edit')->getStatusCode())->toBe(400);
+    expect($this->get('/legacy/settings?action=send_test')->getStatusCode())->toBe(405);
+    expect($this->post('/legacy/settings', ['action' => 'save', 'tab' => 'general', 'site_name' => 'x'])->getStatusCode())->toBe(409);
+    expect($this->saves)->toBe([]);
+    expect($this->mails)->toBe(0);
+});
+
+test('the installation locale translates refusals', function (): void {
+    $this->locale = 'fr';
+    $this->denied = true;
+    $container = $this->kernel->getContainer()->get('test.service_container');
+    $pdo = new \PDO('sqlite::memory:');
+    $pdo->exec('CREATE TABLE settings(name TEXT, value TEXT)');
+    $database = $this->createMock(DatabaseConnection::class);
+    $database->method('get')->willReturn($pdo);
+    $container->set(DatabaseConnection::class, $database);
+    $container->set(LocalePreference::class, $this->createMock(LocalePreference::class));
+
+    expect($this->kernel->handle(Request::create('/settings', 'GET', [], ['Cacti' => 'fixture']))->getContent())->toBe('Accès refusé.');
+    $this->denied = false;
+    $response = $this->kernel->handle(Request::create('/settings/general', 'POST', ['_token' => 'csrf-token'], ['Cacti' => 'fixture'], server: ['HTTP_ORIGIN' => 'http://localhost']));
+    expect($response->getStatusCode())->toBe(200);
+    expect((string) $response->getContent())->toContain('Laissez vide pour conserver la valeur enregistrée.');
+});
+
+test('an offline collector gets a controlled refusal', function (): void {
+    $directory = sys_get_temp_dir() . '/kadupul-settings-configuration-' . bin2hex(random_bytes(8));
+    mkdir($directory . '/include', 0700, true);
+    file_put_contents($directory . '/include/config.php', "<?php\n\$poller_id = 2;\n\$conn_mode = 'offline';\n\$database_hostname = 'collector-db';\n\$database_default = 'cacti';\n\$database_username = 'local';\n\$database_password = 'local';\n");
+    try {
+        $this->collector = new InstallationConfiguration($directory, $this->kernel->getContainer()->get('test.service_container')->get(RequestStack::class));
+        foreach (['/settings', '/settings/path', '/legacy/settings'] as $path) {
+            $response = $this->get($path);
+            expect($response->getStatusCode())->toBe(503, $path);
+            expect($response->getContent())->toBe('Settings are unavailable until this Data Collector can reach the main database.');
+        }
+        $response = $this->post('/settings/mail/test-email', ['_token' => 'csrf-token']);
+        expect($response->getStatusCode())->toBe(503);
+        $response = $this->post('/settings/path', ['_token' => 'csrf-token']);
+        expect($response->getStatusCode())->toBe(503);
+        expect($this->saves)->toBe([]);
+        expect($this->mails)->toBe(0);
+    } finally {
+        unlink($directory . '/include/config.php');
+        rmdir($directory . '/include');
+        rmdir($directory);
+    }
+});

@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\AuditDatabase;
 
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
@@ -37,447 +39,416 @@ use Kadupul\Platform\Domain\Schema\PluginSchemaChanges;
 use Kadupul\Platform\Domain\Schema\TableAudit;
 use Kadupul\Platform\Domain\Schema\TableStatus;
 use PHPUnit\Framework\MockObject\MockObject;
-use PHPUnit\Framework\TestCase;
 
-final class AuditDatabaseTest extends TestCase
+beforeEach(function (): void {
+    $this->events = [];
+});
+
+function audit(SchemaAudit $schema, AuditBaselineStore $baseline, ?InstallationUpgrade $upgrade = null, bool $allowed = true, bool $collector = false): AuditDatabase
 {
-    /** @var list<AuditEvent> */
-    private array $events = [];
+    $operator = test()->createStub(ConsoleOperator::class);
+    $operator->method('actor')->willReturn(new Actor(1, 'admin'));
+    $operator->method('canUpgradeInstallation')->willReturn($allowed);
+    $maintenance = test()->createStub(DatabaseMaintenance::class);
+    $maintenance->method('isRemoteCollector')->willReturn($collector);
+    $trail = test()->createStub(AuditTrail::class);
+    $trail->method('record')->willReturnCallback(function (AuditEvent $event): void {
+        test()->events = [...test()->events, $event];
+    });
 
-    private function audit(SchemaAudit $schema, AuditBaselineStore $baseline, ?InstallationUpgrade $upgrade = null, bool $allowed = true, bool $collector = false): AuditDatabase
-    {
-        $operator = $this->createStub(ConsoleOperator::class);
-        $operator->method('actor')->willReturn(new Actor(1, 'admin'));
-        $operator->method('canUpgradeInstallation')->willReturn($allowed);
-        $maintenance = $this->createStub(DatabaseMaintenance::class);
-        $maintenance->method('isRemoteCollector')->willReturn($collector);
-        $trail = $this->createStub(AuditTrail::class);
-        $trail->method('record')->willReturnCallback(function (AuditEvent $event): void {
-            $this->events[] = $event;
-        });
+    return new AuditDatabase(new MaintenanceTarget($operator, $maintenance), $maintenance, $schema, $baseline, $upgrade ?? test()->createMock(InstallationUpgrade::class), new SchemaChangeAudit($trail));
+}
 
-        return new AuditDatabase(new MaintenanceTarget($operator, $maintenance), $maintenance, $schema, $baseline, $upgrade ?? $this->createMock(InstallationUpgrade::class), new SchemaChangeAudit($trail));
-    }
+/** poller_command lost its poller_id column's default and gained an index. */
+function catalog(): AuditCatalog
+{
+    $columns = [['Field' => 'poller_id', 'Type' => 'int(10) unsigned', 'Null' => 'NO', 'Key' => '', 'Default' => null, 'Extra' => '']];
+    $indexes = [['Table' => 'poller_command', 'Non_unique' => '1', 'Key_name' => 'stray', 'Seq_in_index' => '1', 'Column_name' => 'poller_id',
+        'Collation' => 'A', 'Cardinality' => '0', 'Sub_part' => null, 'Packed' => null, 'Null' => '', 'Index_type' => 'BTREE', 'Comment' => '']];
 
-    /** poller_command lost its poller_id column's default and gained an index. */
-    private static function catalog(): AuditCatalog
-    {
-        $columns = [['Field' => 'poller_id', 'Type' => 'int(10) unsigned', 'Null' => 'NO', 'Key' => '', 'Default' => null, 'Extra' => '']];
-        $indexes = [['Table' => 'poller_command', 'Non_unique' => '1', 'Key_name' => 'stray', 'Seq_in_index' => '1', 'Column_name' => 'poller_id',
-            'Collation' => 'A', 'Cardinality' => '0', 'Sub_part' => null, 'Packed' => null, 'Null' => '', 'Index_type' => 'BTREE', 'Comment' => '']];
+    return new AuditCatalog([
+        new LiveTable('poller_command', new TableStatus('InnoDB', 'utf8mb4_unicode_ci', 'Dynamic', 0), $columns, $indexes),
+        new LiveTable('thold_data', new TableStatus('InnoDB', 'utf8mb4_unicode_ci', 'Dynamic', 0), [], []),
+    ], PluginSchemaChanges::none());
+}
 
-        return new AuditCatalog([
-            new LiveTable('poller_command', new TableStatus('InnoDB', 'utf8mb4_unicode_ci', 'Dynamic', 0), $columns, $indexes),
-            new LiveTable('thold_data', new TableStatus('InnoDB', 'utf8mb4_unicode_ci', 'Dynamic', 0), [], []),
-        ], PluginSchemaChanges::none());
-    }
+function baseline(): AuditBaseline
+{
+    return new AuditBaseline([new BaselineColumn('poller_command', 1, 'poller_id', 'int(10) unsigned', 'NO', '', '7', '')], []);
+}
 
-    private static function baseline(): AuditBaseline
-    {
-        return new AuditBaseline([new BaselineColumn('poller_command', 1, 'poller_id', 'int(10) unsigned', 'NO', '', '7', '')], []);
-    }
+test('case insensitive baseline matching does not invent a missing table', function (): void {
+    $live = new LiveTable('Host', new TableStatus('InnoDB', 'utf8mb4_unicode_ci', 'Dynamic', 0), [
+        ['Field' => 'id', 'Type' => 'int', 'Null' => 'NO', 'Key' => '', 'Default' => '0', 'Extra' => ''],
+    ], []);
+    $schema = schema('1.3.0', new AuditCatalog([$live], PluginSchemaChanges::none()));
+    $baseline = new AuditBaseline([new BaselineColumn('host', 1, 'id', 'int', 'NO', '', '0', '')], []);
 
-    public function testCaseInsensitiveBaselineMatchingDoesNotInventAMissingTable(): void
-    {
-        $live = new LiveTable('Host', new TableStatus('InnoDB', 'utf8mb4_unicode_ci', 'Dynamic', 0), [
-            ['Field' => 'id', 'Type' => 'int', 'Null' => 'NO', 'Key' => '', 'Default' => '0', 'Extra' => ''],
-        ], []);
-        $schema = $this->schema('1.3.0', new AuditCatalog([$live], PluginSchemaChanges::none()));
-        $baseline = new AuditBaseline([new BaselineColumn('host', 1, 'id', 'int', 'NO', '', '0', '')], []);
+    $report = audit($schema, store($baseline))(AuditMode::Report, false, null, false);
 
-        $report = $this->audit($schema, $this->store($baseline))(AuditMode::Report, false, null, false);
+    expect(array_map(static fn(TableAudit $table): string => $table->table, $report->tables))->toBe(['Host'])
+        ->and($report->alters)->toBe([])
+        ->and($report->tables[0]->errors)->toBe(0);
+});
 
-        self::assertSame(['Host'], array_map(static fn(TableAudit $table): string => $table->table, $report->tables));
-        self::assertSame([], $report->alters);
-        self::assertSame(0, $report->tables[0]->errors);
-    }
+function schema(string $version = '1.3.0', ?AuditCatalog $catalog = null): SchemaAudit&MockObject
+{
+    $schema = test()->createMock(SchemaAudit::class);
+    $schema->method('codeVersion')->willReturn('1.3.0');
+    $schema->method('databaseVersion')->willReturn($version);
+    $schema->method('catalog')->willReturn($catalog ?? catalog());
+    $schema->method('statement')->willReturn('ALTER TABLE `poller_command` typed');
 
-    private function schema(string $version = '1.3.0', ?AuditCatalog $catalog = null): SchemaAudit&MockObject
-    {
-        $schema = $this->createMock(SchemaAudit::class);
-        $schema->method('codeVersion')->willReturn('1.3.0');
-        $schema->method('databaseVersion')->willReturn($version);
-        $schema->method('catalog')->willReturn($catalog ?? self::catalog());
-        $schema->method('statement')->willReturn('ALTER TABLE `poller_command` typed');
+    return $schema;
+}
 
-        return $schema;
-    }
+function listing(AuditCatalog $catalog): SchemaAudit
+{
+    $schema = test()->createStub(SchemaAudit::class);
+    $schema->method('codeVersion')->willReturn('1.3.0');
+    $schema->method('databaseVersion')->willReturn('1.3.0');
+    $schema->method('catalog')->willReturn($catalog);
 
-    private function listing(AuditCatalog $catalog): SchemaAudit
-    {
-        $schema = $this->createStub(SchemaAudit::class);
-        $schema->method('codeVersion')->willReturn('1.3.0');
-        $schema->method('databaseVersion')->willReturn('1.3.0');
-        $schema->method('catalog')->willReturn($catalog);
+    return $schema;
+}
 
-        return $schema;
-    }
+function store(?AuditBaseline $baseline = null): AuditBaselineStore&MockObject
+{
+    $store = test()->createMock(AuditBaselineStore::class);
+    $store->method('read')->willReturn($baseline ?? baseline());
 
-    private function store(?AuditBaseline $baseline = null): AuditBaselineStore&MockObject
-    {
-        $store = $this->createMock(AuditBaselineStore::class);
-        $store->method('read')->willReturn($baseline ?? self::baseline());
+    return $store;
+}
 
-        return $store;
-    }
+/** @return list<array{0: string, 1: string, 2: string}> */
+function events(): array
+{
+    return array_map(static fn(AuditEvent $e): array => [$e->action, $e->targetType . ' ' . $e->targetId, $e->outcome], test()->events);
+}
 
-    /** @return list<array{0: string, 1: string, 2: string}> */
-    private function events(): array
-    {
-        return array_map(static fn(AuditEvent $e): array => [$e->action, $e->targetType . ' ' . $e->targetId, $e->outcome], $this->events);
-    }
+test('a report loads the baseline then audits every table', function (): void {
+    $store = store();
+    $store->expects($this->once())->method('reset')->with(DatabaseTarget::Local)->willReturn(null);
+    $store->expects($this->once())->method('replace')->with(DatabaseTarget::Local, baseline())->willReturn(true);
+    $schema = schema();
+    $schema->expects($this->never())->method('alter');
 
-    public function testAReportLoadsTheBaselineThenAuditsEveryTable(): void
-    {
-        $store = $this->store();
-        $store->expects(self::once())->method('reset')->with(DatabaseTarget::Local)->willReturn(null);
-        $store->expects(self::once())->method('replace')->with(DatabaseTarget::Local, self::baseline())->willReturn(true);
-        $schema = $this->schema();
-        $schema->expects(self::never())->method('alter');
+    $report = audit($schema, $store)(AuditMode::Report, false, null, true);
 
-        $report = $this->audit($schema, $store)(AuditMode::Report, false, null, true);
-
-        self::assertSame([AuditOutcome::Completed, BaselineOutcome::Loaded], [$report->outcome, $report->baseline]);
-        self::assertSame(['poller_command', 'thold_data'], array_map(static fn($table): string => $table->table, $report->tables));
-        self::assertSame(["ERROR Col: 'poller_id', Attribute 'Default' invalid. Should be: '7', Is: NULL", "WARNING Index: 'stray', does not exist in default Kadupul.  Dropping."], $report->tables[0]->findings);
-        self::assertSame([], $report->alters);
-        self::assertSame([
+    expect([$report->outcome, $report->baseline])->toBe([AuditOutcome::Completed, BaselineOutcome::Loaded])
+        ->and(array_map(static fn($table): string => $table->table, $report->tables))->toBe(['poller_command', 'thold_data'])
+        ->and($report->tables[0]->findings)->toBe(["ERROR Col: 'poller_id', Attribute 'Default' invalid. Should be: '7', Is: NULL", "WARNING Index: 'stray', does not exist in default Kadupul.  Dropping."])
+        ->and($report->alters)->toBe([])
+        ->and(events())->toBe([
             ['database.audit', 'database-maintenance local:audit-schema-reset', 'succeeded'],
             ['database.audit', 'database-table local:table_columns', 'succeeded'],
             ['database.audit', 'database-table local:table_indexes', 'succeeded'],
-        ], $this->events());
-    }
+        ]);
+});
 
-    public function testARepairSendsEachBuildableAlterAndAuditsIt(): void
-    {
-        $store = $this->store();
-        $store->method('replace')->willReturn(true);
-        $schema = $this->schema();
-        $schema->expects(self::once())->method('alter')->with(DatabaseTarget::Local, self::callback(static fn($alter): bool => $alter->table === 'poller_command'), self::catalog()->table('poller_command'))->willReturn(false);
+test('a repair sends each buildable alter and audits it', function (): void {
+    $store = store();
+    $store->method('replace')->willReturn(true);
+    $schema = schema();
+    $schema->expects($this->once())->method('alter')->with(DatabaseTarget::Local, $this->callback(static fn($alter): bool => $alter->table === 'poller_command'), catalog()->table('poller_command'))->willReturn(false);
 
-        $report = $this->audit($schema, $store)(AuditMode::Repair, false, null, true);
+    $report = audit($schema, $store)(AuditMode::Repair, false, null, true);
 
-        self::assertSame([['table' => 'poller_command', 'legacy' => "ALTER TABLE `poller_command`\n   MODIFY COLUMN `poller_id` int(10) unsigned NOT NULL DEFAULT '7',\n   DROP INDEX stray,\n   ROW_FORMAT=Dynamic CHARSET=utf8mb4;",
-            'result' => AlterResult::Failed, 'statement' => 'ALTER TABLE `poller_command` typed']], $report->alters);
-        self::assertSame(['database.audit', 'database-table local:poller_command', 'failed'], $this->events()[3]);
-        self::assertSame(1, $report->failed());
-    }
+    expect($report->alters)->toBe([['table' => 'poller_command', 'legacy' => "ALTER TABLE `poller_command`\n   MODIFY COLUMN `poller_id` int(10) unsigned NOT NULL DEFAULT '7',\n   DROP INDEX stray,\n   ROW_FORMAT=Dynamic CHARSET=utf8mb4;",
+        'result' => AlterResult::Failed, 'statement' => 'ALTER TABLE `poller_command` typed']])
+        ->and(events()[3])->toBe(['database.audit', 'database-table local:poller_command', 'failed'])
+        ->and($report->failed())->toBe(1);
+});
 
-    public function testADeletedBaselineTableIsReportedAndNeverRecreatedByRepair(): void
-    {
-        $baseline = new AuditBaseline([
-            new BaselineColumn('poller_command', 1, 'poller_id', 'int(10) unsigned', 'NO', '', '7', ''),
-            new BaselineColumn('data_debug', 1, 'id', 'int(10) unsigned', 'NO', 'PRI', null, 'auto_increment'),
-        ], []);
-        $store = $this->store($baseline);
-        $store->method('replace')->willReturn(true);
-        $schema = $this->schema();
-        $schema->method('alter')->willReturn(true);
+test('a deleted baseline table is reported and never recreated by repair', function (): void {
+    $baseline = new AuditBaseline([
+        new BaselineColumn('poller_command', 1, 'poller_id', 'int(10) unsigned', 'NO', '', '7', ''),
+        new BaselineColumn('data_debug', 1, 'id', 'int(10) unsigned', 'NO', 'PRI', null, 'auto_increment'),
+    ], []);
+    $store = store($baseline);
+    $store->method('replace')->willReturn(true);
+    $schema = schema();
+    $schema->method('alter')->willReturn(true);
 
-        $report = $this->audit($schema, $store)(AuditMode::Repair, false, null, true);
+    $report = audit($schema, $store)(AuditMode::Repair, false, null, true);
 
-        $missing = array_find($report->tables, static fn(TableAudit $table): bool => $table->table === 'data_debug');
-        self::assertNotNull($missing);
-        self::assertSame([AuditTableStatus::Missing, 1, []], [$missing->status, $missing->errors, $missing->clauses]);
-        self::assertSame(['poller_command'], array_column($report->alters, 'table'));
-        self::assertSame(1, $report->failed());
-    }
+    $missing = array_find($report->tables, static fn(TableAudit $table): bool => $table->table === 'data_debug');
+    expect($missing)->not->toBeNull()
+        ->and([$missing->status, $missing->errors, $missing->clauses])->toBe([AuditTableStatus::Missing, 1, []])
+        ->and(array_column($report->alters, 'table'))->toBe(['poller_command'])
+        ->and($report->failed())->toBe(1);
+});
 
-    public function testAnUnbuildableAlterFailsWithoutAStatement(): void
-    {
-        $store = $this->store(new AuditBaseline([new BaselineColumn('poller_command', 1, 'poller_id', 'int(10) unsigned', 'NO', '', '7', '')], [
-            new BaselineIndex('poller_command', 1, 'poller_id', 1, 'poller_id', 'A', 0, null, null, '', null, ''),
-        ]));
-        $store->method('replace')->willReturn(true);
-        $schema = $this->schema();
-        $schema->expects(self::never())->method('statement');
-        $schema->expects(self::never())->method('alter');
+test('an unbuildable alter fails without a statement', function (): void {
+    $store = store(new AuditBaseline([new BaselineColumn('poller_command', 1, 'poller_id', 'int(10) unsigned', 'NO', '', '7', '')], [
+        new BaselineIndex('poller_command', 1, 'poller_id', 1, 'poller_id', 'A', 0, null, null, '', null, ''),
+    ]));
+    $store->method('replace')->willReturn(true);
+    $schema = schema();
+    $schema->expects($this->never())->method('statement');
+    $schema->expects($this->never())->method('alter');
 
-        $report = $this->audit($schema, $store)(AuditMode::Repair, false, null, true);
+    $report = audit($schema, $store)(AuditMode::Repair, false, null, true);
 
-        self::assertSame([AlterResult::Failed, null], [$report->alters[0]['result'], $report->alters[0]['statement']]);
-        self::assertSame(['database.audit', 'database-table local:poller_command', 'failed'], $this->events()[3]);
-    }
+    expect([$report->alters[0]['result'], $report->alters[0]['statement']])->toBe([AlterResult::Failed, null])
+        ->and(events()[3])->toBe(['database.audit', 'database-table local:poller_command', 'failed']);
+});
 
-    public function testADryRunChangesNothingAndPlansTheAlters(): void
-    {
-        $store = $this->store();
-        $store->expects(self::never())->method('reset');
-        $store->expects(self::never())->method('replace');
-        $schema = $this->schema();
-        $schema->expects(self::never())->method('alter');
+test('a dry run changes nothing and plans the alters', function (): void {
+    $store = store();
+    $store->expects($this->never())->method('reset');
+    $store->expects($this->never())->method('replace');
+    $schema = schema();
+    $schema->expects($this->never())->method('alter');
 
-        $report = $this->audit($schema, $store)(AuditMode::Repair, false, null, false);
+    $report = audit($schema, $store)(AuditMode::Repair, false, null, false);
 
-        self::assertSame([BaselineOutcome::Planned, true, AlterResult::Planned, 'ALTER TABLE `poller_command` typed'], [$report->baseline, $report->dryRun, $report->alters[0]['result'], $report->alters[0]['statement']]);
-        self::assertSame([], $this->events);
-    }
+    expect([$report->baseline, $report->dryRun, $report->alters[0]['result'], $report->alters[0]['statement']])->toBe([BaselineOutcome::Planned, true, AlterResult::Planned, 'ALTER TABLE `poller_command` typed'])
+        ->and($this->events)->toBe([]);
+});
 
-    public function testInvalidDryRunAndAltersNeverReadTheLiveCatalog(): void
-    {
-        foreach ([AuditMode::Report, AuditMode::Alters] as $mode) {
-            foreach ([null, new InvalidAuditSchema(3)] as $problem) {
-                $this->events = [];
-                $store = $this->createMock(AuditBaselineStore::class);
-                $problem === null ? $store->method('read')->willReturn(null) : $store->method('read')->willThrowException($problem);
-                $store->expects(self::never())->method('reset');
-                $store->expects(self::never())->method('replace');
-                $schema = $this->schema();
-                $schema->expects(self::never())->method('catalog');
-                $report = $this->audit($schema, $store)($mode, false, null, false);
-                self::assertSame($problem === null ? BaselineOutcome::FileMissing : BaselineOutcome::Unparsable, $report->baseline);
-                self::assertSame([], $report->tables);
-                self::assertSame([], $report->alters);
-                self::assertSame([], $this->events());
-            }
-        }
-    }
-
-    public function testAMissingFileStopsBeforeResetOrComparison(): void
-    {
-        $store = $this->createMock(AuditBaselineStore::class);
-        $store->method('read')->willReturn(null);
-        $store->expects(self::never())->method('reset');
-        $store->expects(self::never())->method('replace');
-        $schema = $this->schema();
-
-        $report = $this->audit($schema, $store)(AuditMode::Report, false, null, true);
-
-        self::assertSame(BaselineOutcome::FileMissing, $report->baseline);
-        self::assertSame([], $report->tables);
-        self::assertSame(1, $report->failed());
-        self::assertSame([], $this->events());
-        self::assertSame([], $report->alters);
-    }
-
-    /** Invalid input cannot mutate tables or authorize schema comparison. */
-    public function testAMissingOrUnparsableFileRecordsNoMutations(): void
-    {
+test('invalid dry run and alters never read the live catalog', function (): void {
+    foreach ([AuditMode::Report, AuditMode::Alters] as $mode) {
         foreach ([null, new InvalidAuditSchema(3)] as $problem) {
             $this->events = [];
             $store = $this->createMock(AuditBaselineStore::class);
             $problem === null ? $store->method('read')->willReturn(null) : $store->method('read')->willThrowException($problem);
-            $store->expects(self::never())->method('reset');
-            $store->expects(self::never())->method('replace');
-
-            $report = $this->audit($this->schema(), $store)(AuditMode::Repair, false, null, true);
-
-            self::assertSame([], $this->events());
-            self::assertSame(1, $report->failed());
+            $store->expects($this->never())->method('reset');
+            $store->expects($this->never())->method('replace');
+            $schema = schema();
+            $schema->expects($this->never())->method('catalog');
+            $report = audit($schema, $store)($mode, false, null, false);
+            expect($report->baseline)->toBe($problem === null ? BaselineOutcome::FileMissing : BaselineOutcome::Unparsable)
+                ->and($report->tables)->toBe([])
+                ->and($report->alters)->toBe([])
+                ->and(events())->toBe([]);
         }
     }
+});
 
-    public function testAFailedReloadStopsBeforeComparisonAndRepair(): void
-    {
-        $store = $this->store();
-        $store->method('reset')->willReturn(null);
-        $store->expects(self::once())->method('replace')->willReturn(false);
-        $schema = $this->schema();
-        $schema->expects(self::never())->method('alter');
+test('a missing file stops before reset or comparison', function (): void {
+    $store = $this->createMock(AuditBaselineStore::class);
+    $store->method('read')->willReturn(null);
+    $store->expects($this->never())->method('reset');
+    $store->expects($this->never())->method('replace');
+    $schema = schema();
 
-        $report = $this->audit($schema, $store)(AuditMode::Report, false, null, true);
+    $report = audit($schema, $store)(AuditMode::Report, false, null, true);
 
-        self::assertSame(BaselineOutcome::LoadFailed, $report->baseline);
-        // A failed publication cannot produce an audit result.
-        self::assertSame([], $report->tables);
-        self::assertSame([], $report->alters);
-        self::assertSame(1, $report->failed());
-        self::assertSame([
+    expect($report->baseline)->toBe(BaselineOutcome::FileMissing)
+        ->and($report->tables)->toBe([])
+        ->and($report->failed())->toBe(1)
+        ->and(events())->toBe([])
+        ->and($report->alters)->toBe([]);
+});
+
+// Invalid input cannot mutate tables or authorize schema comparison.
+test('a missing or unparsable file records no mutations', function (): void {
+    foreach ([null, new InvalidAuditSchema(3)] as $problem) {
+        $this->events = [];
+        $store = $this->createMock(AuditBaselineStore::class);
+        $problem === null ? $store->method('read')->willReturn(null) : $store->method('read')->willThrowException($problem);
+        $store->expects($this->never())->method('reset');
+        $store->expects($this->never())->method('replace');
+
+        $report = audit(schema(), $store)(AuditMode::Repair, false, null, true);
+
+        expect(events())->toBe([])
+            ->and($report->failed())->toBe(1);
+    }
+});
+
+test('a failed reload stops before comparison and repair', function (): void {
+    $store = store();
+    $store->method('reset')->willReturn(null);
+    $store->expects($this->once())->method('replace')->willReturn(false);
+    $schema = schema();
+    $schema->expects($this->never())->method('alter');
+
+    $report = audit($schema, $store)(AuditMode::Report, false, null, true);
+
+    expect($report->baseline)->toBe(BaselineOutcome::LoadFailed);
+    // A failed publication cannot produce an audit result.
+    expect($report->tables)->toBe([])
+        ->and($report->alters)->toBe([])
+        ->and($report->failed())->toBe(1)
+        ->and(events())->toBe([
             ['database.audit', 'database-maintenance local:audit-schema-reset', 'succeeded'],
             ['database.audit', 'database-table local:table_columns', 'failed'],
             ['database.audit', 'database-table local:table_indexes', 'failed'],
-        ], $this->events());
+        ]);
+});
+
+test('an unparsable file is reported with its line', function (): void {
+    $store = $this->createMock(AuditBaselineStore::class);
+    $store->method('read')->willThrowException(new InvalidAuditSchema(42));
+    $store->method('reset')->willReturn(null);
+    $store->expects($this->never())->method('replace');
+
+    $report = audit(schema(), $store)(AuditMode::Create, false, null, true);
+
+    expect([$report->baseline, $report->unparsableLine])->toBe([BaselineOutcome::Unparsable, 42]);
+});
+
+test('a create failure stops the run', function (): void {
+    $store = store();
+    $store->method('reset')->willReturn('table_indexes');
+    $schema = schema();
+    $schema->expects($this->never())->method('catalog');
+
+    $report = audit($schema, $store)(AuditMode::Repair, false, null, true);
+
+    expect([$report->baseline, $report->uncreated])->toBe([BaselineOutcome::CreateFailed, 'table_indexes'])
+        ->and(events()[0][2])->toBe('failed');
+});
+
+test('an older database stops without upgrade', function (): void {
+    $store = store();
+    $store->expects($this->never())->method('reset');
+
+    expect(audit(schema('1.2.31'), $store)(AuditMode::Report, false, null, true)->outcome)->toBe(AuditOutcome::UpgradeRequired);
+});
+
+test('the upgrade runs first and is audited', function (): void {
+    $upgrade = $this->createMock(InstallationUpgrade::class);
+    $upgrade->expects($this->once())->method('run')->willReturn(new UpgradeOutput("upgraded\n", '', true));
+    $store = store();
+    $store->method('replace')->willReturn(true);
+
+    $report = audit(schema('1.2.31'), $store, $upgrade)(AuditMode::Create, true, null, true);
+
+    expect($report->upgrade->stdout)->toBe("upgraded\n")
+        ->and(events()[0])->toBe(['database.audit', 'database-maintenance local:upgrade', 'succeeded']);
+});
+
+test('a failed upgrade stops before the mode touches anything', function (): void {
+    $upgrade = $this->createStub(InstallationUpgrade::class);
+    $upgrade->method('run')->willReturn(new UpgradeOutput("half way\n", '', false));
+    $store = store();
+    $store->expects($this->never())->method('reset');
+    $store->expects($this->never())->method('replace');
+    $schema = schema('1.2.31');
+    $schema->expects($this->never())->method('catalog');
+    $schema->expects($this->never())->method('alter');
+
+    $report = audit($schema, $store, $upgrade)(AuditMode::Repair, true, null, true);
+
+    expect([$report->outcome, $report->mode, $report->dryRun, $report->upgrade?->stdout])->toBe([AuditOutcome::UpgradeFailed, AuditMode::Repair, false, "half way\n"])
+        ->and($report->failed())->toBe(1)
+        ->and(events())->toBe([['database.audit', 'database-maintenance local:upgrade', 'failed']]);
+});
+
+test('a successful upgrade still runs the repair', function (): void {
+    $upgrade = $this->createStub(InstallationUpgrade::class);
+    $upgrade->method('run')->willReturn(new UpgradeOutput('', '', true));
+    $store = store();
+    $store->method('replace')->willReturn(true);
+    $schema = schema('1.2.31');
+    $schema->expects($this->once())->method('alter')->willReturn(true);
+
+    $report = audit($schema, $store, $upgrade)(AuditMode::Repair, true, null, true);
+
+    expect([$report->outcome, $report->alters[0]['result'], $report->failed()])->toBe([AuditOutcome::Completed, AlterResult::Altered, 0])
+        ->and(events()[0])->toBe(['database.audit', 'database-maintenance local:upgrade', 'succeeded']);
+});
+
+test('a dry run only plans the upgrade', function (): void {
+    $upgrade = $this->createMock(InstallationUpgrade::class);
+    $upgrade->expects($this->never())->method('run');
+
+    $report = audit(schema('1.2.31'), store(), $upgrade)(AuditMode::Create, true, null, false);
+
+    expect($report->upgradePlanned)->toBeTrue()
+        ->and($report->upgrade)->toBeNull();
+});
+
+test('load imports after the reset then exports', function (): void {
+    $store = $this->createMock(AuditBaselineStore::class);
+    $store->expects($this->once())->method('reset')->willReturn(null);
+    $store->expects($this->once())->method('import')->with(DatabaseTarget::Local, catalog())->willReturn(true);
+    $store->method('dumpPath')->willReturn('/srv/kadupul/docs/audit_schema.sql');
+    $store->expects($this->once())->method('export')->willReturn(false);
+
+    $report = audit(schema(), $store)(AuditMode::Load, false, null, true);
+
+    expect([$report->imported, $report->exported])->toBe([['poller_command', 'thold_data'], false])
+        ->and(events()[3])->toBe(['database.audit', 'database-maintenance local:audit-schema-export', 'failed'])
+        ->and($report->baseline)->toBeNull();
+    // DbalAuditBaselineStore returns false for a timed-out or unwritable
+    // dump too (DbalSchemaAuditTest), so either is recorded as this failure.
+    expect($this->events)->toHaveCount(4)
+        ->and($report->failed())->toBe(1);
+});
+
+test('a failed import fails the load', function (): void {
+    $store = $this->createMock(AuditBaselineStore::class);
+    $store->method('reset')->willReturn(null);
+    $store->expects($this->once())->method('import')->willReturn(false);
+    $store->method('dumpPath')->willReturn('/srv/kadupul/docs/audit_schema.sql');
+    $store->expects($this->never())->method('export');
+
+    $report = audit(schema(), $store)(AuditMode::Load, false, null, true);
+
+    expect([$report->baseline, $report->exported, $report->failed()])->toBe([BaselineOutcome::LoadFailed, null, 1])
+        ->and(events()[1])->toBe(['database.audit', 'database-table local:table_columns', 'failed']);
+});
+
+// An applied --load creates the two audit tables before it lists the
+// schema; a dry run creates nothing, so it adds them where SHOW TABLES
+// would have listed them, and both runs list the same tables.
+test('a dry run load lists what an applied load imports', function (): void {
+    $status = new TableStatus('InnoDB', 'utf8mb4_unicode_ci', 'Dynamic', 0);
+    $before = new AuditCatalog([new LiveTable('host', $status, [], []), new LiveTable('poller', $status, [], []), new LiveTable('user_auth', $status, [], [])], PluginSchemaChanges::none());
+    $after = new AuditCatalog([new LiveTable('host', $status, [], []), new LiveTable('poller', $status, [], []), new LiveTable('table_columns', $status, [], []),
+        new LiveTable('table_indexes', $status, [], []), new LiveTable('user_auth', $status, [], [])], PluginSchemaChanges::none());
+    $store = $this->createStub(AuditBaselineStore::class);
+    $store->method('reset')->willReturn(null);
+    $store->method('import')->willReturn(true);
+
+    $dry = audit(listing($before), $store)(AuditMode::Load, false, null, false);
+    $applied = audit(listing($after), $store)(AuditMode::Load, false, null, true);
+
+    expect($dry->imported)->toBe(['host', 'poller', 'table_columns', 'table_indexes', 'user_auth'])
+        ->toBe($applied->imported);
+    // Already present, they are not listed twice.
+    expect(audit(listing($after), $store)(AuditMode::Load, false, null, false)->imported)->toBe($applied->imported);
+});
+
+test('a remote collector is refused before any lookup', function (): void {
+    $store = $this->createMock(AuditBaselineStore::class);
+    $store->expects($this->never())->method('read');
+    $store->expects($this->never())->method('reset');
+    $schema = $this->createMock(SchemaAudit::class);
+    $schema->expects($this->never())->method('databaseVersion');
+    $schema->expects($this->never())->method('catalog');
+    $audit = audit($schema, $store, null, true, true);
+
+    expect($audit->refusesThisCollector())->toBeTrue()
+        ->and(audit($schema, $store)->refusesThisCollector())->toBeFalse();
+    foreach ([true => 'database.audit', false => 'database.audit.dry-run'] as $apply => $action) {
+        $this->events = [];
+        expect(fn() => $audit(AuditMode::Repair, false, null, (bool) $apply))->toThrow(function (RemoteCollectorRefused $refused) use (&$action): void {
+            expect($refused->getMessage())->toBe('The audit runs on the main data collector only.')
+                ->and(events())->toBe([[$action, 'database local', 'denied']]);
+        }, message: 'Expected a refusal');
     }
+});
 
-    public function testAnUnparsableFileIsReportedWithItsLine(): void
-    {
-        $store = $this->createMock(AuditBaselineStore::class);
-        $store->method('read')->willThrowException(new InvalidAuditSchema(42));
-        $store->method('reset')->willReturn(null);
-        $store->expects(self::never())->method('replace');
+test('a refusal is audited and runs nothing', function (): void {
+    $store = $this->createMock(AuditBaselineStore::class);
+    $store->expects($this->never())->method('read');
 
-        $report = $this->audit($this->schema(), $store)(AuditMode::Create, false, null, true);
-
-        self::assertSame([BaselineOutcome::Unparsable, 42], [$report->baseline, $report->unparsableLine]);
+    try {
+        audit(schema(), $store, null, false)(AuditMode::Repair, false, null, false);
+        $this->fail('Expected a refusal');
+    } catch (InstallationAccessDenied) {
+        expect(events())->toBe([['database.audit.dry-run', 'database local', 'denied']]);
     }
+});
 
-    public function testACreateFailureStopsTheRun(): void
-    {
-        $store = $this->store();
-        $store->method('reset')->willReturn('table_indexes');
-        $schema = $this->schema();
-        $schema->expects(self::never())->method('catalog');
+test('no mode stops after the version check', function (): void {
+    $store = $this->createMock(AuditBaselineStore::class);
+    $store->expects($this->never())->method('read');
 
-        $report = $this->audit($schema, $store)(AuditMode::Repair, false, null, true);
-
-        self::assertSame([BaselineOutcome::CreateFailed, 'table_indexes'], [$report->baseline, $report->uncreated]);
-        self::assertSame('failed', $this->events()[0][2]);
-    }
-
-    public function testAnOlderDatabaseStopsWithoutUpgrade(): void
-    {
-        $store = $this->store();
-        $store->expects(self::never())->method('reset');
-
-        self::assertSame(AuditOutcome::UpgradeRequired, $this->audit($this->schema('1.2.31'), $store)(AuditMode::Report, false, null, true)->outcome);
-    }
-
-    public function testTheUpgradeRunsFirstAndIsAudited(): void
-    {
-        $upgrade = $this->createMock(InstallationUpgrade::class);
-        $upgrade->expects(self::once())->method('run')->willReturn(new UpgradeOutput("upgraded\n", '', true));
-        $store = $this->store();
-        $store->method('replace')->willReturn(true);
-
-        $report = $this->audit($this->schema('1.2.31'), $store, $upgrade)(AuditMode::Create, true, null, true);
-
-        self::assertSame("upgraded\n", $report->upgrade->stdout);
-        self::assertSame(['database.audit', 'database-maintenance local:upgrade', 'succeeded'], $this->events()[0]);
-    }
-
-    public function testAFailedUpgradeStopsBeforeTheModeTouchesAnything(): void
-    {
-        $upgrade = $this->createStub(InstallationUpgrade::class);
-        $upgrade->method('run')->willReturn(new UpgradeOutput("half way\n", '', false));
-        $store = $this->store();
-        $store->expects(self::never())->method('reset');
-        $store->expects(self::never())->method('replace');
-        $schema = $this->schema('1.2.31');
-        $schema->expects(self::never())->method('catalog');
-        $schema->expects(self::never())->method('alter');
-
-        $report = $this->audit($schema, $store, $upgrade)(AuditMode::Repair, true, null, true);
-
-        self::assertSame([AuditOutcome::UpgradeFailed, AuditMode::Repair, false, "half way\n"], [$report->outcome, $report->mode, $report->dryRun, $report->upgrade?->stdout]);
-        self::assertSame(1, $report->failed());
-        self::assertSame([['database.audit', 'database-maintenance local:upgrade', 'failed']], $this->events());
-    }
-
-    public function testASuccessfulUpgradeStillRunsTheRepair(): void
-    {
-        $upgrade = $this->createStub(InstallationUpgrade::class);
-        $upgrade->method('run')->willReturn(new UpgradeOutput('', '', true));
-        $store = $this->store();
-        $store->method('replace')->willReturn(true);
-        $schema = $this->schema('1.2.31');
-        $schema->expects(self::once())->method('alter')->willReturn(true);
-
-        $report = $this->audit($schema, $store, $upgrade)(AuditMode::Repair, true, null, true);
-
-        self::assertSame([AuditOutcome::Completed, AlterResult::Altered, 0], [$report->outcome, $report->alters[0]['result'], $report->failed()]);
-        self::assertSame(['database.audit', 'database-maintenance local:upgrade', 'succeeded'], $this->events()[0]);
-    }
-
-    public function testADryRunOnlyPlansTheUpgrade(): void
-    {
-        $upgrade = $this->createMock(InstallationUpgrade::class);
-        $upgrade->expects(self::never())->method('run');
-
-        $report = $this->audit($this->schema('1.2.31'), $this->store(), $upgrade)(AuditMode::Create, true, null, false);
-
-        self::assertTrue($report->upgradePlanned);
-        self::assertNull($report->upgrade);
-    }
-
-    public function testLoadImportsAfterTheResetThenExports(): void
-    {
-        $store = $this->createMock(AuditBaselineStore::class);
-        $store->expects(self::once())->method('reset')->willReturn(null);
-        $store->expects(self::once())->method('import')->with(DatabaseTarget::Local, self::catalog())->willReturn(true);
-        $store->method('dumpPath')->willReturn('/srv/kadupul/docs/audit_schema.sql');
-        $store->expects(self::once())->method('export')->willReturn(false);
-
-        $report = $this->audit($this->schema(), $store)(AuditMode::Load, false, null, true);
-
-        self::assertSame([['poller_command', 'thold_data'], false], [$report->imported, $report->exported]);
-        self::assertSame(['database.audit', 'database-maintenance local:audit-schema-export', 'failed'], $this->events()[3]);
-        self::assertNull($report->baseline);
-        // DbalAuditBaselineStore returns false for a timed-out or unwritable
-        // dump too (DbalSchemaAuditTest), so either is recorded as this failure.
-        self::assertCount(4, $this->events);
-        self::assertSame(1, $report->failed());
-    }
-
-    public function testAFailedImportFailsTheLoad(): void
-    {
-        $store = $this->createMock(AuditBaselineStore::class);
-        $store->method('reset')->willReturn(null);
-        $store->expects(self::once())->method('import')->willReturn(false);
-        $store->method('dumpPath')->willReturn('/srv/kadupul/docs/audit_schema.sql');
-        $store->expects(self::never())->method('export');
-
-        $report = $this->audit($this->schema(), $store)(AuditMode::Load, false, null, true);
-
-        self::assertSame([BaselineOutcome::LoadFailed, null, 1], [$report->baseline, $report->exported, $report->failed()]);
-        self::assertSame(['database.audit', 'database-table local:table_columns', 'failed'], $this->events()[1]);
-    }
-
-    /**
-     * An applied --load creates the two audit tables before it lists the
-     * schema; a dry run creates nothing, so it adds them where SHOW TABLES
-     * would have listed them, and both runs list the same tables.
-     */
-    public function testADryRunLoadListsWhatAnAppliedLoadImports(): void
-    {
-        $status = new TableStatus('InnoDB', 'utf8mb4_unicode_ci', 'Dynamic', 0);
-        $before = new AuditCatalog([new LiveTable('host', $status, [], []), new LiveTable('poller', $status, [], []), new LiveTable('user_auth', $status, [], [])], PluginSchemaChanges::none());
-        $after = new AuditCatalog([new LiveTable('host', $status, [], []), new LiveTable('poller', $status, [], []), new LiveTable('table_columns', $status, [], []),
-            new LiveTable('table_indexes', $status, [], []), new LiveTable('user_auth', $status, [], [])], PluginSchemaChanges::none());
-        $store = $this->createStub(AuditBaselineStore::class);
-        $store->method('reset')->willReturn(null);
-        $store->method('import')->willReturn(true);
-
-        $dry = $this->audit($this->listing($before), $store)(AuditMode::Load, false, null, false);
-        $applied = $this->audit($this->listing($after), $store)(AuditMode::Load, false, null, true);
-
-        self::assertSame(['host', 'poller', 'table_columns', 'table_indexes', 'user_auth'], $dry->imported);
-        self::assertSame($applied->imported, $dry->imported);
-        // Already present, they are not listed twice.
-        self::assertSame($applied->imported, $this->audit($this->listing($after), $store)(AuditMode::Load, false, null, false)->imported);
-    }
-
-    public function testARemoteCollectorIsRefusedBeforeAnyLookup(): void
-    {
-        $store = $this->createMock(AuditBaselineStore::class);
-        $store->expects(self::never())->method('read');
-        $store->expects(self::never())->method('reset');
-        $schema = $this->createMock(SchemaAudit::class);
-        $schema->expects(self::never())->method('databaseVersion');
-        $schema->expects(self::never())->method('catalog');
-        $audit = $this->audit($schema, $store, null, true, true);
-
-        self::assertTrue($audit->refusesThisCollector());
-        self::assertFalse($this->audit($schema, $store)->refusesThisCollector());
-        foreach ([true => 'database.audit', false => 'database.audit.dry-run'] as $apply => $action) {
-            $this->events = [];
-            try {
-                $audit(AuditMode::Repair, false, null, (bool) $apply);
-                self::fail('Expected a refusal');
-            } catch (RemoteCollectorRefused $refused) {
-                self::assertSame('The audit runs on the main data collector only.', $refused->getMessage());
-                self::assertSame([[$action, 'database local', 'denied']], $this->events());
-            }
-        }
-    }
-
-    public function testARefusalIsAuditedAndRunsNothing(): void
-    {
-        $store = $this->createMock(AuditBaselineStore::class);
-        $store->expects(self::never())->method('read');
-
-        try {
-            $this->audit($this->schema(), $store, null, false)(AuditMode::Repair, false, null, false);
-            self::fail('Expected a refusal');
-        } catch (InstallationAccessDenied) {
-            self::assertSame([['database.audit.dry-run', 'database local', 'denied']], $this->events());
-        }
-    }
-
-    public function testNoModeStopsAfterTheVersionCheck(): void
-    {
-        $store = $this->createMock(AuditBaselineStore::class);
-        $store->expects(self::never())->method('read');
-
-        self::assertSame(AuditOutcome::NoMode, $this->audit($this->schema(), $store)(null, false, null, true)->outcome);
-    }
-}
+    expect(audit(schema(), $store)(null, false, null, true)->outcome)->toBe(AuditOutcome::NoMode);
+});

@@ -7,58 +7,42 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\CdefReferenceContract;
 
 use Kadupul\Platform\Infrastructure\Legacy\CdefReferenceContract;
-use PHPUnit\Framework\TestCase;
 
-final class CdefReferenceContractTest extends TestCase
-{
-    public function testSchemaOperationsPreserveTheCallerTransactionAndWrites(): void
-    {
-        $database = new \PDO('sqlite::memory:');
-        $database->exec('CREATE TABLE sentinel (id INTEGER PRIMARY KEY)');
-        $database->beginTransaction();
-        $database->exec('INSERT INTO sentinel VALUES (1)');
-        foreach (['ready', 'install', 'preflight'] as $method) {
-            try {
-                (new CdefReferenceContract($database, 1))->{$method}();
-                self::fail('Caller transaction was accepted by ' . $method);
-            } catch (\RuntimeException $error) {
-                self::assertStringContainsString('caller transaction', $error->getMessage());
-            }
-            self::assertTrue($database->inTransaction());
-            self::assertSame(1, (int) $database->query('SELECT COUNT(*) FROM sentinel')->fetchColumn());
-        }
-        $database->commit();
-        self::assertSame(1, (int) $database->query('SELECT COUNT(*) FROM sentinel')->fetchColumn());
+test('schema operations preserve the caller transaction and writes', function (): void {
+    $database = new \PDO('sqlite::memory:');
+    $database->exec('CREATE TABLE sentinel (id INTEGER PRIMARY KEY)');
+    $database->beginTransaction();
+    $database->exec('INSERT INTO sentinel VALUES (1)');
+    foreach (['ready', 'install', 'preflight'] as $method) {
+        expect(fn() => (new CdefReferenceContract($database, 1))->{$method}())->toThrow(function (\RuntimeException $error): void {
+            expect($error->getMessage())->toContain('caller transaction');
+        }, message: 'Caller transaction was accepted by ' . $method);
+        expect($database->inTransaction())->toBeTrue()
+            ->and((int) $database->query('SELECT COUNT(*) FROM sentinel')->fetchColumn())->toBe(1);
     }
+    $database->commit();
+    expect((int) $database->query('SELECT COUNT(*) FROM sentinel')->fetchColumn())->toBe(1);
+});
 
-    public function testPrimaryRoleMustBeExplicitAndTypedBeforeAnySchemaAccess(): void
-    {
-        $database = new \PDO('sqlite::memory:');
-        foreach ([null, false, true, '1', 0, 2, 1.0] as $role) {
-            try {
-                (new CdefReferenceContract($database, $role))->install();
-                self::fail('Unestablished primary role accepted.');
-            } catch (\RuntimeException $error) {
-                self::assertStringContainsString('explicitly configured primary collector', $error->getMessage());
-            }
-            self::assertFalse($database->inTransaction());
-            self::assertSame(0, (int) $database->query("SELECT COUNT(*) FROM sqlite_master WHERE type='table'")->fetchColumn());
-        }
+test('primary role must be explicit and typed before any schema access', function (): void {
+    $database = new \PDO('sqlite::memory:');
+    foreach ([null, false, true, '1', 0, 2, 1.0] as $role) {
+        expect(fn() => (new CdefReferenceContract($database, $role))->install())->toThrow(function (\RuntimeException $error): void {
+            expect($error->getMessage())->toContain('explicitly configured primary collector');
+        }, message: 'Unestablished primary role accepted.');
+        expect($database->inTransaction())->toBeFalse()
+            ->and((int) $database->query("SELECT COUNT(*) FROM sqlite_master WHERE type='table'")->fetchColumn())->toBe(0);
     }
+});
 
-    public function testUnsupportedNativeDriverFailsWithoutChangingErrorMode(): void
-    {
-        $database = new \PDO('sqlite::memory:', options: [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_SILENT]);
-        try {
-            (new CdefReferenceContract($database, 1))->install();
-            self::fail('SQLite schema installation accepted.');
-        } catch (\RuntimeException $error) {
-            self::assertStringContainsString('native MySQL or MariaDB', $error->getMessage());
-        }
-        self::assertSame(\PDO::ERRMODE_SILENT, $database->getAttribute(\PDO::ATTR_ERRMODE));
-        self::assertFalse($database->inTransaction());
-    }
-}
+test('unsupported native driver fails without changing error mode', function (): void {
+    $database = new \PDO('sqlite::memory:', options: [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_SILENT]);
+    expect(fn() => (new CdefReferenceContract($database, 1))->install())->toThrow(function (\RuntimeException $error): void {
+        expect($error->getMessage())->toContain('native MySQL or MariaDB');
+    }, message: 'SQLite schema installation accepted.');
+    expect($database->getAttribute(\PDO::ATTR_ERRMODE))->toBe(\PDO::ERRMODE_SILENT)
+        ->and($database->inTransaction())->toBeFalse();
+});

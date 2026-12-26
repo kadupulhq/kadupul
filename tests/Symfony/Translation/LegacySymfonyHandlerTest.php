@@ -18,19 +18,19 @@ use PHPUnit\Framework\TestCase;
  * handler chosen, so include/global_languages.php selects, loads and calls
  * the Symfony handler itself, and every result must be the same.
  */
-final class LegacySymfonyHandlerTest extends TestCase
+abstract class LegacySymfonyHandlerFixture extends TestCase
 {
     /** CACTI_LANGUAGE_HANDLER_* in include/global_constants.php. */
-    private const int FALLBACK = 0;
+    protected const int FALLBACK = 0;
 
-    private const int PHP_GETTEXT = 1;
+    protected const int PHP_GETTEXT = 1;
 
-    private const int MOTRANSLATOR = 3;
+    protected const int MOTRANSLATOR = 3;
 
-    private const int SYMFONY = 4;
+    protected const int SYMFONY = 4;
 
     /** @var list<string> */
-    private array $owned = [];
+    protected array $owned = [];
 
     public static function tearDownAfterClass(): void
     {
@@ -45,182 +45,7 @@ final class LegacySymfonyHandlerTest extends TestCase
         $this->owned = [];
     }
 
-    public function testNoChosenHandlerRendersEveryLocaleExactlyAsPhpGettext(): void
-    {
-        $root = RenderedCorpus::root();
-        $gettext = RenderedCorpus::shared();
-        // The counts each plural identity must be compared at.
-        self::assertSame([], array_values(array_diff([0, 1, 2, 5, 11, 21, 101], RenderedCorpus::COUNTS)));
-        $cache = $this->directory();
-
-        $cold = RenderedCorpus::render($root, RenderedCorpus::locales($root), $gettext->calls, null, RenderedCorpus::NO_HANDLER, [], $cache);
-        self::assertSameRendering($gettext, $cold, 'cold');
-        $compiled = glob($cache . '/legacy-translations/catalogue.*.php') ?: [];
-        // One compiled catalogue per shipped locale, holding all of its text domains.
-        self::assertCount(71, $compiled);
-        // A rebuilt catalogue is a new file renamed into place, so a new inode.
-        $written = array_map('fileinode', $compiled);
-
-        $warm = RenderedCorpus::render($root, RenderedCorpus::locales($root), $gettext->calls, null, RenderedCorpus::NO_HANDLER, [], $cache);
-        self::assertSameRendering($gettext, $warm, 'warm');
-        clearstatcache();
-        // The second pass read the compiled catalogues; it did not rebuild them.
-        self::assertSame($compiled, glob($cache . '/legacy-translations/catalogue.*.php') ?: []);
-        self::assertSame($written, array_map('fileinode', $compiled));
-
-        // Spot checks, so an oracle that broke would not make both sides agree on nothing.
-        self::assertSame('Zielsysteme', $warm->result('de-DE', '__gettext', 'Devices')['value']);
-        self::assertSame('Kvě', $warm->result('cs-CZ', '__x', 'A short textual representation of a month, three letters', 'May')['value']);
-        self::assertSame(['Удалить метод ввода данных', 'Удалить методы ввода данных', 'Удалить методы ввода данных'], array_map(static fn(int $n): mixed => $warm->result('ru-RU', '__n', 'Delete Data Input Method', 'Delete Data Input Methods', $n)['value'], [1, 2, 5]));
-        self::assertSame('Sondengeräte', $warm->result('de-DE', '__', 'Devices', 'i18nprobe')['value']);
-        self::assertSame('Sonde entfernen', $warm->result('de-DE', '__x', 'probe', 'Delete', 'i18nprobe')['value']);
-        self::assertSame('Devices', $warm->result('de-DE', '__gettext', 'Devices', 'absent')['value']);
-        self::assertSame('Wert 0', $warm->result('de-DE', '__', 'Plain value', 'i18nprobe')['value']);
-        self::assertSame('InvalidArgumentException', $warm->result('de-DE', '__n', 'Delete Data Input Method', 'Delete Data Input Methods', '2')['error']);
-        self::assertStringStartsWith('Project-Id-Version: ', (string) $warm->result('de-DE', '__', '')['value']);
-    }
-
-    public function testASavedHandlerIsStillSelected(): void
-    {
-        $root = RenderedCorpus::root();
-        $calls = [['__gettext', ['Devices']], ['__n', ['Delete Data Input Method', 'Delete Data Input Methods', 2]]];
-        $locales = ['en-US', 'de-DE'];
-
-        // php-gettext, as the settings page stores it. The shared corpus is rendered this way.
-        $gettext = RenderedCorpus::render($root, $locales, $calls, null, RenderedCorpus::PHP_GETTEXT);
-        self::assertSame(self::PHP_GETTEXT, $gettext->renderings['de-DE']['handler']);
-        self::assertSame(['cacti' => 'gettext_reader', 'i18nprobe' => 'gettext_reader', 'folder' => 'gettext_reader'], $gettext->renderings['de-DE']['readers']);
-        self::assertSame(self::PHP_GETTEXT, RenderedCorpus::shared()->renderings['ja-JP']['handler']);
-
-        // "Use the First Handler Found" and the Symfony handler by its own value.
-        foreach (['0', '4'] as $setting) {
-            $symfony = RenderedCorpus::render($root, $locales, $calls, null, $setting);
-            self::assertSame(self::SYMFONY, $symfony->renderings['de-DE']['handler'], $setting);
-            self::assertSame(array_fill_keys(['cacti', 'i18nprobe', 'folder'], LegacyTextDomain::class), $symfony->renderings['de-DE']['readers'], $setting);
-            self::assertSame($gettext->renderings['de-DE']['values'], $symfony->renderings['de-DE']['values'], $setting);
-            self::assertSame(self::FALLBACK, $symfony->renderings['en-US']['handler'], $setting);
-        }
-
-        // Oscarotero needs PHP 8.0 or older and MoTranslator is not shipped, so
-        // without their libraries both settings get the first handler found.
-        foreach (['2', '3'] as $setting) {
-            $first = RenderedCorpus::render($root, $locales, $calls, null, $setting, ['de-DE' => ['de-DE', self::SYMFONY]]);
-            self::assertSame(self::SYMFONY, $first->renderings['de-DE']['handler'], $setting);
-        }
-    }
-
-    public function testMoTranslatorIsSelectedWhereItsLibraryIsInstalled(): void
-    {
-        $root = RenderedCorpus::root();
-        // The runtime's own files, plus an installed MoTranslator.
-        $copy = $this->directory();
-        mkdir($copy . '/include/vendor/motranslator', 0700, true);
-        $links = [
-            $copy . '/locales' => $root . '/locales',
-            $copy . '/include/global_constants.php' => $root . '/include/global_constants.php',
-            $copy . '/include/global_languages.php' => $root . '/include/global_languages.php',
-            $copy . '/include/vendor/autoload.php' => $root . '/include/vendor/autoload.php',
-            $copy . '/include/vendor/phpgettext' => $root . '/include/vendor/phpgettext',
-            $copy . '/include/vendor/motranslator/autoload.php' => $root . '/tests/Symfony/Fixtures/translation/motranslator-autoload.php',
-        ];
-        foreach ($links as $link => $target) {
-            self::assertTrue(symlink($target, $link));
-        }
-        $calls = [['__gettext', ['Devices']]];
-
-        $selected = RenderedCorpus::render($copy, ['en-US', 'de-DE'], $calls, null, '3', ['de-DE' => ['de-DE', self::MOTRANSLATOR]]);
-        self::assertSame(self::MOTRANSLATOR, $selected->renderings['de-DE']['handler']);
-        self::assertSame(array_fill_keys(['cacti', 'i18nprobe', 'folder'], 'PhpMyAdmin\MoTranslator\Translator'), $selected->renderings['de-DE']['readers']);
-
-        // Installing it does not change the handler nobody chose.
-        $default = RenderedCorpus::render($copy, ['en-US', 'de-DE'], $calls, null, RenderedCorpus::NO_HANDLER);
-        self::assertSame(self::SYMFONY, $default->renderings['de-DE']['handler']);
-        self::assertSame('Zielsysteme', $default->result('de-DE', '__gettext', 'Devices')['value']);
-    }
-
-    public function testALocaleWithoutACatalogRendersEnglish(): void
-    {
-        $root = RenderedCorpus::root();
-        $gettext = RenderedCorpus::shared();
-        // zh-HK is a known locale that ships no catalog; xx-XX is not a locale.
-        $expect = ['zh-HK' => ['en-US', self::FALLBACK], 'xx-XX' => ['en-US', self::FALLBACK]];
-        $rendered = RenderedCorpus::render($root, ['en-US', 'zh-HK', 'xx-XX'], $gettext->calls, null, RenderedCorpus::NO_HANDLER, $expect);
-        foreach (['en-US', 'zh-HK', 'xx-XX'] as $locale) {
-            $rendering = $rendered->renderings[$locale];
-            self::assertSame(['en-US', self::FALLBACK, [], []], [$rendering['locale'], $rendering['handler'], $rendering['readers'], $rendering['log']], $locale);
-            self::assertTrue($gettext->renderings['en-US']['values'] === $rendering['values'], $locale);
-            self::assertSame($gettext->renderings['en-US']['errors'], $rendering['errors'], $locale);
-        }
-    }
-
-    public function testAnUnreadableCoreCatalogRendersEnglishAndKeepsThePluginDomains(): void
-    {
-        $root = RenderedCorpus::root();
-        $gettext = RenderedCorpus::shared();
-        $work = $this->directory();
-        $german = (string) file_get_contents($root . '/locales/LC_MESSAGES/de-DE.mo');
-        // Truncated inside the string tables, and a file that is not a catalog at all.
-        file_put_contents($work . '/truncated.mo', substr($german, 0, intdiv(strlen($german), 3)));
-        file_put_contents($work . '/garbage.mo', str_repeat("not a catalog\n", 64));
-        mkdir($work . '/cache', 0700);
-
-        $rendered = RenderedCorpus::render($root, ['en-US', 'de-DE', 'fr-FR'], $gettext->calls, null, RenderedCorpus::NO_HANDLER, [], $work . '/cache', ['de-DE.mo' => $work . '/truncated.mo', 'fr-FR.mo' => $work . '/garbage.mo']);
-
-        $english = $rendered->renderings['en-US'];
-        $french = $rendered->renderings['fr-FR'];
-        self::assertSame(['fr-FR', self::SYMFONY, []], [$french['locale'], $french['handler'], $french['readers']]);
-        self::assertTrue($english['values'] === $french['values']);
-        self::assertSame($english['errors'], $french['errors']);
-        self::assertCount(1, $french['log']);
-        self::assertStringContainsString("text domain 'cacti' is shown in English: The file is not a gettext catalog.", $french['log'][0]);
-
-        $german = $rendered->renderings['de-DE'];
-        self::assertSame(['de-DE', self::SYMFONY], [$german['locale'], $german['handler']]);
-        self::assertSame(array_fill_keys(['i18nprobe', 'folder'], LegacyTextDomain::class), $german['readers']);
-        self::assertCount(1, $german['log']);
-        self::assertStringStartsWith("i18n: WARNING: Language file '", $german['log'][0]);
-        self::assertStringContainsString("text domain 'cacti' is shown in English: ", $german['log'][0]);
-        $differing = 0;
-        foreach ($rendered->calls as $index => [, $arguments]) {
-            $plugin = in_array(end($arguments), RenderedCorpus::PLUGINS, true);
-            // Core text is English; a call that names a plugin domain is what php-gettext renders.
-            $expected = $plugin ? $gettext->renderings['de-DE'] : $english;
-            $differing += (int) ([$expected['values'][$index], $expected['errors'][$index] ?? null] !== [$german['values'][$index], $german['errors'][$index] ?? null]);
-        }
-        // Only plugin calls that fall through to the core catalog differ from php-gettext.
-        self::assertSame('Sondengeräte', $rendered->result('de-DE', '__', 'Devices', 'i18nprobe')['value']);
-        self::assertSame('Devices', $rendered->result('de-DE', '__gettext', 'Devices')['value']);
-        self::assertSame(0, $differing);
-        // Nothing was compiled for a set of catalogs that could not all be read.
-        self::assertSame([], glob($work . '/cache/legacy-translations/catalogue.fr_FR.*') ?: []);
-        self::assertSame([], glob($work . '/cache/legacy-translations/catalogue.de_DE.*') ?: []);
-    }
-
-    public function testAnUnwritableCacheDirectoryStillRendersTheTranslations(): void
-    {
-        if (function_exists('posix_geteuid') && posix_geteuid() === 0) {
-            self::markTestSkipped('Directory permissions do not bind the superuser.');
-        }
-        $root = RenderedCorpus::root();
-        $gettext = RenderedCorpus::shared();
-        $calls = array_slice($gettext->calls, 0, 400);
-        $expected = array_slice($gettext->renderings['de-DE']['values'], 0, 400);
-        $work = $this->directory();
-
-        // var/cache exists and cannot be written, and var/cache is not a directory at all.
-        mkdir($work . '/readonly', 0500);
-        file_put_contents($work . '/file', '');
-        foreach ([$work . '/readonly', $work . '/file'] as $cache) {
-            $rendered = RenderedCorpus::render($root, ['en-US', 'de-DE'], $calls, null, RenderedCorpus::NO_HANDLER, [], $cache);
-            self::assertSame(self::SYMFONY, $rendered->renderings['de-DE']['handler'], $cache);
-            self::assertTrue($expected === $rendered->renderings['de-DE']['values'], $cache);
-            self::assertSame([], $rendered->renderings['de-DE']['log'], $cache);
-        }
-        self::assertSame(['.', '..'], scandir($work . '/readonly'));
-        self::assertSame('', file_get_contents($work . '/file'));
-    }
-
-    private static function assertSameRendering(RenderedCorpus $gettext, RenderedCorpus $symfony, string $pass): void
+    protected static function assertSameRendering(RenderedCorpus $gettext, RenderedCorpus $symfony, string $pass): void
     {
         // Booleans and counts, not arrays: PHPUnit exports every asserted value, even on success.
         self::assertTrue($gettext->calls === $symfony->calls);
@@ -253,7 +78,7 @@ final class LegacySymfonyHandlerTest extends TestCase
         }
     }
 
-    private function directory(): string
+    protected function directory(): string
     {
         $directory = sys_get_temp_dir() . '/kadupul-legacy-handler-' . bin2hex(random_bytes(8));
         mkdir($directory, 0700);
@@ -262,7 +87,7 @@ final class LegacySymfonyHandlerTest extends TestCase
         return $directory;
     }
 
-    private static function remove(string $path): void
+    protected static function remove(string $path): void
     {
         if (is_link($path) || is_file($path)) {
             unlink($path);
@@ -281,3 +106,174 @@ final class LegacySymfonyHandlerTest extends TestCase
         rmdir($path);
     }
 }
+
+pest()->extend(LegacySymfonyHandlerFixture::class);
+
+test('no chosen handler renders every locale exactly as php gettext', function (): void {
+    $root = RenderedCorpus::root();
+    $gettext = RenderedCorpus::shared();
+    // The counts each plural identity must be compared at.
+    expect(array_values(array_diff([0, 1, 2, 5, 11, 21, 101], RenderedCorpus::COUNTS)))->toBe([]);
+    $cache = $this->directory();
+
+    $cold = RenderedCorpus::render($root, RenderedCorpus::locales($root), $gettext->calls, null, RenderedCorpus::NO_HANDLER, [], $cache);
+    self::assertSameRendering($gettext, $cold, 'cold');
+    $compiled = glob($cache . '/legacy-translations/catalogue.*.php') ?: [];
+    // One compiled catalogue per shipped locale, holding all of its text domains.
+    expect($compiled)->toHaveCount(71);
+    // A rebuilt catalogue is a new file renamed into place, so a new inode.
+    $written = array_map('fileinode', $compiled);
+
+    $warm = RenderedCorpus::render($root, RenderedCorpus::locales($root), $gettext->calls, null, RenderedCorpus::NO_HANDLER, [], $cache);
+    self::assertSameRendering($gettext, $warm, 'warm');
+    clearstatcache();
+    // The second pass read the compiled catalogues; it did not rebuild them.
+    expect(glob($cache . '/legacy-translations/catalogue.*.php') ?: [])->toBe($compiled);
+    expect(array_map('fileinode', $compiled))->toBe($written);
+
+    // Spot checks, so an oracle that broke would not make both sides agree on nothing.
+    expect($warm->result('de-DE', '__gettext', 'Devices')['value'])->toBe('Zielsysteme');
+    expect($warm->result('cs-CZ', '__x', 'A short textual representation of a month, three letters', 'May')['value'])->toBe('Kvě');
+    expect(array_map(static fn(int $n): mixed => $warm->result('ru-RU', '__n', 'Delete Data Input Method', 'Delete Data Input Methods', $n)['value'], [1, 2, 5]))->toBe(['Удалить метод ввода данных', 'Удалить методы ввода данных', 'Удалить методы ввода данных']);
+    expect($warm->result('de-DE', '__', 'Devices', 'i18nprobe')['value'])->toBe('Sondengeräte');
+    expect($warm->result('de-DE', '__x', 'probe', 'Delete', 'i18nprobe')['value'])->toBe('Sonde entfernen');
+    expect($warm->result('de-DE', '__gettext', 'Devices', 'absent')['value'])->toBe('Devices');
+    expect($warm->result('de-DE', '__', 'Plain value', 'i18nprobe')['value'])->toBe('Wert 0');
+    expect($warm->result('de-DE', '__n', 'Delete Data Input Method', 'Delete Data Input Methods', '2')['error'])->toBe('InvalidArgumentException');
+    self::assertStringStartsWith('Project-Id-Version: ', (string) $warm->result('de-DE', '__', '')['value']);
+});
+
+test('a saved handler is still selected', function (): void {
+    $root = RenderedCorpus::root();
+    $calls = [['__gettext', ['Devices']], ['__n', ['Delete Data Input Method', 'Delete Data Input Methods', 2]]];
+    $locales = ['en-US', 'de-DE'];
+
+    // php-gettext, as the settings page stores it. The shared corpus is rendered this way.
+    $gettext = RenderedCorpus::render($root, $locales, $calls, null, RenderedCorpus::PHP_GETTEXT);
+    expect($gettext->renderings['de-DE']['handler'])->toBe(self::PHP_GETTEXT);
+    expect($gettext->renderings['de-DE']['readers'])->toBe(['cacti' => 'gettext_reader', 'i18nprobe' => 'gettext_reader', 'folder' => 'gettext_reader']);
+    expect(RenderedCorpus::shared()->renderings['ja-JP']['handler'])->toBe(self::PHP_GETTEXT);
+
+    // "Use the First Handler Found" and the Symfony handler by its own value.
+    foreach (['0', '4'] as $setting) {
+        $symfony = RenderedCorpus::render($root, $locales, $calls, null, $setting);
+        expect($symfony->renderings['de-DE']['handler'])->toBe(self::SYMFONY, $setting);
+        expect($symfony->renderings['de-DE']['readers'])->toBe(array_fill_keys(['cacti', 'i18nprobe', 'folder'], LegacyTextDomain::class), $setting);
+        expect($symfony->renderings['de-DE']['values'])->toBe($gettext->renderings['de-DE']['values'], $setting);
+        expect($symfony->renderings['en-US']['handler'])->toBe(self::FALLBACK, $setting);
+    }
+
+    // Oscarotero needs PHP 8.0 or older and MoTranslator is not shipped, so
+    // without their libraries both settings get the first handler found.
+    foreach (['2', '3'] as $setting) {
+        $first = RenderedCorpus::render($root, $locales, $calls, null, $setting, ['de-DE' => ['de-DE', self::SYMFONY]]);
+        expect($first->renderings['de-DE']['handler'])->toBe(self::SYMFONY, $setting);
+    }
+});
+
+test('mo translator is selected where its library is installed', function (): void {
+    $root = RenderedCorpus::root();
+    // The runtime's own files, plus an installed MoTranslator.
+    $copy = $this->directory();
+    mkdir($copy . '/include/vendor/motranslator', 0700, true);
+    $links = [
+        $copy . '/locales' => $root . '/locales',
+        $copy . '/include/global_constants.php' => $root . '/include/global_constants.php',
+        $copy . '/include/global_languages.php' => $root . '/include/global_languages.php',
+        $copy . '/include/vendor/autoload.php' => $root . '/include/vendor/autoload.php',
+        $copy . '/include/vendor/phpgettext' => $root . '/include/vendor/phpgettext',
+        $copy . '/include/vendor/motranslator/autoload.php' => $root . '/tests/Symfony/Fixtures/translation/motranslator-autoload.php',
+    ];
+    foreach ($links as $link => $target) {
+        expect(symlink($target, $link))->toBeTrue();
+    }
+    $calls = [['__gettext', ['Devices']]];
+
+    $selected = RenderedCorpus::render($copy, ['en-US', 'de-DE'], $calls, null, '3', ['de-DE' => ['de-DE', self::MOTRANSLATOR]]);
+    expect($selected->renderings['de-DE']['handler'])->toBe(self::MOTRANSLATOR);
+    expect($selected->renderings['de-DE']['readers'])->toBe(array_fill_keys(['cacti', 'i18nprobe', 'folder'], 'PhpMyAdmin\MoTranslator\Translator'));
+
+    // Installing it does not change the handler nobody chose.
+    $default = RenderedCorpus::render($copy, ['en-US', 'de-DE'], $calls, null, RenderedCorpus::NO_HANDLER);
+    expect($default->renderings['de-DE']['handler'])->toBe(self::SYMFONY);
+    expect($default->result('de-DE', '__gettext', 'Devices')['value'])->toBe('Zielsysteme');
+});
+
+test('a locale without a catalog renders english', function (): void {
+    $root = RenderedCorpus::root();
+    $gettext = RenderedCorpus::shared();
+    // zh-HK is a known locale that ships no catalog; xx-XX is not a locale.
+    $expect = ['zh-HK' => ['en-US', self::FALLBACK], 'xx-XX' => ['en-US', self::FALLBACK]];
+    $rendered = RenderedCorpus::render($root, ['en-US', 'zh-HK', 'xx-XX'], $gettext->calls, null, RenderedCorpus::NO_HANDLER, $expect);
+    foreach (['en-US', 'zh-HK', 'xx-XX'] as $locale) {
+        $rendering = $rendered->renderings[$locale];
+        expect([$rendering['locale'], $rendering['handler'], $rendering['readers'], $rendering['log']])->toBe(['en-US', self::FALLBACK, [], []], $locale);
+        expect($gettext->renderings['en-US']['values'] === $rendering['values'])->toBeTrue($locale);
+        expect($rendering['errors'])->toBe($gettext->renderings['en-US']['errors'], $locale);
+    }
+});
+
+test('an unreadable core catalog renders english and keeps the plugin domains', function (): void {
+    $root = RenderedCorpus::root();
+    $gettext = RenderedCorpus::shared();
+    $work = $this->directory();
+    $german = (string) file_get_contents($root . '/locales/LC_MESSAGES/de-DE.mo');
+    // Truncated inside the string tables, and a file that is not a catalog at all.
+    file_put_contents($work . '/truncated.mo', substr($german, 0, intdiv(strlen($german), 3)));
+    file_put_contents($work . '/garbage.mo', str_repeat("not a catalog\n", 64));
+    mkdir($work . '/cache', 0700);
+
+    $rendered = RenderedCorpus::render($root, ['en-US', 'de-DE', 'fr-FR'], $gettext->calls, null, RenderedCorpus::NO_HANDLER, [], $work . '/cache', ['de-DE.mo' => $work . '/truncated.mo', 'fr-FR.mo' => $work . '/garbage.mo']);
+
+    $english = $rendered->renderings['en-US'];
+    $french = $rendered->renderings['fr-FR'];
+    expect([$french['locale'], $french['handler'], $french['readers']])->toBe(['fr-FR', self::SYMFONY, []]);
+    expect($english['values'] === $french['values'])->toBeTrue();
+    expect($french['errors'])->toBe($english['errors']);
+    expect($french['log'])->toHaveCount(1);
+    expect($french['log'][0])->toContain("text domain 'cacti' is shown in English: The file is not a gettext catalog.");
+
+    $german = $rendered->renderings['de-DE'];
+    expect([$german['locale'], $german['handler']])->toBe(['de-DE', self::SYMFONY]);
+    expect($german['readers'])->toBe(array_fill_keys(['i18nprobe', 'folder'], LegacyTextDomain::class));
+    expect($german['log'])->toHaveCount(1);
+    self::assertStringStartsWith("i18n: WARNING: Language file '", $german['log'][0]);
+    expect($german['log'][0])->toContain("text domain 'cacti' is shown in English: ");
+    $differing = 0;
+    foreach ($rendered->calls as $index => [, $arguments]) {
+        $plugin = in_array(end($arguments), RenderedCorpus::PLUGINS, true);
+        // Core text is English; a call that names a plugin domain is what php-gettext renders.
+        $expected = $plugin ? $gettext->renderings['de-DE'] : $english;
+        $differing += (int) ([$expected['values'][$index], $expected['errors'][$index] ?? null] !== [$german['values'][$index], $german['errors'][$index] ?? null]);
+    }
+    // Only plugin calls that fall through to the core catalog differ from php-gettext.
+    expect($rendered->result('de-DE', '__', 'Devices', 'i18nprobe')['value'])->toBe('Sondengeräte');
+    expect($rendered->result('de-DE', '__gettext', 'Devices')['value'])->toBe('Devices');
+    expect($differing)->toBe(0);
+    // Nothing was compiled for a set of catalogs that could not all be read.
+    expect(glob($work . '/cache/legacy-translations/catalogue.fr_FR.*') ?: [])->toBe([]);
+    expect(glob($work . '/cache/legacy-translations/catalogue.de_DE.*') ?: [])->toBe([]);
+});
+
+test('an unwritable cache directory still renders the translations', function (): void {
+    if (function_exists('posix_geteuid') && posix_geteuid() === 0) {
+        self::markTestSkipped('Directory permissions do not bind the superuser.');
+    }
+    $root = RenderedCorpus::root();
+    $gettext = RenderedCorpus::shared();
+    $calls = array_slice($gettext->calls, 0, 400);
+    $expected = array_slice($gettext->renderings['de-DE']['values'], 0, 400);
+    $work = $this->directory();
+
+    // var/cache exists and cannot be written, and var/cache is not a directory at all.
+    mkdir($work . '/readonly', 0500);
+    file_put_contents($work . '/file', '');
+    foreach ([$work . '/readonly', $work . '/file'] as $cache) {
+        $rendered = RenderedCorpus::render($root, ['en-US', 'de-DE'], $calls, null, RenderedCorpus::NO_HANDLER, [], $cache);
+        expect($rendered->renderings['de-DE']['handler'])->toBe(self::SYMFONY, $cache);
+        expect($expected === $rendered->renderings['de-DE']['values'])->toBeTrue($cache);
+        expect($rendered->renderings['de-DE']['log'])->toBe([], $cache);
+    }
+    expect(scandir($work . '/readonly'))->toBe(['.', '..']);
+    expect(file_get_contents($work . '/file'))->toBe('');
+});

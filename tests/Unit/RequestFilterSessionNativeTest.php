@@ -7,96 +7,11 @@ use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__, 1) . '/Helpers/PestCodeCoverageCompatibility.php';
 
-final class RequestFilterSessionNativeTest extends TestCase
+abstract class RequestFilterSessionNativeFixture extends TestCase
 {
     use \PestCodeCoverageCompatibility;
 
-    private static bool $coverageEvidenceChecked = false;
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('requestCases')]
-    public function testListFiltersPreserveSessionAndOrderedDefaults(string $prefix, string $selector, string $mode): void
-    {
-        $session = array('sentinel' => 'keep', 'sess_unrelated_filter' => 'foreign', 'sess_unrelated_page' => 6);
-        $foreignPrefixes = array_diff(array('sess_dt', 'sess_gm', 'sess_gm_item'), array($prefix));
-        foreach ($foreignPrefixes as $foreignPrefix) {
-            $session[$foreignPrefix . '_filter'] = 'foreign ' . $foreignPrefix;
-            $session[$foreignPrefix . '_page'] = 6;
-        }
-        $remembered = array('rows' => 13, 'page' => 5, 'filter' => 'remembered', 'associated' => 'false');
-        $explicit = array('rows' => '9', 'page' => '4', 'filter' => 'Needle & <tag>', 'associated' => 'false');
-        $defaults = array('rows' => 23, 'page' => '1', 'filter' => '', 'associated' => 'true');
-        if ($selector !== '') {
-            $remembered[$selector] = 18;
-            $explicit[$selector] = '17';
-            $defaults[$selector] = '-1';
-        }
-        if (in_array($mode, array('remembered', 'clear', 'changed', 'changed_rows', 'changed_associated', 'changed_selector', 'page_only', 'reset'), true)) {
-            foreach ($remembered as $name => $value) {
-                $session[$name === 'rows' ? 'sess_default_rows' : $prefix . '_' . $name] = $value;
-            }
-            // Rows intentionally use the shared key, not this namespaced key.
-            $session[$prefix . '_rows'] = 88;
-        }
-        $request = array();
-        $expected = $defaults;
-        if ($mode === 'explicit' || $mode === 'reset') {
-            $request = $explicit;
-            $expected = array('rows' => 9, 'page' => 4, 'filter' => $explicit['filter'], 'associated' => 'false');
-            if ($selector !== '') {
-                $expected[$selector] = 17;
-            }
-            if ($mode === 'reset') {
-                $request['reset'] = '1';
-            }
-        } elseif ($mode === 'remembered') {
-            $expected = $remembered;
-        } elseif ($mode === 'clear') {
-            $request = array('clear' => '1') + $explicit;
-        } elseif (str_starts_with($mode, 'changed')) {
-            $name = array('changed' => 'filter', 'changed_rows' => 'rows', 'changed_associated' => 'associated', 'changed_selector' => $selector)[$mode];
-            $value = array('changed' => 'changed', 'changed_rows' => 7, 'changed_associated' => 'true', 'changed_selector' => 22)[$mode];
-            $request = array($name => (string) $value, 'page' => '8');
-            $expected = $remembered;
-            $expected[$name] = $value;
-            $expected['page'] = 1;
-        } elseif ($mode === 'page_only') {
-            $request = array('page' => '8');
-            $expected = $remembered;
-            $expected['page'] = 8;
-        } elseif ($mode === 'undefined') {
-            $request = array_fill_keys(array_keys($defaults), 'undefined');
-        }
-        $filters = array(
-            'rows' => array('filter' => FILTER_VALIDATE_INT, 'pageset' => true, 'default' => 23),
-            'page' => array('filter' => FILTER_VALIDATE_INT, 'default' => '1'),
-            'filter' => array('filter' => FILTER_DEFAULT, 'pageset' => true, 'default' => ''),
-        );
-        if ($selector !== '') {
-            $filters[$selector] = array('filter' => FILTER_VALIDATE_INT, 'pageset' => true, 'default' => '-1');
-        }
-        $filters['associated'] = array('filter' => FILTER_VALIDATE_REGEXP, 'options' => array('options' => array('regexp' => '(true|false)')), 'pageset' => true, 'default' => 'true');
-        $state = $this->render(array('filters' => $filters, 'prefix' => $prefix, 'request' => $request, 'session' => $session));
-        foreach ($expected as $name => $value) {
-            self::assertSame($value, $state['request'][$name], $name);
-            self::assertSame($value, $state['session'][$name === 'rows' ? 'sess_default_rows' : $prefix . '_' . $name], $name . ' session');
-        }
-        self::assertSame('keep', $state['session']['sentinel']);
-        self::assertSame('foreign', $state['session']['sess_unrelated_filter']);
-        self::assertSame(6, $state['session']['sess_unrelated_page']);
-        if (isset($session[$prefix . '_rows'])) {
-            self::assertSame(88, $state['session'][$prefix . '_rows']);
-        }
-        foreach ($foreignPrefixes as $foreignPrefix) {
-            self::assertSame('foreign ' . $foreignPrefix, $state['session'][$foreignPrefix . '_filter']);
-            self::assertSame(6, $state['session'][$foreignPrefix . '_page']);
-        }
-        self::assertSame(str_starts_with($mode, 'changed'), isset($state['request']['changed']));
-        self::assertSame('', $state['output']);
-        if ($mode === 'defaults') {
-            $keys = array('action', ...array_keys($filters));
-            self::assertSame($keys, array_keys($state['request']));
-        }
-    }
+    protected static bool $coverageEvidenceChecked = false;
 
     public static function requestCases(): array
     {
@@ -113,7 +28,7 @@ final class RequestFilterSessionNativeTest extends TestCase
         return $cases;
     }
 
-    private function render(array $scenario): array
+    protected function render(array $scenario): array
     {
         $root = dirname(__DIR__, 2);
         $directory = sys_get_temp_dir() . '/request-filter-' . bin2hex(random_bytes(8));
@@ -156,3 +71,90 @@ final class RequestFilterSessionNativeTest extends TestCase
         }
     }
 }
+
+pest()->extend(RequestFilterSessionNativeFixture::class);
+
+dataset('request cases', RequestFilterSessionNativeFixture::requestCases(...));
+
+test('list filters preserve session and ordered defaults', function (string $prefix, string $selector, string $mode): void {
+    $session = array('sentinel' => 'keep', 'sess_unrelated_filter' => 'foreign', 'sess_unrelated_page' => 6);
+    $foreignPrefixes = array_diff(array('sess_dt', 'sess_gm', 'sess_gm_item'), array($prefix));
+    foreach ($foreignPrefixes as $foreignPrefix) {
+        $session[$foreignPrefix . '_filter'] = 'foreign ' . $foreignPrefix;
+        $session[$foreignPrefix . '_page'] = 6;
+    }
+    $remembered = array('rows' => 13, 'page' => 5, 'filter' => 'remembered', 'associated' => 'false');
+    $explicit = array('rows' => '9', 'page' => '4', 'filter' => 'Needle & <tag>', 'associated' => 'false');
+    $defaults = array('rows' => 23, 'page' => '1', 'filter' => '', 'associated' => 'true');
+    if ($selector !== '') {
+        $remembered[$selector] = 18;
+        $explicit[$selector] = '17';
+        $defaults[$selector] = '-1';
+    }
+    if (in_array($mode, array('remembered', 'clear', 'changed', 'changed_rows', 'changed_associated', 'changed_selector', 'page_only', 'reset'), true)) {
+        foreach ($remembered as $name => $value) {
+            $session[$name === 'rows' ? 'sess_default_rows' : $prefix . '_' . $name] = $value;
+        }
+        // Rows intentionally use the shared key, not this namespaced key.
+        $session[$prefix . '_rows'] = 88;
+    }
+    $request = array();
+    $expected = $defaults;
+    if ($mode === 'explicit' || $mode === 'reset') {
+        $request = $explicit;
+        $expected = array('rows' => 9, 'page' => 4, 'filter' => $explicit['filter'], 'associated' => 'false');
+        if ($selector !== '') {
+            $expected[$selector] = 17;
+        }
+        if ($mode === 'reset') {
+            $request['reset'] = '1';
+        }
+    } elseif ($mode === 'remembered') {
+        $expected = $remembered;
+    } elseif ($mode === 'clear') {
+        $request = array('clear' => '1') + $explicit;
+    } elseif (str_starts_with($mode, 'changed')) {
+        $name = array('changed' => 'filter', 'changed_rows' => 'rows', 'changed_associated' => 'associated', 'changed_selector' => $selector)[$mode];
+        $value = array('changed' => 'changed', 'changed_rows' => 7, 'changed_associated' => 'true', 'changed_selector' => 22)[$mode];
+        $request = array($name => (string) $value, 'page' => '8');
+        $expected = $remembered;
+        $expected[$name] = $value;
+        $expected['page'] = 1;
+    } elseif ($mode === 'page_only') {
+        $request = array('page' => '8');
+        $expected = $remembered;
+        $expected['page'] = 8;
+    } elseif ($mode === 'undefined') {
+        $request = array_fill_keys(array_keys($defaults), 'undefined');
+    }
+    $filters = array(
+        'rows' => array('filter' => FILTER_VALIDATE_INT, 'pageset' => true, 'default' => 23),
+        'page' => array('filter' => FILTER_VALIDATE_INT, 'default' => '1'),
+        'filter' => array('filter' => FILTER_DEFAULT, 'pageset' => true, 'default' => ''),
+    );
+    if ($selector !== '') {
+        $filters[$selector] = array('filter' => FILTER_VALIDATE_INT, 'pageset' => true, 'default' => '-1');
+    }
+    $filters['associated'] = array('filter' => FILTER_VALIDATE_REGEXP, 'options' => array('options' => array('regexp' => '(true|false)')), 'pageset' => true, 'default' => 'true');
+    $state = $this->render(array('filters' => $filters, 'prefix' => $prefix, 'request' => $request, 'session' => $session));
+    foreach ($expected as $name => $value) {
+        expect($state['request'][$name])->toBe($value, $name);
+        expect($state['session'][$name === 'rows' ? 'sess_default_rows' : $prefix . '_' . $name])->toBe($value, $name . ' session');
+    }
+    expect($state['session']['sentinel'])->toBe('keep');
+    expect($state['session']['sess_unrelated_filter'])->toBe('foreign');
+    expect($state['session']['sess_unrelated_page'])->toBe(6);
+    if (isset($session[$prefix . '_rows'])) {
+        expect($state['session'][$prefix . '_rows'])->toBe(88);
+    }
+    foreach ($foreignPrefixes as $foreignPrefix) {
+        expect($state['session'][$foreignPrefix . '_filter'])->toBe('foreign ' . $foreignPrefix);
+        expect($state['session'][$foreignPrefix . '_page'])->toBe(6);
+    }
+    expect(isset($state['request']['changed']))->toBe(str_starts_with($mode, 'changed'));
+    expect($state['output'])->toBe('');
+    if ($mode === 'defaults') {
+        $keys = array('action', ...array_keys($filters));
+        expect(array_keys($state['request']))->toBe($keys);
+    }
+})->with('request cases');

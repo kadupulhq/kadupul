@@ -7,6 +7,8 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+namespace Kadupul\Tests\LegacyAboutAccess;
+
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyAboutAccess;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyBrowserAuthentication;
@@ -15,18 +17,14 @@ use Kadupul\IdentityAccess\Infrastructure\Legacy\ReadOnlyDatabaseSessionHandler;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\SharedSession;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
-use PHPUnit\Framework\TestCase;
+use PDO;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
-final class LegacyAboutAccessTest extends TestCase
-{
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testPresentNullPasswordChangeFlagNeverFallsBackToAuthentication(): void
-    {
+use function Kadupul\Tests\isolated;
+
+test('present null password change flag never falls back to authentication', function (): void {
+    isolated(function (): void {
         $directory = sys_get_temp_dir() . '/about-password-change-' . bin2hex(random_bytes(8));
         mkdir($directory);
         session_save_path($directory);
@@ -48,17 +46,17 @@ final class LegacyAboutAccessTest extends TestCase
         $configuration = $this->createMock(LegacyConfiguration::class);
         $configuration->method('values')->willReturn(['root' => $directory, 'session_name' => 'AboutUnit', 'database_sessions' => false, 'url_path' => '/', 'cookie_domain' => '']);
         $audit = $this->createMock(AuditTrail::class);
-        $audit->expects(self::never())->method('record');
+        $audit->expects($this->never())->method('record');
         $session = new SharedSession($requests, $configuration, new ReadOnlyDatabaseSessionHandler($database), $database);
         $authentication = new LegacyBrowserAuthentication($requests, $database, $configuration, new NativeAuthenticationSession($configuration, $database), $audit);
         try {
-            self::assertNull((new LegacyAboutAccess($session, $authentication))->authenticatedActor());
-            self::assertSame([], $pdo->query("SELECT name FROM sqlite_master WHERE name='user_auth'")->fetchAll());
+            expect((new LegacyAboutAccess($session, $authentication))->authenticatedActor())->toBeNull()
+                ->and($pdo->query("SELECT name FROM sqlite_master WHERE name='user_auth'")->fetchAll())->toBe([]);
         } finally {
             foreach (glob($directory . '/sess_*') as $file) {
                 unlink($file);
             }
             rmdir($directory);
         }
-    }
-}
+    });
+});

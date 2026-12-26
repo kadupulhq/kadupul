@@ -22,15 +22,15 @@ use PHPUnit\Framework\TestCase;
  * refuses a read-mode worker during a POST. Each POST operation must run one
  * mutation worker and take the page it shows from that worker's answer.
  */
-final class LegacySettingsTest extends TestCase
+abstract class LegacySettingsFixture extends TestCase
 {
-    private string $directory;
+    protected string $directory;
 
     /** @var list<array{string, string, BrowserWorkerMode}> */
-    private array $runs = [];
+    protected array $runs = [];
 
     /** @var array<string, mixed> */
-    private array $answer = [];
+    protected array $answer = [];
 
     protected function setUp(): void
     {
@@ -46,74 +46,10 @@ final class LegacySettingsTest extends TestCase
         rmdir($this->directory);
     }
 
-    public function testASaveTakesTheStoredTabFromItsOwnMutationWorker(): void
-    {
-        $this->answer = ['result' => ['status' => 'saved', 'messages' => [['level' => 'info', 'text' => 'Save Successful.']], 'invalid' => [], 'followup' => false],
-            'page' => self::page('data')];
-        $result = $this->settings()->save(7, 'data', ['storage_location' => '1']);
-
-        self::assertSame([['legacy-settings.php', 'save', BrowserWorkerMode::Mutation]], $this->runs);
-        self::assertSame('data', $result->page?->tab);
-        self::assertSame('1', $result->page->fields[0]->value);
-    }
-
-    public function testARefusedSaveStillCarriesThePage(): void
-    {
-        $this->answer = ['result' => ['status' => 'invalid', 'messages' => [], 'invalid' => ['storage_location'], 'followup' => false], 'page' => self::page('data')];
-
-        self::assertSame('data', $this->settings()->save(7, 'data', ['storage_location' => '9'])->page?->tab);
-    }
-
-    public function testAMissingTabHasNoPage(): void
-    {
-        $this->answer = ['result' => ['status' => 'not_found', 'messages' => [], 'invalid' => [], 'followup' => false]];
-
-        self::assertNull($this->settings()->save(7, 'removed', [])->page);
-    }
-
-    public function testASaveAnswerWithoutAPageIsNotTakenAsSaved(): void
-    {
-        $this->answer = ['result' => ['status' => 'saved', 'messages' => [], 'invalid' => [], 'followup' => false]];
-
-        $this->expectException(\RuntimeException::class);
-        $this->settings()->save(7, 'data', []);
-    }
-
-    public function testTheTestEmailReturnsItsReportWithTheMailTab(): void
-    {
-        $this->answer = ['lines' => ['Checking Configuration...'], 'page' => self::page('mail')];
-        $report = $this->settings()->sendTestEmail(7);
-
-        self::assertSame([['legacy-settings.php', 'test_mail', BrowserWorkerMode::Mutation]], $this->runs);
-        self::assertSame(['Checking Configuration...'], $report->lines);
-        self::assertSame('mail', $report->page->tab);
-    }
-
-    public function testAMalformedWorkerAnswerIsRefusedInsteadOfRendered(): void
-    {
-        $page = self::page('mail');
-        $page['fields'][0]['secret'] = 'yes';
-        foreach ([
-            'read without a page' => [['status' => 'ok'], fn() => $this->settings()->page(7, null), 'invalid page'],
-            'read with a malformed field' => [['page' => $page], fn() => $this->settings()->page(7, 'mail'), 'invalid page'],
-            'report that is not a list' => [['lines' => ['a' => 'x'], 'page' => self::page('mail')], fn() => $this->settings()->sendTestEmail(7), 'invalid report'],
-            'report line that is not text' => [['lines' => [1], 'page' => self::page('mail')], fn() => $this->settings()->sendTestEmail(7), 'invalid report'],
-            'report without its page' => [['lines' => ['Checking Configuration...']], fn() => $this->settings()->sendTestEmail(7), 'invalid page'],
-        ] as $case => [$answer, $call, $message]) {
-            $this->answer = $answer;
-            try {
-                $call();
-                self::fail('Accepted: ' . $case);
-            } catch (\RuntimeException $error) {
-                self::assertSame('The settings worker returned an ' . $message . '.', $error->getMessage(), $case);
-            }
-        }
-    }
-
-    private function settings(): LegacySettings
+    protected function settings(): LegacySettings
     {
         $runner = new class ($this) implements BrowserWorkerRunner {
-            public function __construct(private LegacySettingsTest $test) {}
+            public function __construct(private LegacySettingsFixture $test) {}
 
             public function run(string $script, #[\SensitiveParameter] array $entry, int $actorId, float $timeout = 60, bool $forwardRequest = true, BrowserWorkerMode $mode = BrowserWorkerMode::Read): array
             {
@@ -138,10 +74,70 @@ final class LegacySettingsTest extends TestCase
     }
 
     /** @return array<string, mixed> */
-    private static function page(string $tab): array
+    protected static function page(string $tab): array
     {
         return (new SettingsPage(['data' => 'Data', 'mail' => 'Mail'], $tab, [
             new SettingsField('storage_location', 'drop_array', 'Location', '', '1', '1', [['value' => '0', 'label' => 'Local'], ['value' => '1', 'label' => 'RRDtool Proxy Server']]),
         ], ['title' => 'Settings', 'save' => 'Save', 'test_email' => 'Send', 'test_email_results' => 'Results', 'local_paths' => 'Local'], false))->toArray();
     }
 }
+
+pest()->extend(LegacySettingsFixture::class);
+
+test('a save takes the stored tab from its own mutation worker', function (): void {
+    $this->answer = ['result' => ['status' => 'saved', 'messages' => [['level' => 'info', 'text' => 'Save Successful.']], 'invalid' => [], 'followup' => false],
+        'page' => self::page('data')];
+    $result = $this->settings()->save(7, 'data', ['storage_location' => '1']);
+
+    expect($this->runs)->toBe([['legacy-settings.php', 'save', BrowserWorkerMode::Mutation]]);
+    expect($result->page?->tab)->toBe('data');
+    expect($result->page->fields[0]->value)->toBe('1');
+});
+
+test('a refused save still carries the page', function (): void {
+    $this->answer = ['result' => ['status' => 'invalid', 'messages' => [], 'invalid' => ['storage_location'], 'followup' => false], 'page' => self::page('data')];
+
+    expect($this->settings()->save(7, 'data', ['storage_location' => '9'])->page?->tab)->toBe('data');
+});
+
+test('a missing tab has no page', function (): void {
+    $this->answer = ['result' => ['status' => 'not_found', 'messages' => [], 'invalid' => [], 'followup' => false]];
+
+    expect($this->settings()->save(7, 'removed', [])->page)->toBeNull();
+});
+
+test('a save answer without a page is not taken as saved', function (): void {
+    $this->answer = ['result' => ['status' => 'saved', 'messages' => [], 'invalid' => [], 'followup' => false]];
+
+    $this->expectException(\RuntimeException::class);
+    $this->settings()->save(7, 'data', []);
+});
+
+test('the test email returns its report with the mail tab', function (): void {
+    $this->answer = ['lines' => ['Checking Configuration...'], 'page' => self::page('mail')];
+    $report = $this->settings()->sendTestEmail(7);
+
+    expect($this->runs)->toBe([['legacy-settings.php', 'test_mail', BrowserWorkerMode::Mutation]]);
+    expect($report->lines)->toBe(['Checking Configuration...']);
+    expect($report->page->tab)->toBe('mail');
+});
+
+test('a malformed worker answer is refused instead of rendered', function (): void {
+    $page = self::page('mail');
+    $page['fields'][0]['secret'] = 'yes';
+    foreach ([
+        'read without a page' => [['status' => 'ok'], fn() => $this->settings()->page(7, null), 'invalid page'],
+        'read with a malformed field' => [['page' => $page], fn() => $this->settings()->page(7, 'mail'), 'invalid page'],
+        'report that is not a list' => [['lines' => ['a' => 'x'], 'page' => self::page('mail')], fn() => $this->settings()->sendTestEmail(7), 'invalid report'],
+        'report line that is not text' => [['lines' => [1], 'page' => self::page('mail')], fn() => $this->settings()->sendTestEmail(7), 'invalid report'],
+        'report without its page' => [['lines' => ['Checking Configuration...']], fn() => $this->settings()->sendTestEmail(7), 'invalid page'],
+    ] as $case => [$answer, $call, $message]) {
+        $this->answer = $answer;
+        try {
+            $call();
+            self::fail('Accepted: ' . $case);
+        } catch (\RuntimeException $error) {
+            expect($error->getMessage())->toBe('The settings worker returned an ' . $message . '.', $case);
+        }
+    }
+});

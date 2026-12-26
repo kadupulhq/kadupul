@@ -1,0 +1,763 @@
+{
+  "revision": "bafbd55327e73abd4e79d5b2cabf951f460a4618",
+  "php_files": 1890,
+  "test_files": 1361,
+  "cases": 20915,
+  "suites": {
+    "symfony": {
+      "files": 814,
+      "cases": 12932
+    },
+    "legacy": {
+      "files": 197,
+      "cases": 3422
+    },
+    "database": {
+      "files": 40,
+      "cases": 608
+    },
+    "unit-coverage": {
+      "files": 466,
+      "cases": 7375
+    },
+    "aggregate": {
+      "files": 1,
+      "cases": 10
+    },
+    "parallel": {
+      "files": 8,
+      "cases": 150
+    },
+    "rrd-window": {
+      "files": 5,
+      "cases": 35
+    },
+    "tools": {
+      "files": 1,
+      "cases": 32
+    }
+  },
+  "overlap": {
+    "1": 17328,
+    "2": 3525,
+    "3": 62
+  },
+  "outside_selectors": [
+    "tests/Unit/AggregatePtileTypeTest.php",
+    "tests/Unit/BoostDaemonHardeningTest.php",
+    "tests/Unit/CactiFilesystemTest.php",
+    "tests/Unit/CactiLoggerTest.php",
+    "tests/Unit/CactiSecureTypeTest.php",
+    "tests/Unit/CactiSortValidationTest.php",
+    "tests/Unit/CactiValidatorTest.php",
+    "tests/Unit/CmdReindexLoopStateTest.php",
+    "tests/Unit/ColourBrightnessTest.php",
+    "tests/Unit/CoreSecurityHardeningTest.php",
+    "tests/Unit/CsrfHardeningTest.php",
+    "tests/Unit/DbFetchRowGuardTest.php",
+    "tests/Unit/DefenseInDepthFollowupTest.php",
+    "tests/Unit/Ghsa23p9RegressionTest.php",
+    "tests/Unit/Ghsa273rRegressionTest.php",
+    "tests/Unit/Ghsa4494RegressionTest.php",
+    "tests/Unit/Ghsa72vrRegressionTest.php",
+    "tests/Unit/GhsaG9c7RegressionTest.php",
+    "tests/Unit/GhsaMjvwRegressionTest.php",
+    "tests/Unit/GhsaQ9xgRegressionTest.php",
+    "tests/Unit/GraphRealtimeShellTest.php",
+    "tests/Unit/HtmlFilterXssTest.php",
+    "tests/Unit/InputStringPlaceholderRegressionTest.php",
+    "tests/Unit/JsContextHardeningTest.php",
+    "tests/Unit/PathAndRedirectHardeningTest.php",
+    "tests/Unit/PrivateAdvisoryEvidenceRegressionTest.php",
+    "tests/Unit/RedirectValidationTest.php",
+    "tests/Unit/RlikeSqliMigrationTest.php",
+    "tests/Unit/RrdCfFallbackTest.php",
+    "tests/Unit/SecurityHardening1_2xTest.php",
+    "tests/Unit/SecurityXssPathTest.php",
+    "tests/handoff/AggregateDataHandoffTest.php",
+    "tests/handoff/AutomationSortHandoffTest.php",
+    "tests/handoff/AutomationTreeRuleHandoffTest.php",
+    "tests/handoff/CactiSortHandoffTest.php",
+    "tests/handoff/CactiSortRegressionTest.php",
+    "tests/handoff/RedirectDataHandoffTest.php",
+    "tests/integration/ContentSecurityPolicyTest.php",
+    "tests/integration/DataInputImportValidationContractTest.php",
+    "tests/integration/DbDumpIntegrationTest.php",
+    "tests/integration/HardeningPingXssIntegrationTest.php",
+    "tests/integration/MembershipReplacementConcurrencyTest.php",
+    "tests/integration/PingIntegrationTest.php",
+    "tests/mutation/CactiInputStringRegexMutationTest.php",
+    "tests/mutation/RedirectMutationTest.php",
+    "tests/mutation/RlikeHelperMutationTest.php"
+  ],
+  "configuration": {
+    "phpunit.xml": {
+      "bootstrap": "include/vendor/autoload.php",
+      "exclusions": []
+    },
+    "phpunit-symfony.xml": {
+      "bootstrap": "include/vendor/autoload.php",
+      "exclusions": []
+    },
+    "tests/phpunit.xml": {
+      "bootstrap": "../include/global.php",
+      "exclusions": []
+    },
+    "tests/phpunit-database.xml": {
+      "bootstrap": "vendor/autoload.php",
+      "exclusions": []
+    },
+    "tests/phpunit-aggregate.xml": {
+      "bootstrap": "vendor/autoload.php",
+      "exclusions": []
+    },
+    "tests/phpunit-rrd-window.xml": {
+      "bootstrap": "./bootstrap-unit.php",
+      "exclusions": []
+    },
+    "tests/phpunit-coverage.xml": {
+      "bootstrap": "bootstrap-unit.php",
+      "exclusions": [
+        "./handoff/PluginCspHandOffTest.php",
+        "./handoff/SecurityHardening1_2xHandOffTest.php",
+        "./handoff/AutomationTreeRuleHandoffTest.php",
+        "./HandOff/AutomationTreeRuleHandoffTest.php",
+        "./handoff/CactiSortHandoffTest.php",
+        "./HandOff/CactiSortHandoffTest.php",
+        "./handoff/CactiSortRegressionTest.php",
+        "./HandOff/CactiSortRegressionTest.php",
+        "./Unit/AggregatePtileTypeTest.php",
+        "./Unit/DbLayerHardeningTest.php",
+        "./Unit/CactiFilesystemTest.php",
+        "./Unit/CactiLoggerTest.php",
+        "./Unit/CactiSecureTypeTest.php",
+        "./Unit/CactiValidatorTest.php",
+        "./handoff/AggregateDataHandoffTest.php",
+        "./HandOff/AggregateDataHandoffTest.php",
+        "./handoff/AutomationSortHandoffTest.php",
+        "./HandOff/AutomationSortHandoffTest.php",
+        "./mutation/RlikeHelperMutationTest.php",
+        "./Unit/InputStringPlaceholderRegressionTest.php",
+        "./Unit/RedirectValidationTest.php",
+        "./handoff/RedirectDataHandoffTest.php",
+        "./HandOff/RedirectDataHandoffTest.php",
+        "./mutation/CactiInputStringRegexMutationTest.php",
+        "./mutation/RedirectMutationTest.php",
+        "./Unit/BoostDaemonHardeningTest.php",
+        "./Unit/CactiSortValidationTest.php",
+        "./Unit/CmdReindexLoopStateTest.php",
+        "./Unit/CoreSecurityHardeningTest.php",
+        "./Unit/CsrfHardeningTest.php",
+        "./Unit/DbFetchRowGuardTest.php",
+        "./Unit/DefenseInDepthFollowupTest.php",
+        "./Unit/Ghsa23p9RegressionTest.php",
+        "./Unit/Ghsa273rRegressionTest.php",
+        "./Unit/Ghsa3p6wRegressionTest.php",
+        "./Unit/Ghsa4494RegressionTest.php",
+        "./Unit/Ghsa72vrRegressionTest.php",
+        "./Unit/GhsaG9c7RegressionTest.php",
+        "./Unit/GhsaMjvwRegressionTest.php",
+        "./Unit/GhsaQ9xgRegressionTest.php",
+        "./Unit/GraphRealtimeShellTest.php",
+        "./Unit/HtmlFilterXssTest.php",
+        "./Unit/JsContextHardeningTest.php",
+        "./Unit/PathAndRedirectHardeningTest.php",
+        "./Unit/PrivateAdvisoryEvidenceRegressionTest.php",
+        "./Unit/RlikeSqliMigrationTest.php",
+        "./Unit/RrdCfFallbackTest.php",
+        "./Unit/SecurityHardening1_2xTest.php",
+        "./Unit/SecurityXssPathTest.php",
+        "./Unit/ColourBrightnessTest.php"
+      ]
+    },
+    "tests/phpunit-spikekill.xml": {
+      "bootstrap": "./bootstrap-unit.php",
+      "exclusions": []
+    },
+    "tests/phpunit-parallel.xml": {
+      "bootstrap": "bootstrap-unit.php",
+      "exclusions": []
+    }
+  },
+  "separateDiscovery": {
+    "tests/Unit/AggregatePtileTypeTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "beforeReason": "Missing tests/Helpers/CactiStubs.php",
+      "before": 0,
+      "afterReason": "Missing tests/Helpers/CactiStubs.php",
+      "after": 0
+    },
+    "tests/Unit/BoostDaemonHardeningTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 8,
+      "ids": [
+        "P\\Unit\\BoostDaemonHardeningTest::__pest_evaluable_boost__graph__set__file_writes_a_temporary_file_in_the_cache_directory_and_renames_it_into_place",
+        "P\\Unit\\BoostDaemonHardeningTest::__pest_evaluable_boost__graph__cache__check_casts_IDs_to_int",
+        "P\\Unit\\BoostDaemonHardeningTest::__pest_evaluable_boost__graph__set__file_casts_IDs_to_int",
+        "P\\Unit\\BoostDaemonHardeningTest::__pest_evaluable_boost_GET__LOCK_has_retry_limit",
+        "P\\Unit\\BoostDaemonHardeningTest::__pest_evaluable_exec__with__timeout_does_not_use_exec_setsid",
+        "P\\Unit\\BoostDaemonHardeningTest::__pest_evaluable_cacti__unserialize_prevents_class_restoration_on_supported_PHP",
+        "P\\Unit\\BoostDaemonHardeningTest::__pest_evaluable_cacti__unserialize_rejects_null_and_empty_input",
+        "P\\Unit\\BoostDaemonHardeningTest::__pest_evaluable_legacy_writer_lock_retries_stop_at_the_configured_bound_and_admit_a_successful_acquisition"
+      ],
+      "after": 8
+    },
+    "tests/Unit/CactiFilesystemTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "beforeReason": "Missing lib/CactiFilesystem.php",
+      "before": 0,
+      "afterReason": "Missing lib/CactiFilesystem.php",
+      "after": 0
+    },
+    "tests/Unit/CactiLoggerTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "beforeReason": "Missing lib/CactiLogger.php",
+      "before": 0,
+      "afterReason": "Missing lib/CactiLogger.php",
+      "after": 0
+    },
+    "tests/Unit/CactiSecureTypeTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "beforeReason": "Missing lib/type_secure.php",
+      "before": 0,
+      "afterReason": "Missing lib/type_secure.php",
+      "after": 0
+    },
+    "tests/Unit/CactiSortValidationTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "beforeReason": "Duplicate path helper",
+      "before": 0,
+      "after": 7,
+      "ids": [
+        "P\\Unit\\CactiSortValidationTest::__pest_evaluable_sanitize__sql__column___allows_valid_columns",
+        "P\\Unit\\CactiSortValidationTest::__pest_evaluable_sanitize__sql__column___strips_malicious_characters",
+        "P\\Unit\\CactiSortValidationTest::__pest_evaluable_sanitize__sql__column___handles_non_string_inputs_safely",
+        "P\\Unit\\CactiSortValidationTest::__pest_evaluable_update__order__string___enforces_ASC_DESC_direction",
+        "P\\Unit\\CactiSortValidationTest::__pest_evaluable_update__order__string___handles_multi_column_sorting",
+        "P\\Unit\\CactiSortValidationTest::__pest_evaluable_update__order__string___uses_session_allowlist",
+        "P\\Unit\\CactiSortValidationTest::__pest_evaluable_get__order__string___fallback_sanitization_works"
+      ]
+    },
+    "tests/Unit/CactiValidatorTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "beforeReason": "Missing lib/CactiValidator.php",
+      "before": 0,
+      "afterReason": "Missing lib/CactiValidator.php",
+      "after": 0
+    },
+    "tests/Unit/CmdReindexLoopStateTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 2,
+      "ids": [
+        "P\\Unit\\CmdReindexLoopStateTest::__pest_evaluable_cmd_php_parses_and_still_contains_the_reindex_foreach",
+        "P\\Unit\\CmdReindexLoopStateTest::__pest_evaluable_unset__output__sits_inside_the_reindex_foreach_before_the_action_switch"
+      ],
+      "after": 2
+    },
+    "tests/Unit/ColourBrightnessTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 14,
+      "ids": [
+        "P\\Unit\\ColourBrightnessTest::__pest_evaluable_colourBrightness_returns_valid_hex_for_positive_decimal_percent",
+        "P\\Unit\\ColourBrightnessTest::__pest_evaluable_colourBrightness_returns_valid_hex_for_negative_decimal_percent",
+        "P\\Unit\\ColourBrightnessTest::__pest_evaluable_colourBrightness_handles_integer_percentage_by_normalizing_to_decimal",
+        "P\\Unit\\ColourBrightnessTest::__pest_evaluable_colourBrightness_handles_negative_integer_percentage",
+        "P\\Unit\\ColourBrightnessTest::__pest_evaluable_colourBrightness_preserves_hash_prefix",
+        "P\\Unit\\ColourBrightnessTest::__pest_evaluable_colourBrightness_lighter_makes_white_whiter",
+        "P\\Unit\\ColourBrightnessTest::__pest_evaluable_colourBrightness_darker_black_stays_black",
+        "P\\Unit\\ColourBrightnessTest::__pest_evaluable_colourBrightness_does_not_produce_negative_RGB_values",
+        "P\\Unit\\ColourBrightnessTest::__pest_evaluable_colourBrightness_does_not_exceed_255_for_any_channel",
+        "P\\Unit\\ColourBrightnessTest::__pest_evaluable_colourBrightness_with_percent_0_returns_original_colour",
+        "P\\Unit\\ColourBrightnessTest::__pest_evaluable_colourBrightness_with_integer_percent_1_returns_original_colour",
+        "P\\Unit\\ColourBrightnessTest::__pest_evaluable_colourBrightness_with_integer_percent__1_returns_black",
+        "P\\Unit\\ColourBrightnessTest::__pest_evaluable_colourBrightness_produces_correct_exact_value_for_representative_Kadupul_call__lighter_",
+        "P\\Unit\\ColourBrightnessTest::__pest_evaluable_colourBrightness_produces_correct_exact_value_for_representative_Kadupul_call__darker_"
+      ],
+      "after": 14
+    },
+    "tests/Unit/CoreSecurityHardeningTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [
+        ".github/workflows/ci.yml"
+      ],
+      "before": 10,
+      "ids": [
+        "P\\Unit\\CoreSecurityHardeningTest::__pest_evaluable_ping_constructor_casts_retries_to_int",
+        "P\\Unit\\CoreSecurityHardeningTest::__pest_evaluable_ping_constructor_casts_timeout_to_int",
+        "P\\Unit\\CoreSecurityHardeningTest::__pest_evaluable_snmp__escape__string_always_wraps_Windows_strings",
+        "P\\Unit\\CoreSecurityHardeningTest::__pest_evaluable_get__script__query__path_uses_cacti__escapeshellcmd_on_script_path",
+        "P\\Unit\\CoreSecurityHardeningTest::__pest_evaluable_get__script__query__path_rejects_path_traversal",
+        "P\\Unit\\CoreSecurityHardeningTest::__pest_evaluable_data__query_value__index__parse_constrains_PCRE_backtrack_limit",
+        "P\\Unit\\CoreSecurityHardeningTest::__pest_evaluable_data__query_value__index__parse_restores_PCRE_limits",
+        "P\\Unit\\CoreSecurityHardeningTest::__pest_evaluable_data__query__duplicate_uses_strip__tags_on_name",
+        "P\\Unit\\CoreSecurityHardeningTest::__pest_evaluable_import_php_disables_entity_loader_for_XXE_prevention",
+        "P\\Unit\\CoreSecurityHardeningTest::__pest_evaluable_import_php_suppresses_libxml_warnings"
+      ],
+      "after": 10
+    },
+    "tests/Unit/CsrfHardeningTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 1,
+      "ids": [
+        "P\\Unit\\CsrfHardeningTest::__pest_evaluable_global_php_GET_deny_list_covers_state_mutating_actions"
+      ],
+      "after": 1
+    },
+    "tests/Unit/DbFetchRowGuardTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 11,
+      "ids": [
+        "P\\Unit\\DbFetchRowGuardTest::__pest_evaluable_auth__login_php_guards_db__fetch__row_results_before_dereference",
+        "P\\Unit\\DbFetchRowGuardTest::__pest_evaluable_graph__view_php_guards_db__fetch__row_results_before_dereference",
+        "P\\Unit\\DbFetchRowGuardTest::__pest_evaluable_graph_php_guards_db__fetch__row_results_before_dereference",
+        "P\\Unit\\DbFetchRowGuardTest::__pest_evaluable_sites_php_guards_db__fetch__row_results_before_dereference",
+        "P\\Unit\\DbFetchRowGuardTest::__pest_evaluable_gprint__presets_php_guards_db__fetch__row_results_before_dereference",
+        "P\\Unit\\DbFetchRowGuardTest::__pest_evaluable_color__templates_php_guards_db__fetch__row_results_before_dereference",
+        "P\\Unit\\DbFetchRowGuardTest::__pest_evaluable_color__templates__items_php_guards_db__fetch__row_results_before_dereference",
+        "P\\Unit\\DbFetchRowGuardTest::__pest_evaluable_data__input_php_guards_db__fetch__row_results_before_dereference",
+        "P\\Unit\\DbFetchRowGuardTest::__pest_evaluable_vdef_php_guards_db__fetch__row_results_before_dereference",
+        "P\\Unit\\DbFetchRowGuardTest::__pest_evaluable_rrdcleaner_php_guards_db__fetch__row_results_before_dereference",
+        "P\\Unit\\DbFetchRowGuardTest::__pest_evaluable_poller__automation_php_guards_db__fetch__row_results_before_dereference"
+      ],
+      "after": 11
+    },
+    "tests/Unit/DefenseInDepthFollowupTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 16,
+      "ids": [
+        "P\\Unit\\DefenseInDepthFollowupTest::__pest_evaluable_cacti__csv__safe_strips_leading_whitespace_before_checking_dangerous_chars",
+        "P\\Unit\\DefenseInDepthFollowupTest::__pest_evaluable_cacti__csv__safe_includes_tab_in_dangerous_list",
+        "P\\Unit\\DefenseInDepthFollowupTest::__pest_evaluable_cacti__csv__safe_includes_carriage_return_in_dangerous_list",
+        "P\\Unit\\DefenseInDepthFollowupTest::__pest_evaluable_cacti__csv__safe_guards_non_string_non_numeric_input",
+        "P\\Unit\\DefenseInDepthFollowupTest::__pest_evaluable_cacti__path__is__within_helper_exists_in_functions_php",
+        "P\\Unit\\DefenseInDepthFollowupTest::__pest_evaluable_cacti__path__is__within_uses_realpath_for_both_candidate_and_base",
+        "P\\Unit\\DefenseInDepthFollowupTest::__pest_evaluable_cacti__path__is__within_handles_Windows_case_insensitive_comparison",
+        "P\\Unit\\DefenseInDepthFollowupTest::__pest_evaluable_index_php_uses_cacti__path__is__within_for_include_path_validation",
+        "P\\Unit\\DefenseInDepthFollowupTest::__pest_evaluable_script__server_php_uses_cacti__path__is__within_for_include_path_validation",
+        "P\\Unit\\DefenseInDepthFollowupTest::__pest_evaluable_db__replace_redacts_snmp__auth__passphrase",
+        "P\\Unit\\DefenseInDepthFollowupTest::__pest_evaluable_db__replace_redacts_rsa__private__key",
+        "P\\Unit\\DefenseInDepthFollowupTest::__pest_evaluable_db__replace_redacts_secret",
+        "P\\Unit\\DefenseInDepthFollowupTest::__pest_evaluable_db__replace_redacts_auth__key",
+        "P\\Unit\\DefenseInDepthFollowupTest::__pest_evaluable_db__replace_redacts_priv__key",
+        "P\\Unit\\DefenseInDepthFollowupTest::__pest_evaluable_poller__boost_rejects_cache__directory_equal_to_base__path",
+        "P\\Unit\\DefenseInDepthFollowupTest::__pest_evaluable_poller__boost_requires_strict_subdirectory_check"
+      ],
+      "after": 16
+    },
+    "tests/Unit/Ghsa23p9RegressionTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 1,
+      "ids": [
+        "P\\Unit\\Ghsa23p9RegressionTest::__pest_evaluable_lib_functions_php_contains_the_23p9_fix"
+      ],
+      "after": 1
+    },
+    "tests/Unit/Ghsa273rRegressionTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 4,
+      "ids": [
+        "P\\Unit\\Ghsa273rRegressionTest::__pest_evaluable_GHSA_273r_qr93_wgcp__the_shared_transition_adapter_rotates_the_session_id",
+        "P\\Unit\\Ghsa273rRegressionTest::__pest_evaluable_GHSA_273r_qr93_wgcp__form_login_routes_through_cacti__auth__transition_before_assigning_sess__user__id",
+        "P\\Unit\\Ghsa273rRegressionTest::__pest_evaluable_GHSA_273r_qr93_wgcp__cookie_restore_path_routes_through_cacti__auth__transition",
+        "P\\Unit\\Ghsa273rRegressionTest::__pest_evaluable_GHSA_273r_qr93_wgcp__basic_auth_path_routes_through_cacti__auth__transition"
+      ],
+      "after": 4
+    },
+    "tests/Unit/Ghsa4494RegressionTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 3,
+      "ids": [
+        "P\\Unit\\Ghsa4494RegressionTest::__pest_evaluable_GHSA_4494_26m2_mvhm__check__auth__cookie_runs_lockout_check_before_returning",
+        "P\\Unit\\Ghsa4494RegressionTest::__pest_evaluable_GHSA_4494_26m2_mvhm__lockout_check_precedes_successful_return",
+        "P\\Unit\\Ghsa4494RegressionTest::__pest_evaluable_GHSA_4494_26m2_mvhm__lockout_failure_returns_false"
+      ],
+      "after": 3
+    },
+    "tests/Unit/Ghsa72vrRegressionTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 5,
+      "ids": [
+        "P\\Unit\\Ghsa72vrRegressionTest::__pest_evaluable_html__reports_ORDER_BY_uses_cacti__validate__sort__column",
+        "P\\Unit\\Ghsa72vrRegressionTest::__pest_evaluable_html__reports_sort__column_allowlist_contains_expected_report_columns",
+        "P\\Unit\\Ghsa72vrRegressionTest::__pest_evaluable_html__reports_sort__direction_is_clamped_to_ASC_or_DESC",
+        "P\\Unit\\Ghsa72vrRegressionTest::__pest_evaluable_html__reports_does_not_concatenate_raw_sort__column_into_ORDER_BY",
+        "P\\Unit\\Ghsa72vrRegressionTest::__pest_evaluable_html__reports_does_not_concatenate_raw_sort__direction_into_ORDER_BY"
+      ],
+      "after": 5
+    },
+    "tests/Unit/GhsaG9c7RegressionTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 2,
+      "ids": [
+        "P\\Unit\\GhsaG9c7RegressionTest::__pest_evaluable_GHSA_g9c7_23p2_6hh3__cacti__exec_rejects_binary_strings_that_begin_with_dash",
+        "P\\Unit\\GhsaG9c7RegressionTest::__pest_evaluable_GHSA_g9c7_23p2_6hh3__cacti__exec_still_rejects_whitespace_mixed_command_strings"
+      ],
+      "after": 2
+    },
+    "tests/Unit/GhsaMjvwRegressionTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 4,
+      "ids": [
+        "P\\Unit\\GhsaMjvwRegressionTest::__pest_evaluable_basename_strips_directory_traversal_from_format__file",
+        "P\\Unit\\GhsaMjvwRegressionTest::__pest_evaluable_basename_preserves_a_legitimate_format_file_name",
+        "P\\Unit\\GhsaMjvwRegressionTest::__pest_evaluable_html__reports_php_sanitizes_format__file_before_save",
+        "P\\Unit\\GhsaMjvwRegressionTest::__pest_evaluable_reports__load__format__file_applies_basename_before_concatenation"
+      ],
+      "after": 4
+    },
+    "tests/Unit/GhsaQ9xgRegressionTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 4,
+      "ids": [
+        "P\\Unit\\GhsaQ9xgRegressionTest::__pest_evaluable_api__automation_ORDER_BY_uses_cacti__validate__sort__column_at_the_missed_call_site",
+        "P\\Unit\\GhsaQ9xgRegressionTest::__pest_evaluable_api__automation_sort__direction_is_clamped_to_ASC_or_DESC_at_the_fixed_call_site",
+        "P\\Unit\\GhsaQ9xgRegressionTest::__pest_evaluable_api__automation_INET__ATON_branch_uses_strict_equality",
+        "P\\Unit\\GhsaQ9xgRegressionTest::__pest_evaluable_api__automation_ORDER_BY_at_fixed_site_does_not_build_sortby_from_raw_request_var"
+      ],
+      "after": 4
+    },
+    "tests/Unit/GraphRealtimeShellTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 4,
+      "ids": [
+        "P\\Unit\\GraphRealtimeShellTest::__pest_evaluable_graph__realtime_php_passes_the_PHP_binary_directly_to_argv_execution",
+        "P\\Unit\\GraphRealtimeShellTest::__pest_evaluable_graph__realtime_php_passes_the_poller_script_as_an_argument",
+        "P\\Unit\\GraphRealtimeShellTest::__pest_evaluable_graph__realtime_php_requires_a_positive_integer_graph_identifier",
+        "P\\Unit\\GraphRealtimeShellTest::__pest_evaluable_graph__realtime_php_has_no_shell_execution_sink"
+      ],
+      "after": 4
+    },
+    "tests/Unit/HtmlFilterXssTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 5,
+      "ids": [
+        "P\\Unit\\HtmlFilterXssTest::__pest_evaluable_form__id_is_escaped_with_htmlspecialchars_in_create__filter",
+        "P\\Unit\\HtmlFilterXssTest::__pest_evaluable_form__action_is_escaped_with_htmlspecialchars_in_create__filter",
+        "P\\Unit\\HtmlFilterXssTest::__pest_evaluable_form__id_escaping_uses_ENT__QUOTES_and_UTF_8",
+        "P\\Unit\\HtmlFilterXssTest::__pest_evaluable_form__action_escaping_uses_ENT__QUOTES_and_UTF_8",
+        "P\\Unit\\HtmlFilterXssTest::__pest_evaluable_form__id_is_also_escaped_in_create__javascript"
+      ],
+      "after": 5
+    },
+    "tests/Unit/InputStringPlaceholderRegressionTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 10,
+      "ids": [
+        "P\\Unit\\InputStringPlaceholderRegressionTest::__pest_evaluable_issue__7121_ss__grid__preason_input__string_is_accepted",
+        "P\\Unit\\InputStringPlaceholderRegressionTest::__pest_evaluable_Manual_reproduction_template_is_accepted",
+        "P\\Unit\\InputStringPlaceholderRegressionTest::__pest_evaluable_digit_suffixed_placeholders_are_accepted",
+        "P\\Unit\\InputStringPlaceholderRegressionTest::__pest_evaluable_paired_single_quotes_around_placeholders_are_accepted",
+        "P\\Unit\\InputStringPlaceholderRegressionTest::__pest_evaluable_paired_double_quotes_around_placeholders_are_accepted",
+        "P\\Unit\\InputStringPlaceholderRegressionTest::__pest_evaluable_GHSA_c4qp_j9r9_fq24_bypass_payloads_are_still_rejected",
+        "P\\Unit\\InputStringPlaceholderRegressionTest::__pest_evaluable_classic_shell_injection_metacharacters_are_rejected",
+        "P\\Unit\\InputStringPlaceholderRegressionTest::__pest_evaluable_unbalanced_quotes_outside_placeholders_are_rejected",
+        "P\\Unit\\InputStringPlaceholderRegressionTest::__pest_evaluable_fake_placeholders_containing_metacharacters_are_rejected",
+        "P\\Unit\\InputStringPlaceholderRegressionTest::__pest_evaluable_empty_and_null_inputs_are_accepted"
+      ],
+      "after": 10
+    },
+    "tests/Unit/JsContextHardeningTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 6,
+      "ids": [
+        "P\\Unit\\JsContextHardeningTest::__pest_evaluable_auth__profile_encodes_tab_for_JavaScript_and_redirect_URL",
+        "P\\Unit\\JsContextHardeningTest::__pest_evaluable_plugins_page_normalizes_state_and_encodes_sort_column_in_JavaScript",
+        "P\\Unit\\JsContextHardeningTest::__pest_evaluable_graph_list_view_uses_JSON_and_sanitized_CSV_for_graph_list",
+        "P\\Unit\\JsContextHardeningTest::__pest_evaluable_graph_pages_encode_JS_bound_PHP_strings_safely",
+        "P\\Unit\\JsContextHardeningTest::__pest_evaluable_auth_reset_password_encodes_return_location_in_onclick_handlers",
+        "P\\Unit\\JsContextHardeningTest::__pest_evaluable_auth_change_password_encodes_return_location_in_onclick_handler"
+      ],
+      "after": 6
+    },
+    "tests/Unit/PathAndRedirectHardeningTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 12,
+      "ids": [
+        "P\\Unit\\PathAndRedirectHardeningTest::__pest_evaluable_cacti__header_redirects_using_validated_save__url",
+        "P\\Unit\\PathAndRedirectHardeningTest::__pest_evaluable_cacti__header_exits_after_redirect",
+        "P\\Unit\\PathAndRedirectHardeningTest::__pest_evaluable_validate__relative__path__within_rejects_absolute_and_drive_prefixed_paths",
+        "P\\Unit\\PathAndRedirectHardeningTest::__pest_evaluable_validate__relative__path__within_rejects_symlink_path_segments",
+        "P\\Unit\\PathAndRedirectHardeningTest::__pest_evaluable_validate__relative__path__within_enforces_canonical_containment_checks",
+        "P\\Unit\\PathAndRedirectHardeningTest::__pest_evaluable_import_path_policy_is_anchored_to_scripts_resource_prefixes",
+        "P\\Unit\\PathAndRedirectHardeningTest::__pest_evaluable_validate__redirect__url_normalizes_backslashes_before_validation",
+        "P\\Unit\\PathAndRedirectHardeningTest::__pest_evaluable_validate__redirect__url_rejects_userinfo_and_non_http_schemes",
+        "P\\Unit\\PathAndRedirectHardeningTest::__pest_evaluable_cacti__normalize__windows__path_is_defined_and_exported",
+        "P\\Unit\\PathAndRedirectHardeningTest::__pest_evaluable_cacti__path__is__within_delegates_to_normalizer_on_Windows",
+        "P\\Unit\\PathAndRedirectHardeningTest::__pest_evaluable_normalizer_strips_long_path_prefixes_and_handles_UNC_shares",
+        "P\\Unit\\PathAndRedirectHardeningTest::__pest_evaluable_normalizer_behaviour_covers_drive__UNC_and_collision_cases"
+      ],
+      "after": 12
+    },
+    "tests/Unit/PrivateAdvisoryEvidenceRegressionTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 8,
+      "ids": [
+        "P\\Unit\\PrivateAdvisoryEvidenceRegressionTest::__pest_evaluable_GHSA_274c_97hj_pv2v__import_package_flow_enforces_signature_validation",
+        "P\\Unit\\PrivateAdvisoryEvidenceRegressionTest::__pest_evaluable_GHSA_6gr7_53g8_vchq__auth_login_redirect_path_no_longer_relies_on_referer_substring_trust",
+        "P\\Unit\\PrivateAdvisoryEvidenceRegressionTest::__pest_evaluable_GHSA_8522_5p3m_754c__script_server_PHP_binary_path_is_shell_escaped_before_execution",
+        "P\\Unit\\PrivateAdvisoryEvidenceRegressionTest::__pest_evaluable_GHSA_fwmp_mq8j_4r8f__remote_agent_proc__open_command_escapes_binary_and_script_path",
+        "P\\Unit\\PrivateAdvisoryEvidenceRegressionTest::__pest_evaluable_GHSA_j696_m433_87qq__plugin_package_extraction_rejects_stream_wrappers",
+        "P\\Unit\\PrivateAdvisoryEvidenceRegressionTest::__pest_evaluable_GHSA_vp35_4h28_r883__package_import_file_write_path_stays_within_base_path",
+        "P\\Unit\\PrivateAdvisoryEvidenceRegressionTest::__pest_evaluable_graph__realtime_nolegend_filter_is_anchored_to_true_false",
+        "P\\Unit\\PrivateAdvisoryEvidenceRegressionTest::__pest_evaluable_GHSA_pf37_v86f_5xwp__reports_graph__name__regexp_filter_uses_db__qstr__rlike_helper"
+      ],
+      "after": 8
+    },
+    "tests/Unit/RedirectValidationTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 6,
+      "ids": [
+        "P\\Unit\\RedirectValidationTest::__pest_evaluable_validate__redirect__url_allows_safe_local_URLs",
+        "P\\Unit\\RedirectValidationTest::__pest_evaluable_validate__redirect__url_rejects_protocol_relative_URLs",
+        "P\\Unit\\RedirectValidationTest::__pest_evaluable_validate__redirect__url_rejects_malicious_schemes",
+        "P\\Unit\\RedirectValidationTest::__pest_evaluable_validate__redirect__url_rejects_external_domains",
+        "P\\Unit\\RedirectValidationTest::__pest_evaluable_validate__redirect__url_rejects_CRLF_injection",
+        "P\\Unit\\RedirectValidationTest::__pest_evaluable_validate__redirect__url_handles_url_encoded_input"
+      ],
+      "after": 6
+    },
+    "tests/Unit/RlikeSqliMigrationTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 7,
+      "ids": [
+        "P\\Unit\\RlikeSqliMigrationTest::__pest_evaluable_migrated_files_no_longer_interpolate_rfilter_into_RLIKE_literals",
+        "P\\Unit\\RlikeSqliMigrationTest::__pest_evaluable_migrated_files_do_not_build_RLIKE_from_double_quoted_concat",
+        "P\\Unit\\RlikeSqliMigrationTest::__pest_evaluable_data__sources_php_uses_db__qstr__rlike_and_casts_dl_id_to_int",
+        "P\\Unit\\RlikeSqliMigrationTest::__pest_evaluable_graph__view_php_uses_db__qstr__rlike_for_rfilter_RLIKE_clauses",
+        "P\\Unit\\RlikeSqliMigrationTest::__pest_evaluable_graphs_php_uses_db__qstr__rlike_and_casts_gl_id_to_int",
+        "P\\Unit\\RlikeSqliMigrationTest::__pest_evaluable_cli_remove__graphs_php_uses_db__qstr__rlike_for_regex_list",
+        "P\\Unit\\RlikeSqliMigrationTest::__pest_evaluable_cli_apply__automation__rules_php_migrated_hostname_description_to_db__qstr__rlike"
+      ],
+      "after": 7
+    },
+    "tests/Unit/RrdCfFallbackTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 5,
+      "ids": [
+        "P\\Unit\\RrdCfFallbackTest::__pest_evaluable_no_unconditional_cf__reference_assignment_after_fallback_chain",
+        "P\\Unit\\RrdCfFallbackTest::__pest_evaluable_CF_fallback_chain_tests_AVERAGE__MAX__MIN__LAST_in_order",
+        "P\\Unit\\RrdCfFallbackTest::__pest_evaluable_primary_cf__ds__cache_check_assigns_consolidation__function__id",
+        "P\\Unit\\RrdCfFallbackTest::__pest_evaluable_cf__reference_is_still_assigned_in_the_graph__items_column_building_loop",
+        "P\\Unit\\RrdCfFallbackTest::__pest_evaluable_cf__reference_does_not_appear_as_cf__id_assignment_in_CDEF_section"
+      ],
+      "after": 5
+    },
+    "tests/Unit/SecurityHardening1_2xTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 11,
+      "ids": [
+        "P\\Unit\\SecurityHardening12xTest::__pest_evaluable_auth__profile_currentTheme_uses_json__encode_not_bare_print",
+        "P\\Unit\\SecurityHardening12xTest::__pest_evaluable_auth__profile_currentLang_uses_json__encode_not_bare_print",
+        "P\\Unit\\SecurityHardening12xTest::__pest_evaluable_auth__profile_authMethod_uses_json__encode_not_bare_print",
+        "P\\Unit\\SecurityHardening12xTest::__pest_evaluable_sanitize__uri_does_not_call_urldecode",
+        "P\\Unit\\SecurityHardening12xTest::__pest_evaluable_validate__redirect__url_prefers_SERVER__NAME_over_HTTP__HOST",
+        "P\\Unit\\SecurityHardening12xTest::__pest_evaluable_validate__redirect__url_rejects_protocol_relative_URLs_after_sanitize__uri",
+        "P\\Unit\\SecurityHardening12xTest::__pest_evaluable_db__dump__data_escapes_all_command_arguments_with_cacti__escapeshellarg",
+        "P\\Unit\\SecurityHardening12xTest::__pest_evaluable_db__dump__data_passes_password_via_environment_not_command_line",
+        "P\\Unit\\SecurityHardening12xTest::__pest_evaluable_check__auth__cookie_uses_truthy_lockout_check_not_inverted_____false",
+        "P\\Unit\\SecurityHardening12xTest::__pest_evaluable_cacti__auth__transition_does_not_rotate_the_remember_me_cookie",
+        "P\\Unit\\SecurityHardening12xTest::__pest_evaluable_check__auth__cookie_calls_set__auth__cookie_after_the_lockout_check"
+      ],
+      "after": 11
+    },
+    "tests/Unit/SecurityXssPathTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 9,
+      "ids": [
+        "P\\Unit\\SecurityXssPathTest::__pest_evaluable_GHSA_6233__reports_php_escapes_all_title_outputs_with_htmle__",
+        "P\\Unit\\SecurityXssPathTest::__pest_evaluable_GHSA_6233__reports_php_line_943_uses_htmle___for_report_name__safe_pattern_exists_",
+        "P\\Unit\\SecurityXssPathTest::__pest_evaluable_GHSA_fwh3__aggregate__graph__edit_html_twig_escapes_rfilter_in_value_attribute",
+        "P\\Unit\\SecurityXssPathTest::__pest_evaluable_GHSA_fwh3__contract___rfilter_output_in_HTML_attributes_is_Twig_auto_escaped",
+        "P\\Unit\\SecurityXssPathTest::__pest_evaluable_GHSA_vp35__str__contains_scripts__prefix_check_is_bypassable_with_directory_traversal",
+        "P\\Unit\\SecurityXssPathTest::__pest_evaluable_GHSA_vp35__traversal_payload_resolves_outside_CACTI__PATH__BASE",
+        "P\\Unit\\SecurityXssPathTest::__pest_evaluable_GHSA_vp35__contract_\u2014_import_file_paths_are_validated_with_validate__relative__path__within",
+        "P\\Unit\\SecurityXssPathTest::__pest_evaluable_GHSA_mjvw__html__reports_php_saves_format__file_with_basename___validation",
+        "P\\Unit\\SecurityXssPathTest::__pest_evaluable_GHSA_mjvw__a_traversal_format__file_resolves_outside_CACTI__PATH__FORMATS"
+      ],
+      "after": 9
+    },
+    "tests/handoff/AggregateDataHandoffTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "beforeReason": "Missing lib/type_secure.php",
+      "before": 0,
+      "afterReason": "Missing lib/type_secure.php",
+      "after": 0
+    },
+    "tests/handoff/AutomationSortHandoffTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "beforeReason": "Missing lib/type_secure.php",
+      "before": 0,
+      "afterReason": "Missing lib/type_secure.php",
+      "after": 0
+    },
+    "tests/handoff/AutomationTreeRuleHandoffTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "beforeReason": "Duplicate path helper",
+      "before": 0,
+      "afterReason": "Installed database bootstrap required",
+      "after": 0
+    },
+    "tests/handoff/CactiSortHandoffTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "beforeReason": "Duplicate path helper",
+      "before": 0,
+      "afterReason": "Installed database bootstrap required",
+      "after": 0
+    },
+    "tests/handoff/CactiSortRegressionTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "beforeReason": "Duplicate path helper",
+      "before": 0,
+      "afterReason": "Installed database bootstrap required",
+      "after": 0
+    },
+    "tests/handoff/RedirectDataHandoffTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 2,
+      "ids": [
+        "P\\Handoff\\RedirectDataHandoffTest::__pest_evaluable_Data_Handoff__referer_is_validated_before_redirection",
+        "P\\Handoff\\RedirectDataHandoffTest::__pest_evaluable_Data_Handoff__local_path_referer_is_preserved"
+      ],
+      "after": 2
+    },
+    "tests/integration/ContentSecurityPolicyTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [
+        ".github/workflows/csp-e2e.yml"
+      ],
+      "before": 10,
+      "ids": [
+        "P\\Integration\\ContentSecurityPolicyTest::__pest_evaluable_empty_mode_emits_Content_Security_Policy_with_unsafe_inline",
+        "P\\Integration\\ContentSecurityPolicyTest::__pest_evaluable_unsafe_eval_mode_adds_unsafe_eval_to_script_src",
+        "P\\Integration\\ContentSecurityPolicyTest::__pest_evaluable_nonce_mode_replaces_unsafe_inline_with_nonce_in_script_src_and_style_src",
+        "P\\Integration\\ContentSecurityPolicyTest::__pest_evaluable_nonce_report_mode_emits_Content_Security_Policy_Report_Only",
+        "P\\Integration\\ContentSecurityPolicyTest::__pest_evaluable_nonce_matches_between_header_and_rendered_inline_script_tag",
+        "P\\Integration\\ContentSecurityPolicyTest::__pest_evaluable_X_Content_Type_Options_nosniff_emitted_in_all_modes",
+        "P\\Integration\\ContentSecurityPolicyTest::__pest_evaluable_X_Frame_Options_SAMEORIGIN_emitted_in_all_modes",
+        "P\\Integration\\ContentSecurityPolicyTest::__pest_evaluable_calling_emitHeaders_twice_does_not_emit_duplicate_headers",
+        "P\\Integration\\ContentSecurityPolicyTest::__pest_evaluable_startup_probe_delegates_unexpected_warnings_to_the_previous_handler",
+        "P\\Integration\\ContentSecurityPolicyTest::__pest_evaluable_startup_probe_suppresses_only_the_expected_connection_refusal"
+      ],
+      "after": 10
+    },
+    "tests/integration/DataInputImportValidationContractTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 3,
+      "ids": [
+        "P\\Integration\\DataInputImportValidationContractTest::__pest_evaluable_lib_import_php_still_calls_cacti__input__string__is__safe_before_sql__save",
+        "P\\Integration\\DataInputImportValidationContractTest::__pest_evaluable_shared_validator_accepts_the_issue__7121_ss__grid__preason_template",
+        "P\\Integration\\DataInputImportValidationContractTest::__pest_evaluable_shared_validator_placeholder_grammar_matches_generate__data__input__field__sequences"
+      ],
+      "after": 3
+    },
+    "tests/integration/DbDumpIntegrationTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "beforeReason": "Duplicate path helper",
+      "before": 0,
+      "after": 1,
+      "ids": [
+        "P\\Integration\\DbDumpIntegrationTest::__pest_evaluable_db__dump__data_executes_and_handles_output_file_via_Symfony_Process"
+      ]
+    },
+    "tests/integration/HardeningPingXssIntegrationTest.php": {
+      "kind": "standalone",
+      "literalRunnerReferences": [],
+      "requires": "Dedicated installed /var/www/html/cacti tree, CLI and database"
+    },
+    "tests/integration/MembershipReplacementConcurrencyTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 3,
+      "ids": [
+        "P\\Integration\\MembershipReplacementConcurrencyTest::__pest_evaluable_Batch_Copy_serializes_native_concurrent_destination_membership_edits_before_taking_its_snapshot",
+        "P\\Integration\\MembershipReplacementConcurrencyTest::__pest_evaluable_membership_replacement_rolls_back_its_unit_while_preserving_caller_transaction_ownership_and_unrelated_writes#(false)",
+        "P\\Integration\\MembershipReplacementConcurrencyTest::__pest_evaluable_membership_replacement_rolls_back_its_unit_while_preserving_caller_transaction_ownership_and_unrelated_writes#(true)"
+      ],
+      "after": 3
+    },
+    "tests/integration/PingIntegrationTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "beforeReason": "Duplicate path helper",
+      "before": 0,
+      "after": 1,
+      "ids": [
+        "P\\Integration\\PingIntegrationTest::__pest_evaluable_Net__Ping__ping__icmp_handles_fping_style_output_through_CactiProcess"
+      ]
+    },
+    "tests/mutation/CactiInputStringRegexMutationTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 10,
+      "ids": [
+        "P\\Mutation\\CactiInputStringRegexMutationTest::__pest_evaluable_strip_pattern_accepts_double_quoted_placeholders__Mutation_Protection_",
+        "P\\Mutation\\CactiInputStringRegexMutationTest::__pest_evaluable_strip_pattern_accepts_single_quoted_placeholders__Mutation_Protection_",
+        "P\\Mutation\\CactiInputStringRegexMutationTest::__pest_evaluable_strip_pattern_accepts_digit_suffixed_placeholder_names__Mutation_Protection_",
+        "P\\Mutation\\CactiInputStringRegexMutationTest::__pest_evaluable_blocklist_still_rejects_bare_double_quote__Mutation_Protection_",
+        "P\\Mutation\\CactiInputStringRegexMutationTest::__pest_evaluable_blocklist_still_rejects_bare_single_quote__Mutation_Protection_",
+        "P\\Mutation\\CactiInputStringRegexMutationTest::__pest_evaluable_blocklist_still_rejects_redirect_operator__Mutation_Protection_",
+        "P\\Mutation\\CactiInputStringRegexMutationTest::__pest_evaluable_blocklist_still_rejects_subshell_parens__Mutation_Protection_",
+        "P\\Mutation\\CactiInputStringRegexMutationTest::__pest_evaluable_blocklist_still_rejects_classic_shell_metacharacters__Mutation_Protection_",
+        "P\\Mutation\\CactiInputStringRegexMutationTest::__pest_evaluable_return_polarity_is_preserved__Mutation_Protection_",
+        "P\\Mutation\\CactiInputStringRegexMutationTest::__pest_evaluable_strip_is_anchored_on_the_placeholder_name__not_greedy_across_content__Mutation_Protection_"
+      ],
+      "after": 10
+    },
+    "tests/mutation/RedirectMutationTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "before": 2,
+      "ids": [
+        "P\\Mutation\\RedirectMutationTest::__pest_evaluable_validate__redirect__url_must_fail_on_protocol_relative__Mutation_Protection_",
+        "P\\Mutation\\RedirectMutationTest::__pest_evaluable_validate__redirect__url_must_fail_on_javascript_scheme__Mutation_Protection_"
+      ],
+      "after": 2
+    },
+    "tests/mutation/RlikeHelperMutationTest.php": {
+      "kind": "Pest",
+      "literalRunnerReferences": [],
+      "beforeReason": "Missing lib/type_secure.php",
+      "before": 0,
+      "afterReason": "Missing lib/type_secure.php",
+      "after": 0
+    }
+  }
+}

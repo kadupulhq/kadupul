@@ -20,9 +20,6 @@ use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
 use Kadupul\Tests\Fixtures\RecordedIdentityWorker;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -30,7 +27,7 @@ use Symfony\Component\Security\Csrf\CsrfTokenManager;
 use Symfony\Component\Security\Csrf\TokenGenerator\UriSafeTokenGenerator;
 use Symfony\Component\Security\Csrf\TokenStorage\NativeSessionTokenStorage;
 
-final class LegacyAccountProfileGatewayTest extends TestCase
+abstract class LegacyAccountProfileGatewayFixture extends TestCase
 {
     use RecordedIdentityWorker;
 
@@ -42,18 +39,6 @@ final class LegacyAccountProfileGatewayTest extends TestCase
         yield 'worker failure' => [['status' => 'failed'], false, false, AuditEvent::FAILED];
     }
 
-    /** @param array<string, mixed> $result */
-    #[DataProvider('logouts')]
-    public function testEveryLogoutEverywhereIsAudited(array $result, bool $ok, bool $revoked, string $outcome): void
-    {
-        $this->answer = $result;
-        $this->processOk = $ok;
-
-        self::assertSame($revoked, $this->gateway()->logoutEverywhere(19));
-        self::assertSame([['account_profile.logout_everywhere', '19', $outcome]], $this->events);
-        self::assertSame([[19, AuditEvent::ALLOWED]], $this->decisions);
-    }
-
     /** @return iterable<string, array{array<string, mixed>, bool, bool}> worker answer, whether it ended well, revoked */
     public static function revocations(): iterable
     {
@@ -62,14 +47,71 @@ final class LegacyAccountProfileGatewayTest extends TestCase
         }
     }
 
-    /** @param array<string, mixed> $result */
-    #[DataProvider('revocations')]
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testOnlyAConfirmedRevocationEndsTheBrowsersOwnSession(array $result, bool $ok, bool $revoked): void
+    /** @return iterable<string, array{bool, int, string}> whether the database refuses to forget the browser, remembered logins left, the session's account */
+    public static function endedSessions(): iterable
     {
+        yield 'browser forgotten' => [false, 0, ''];
+        yield 'refused by the database' => [true, 1, '19'];
+    }
+
+    /** @return iterable<string, array{\Closure(LegacyAccountProfileGateway): void, string, array<string, mixed>}> write, action, payload */
+    public static function writes(): iterable
+    {
+        $name = str_repeat('é', 100);
+        yield 'save' => [static fn($gateway) => $gateway->save(19, 'general', $name, 'alice@example.test', ['a' => 'b']), 'save',
+            ['tab' => 'general', 'full_name' => $name, 'email_address' => 'alice@example.test', 'settings' => ['a' => 'b']]];
+        yield 'save without an address' => [static fn($gateway) => $gateway->save(19, 'notify', 'Alice', '', []), 'save', ['tab' => 'notify', 'full_name' => 'Alice', 'email_address' => '', 'settings' => []]];
+        yield 'reset all' => [static fn($gateway) => $gateway->resetAll(19, 'notify'), 'reset_all', ['tab' => 'notify']];
+        yield 'reset one' => [static fn($gateway) => $gateway->resetSetting(19, 'general', 'selected_theme'), 'reset_setting', ['tab' => 'general', 'name' => 'selected_theme']];
+        yield 'update one' => [static fn($gateway) => $gateway->updateSetting(19, 'general', 'selected_theme', 'dark'), 'update_setting', ['tab' => 'general', 'name' => 'selected_theme', 'value' => 'dark']];
+    }
+
+    /** @return iterable<string, array{\Closure(LegacyAccountProfileGateway): void, string, ?string, array<string, int>}> write, message, field, parameters */
+    public static function invalidWrites(): iterable
+    {
+        yield 'long name' => [static fn($gateway) => $gateway->save(19, 'general', str_repeat('é', 101), '', []), 'Full Name must not exceed %max% characters.', 'full_name', ['%max%' => 100]];
+        yield 'long address' => [static fn($gateway) => $gateway->save(19, 'general', '', str_repeat('a', 129), []), 'Email Address must not exceed %max% characters.', 'email_address', ['%max%' => 128]];
+        yield 'malformed address' => [static fn($gateway) => $gateway->save(19, 'general', '', 'alice', []), 'Enter a valid Email Address.', 'email_address', []];
+        // The credential generation is what ends a session when a password changes, so no form may set or clear it.
+        foreach (['empty' => '', 'credential generation' => 'auth_credential_generation', 'long' => str_repeat('a', 65), 'markup' => 'a<b', 'line end' => "theme\n"] as $case => $name) {
+            yield 'reset of a setting: ' . $case => [static fn($gateway) => $gateway->resetSetting(19, 'general', $name), 'Invalid user setting.', null, []];
+            yield 'update of a setting: ' . $case => [static fn($gateway) => $gateway->updateSetting(19, 'general', $name, 'x'), 'Invalid user setting.', null, []];
+        }
+    }
+
+    protected function gateway(): LegacyAccountProfileGateway
+    {
+        return new LegacyAccountProfileGateway($this->worker(), $this->session());
+    }
+}
+
+pest()->extend(LegacyAccountProfileGatewayFixture::class);
+
+dataset('logouts', LegacyAccountProfileGatewayFixture::logouts(...));
+
+dataset('revocations', LegacyAccountProfileGatewayFixture::revocations(...));
+
+dataset('ended sessions', LegacyAccountProfileGatewayFixture::endedSessions(...));
+
+dataset('writes', LegacyAccountProfileGatewayFixture::writes(...));
+
+dataset('invalid writes', LegacyAccountProfileGatewayFixture::invalidWrites(...));
+
+/** @param array<string, mixed> $result */
+test('every logout everywhere is audited', function (array $result, bool $ok, bool $revoked, string $outcome): void {
+    $this->answer = $result;
+    $this->processOk = $ok;
+
+    expect($this->gateway()->logoutEverywhere(19))->toBe($revoked);
+    expect($this->events)->toBe([['account_profile.logout_everywhere', '19', $outcome]]);
+    expect($this->decisions)->toBe([[19, AuditEvent::ALLOWED]]);
+})->with('logouts');
+
+/** @param array<string, mixed> $result */
+test('only a confirmed revocation ends the browsers own session', function (array $result, bool $ok, bool $revoked): void {
+    \Kadupul\Tests\isolated(function () use ($result, $ok, $revoked): void {
         $directory = (string) realpath(sys_get_temp_dir()) . '/logout-everywhere-' . bin2hex(random_bytes(8));
-        self::assertTrue(mkdir($directory, 0700));
+        expect(mkdir($directory, 0700))->toBeTrue();
         try {
             session_save_path($directory);
             session_name('Cacti');
@@ -106,17 +148,17 @@ final class LegacyAccountProfileGatewayTest extends TestCase
             });
             $gateway = new LegacyAccountProfileGateway(new LegacyIdentityWorker($runner, $this->createStub(AuditTrail::class), $session, $requests), $session);
 
-            self::assertSame($revoked, $gateway->logoutEverywhere(19));
+            expect($gateway->logoutEverywhere(19))->toBe($revoked);
 
             // The worker compares the session's own credential, so it has to be told which one that is.
-            self::assertCount(1, $commands);
-            self::assertStringContainsString($credential, $commands[0]);
-            self::assertSame(!$revoked, is_file($file));
-            self::assertSame($revoked ? [] : $stored, $_SESSION);
-            self::assertSame(!$revoked, isset($_COOKIE['cacti_remembers']));
-            self::assertSame(!$revoked, $requests->getCurrentRequest()?->cookies->has('cacti_remembers'));
-            self::assertSame($revoked ? 1 : 2, (int) $pdo->query('SELECT COUNT(*) FROM user_auth_cache')->fetchColumn());
-            self::assertSame(PHP_SESSION_NONE, session_status());
+            expect($commands)->toHaveCount(1);
+            expect($commands[0])->toContain($credential);
+            expect(is_file($file))->toBe(!$revoked);
+            expect($_SESSION)->toBe($revoked ? [] : $stored);
+            expect(isset($_COOKIE['cacti_remembers']))->toBe(!$revoked);
+            expect($requests->getCurrentRequest()?->cookies->has('cacti_remembers'))->toBe(!$revoked);
+            expect((int) $pdo->query('SELECT COUNT(*) FROM user_auth_cache')->fetchColumn())->toBe($revoked ? 1 : 2);
+            expect(session_status())->toBe(PHP_SESSION_NONE);
         } finally {
             $_COOKIE = [];
             foreach (glob($directory . '/*') ?: [] as $path) {
@@ -124,24 +166,15 @@ final class LegacyAccountProfileGatewayTest extends TestCase
             }
             rmdir($directory);
         }
-    }
+    });
+})->with('revocations');
 
-    /** @return iterable<string, array{bool, int, string}> whether the database refuses to forget the browser, remembered logins left, the session's account */
-    public static function endedSessions(): iterable
-    {
-        yield 'browser forgotten' => [false, 0, ''];
-        yield 'refused by the database' => [true, 1, '19'];
-    }
-
-    /**
-     * The worker has ended every session by the time the browser's own is
-     * discarded, so a failure there does not make the logout a failed one.
-     */
-    #[DataProvider('endedSessions')]
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testALogoutEverywhereAlsoEndsTheSessionOfThisBrowser(bool $refused, int $left, string $account): void
-    {
+/**
+ * The worker has ended every session by the time the browser's own is
+ * discarded, so a failure there does not make the logout a failed one.
+ */
+test('a logout everywhere also ends the session of this browser', function (bool $refused, int $left, string $account): void {
+    \Kadupul\Tests\isolated(function () use ($refused, $left, $account): void {
         $database = $this->sessionDatabase();
         $database->exec('CREATE TABLE user_auth_cache (user_id INTEGER, token TEXT)');
         $database->exec("INSERT INTO user_auth_cache VALUES (19, 'remembered-example')");
@@ -155,137 +188,99 @@ final class LegacyAccountProfileGatewayTest extends TestCase
         });
         $this->answer['revoked'] = true;
 
-        self::assertTrue($this->gateway()->logoutEverywhere(19));
+        expect($this->gateway()->logoutEverywhere(19))->toBeTrue();
         // The worker does not resume the session it is ending; it is given the credential to compare.
-        self::assertSame(['', ['credential' => 'credential-example']], [$this->commands[0]['session_id'], $this->commands[0]['payload']]);
-        self::assertSame([['account_profile.logout_everywhere', '19', AuditEvent::SUCCEEDED]], $this->events);
-        self::assertSame($left, (int) $database->query('SELECT COUNT(*) FROM user_auth_cache')->fetchColumn());
-        self::assertSame($account, (string) ($_SESSION['sess_user_id'] ?? ''));
-    }
+        expect([$this->commands[0]['session_id'], $this->commands[0]['payload']])->toBe(['', ['credential' => 'credential-example']]);
+        expect($this->events)->toBe([['account_profile.logout_everywhere', '19', AuditEvent::SUCCEEDED]]);
+        expect((int) $database->query('SELECT COUNT(*) FROM user_auth_cache')->fetchColumn())->toBe($left);
+        expect((string) ($_SESSION['sess_user_id'] ?? ''))->toBe($account);
+    });
+})->with('ended sessions');
 
-    /** @return iterable<string, array{\Closure(LegacyAccountProfileGateway): void, string, array<string, mixed>}> write, action, payload */
-    public static function writes(): iterable
-    {
-        $name = str_repeat('é', 100);
-        yield 'save' => [static fn($gateway) => $gateway->save(19, 'general', $name, 'alice@example.test', ['a' => 'b']), 'save',
-            ['tab' => 'general', 'full_name' => $name, 'email_address' => 'alice@example.test', 'settings' => ['a' => 'b']]];
-        yield 'save without an address' => [static fn($gateway) => $gateway->save(19, 'notify', 'Alice', '', []), 'save', ['tab' => 'notify', 'full_name' => 'Alice', 'email_address' => '', 'settings' => []]];
-        yield 'reset all' => [static fn($gateway) => $gateway->resetAll(19, 'notify'), 'reset_all', ['tab' => 'notify']];
-        yield 'reset one' => [static fn($gateway) => $gateway->resetSetting(19, 'general', 'selected_theme'), 'reset_setting', ['tab' => 'general', 'name' => 'selected_theme']];
-        yield 'update one' => [static fn($gateway) => $gateway->updateSetting(19, 'general', 'selected_theme', 'dark'), 'update_setting', ['tab' => 'general', 'name' => 'selected_theme', 'value' => 'dark']];
-    }
+/**
+ * @param \Closure(LegacyAccountProfileGateway): void $write
+ * @param array<string, mixed> $payload
+ */
+test('a write is one audited command for the account itself', function (\Closure $write, string $action, array $payload): void {
+    $write($this->gateway());
+    expect($this->commands)->toBe([['script' => 'legacy-account-profile.php', 'actor' => 19, 'action' => $action, 'database' => 'main', 'session_id' => '', 'session_path' => '', 'server' => [], 'payload' => $payload]]);
+    expect($this->events)->toBe([['account_profile.' . $action, '19', AuditEvent::SUCCEEDED]]);
 
-    /**
-     * @param \Closure(LegacyAccountProfileGateway): void $write
-     * @param array<string, mixed> $payload
-     */
-    #[DataProvider('writes')]
-    public function testAWriteIsOneAuditedCommandForTheAccountItself(\Closure $write, string $action, array $payload): void
-    {
-        $write($this->gateway());
-        self::assertSame([['script' => 'legacy-account-profile.php', 'actor' => 19, 'action' => $action, 'database' => 'main', 'session_id' => '', 'session_path' => '', 'server' => [], 'payload' => $payload]], $this->commands);
-        self::assertSame([['account_profile.' . $action, '19', AuditEvent::SUCCEEDED]], $this->events);
+    // A browser whose session has ended starts no worker, and the attempt is audited.
+    $this->browserRequest();
+    $error = $this->failure(fn() => $write($this->gateway()));
+    expect($error)->toBeInstanceOf(\RuntimeException::class);
+    expect($error->getMessage())->toBe('Account session is unavailable.');
+    expect($this->commands)->toHaveCount(1);
+    expect($this->events[1])->toBe(['account_profile.' . $action, '19', AuditEvent::FAILED]);
+})->with('writes');
 
-        // A browser whose session has ended starts no worker, and the attempt is audited.
-        $this->browserRequest();
-        $error = $this->failure(fn() => $write($this->gateway()));
-        self::assertInstanceOf(\RuntimeException::class, $error);
-        self::assertSame('Account session is unavailable.', $error->getMessage());
-        self::assertCount(1, $this->commands);
-        self::assertSame(['account_profile.' . $action, '19', AuditEvent::FAILED], $this->events[1]);
-    }
+/**
+ * @param \Closure(LegacyAccountProfileGateway): void $write
+ * @param array<string, int> $parameters
+ */
+test('an invalid write never reaches the worker', function (\Closure $write, string $message, ?string $field, array $parameters): void {
+    $error = $this->failure(fn() => $write($this->gateway()));
+    expect($error)->toBeInstanceOf(AccountProfileRejected::class);
+    expect([$error->getMessage(), $error->field, $error->parameters])->toBe([$message, $field, $parameters]);
+    expect($this->commands)->toBe([]);
+    expect($this->events)->toBe([]);
+})->with('invalid writes');
 
-    /** @return iterable<string, array{\Closure(LegacyAccountProfileGateway): void, string, ?string, array<string, int>}> write, message, field, parameters */
-    public static function invalidWrites(): iterable
-    {
-        yield 'long name' => [static fn($gateway) => $gateway->save(19, 'general', str_repeat('é', 101), '', []), 'Full Name must not exceed %max% characters.', 'full_name', ['%max%' => 100]];
-        yield 'long address' => [static fn($gateway) => $gateway->save(19, 'general', '', str_repeat('a', 129), []), 'Email Address must not exceed %max% characters.', 'email_address', ['%max%' => 128]];
-        yield 'malformed address' => [static fn($gateway) => $gateway->save(19, 'general', '', 'alice', []), 'Enter a valid Email Address.', 'email_address', []];
-        // The credential generation is what ends a session when a password changes, so no form may set or clear it.
-        foreach (['empty' => '', 'credential generation' => 'auth_credential_generation', 'long' => str_repeat('a', 65), 'markup' => 'a<b', 'line end' => "theme\n"] as $case => $name) {
-            yield 'reset of a setting: ' . $case => [static fn($gateway) => $gateway->resetSetting(19, 'general', $name), 'Invalid user setting.', null, []];
-            yield 'update of a setting: ' . $case => [static fn($gateway) => $gateway->updateSetting(19, 'general', $name, 'x'), 'Invalid user setting.', null, []];
-        }
-    }
+test('the workers refusal is kept apart from its failure', function (): void {
+    $reset = fn() => $this->gateway()->resetAll(19, 'general');
+    $this->answer = ['status' => 'rejected', 'message' => 'Use at most %max%.', 'field' => 'full_name', 'parameters' => ['%max%' => 3]];
+    $error = $this->failure($reset);
+    expect($error)->toBeInstanceOf(AccountProfileRejected::class);
+    expect([$error->getMessage(), $error->field, $error->parameters])->toBe(['Use at most %max%.', 'full_name', ['%max%' => 3]]);
 
-    /**
-     * @param \Closure(LegacyAccountProfileGateway): void $write
-     * @param array<string, int> $parameters
-     */
-    #[DataProvider('invalidWrites')]
-    public function testAnInvalidWriteNeverReachesTheWorker(\Closure $write, string $message, ?string $field, array $parameters): void
-    {
-        $error = $this->failure(fn() => $write($this->gateway()));
-        self::assertInstanceOf(AccountProfileRejected::class, $error);
-        self::assertSame([$message, $field, $parameters], [$error->getMessage(), $error->field, $error->parameters]);
-        self::assertSame([], $this->commands);
-        self::assertSame([], $this->events);
-    }
+    $this->answer = ['status' => 'rejected'];
+    expect($this->failure($reset)->getMessage())->toBe('Invalid profile settings.');
 
-    public function testTheWorkersRefusalIsKeptApartFromItsFailure(): void
-    {
-        $reset = fn() => $this->gateway()->resetAll(19, 'general');
-        $this->answer = ['status' => 'rejected', 'message' => 'Use at most %max%.', 'field' => 'full_name', 'parameters' => ['%max%' => 3]];
-        $error = $this->failure($reset);
-        self::assertInstanceOf(AccountProfileRejected::class, $error);
-        self::assertSame(['Use at most %max%.', 'full_name', ['%max%' => 3]], [$error->getMessage(), $error->field, $error->parameters]);
+    $this->answer = ['status' => 'conflict', 'message' => 'private detail'];
+    $error = $this->failure($reset);
+    self::assertNotInstanceOf(AccountProfileRejected::class, $error);
+    expect($error->getMessage())->toBe('Account profile worker failed.');
+    expect(array_column($this->events, 2))->toBe([AuditEvent::DENIED, AuditEvent::DENIED, AuditEvent::FAILED]);
+});
 
-        $this->answer = ['status' => 'rejected'];
-        self::assertSame('Invalid profile settings.', $this->failure($reset)->getMessage());
+/** Only a plugin's tab runs in the account's session; the General tab is a plain read. */
+test('the plugin tabs are read in the accounts own session', function (): void {
+    $this->browserRequest();
+    $this->answer += ['user_id' => 19, 'username' => 'alice', 'tabs' => ['general' => 'General', 'notify' => 'Notifications'], 'current_tab' => 'general'];
+    $state = $this->gateway()->find(19, 'general', false);
+    expect([$state->userId, $state->username, $state->currentTab])->toBe([19, 'alice', 'general']);
+    expect([$this->commands[0]['database'], $this->commands[0]['session_id'], $this->commands[0]['server']['HTTPS']])->toBe(['web', '', 'off']);
+    expect($this->commands[0]['payload'])->toBe(['tab' => 'general', 'https' => false]);
 
-        $this->answer = ['status' => 'conflict', 'message' => 'private detail'];
-        $error = $this->failure($reset);
-        self::assertNotInstanceOf(AccountProfileRejected::class, $error);
-        self::assertSame('Account profile worker failed.', $error->getMessage());
-        self::assertSame([AuditEvent::DENIED, AuditEvent::DENIED, AuditEvent::FAILED], array_column($this->events, 2));
-    }
+    expect($this->failure(fn() => $this->gateway()->find(19, 'notify', true))->getMessage())->toBe('Account session is unavailable.');
+    expect($this->commands)->toHaveCount(1);
+    expect($this->events)->toBe([]);
+});
 
-    /** Only a plugin's tab runs in the account's session; the General tab is a plain read. */
-    public function testThePluginTabsAreReadInTheAccountsOwnSession(): void
-    {
-        $this->browserRequest();
-        $this->answer += ['user_id' => 19, 'username' => 'alice', 'tabs' => ['general' => 'General', 'notify' => 'Notifications'], 'current_tab' => 'general'];
-        $state = $this->gateway()->find(19, 'general', false);
-        self::assertSame([19, 'alice', 'general'], [$state->userId, $state->username, $state->currentTab]);
-        self::assertSame(['web', '', 'off'], [$this->commands[0]['database'], $this->commands[0]['session_id'], $this->commands[0]['server']['HTTPS']]);
-        self::assertSame(['tab' => 'general', 'https' => false], $this->commands[0]['payload']);
-
-        self::assertSame('Account session is unavailable.', $this->failure(fn() => $this->gateway()->find(19, 'notify', true))->getMessage());
-        self::assertCount(1, $this->commands);
-        self::assertSame([], $this->events);
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testGatewayVerifiesRandomizedPageTokensFromSharedSessionWithoutLeavingSessionActive(): void
-    {
+test('gateway verifies randomized page tokens from shared session without leaving session active', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $randomizedHttpsToken = '';
         $this->browserSession(static function () use (&$randomizedHttpsToken): void {
             $_SESSION['sess_user_id'] = 19;
             $randomizedHttpsToken = new CsrfTokenManager(new UriSafeTokenGenerator(), new NativeSessionTokenStorage(), 'https-')->getToken('kadupul_page')->getValue();
         });
-        self::assertSame(PHP_SESSION_NONE, session_status());
+        expect(session_status())->toBe(PHP_SESSION_NONE);
         $gateway = $this->gateway();
 
-        self::assertTrue($gateway->verifyPageToken($randomizedHttpsToken, true));
-        self::assertSame(PHP_SESSION_NONE, session_status());
-        self::assertFalse($gateway->verifyPageToken($randomizedHttpsToken, false));
-        self::assertFalse($gateway->verifyPageToken('wrong-token', true));
-        self::assertFalse($gateway->verifyPageToken('', true));
-        self::assertSame(PHP_SESSION_NONE, session_status());
-    }
+        expect($gateway->verifyPageToken($randomizedHttpsToken, true))->toBeTrue();
+        expect(session_status())->toBe(PHP_SESSION_NONE);
+        expect($gateway->verifyPageToken($randomizedHttpsToken, false))->toBeFalse();
+        expect($gateway->verifyPageToken('wrong-token', true))->toBeFalse();
+        expect($gateway->verifyPageToken('', true))->toBeFalse();
+        expect(session_status())->toBe(PHP_SESSION_NONE);
+    });
+});
 
-    /** Without a session there is no token to match, whatever the browser sends. */
-    public function testNoPageTokenIsValidWithoutASession(): void
-    {
-        $this->browserRequest(['Cacti' => str_repeat('a', 32)]);
-        foreach (['', 'any-token'] as $token) {
-            self::assertFalse($this->gateway()->verifyPageToken($token, true));
-        }
+/** Without a session there is no token to match, whatever the browser sends. */
+test('no page token is valid without a session', function (): void {
+    $this->browserRequest(['Cacti' => str_repeat('a', 32)]);
+    foreach (['', 'any-token'] as $token) {
+        expect($this->gateway()->verifyPageToken($token, true))->toBeFalse();
     }
-
-    private function gateway(): LegacyAccountProfileGateway
-    {
-        return new LegacyAccountProfileGateway($this->worker(), $this->session());
-    }
-}
+});

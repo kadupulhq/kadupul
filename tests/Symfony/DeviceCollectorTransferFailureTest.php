@@ -7,26 +7,21 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\DeviceCollectorTransferFailure;
 
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\Process\Process;
 
-final class DeviceCollectorTransferFailureTest extends TestCase
-{
-    public function testExplicitTransferFailureStopsBeforeGraphReplication(): void
-    {
-        $process = new Process([PHP_BINARY, dirname(__DIR__) . '/Fixtures/collector-transfer-failure-native.php', 'single']);
-        $process->mustRun();
-        self::assertSame('', $process->getErrorOutput());
-        $result = json_decode($process->getOutput(), true, 16, JSON_THROW_ON_ERROR);
-        self::assertSame('Collector replication failed', $result['error']);
-        self::assertSame([[7, 3]], $result['calls']);
-        self::assertCount(1, $result['primary_queries']);
-        self::assertCount(1, $result['remote_queries']);
-        foreach ([$result['primary_queries'][0], $result['remote_queries'][0]] as $query) {
-            self::assertStringStartsWith('DELETE FROM poller_command', $query);
-        }
-        self::assertTrue($result['transaction_active']);
+test('explicit transfer failure stops before graph replication', function (): void {
+    $process = new Process([PHP_BINARY, dirname(__DIR__) . '/Fixtures/collector-transfer-failure-native.php', 'single']);
+    $process->mustRun();
+    expect($process->getErrorOutput())->toBe('');
+    $result = json_decode($process->getOutput(), true, 16, JSON_THROW_ON_ERROR);
+    expect($result['error'])->toBe('Collector replication failed')
+        ->and($result['calls'])->toBe([[7, 3]])
+        ->and($result['primary_queries'])->toHaveCount(1)
+        ->and($result['remote_queries'])->toHaveCount(1);
+    foreach ([$result['primary_queries'][0], $result['remote_queries'][0]] as $query) {
+        expect($query)->toStartWith('DELETE FROM poller_command');
     }
-}
+    expect($result['transaction_active'])->toBeTrue();
+});

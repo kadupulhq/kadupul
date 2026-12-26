@@ -7,57 +7,49 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\CdefReferenceTriggers;
 
 use Kadupul\Platform\Infrastructure\Legacy\CdefReferenceTriggers;
-use PHPUnit\Framework\TestCase;
 
-final class CdefReferenceTriggersTest extends TestCase
-{
-    public function testEveryPrimaryOwnerTargetAndCacheWriteHasBothGuards(): void
-    {
-        $definitions = CdefReferenceTriggers::definitions();
-        self::assertCount(10, $definitions);
-        foreach (['graph_templates_item', 'aggregate_graph_templates_item', 'aggregate_graphs_graph_item', 'cdef_items'] as $table) {
-            foreach (['INSERT', 'UPDATE'] as $event) {
-                $definition = $definitions['kadupul_cdef_' . $table . '_' . strtolower($event)];
-                self::assertSame($table, $definition['table']);
-                self::assertSame($event, $definition['event']);
-                self::assertStringContainsString('LOCK IN SHARE MODE', $definition['body']);
-                self::assertStringContainsString("SIGNAL SQLSTATE '45000'", $definition['body']);
-            }
+test('every primary owner target and cache write has both guards', function (): void {
+    $definitions = CdefReferenceTriggers::definitions();
+    expect($definitions)->toHaveCount(10);
+    foreach (['graph_templates_item', 'aggregate_graph_templates_item', 'aggregate_graphs_graph_item', 'cdef_items'] as $table) {
+        foreach (['INSERT', 'UPDATE'] as $event) {
+            $definition = $definitions['kadupul_cdef_' . $table . '_' . strtolower($event)];
+            expect($definition['table'])->toBe($table)
+                ->and($definition['event'])->toBe($event)
+                ->and($definition['body'])->toContain('LOCK IN SHARE MODE')
+                ->toContain("SIGNAL SQLSTATE '45000'");
         }
     }
+});
 
-    public function testTargetAndOwnerLocksHaveCanonicalSortedIdentities(): void
-    {
-        $body = CdefReferenceTriggers::definitions()['kadupul_cdef_cdef_items_insert']['body'];
-        self::assertStringContainsString('LEAST(NEW.cdef_id', $body);
-        self::assertStringContainsString('GREATEST(NEW.cdef_id', $body);
-        self::assertStringContainsString('BINARY NEW.value <> BINARY CAST', $body);
-        self::assertStringContainsString('16777215', $body);
-        self::assertLessThan(strpos($body, 'WHERE id = second_id'), strpos($body, 'WHERE id = first_id'));
-    }
+test('target and owner locks have canonical sorted identities', function (): void {
+    $body = CdefReferenceTriggers::definitions()['kadupul_cdef_cdef_items_insert']['body'];
+    expect($body)->toContain('LEAST(NEW.cdef_id')
+        ->toContain('GREATEST(NEW.cdef_id')
+        ->toContain('BINARY NEW.value <> BINARY CAST')
+        ->toContain('16777215')
+        ->and(strpos($body, 'WHERE id = first_id'))->toBeLessThan(strpos($body, 'WHERE id = second_id'));
+});
 
-    public function testDeleteChecksEveryIncomingReferenceUsingCurrentReads(): void
-    {
-        $body = CdefReferenceTriggers::definitions()['kadupul_cdef_cdef_delete']['body'];
-        foreach (['cdef_items', 'graph_templates_item', 'aggregate_graph_templates_item', 'aggregate_graphs_graph_item'] as $table) {
-            self::assertStringContainsString("FROM `$table`", $body);
-        }
-        self::assertSame(4, substr_count($body, 'LOCK IN SHARE MODE'));
-        self::assertStringContainsString('type = 5 AND BINARY value = BINARY CAST(OLD.id AS CHAR)', $body);
+test('delete checks every incoming reference using current reads', function (): void {
+    $body = CdefReferenceTriggers::definitions()['kadupul_cdef_cdef_delete']['body'];
+    foreach (['cdef_items', 'graph_templates_item', 'aggregate_graph_templates_item', 'aggregate_graphs_graph_item'] as $table) {
+        expect($body)->toContain("FROM `$table`");
     }
+    expect(substr_count($body, 'LOCK IN SHARE MODE'))->toBe(4)
+        ->and($body)->toContain('type = 5 AND BINARY value = BINARY CAST(OLD.id AS CHAR)');
+});
 
-    public function testPlansAreBoundToBeforeRowEventsAndDoNotChangePrivileges(): void
-    {
-        foreach (CdefReferenceTriggers::createStatements() as $name => $sql) {
-            self::assertLessThanOrEqual(64, strlen($name));
-            self::assertStringStartsWith("CREATE TRIGGER `$name` BEFORE ", $sql);
-            self::assertStringContainsString(' FOR EACH ROW', $sql);
-            self::assertStringNotContainsString('DEFINER', $sql);
-            self::assertStringNotContainsString('SET GLOBAL', $sql);
-            self::assertStringNotContainsString('GRANT ', $sql);
-        }
+test('plans are bound to before row events and do not change privileges', function (): void {
+    foreach (CdefReferenceTriggers::createStatements() as $name => $sql) {
+        expect(strlen($name))->toBeLessThanOrEqual(64)
+            ->and($sql)->toStartWith("CREATE TRIGGER `$name` BEFORE ")
+            ->toContain(' FOR EACH ROW')
+            ->not->toContain('DEFINER')
+            ->not->toContain('SET GLOBAL')
+            ->not->toContain('GRANT ');
     }
-}
+});

@@ -11,68 +11,6 @@ abstract class GraphItemOrderingContract extends TestCase
 {
     use \PestCodeCoverageCompatibility;
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('scenarios')]
-    public function testOrderingUsesRealSqlAndKeepsOtherScopesUnchanged(string $scenario): void
-    {
-        $state = $this->runNative($scenario);
-        if (str_starts_with($scenario, 'templates-')) {
-            // The Symfony editor moves and saves graph template items through its worker; the old page refuses POSTs and reads or writes nothing.
-            self::assertSame(409, $state['status']);
-            self::assertSame('This Graph Template form has expired. Open Graph Templates again and use the editor.', $state['output']);
-            self::assertSame(array(), $state['queries']);
-            self::assertSame(array(), $state['saved']);
-            self::assertSame($state['before'], $state['after']);
-            return;
-        }
-        $local = str_starts_with($scenario, 'graphs-') || str_contains($scenario, 'local');
-        $filters = $local ? array(3) : array(2, 0);
-        if (str_starts_with($scenario, 'sequence-')) {
-            $expected = in_array($scenario, array('sequence-template', 'sequence-local'), true) ? 3 : 1;
-            // MySQL coerces a bound numeric prefix to 3; SQLite does not.
-            // Neither may evaluate the OR clause or include the other scope's sequence 50.
-            if ($scenario === 'sequence-injection' && $this->useMysql()) {
-                $expected = 3;
-            }
-            self::assertSame($expected, $state['result']);
-            $filters = match ($scenario) {
-                'sequence-local' => array(3),
-                'sequence-injection' => array('3 OR 1=1'),
-                'sequence-empty' => array(99),
-                default => array(2, 0),
-            };
-            self::assertTrue($this->hasBoundQuery($state['queries'], 'SELECT max(sequence)+1', $filters));
-            self::assertSame($state['before'], $state['after']);
-            return;
-        }
-        if (str_contains($scenario, 'save')) {
-            self::assertTrue($this->hasBoundQuery($state['queries'], 'SELECT max(sequence)+1', $filters));
-            self::assertCount(1, $state['saved']);
-            self::assertSame(3, $state['saved'][0]['sequence']);
-            self::assertSame($local ? 3 : 0, (int) $state['saved'][0]['local_graph_id']);
-            self::assertSame(3, $state['after'][20]);
-            unset($state['after'][20]);
-            self::assertSame($state['before'], $state['after']);
-            return;
-        }
-        $expected = $state['before'];
-        if (!str_contains($scenario, 'boundary')) {
-            $base = $local ? 3 : 1;
-            if (str_starts_with($scenario, 'group-')) {
-                $expected[$base] = 3;
-                $expected[$base + 1] = 4;
-                $expected[11] = 1;
-                $expected[12] = 2;
-                self::assertTrue($this->hasBoundQuery($state['queries'], 'SELECT id, sequence', $filters));
-            } else {
-                $expected[$base] = 2;
-                $expected[$base + 1] = 1;
-                $sequence = str_ends_with($scenario, 'up') ? 2 : 1;
-                self::assertTrue($this->hasBoundQuery($state['queries'], 'SELECT id FROM graph_templates_item WHERE sequence', array_merge(array($sequence), $filters)));
-            }
-        }
-        self::assertSame($expected, $state['after'], 'Every unaffected template and local graph must retain its sequence');
-    }
-
     public static function scenarios(): array
     {
         $result = array();
@@ -82,7 +20,7 @@ abstract class GraphItemOrderingContract extends TestCase
         return $result;
     }
 
-    private function hasBoundQuery(array $queries, string $fragment, array $parameters): bool
+    protected function hasBoundQuery(array $queries, string $fragment, array $parameters): bool
     {
         foreach ($queries as [$sql, $values]) {
             $scopeParameters = str_contains($fragment, 'WHERE sequence') ? array_slice($parameters, 1) : $parameters;
@@ -140,4 +78,69 @@ abstract class GraphItemOrderingContract extends TestCase
             rmdir($directory);
         }
     }
+}
+
+function registerGraphItemOrderingContract(): void
+{
+    dataset('scenarios', GraphItemOrderingContract::scenarios(...));
+
+    test('ordering uses real sql and keeps other scopes unchanged', function (string $scenario): void {
+        $state = $this->runNative($scenario);
+        if (str_starts_with($scenario, 'templates-')) {
+            // The Symfony editor moves and saves graph template items through its worker; the old page refuses POSTs and reads or writes nothing.
+            expect($state['status'])->toBe(409);
+            expect($state['output'])->toBe('This Graph Template form has expired. Open Graph Templates again and use the editor.');
+            expect($state['queries'])->toBe(array());
+            expect($state['saved'])->toBe(array());
+            expect($state['after'])->toBe($state['before']);
+            return;
+        }
+        $local = str_starts_with($scenario, 'graphs-') || str_contains($scenario, 'local');
+        $filters = $local ? array(3) : array(2, 0);
+        if (str_starts_with($scenario, 'sequence-')) {
+            $expected = in_array($scenario, array('sequence-template', 'sequence-local'), true) ? 3 : 1;
+            // MySQL coerces a bound numeric prefix to 3; SQLite does not.
+            // Neither may evaluate the OR clause or include the other scope's sequence 50.
+            if ($scenario === 'sequence-injection' && $this->useMysql()) {
+                $expected = 3;
+            }
+            expect($state['result'])->toBe($expected);
+            $filters = match ($scenario) {
+                'sequence-local' => array(3),
+                'sequence-injection' => array('3 OR 1=1'),
+                'sequence-empty' => array(99),
+                default => array(2, 0),
+            };
+            expect($this->hasBoundQuery($state['queries'], 'SELECT max(sequence)+1', $filters))->toBeTrue();
+            expect($state['after'])->toBe($state['before']);
+            return;
+        }
+        if (str_contains($scenario, 'save')) {
+            expect($this->hasBoundQuery($state['queries'], 'SELECT max(sequence)+1', $filters))->toBeTrue();
+            expect($state['saved'])->toHaveCount(1);
+            expect($state['saved'][0]['sequence'])->toBe(3);
+            expect((int) $state['saved'][0]['local_graph_id'])->toBe($local ? 3 : 0);
+            expect($state['after'][20])->toBe(3);
+            unset($state['after'][20]);
+            expect($state['after'])->toBe($state['before']);
+            return;
+        }
+        $expected = $state['before'];
+        if (!str_contains($scenario, 'boundary')) {
+            $base = $local ? 3 : 1;
+            if (str_starts_with($scenario, 'group-')) {
+                $expected[$base] = 3;
+                $expected[$base + 1] = 4;
+                $expected[11] = 1;
+                $expected[12] = 2;
+                expect($this->hasBoundQuery($state['queries'], 'SELECT id, sequence', $filters))->toBeTrue();
+            } else {
+                $expected[$base] = 2;
+                $expected[$base + 1] = 1;
+                $sequence = str_ends_with($scenario, 'up') ? 2 : 1;
+                expect($this->hasBoundQuery($state['queries'], 'SELECT id FROM graph_templates_item WHERE sequence', array_merge(array($sequence), $filters)))->toBeTrue();
+            }
+        }
+        expect($state['after'])->toBe($expected, 'Every unaffected template and local graph must retain its sequence');
+    })->with('scenarios');
 }

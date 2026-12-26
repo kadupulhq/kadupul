@@ -7,70 +7,52 @@
 
 declare(strict_types=1);
 
-namespace Kadupul\Tests\Telemetry;
+namespace Kadupul\Tests\Telemetry\Identifiers;
 
 use Kadupul\Telemetry\Contract\InvalidTelemetryValue;
 use Kadupul\Telemetry\Contract\MetricId;
 use Kadupul\Telemetry\Contract\ResourceId;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
-final class IdentifiersTest extends TestCase
-{
-    public function testMetricIdIsDottedLowercase(): void
-    {
-        $id = new MetricId('interface.in_octets');
+test('metric id is dotted lowercase', function (): void {
+    $id = new MetricId('interface.in_octets');
 
-        self::assertSame('interface.in_octets', $id->toString());
-        self::assertTrue($id->equals(new MetricId('interface.in_octets')));
-        self::assertFalse($id->equals(new MetricId('interface.out_octets')));
+    expect($id->toString())->toBe('interface.in_octets')
+        ->and($id->equals(new MetricId('interface.in_octets')))->toBeTrue()
+        ->and($id->equals(new MetricId('interface.out_octets')))->toBeFalse();
+});
+
+test('invalid metric id is rejected', function (string $text): void {
+    $this->expectException(InvalidTelemetryValue::class);
+
+    new MetricId($text);
+})->with('invalid metric ids');
+
+dataset('invalid metric ids', function (): iterable {
+    yield 'empty' => [''];
+    yield 'uppercase' => ['Interface.in_octets'];
+    yield 'leading dot' => ['.in_octets'];
+    yield 'trailing dot' => ['interface.'];
+    yield 'double dot' => ['interface..in_octets'];
+    yield 'space' => ['interface in_octets'];
+    yield 'trailing newline' => ["interface.in_octets\n"];
+});
+
+test('resource id combines kind and identity', function (): void {
+    $id = new ResourceId('interface', 'eth0');
+
+    expect($id->toString())->toBe('interface/eth0')
+        ->and($id->kind)->toBe('interface')
+        ->and($id->identity)->toBe('eth0')
+        ->and($id->equals(new ResourceId('interface', 'eth0')))->toBeTrue()
+        ->and($id->equals(new ResourceId('interface', 'eth1')))->toBeFalse();
+});
+
+test('resource identity may contain slashes', function (): void {
+    expect((new ResourceId('interface', 'GigabitEthernet0/0/1'))->toString())->toBe('interface/GigabitEthernet0/0/1');
+});
+
+test('resource id rejects bad kind and empty identity', function (): void {
+    foreach ([['Interface', 'eth0'], ['', 'eth0'], ['interface', ''], ['interface', "eth0\0"]] as [$kind, $identity]) {
+        expect(fn() => new ResourceId($kind, $identity))->toThrow(InvalidTelemetryValue::class, message: 'Expected rejection of ' . json_encode([$kind, $identity]));
     }
-
-    #[DataProvider('invalidMetricIds')]
-    public function testInvalidMetricIdIsRejected(string $text): void
-    {
-        $this->expectException(InvalidTelemetryValue::class);
-
-        new MetricId($text);
-    }
-
-    /** @return iterable<string, array{string}> */
-    public static function invalidMetricIds(): iterable
-    {
-        yield 'empty' => [''];
-        yield 'uppercase' => ['Interface.in_octets'];
-        yield 'leading dot' => ['.in_octets'];
-        yield 'trailing dot' => ['interface.'];
-        yield 'double dot' => ['interface..in_octets'];
-        yield 'space' => ['interface in_octets'];
-        yield 'trailing newline' => ["interface.in_octets\n"];
-    }
-
-    public function testResourceIdCombinesKindAndIdentity(): void
-    {
-        $id = new ResourceId('interface', 'eth0');
-
-        self::assertSame('interface/eth0', $id->toString());
-        self::assertSame('interface', $id->kind);
-        self::assertSame('eth0', $id->identity);
-        self::assertTrue($id->equals(new ResourceId('interface', 'eth0')));
-        self::assertFalse($id->equals(new ResourceId('interface', 'eth1')));
-    }
-
-    public function testResourceIdentityMayContainSlashes(): void
-    {
-        self::assertSame('interface/GigabitEthernet0/0/1', (new ResourceId('interface', 'GigabitEthernet0/0/1'))->toString());
-    }
-
-    public function testResourceIdRejectsBadKindAndEmptyIdentity(): void
-    {
-        foreach ([['Interface', 'eth0'], ['', 'eth0'], ['interface', ''], ['interface', "eth0\0"]] as [$kind, $identity]) {
-            try {
-                new ResourceId($kind, $identity);
-                self::fail('Expected rejection of ' . json_encode([$kind, $identity]));
-            } catch (InvalidTelemetryValue) {
-                $this->addToAssertionCount(1);
-            }
-        }
-    }
-}
+});

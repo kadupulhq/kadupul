@@ -5,85 +5,74 @@ declare(strict_types=1);
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\LoginPageHook;
 
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
+// ADR 0010 keeps the login page's plugin hooks: their order, their arguments
+// and where their output lands. This renders the real auth_login.php for an
+// anonymous visit with recording stubs, so a Symfony login page can be held to
+// the same contract.
 
-/**
- * ADR 0010 keeps the login page's plugin hooks: their order, their arguments
- * and where their output lands. This renders the real auth_login.php for an
- * anonymous visit with recording stubs, so a Symfony login page can be held to
- * the same contract.
- */
-final class LoginPageHookTest extends TestCase
+dataset('pages', function (): iterable {
+    $form = [
+        ['custom_login', 0],
+        ['login_title', 'Login to Kadupul'],
+        ['login_before', ['error' => false, 'error_msg' => '', 'username' => '', 'user_enabled' => true, 'action' => '']],
+        ['login_after', null],
+    ];
+    $ldap = [
+        $form[0],
+        $form[1],
+        $form[2],
+        ['login_realms', ['1' => ['name' => 'Local', 'selected' => false], '2' => ['name' => 'LDAP', 'selected' => true]]],
+        $form[3],
+    ];
+
+    yield 'local login' => [1, false, $form];
+    yield 'LDAP login asks plugins for the realm list' => [3, false, $ldap];
+    yield 'a reskinning plugin stops before the form hooks' => [1, true, [$form[0]]];
+});
+
+test('login page fires hooks in order with their arguments', function (int $method, bool $reskin, array $expected): void {
+    $root = dirname(__DIR__, 2);
+    $directory = sys_get_temp_dir() . '/login-hooks-' . bin2hex(random_bytes(8));
+    mkdir($directory, 0700);
+    file_put_contents($directory . '/prelude.php', prelude($method, $reskin));
+    try {
+        $process = proc_open(
+            [PHP_BINARY, '-d', 'memory_limit=2G', '-d', 'auto_prepend_file=', '-d', 'display_errors=stderr', '-r', 'require $argv[1]; require $argv[2];', $directory . '/prelude.php', $root . '/auth_login.php'],
+            [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
+            $pipes,
+            $directory,
+        );
+        expect($process)->toBeResource();
+        $output = stream_get_contents($pipes[1]);
+        $errors = stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        $status = proc_close($process);
+    } finally {
+        unlink($directory . '/prelude.php');
+        rmdir($directory);
+    }
+
+    expect($errors)->toBe('')
+        ->and($status)->toBe(0);
+    $result = json_decode($output, true, flags: JSON_THROW_ON_ERROR);
+    expect($result['hooks'])->toBe($expected);
+    if (!$reskin) {
+        // The title, form hooks and realm list reach the page in the place they are called.
+        expect($result['page'])->toContain('<!--login_before-->')
+            ->toContain('<!--login_after-->')
+            ->and(strpos($result['page'], '<!--login_before-->'))->toBeLessThan(strpos($result['page'], 'id=\'login_username\''))
+            ->and(strpos($result['page'], '<!--login_after-->'))->toBeGreaterThan(strpos($result['page'], 'id=\'login_password\''));
+    }
+})->with('pages');
+
+function prelude(int $method, bool $reskin): string
 {
-    /** @return iterable<string, array{int, bool, list<array{string, mixed}>}> */
-    public static function pages(): iterable
-    {
-        $form = [
-            ['custom_login', 0],
-            ['login_title', 'Login to Kadupul'],
-            ['login_before', ['error' => false, 'error_msg' => '', 'username' => '', 'user_enabled' => true, 'action' => '']],
-            ['login_after', null],
-        ];
-        $ldap = [
-            $form[0],
-            $form[1],
-            $form[2],
-            ['login_realms', ['1' => ['name' => 'Local', 'selected' => false], '2' => ['name' => 'LDAP', 'selected' => true]]],
-            $form[3],
-        ];
+    $custom = $reskin ? 'OPER_MODE_RESKIN' : 'OPER_MODE_NATIVE';
 
-        yield 'local login' => [1, false, $form];
-        yield 'LDAP login asks plugins for the realm list' => [3, false, $ldap];
-        yield 'a reskinning plugin stops before the form hooks' => [1, true, [$form[0]]];
-    }
-
-    /** @param list<array{string, mixed}> $expected */
-    #[DataProvider('pages')]
-    public function testLoginPageFiresHooksInOrderWithTheirArguments(int $method, bool $reskin, array $expected): void
-    {
-        $root = dirname(__DIR__, 2);
-        $directory = sys_get_temp_dir() . '/login-hooks-' . bin2hex(random_bytes(8));
-        mkdir($directory, 0700);
-        file_put_contents($directory . '/prelude.php', $this->prelude($method, $reskin));
-        try {
-            $process = proc_open(
-                [PHP_BINARY, '-d', 'memory_limit=2G', '-d', 'auto_prepend_file=', '-d', 'display_errors=stderr', '-r', 'require $argv[1]; require $argv[2];', $directory . '/prelude.php', $root . '/auth_login.php'],
-                [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
-                $pipes,
-                $directory,
-            );
-            self::assertIsResource($process);
-            $output = stream_get_contents($pipes[1]);
-            $errors = stream_get_contents($pipes[2]);
-            fclose($pipes[1]);
-            fclose($pipes[2]);
-            $status = proc_close($process);
-        } finally {
-            unlink($directory . '/prelude.php');
-            rmdir($directory);
-        }
-
-        self::assertSame('', $errors);
-        self::assertSame(0, $status);
-        $result = json_decode($output, true, flags: JSON_THROW_ON_ERROR);
-        self::assertSame($expected, $result['hooks']);
-        if (!$reskin) {
-            // The title, form hooks and realm list reach the page in the place they are called.
-            self::assertStringContainsString('<!--login_before-->', $result['page']);
-            self::assertStringContainsString('<!--login_after-->', $result['page']);
-            self::assertLessThan(strpos($result['page'], 'id=\'login_username\''), strpos($result['page'], '<!--login_before-->'));
-            self::assertGreaterThan(strpos($result['page'], 'id=\'login_password\''), strpos($result['page'], '<!--login_after-->'));
-        }
-    }
-
-    private function prelude(int $method, bool $reskin): string
-    {
-        $custom = $reskin ? 'OPER_MODE_RESKIN' : 'OPER_MODE_NATIVE';
-
-        return <<<PHP
+    return <<<PHP
             <?php
             define('OPER_MODE_NATIVE', 0);
             define('OPER_MODE_RESKIN', 2);
@@ -141,5 +130,4 @@ final class LoginPageHookTest extends TestCase
             });
             ob_start();
             PHP;
-    }
 }

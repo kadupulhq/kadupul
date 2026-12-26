@@ -31,13 +31,15 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 
-final class ReplayRejectedSamplesCommandTest extends TestCase
+abstract class ReplayRejectedSamplesCommandFixture extends TestCase
 {
     use ConsoleOperatorDatabase;
 
-    private string $root;
-    private Connection $db;
-    private CliPresentation $presentation;
+    protected string $root;
+
+    protected Connection $db;
+
+    protected CliPresentation $presentation;
 
     protected function setUp(): void
     {
@@ -47,38 +49,13 @@ final class ReplayRejectedSamplesCommandTest extends TestCase
         $this->presentation->forLegacy(LegacyRequest::Run);
     }
 
-    private function tester(InMemoryRejectedSampleReplayer $replayer): CommandTester
+    protected function tester(InMemoryRejectedSampleReplayer $replayer): CommandTester
     {
         $access = new GraphCommandAccess(new CliConsoleAccess($this->db, $this->db), $this->createStub(CollectorTopology::class), $this->createStub(AuditTrail::class));
         $version = new InstallationVersion($this->root, $this->db, new Filesystem(), new MockClock('2031-06-01 00:00:00'));
         $command = new ReplayRejectedSamplesCommand(new ReplayRejectedSamples($access, $replayer), $version, $this->presentation, new ResultRenderer());
 
         return new CommandTester(new Command(null, $command));
-    }
-
-    public function testSuccessPrintsTheOriginalsLinesAfterWhatTheRunPrinted(): void
-    {
-        $replayer = new InMemoryRejectedSampleReplayer(printed: [['out', "library text\n"], ['err', "stderr text\n"]]);
-        $tester = $this->tester($replayer);
-
-        self::assertSame(0, $tester->execute(['--all' => true], ['capture_stderr_separately' => true]));
-        self::assertSame("library text\nReplayed 5 rejected samples for all data sources\n", $tester->getDisplay());
-        self::assertSame("stderr text\n", $tester->getErrorOutput());
-
-        $quiet = new InMemoryRejectedSampleReplayer();
-        $tester = $this->tester($quiet);
-        self::assertSame(0, $tester->execute(['--local-data-id' => '007', '--dry-run' => true]));
-        self::assertSame("Would replay 5 rejected samples for Local Data ID 7\n", $tester->getDisplay());
-        self::assertSame([[null, false]], $replayer->calls);
-        self::assertSame([[7, true]], $quiet->calls);
-    }
-
-    public function testAnIdPastTheIntegerRangeIsTheLargestIntegerAsInTheOriginal(): void
-    {
-        $replayer = new InMemoryRejectedSampleReplayer();
-
-        self::assertSame(0, $this->tester($replayer)->execute(['--local-data-id' => '99999999999999999999']));
-        self::assertSame([[PHP_INT_MAX, false]], $replayer->calls);
     }
 
     /** @return iterable<string, array{RejectedSampleReplayResult, string}> */
@@ -88,139 +65,154 @@ final class ReplayRejectedSamplesCommandTest extends TestCase
         yield 'queue' => [new RejectedSampleReplayResult(RejectedSampleReplayResult::UNSAFE_QUEUE, 0, 'The poller_output queue must use InnoDB.'), "ERROR: Rejected samples were not replayed. The poller_output queue must use InnoDB.\n"];
         yield 'move' => [new RejectedSampleReplayResult(RejectedSampleReplayResult::FAILED), "ERROR: Unable to replay rejected samples; nothing was moved.\n"];
     }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('refusals')]
-    public function testEachRefusalGoesToStderrAsTheOriginalWroteItAndExitsOne(RejectedSampleReplayResult $answer, string $line): void
-    {
-        $tester = $this->tester(new InMemoryRejectedSampleReplayer($answer));
-
-        self::assertSame(1, $tester->execute(['--all' => true], ['capture_stderr_separately' => true]));
-        self::assertSame('', $tester->getDisplay());
-        self::assertSame($line, $tester->getErrorOutput());
-    }
-
-    public function testAnUnknownOutcomeIsTheFailureLine(): void
-    {
-        $tester = $this->tester(new InMemoryRejectedSampleReplayer(fails: true));
-
-        self::assertSame(1, $tester->execute(['--all' => true], ['capture_stderr_separately' => true]));
-        self::assertSame("ERROR: Unable to replay rejected samples; nothing was moved.\n", $tester->getErrorOutput());
-    }
-
-    public function testTheScopeErrorPrintsTheVersionAndHelpOnStdoutAndExitsOneBeforeAnythingRuns(): void
-    {
-        $replayer = new InMemoryRejectedSampleReplayer();
-        $tester = $this->tester($replayer);
-
-        foreach ([[], ['--all' => true, '--local-data-id' => '5'], ['--dry-run' => true]] as $arguments) {
-            self::assertSame(1, $tester->execute($arguments));
-            self::assertStringStartsWith("ERROR: Specify exactly one of --local-data-id=N or --all\n\nKadupul Rejected Sample Replay Utility, Version ", $tester->getDisplay());
-            self::assertStringContainsString("\n\nusage: replay_rejected_samples.php --local-data-id=N | --all [--dry-run]\n\n", $tester->getDisplay());
-        }
-        self::assertSame([], $replayer->calls);
-    }
-
-    public function testABadIdPrintsItsErrorAndTheHelpAndRunsNothing(): void
-    {
-        $replayer = new InMemoryRejectedSampleReplayer();
-        $tester = $this->tester($replayer);
-
-        foreach (['0', '000', '-1', '1.5', '1e3', 'x', '', ' 5', "5\n"] as $id) {
-            self::assertSame(1, $tester->execute(['--local-data-id' => $id]), json_encode($id, JSON_THROW_ON_ERROR));
-            self::assertStringStartsWith("ERROR: --local-data-id requires a positive integer\n\nKadupul Rejected Sample Replay Utility", $tester->getDisplay());
-        }
-        self::assertSame([], $replayer->calls);
-    }
-
-    public function testTheOperatorNeedsTheDevicesRealmEvenForADryRun(): void
-    {
-        $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 3');
-        $replayer = new InMemoryRejectedSampleReplayer();
-        $tester = $this->tester($replayer);
-
-        foreach ([['--all' => true], ['--all' => true, '--dry-run' => true]] as $arguments) {
-            self::assertSame(1, $tester->execute($arguments + ['--json' => true]));
-            self::assertSame('denied', json_decode($tester->getDisplay(), true)['status']);
-        }
-        self::assertSame([], $replayer->calls);
-    }
-
-    public function testJsonReportsTheOutcomeWithoutWhatTheRunPrinted(): void
-    {
-        $tester = $this->tester(new InMemoryRejectedSampleReplayer(printed: [['out', "text\n"]]));
-        self::assertSame(0, $tester->execute(['--local-data-id' => '7', '--dry-run' => true, '--json' => true]));
-        self::assertSame(['status' => 'ok', 'database' => 'local', 'dry_run' => true, 'local_data_id' => 7, 'samples' => 5], json_decode($tester->getDisplay(), true));
-
-        $tester = $this->tester(new InMemoryRejectedSampleReplayer(new RejectedSampleReplayResult(RejectedSampleReplayResult::UNSAFE_QUEUE, 0, 'x')));
-        self::assertSame(1, $tester->execute(['--all' => true, '--json' => true]));
-        self::assertSame(['status' => 'unsafe_queue', 'database' => 'local', 'dry_run' => false, 'local_data_id' => null, 'samples' => null], json_decode($tester->getDisplay(), true));
-    }
-
-    public function testHumanOutputAndInvalidInputUnderBinConsole(): void
-    {
-        $this->presentation = new CliPresentation();
-        $replayer = new InMemoryRejectedSampleReplayer();
-        $tester = $this->tester($replayer);
-
-        self::assertSame(0, $tester->execute(['--all' => true]));
-        self::assertStringContainsString('Replayed 5 rejected samples for all data sources.', $tester->getDisplay());
-        foreach ([[], ['--all' => true, '--local-data-id' => '5'], ['--local-data-id' => '0'], ['--local-data-id' => 'x']] as $arguments) {
-            self::assertSame(Command::INVALID, $tester->execute($arguments), json_encode($arguments, JSON_THROW_ON_ERROR));
-        }
-        self::assertSame(1, $this->tester(new InMemoryRejectedSampleReplayer(new RejectedSampleReplayResult(RejectedSampleReplayResult::FAILED)))->execute(['--all' => true]));
-        self::assertCount(1, $replayer->calls);
-    }
-
-    public function testAnEmptyOperatorNameIsInvalid(): void
-    {
-        $replayer = new InMemoryRejectedSampleReplayer();
-
-        self::assertSame(Command::INVALID, $this->tester($replayer)->execute(['--all' => true, '--as' => '']));
-        self::assertSame([], $replayer->calls);
-    }
-
-    public function testTheOldArgumentsAreReadInOrderAsTheScriptDid(): void
-    {
-        $arguments = new ReplayRejectedSamplesLegacyArguments();
-
-        self::assertSame([['--local-data-id' => '9', '--all' => true, '--dry-run' => true], null], $arguments->translate(['--local-data-id=5', '--all=no', '--local-data-id=9', '--dry-run=0']));
-        self::assertSame([[], null], $arguments->translate([]));
-        self::assertSame(LegacyRequest::Help, $arguments->translate(['--help', '--local-data-id=x'])[1]);
-        self::assertSame(LegacyRequest::Version, $arguments->translate(['--all', '-V=1', '--bogus'])[1]);
-        foreach (['--local-data-id=x', '--local-data-id=0', '--local-data-id=-1', '--local-data-id=1.5', '--local-data-id=', '--local-data-id', "--local-data-id=5\n", '--local-data-id= 5', '--bogus', '=1', '', '-d', '--quiet', '1'] as $bad) {
-            try {
-                $arguments->translate([$bad]);
-                self::fail($bad . ' was accepted.');
-            } catch (InvalidLegacyArgument) {
-                self::assertTrue(true);
-            }
-        }
-        try {
-            $arguments->translate(['--bogus', '--local-data-id=x']);
-            self::fail('An unknown argument was accepted.');
-        } catch (InvalidLegacyArgument $error) {
-            self::assertSame('--bogus', $error->argument);
-        }
-    }
-
-    public function testEachArgumentErrorHasItsOwnFirstLines(): void
-    {
-        $arguments = new ReplayRejectedSamplesLegacyArguments();
-
-        self::assertSame(['ERROR: --local-data-id requires a positive integer', ''], $arguments->invalid('--local-data-id=x'));
-        self::assertSame(['ERROR: --local-data-id requires a positive integer', ''], $arguments->invalid('--local-data-id'));
-        self::assertSame(['ERROR: Invalid Parameter --local-data-idx=5', ''], $arguments->invalid('--local-data-idx=5'));
-        self::assertSame(['ERROR: Invalid Parameter --bogus', ''], $arguments->invalid('--bogus'));
-        self::assertSame(['ERROR: Specify exactly one of --local-data-id=N or --all', ''], $arguments->scopeError());
-    }
-
-    public function testTheHelpIsTheOriginalsWordForWord(): void
-    {
-        self::assertSame(['', 'usage: replay_rejected_samples.php --local-data-id=N | --all [--dry-run]', '',
-            'Returns samples from poller_output_rejected to poller_output for the next',
-            'poller drain.  Repair the RRDfile first or the samples will be rejected again.', '',
-            '--local-data-id=N  Replay one data source',
-            '--all              Replay every data source',
-            '--dry-run          Report the count without moving anything', ''], (new ReplayRejectedSamplesLegacyArguments())->help());
-    }
 }
+
+pest()->extend(ReplayRejectedSamplesCommandFixture::class);
+
+dataset('refusals', ReplayRejectedSamplesCommandFixture::refusals(...));
+
+test('success prints the originals lines after what the run printed', function (): void {
+    $replayer = new InMemoryRejectedSampleReplayer(printed: [['out', "library text\n"], ['err', "stderr text\n"]]);
+    $tester = $this->tester($replayer);
+
+    expect($tester->execute(['--all' => true], ['capture_stderr_separately' => true]))->toBe(0);
+    expect($tester->getDisplay())->toBe("library text\nReplayed 5 rejected samples for all data sources\n");
+    expect($tester->getErrorOutput())->toBe("stderr text\n");
+
+    $quiet = new InMemoryRejectedSampleReplayer();
+    $tester = $this->tester($quiet);
+    expect($tester->execute(['--local-data-id' => '007', '--dry-run' => true]))->toBe(0);
+    expect($tester->getDisplay())->toBe("Would replay 5 rejected samples for Local Data ID 7\n");
+    expect($replayer->calls)->toBe([[null, false]]);
+    expect($quiet->calls)->toBe([[7, true]]);
+});
+
+test('an id past the integer range is the largest integer as in the original', function (): void {
+    $replayer = new InMemoryRejectedSampleReplayer();
+
+    expect($this->tester($replayer)->execute(['--local-data-id' => '99999999999999999999']))->toBe(0);
+    expect($replayer->calls)->toBe([[PHP_INT_MAX, false]]);
+});
+
+test('each refusal goes to stderr as the original wrote it and exits one', function (RejectedSampleReplayResult $answer, string $line): void {
+    $tester = $this->tester(new InMemoryRejectedSampleReplayer($answer));
+
+    expect($tester->execute(['--all' => true], ['capture_stderr_separately' => true]))->toBe(1);
+    expect($tester->getDisplay())->toBe('');
+    expect($tester->getErrorOutput())->toBe($line);
+})->with('refusals');
+
+test('an unknown outcome is the failure line', function (): void {
+    $tester = $this->tester(new InMemoryRejectedSampleReplayer(fails: true));
+
+    expect($tester->execute(['--all' => true], ['capture_stderr_separately' => true]))->toBe(1);
+    expect($tester->getErrorOutput())->toBe("ERROR: Unable to replay rejected samples; nothing was moved.\n");
+});
+
+test('the scope error prints the version and help on stdout and exits one before anything runs', function (): void {
+    $replayer = new InMemoryRejectedSampleReplayer();
+    $tester = $this->tester($replayer);
+
+    foreach ([[], ['--all' => true, '--local-data-id' => '5'], ['--dry-run' => true]] as $arguments) {
+        expect($tester->execute($arguments))->toBe(1);
+        self::assertStringStartsWith("ERROR: Specify exactly one of --local-data-id=N or --all\n\nKadupul Rejected Sample Replay Utility, Version ", $tester->getDisplay());
+        expect($tester->getDisplay())->toContain("\n\nusage: replay_rejected_samples.php --local-data-id=N | --all [--dry-run]\n\n");
+    }
+    expect($replayer->calls)->toBe([]);
+});
+
+test('a bad id prints its error and the help and runs nothing', function (): void {
+    $replayer = new InMemoryRejectedSampleReplayer();
+    $tester = $this->tester($replayer);
+
+    foreach (['0', '000', '-1', '1.5', '1e3', 'x', '', ' 5', "5\n"] as $id) {
+        expect($tester->execute(['--local-data-id' => $id]))->toBe(1, json_encode($id, JSON_THROW_ON_ERROR));
+        self::assertStringStartsWith("ERROR: --local-data-id requires a positive integer\n\nKadupul Rejected Sample Replay Utility", $tester->getDisplay());
+    }
+    expect($replayer->calls)->toBe([]);
+});
+
+test('the operator needs the devices realm even for a dry run', function (): void {
+    $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 3');
+    $replayer = new InMemoryRejectedSampleReplayer();
+    $tester = $this->tester($replayer);
+
+    foreach ([['--all' => true], ['--all' => true, '--dry-run' => true]] as $arguments) {
+        expect($tester->execute($arguments + ['--json' => true]))->toBe(1);
+        expect(json_decode($tester->getDisplay(), true)['status'])->toBe('denied');
+    }
+    expect($replayer->calls)->toBe([]);
+});
+
+test('json reports the outcome without what the run printed', function (): void {
+    $tester = $this->tester(new InMemoryRejectedSampleReplayer(printed: [['out', "text\n"]]));
+    expect($tester->execute(['--local-data-id' => '7', '--dry-run' => true, '--json' => true]))->toBe(0);
+    expect(json_decode($tester->getDisplay(), true))->toBe(['status' => 'ok', 'database' => 'local', 'dry_run' => true, 'local_data_id' => 7, 'samples' => 5]);
+
+    $tester = $this->tester(new InMemoryRejectedSampleReplayer(new RejectedSampleReplayResult(RejectedSampleReplayResult::UNSAFE_QUEUE, 0, 'x')));
+    expect($tester->execute(['--all' => true, '--json' => true]))->toBe(1);
+    expect(json_decode($tester->getDisplay(), true))->toBe(['status' => 'unsafe_queue', 'database' => 'local', 'dry_run' => false, 'local_data_id' => null, 'samples' => null]);
+});
+
+test('human output and invalid input under bin console', function (): void {
+    $this->presentation = new CliPresentation();
+    $replayer = new InMemoryRejectedSampleReplayer();
+    $tester = $this->tester($replayer);
+
+    expect($tester->execute(['--all' => true]))->toBe(0);
+    expect($tester->getDisplay())->toContain('Replayed 5 rejected samples for all data sources.');
+    foreach ([[], ['--all' => true, '--local-data-id' => '5'], ['--local-data-id' => '0'], ['--local-data-id' => 'x']] as $arguments) {
+        expect($tester->execute($arguments))->toBe(Command::INVALID, json_encode($arguments, JSON_THROW_ON_ERROR));
+    }
+    expect($this->tester(new InMemoryRejectedSampleReplayer(new RejectedSampleReplayResult(RejectedSampleReplayResult::FAILED)))->execute(['--all' => true]))->toBe(1);
+    expect($replayer->calls)->toHaveCount(1);
+});
+
+test('an empty operator name is invalid', function (): void {
+    $replayer = new InMemoryRejectedSampleReplayer();
+
+    expect($this->tester($replayer)->execute(['--all' => true, '--as' => '']))->toBe(Command::INVALID);
+    expect($replayer->calls)->toBe([]);
+});
+
+test('the old arguments are read in order as the script did', function (): void {
+    $arguments = new ReplayRejectedSamplesLegacyArguments();
+
+    expect($arguments->translate(['--local-data-id=5', '--all=no', '--local-data-id=9', '--dry-run=0']))->toBe([['--local-data-id' => '9', '--all' => true, '--dry-run' => true], null]);
+    expect($arguments->translate([]))->toBe([[], null]);
+    expect($arguments->translate(['--help', '--local-data-id=x'])[1])->toBe(LegacyRequest::Help);
+    expect($arguments->translate(['--all', '-V=1', '--bogus'])[1])->toBe(LegacyRequest::Version);
+    foreach (['--local-data-id=x', '--local-data-id=0', '--local-data-id=-1', '--local-data-id=1.5', '--local-data-id=', '--local-data-id', "--local-data-id=5\n", '--local-data-id= 5', '--bogus', '=1', '', '-d', '--quiet', '1'] as $bad) {
+        try {
+            $arguments->translate([$bad]);
+            self::fail($bad . ' was accepted.');
+        } catch (InvalidLegacyArgument) {
+            expect(true)->toBeTrue();
+        }
+    }
+    try {
+        $arguments->translate(['--bogus', '--local-data-id=x']);
+        self::fail('An unknown argument was accepted.');
+    } catch (InvalidLegacyArgument $error) {
+        expect($error->argument)->toBe('--bogus');
+    }
+});
+
+test('each argument error has its own first lines', function (): void {
+    $arguments = new ReplayRejectedSamplesLegacyArguments();
+
+    expect($arguments->invalid('--local-data-id=x'))->toBe(['ERROR: --local-data-id requires a positive integer', '']);
+    expect($arguments->invalid('--local-data-id'))->toBe(['ERROR: --local-data-id requires a positive integer', '']);
+    expect($arguments->invalid('--local-data-idx=5'))->toBe(['ERROR: Invalid Parameter --local-data-idx=5', '']);
+    expect($arguments->invalid('--bogus'))->toBe(['ERROR: Invalid Parameter --bogus', '']);
+    expect($arguments->scopeError())->toBe(['ERROR: Specify exactly one of --local-data-id=N or --all', '']);
+});
+
+test('the help is the originals word for word', function (): void {
+    expect((new ReplayRejectedSamplesLegacyArguments())->help())->toBe(['', 'usage: replay_rejected_samples.php --local-data-id=N | --all [--dry-run]', '',
+        'Returns samples from poller_output_rejected to poller_output for the next',
+        'poller drain.  Repair the RRDfile first or the samples will be rejected again.', '',
+        '--local-data-id=N  Replay one data source',
+        '--all              Replay every data source',
+        '--dry-run          Report the count without moving anything', '']);
+});

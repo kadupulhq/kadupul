@@ -9,25 +9,36 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Process\Process;
 
-final class BrowserRealmDenialNativeTest extends TestCase
+abstract class BrowserRealmDenialNativeFixture extends TestCase
 {
-    private const array WORKERS = ['legacy-console-handoff.php', 'worker-io.php'];
-    private ?\PDO $database = null;
-    private string $schema = '';
-    private string $directory = '';
-    private string $dsn = '';
-    private string $credential;
-    private static bool $coverageRejectionsVerified = false;
-    private static ?bool $childPcovLoaded = null;
-    private string $connectionMode = 'online';
-    private array $httpCoverageScenarios = [];
-    private string $httpCoverageMainSource = 'include/utility_plugins.php';
-    private string $readUser = '';
-    private string $readPassword = '';
+    protected const array WORKERS = ['legacy-console-handoff.php', 'worker-io.php'];
+
+    protected ?\PDO $database = null;
+
+    protected string $schema = '';
+
+    protected string $directory = '';
+
+    protected string $dsn = '';
+
+    protected string $credential;
+
+    protected static bool $coverageRejectionsVerified = false;
+
+    protected static ?bool $childPcovLoaded = null;
+
+    protected string $connectionMode = 'online';
+
+    protected array $httpCoverageScenarios = [];
+
+    protected string $httpCoverageMainSource = 'include/utility_plugins.php';
+
+    protected string $readUser = '';
+
+    protected string $readPassword = '';
 
     protected function setUp(): void
     {
@@ -104,14 +115,14 @@ final class BrowserRealmDenialNativeTest extends TestCase
         yield 'database' => [true];
     }
 
-    private function environment(bool $databaseSessions, string $mode = 'normal', bool $optIn = true, int $realm = 1): array
+    protected function environment(bool $databaseSessions, string $mode = 'normal', bool $optIn = true, int $realm = 1): array
     {
         return ['KADUPUL_BROWSER_DENIAL_SOURCE_ROOT' => dirname(__DIR__, 2),'KADUPUL_BROWSER_DENIAL_WORKER_DSN' => $this->dsn,
             'KADUPUL_BROWSER_DENIAL_SESSION_BACKEND' => $databaseSessions ? 'database' : 'files','KADUPUL_BROWSER_DENIAL_HOOK' => $mode,
             'KADUPUL_BROWSER_DENIAL_OPT_IN' => $optIn ? '1' : '0','KADUPUL_BROWSER_DENIAL_REALM' => (string) $realm];
     }
 
-    private function packet(array $environment, bool $databaseSessions): array
+    protected function packet(array $environment, bool $databaseSessions): array
     {
         $seed = new Process([PHP_BINARY,dirname(__DIR__) . '/Fixtures/browser-realm-denial-session.php'], null, $environment, json_encode([
             'root' => $this->directory,'actor' => 42,'credential' => $this->credential,'database' => $databaseSessions], JSON_THROW_ON_ERROR));
@@ -122,7 +133,7 @@ final class BrowserRealmDenialNativeTest extends TestCase
             'cookies' => ['BrowserRealmDenialFixture' => $session],'query' => []];
     }
 
-    private function worker(array $packet, array $environment, bool $import = true): Process
+    protected function worker(array $packet, array $environment, bool $import = true): Process
     {
         $options = ['-d','auto_prepend_file='];
         $scenario = hash('sha256', json_encode([$packet,$environment], JSON_THROW_ON_ERROR));
@@ -163,112 +174,111 @@ final class BrowserRealmDenialNativeTest extends TestCase
         }
         return $child;
     }
-
-    /**
-     * The worker's own realm check reads the session's cached realms. After an
-     * administrator changes the account, the next worker must answer from the
-     * stored grants in place, as a native page reload would, for both a grant
-     * and a revocation. Realm 15 is not the page's realm 1, so only that check
-     * decides the outcome.
-     */
-    #[DataProvider('backends')]
-    public function testChangedRealmsAreReadAnewBeforeTheWorkerAuthorizes(bool $databaseSessions): void
-    {
-        // Pin the legacy refusal envelope asserted below. The opt-in typed
-        // denial is exercised separately in testActualNativeAdmissionDenialBindingAndPluginExits.
-        $environment = $this->environment($databaseSessions, optIn: false, realm: 15);
-        $packet = $this->packet($environment, $databaseSessions);
-        // reset_perms advances as PermissionMutation and InstallationRealmGrantManager advance it.
-        $epoch = 'UPDATE user_auth SET reset_perms = (reset_perms % 4294967295) + 1 WHERE id = 42';
-        $refused = function () use ($packet, $environment): void {
-            $child = $this->worker($packet, $environment);
-            self::assertSame(['status' => 'failed'], json_decode($child->getOutput(), true, 8), $child->getOutput());
-            self::assertSame(1, $child->getExitCode());
-            self::assertSame('identity', json_decode($child->getErrorOutput(), true, 8, JSON_THROW_ON_ERROR)['phase']);
-        };
-        $admitted = function () use ($packet, $environment): void {
-            $child = $this->worker($packet, $environment);
-            self::assertSame(['status' => 'ok','actor' => 42,'outcome' => 'admitted'], json_decode($child->getOutput(), true, 8), $child->getOutput() . $child->getErrorOutput());
-            self::assertSame(0, $child->getExitCode());
-        };
-
-        // Realm 15 is not held yet.
-        $refused();
-        $this->database->exec('INSERT INTO user_auth_realm (user_id, realm_id) VALUES (42, 15)');
-        $this->database->exec($epoch);
-        $admitted();
-        // The session now caches realm 15 as held.
-        $admitted();
-        $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 15');
-        $this->database->exec($epoch);
-        $refused();
-        $refused();
-    }
-
-    #[DataProvider('backends')]
-    public function testActualNativeAdmissionDenialBindingAndPluginExits(bool $databaseSessions): void
-    {
-        $environment = $this->environment($databaseSessions);
-        $packet = $this->packet($environment, $databaseSessions);
-        $admitted = $this->worker($packet, $environment);
-        self::assertSame(0, $admitted->getExitCode(), $admitted->getErrorOutput());
-        self::assertSame(['status' => 'ok','actor' => 42,'outcome' => 'admitted'], json_decode($admitted->getOutput(), true, 8, JSON_THROW_ON_ERROR));
-        $this->database->exec("INSERT INTO plugin_hooks(name,hook,`function`,status) VALUES('internal','custom_denied','browser_worker_fixture_custom_denied',1)");
-        $this->database->exec('DELETE FROM user_auth_realm WHERE user_id=42 AND realm_id=1');
-        foreach (['normal','reskin','exit','binding'] as $mode) {
-            $environment = $this->environment($databaseSessions, $mode);
-            $packet = $this->packet($environment, $databaseSessions);
-            $child = $this->worker($packet, $environment);
-            if ($databaseSessions) {
-                $stored = $this->database->prepare('SELECT data FROM sessions WHERE id=?');
-                $stored->execute([$packet['session_id']]);
-                $payload = $stored->fetchColumn();
-            } else {
-                $payload = file_get_contents($this->directory . '/sessions/sess_' . $packet['session_id']);
-            }
-            self::assertIsString($payload);
-            self::assertTrue(str_contains($payload, 'fixture_denial_hook_count|i:1;'), 'Actual hook executes once before core denial or reskin exit.');
-            if ($mode === 'normal') {
-                self::assertSame(0, $child->getExitCode(), $child->getErrorOutput());
-                self::assertSame(['status' => 'ok','actor' => 42,'outcome' => 'denied'], json_decode($child->getOutput(), true, 8, JSON_THROW_ON_ERROR));
-                self::assertSame('', $child->getErrorOutput());
-                $unbound = $this->worker(array_replace($packet, ['credential' => str_repeat('f', 64)]), $environment);
-                self::assertSame(1, $unbound->getExitCode());
-                self::assertSame(['status' => 'failed'], json_decode($unbound->getOutput(), true, 8, JSON_THROW_ON_ERROR));
-            } elseif ($mode === 'binding') {
-                self::assertSame(1, $child->getExitCode());
-                self::assertSame(['status' => 'failed'], json_decode($child->getOutput(), true, 8, JSON_THROW_ON_ERROR));
-            } else {
-                self::assertStringEndsWith($mode === 'reskin' ? 'fixture-reskin-denial' : 'fixture-hook-exit', $child->getOutput());
-                self::assertNull(json_decode($child->getOutput(), true));
-                // Same real native code with the descriptor opt-out is the oracle.
-                $reference = $this->worker($packet, $this->environment($databaseSessions, $mode, false));
-                self::assertSame($reference->getExitCode(), $child->getExitCode());
-                self::assertSame($reference->getOutput(), $child->getOutput());
-                self::assertSame($reference->getErrorOutput(), $child->getErrorOutput());
-            }
-            self::assertStringNotContainsString($this->credential, $child->getOutput() . $child->getErrorOutput());
-        }
-        if (\PHPUnit\Runner\CodeCoverage::instance()->isActive()) {
-            foreach (['before','after'] as $stage) {
-                $path = $this->directory . '/include/auth.php';
-                $original = file_get_contents($path);
-                self::assertIsString($original);
-                $environment = $this->environment($databaseSessions, $stage === 'after' ? 'tamper' : 'normal');
-                $packet = $this->packet($environment, $databaseSessions);
-                try {
-                    if ($stage === 'before') {
-                        self::assertNotFalse(file_put_contents($path, "\n// owned-copy failure injection\n", FILE_APPEND));
-                    }
-                    $bad = $this->worker($packet, $environment, false);
-                    self::assertNotSame(0, $bad->getExitCode());
-                    self::assertStringContainsString($stage === 'before' ? 'Additional native source copy differs before measurement' : 'Additional native source copy changed while measuring coverage', $bad->getOutput() . $bad->getErrorOutput());
-                    self::assertSame([], glob($this->directory . '/coverage/*.coverage'), 'Unverified copied auth must never produce importable evidence.');
-                } finally {
-                    file_put_contents($path, $original);
-                }
-            }
-        }
-
-    }
 }
+
+pest()->extend(BrowserRealmDenialNativeFixture::class);
+
+dataset('backends', BrowserRealmDenialNativeFixture::backends(...));
+
+/**
+ * The worker's own realm check reads the session's cached realms. After an
+ * administrator changes the account, the next worker must answer from the
+ * stored grants in place, as a native page reload would, for both a grant
+ * and a revocation. Realm 15 is not the page's realm 1, so only that check
+ * decides the outcome.
+ */
+test('changed realms are read anew before the worker authorizes', function (bool $databaseSessions): void {
+    // Pin the legacy refusal envelope asserted below. The opt-in typed
+    // denial is exercised separately in testActualNativeAdmissionDenialBindingAndPluginExits.
+    $environment = $this->environment($databaseSessions, optIn: false, realm: 15);
+    $packet = $this->packet($environment, $databaseSessions);
+    // reset_perms advances as PermissionMutation and InstallationRealmGrantManager advance it.
+    $epoch = 'UPDATE user_auth SET reset_perms = (reset_perms % 4294967295) + 1 WHERE id = 42';
+    $refused = function () use ($packet, $environment): void {
+        $child = $this->worker($packet, $environment);
+        expect(json_decode($child->getOutput(), true, 8))->toBe(['status' => 'failed'], $child->getOutput());
+        expect($child->getExitCode())->toBe(1);
+        expect(json_decode($child->getErrorOutput(), true, 8, JSON_THROW_ON_ERROR)['phase'])->toBe('identity');
+    };
+    $admitted = function () use ($packet, $environment): void {
+        $child = $this->worker($packet, $environment);
+        expect(json_decode($child->getOutput(), true, 8))->toBe(['status' => 'ok','actor' => 42,'outcome' => 'admitted'], $child->getOutput() . $child->getErrorOutput());
+        expect($child->getExitCode())->toBe(0);
+    };
+
+    // Realm 15 is not held yet.
+    $refused();
+    $this->database->exec('INSERT INTO user_auth_realm (user_id, realm_id) VALUES (42, 15)');
+    $this->database->exec($epoch);
+    $admitted();
+    // The session now caches realm 15 as held.
+    $admitted();
+    $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 15');
+    $this->database->exec($epoch);
+    $refused();
+    $refused();
+})->with('backends');
+
+test('actual native admission denial binding and plugin exits', function (bool $databaseSessions): void {
+    $environment = $this->environment($databaseSessions);
+    $packet = $this->packet($environment, $databaseSessions);
+    $admitted = $this->worker($packet, $environment);
+    expect($admitted->getExitCode())->toBe(0, $admitted->getErrorOutput());
+    expect(json_decode($admitted->getOutput(), true, 8, JSON_THROW_ON_ERROR))->toBe(['status' => 'ok','actor' => 42,'outcome' => 'admitted']);
+    $this->database->exec("INSERT INTO plugin_hooks(name,hook,`function`,status) VALUES('internal','custom_denied','browser_worker_fixture_custom_denied',1)");
+    $this->database->exec('DELETE FROM user_auth_realm WHERE user_id=42 AND realm_id=1');
+    foreach (['normal','reskin','exit','binding'] as $mode) {
+        $environment = $this->environment($databaseSessions, $mode);
+        $packet = $this->packet($environment, $databaseSessions);
+        $child = $this->worker($packet, $environment);
+        if ($databaseSessions) {
+            $stored = $this->database->prepare('SELECT data FROM sessions WHERE id=?');
+            $stored->execute([$packet['session_id']]);
+            $payload = $stored->fetchColumn();
+        } else {
+            $payload = file_get_contents($this->directory . '/sessions/sess_' . $packet['session_id']);
+        }
+        expect($payload)->toBeString();
+        expect(str_contains($payload, 'fixture_denial_hook_count|i:1;'))->toBeTrue('Actual hook executes once before core denial or reskin exit.');
+        if ($mode === 'normal') {
+            expect($child->getExitCode())->toBe(0, $child->getErrorOutput());
+            expect(json_decode($child->getOutput(), true, 8, JSON_THROW_ON_ERROR))->toBe(['status' => 'ok','actor' => 42,'outcome' => 'denied']);
+            expect($child->getErrorOutput())->toBe('');
+            $unbound = $this->worker(array_replace($packet, ['credential' => str_repeat('f', 64)]), $environment);
+            expect($unbound->getExitCode())->toBe(1);
+            expect(json_decode($unbound->getOutput(), true, 8, JSON_THROW_ON_ERROR))->toBe(['status' => 'failed']);
+        } elseif ($mode === 'binding') {
+            expect($child->getExitCode())->toBe(1);
+            expect(json_decode($child->getOutput(), true, 8, JSON_THROW_ON_ERROR))->toBe(['status' => 'failed']);
+        } else {
+            self::assertStringEndsWith($mode === 'reskin' ? 'fixture-reskin-denial' : 'fixture-hook-exit', $child->getOutput());
+            expect(json_decode($child->getOutput(), true))->toBeNull();
+            // Same real native code with the descriptor opt-out is the oracle.
+            $reference = $this->worker($packet, $this->environment($databaseSessions, $mode, false));
+            expect($child->getExitCode())->toBe($reference->getExitCode());
+            expect($child->getOutput())->toBe($reference->getOutput());
+            expect($child->getErrorOutput())->toBe($reference->getErrorOutput());
+        }
+        self::assertStringNotContainsString($this->credential, $child->getOutput() . $child->getErrorOutput());
+    }
+    if (\PHPUnit\Runner\CodeCoverage::instance()->isActive()) {
+        foreach (['before','after'] as $stage) {
+            $path = $this->directory . '/include/auth.php';
+            $original = file_get_contents($path);
+            expect($original)->toBeString();
+            $environment = $this->environment($databaseSessions, $stage === 'after' ? 'tamper' : 'normal');
+            $packet = $this->packet($environment, $databaseSessions);
+            try {
+                if ($stage === 'before') {
+                    self::assertNotFalse(file_put_contents($path, "\n// owned-copy failure injection\n", FILE_APPEND));
+                }
+                $bad = $this->worker($packet, $environment, false);
+                self::assertNotSame(0, $bad->getExitCode());
+                expect($bad->getOutput() . $bad->getErrorOutput())->toContain($stage === 'before' ? 'Additional native source copy differs before measurement' : 'Additional native source copy changed while measuring coverage');
+                expect(glob($this->directory . '/coverage/*.coverage'))->toBe([], 'Unverified copied auth must never produce importable evidence.');
+            } finally {
+                file_put_contents($path, $original);
+            }
+        }
+    }
+})->with('backends');

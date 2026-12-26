@@ -11,8 +11,6 @@ namespace Kadupul\Tests;
 
 require_once __DIR__ . '/NativeWorkerCandidate.php';
 
-use PHPUnit\Framework\Attributes\DataProvider;
-
 /**
  * Runs the unchanged User Management or User Group worker of a copied checkout
  * against cacti.sql. Account 7 is the acting administrator, 1 the primary one,
@@ -24,7 +22,7 @@ trait IdentityWorkerCandidate
 {
     use NativeWorkerCandidate;
 
-    private const string OLD_PASSWORD = 'Old-pass1';
+    protected const string OLD_PASSWORD = 'Old-pass1';
 
     public static function setUpBeforeClass(): void
     {
@@ -111,7 +109,7 @@ trait IdentityWorkerCandidate
      * @param array<string, mixed> $envelope
      * @return array<string, mixed>
      */
-    private function ask(string $action, array $payload, int $actor = 7, array $envelope = []): array
+    protected function ask(string $action, array $payload, int $actor = 7, array $envelope = []): array
     {
         $process = (new ApplicationWorker(self::$candidate, self::WORKER))->run(
             json_encode(['actor' => $actor, 'action' => $action, 'database' => 'main', 'payload' => $payload] + $envelope, JSON_THROW_ON_ERROR),
@@ -125,7 +123,7 @@ trait IdentityWorkerCandidate
         return $answer;
     }
 
-    private function revision(int $id): string
+    protected function revision(int $id): string
     {
         return (string) $this->ask('find', ['id' => $id])['revision'];
     }
@@ -136,7 +134,7 @@ trait IdentityWorkerCandidate
      * @param array<string, mixed> $payload
      * @return array<string, mixed>
      */
-    private function change(string $action, int $id, array $payload): array
+    protected function change(string $action, int $id, array $payload): array
     {
         return $this->ask($action, ['id' => $id, 'expected_revision' => $this->revision($id)] + $payload);
     }
@@ -146,7 +144,7 @@ trait IdentityWorkerCandidate
      * @param array<string, mixed> $payload
      * @return array<string, mixed>
      */
-    private function applyTo(string $operation, array $ids, array $payload = []): array
+    protected function applyTo(string $operation, array $ids, array $payload = []): array
     {
         $revisions = [];
         foreach ($ids as $id) {
@@ -157,7 +155,7 @@ trait IdentityWorkerCandidate
     }
 
     /** @return array<string, string|null> */
-    private function record(int $id): array
+    protected function record(int $id): array
     {
         $row = $this->db->query('SELECT * FROM ' . self::TABLE . ' WHERE id = ' . $id)->fetch(\PDO::FETCH_ASSOC);
 
@@ -165,7 +163,7 @@ trait IdentityWorkerCandidate
     }
 
     /** @return list<string> */
-    private function column(string $sql): array
+    protected function column(string $sql): array
     {
         return array_map('strval', $this->db->query($sql)->fetchAll(\PDO::FETCH_COLUMN));
     }
@@ -175,14 +173,14 @@ trait IdentityWorkerCandidate
      *
      * @param list<int> $expected
      */
-    private function assertReset(array $expected): void
+    protected function assertReset(array $expected): void
     {
         self::assertSame(array_map('strval', $expected), $this->column('SELECT id FROM user_auth WHERE reset_perms <> 100 AND id IN (1, 7, 42, 43) ORDER BY id'), 'permission epochs');
         self::assertSame(array_map('strval', array_values(array_diff([1, 7, 42, 43], $expected))), $this->column('SELECT user_id FROM user_auth_cache ORDER BY user_id'), 'remembered logins');
     }
 
     /** @return array<string, list<array<string, string|null>>> */
-    private function state(): array
+    protected function state(): array
     {
         $state = [];
         foreach (['user_auth' => 'id', 'user_auth_realm' => 'user_id, realm_id', 'user_auth_perms' => 'user_id, item_id, type', 'user_auth_cache' => 'user_id',
@@ -196,7 +194,7 @@ trait IdentityWorkerCandidate
 
     /** @param array<string, mixed> $filters
      *  @return array<string, mixed> */
-    private function permissionTab(int $id, string $tab, array $filters = []): array
+    protected function permissionTab(int $id, string $tab, array $filters = []): array
     {
         $answer = $this->ask('find', ['id' => $id, 'tab' => $tab, 'filters' => $filters]);
         self::assertSame('ok', $answer['status']);
@@ -204,9 +202,21 @@ trait IdentityWorkerCandidate
         return $answer;
     }
 
-    /** An exception of another account or group, or of another type, never counts. */
-    public function testPermissionListsFollowThePolicyItsExceptionsAndTheFilter(): void
+    /** @return iterable<string, array{string, string}> operation, the write that the database refuses */
+    public static function stoppedOperations(): iterable
     {
+        yield 'delete' => ['delete', 'DELETE'];
+        yield 'enable' => ['enable', 'UPDATE'];
+        yield 'disable' => ['disable', 'UPDATE'];
+    }
+}
+
+function registerIdentityWorkerCandidate(string $fixture): void
+{
+    dataset('stopped operations', $fixture::stoppedOperations(...));
+
+    /** An exception of another account or group, or of another type, never counts. */
+    test('permission lists follow the policy its exceptions and the filter', function (): void {
         [$id, $foreign, $grants, $owner] = self::TABLE === 'user_auth' ? [42, 43, 'user_auth_perms', 'user_id'] : [5, 6, 'user_auth_group_perms', 'group_id'];
         $this->db->exec("DELETE FROM graph_templates; DELETE FROM graph_tree; DELETE FROM host;
             INSERT INTO graph_templates (id, name) VALUES (9, 'Alpha & <b>'), (10, 'Beta');
@@ -218,99 +228,84 @@ trait IdentityWorkerCandidate
                 $this->db->exec('UPDATE ' . self::TABLE . " SET $column = $policy WHERE id = $id");
                 $before = $this->state();
                 $shown = $this->permissionTab($id, $tab);
-                self::assertSame([$column, $policy], [$shown['policy_column'], $shown['policy_value']]);
-                self::assertSame(['Alpha & <b>', 'Beta'], array_column($shown['permission_items'], 'name'), $tab);
-                self::assertSame([true, false], array_column($shown['permission_items'], 'associated'), $tab);
-                self::assertSame($effective, array_column($shown['permission_items'], 'effective'), $tab);
-                self::assertSame($before, $this->state());
+                expect([$shown['policy_column'], $shown['policy_value']])->toBe([$column, $policy]);
+                expect(array_column($shown['permission_items'], 'name'))->toBe(['Alpha & <b>', 'Beta'], $tab);
+                expect(array_column($shown['permission_items'], 'associated'))->toBe([true, false], $tab);
+                expect(array_column($shown['permission_items'], 'effective'))->toBe($effective, $tab);
+                expect($this->state())->toBe($before);
             }
             foreach ([[9], [10], []] as $index => $expected) {
                 $filters = [['associated' => 'true'], ['filter' => 'Beta'], ['filter' => 'missing']][$index];
-                self::assertSame($expected, array_column($this->permissionTab($id, $tab, $filters)['permission_items'], 'id'), $tab);
+                expect(array_column($this->permissionTab($id, $tab, $filters)['permission_items'], 'id'))->toBe($expected, $tab);
             }
         }
-    }
+    });
 
     /** A link the page does not offer would lose its grant with the next save of the realms. */
-    public function testExternalLinksAreOfferedAndKeepTheirGrants(): void
-    {
+    test('external links are offered and keep their grants', function (): void {
         [$id, $table, $owner] = self::TABLE === 'user_auth' ? [42, 'user_auth_realm', 'user_id'] : [5, 'user_auth_group_realm', 'group_id'];
         $this->db->exec("INSERT INTO external_links (id, sortorder, contentfile, title, style, extendedstyle) VALUES (1, 2, 'a', 'one & link', 'CONSOLE', ''), (2, 1, 'b', 'two', 'TAB', '');
             INSERT INTO $table ($owner, realm_id) VALUES ($id, 10002)");
         $items = array_merge(...array_column($this->permissionTab($id, 'realms')['realm_sections'], 'items'));
         $links = array_values(array_filter($items, static fn(array $item): bool => $item['id'] > 10000));
-        self::assertSame([['id' => 10002, 'label' => 'Top Tab: Two', 'checked' => true], ['id' => 10001, 'label' => 'Console: External Links/one & link', 'checked' => false]], $links);
+        expect($links)->toBe([['id' => 10002, 'label' => 'Top Tab: Two', 'checked' => true], ['id' => 10001, 'label' => 'Console: External Links/one & link', 'checked' => false]]);
         $checked = array_values(array_unique(array_column(array_filter($items, static fn(array $item): bool => $item['checked']), 'id')));
-        self::assertSame('ok', $this->change('save_realms', $id, ['realm_ids' => $checked])['status']);
+        expect($this->change('save_realms', $id, ['realm_ids' => $checked])['status'])->toBe('ok');
         self::assertContains('10002', $this->column("SELECT realm_id FROM $table WHERE $owner = $id"));
-    }
+    });
 
     /** As on the old page, the save hook runs for a form that is none of the page's own, without arguments but its name, and nothing it returns counts. */
-    public function testAPluginsOwnFormReachesItsSaveHook(): void
-    {
+    test('a plugins own form reaches its save hook', function (): void {
         [$id, $hook, $reset] = self::TABLE === 'user_auth' ? [42, 'user_admin_user_save', [42]] : [5, 'user_group_admin_save', []];
         $form = ['id' => $id, 'query' => ['tab' => 'probe'], 'post' => ['action' => 'save', 'id' => (string) $id, 'probe' => 'on & off']];
         $this->db->exec("REPLACE INTO settings (name, value) VALUES ('identityprobe_refuses', 'on')");
-        self::assertSame('rejected', $this->ask('plugin_save', $form)['status']);
+        expect($this->ask('plugin_save', $form)['status'])->toBe('rejected');
         $this->assertReset([]);
 
         $this->db->exec("DELETE FROM settings WHERE name = 'identityprobe_refuses'");
-        self::assertSame(['status' => 'ok'], $this->ask('plugin_save', $form));
+        expect($this->ask('plugin_save', $form))->toBe(['status' => 'ok']);
         $this->assertReset($reset);
-        self::assertSame(array_fill(0, 2, $id . ' on & off probe 1'), $this->column("SELECT value FROM probe_hooks WHERE hook = '$hook'"));
-        self::assertSame('failed', $this->ask('plugin_save', $form, 42)['status']);
+        expect($this->column("SELECT value FROM probe_hooks WHERE hook = '$hook'"))->toBe(array_fill(0, 2, $id . ' on & off probe 1'));
+        expect($this->ask('plugin_save', $form, 42)['status'])->toBe('failed');
 
         // The page's own forms never reached it.
-        self::assertSame('ok', $this->change('update_policy', $id, ['policy_column' => 'policy_graphs', 'policy_value' => 2])['status']);
-        self::assertCount(2, $this->column("SELECT value FROM probe_hooks WHERE hook = '$hook'"));
-    }
+        expect($this->change('update_policy', $id, ['policy_column' => 'policy_graphs', 'policy_value' => 2])['status'])->toBe('ok');
+        expect($this->column("SELECT value FROM probe_hooks WHERE hook = '$hook'"))->toHaveCount(2);
+    });
 
     /** Plugins hear of a removal once it is committed, so their failure neither reports it as failed nor spares the rest. */
-    public function testAListenerThatFailsAfterARemovalLeavesItDone(): void
-    {
+    test('a listener that fails after a removal leaves it done', function (): void {
         $this->db->exec("REPLACE INTO settings (name, value) VALUES ('identityprobe_breaks', 'on')");
         $ids = self::TABLE === 'user_auth' ? [42, 43] : [5, 6];
-        self::assertSame('ok', $this->applyTo('delete', $ids)['status']);
-        self::assertSame([[], []], array_map($this->record(...), $ids));
-        self::assertSame(array_map(strval(...), $ids), $this->column("SELECT value FROM probe_hooks WHERE hook = 'removed'"));
-    }
+        expect($this->applyTo('delete', $ids)['status'])->toBe('ok');
+        expect(array_map($this->record(...), $ids))->toBe([[], []]);
+        expect($this->column("SELECT value FROM probe_hooks WHERE hook = 'removed'"))->toBe(array_map(strval(...), $ids));
+    });
 
     /** Realms are replaced together: a refused one must not leave the record with fewer than before, or be reported as saved. */
-    public function testARefusedRealmKeepsTheStoredOnes(): void
-    {
+    test('a refused realm keeps the stored ones', function (): void {
         [$id, $table] = self::TABLE === 'user_auth' ? [42, 'user_auth_realm'] : [5, 'user_auth_group_realm'];
         $before = $this->state();
         $this->db->exec("CREATE TRIGGER refuse_realm BEFORE INSERT ON $table FOR EACH ROW
             IF NEW.realm_id = 12 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'refused by the fixture'; END IF");
-        self::assertSame(['status' => 'failed'], $this->change('save_realms', $id, ['realm_ids' => [8, 12]]));
-        self::assertSame($before, $this->state());
-        self::assertSame('ok', $this->change('save_realms', $id, ['realm_ids' => [8]])['status']);
-    }
+        expect($this->change('save_realms', $id, ['realm_ids' => [8, 12]]))->toBe(['status' => 'failed']);
+        expect($this->state())->toBe($before);
+        expect($this->change('save_realms', $id, ['realm_ids' => [8]])['status'])->toBe('ok');
+    });
 
     /** The form leaves out the fonts while the system sets them, so a save must not clear the stored choice. */
-    public function testFontsThatTheFormLeavesOutKeepTheirStoredValue(): void
-    {
+    test('fonts that the form leaves out keep their stored value', function (): void {
         [$id, $table, $owner] = self::TABLE === 'user_auth' ? [42, 'settings_user', 'user_id'] : [5, 'settings_user_group', 'group_id'];
         $this->db->exec("INSERT INTO $table ($owner, name, value) VALUES ($id, 'custom_fonts', 'on'), ($id, 'title_size', '14')");
         foreach (['1' => ['on', '2', '14'], '0' => ['', '2', '14']] as $method => $stored) {
             $this->db->exec("REPLACE INTO settings (name, value) VALUES ('font_method', '$method')");
-            self::assertSame('ok', $this->change('save_settings', $id, ['settings' => ['default_view_mode' => '2']])['status']);
-            self::assertSame($stored, $this->column("SELECT value FROM $table WHERE $owner = $id AND name IN ('custom_fonts', 'default_view_mode', 'title_size') ORDER BY name"));
+            expect($this->change('save_settings', $id, ['settings' => ['default_view_mode' => '2']])['status'])->toBe('ok');
+            expect($this->column("SELECT value FROM $table WHERE $owner = $id AND name IN ('custom_fonts', 'default_view_mode', 'title_size') ORDER BY name"))->toBe($stored);
         }
-    }
-
-    /** @return iterable<string, array{string, string}> operation, the write that the database refuses */
-    public static function stoppedOperations(): iterable
-    {
-        yield 'delete' => ['delete', 'DELETE'];
-        yield 'enable' => ['enable', 'UPDATE'];
-        yield 'disable' => ['disable', 'UPDATE'];
-    }
+    });
 
     /** A bulk action that stops partway says what it had changed and skipped by then. */
-    #[DataProvider('stoppedOperations')]
-    public function testAStoppedBulkActionNamesWhatItChanged(string $operation, string $write): void
-    {
+    test('a stopped bulk action names what it changed', function (string $operation, string $write): void {
         [$selected, $refused] = self::TABLE === 'user_auth' ? [[7, 42, 43], 43] : [[5, 6], 6];
         $skips = self::TABLE === 'user_auth' && $operation !== 'enable';
         $this->db->exec('UPDATE ' . self::TABLE . " SET enabled = '" . ($operation === 'enable' ? '' : 'on') . "' WHERE id IN (42, 43, 5, 6)");
@@ -319,20 +314,19 @@ trait IdentityWorkerCandidate
         $kept = $this->record($refused);
 
         $answer = $this->applyTo($operation, $selected);
-        self::assertSame('failed', $answer['status']);
-        self::assertSame(array_values(array_diff($selected, [$refused], $skips ? [7] : [])), $answer['changed']);
-        self::assertSame($skips ? [7] : [], array_column($answer['skipped'], 'id'));
-        self::assertSame($kept, $this->record($refused));
+        expect($answer['status'])->toBe('failed');
+        expect($answer['changed'])->toBe(array_values(array_diff($selected, [$refused], $skips ? [7] : [])));
+        expect(array_column($answer['skipped'], 'id'))->toBe($skips ? [7] : []);
+        expect($this->record($refused))->toBe($kept);
         $changed = $this->record($selected[count($selected) - 2]);
-        self::assertSame(['delete' => null, 'enable' => 'on', 'disable' => ''][$operation], $changed['enabled'] ?? null);
+        expect($changed['enabled'] ?? null)->toBe(['delete' => null, 'enable' => 'on', 'disable' => ''][$operation]);
 
         // A selection of which nothing was settled answers as before.
-        self::assertSame(['status' => 'failed'], $this->applyTo($operation, [$refused]));
-    }
+        expect($this->applyTo($operation, [$refused]))->toBe(['status' => 'failed']);
+    })->with('stopped operations');
 
     /** Each form is written only over the record it was opened for; a missing revision counts as an old one. */
-    public function testAChangeNeedsTheCurrentRevision(): void
-    {
+    test('a change needs the current revision', function (): void {
         $id = self::TABLE === 'user_auth' ? 42 : 5;
         $changes = self::changes() + ['apply' => ['operation' => 'disable']];
         foreach ($changes as $action => $payload) {
@@ -341,44 +335,41 @@ trait IdentityWorkerCandidate
             $before = $this->state();
             $named = static fn(string $revision): array => $payload + ($action === 'apply' ? ['revisions' => [$id => $revision]] : ['id' => $id, 'expected_revision' => $revision]);
             foreach ([$stale, '', str_repeat('0', 64)] as $revision) {
-                self::assertSame('conflict', $this->ask($action, $named($revision))['status'], $action);
+                expect($this->ask($action, $named($revision))['status'])->toBe('conflict', $action);
             }
             if ($action !== 'apply') {
-                self::assertSame('conflict', $this->ask($action, ['id' => $id] + $payload)['status'], $action);
+                expect($this->ask($action, ['id' => $id] + $payload)['status'])->toBe('conflict', $action);
             }
-            self::assertSame($before, $this->state(), $action);
-            self::assertSame('ok', $this->ask($action, $named($this->revision($id)))['status'], $action);
+            expect($this->state())->toBe($before, $action);
+            expect($this->ask($action, $named($this->revision($id)))['status'])->toBe('ok', $action);
         }
-    }
+    });
 
-    public function testAnUnknownPermissionTypeOrPolicyIsRefused(): void
-    {
+    test('an unknown permission type or policy is refused', function (): void {
         $id = self::TABLE === 'user_auth' ? 42 : 5;
         $before = $this->state();
-        self::assertSame('rejected', $this->change('change_permissions', $id, ['perm_kind' => 'unknown', 'operation' => 'remove', 'item_ids' => [9]])['status']);
-        self::assertSame('rejected', $this->change('update_policy', $id, ['policy_column' => 'enabled', 'policy_value' => 1])['status']);
-        self::assertSame('rejected', $this->change('update_policy', $id, ['policy_column' => 'policy_graphs', 'policy_value' => 3])['status']);
-        self::assertSame($before, $this->state());
-    }
+        expect($this->change('change_permissions', $id, ['perm_kind' => 'unknown', 'operation' => 'remove', 'item_ids' => [9]])['status'])->toBe('rejected');
+        expect($this->change('update_policy', $id, ['policy_column' => 'enabled', 'policy_value' => 1])['status'])->toBe('rejected');
+        expect($this->change('update_policy', $id, ['policy_column' => 'policy_graphs', 'policy_value' => 3])['status'])->toBe('rejected');
+        expect($this->state())->toBe($before);
+    });
 
-    public function testMembershipListsShowMembersAndTheFilter(): void
-    {
+    test('membership lists show members and the filter', function (): void {
         [$id, $tab, $member, $other] = self::TABLE === 'user_auth' ? [42, 'permsgr', 'Operators', 'Viewers'] : [5, 'members', 'alice', 'operator'];
         $effective = array_column($this->permissionTab($id, $tab)['permission_items'], 'effective', 'name');
-        self::assertSame(['Member', 'Non-Member'], [$effective[$member], $effective[$other]]);
+        expect([$effective[$member], $effective[$other]])->toBe(['Member', 'Non-Member']);
         self::assertNotContains($other, array_column($this->permissionTab($id, $tab, ['associated' => 'true'])['permission_items'], 'name'));
-        self::assertSame([$other], array_column($this->permissionTab($id, $tab, ['filter' => $other])['permission_items'], 'name'));
-    }
+        expect(array_column($this->permissionTab($id, $tab, ['filter' => $other])['permission_items'], 'name'))->toBe([$other]);
+    });
 
-    public function testAPermissionListIsReadInPages(): void
-    {
+    test('a permission list is read in pages', function (): void {
         $id = self::TABLE === 'user_auth' ? 42 : 5;
         for ($tree = 101; $tree <= 131; $tree++) {
             $this->db->exec("INSERT INTO graph_tree (id, name) VALUES ($tree, 'Paged $tree')");
         }
         $first = $this->permissionTab($id, 'permstr', ['filter' => 'Paged']);
-        self::assertSame([range(101, 130), true], [array_column($first['permission_items'], 'id'), $first['has_next_items']]);
+        expect([array_column($first['permission_items'], 'id'), $first['has_next_items']])->toBe([range(101, 130), true]);
         $second = $this->permissionTab($id, 'permstr', ['filter' => 'Paged', 'page' => 2]);
-        self::assertSame([[131], false], [array_column($second['permission_items'], 'id'), $second['has_next_items']]);
-    }
+        expect([array_column($second['permission_items'], 'id'), $second['has_next_items']])->toBe([[131], false]);
+    });
 }

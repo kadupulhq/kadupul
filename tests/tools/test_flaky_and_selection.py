@@ -58,6 +58,13 @@ class FlakyReportTest(unittest.TestCase):
         self.assertIn('- B.php::broken', out)
         self.assertNotIn('stable', out)
 
+    def test_skip_and_pass_are_inconsistent_on_equivalent_workers(self):
+        first = self.report('one.xml', [('A.php', 'requires socket', 'skipped')])
+        second = self.report('two.xml', [('A.php', 'requires socket', 'passed')])
+        status, output, error = capture(flaky_report.main, [first, second])
+        self.assertEqual(status, 1, error)
+        self.assertIn('| A.php::requires socket | skipped | passed |', output)
+
     def test_a_failure_beside_a_skip_is_flaky(self):
         first = self.report('one.xml', [('A.php', 'needs a socket', 'skipped'), ('A.php', 'stable', 'passed')])
         second = self.report('two.xml', [('A.php', 'needs a socket', 'failed'), ('A.php', 'stable', 'passed')])

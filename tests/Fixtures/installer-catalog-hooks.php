@@ -14,13 +14,13 @@ function __(string $text, mixed ...$arguments): string
 /** Isolated native catalog hook for the production service boundary. */
 function config_value_exists(string $name): bool
 {
-    return array_key_exists($name, \Kadupul\Tests\InstallerCatalogServicesTest::$options);
+    return array_key_exists($name, \Kadupul\Tests\InstallerCatalogServicesFixture::$catalogOptions);
 }
 
 /** Isolated native catalog hook for the production service boundary. */
 function read_config_option(string $name, bool $force = false): string
 {
-    return \Kadupul\Tests\InstallerCatalogServicesTest::$options[$name] ?? '';
+    return \Kadupul\Tests\InstallerCatalogServicesFixture::$catalogOptions[$name] ?? '';
 }
 
 /** Isolated native catalog hook for the production service boundary. */
@@ -41,16 +41,16 @@ function get_installed_rrdtool_version(): string
 /** Isolated native catalog hook for the production service boundary. */
 function get_cacti_base_tables(): mixed
 {
-    return \Kadupul\Tests\InstallerCatalogServicesTest::$tables;
+    return \Kadupul\Tests\InstallerCatalogServicesFixture::$tables;
 }
 
 /** Isolated native catalog hook for the production service boundary. */
 function db_fetch_row_prepared(string $sql, array $parameters): array|false
 {
-    if (\Kadupul\Tests\InstallerCatalogServicesTest::$database === null) {
-        return \Kadupul\Tests\InstallerCatalogServicesTest::$tableRow;
+    if (\Kadupul\Tests\InstallerCatalogServicesFixture::$database === null) {
+        return \Kadupul\Tests\InstallerCatalogServicesFixture::$tableRow;
     }
-    $query = \Kadupul\Tests\InstallerCatalogServicesTest::$database->prepare($sql);
+    $query = \Kadupul\Tests\InstallerCatalogServicesFixture::$database->prepare($sql);
     $query->execute($parameters);
     // Native db_fetch_row_return() uses an empty array for a successful zero-row read.
     $row = $query->fetch(\PDO::FETCH_ASSOC);

@@ -7,109 +7,94 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests\Extensions;
+namespace Kadupul\Tests\Extensions\ExtensionsDomain;
 
 use Kadupul\Extensions\Domain\PluginMetadata;
 use Kadupul\Extensions\Domain\PluginRealmPolicy;
 use Kadupul\Extensions\Domain\PluginSlug;
 use Kadupul\Extensions\Domain\PluginStatus;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
-final class ExtensionsDomainTest extends TestCase
-{
-    public function testPluginSlugAcceptsValidIdentifiers(): void
-    {
-        $slug = PluginSlug::fromString('thold_v2-beta');
-        $this->assertSame('thold_v2-beta', $slug->value());
-        $this->assertSame('thold_v2-beta', (string) $slug);
-        $this->assertTrue($slug->equals(PluginSlug::fromString('thold_v2-beta')));
-        $this->assertFalse($slug->equals(PluginSlug::fromString('monitor')));
-    }
+test('plugin slug accepts valid identifiers', function (): void {
+    $slug = PluginSlug::fromString('thold_v2-beta');
+    expect($slug->value())->toBe('thold_v2-beta')
+        ->and((string) $slug)->toBe('thold_v2-beta')
+        ->and($slug->equals(PluginSlug::fromString('thold_v2-beta')))->toBeTrue()
+        ->and($slug->equals(PluginSlug::fromString('monitor')))->toBeFalse();
+});
 
-    /** @return iterable<string, array{string}> */
-    public static function invalidSlugs(): iterable
-    {
-        yield 'empty' => [''];
-        yield 'traversal' => ['../etc'];
-        yield 'dot' => ['plugin.name'];
-        yield 'slash' => ['a/b'];
-        yield 'leading hyphen' => ['-plugin'];
-        yield 'leading underscore' => ['_plugin'];
-        yield 'too long' => [str_repeat('a', 33)];
-        yield 'space' => ['my plugin'];
-    }
+dataset('invalid slugs', function (): iterable {
+    yield 'empty' => [''];
+    yield 'traversal' => ['../etc'];
+    yield 'dot' => ['plugin.name'];
+    yield 'slash' => ['a/b'];
+    yield 'leading hyphen' => ['-plugin'];
+    yield 'leading underscore' => ['_plugin'];
+    yield 'too long' => [str_repeat('a', 33)];
+    yield 'space' => ['my plugin'];
+});
 
-    #[DataProvider('invalidSlugs')]
-    public function testPluginSlugRejectsUnsafeValues(string $raw): void
-    {
-        $this->expectException(\InvalidArgumentException::class);
-        PluginSlug::fromString($raw);
-    }
+test('plugin slug rejects unsafe values', function (string $raw): void {
+    $this->expectException(\InvalidArgumentException::class);
+    PluginSlug::fromString($raw);
+})->with('invalid slugs');
 
-    public function testPluginStatusMapsLegacyStatusCodes(): void
-    {
-        $this->assertSame(PluginStatus::Discovered, PluginStatus::fromLegacyStatus(0));
-        $this->assertSame(PluginStatus::Enabled, PluginStatus::fromLegacyStatus(1));
-        $this->assertSame(PluginStatus::Installed, PluginStatus::fromLegacyStatus(2));
-        $this->assertSame(PluginStatus::Installed, PluginStatus::fromLegacyStatus(3));
-        $this->assertSame(PluginStatus::Disabled, PluginStatus::fromLegacyStatus(4));
-        $this->assertSame(PluginStatus::Disabled, PluginStatus::fromLegacyStatus(-1));
+test('plugin status maps legacy status codes', function (): void {
+    expect(PluginStatus::fromLegacyStatus(0))->toBe(PluginStatus::Discovered)
+        ->and(PluginStatus::fromLegacyStatus(1))->toBe(PluginStatus::Enabled)
+        ->and(PluginStatus::fromLegacyStatus(2))->toBe(PluginStatus::Installed)
+        ->and(PluginStatus::fromLegacyStatus(3))->toBe(PluginStatus::Installed)
+        ->and(PluginStatus::fromLegacyStatus(4))->toBe(PluginStatus::Disabled)
+        ->and(PluginStatus::fromLegacyStatus(-1))->toBe(PluginStatus::Disabled);
 
-        $this->assertTrue(PluginStatus::Enabled->isActive());
-        $this->assertFalse(PluginStatus::Disabled->isActive());
-        $this->assertFalse(PluginStatus::Installed->isActive());
-        $this->assertFalse(PluginStatus::Discovered->isActive());
-    }
+    expect(PluginStatus::Enabled->isActive())->toBeTrue()
+        ->and(PluginStatus::Disabled->isActive())->toBeFalse()
+        ->and(PluginStatus::Installed->isActive())->toBeFalse()
+        ->and(PluginStatus::Discovered->isActive())->toBeFalse();
+});
 
-    public function testPluginMetadataValidatesWebpageScheme(): void
-    {
-        $meta = new PluginMetadata(
-            PluginSlug::fromString('monitor'),
-            'Device Monitor',
-            '2.7',
-            'Kadupul',
-            'https://example.org/monitor',
-        );
-        $this->assertSame('https://example.org/monitor', $meta->webpage);
-        $this->assertNull(PluginMetadata::sanitizeWebpage('javascript:alert(1)'));
-        $this->assertNull(PluginMetadata::sanitizeWebpage(''));
-        $this->assertSame('http://example.org', PluginMetadata::sanitizeWebpage('http://example.org'));
+test('plugin metadata validates webpage scheme', function (): void {
+    $meta = new PluginMetadata(
+        PluginSlug::fromString('monitor'),
+        'Device Monitor',
+        '2.7',
+        'Kadupul',
+        'https://example.org/monitor',
+    );
+    expect($meta->webpage)->toBe('https://example.org/monitor')
+        ->and(PluginMetadata::sanitizeWebpage('javascript:alert(1)'))->toBeNull()
+        ->and(PluginMetadata::sanitizeWebpage(''))->toBeNull()
+        ->and(PluginMetadata::sanitizeWebpage('http://example.org'))->toBe('http://example.org');
 
-        $this->expectException(\InvalidArgumentException::class);
-        new PluginMetadata(PluginSlug::fromString('monitor'), 'Monitor', '1.0', '', 'javascript:alert(1)');
-    }
+    $this->expectException(\InvalidArgumentException::class);
+    new PluginMetadata(PluginSlug::fromString('monitor'), 'Monitor', '1.0', '', 'javascript:alert(1)');
+});
 
-    public function testPluginRealmPolicyProtectsCoreAndReservedRealms(): void
-    {
-        $policy = new PluginRealmPolicy();
+test('plugin realm policy protects core and reserved realms', function (): void {
+    $policy = new PluginRealmPolicy();
 
-        $this->assertTrue($policy->isCoreRealm(0));
-        $this->assertTrue($policy->isCoreRealm(15));
-        $this->assertTrue($policy->isCoreRealm(99));
-        $this->assertFalse($policy->isCoreRealm(100));
+    expect($policy->isCoreRealm(0))->toBeTrue()
+        ->and($policy->isCoreRealm(15))->toBeTrue()
+        ->and($policy->isCoreRealm(99))->toBeTrue()
+        ->and($policy->isCoreRealm(100))->toBeFalse();
 
-        $this->assertTrue($policy->canRegisterRealm(100, PluginStatus::Enabled));
-        $this->assertTrue($policy->canRegisterRealm(9999, PluginStatus::Enabled));
-        $this->assertFalse($policy->canRegisterRealm(100, PluginStatus::Disabled));
-        $this->assertFalse($policy->canRegisterRealm(100, PluginStatus::Installed));
-        $this->assertFalse($policy->canRegisterRealm(15, PluginStatus::Enabled));
-        $this->assertFalse($policy->canRegisterRealm(10000, PluginStatus::Enabled));
+    expect($policy->canRegisterRealm(100, PluginStatus::Enabled))->toBeTrue()
+        ->and($policy->canRegisterRealm(9999, PluginStatus::Enabled))->toBeTrue()
+        ->and($policy->canRegisterRealm(100, PluginStatus::Disabled))->toBeFalse()
+        ->and($policy->canRegisterRealm(100, PluginStatus::Installed))->toBeFalse()
+        ->and($policy->canRegisterRealm(15, PluginStatus::Enabled))->toBeFalse()
+        ->and($policy->canRegisterRealm(10000, PluginStatus::Enabled))->toBeFalse();
 
-        $policy->assertRealmRegistrable(105, PluginStatus::Enabled);
-    }
+    $policy->assertRealmRegistrable(105, PluginStatus::Enabled);
+});
 
-    public function testPluginRealmPolicyThrowsOnCoreRealmOverwrite(): void
-    {
-        $this->expectException(\DomainException::class);
-        $this->expectExceptionMessage('core realm 15');
-        (new PluginRealmPolicy())->assertRealmRegistrable(15, PluginStatus::Enabled);
-    }
+test('plugin realm policy throws on core realm overwrite', function (): void {
+    $this->expectException(\DomainException::class);
+    $this->expectExceptionMessage('core realm 15');
+    (new PluginRealmPolicy())->assertRealmRegistrable(15, PluginStatus::Enabled);
+});
 
-    public function testPluginRealmPolicyThrowsOnDisabledPlugin(): void
-    {
-        $this->expectException(\DomainException::class);
-        $this->expectExceptionMessage('Inactive plugin');
-        (new PluginRealmPolicy())->assertRealmRegistrable(150, PluginStatus::Disabled);
-    }
-}
+test('plugin realm policy throws on disabled plugin', function (): void {
+    $this->expectException(\DomainException::class);
+    $this->expectExceptionMessage('Inactive plugin');
+    (new PluginRealmPolicy())->assertRealmRegistrable(150, PluginStatus::Disabled);
+});

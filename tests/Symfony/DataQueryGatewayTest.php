@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\DataQueryGateway;
 
 use Kadupul\DataInput\Application\DataInputConflict;
 use Kadupul\DataInput\Application\DataInputDenied;
@@ -18,124 +18,107 @@ use Kadupul\DataInput\Infrastructure\Legacy\LegacyDataQueryGateway;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\DatabaseConnection;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
-/** The worker answer is trusted only when it is framed, bound to this request and well formed. */
-final class DataQueryGatewayTest extends TestCase
-{
-    /** @var list<string> */
-    private array $directories = [];
+// The worker answer is trusted only when it is framed, bound to this request and well formed.
 
-    protected function tearDown(): void
-    {
-        foreach ($this->directories as $directory) {
-            foreach (['bin/legacy-data-query.php', 'mode.json', 'command.json'] as $file) {
-                if (is_file($directory . '/' . $file)) {
-                    unlink($directory . '/' . $file);
-                }
+beforeEach(function (): void {
+    $this->directories = [];
+});
+
+afterEach(function (): void {
+    foreach ($this->directories as $directory) {
+        foreach (['bin/legacy-data-query.php', 'mode.json', 'command.json'] as $file) {
+            if (is_file($directory . '/' . $file)) {
+                unlink($directory . '/' . $file);
             }
-            rmdir($directory . '/bin');
-            rmdir($directory);
         }
+        rmdir($directory . '/bin');
+        rmdir($directory);
     }
+});
 
-    #[DataProvider('rejectedSaves')]
-    public function testRejectedWorkerAnswersCannotConfirmASave(string $mode, string $exception, string $message, string $outcome): void
-    {
-        [$gateway, $audit] = $this->gateway($mode);
-        try {
-            $gateway->save(9, 3, self::settings(), 'rev');
-            self::fail('A rejected answer confirmed the save.');
-        } catch (\Throwable $error) {
-            self::assertInstanceOf($exception, $error);
-            self::assertStringContainsString($message, $error->getMessage());
-        }
-        self::assertCount(1, $audit->events);
-        self::assertSame(['data-query.save', 'data-query', '3', $outcome], [$audit->events[0]->action, $audit->events[0]->targetType, $audit->events[0]->targetId, $audit->events[0]->outcome]);
+test('rejected worker answers cannot confirm a save', function (string $mode, string $exception, string $message, string $outcome): void {
+    [$gateway, $audit] = gateway($mode);
+    expect(fn() => $gateway->save(9, 3, settings(), 'rev'))->toThrow(function (\Throwable $error) use (&$exception, &$message): void {
+        expect($error)->toBeInstanceOf($exception)
+            ->and($error->getMessage())->toContain($message);
+    }, message: 'A rejected answer confirmed the save.');
+    expect($audit->events)->toHaveCount(1)
+        ->and([$audit->events[0]->action, $audit->events[0]->targetType, $audit->events[0]->targetId, $audit->events[0]->outcome])->toBe(['data-query.save', 'data-query', '3', $outcome]);
+})->with('rejected saves');
+
+dataset('rejected saves', function (): iterable {
+    foreach (['actor', 'action', 'request_id', 'nonce', 'result'] as $key) {
+        yield $key => [$key, \RuntimeException::class, 'could not be verified', AuditEvent::FAILED];
     }
+    yield 'missing framing' => ['missing', \RuntimeException::class, 'outcome is unknown', AuditEvent::FAILED];
+    yield 'malformed JSON' => ['malformed', \RuntimeException::class, 'outcome is unknown', AuditEvent::FAILED];
+    yield 'malformed braced JSON' => ['malformed_braced', \RuntimeException::class, 'outcome is unknown', AuditEvent::FAILED];
+    yield 'other id saved' => ['target', \RuntimeException::class, 'Save outcome is unknown', AuditEvent::FAILED];
+    yield 'partial not boolean' => ['partial_type', \RuntimeException::class, 'Save outcome is unknown', AuditEvent::FAILED];
+    yield 'worker failure' => ['failed', \RuntimeException::class, 'Operation failed', AuditEvent::FAILED];
+    yield 'ok with failed exit' => ['exit', \RuntimeException::class, 'Operation failed', AuditEvent::FAILED];
+    yield 'grant denied' => ['denied', DataInputDenied::class, 'Access denied', AuditEvent::DENIED];
+    yield 'stale revision' => ['conflict', DataInputConflict::class, 'changed since you opened', AuditEvent::FAILED];
+    yield 'missing query' => ['not_found', DataInputNotFound::class, 'Data query not found.', AuditEvent::FAILED];
+    yield 'refused settings' => ['invalid', DataQueryRejected::class, 'readable XML file', AuditEvent::FAILED];
+});
 
-    public static function rejectedSaves(): iterable
-    {
-        foreach (['actor', 'action', 'request_id', 'nonce', 'result'] as $key) {
-            yield $key => [$key, \RuntimeException::class, 'could not be verified', AuditEvent::FAILED];
-        }
-        yield 'missing framing' => ['missing', \RuntimeException::class, 'outcome is unknown', AuditEvent::FAILED];
-        yield 'malformed JSON' => ['malformed', \RuntimeException::class, 'outcome is unknown', AuditEvent::FAILED];
-        yield 'malformed braced JSON' => ['malformed_braced', \RuntimeException::class, 'outcome is unknown', AuditEvent::FAILED];
-        yield 'other id saved' => ['target', \RuntimeException::class, 'Save outcome is unknown', AuditEvent::FAILED];
-        yield 'partial not boolean' => ['partial_type', \RuntimeException::class, 'Save outcome is unknown', AuditEvent::FAILED];
-        yield 'worker failure' => ['failed', \RuntimeException::class, 'Operation failed', AuditEvent::FAILED];
-        yield 'ok with failed exit' => ['exit', \RuntimeException::class, 'Operation failed', AuditEvent::FAILED];
-        yield 'grant denied' => ['denied', DataInputDenied::class, 'Access denied', AuditEvent::DENIED];
-        yield 'stale revision' => ['conflict', DataInputConflict::class, 'changed since you opened', AuditEvent::FAILED];
-        yield 'missing query' => ['not_found', DataInputNotFound::class, 'Data query not found.', AuditEvent::FAILED];
-        yield 'refused settings' => ['invalid', DataQueryRejected::class, 'readable XML file', AuditEvent::FAILED];
+test('a refusal keeps its field and parameters', function (): void {
+    [$gateway] = gateway('invalid');
+    expect(fn() => $gateway->save(9, 3, settings(), 'rev'))->toThrow(function (DataQueryRejected $error): void {
+        expect([$error->field, $error->parameters])->toBe(['xml_path', ['%count%' => '255']]);
+    }, message: 'The refusal was not raised.');
+});
+
+test('confirmed saves audit their outcome', function (): void {
+    foreach (['ok' => AuditEvent::SUCCEEDED, 'partial' => AuditEvent::FAILED, 'audit_failure' => AuditEvent::SUCCEEDED] as $mode => $outcome) {
+        [$gateway, $audit, $directory] = gateway($mode);
+        expect($gateway->save(9, 3, settings(), 'rev'))->toBe(['id' => 3, 'partial' => $mode === 'partial'], $mode)
+            ->and([$audit->events[0]->decision, $audit->events[0]->outcome])->toBe([AuditEvent::ALLOWED, $outcome], $mode);
+        // The worker receives exactly the validated columns and the revision.
+        $command = json_decode((string) file_get_contents($directory . '/command.json'), true, 8, JSON_THROW_ON_ERROR);
+        expect($command['payload'])->toBe(['settings' => settings()->columns(), 'revision' => 'rev'])
+            ->and([$command['actor'], $command['action'], $command['id']])->toBe([9, 'save', 3]);
     }
+    [$gateway, $audit] = gateway('created');
+    expect($gateway->save(9, 0, settings(), ''))->toBe(['id' => 11, 'partial' => false])
+        ->and($audit->events[0]->targetId)->toBe('11');
+});
 
-    public function testARefusalKeepsItsFieldAndParameters(): void
-    {
-        [$gateway] = $this->gateway('invalid');
-        try {
-            $gateway->save(9, 3, self::settings(), 'rev');
-            self::fail('The refusal was not raised.');
-        } catch (DataQueryRejected $error) {
-            self::assertSame(['xml_path', ['%count%' => '255']], [$error->field, $error->parameters]);
-        }
+test('find verifies the row and choices', function (string $mode, int $id, bool $valid): void {
+    [$gateway] = gateway($mode);
+    if (!$valid) {
+        $this->expectException(\RuntimeException::class);
     }
+    $state = $gateway->find(9, $id);
+    expect($state['inputs'])->toBe([2 => 'SNMP'])
+        ->and($state['query']['id'] ?? null)->toBe($id === 0 ? null : 3);
+})->with('find answers');
 
-    public function testConfirmedSavesAuditTheirOutcome(): void
-    {
-        foreach (['ok' => AuditEvent::SUCCEEDED, 'partial' => AuditEvent::FAILED, 'audit_failure' => AuditEvent::SUCCEEDED] as $mode => $outcome) {
-            [$gateway, $audit, $directory] = $this->gateway($mode);
-            self::assertSame(['id' => 3, 'partial' => $mode === 'partial'], $gateway->save(9, 3, self::settings(), 'rev'), $mode);
-            self::assertSame([AuditEvent::ALLOWED, $outcome], [$audit->events[0]->decision, $audit->events[0]->outcome], $mode);
-            // The worker receives exactly the validated columns and the revision.
-            $command = json_decode((string) file_get_contents($directory . '/command.json'), true, 8, JSON_THROW_ON_ERROR);
-            self::assertSame(['settings' => self::settings()->columns(), 'revision' => 'rev'], $command['payload']);
-            self::assertSame([9, 'save', 3], [$command['actor'], $command['action'], $command['id']]);
-        }
-        [$gateway, $audit] = $this->gateway('created');
-        self::assertSame(['id' => 11, 'partial' => false], $gateway->save(9, 0, self::settings(), ''));
-        self::assertSame('11', $audit->events[0]->targetId);
-    }
+dataset('find answers', function (): iterable {
+    yield 'stored query' => ['find', 3, true];
+    yield 'new query' => ['find_new', 0, true];
+    yield 'row for another id' => ['find_target', 3, false];
+    yield 'row with a wrong type' => ['find_type', 3, false];
+    yield 'no row for an existing id' => ['find_new', 3, false];
+    yield 'unknown XML state' => ['find_xml', 3, false];
+    yield 'choice name not text' => ['find_choice', 3, false];
+});
 
-    #[DataProvider('findAnswers')]
-    public function testFindVerifiesTheRowAndChoices(string $mode, int $id, bool $valid): void
-    {
-        [$gateway] = $this->gateway($mode);
-        if (!$valid) {
-            $this->expectException(\RuntimeException::class);
-        }
-        $state = $gateway->find(9, $id);
-        self::assertSame([2 => 'SNMP'], $state['inputs']);
-        self::assertSame($id === 0 ? null : 3, $state['query']['id'] ?? null);
-    }
+function settings(): DataQuerySettings
+{
+    return new DataQuerySettings('Interfaces', '', '<path_cacti>/resource/snmp_queries/interface.xml', 2);
+}
 
-    public static function findAnswers(): iterable
-    {
-        yield 'stored query' => ['find', 3, true];
-        yield 'new query' => ['find_new', 0, true];
-        yield 'row for another id' => ['find_target', 3, false];
-        yield 'row with a wrong type' => ['find_type', 3, false];
-        yield 'no row for an existing id' => ['find_new', 3, false];
-        yield 'unknown XML state' => ['find_xml', 3, false];
-        yield 'choice name not text' => ['find_choice', 3, false];
-    }
-
-    private static function settings(): DataQuerySettings
-    {
-        return new DataQuerySettings('Interfaces', '', '<path_cacti>/resource/snmp_queries/interface.xml', 2);
-    }
-
-    /** @return array{LegacyDataQueryGateway, object{events: list<AuditEvent>}, string} */
-    private function gateway(string $mode): array
-    {
-        $directory = sys_get_temp_dir() . '/data-query-gateway-' . bin2hex(random_bytes(8));
-        mkdir($directory . '/bin', 0700, true);
-        $this->directories[] = $directory;
-        file_put_contents($directory . '/mode.json', json_encode($mode, JSON_THROW_ON_ERROR));
-        file_put_contents($directory . '/bin/legacy-data-query.php', <<<'PHP'
+/** @return array{LegacyDataQueryGateway, object{events: list<AuditEvent>}, string} */
+function gateway(string $mode): array
+{
+    $directory = sys_get_temp_dir() . '/data-query-gateway-' . bin2hex(random_bytes(8));
+    mkdir($directory . '/bin', 0700, true);
+    test()->directories = [...test()->directories, $directory];
+    file_put_contents($directory . '/mode.json', json_encode($mode, JSON_THROW_ON_ERROR));
+    file_put_contents($directory . '/bin/legacy-data-query.php', <<<'PHP'
 <?php
 $input = stream_get_contents(STDIN);
 file_put_contents('command.json', $input);
@@ -162,26 +145,25 @@ if ($mode === 'malformed_braced') { echo 'KADUPUL_DATA_QUERY_RESULT={broken}', P
 echo "legacy output\n", 'KADUPUL_DATA_QUERY_RESULT=', json_encode($r), PHP_EOL;
 exit($mode === 'exit' ? 1 : 0);
 PHP);
-        $audit = new class ($mode === 'audit_failure') implements AuditTrail {
-            /** @var list<AuditEvent> */
-            public array $events = [];
+    $audit = new class ($mode === 'audit_failure') implements AuditTrail {
+        /** @var list<AuditEvent> */
+        public array $events = [];
 
-            public function __construct(private readonly bool $fail) {}
+        public function __construct(private readonly bool $fail) {}
 
-            public function record(AuditEvent $event): void
-            {
-                $this->events[] = $event;
-                if ($this->fail) {
-                    throw new \RuntimeException('Audit sink unavailable.');
-                }
+        public function record(AuditEvent $event): void
+        {
+            $this->events[] = $event;
+            if ($this->fail) {
+                throw new \RuntimeException('Audit sink unavailable.');
             }
-        };
-        $pdo = new \PDO('sqlite::memory:');
-        $pdo->exec('CREATE TABLE settings(name TEXT, value TEXT)');
-        $pdo->prepare('INSERT INTO settings VALUES (?, ?)')->execute(['path_php_binary', PHP_BINARY]);
-        $database = $this->createMock(DatabaseConnection::class);
-        $database->method('get')->willReturn($pdo);
+        }
+    };
+    $pdo = new \PDO('sqlite::memory:');
+    $pdo->exec('CREATE TABLE settings(name TEXT, value TEXT)');
+    $pdo->prepare('INSERT INTO settings VALUES (?, ?)')->execute(['path_php_binary', PHP_BINARY]);
+    $database = test()->createMock(DatabaseConnection::class);
+    $database->method('get')->willReturn($pdo);
 
-        return [new LegacyDataQueryGateway($database, $audit, $directory), $audit, $directory];
-    }
+    return [new LegacyDataQueryGateway($database, $audit, $directory), $audit, $directory];
 }

@@ -41,6 +41,7 @@
  */
 
 require_once dirname(__DIR__, 3) . '/Helpers/SpikekillPathFunctions.php';
+loadSpikekillPathFunctions();
 
 require_once dirname(__DIR__, 4) . '/lib/spikekill.php';
 

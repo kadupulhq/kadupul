@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\MigratedWorkersFraming;
 
 use Kadupul\Graphing\Domain\DataSourceRejected;
 use Kadupul\Graphing\Domain\GraphRejected;
@@ -21,85 +21,75 @@ use Kadupul\IdentityAccess\Infrastructure\Legacy\SharedSession;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Infrastructure\Legacy\LegacyWorkerProcess;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Process\Process;
 
-/**
- * Exercises the migrated identity and graphing bin/legacy-*.php workers as real
- * PHP subprocesses through LegacyWorkerProcess and LegacyTemplateWorker, both
- * with ordinary bootstrap output and with an unremovable output buffer.
- */
-final class MigratedWorkersFramingTest extends TestCase
-{
-    private const array LIB_STUBS = [
-        'lib/api_aggregate.php',
-        'lib/api_automation.php',
-        'lib/api_data_source.php',
-        'lib/api_device.php',
-        'lib/api_graph.php',
-        'lib/api_tree.php',
-        'lib/auth.php',
-        'lib/auth_profile.php',
-        'lib/data_input_worker.php',
-        'lib/data_query.php',
-        'lib/graph_data_removal.php',
-        'lib/graph_item_editor.php',
-        'lib/graph_template_input.php',
-        'lib/graphs.php',
-        'lib/html_form_template.php',
-        'lib/html_graph.php',
-        'lib/html_tree.php',
-        'lib/poller.php',
-        'lib/reports.php',
-        'lib/rrd.php',
-        'lib/snmp.php',
-        'lib/sort.php',
-        'lib/template.php',
-        'lib/user_group_admin.php',
-        'lib/utility.php',
-        'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php',
-        'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php',
-        'src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php',
-    ];
+use function Kadupul\Tests\isolated;
 
-    private string $root;
+// Exercises the migrated identity and graphing bin/legacy-*.php workers as real
+// PHP subprocesses through LegacyWorkerProcess and LegacyTemplateWorker, both
+// with ordinary bootstrap output and with an unremovable output buffer.
 
-    private string $directory;
+const LIB_STUBS = [
+    'lib/api_aggregate.php',
+    'lib/api_automation.php',
+    'lib/api_data_source.php',
+    'lib/api_device.php',
+    'lib/api_graph.php',
+    'lib/api_tree.php',
+    'lib/auth.php',
+    'lib/auth_profile.php',
+    'lib/data_input_worker.php',
+    'lib/data_query.php',
+    'lib/graph_data_removal.php',
+    'lib/graph_item_editor.php',
+    'lib/graph_template_input.php',
+    'lib/graphs.php',
+    'lib/html_form_template.php',
+    'lib/html_graph.php',
+    'lib/html_tree.php',
+    'lib/poller.php',
+    'lib/reports.php',
+    'lib/rrd.php',
+    'lib/snmp.php',
+    'lib/sort.php',
+    'lib/template.php',
+    'lib/user_group_admin.php',
+    'lib/utility.php',
+    'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php',
+    'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php',
+    'src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php',
+];
 
-    protected function setUp(): void
-    {
-        $this->root = dirname(__DIR__, 2);
-        $this->directory = (string) realpath(sys_get_temp_dir()) . '/migrated-worker-framing-' . bin2hex(random_bytes(8));
-        foreach ([
-            '',
-            '/bin',
-            '/include',
-            '/lib',
-            '/src',
-            '/src/IdentityAccess',
-            '/src/IdentityAccess/Infrastructure',
-            '/src/IdentityAccess/Infrastructure/Legacy',
-            '/src/Platform',
-            '/src/Platform/Infrastructure',
-            '/src/Platform/Infrastructure/Legacy',
-        ] as $folder) {
-            self::assertTrue(mkdir($this->directory . $folder, 0700));
-        }
-        foreach (glob($this->root . '/bin/worker-*.php') ?: [] as $shared) {
-            self::assertTrue(copy($shared, $this->directory . '/bin/' . basename($shared)));
-        }
-        self::assertNotFalse(file_put_contents(
-            $this->directory . '/src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php',
-            '<?php require_once ' . var_export($this->root . '/src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php', true) . ';',
-        ));
+beforeEach(function (): void {
+    $this->root = dirname(__DIR__, 2);
+    $this->directory = (string) realpath(sys_get_temp_dir()) . '/migrated-worker-framing-' . bin2hex(random_bytes(8));
+    foreach ([
+        '',
+        '/bin',
+        '/include',
+        '/lib',
+        '/src',
+        '/src/IdentityAccess',
+        '/src/IdentityAccess/Infrastructure',
+        '/src/IdentityAccess/Infrastructure/Legacy',
+        '/src/Platform',
+        '/src/Platform/Infrastructure',
+        '/src/Platform/Infrastructure/Legacy',
+    ] as $folder) {
+        expect(mkdir($this->directory . $folder, 0700))->toBeTrue();
+    }
+    foreach (glob($this->root . '/bin/worker-*.php') ?: [] as $shared) {
+        expect(copy($shared, $this->directory . '/bin/' . basename($shared)))->toBeTrue();
+    }
+    expect(file_put_contents(
+        $this->directory . '/src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php',
+        '<?php require_once ' . var_export($this->root . '/src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php', true) . ';',
+    ))->not->toBeFalse();
 
-        $bootstrap = sprintf(
-            <<<'PHP'
+    $bootstrap = sprintf(
+        <<<'PHP'
             <?php
             require_once %s;
             $database_hostname = 'localhost';
@@ -124,195 +114,177 @@ final class MigratedWorkersFramingTest extends TestCase
             function api_plugin_hook_function(string $hook, mixed $parm): mixed { return $parm; }
             function __(string $text, mixed ...$args): string { return $args === [] ? $text : vsprintf($text, $args); }
             PHP,
-            var_export($this->root . '/tests/Fixtures/worker-output-buffer-bootstrap.php', true),
-        );
+        var_export($this->root . '/tests/Fixtures/worker-output-buffer-bootstrap.php', true),
+    );
 
-        self::assertNotFalse(file_put_contents($this->directory . '/include/cli_check.php', $bootstrap));
-        self::assertNotFalse(file_put_contents($this->directory . '/include/global.php', $bootstrap));
-        foreach (self::LIB_STUBS as $stub) {
-            self::assertNotFalse(file_put_contents($this->directory . '/' . $stub, '<?php'));
-        }
+    expect(file_put_contents($this->directory . '/include/cli_check.php', $bootstrap))->not->toBeFalse()
+        ->and(file_put_contents($this->directory . '/include/global.php', $bootstrap))->not->toBeFalse();
+    foreach (LIB_STUBS as $stub) {
+        expect(file_put_contents($this->directory . '/' . $stub, '<?php'))->not->toBeFalse();
     }
+});
 
-    protected function tearDown(): void
-    {
-        $files = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($this->directory, \FilesystemIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::CHILD_FIRST,
-        );
-        foreach ($files as $file) {
-            $file->isDir() ? rmdir($file->getPathname()) : unlink($file->getPathname());
-        }
-        rmdir($this->directory);
+afterEach(function (): void {
+    $files = new \RecursiveIteratorIterator(
+        new \RecursiveDirectoryIterator($this->directory, \FilesystemIterator::SKIP_DOTS),
+        \RecursiveIteratorIterator::CHILD_FIRST,
+    );
+    foreach ($files as $file) {
+        $file->isDir() ? rmdir($file->getPathname()) : unlink($file->getPathname());
     }
+    rmdir($this->directory);
+});
 
-    /** @return iterable<string, array{string, string}> */
-    public static function identityWorkers(): iterable
-    {
-        yield 'account profile' => ['legacy-account-profile.php', 'KADUPUL_ACCOUNT_PROFILE_RESULT'];
-        yield 'user admin' => ['legacy-user-admin.php', 'KADUPUL_USER_ADMIN_RESULT'];
-        yield 'user group admin' => ['legacy-user-group-admin.php', 'KADUPUL_USER_GROUP_RESULT'];
-    }
+dataset('identity workers', function (): iterable {
+    yield 'account profile' => ['legacy-account-profile.php', 'KADUPUL_ACCOUNT_PROFILE_RESULT'];
+    yield 'user admin' => ['legacy-user-admin.php', 'KADUPUL_USER_ADMIN_RESULT'];
+    yield 'user group admin' => ['legacy-user-group-admin.php', 'KADUPUL_USER_GROUP_RESULT'];
+});
 
-    #[DataProvider('identityWorkers')]
-    public function testIdentityWorkerFramesInvalidAndDeniedCommandsForLegacyWorkerProcess(string $script, string $marker): void
-    {
-        self::assertTrue(copy($this->root . '/bin/' . $script, $this->directory . '/bin/' . $script));
-        $runner = new LegacyWorkerProcess($this->directory, PHP_BINARY);
+test('identity worker frames invalid and denied commands for legacy worker process', function (string $script, string $marker): void {
+    expect(copy($this->root . '/bin/' . $script, $this->directory . '/bin/' . $script))->toBeTrue();
+    $runner = new LegacyWorkerProcess($this->directory, PHP_BINARY);
 
-        $invalid = $runner->run($script, $marker, [], 10.0);
-        self::assertFalse($invalid['ok']);
-        self::assertSame(['status' => 'failed'], $invalid['result']);
-        self::assertSame('', $invalid['errors']);
+    $invalid = $runner->run($script, $marker, [], 10.0);
+    expect($invalid['ok'])->toBeFalse()
+        ->and($invalid['result'])->toBe(['status' => 'failed'])
+        ->and($invalid['errors'])->toBe('');
 
-        $denied = $runner->run($script, $marker, [
+    $denied = $runner->run($script, $marker, [
+        'actor' => 1,
+        'action' => 'find',
+        'database' => 'web',
+        'payload' => ['id' => 0, 'tab' => 'general'],
+    ], 10.0);
+    expect($denied['ok'])->toBeFalse()
+        ->and($denied['result']['status'] ?? null)->toBe('failed')
+        ->and($denied['output'])->toBe('')
+        ->and($denied['errors'])->toBe('');
+})->with('identity workers');
+
+test('identity worker succeeds through legacy worker process and fails on unremovable buffer', function (string $script, string $marker): void {
+    expect(copy($this->root . '/bin/' . $script, $this->directory . '/bin/' . $script))->toBeTrue();
+
+    $okProcess = new Process(
+        [PHP_BINARY, $this->directory . '/bin/' . $script],
+        $this->directory,
+        [
+            'KADUPUL_OUTPUT_BUFFER_FIXTURE' => $this->directory,
+            'KADUPUL_OUTPUT_BUFFER_UNREMOVABLE' => '0',
+            'KADUPUL_TEST_WORKER_OK' => '1',
+        ],
+        json_encode([
             'actor' => 1,
             'action' => 'find',
             'database' => 'web',
             'payload' => ['id' => 0, 'tab' => 'general'],
-        ], 10.0);
-        self::assertFalse($denied['ok']);
-        self::assertSame('failed', $denied['result']['status'] ?? null);
-        self::assertSame('', $denied['output']);
-        self::assertSame('', $denied['errors']);
-    }
+        ], JSON_THROW_ON_ERROR),
+        10.0,
+    );
+    $okProcess->run();
+    expect($okProcess->getExitCode())->toBe(0, $okProcess->getErrorOutput())
+        ->and($okProcess->getOutput())->toStartWith($marker . '={"status":"ok"');
 
-    #[DataProvider('identityWorkers')]
-    public function testIdentityWorkerSucceedsThroughLegacyWorkerProcessAndFailsOnUnremovableBuffer(string $script, string $marker): void
-    {
-        self::assertTrue(copy($this->root . '/bin/' . $script, $this->directory . '/bin/' . $script));
+    $unremovableProcess = new Process(
+        [PHP_BINARY, $this->directory . '/bin/' . $script],
+        $this->directory,
+        [
+            'KADUPUL_OUTPUT_BUFFER_FIXTURE' => $this->directory,
+            'KADUPUL_OUTPUT_BUFFER_UNREMOVABLE' => '1',
+            'KADUPUL_TEST_WORKER_OK' => '1',
+        ],
+        json_encode([
+            'actor' => 1,
+            'action' => 'find',
+            'database' => 'web',
+            'payload' => ['id' => 0, 'tab' => 'general'],
+        ], JSON_THROW_ON_ERROR),
+        10.0,
+    );
+    $unremovableProcess->run();
+    expect($unremovableProcess->getExitCode())->toBe(1)
+        ->and($unremovableProcess->getOutput())->toBe('bootstrap outputunremovable output' . $marker . '={"status":"failed"}' . "\n");
+})->with('identity workers');
 
-        $okProcess = new Process(
-            [PHP_BINARY, $this->directory . '/bin/' . $script],
-            $this->directory,
-            [
-                'KADUPUL_OUTPUT_BUFFER_FIXTURE' => $this->directory,
-                'KADUPUL_OUTPUT_BUFFER_UNREMOVABLE' => '0',
-                'KADUPUL_TEST_WORKER_OK' => '1',
-            ],
-            json_encode([
-                'actor' => 1,
-                'action' => 'find',
-                'database' => 'web',
-                'payload' => ['id' => 0, 'tab' => 'general'],
-            ], JSON_THROW_ON_ERROR),
-            10.0,
-        );
-        $okProcess->run();
-        self::assertSame(0, $okProcess->getExitCode(), $okProcess->getErrorOutput());
-        self::assertStringStartsWith($marker . '={"status":"ok"', $okProcess->getOutput());
+dataset('graphing template workers', function (): iterable {
+    yield 'data source editor' => ['legacy-data-source-editor.php', 'KADUPUL_DATA_SOURCE_RESULT', DataSourceRejected::class];
+    yield 'graph editor' => ['legacy-graph-editor.php', 'KADUPUL_GRAPH_EDITOR_RESULT', GraphRejected::class];
+    yield 'graph create' => ['legacy-graph-create.php', 'KADUPUL_GRAPH_CREATE_RESULT', GraphRejected::class];
+});
 
-        $unremovableProcess = new Process(
-            [PHP_BINARY, $this->directory . '/bin/' . $script],
-            $this->directory,
-            [
-                'KADUPUL_OUTPUT_BUFFER_FIXTURE' => $this->directory,
-                'KADUPUL_OUTPUT_BUFFER_UNREMOVABLE' => '1',
-                'KADUPUL_TEST_WORKER_OK' => '1',
-            ],
-            json_encode([
-                'actor' => 1,
-                'action' => 'find',
-                'database' => 'web',
-                'payload' => ['id' => 0, 'tab' => 'general'],
-            ], JSON_THROW_ON_ERROR),
-            10.0,
-        );
-        $unremovableProcess->run();
-        self::assertSame(1, $unremovableProcess->getExitCode());
-        self::assertSame('bootstrap outputunremovable output' . $marker . '={"status":"failed"}' . "\n", $unremovableProcess->getOutput());
-    }
+test('graphing worker frames envelope for legacy template worker and handles unremovable buffer', function (
+    string $script,
+    string $marker,
+    string $expectedException
+): void {
+    expect(copy($this->root . '/bin/' . $script, $this->directory . '/bin/' . $script))->toBeTrue();
 
-    /** @return iterable<string, array{string, string, class-string<\Throwable>}> */
-    public static function graphingTemplateWorkers(): iterable
-    {
-        yield 'data source editor' => ['legacy-data-source-editor.php', 'KADUPUL_DATA_SOURCE_RESULT', DataSourceRejected::class];
-        yield 'graph editor' => ['legacy-graph-editor.php', 'KADUPUL_GRAPH_EDITOR_RESULT', GraphRejected::class];
-        yield 'graph create' => ['legacy-graph-create.php', 'KADUPUL_GRAPH_CREATE_RESULT', GraphRejected::class];
-    }
+    $pdo = new \PDO('sqlite::memory:');
+    $pdo->exec('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
+    $pdo->prepare('INSERT INTO settings (name, value) VALUES (?, ?)')->execute(['path_php_binary', PHP_BINARY]);
+    $db = new class ($pdo) implements DatabaseConnection {
+        public function __construct(private readonly \PDO $pdo) {}
 
-    /**
-     * @param class-string<\Throwable> $expectedException
-     */
-    #[DataProvider('graphingTemplateWorkers')]
-    public function testGraphingWorkerFramesEnvelopeForLegacyTemplateWorkerAndHandlesUnremovableBuffer(
-        string $script,
-        string $marker,
-        string $expectedException,
-    ): void {
-        self::assertTrue(copy($this->root . '/bin/' . $script, $this->directory . '/bin/' . $script));
-
-        $pdo = new \PDO('sqlite::memory:');
-        $pdo->exec('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
-        $pdo->prepare('INSERT INTO settings (name, value) VALUES (?, ?)')->execute(['path_php_binary', PHP_BINARY]);
-        $db = new class ($pdo) implements DatabaseConnection {
-            public function __construct(private readonly \PDO $pdo) {}
-
-            #[\Override]
-            public function get(): \PDO
-            {
-                return $this->pdo;
-            }
-        };
-
-        $templateWorker = new LegacyTemplateWorker($db, $this->directory);
-        $nonce = str_repeat('a', 32);
-
-        $caught = null;
-        try {
-            $templateWorker->run(
-                $script,
-                $marker,
-                7,
-                'unknown_action',
-                12,
-                [],
-                $nonce,
-                10.0,
-                [
-                    'rejected' => static fn(array $r): \Throwable => new $expectedException(
-                        is_string($r['message'] ?? null) ? $r['message'] : 'Rejected.',
-                    ),
-                ],
-            );
-        } catch (\Throwable $error) {
-            $caught = $error;
+        #[\Override]
+        public function get(): \PDO
+        {
+            return $this->pdo;
         }
-        self::assertInstanceOf($expectedException, $caught);
-        self::assertSame('Invalid command.', $caught->getMessage());
+    };
 
-        $unremovable = new Process(
-            [PHP_BINARY, $this->directory . '/bin/' . $script],
-            $this->directory,
-            [
-                'KADUPUL_OUTPUT_BUFFER_FIXTURE' => $this->directory,
-                'KADUPUL_OUTPUT_BUFFER_UNREMOVABLE' => '1',
-            ],
-            json_encode([
-                'actor' => 7,
-                'action' => 'unknown_action',
-                'id' => 12,
-                'nonce' => $nonce,
-                'payload' => [],
-            ], JSON_THROW_ON_ERROR),
+    $templateWorker = new LegacyTemplateWorker($db, $this->directory);
+    $nonce = str_repeat('a', 32);
+
+    $caught = null;
+    try {
+        $templateWorker->run(
+            $script,
+            $marker,
+            7,
+            'unknown_action',
+            12,
+            [],
+            $nonce,
             10.0,
+            [
+                'rejected' => static fn(array $r): \Throwable => new $expectedException(
+                    is_string($r['message'] ?? null) ? $r['message'] : 'Rejected.',
+                ),
+            ],
         );
-        $unremovable->run();
-        self::assertSame(1, $unremovable->getExitCode());
-        self::assertSame(
-            'bootstrap outputunremovable output' . $marker . '={"actor":7,"action":"unknown_action","request_id":12,"nonce":"' . $nonce . '","status":"failed","result":[]}' . "\n",
-            $unremovable->getOutput(),
-        );
+    } catch (\Throwable $error) {
+        $caught = $error;
     }
+    expect($caught)->toBeInstanceOf($expectedException)
+        ->and($caught->getMessage())->toBe('Invalid command.');
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testDatabaseBackedSessionMintsPluginCsrfPreservesMetadataAndInvalidatesCachesAcrossWorkers(): void
-    {
-        self::assertTrue(copy($this->root . '/bin/legacy-account-profile.php', $this->directory . '/bin/legacy-account-profile.php'));
-        self::assertTrue(copy($this->root . '/bin/legacy-user-admin.php', $this->directory . '/bin/legacy-user-admin.php'));
-        self::assertTrue(copy($this->root . '/include/session.php', $this->directory . '/include/session.php'));
-        self::assertTrue(copy($this->root . '/include/csrf.php', $this->directory . '/include/csrf.php'));
+    $unremovable = new Process(
+        [PHP_BINARY, $this->directory . '/bin/' . $script],
+        $this->directory,
+        [
+            'KADUPUL_OUTPUT_BUFFER_FIXTURE' => $this->directory,
+            'KADUPUL_OUTPUT_BUFFER_UNREMOVABLE' => '1',
+        ],
+        json_encode([
+            'actor' => 7,
+            'action' => 'unknown_action',
+            'id' => 12,
+            'nonce' => $nonce,
+            'payload' => [],
+        ], JSON_THROW_ON_ERROR),
+        10.0,
+    );
+    $unremovable->run();
+    expect($unremovable->getExitCode())->toBe(1)
+        ->and($unremovable->getOutput())->toBe('bootstrap outputunremovable output' . $marker . '={"actor":7,"action":"unknown_action","request_id":12,"nonce":"' . $nonce . '","status":"failed","result":[]}' . "\n");
+})->with('graphing template workers');
+
+test('database backed session mints plugin csrf preserves metadata and invalidates caches across workers', function (): void {
+    isolated(function (): void {
+        expect(copy($this->root . '/bin/legacy-account-profile.php', $this->directory . '/bin/legacy-account-profile.php'))->toBeTrue()
+            ->and(copy($this->root . '/bin/legacy-user-admin.php', $this->directory . '/bin/legacy-user-admin.php'))->toBeTrue()
+            ->and(copy($this->root . '/include/session.php', $this->directory . '/include/session.php'))->toBeTrue()
+            ->and(copy($this->root . '/include/csrf.php', $this->directory . '/include/csrf.php'))->toBeTrue();
 
         $sqlitePath = $this->directory . '/sessions.sqlite';
         $pdo = new \PDO('sqlite:' . $sqlitePath);
@@ -469,7 +441,7 @@ final class CactiSessionStore
     }
 }
 PHP;
-        self::assertNotFalse(file_put_contents($this->directory . '/lib/session_store.php', $sessionStoreStub));
+        expect(file_put_contents($this->directory . '/lib/session_store.php', $sessionStoreStub))->not->toBeFalse();
 
         $dbGlobal = sprintf(
             <<<'PHP'
@@ -559,7 +531,7 @@ PHP,
             var_export($this->root . '/include/vendor/autoload.php', true),
             var_export($sqlitePath, true),
         );
-        self::assertNotFalse(file_put_contents($this->directory . '/include/global.php', $dbGlobal));
+        expect(file_put_contents($this->directory . '/include/global.php', $dbGlobal))->not->toBeFalse();
 
         $db = new class ($pdo) implements DatabaseConnection {
             public function __construct(private readonly \PDO $pdo) {}
@@ -603,37 +575,37 @@ PHP,
             $userAdminGateway = new LegacyUserAdminGateway($identityWorker);
 
             $state = $profileGateway->find(1, 'notify', true);
-            self::assertSame(PHP_SESSION_NONE, session_status());
-            self::assertNotNull($state->pluginCsrfToken);
-            self::assertNotSame('', $state->pluginCsrfToken);
-            self::assertNotNull($state->pluginHtml);
-            self::assertStringContainsString('data-bootstrap-https="on"', $state->pluginHtml);
-            self::assertSame(1, preg_match('/data-plugin-token="([^"]+)"/', $state->pluginHtml, $inlineMatch));
+            expect(session_status())->toBe(PHP_SESSION_NONE)
+                ->and($state->pluginCsrfToken)->not->toBeNull()
+                ->not->toBe('')
+                ->and($state->pluginHtml)->not->toBeNull()
+                ->toContain('data-bootstrap-https="on"')
+                ->and(preg_match('/data-plugin-token="([^"]+)"/', $state->pluginHtml, $inlineMatch))->toBe(1);
             $pluginInlineToken = html_entity_decode($inlineMatch[1], ENT_QUOTES);
 
-            self::assertTrue($profileGateway->verifyPageToken($state->pluginCsrfToken, true));
-            self::assertFalse($profileGateway->verifyPageToken($state->pluginCsrfToken, false));
-            self::assertTrue($profileGateway->verifyPageToken($pluginInlineToken, true));
-            self::assertFalse($profileGateway->verifyPageToken($pluginInlineToken, false));
-            self::assertSame(PHP_SESSION_NONE, session_status());
+            expect($profileGateway->verifyPageToken($state->pluginCsrfToken, true))->toBeTrue()
+                ->and($profileGateway->verifyPageToken($state->pluginCsrfToken, false))->toBeFalse()
+                ->and($profileGateway->verifyPageToken($pluginInlineToken, true))->toBeTrue()
+                ->and($profileGateway->verifyPageToken($pluginInlineToken, false))->toBeFalse()
+                ->and(session_status())->toBe(PHP_SESSION_NONE);
 
             $rowAfterFind = $pdo->query("SELECT remote_addr, user_agent FROM sessions WHERE id = '" . $sid . "'")->fetch(\PDO::FETCH_ASSOC);
-            self::assertIsArray($rowAfterFind);
-            self::assertSame('198.51.100.42', $rowAfterFind['remote_addr']);
-            self::assertSame('KadupulBrowser/2.0', $rowAfterFind['user_agent']);
+            expect($rowAfterFind)->toBeArray()
+                ->and($rowAfterFind['remote_addr'])->toBe('198.51.100.42')
+                ->and($rowAfterFind['user_agent'])->toBe('KadupulBrowser/2.0');
             $decodedAfterFind = $shared->read();
-            self::assertSame('fr-FR', $decodedAfterFind['sess_user_language'] ?? null);
+            expect($decodedAfterFind['sess_user_language'] ?? null)->toBe('fr-FR');
 
             $profileGateway->resetAll(1, 'general');
             $rowAfterReset = $pdo->query("SELECT remote_addr, user_agent FROM sessions WHERE id = '" . $sid . "'")->fetch(\PDO::FETCH_ASSOC);
-            self::assertIsArray($rowAfterReset);
-            self::assertSame('198.51.100.42', $rowAfterReset['remote_addr']);
-            self::assertSame('KadupulBrowser/2.0', $rowAfterReset['user_agent']);
+            expect($rowAfterReset)->toBeArray()
+                ->and($rowAfterReset['remote_addr'])->toBe('198.51.100.42')
+                ->and($rowAfterReset['user_agent'])->toBe('KadupulBrowser/2.0');
             $decodedAfterReset = $shared->read();
-            self::assertArrayNotHasKey('sess_user_language', $decodedAfterReset);
-            self::assertArrayNotHasKey('sess_user_config_array', $decodedAfterReset);
-            self::assertArrayNotHasKey('selected_theme', $decodedAfterReset);
-            self::assertSame([1 => ['message' => 'Saved earlier', 'level' => 1]], $decodedAfterReset['sess_messages'] ?? null, 'Only the message this reset raised is removed.');
+            \PHPUnit\Framework\Assert::assertArrayNotHasKey('sess_user_language', $decodedAfterReset);
+            \PHPUnit\Framework\Assert::assertArrayNotHasKey('sess_user_config_array', $decodedAfterReset);
+            \PHPUnit\Framework\Assert::assertArrayNotHasKey('selected_theme', $decodedAfterReset);
+            expect($decodedAfterReset['sess_messages'] ?? null)->toBe([1 => ['message' => 'Saved earlier', 'level' => 1]], 'Only the message this reset raised is removed.');
 
             $reseeded = $encodeSession($decodedAfterReset + [
                 'sess_user_language' => 'fr-FR',
@@ -669,17 +641,17 @@ PHP,
             $userAdminGateway->saveSettings(1, 1, ['selected_theme' => 'dark'], $expectedRevision);
 
             $rowAfterAdminSave = $pdo->query("SELECT user_agent FROM sessions WHERE id = '" . $sid . "'")->fetch(\PDO::FETCH_ASSOC);
-            self::assertIsArray($rowAfterAdminSave);
-            self::assertSame('KadupulBrowser/2.0', $rowAfterAdminSave['user_agent']);
+            expect($rowAfterAdminSave)->toBeArray()
+                ->and($rowAfterAdminSave['user_agent'])->toBe('KadupulBrowser/2.0');
             $decodedAfterAdminSave = $shared->read();
-            self::assertArrayNotHasKey('sess_user_language', $decodedAfterAdminSave);
-            self::assertArrayNotHasKey('sess_user_config_array', $decodedAfterAdminSave);
-            self::assertArrayNotHasKey('selected_theme', $decodedAfterAdminSave);
+            \PHPUnit\Framework\Assert::assertArrayNotHasKey('sess_user_language', $decodedAfterAdminSave);
+            \PHPUnit\Framework\Assert::assertArrayNotHasKey('sess_user_config_array', $decodedAfterAdminSave);
+            \PHPUnit\Framework\Assert::assertArrayNotHasKey('selected_theme', $decodedAfterAdminSave);
 
             // A second GET on the plugin tab with an already-stored CSRF secret must also confirm cleanly.
             $secondState = $profileGateway->find(1, 'notify', true);
-            self::assertNotNull($secondState->pluginCsrfToken);
-            self::assertTrue($profileGateway->verifyPageToken($secondState->pluginCsrfToken, true));
+            expect($secondState->pluginCsrfToken)->not->toBeNull()
+                ->and($profileGateway->verifyPageToken($secondState->pluginCsrfToken, true))->toBeTrue();
 
             $pdo->exec("INSERT INTO settings (name, value) VALUES ('test_unconfirmed_write', '1')");
             $this->expectException(\RuntimeException::class);
@@ -687,5 +659,5 @@ PHP,
         } finally {
             $_COOKIE = [];
         }
-    }
-}
+    });
+});

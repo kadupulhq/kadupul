@@ -7,72 +7,15 @@ use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/../../../Helpers/PestCodeCoverageCompatibility.php';
 
-final class HtmlReportRenderNativeCoverageTest extends TestCase
+abstract class HtmlReportRenderNativeCoverageFixture extends TestCase
 {
     use \PestCodeCoverageCompatibility;
 
-    private static bool $coverageEvidenceChecked = false;
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('filterCases')]
-    public function testFilterOptionsPreserveSelectionAndLiteralLabels(string $theme, bool $restricted): void
-    {
-        $state = $this->runRender(['operation' => 'filters', 'theme' => $theme, 'noany' => $restricted, 'nonone' => $restricted]);
-        $xpath = $this->parse($state['html']);
-        self::assertSame('Site <west> & "A"', $xpath->evaluate('string(//select[@id="site_id"]/option[@selected])'));
-        self::assertSame('4', $xpath->evaluate('string(//select[@id="site_id"]/option[@selected]/@value)'));
-        self::assertSame($restricted ? 1 : 3, $xpath->query('//select[@id="site_id"]/option')->length);
-        self::assertSame('Rack <west> & "A"', $xpath->evaluate('string(//select[@id="location"]/option[@selected])'));
-        self::assertSame(3, $xpath->query('//select[@id="location"]/option')->length);
-        self::assertSame(0, $xpath->query('//script|//west|//one')->length);
-        if ($theme === 'classic') {
-            self::assertSame('Router <one> & "two"', $xpath->evaluate('string(//select[@id="host_id"]/option[@selected])'));
-            self::assertSame('100', $xpath->evaluate('string(//select[@id="host_id"]/option[@selected]/@value)'));
-        } else {
-            self::assertSame('Router <one> & "two"', $xpath->evaluate('string(//input[@id="host"]/@value)'));
-            self::assertSame('100', $xpath->evaluate('string(//input[@id="host_id"]/@value)'));
-            self::assertSame('refresh()', $xpath->evaluate('string(//input[@id="call_back"]/@value)'));
-        }
-    }
+    protected static bool $coverageEvidenceChecked = false;
 
     public static function filterCases(): array
     {
         return ['classic sentinels' => ['classic', false], 'classic restricted' => ['classic', true], 'autocomplete' => ['modern', false]];
-    }
-
-    public function testCheckboxHeaderUsesCurrentRouteAndEscapesItsLabelAndTip(): void
-    {
-        $state = $this->runRender(['operation' => 'header']);
-        $xpath = $this->parse($state['html']);
-        self::assertSame('Name <literal>', $xpath->evaluate('string(//th[@title])'));
-        self::assertSame('Tip "quoted"', $xpath->evaluate('string(//th/@title)'));
-        self::assertSame('reports_admin.php', $xpath->evaluate('string(//form/@action)'));
-        self::assertSame('post', $xpath->evaluate('string(//form/@method)'));
-        self::assertSame('chk', $xpath->evaluate('string(//input[@id="selectall"]/@data-prefix)'));
-        self::assertSame(0, $xpath->query('//literal')->length);
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('reportCases')]
-    public function testReportReadsOnlyItsOwnItemsInOrderAndRendersLiteralText(bool $email): void
-    {
-        $state = $this->runRender(['operation' => 'report', 'email' => $email]);
-        $xpath = $this->parse($state['html']);
-        self::assertSame('Weekly <network> & "status"', trim($xpath->evaluate('string(//td[@class="title"])')));
-        $texts = $xpath->query('//td[@class="text"]');
-        self::assertCount(2, $texts);
-        self::assertSame('First <strong>literal</strong>', trim($texts[0]->textContent));
-        self::assertSame('Second <script>alert(1)</script> & "text"', trim($texts[1]->textContent));
-        self::assertStringContainsString('text-align:right', $texts[0]->getAttribute('style'));
-        self::assertSame(0, $xpath->query('//script|//strong|//network')->length);
-        self::assertStringNotContainsString('Foreign text', $state['html']);
-        self::assertSame('true', $state['custom']);
-        if ($email) {
-            self::assertStringStartsWith('<body>', $state['html']);
-            self::assertStringEndsWith('</body>', $state['html']);
-            self::assertFalse($xpath->query('//table[@class="report_table"]')[0]->hasAttribute('style'));
-        } else {
-            self::assertStringNotContainsString('<body>', $state['html']);
-            self::assertStringContainsString('background-color:#F9F9F9', $xpath->query('//table[@class="report_table"]')[0]->getAttribute('style'));
-        }
     }
 
     public static function reportCases(): array
@@ -80,28 +23,12 @@ final class HtmlReportRenderNativeCoverageTest extends TestCase
         return ['preview' => [false], 'email' => [true]];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('iconCases')]
-    public function testGraphDrilldownUsesActualGraphAssociationAndPassesTreeContextToHook(array $realms): void
-    {
-        $state = $this->runRender(['operation' => 'icons', 'realms' => $realms]);
-        $xpath = $this->parse($state['html']);
-        self::assertSame(1, $xpath->query('//a[@id="graph_200_util"]')->length);
-        self::assertSame(1, $xpath->query('//a[@id="graph_200_csv"]')->length);
-        self::assertSame(count($realms) ? 1 : 0, $xpath->query('//a[@id="graph_200_de"]')->length);
-        self::assertSame(count($realms) ? 1 : 0, $xpath->query('//a[@title="Edit Graph Template"]')->length);
-        if ($realms) {
-            self::assertSame('/kadupul/host.php?action=edit&id=100', $xpath->evaluate('string(//a[@id="graph_200_de"]/@href)'));
-            self::assertSame('/kadupul/graph_templates.php?action=template_edit&id=6', $xpath->evaluate('string(//a[@title="Edit Graph Template"]/@href)'));
-        }
-        self::assertSame(['graph_buttons', ['hook' => 'graph_buttons', 'local_graph_id' => 200, 'rra' => 0, 'view_type' => 'tree', 'tree_id' => 3, 'branch_id' => 9]], $state['hook']);
-    }
-
     public static function iconCases(): array
     {
         return ['no editing realms' => [[]], 'editing realms' => [[3, 10]]];
     }
 
-    private function parse(string $html): DOMXPath
+    protected function parse(string $html): DOMXPath
     {
         $document = new DOMDocument();
         $previous = libxml_use_internal_errors(true);
@@ -114,7 +41,7 @@ final class HtmlReportRenderNativeCoverageTest extends TestCase
         return new DOMXPath($document);
     }
 
-    private function runRender(array $scenario): array
+    protected function runRender(array $scenario): array
     {
         $root = dirname(__DIR__, 4);
         $directory = sys_get_temp_dir() . '/html-report-render-' . bin2hex(random_bytes(8));
@@ -156,3 +83,77 @@ final class HtmlReportRenderNativeCoverageTest extends TestCase
         }
     }
 }
+
+pest()->extend(HtmlReportRenderNativeCoverageFixture::class);
+
+dataset('filter cases', HtmlReportRenderNativeCoverageFixture::filterCases(...));
+
+dataset('report cases', HtmlReportRenderNativeCoverageFixture::reportCases(...));
+
+dataset('icon cases', HtmlReportRenderNativeCoverageFixture::iconCases(...));
+
+test('filter options preserve selection and literal labels', function (string $theme, bool $restricted): void {
+    $state = $this->runRender(['operation' => 'filters', 'theme' => $theme, 'noany' => $restricted, 'nonone' => $restricted]);
+    $xpath = $this->parse($state['html']);
+    expect($xpath->evaluate('string(//select[@id="site_id"]/option[@selected])'))->toBe('Site <west> & "A"');
+    expect($xpath->evaluate('string(//select[@id="site_id"]/option[@selected]/@value)'))->toBe('4');
+    expect($xpath->query('//select[@id="site_id"]/option')->length)->toBe($restricted ? 1 : 3);
+    expect($xpath->evaluate('string(//select[@id="location"]/option[@selected])'))->toBe('Rack <west> & "A"');
+    expect($xpath->query('//select[@id="location"]/option')->length)->toBe(3);
+    expect($xpath->query('//script|//west|//one')->length)->toBe(0);
+    if ($theme === 'classic') {
+        expect($xpath->evaluate('string(//select[@id="host_id"]/option[@selected])'))->toBe('Router <one> & "two"');
+        expect($xpath->evaluate('string(//select[@id="host_id"]/option[@selected]/@value)'))->toBe('100');
+    } else {
+        expect($xpath->evaluate('string(//input[@id="host"]/@value)'))->toBe('Router <one> & "two"');
+        expect($xpath->evaluate('string(//input[@id="host_id"]/@value)'))->toBe('100');
+        expect($xpath->evaluate('string(//input[@id="call_back"]/@value)'))->toBe('refresh()');
+    }
+})->with('filter cases');
+
+test('checkbox header uses current route and escapes its label and tip', function (): void {
+    $state = $this->runRender(['operation' => 'header']);
+    $xpath = $this->parse($state['html']);
+    expect($xpath->evaluate('string(//th[@title])'))->toBe('Name <literal>');
+    expect($xpath->evaluate('string(//th/@title)'))->toBe('Tip "quoted"');
+    expect($xpath->evaluate('string(//form/@action)'))->toBe('reports_admin.php');
+    expect($xpath->evaluate('string(//form/@method)'))->toBe('post');
+    expect($xpath->evaluate('string(//input[@id="selectall"]/@data-prefix)'))->toBe('chk');
+    expect($xpath->query('//literal')->length)->toBe(0);
+});
+
+test('report reads only its own items in order and renders literal text', function (bool $email): void {
+    $state = $this->runRender(['operation' => 'report', 'email' => $email]);
+    $xpath = $this->parse($state['html']);
+    expect(trim($xpath->evaluate('string(//td[@class="title"])')))->toBe('Weekly <network> & "status"');
+    $texts = $xpath->query('//td[@class="text"]');
+    expect($texts)->toHaveCount(2);
+    expect(trim($texts[0]->textContent))->toBe('First <strong>literal</strong>');
+    expect(trim($texts[1]->textContent))->toBe('Second <script>alert(1)</script> & "text"');
+    expect($texts[0]->getAttribute('style'))->toContain('text-align:right');
+    expect($xpath->query('//script|//strong|//network')->length)->toBe(0);
+    self::assertStringNotContainsString('Foreign text', $state['html']);
+    expect($state['custom'])->toBe('true');
+    if ($email) {
+        self::assertStringStartsWith('<body>', $state['html']);
+        self::assertStringEndsWith('</body>', $state['html']);
+        expect($xpath->query('//table[@class="report_table"]')[0]->hasAttribute('style'))->toBeFalse();
+    } else {
+        self::assertStringNotContainsString('<body>', $state['html']);
+        expect($xpath->query('//table[@class="report_table"]')[0]->getAttribute('style'))->toContain('background-color:#F9F9F9');
+    }
+})->with('report cases');
+
+test('graph drilldown uses actual graph association and passes tree context to hook', function (array $realms): void {
+    $state = $this->runRender(['operation' => 'icons', 'realms' => $realms]);
+    $xpath = $this->parse($state['html']);
+    expect($xpath->query('//a[@id="graph_200_util"]')->length)->toBe(1);
+    expect($xpath->query('//a[@id="graph_200_csv"]')->length)->toBe(1);
+    expect($xpath->query('//a[@id="graph_200_de"]')->length)->toBe(count($realms) ? 1 : 0);
+    expect($xpath->query('//a[@title="Edit Graph Template"]')->length)->toBe(count($realms) ? 1 : 0);
+    if ($realms) {
+        expect($xpath->evaluate('string(//a[@id="graph_200_de"]/@href)'))->toBe('/kadupul/host.php?action=edit&id=100');
+        expect($xpath->evaluate('string(//a[@title="Edit Graph Template"]/@href)'))->toBe('/kadupul/graph_templates.php?action=template_edit&id=6');
+    }
+    expect($state['hook'])->toBe(['graph_buttons', ['hook' => 'graph_buttons', 'local_graph_id' => 200, 'rra' => 0, 'view_type' => 'tree', 'tree_id' => 3, 'branch_id' => 9]]);
+})->with('icon cases');

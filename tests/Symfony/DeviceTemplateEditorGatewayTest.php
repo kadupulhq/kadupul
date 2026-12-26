@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\DeviceTemplateEditorGateway;
 
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
@@ -19,208 +19,179 @@ use Kadupul\Inventory\Domain\DeviceTemplateRejected;
 use Kadupul\Inventory\Domain\DeviceTemplateSettings;
 use Kadupul\Inventory\Infrastructure\Legacy\LegacyDeviceTemplateEditorGateway;
 use Kadupul\Platform\Contract\DatabaseConnection;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
-/** The worker answer is trusted only when it is framed, bound to this request, well formed and from a process that exited 0. */
-final class DeviceTemplateEditorGatewayTest extends TestCase
-{
-    /** @var list<string> */
-    private array $directories = [];
+// The worker answer is trusted only when it is framed, bound to this request, well formed and from a process that exited 0.
 
-    protected function tearDown(): void
-    {
-        foreach ($this->directories as $directory) {
-            foreach (['bin/legacy-device-template-editor.php', 'mode.json', 'command.json'] as $file) {
-                if (is_file($directory . '/' . $file)) {
-                    unlink($directory . '/' . $file);
-                }
+beforeEach(function (): void {
+    $this->directories = [];
+});
+
+afterEach(function (): void {
+    foreach ($this->directories as $directory) {
+        foreach (['bin/legacy-device-template-editor.php', 'mode.json', 'command.json'] as $file) {
+            if (is_file($directory . '/' . $file)) {
+                unlink($directory . '/' . $file);
             }
-            rmdir($directory . '/bin');
-            rmdir($directory);
         }
+        rmdir($directory . '/bin');
+        rmdir($directory);
     }
+});
 
-    #[DataProvider('rejectedAnswers')]
-    public function testRejectedWorkerAnswersCannotConfirmAChange(string $mode, string $exception, string $outcome): void
-    {
-        foreach (['save', 'link', 'unlink'] as $operation) {
-            [$gateway, $audit] = $this->gateway($mode);
-            try {
-                match ($operation) {
-                    'save' => $gateway->save(9, 3, self::settings(), 'rev'),
-                    'link' => $gateway->link(9, 3, DeviceTemplateEditorGateway::GRAPH_TEMPLATE, 5),
-                    'unlink' => $gateway->unlink(9, 3, DeviceTemplateEditorGateway::DATA_QUERY, 5),
-                };
-                self::fail('A rejected answer confirmed the ' . $operation . '.');
-            } catch (\Throwable $error) {
-                self::assertInstanceOf($exception, $error, $operation . ' ' . $mode);
-            }
-            self::assertCount(1, $audit->events);
-            self::assertSame(['device-template.' . $operation, 'device-template', '3', $outcome], [$audit->events[0]->action, $audit->events[0]->targetType, $audit->events[0]->targetId, $audit->events[0]->outcome]);
-        }
+test('rejected worker answers cannot confirm a change', function (string $mode, string $exception, string $outcome): void {
+    foreach (['save', 'link', 'unlink'] as $operation) {
+        [$gateway, $audit] = gateway($mode);
+        expect(fn() => match ($operation) {
+            'save' => $gateway->save(9, 3, settings(), 'rev'),
+            'link' => $gateway->link(9, 3, DeviceTemplateEditorGateway::GRAPH_TEMPLATE, 5),
+            'unlink' => $gateway->unlink(9, 3, DeviceTemplateEditorGateway::DATA_QUERY, 5),
+        })->toThrow(function (\Throwable $error) use (&$exception, &$operation, &$mode): void {
+            expect($error)->toBeInstanceOf($exception, $operation . ' ' . $mode);
+        }, message: 'A rejected answer confirmed the ' . $operation . '.');
+        expect($audit->events)->toHaveCount(1)
+            ->and([$audit->events[0]->action, $audit->events[0]->targetType, $audit->events[0]->targetId, $audit->events[0]->outcome])->toBe(['device-template.' . $operation, 'device-template', '3', $outcome]);
     }
+})->with('rejected answers');
 
-    public static function rejectedAnswers(): iterable
-    {
-        foreach (['actor', 'action', 'request_id', 'nonce', 'result'] as $key) {
-            yield $key => [$key, \RuntimeException::class, AuditEvent::FAILED];
-        }
-        yield 'missing framing' => ['missing', \RuntimeException::class, AuditEvent::FAILED];
-        yield 'malformed JSON' => ['malformed', \RuntimeException::class, AuditEvent::FAILED];
-        yield 'malformed braced JSON' => ['malformed_braced', \RuntimeException::class, AuditEvent::FAILED];
-        yield 'worker failure' => ['failed', \RuntimeException::class, AuditEvent::FAILED];
-        yield 'ok with failed exit' => ['exit', \RuntimeException::class, AuditEvent::FAILED];
-        yield 'unknown status' => ['unknown', \RuntimeException::class, AuditEvent::FAILED];
-        yield 'grant denied' => ['denied', InventoryAccessDenied::class, AuditEvent::DENIED];
-        yield 'stale revision' => ['conflict', DeviceTemplateConflict::class, AuditEvent::FAILED];
-        yield 'missing template' => ['not_found', DeviceTemplateNotFound::class, AuditEvent::FAILED];
-        yield 'refused input' => ['invalid', DeviceTemplateRejected::class, AuditEvent::FAILED];
+dataset('rejected answers', function (): iterable {
+    foreach (['actor', 'action', 'request_id', 'nonce', 'result'] as $key) {
+        yield $key => [$key, \RuntimeException::class, AuditEvent::FAILED];
     }
+    yield 'missing framing' => ['missing', \RuntimeException::class, AuditEvent::FAILED];
+    yield 'malformed JSON' => ['malformed', \RuntimeException::class, AuditEvent::FAILED];
+    yield 'malformed braced JSON' => ['malformed_braced', \RuntimeException::class, AuditEvent::FAILED];
+    yield 'worker failure' => ['failed', \RuntimeException::class, AuditEvent::FAILED];
+    yield 'ok with failed exit' => ['exit', \RuntimeException::class, AuditEvent::FAILED];
+    yield 'unknown status' => ['unknown', \RuntimeException::class, AuditEvent::FAILED];
+    yield 'grant denied' => ['denied', InventoryAccessDenied::class, AuditEvent::DENIED];
+    yield 'stale revision' => ['conflict', DeviceTemplateConflict::class, AuditEvent::FAILED];
+    yield 'missing template' => ['not_found', DeviceTemplateNotFound::class, AuditEvent::FAILED];
+    yield 'refused input' => ['invalid', DeviceTemplateRejected::class, AuditEvent::FAILED];
+});
 
-    public function testASaveOtherThanTheRequestedTemplateIsNotConfirmed(): void
-    {
-        foreach (['target', 'zero'] as $mode) {
-            [$gateway, $audit] = $this->gateway($mode);
-            try {
-                $gateway->save(9, 3, self::settings(), 'rev');
-                self::fail('Another template was accepted.');
-            } catch (\RuntimeException $error) {
-                self::assertStringContainsString('Save outcome is unknown', $error->getMessage());
-            }
-            self::assertSame(AuditEvent::FAILED, $audit->events[0]->outcome);
-        }
+test('a save other than the requested template is not confirmed', function (): void {
+    foreach (['target', 'zero'] as $mode) {
+        [$gateway, $audit] = gateway($mode);
+        expect(fn() => $gateway->save(9, 3, settings(), 'rev'))->toThrow(function (\RuntimeException $error): void {
+            expect($error->getMessage())->toContain('Save outcome is unknown');
+        }, message: 'Another template was accepted.');
+        expect($audit->events[0]->outcome)->toBe(AuditEvent::FAILED);
     }
+});
 
-    public function testARefusalKeepsItsFieldAndParameters(): void
-    {
-        [$gateway] = $this->gateway('invalid');
-        try {
-            $gateway->save(9, 3, self::settings(), 'rev');
-            self::fail('The refusal was not raised.');
-        } catch (DeviceTemplateRejected $error) {
-            self::assertSame(['class', ['%count%' => '40']], [$error->field, $error->parameters]);
-        }
-        [$gateway] = $this->gateway('invalid_bare');
-        try {
-            $gateway->save(9, 3, self::settings(), 'rev');
-            self::fail('The refusal was not raised.');
-        } catch (DeviceTemplateRejected $error) {
-            self::assertSame(['Invalid command.', [], null], [$error->getMessage(), $error->parameters, $error->field]);
-        }
+test('a refusal keeps its field and parameters', function (): void {
+    [$gateway] = gateway('invalid');
+    try {
+        $gateway->save(9, 3, settings(), 'rev');
+        $this->fail('The refusal was not raised.');
+    } catch (DeviceTemplateRejected $error) {
+        expect([$error->field, $error->parameters])->toBe(['class', ['%count%' => '40']]);
     }
+    [$gateway] = gateway('invalid_bare');
+    expect(fn() => $gateway->save(9, 3, settings(), 'rev'))->toThrow(function (DeviceTemplateRejected $error): void {
+        expect([$error->getMessage(), $error->parameters, $error->field])->toBe(['Invalid command.', [], null]);
+    }, message: 'The refusal was not raised.');
+});
 
-    public function testNotFoundKeepsTheWorkersMessageOrAFixedOne(): void
-    {
-        [$gateway] = $this->gateway('not_found');
-        try {
-            $gateway->find(9, 3);
-            self::fail('Not found was not raised.');
-        } catch (DeviceTemplateNotFound $error) {
-            self::assertSame('Device template not found.', $error->getMessage());
-        }
-        [$gateway] = $this->gateway('not_found_bare');
-        try {
-            $gateway->find(9, 3);
-            self::fail('Not found was not raised.');
-        } catch (DeviceTemplateNotFound $error) {
-            self::assertSame('Device template not found.', $error->getMessage());
-        }
+test('not found keeps the workers message or a fixed one', function (): void {
+    [$gateway] = gateway('not_found');
+    try {
+        $gateway->find(9, 3);
+        $this->fail('Not found was not raised.');
+    } catch (DeviceTemplateNotFound $error) {
+        expect($error->getMessage())->toBe('Device template not found.');
     }
+    [$gateway] = gateway('not_found_bare');
+    expect(fn() => $gateway->find(9, 3))->toThrow(function (DeviceTemplateNotFound $error): void {
+        expect($error->getMessage())->toBe('Device template not found.');
+    }, message: 'Not found was not raised.');
+});
 
-    public function testConfirmedChangesAuditTheirOutcomeAndPassExactlyTheValidatedPayload(): void
-    {
-        foreach (['ok' => AuditEvent::SUCCEEDED, 'audit_failure' => AuditEvent::SUCCEEDED] as $mode => $outcome) {
-            [$gateway, $audit, $directory] = $this->gateway($mode);
-            self::assertSame(['id' => 3], $gateway->save(9, 3, self::settings(), 'rev'), $mode);
-            self::assertSame([AuditEvent::ALLOWED, $outcome], [$audit->events[0]->decision, $audit->events[0]->outcome], $mode);
-            $command = json_decode((string) file_get_contents($directory . '/command.json'), true, 8, JSON_THROW_ON_ERROR);
-            self::assertSame(['settings' => self::settings()->columns(), 'revision' => 'rev'], $command['payload']);
-            self::assertSame([9, 'save', 3], [$command['actor'], $command['action'], $command['id']]);
-        }
-        [$gateway, $audit, $directory] = $this->gateway('ok');
-        $gateway->link(9, 3, DeviceTemplateEditorGateway::GRAPH_TEMPLATE, 5);
-        $gateway->unlink(9, 3, DeviceTemplateEditorGateway::DATA_QUERY, 6);
-        self::assertSame(['device-template.link', 'device-template.unlink'], array_map(static fn(AuditEvent $event): string => $event->action, $audit->events));
-        self::assertSame([AuditEvent::SUCCEEDED, AuditEvent::SUCCEEDED], array_map(static fn(AuditEvent $event): string => $event->outcome, $audit->events));
+test('confirmed changes audit their outcome and pass exactly the validated payload', function (): void {
+    foreach (['ok' => AuditEvent::SUCCEEDED, 'audit_failure' => AuditEvent::SUCCEEDED] as $mode => $outcome) {
+        [$gateway, $audit, $directory] = gateway($mode);
+        expect($gateway->save(9, 3, settings(), 'rev'))->toBe(['id' => 3], $mode)
+            ->and([$audit->events[0]->decision, $audit->events[0]->outcome])->toBe([AuditEvent::ALLOWED, $outcome], $mode);
         $command = json_decode((string) file_get_contents($directory . '/command.json'), true, 8, JSON_THROW_ON_ERROR);
-        self::assertSame(['kind' => 'data-query', 'item' => 6], $command['payload']);
-        [$gateway, $audit] = $this->gateway('created');
-        self::assertSame(['id' => 11], $gateway->save(9, 0, self::settings(), ''));
-        self::assertSame('11', $audit->events[0]->targetId);
+        expect($command['payload'])->toBe(['settings' => settings()->columns(), 'revision' => 'rev'])
+            ->and([$command['actor'], $command['action'], $command['id']])->toBe([9, 'save', 3]);
     }
+    [$gateway, $audit, $directory] = gateway('ok');
+    $gateway->link(9, 3, DeviceTemplateEditorGateway::GRAPH_TEMPLATE, 5);
+    $gateway->unlink(9, 3, DeviceTemplateEditorGateway::DATA_QUERY, 6);
+    expect(array_map(static fn(AuditEvent $event): string => $event->action, $audit->events))->toBe(['device-template.link', 'device-template.unlink'])
+        ->and(array_map(static fn(AuditEvent $event): string => $event->outcome, $audit->events))->toBe([AuditEvent::SUCCEEDED, AuditEvent::SUCCEEDED]);
+    $command = json_decode((string) file_get_contents($directory . '/command.json'), true, 8, JSON_THROW_ON_ERROR);
+    expect($command['payload'])->toBe(['kind' => 'data-query', 'item' => 6]);
+    [$gateway, $audit] = gateway('created');
+    expect($gateway->save(9, 0, settings(), ''))->toBe(['id' => 11])
+        ->and($audit->events[0]->targetId)->toBe('11');
+});
 
-    public function testASlowWorkerIsStoppedAndNotTreatedAsConfirmed(): void
-    {
-        [$gateway, $audit, $directory] = $this->gateway('ok');
-        // The reflection keeps the production timeout out of the test run time.
-        $timeout = new \ReflectionClassConstant(LegacyDeviceTemplateEditorGateway::class, 'TIMEOUT');
-        self::assertTrue($timeout->getValue() > 0 && $timeout->getValue() <= 120.0);
-        file_put_contents($directory . '/mode.json', json_encode('hang', JSON_THROW_ON_ERROR));
-        $slow = new LegacyDeviceTemplateEditorGateway($this->database(), $audit, $directory, 1.0);
-        $started = microtime(true);
-        try {
-            $slow->link(9, 3, DeviceTemplateEditorGateway::GRAPH_TEMPLATE, 5);
-            self::fail('A worker that never answered was confirmed.');
-        } catch (\Throwable $error) {
-            self::assertNotInstanceOf(DeviceTemplateConflict::class, $error);
-        }
-        self::assertLessThan(10.0, microtime(true) - $started);
-        self::assertSame(AuditEvent::FAILED, $audit->events[0]->outcome);
+test('a slow worker is stopped and not treated as confirmed', function (): void {
+    [$gateway, $audit, $directory] = gateway('ok');
+    // The reflection keeps the production timeout out of the test run time.
+    $timeout = new \ReflectionClassConstant(LegacyDeviceTemplateEditorGateway::class, 'TIMEOUT');
+    expect($timeout->getValue() > 0 && $timeout->getValue() <= 120.0)->toBeTrue();
+    file_put_contents($directory . '/mode.json', json_encode('hang', JSON_THROW_ON_ERROR));
+    $slow = new LegacyDeviceTemplateEditorGateway(database(), $audit, $directory, 1.0);
+    $started = microtime(true);
+    expect(fn() => $slow->link(9, 3, DeviceTemplateEditorGateway::GRAPH_TEMPLATE, 5))->toThrow(function (\Throwable $error): void {
+        expect($error)->not->toBeInstanceOf(DeviceTemplateConflict::class);
+    }, message: 'A worker that never answered was confirmed.');
+    expect(microtime(true) - $started)->toBeLessThan(10.0)
+        ->and($audit->events[0]->outcome)->toBe(AuditEvent::FAILED);
+});
+
+test('find verifies the row and lists', function (string $mode, int $id, bool $valid): void {
+    [$gateway] = gateway($mode);
+    if (!$valid) {
+        $this->expectException(\RuntimeException::class);
     }
+    $state = $gateway->find(9, $id);
+    expect($state['classes'])->toBe(['router' => 'Network Router'])
+        ->and($state['template']['id'] ?? null)->toBe($id === 0 ? null : 3)
+        ->and($state['graph_templates'])->toBe([['id' => 5, 'name' => 'Traffic']]);
+})->with('find answers');
 
-    #[DataProvider('findAnswers')]
-    public function testFindVerifiesTheRowAndLists(string $mode, int $id, bool $valid): void
-    {
-        [$gateway] = $this->gateway($mode);
-        if (!$valid) {
-            $this->expectException(\RuntimeException::class);
-        }
-        $state = $gateway->find(9, $id);
-        self::assertSame(['router' => 'Network Router'], $state['classes']);
-        self::assertSame($id === 0 ? null : 3, $state['template']['id'] ?? null);
-        self::assertSame([['id' => 5, 'name' => 'Traffic']], $state['graph_templates']);
-    }
+dataset('find answers', function (): iterable {
+    yield 'stored template' => ['find', 3, true];
+    yield 'new template' => ['find_new', 0, true];
+    yield 'row for another id' => ['find_target', 3, false];
+    yield 'row with a wrong type' => ['find_type', 3, false];
+    yield 'no row for an existing id' => ['find_new', 3, false];
+    yield 'revision not text' => ['find_revision', 3, false];
+    yield 'class label not text' => ['find_class', 3, false];
+    yield 'empty class key' => ['find_class_key', 3, false];
+    yield 'list not a list' => ['find_list', 3, false];
+    yield 'list item without a name' => ['find_item', 3, false];
+    yield 'list missing' => ['find_missing_list', 3, false];
+});
 
-    public static function findAnswers(): iterable
-    {
-        yield 'stored template' => ['find', 3, true];
-        yield 'new template' => ['find_new', 0, true];
-        yield 'row for another id' => ['find_target', 3, false];
-        yield 'row with a wrong type' => ['find_type', 3, false];
-        yield 'no row for an existing id' => ['find_new', 3, false];
-        yield 'revision not text' => ['find_revision', 3, false];
-        yield 'class label not text' => ['find_class', 3, false];
-        yield 'empty class key' => ['find_class_key', 3, false];
-        yield 'list not a list' => ['find_list', 3, false];
-        yield 'list item without a name' => ['find_item', 3, false];
-        yield 'list missing' => ['find_missing_list', 3, false];
-    }
+function settings(): DeviceTemplateSettings
+{
+    return new DeviceTemplateSettings('Edge', 'router');
+}
 
-    private static function settings(): DeviceTemplateSettings
-    {
-        return new DeviceTemplateSettings('Edge', 'router');
-    }
+function database(): DatabaseConnection
+{
+    $pdo = new \PDO('sqlite::memory:');
+    $pdo->exec('CREATE TABLE settings(name TEXT, value TEXT)');
+    $pdo->prepare('INSERT INTO settings VALUES (?, ?)')->execute(['path_php_binary', PHP_BINARY]);
+    $database = test()->createMock(DatabaseConnection::class);
+    $database->method('get')->willReturn($pdo);
 
-    private function database(): DatabaseConnection
-    {
-        $pdo = new \PDO('sqlite::memory:');
-        $pdo->exec('CREATE TABLE settings(name TEXT, value TEXT)');
-        $pdo->prepare('INSERT INTO settings VALUES (?, ?)')->execute(['path_php_binary', PHP_BINARY]);
-        $database = $this->createMock(DatabaseConnection::class);
-        $database->method('get')->willReturn($pdo);
+    return $database;
+}
 
-        return $database;
-    }
-
-    /** @return array{LegacyDeviceTemplateEditorGateway, object{events: list<AuditEvent>}, string} */
-    private function gateway(string $mode): array
-    {
-        $directory = sys_get_temp_dir() . '/device-template-gateway-' . bin2hex(random_bytes(8));
-        mkdir($directory . '/bin', 0700, true);
-        $this->directories[] = $directory;
-        file_put_contents($directory . '/mode.json', json_encode($mode, JSON_THROW_ON_ERROR));
-        file_put_contents($directory . '/bin/legacy-device-template-editor.php', <<<'PHP'
+/** @return array{LegacyDeviceTemplateEditorGateway, object{events: list<AuditEvent>}, string} */
+function gateway(string $mode): array
+{
+    $directory = sys_get_temp_dir() . '/device-template-gateway-' . bin2hex(random_bytes(8));
+    mkdir($directory . '/bin', 0700, true);
+    test()->directories = [...test()->directories, $directory];
+    file_put_contents($directory . '/mode.json', json_encode($mode, JSON_THROW_ON_ERROR));
+    file_put_contents($directory . '/bin/legacy-device-template-editor.php', <<<'PHP'
 <?php
 $input = stream_get_contents(STDIN);
 file_put_contents('command.json', $input);
@@ -256,21 +227,20 @@ if ($mode === 'malformed_braced') { echo 'KADUPUL_DEVICE_TEMPLATE_RESULT={broken
 echo "legacy output\n", 'KADUPUL_DEVICE_TEMPLATE_RESULT=', json_encode($r), PHP_EOL;
 exit($mode === 'exit' ? 1 : 0);
 PHP);
-        $audit = new class ($mode === 'audit_failure') implements AuditTrail {
-            /** @var list<AuditEvent> */
-            public array $events = [];
+    $audit = new class ($mode === 'audit_failure') implements AuditTrail {
+        /** @var list<AuditEvent> */
+        public array $events = [];
 
-            public function __construct(private readonly bool $fail) {}
+        public function __construct(private readonly bool $fail) {}
 
-            public function record(AuditEvent $event): void
-            {
-                $this->events[] = $event;
-                if ($this->fail) {
-                    throw new \RuntimeException('Audit sink unavailable.');
-                }
+        public function record(AuditEvent $event): void
+        {
+            $this->events[] = $event;
+            if ($this->fail) {
+                throw new \RuntimeException('Audit sink unavailable.');
             }
-        };
+        }
+    };
 
-        return [new LegacyDeviceTemplateEditorGateway($this->database(), $audit, $directory), $audit, $directory];
-    }
+    return [new LegacyDeviceTemplateEditorGateway(database(), $audit, $directory), $audit, $directory];
 }

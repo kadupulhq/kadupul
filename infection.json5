@@ -21,9 +21,10 @@
     },
     "phpUnit": {
         "configDir": "var/infection/phpunit",
-        "customPath": "include/vendor/bin/phpunit"
+        "customPath": "tests/bin/infection-pest.php"
     },
     "testFramework": "phpunit",
+    "testFrameworkExtraArgs": "--test-directory=.",
     "tmpDir": "var/infection/tmp",
     "timeout": 120,
     "logs": {

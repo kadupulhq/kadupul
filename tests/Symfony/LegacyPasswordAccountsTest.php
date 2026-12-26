@@ -20,21 +20,20 @@ use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalLegacyPasswordAccounts
 use Kadupul\IdentityAccess\Infrastructure\Symfony\ListLegacyPasswordsCommand;
 use Kadupul\Platform\Infrastructure\Symfony\Console\ResultRenderer;
 use Kadupul\Tests\Fixtures\ConsoleOperatorDatabase;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 
 require_once dirname(__DIR__) . '/Helpers/PhpSource.php';
 
-final class LegacyPasswordAccountsTest extends TestCase
+abstract class LegacyPasswordAccountsFixture extends TestCase
 {
     use ConsoleOperatorDatabase;
 
-    private Connection $db;
+    protected Connection $db;
 
     /** @var list<string> every stored password value in the fixture */
-    private array $stored = [];
+    protected array $stored = [];
 
     protected function setUp(): void
     {
@@ -72,13 +71,13 @@ final class LegacyPasswordAccountsTest extends TestCase
         $this->db->insert('user_log', ['username' => 'dormant', 'user_id' => 3, 'time' => '2026-10-07 08:00:00', 'result' => 0, 'ip' => '192.0.2.1']);
     }
 
-    private function account(int $id, string $username, string $password, string $enabled = 'on', int $realm = 0): void
+    protected function account(int $id, string $username, string $password, string $enabled = 'on', int $realm = 0): void
     {
         $this->db->insert('user_auth', ['id' => $id, 'username' => $username, 'enabled' => $enabled, 'locked' => '', 'must_change_password' => '', 'password' => $password, 'realm' => $realm]);
         $this->stored[] = $password;
     }
 
-    private function command(): CommandTester
+    protected function command(): CommandTester
     {
         $access = new UserCommandAccess(new CliConsoleAccess($this->db, $this->db), $this->createStub(CollectorTopology::class), $this->createStub(AuditTrail::class));
         $list = new ListLegacyPasswordAccounts($access, new DbalLegacyPasswordAccounts($this->db, $this->db));
@@ -87,86 +86,13 @@ final class LegacyPasswordAccountsTest extends TestCase
     }
 
     /** Fails if the output holds any eight-character run of a stored password. */
-    private function assertNoStoredPassword(string $output): void
+    protected function assertNoStoredPassword(string $output): void
     {
         foreach ($this->stored as $password) {
             for ($start = 0; $start + 8 <= strlen($password); $start++) {
                 self::assertStringNotContainsString(substr($password, $start, 8), $output);
             }
         }
-    }
-
-    public function testJsonListsOnlyLocalAccountsWhoseStoredValueIsALowercaseMd5Digest(): void
-    {
-        $tester = $this->command();
-
-        self::assertSame(Command::SUCCESS, $tester->execute(['--json' => true]));
-        self::assertSame([
-            'status' => 'ok',
-            'database' => 'local',
-            'count' => 2,
-            'accounts' => [
-                ['id' => 2, 'username' => 'ops', 'enabled' => true, 'last_login' => '2026-10-03 08:00:00'],
-                ['id' => 3, 'username' => 'dormant', 'enabled' => false, 'last_login' => null],
-            ],
-        ], json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR));
-        $this->assertNoStoredPassword($tester->getDisplay());
-    }
-
-    public function testTheTableNamesTheAccountsAndNeverTheirStoredValue(): void
-    {
-        $tester = $this->command();
-
-        self::assertSame(Command::SUCCESS, $tester->execute([]));
-        $display = $tester->getDisplay();
-        self::assertMatchesRegularExpression('/\b2\s+ops\s+yes\s+2026-10-03 08:00:00\b/', $display);
-        self::assertMatchesRegularExpression('/\b3\s+dormant\s+no\s+none recorded\b/', $display);
-        self::assertStringContainsString('2 local account(s)', $display);
-        foreach (['admin', 'modern', 'argon', 'blank', 'web', 'directory', 'shouting', 'guest', 'padded', 'short', 'mixed'] as $absent) {
-            self::assertDoesNotMatchRegularExpression('/\b' . $absent . '\b/', $display);
-        }
-        $this->assertNoStoredPassword($display);
-    }
-
-    public function testNoLegacyAccountsIsASuccessWithAnEmptyList(): void
-    {
-        $this->db->executeStatement('DELETE FROM user_auth WHERE id IN (2, 3)');
-        $tester = $this->command();
-
-        self::assertSame(Command::SUCCESS, $tester->execute([]));
-        self::assertStringContainsString('No local account stores an unsalted MD5 password.', $tester->getDisplay());
-        self::assertSame(Command::SUCCESS, $tester->execute(['--json' => true]));
-        self::assertSame(['status' => 'ok', 'database' => 'local', 'count' => 0, 'accounts' => []], json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR));
-    }
-
-    public function testAnOperatorWithoutUserManagementIsDeniedBeforeAnyAccountIsRead(): void
-    {
-        $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 1');
-        $tester = $this->command();
-
-        self::assertSame(Command::FAILURE, $tester->execute(['--json' => true]));
-        self::assertSame(['status' => 'denied'], json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR));
-        self::assertSame(Command::FAILURE, $tester->execute([]));
-        self::assertStringNotContainsString('ops', $tester->getDisplay());
-    }
-
-    public function testAnUnknownOrEmptyOperatorIsRefused(): void
-    {
-        $tester = $this->command();
-
-        self::assertSame(Command::FAILURE, $tester->execute(['--as' => 'nobody', '--json' => true]));
-        self::assertSame('denied', json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR)['status']);
-        self::assertSame(Command::INVALID, $tester->execute(['--as' => '', '--json' => true]));
-        self::assertSame('invalid', json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR)['status']);
-    }
-
-    public function testADatabaseFailureIsReportedWithoutItsDetail(): void
-    {
-        $this->db->executeStatement('DROP TABLE user_log');
-        $tester = $this->command();
-
-        self::assertSame(Command::FAILURE, $tester->execute(['--json' => true]));
-        self::assertSame(['status' => 'failed', 'error' => 'Listing failed'], json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR));
     }
 
     /** @return iterable<string, array{string, string}> */
@@ -179,29 +105,98 @@ final class LegacyPasswordAccountsTest extends TestCase
         yield 'empty' => ['', ''];
         yield 'shipped guest value' => ['43e9a4ab75570f5b', 'guest'];
     }
-
-    /**
-     * The report must flag exactly the stored values that the shipped
-     * compat_password_verify() accepts through its MD5 fallback, so the
-     * fallback is run from lib/auth.php itself in a child process.
-     */
-    #[DataProvider('storedValues')]
-    public function testTheDetectionMatchesTheLoginMd5Fallback(string $stored, string $password): void
-    {
-        $auth = file_get_contents(dirname(__DIR__, 2) . '/lib/auth.php');
-        self::assertIsString($auth);
-        $program = 'function cacti_sizeof($a) { return is_array($a) ? count($a) : 0; }' . "\n"
-            . test_php_function_source($auth, 'compat_password_hash') . "\n"
-            . test_php_function_source($auth, 'compat_hash_equals') . "\n"
-            // The extracted function runs as -r code, where __DIR__ is the working
-            // directory; give it back the lib/ directory it has in lib/auth.php.
-            . str_replace('__DIR__', var_export(dirname(__DIR__, 2) . '/lib', true), test_php_function_source($auth, 'compat_password_verify')) . "\n"
-            . '[$stored, $password] = json_decode($argv[1], true);'
-            . 'print json_encode(["verified" => compat_password_verify($password, $stored), "modern" => password_get_info($stored)["algo"] !== null]);';
-        $run = test_php_run([PHP_BINARY, '-r', $program, json_encode([$stored, $password], JSON_THROW_ON_ERROR)]);
-        self::assertSame(['', 0], [$run['err'], $run['status']]);
-        $login = json_decode($run['out'], true, flags: JSON_THROW_ON_ERROR);
-
-        self::assertSame($login['verified'] && !$login['modern'], LegacyPasswordHash::isUnsaltedMd5($stored));
-    }
 }
+
+pest()->extend(LegacyPasswordAccountsFixture::class);
+
+dataset('stored values', LegacyPasswordAccountsFixture::storedValues(...));
+
+test('json lists only local accounts whose stored value is a lowercase md5 digest', function (): void {
+    $tester = $this->command();
+
+    expect($tester->execute(['--json' => true]))->toBe(Command::SUCCESS);
+    expect(json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR))->toBe([
+        'status' => 'ok',
+        'database' => 'local',
+        'count' => 2,
+        'accounts' => [
+            ['id' => 2, 'username' => 'ops', 'enabled' => true, 'last_login' => '2026-10-03 08:00:00'],
+            ['id' => 3, 'username' => 'dormant', 'enabled' => false, 'last_login' => null],
+        ],
+    ]);
+    $this->assertNoStoredPassword($tester->getDisplay());
+});
+
+test('the table names the accounts and never their stored value', function (): void {
+    $tester = $this->command();
+
+    expect($tester->execute([]))->toBe(Command::SUCCESS);
+    $display = $tester->getDisplay();
+    self::assertMatchesRegularExpression('/\b2\s+ops\s+yes\s+2026-10-03 08:00:00\b/', $display);
+    self::assertMatchesRegularExpression('/\b3\s+dormant\s+no\s+none recorded\b/', $display);
+    expect($display)->toContain('2 local account(s)');
+    foreach (['admin', 'modern', 'argon', 'blank', 'web', 'directory', 'shouting', 'guest', 'padded', 'short', 'mixed'] as $absent) {
+        self::assertDoesNotMatchRegularExpression('/\b' . $absent . '\b/', $display);
+    }
+    $this->assertNoStoredPassword($display);
+});
+
+test('no legacy accounts is a success with an empty list', function (): void {
+    $this->db->executeStatement('DELETE FROM user_auth WHERE id IN (2, 3)');
+    $tester = $this->command();
+
+    expect($tester->execute([]))->toBe(Command::SUCCESS);
+    expect($tester->getDisplay())->toContain('No local account stores an unsalted MD5 password.');
+    expect($tester->execute(['--json' => true]))->toBe(Command::SUCCESS);
+    expect(json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR))->toBe(['status' => 'ok', 'database' => 'local', 'count' => 0, 'accounts' => []]);
+});
+
+test('an operator without user management is denied before any account is read', function (): void {
+    $this->db->executeStatement('DELETE FROM user_auth_realm WHERE realm_id = 1');
+    $tester = $this->command();
+
+    expect($tester->execute(['--json' => true]))->toBe(Command::FAILURE);
+    expect(json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR))->toBe(['status' => 'denied']);
+    expect($tester->execute([]))->toBe(Command::FAILURE);
+    self::assertStringNotContainsString('ops', $tester->getDisplay());
+});
+
+test('an unknown or empty operator is refused', function (): void {
+    $tester = $this->command();
+
+    expect($tester->execute(['--as' => 'nobody', '--json' => true]))->toBe(Command::FAILURE);
+    expect(json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR)['status'])->toBe('denied');
+    expect($tester->execute(['--as' => '', '--json' => true]))->toBe(Command::INVALID);
+    expect(json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR)['status'])->toBe('invalid');
+});
+
+test('a database failure is reported without its detail', function (): void {
+    $this->db->executeStatement('DROP TABLE user_log');
+    $tester = $this->command();
+
+    expect($tester->execute(['--json' => true]))->toBe(Command::FAILURE);
+    expect(json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR))->toBe(['status' => 'failed', 'error' => 'Listing failed']);
+});
+
+/**
+ * The report must flag exactly the stored values that the shipped
+ * compat_password_verify() accepts through its MD5 fallback, so the
+ * fallback is run from lib/auth.php itself in a child process.
+ */
+test('the detection matches the login md5 fallback', function (string $stored, string $password): void {
+    $auth = file_get_contents(dirname(__DIR__, 2) . '/lib/auth.php');
+    expect($auth)->toBeString();
+    $program = 'function cacti_sizeof($a) { return is_array($a) ? count($a) : 0; }' . "\n"
+        . test_php_function_source($auth, 'compat_password_hash') . "\n"
+        . test_php_function_source($auth, 'compat_hash_equals') . "\n"
+        // The extracted function runs as -r code, where __DIR__ is the working
+        // directory; give it back the lib/ directory it has in lib/auth.php.
+        . str_replace('__DIR__', var_export(dirname(__DIR__, 2) . '/lib', true), test_php_function_source($auth, 'compat_password_verify')) . "\n"
+        . '[$stored, $password] = json_decode($argv[1], true);'
+        . 'print json_encode(["verified" => compat_password_verify($password, $stored), "modern" => password_get_info($stored)["algo"] !== null]);';
+    $run = test_php_run([PHP_BINARY, '-r', $program, json_encode([$stored, $password], JSON_THROW_ON_ERROR)]);
+    expect([$run['err'], $run['status']])->toBe(['', 0]);
+    $login = json_decode($run['out'], true, flags: JSON_THROW_ON_ERROR);
+
+    expect(LegacyPasswordHash::isUnsaltedMd5($stored))->toBe($login['verified'] && !$login['modern']);
+})->with('stored values');

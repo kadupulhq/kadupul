@@ -14,13 +14,17 @@ use PDO;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
-final class QueuedCollectorPurgeTest extends TestCase
+abstract class QueuedCollectorPurgeFixture extends TestCase
 {
-    private static ?PDO $administrator = null;
-    private static array $schemas = [];
-    private static array $dsns = [];
-    private static string $user;
-    private static string $password;
+    protected static ?PDO $administrator = null;
+
+    protected static array $schemas = [];
+
+    protected static array $dsns = [];
+
+    protected static string $user;
+
+    protected static string $password;
 
     public static function setUpBeforeClass(): void
     {
@@ -59,10 +63,13 @@ final class QueuedCollectorPurgeTest extends TestCase
         self::$administrator = null;
     }
 
-    private PDO $primary;
-    private PDO $remote;
-    private array $command;
-    private array $observations = [];
+    protected PDO $primary;
+
+    protected PDO $remote;
+
+    protected array $command;
+
+    protected array $observations = [];
 
     protected function setUp(): void
     {
@@ -95,7 +102,7 @@ final class QueuedCollectorPurgeTest extends TestCase
         $this->primary->prepare('INSERT INTO poller_command VALUES (3,?,?,?,?)')->execute(array_values($this->command));
     }
 
-    private function execute(?callable $purge = null): string
+    protected function execute(?callable $purge = null): string
     {
         return (new QueuedCollectorPurge(new \Kadupul\Platform\Infrastructure\Legacy\NativeReferenceWriteTransactionRunner()))->run(
             $this->primary,
@@ -112,12 +119,12 @@ final class QueuedCollectorPurgeTest extends TestCase
         );
     }
 
-    private function rowCount(PDO $database, string $table): int
+    protected function rowCount(PDO $database, string $table): int
     {
         return (int) $database->query("SELECT COUNT(*) FROM $table")->fetchColumn();
     }
 
-    private function assertRestored(): void
+    protected function assertRestored(): void
     {
         foreach ([$this->primary, $this->remote] as $connection) {
             self::assertFalse($connection->inTransaction());
@@ -128,80 +135,6 @@ final class QueuedCollectorPurgeTest extends TestCase
         }
     }
 
-    public function testHealthyPurgeCommitsRemoteAbsenceBeforeExactAcknowledgement(): void
-    {
-        self::assertSame('purged', $this->execute());
-        self::assertSame([[true, true], 0], $this->observations);
-        self::assertSame(0, $this->rowCount($this->remote, 'host'));
-        self::assertSame(0, $this->rowCount($this->remote, 'poller_item'));
-        self::assertSame(0, $this->rowCount($this->primary, 'poller_command'));
-        self::assertSame(1, (int) $this->primary->query('SELECT poller_id FROM host')->fetchColumn());
-        $this->assertRestored();
-    }
-
-    public function testReturningCurrentOwnerCancelsStaleCommandWithoutRemoteConnection(): void
-    {
-        $this->primary->exec('UPDATE host SET poller_id=3');
-        $calls = 0;
-        $result = (new QueuedCollectorPurge(new \Kadupul\Platform\Infrastructure\Legacy\NativeReferenceWriteTransactionRunner()))->run($this->primary, 3, $this->command, function () use (&$calls): PDO {
-            $calls++;
-            return $this->remote;
-        }, static fn(): bool => throw new RuntimeException('Forbidden purge'));
-        self::assertSame('obsolete', $result);
-        self::assertSame(0, $calls);
-        self::assertSame(1, $this->rowCount($this->remote, 'host'));
-        self::assertSame(1, $this->rowCount($this->remote, 'poller_item'));
-        self::assertSame(0, $this->rowCount($this->primary, 'poller_command'));
-        $this->assertRestored();
-    }
-
-    public function testChangedTimestampRetainsNewerCommandAndRemoteCopy(): void
-    {
-        $this->primary->exec("UPDATE poller_command SET last_updated='2026-10-03 01:00:02'");
-        self::assertSame('changed', $this->execute(static fn(): bool => throw new RuntimeException('Forbidden purge')));
-        self::assertSame(1, $this->rowCount($this->primary, 'poller_command'));
-        self::assertSame(1, $this->rowCount($this->remote, 'host'));
-        $this->assertRestored();
-    }
-
-    public function testAbsentQueueCannotPurgeAnyCopy(): void
-    {
-        $this->primary->exec('DELETE FROM poller_command');
-        self::assertSame('changed', $this->execute(static fn(): bool => throw new RuntimeException('Forbidden purge')));
-        self::assertSame(1, $this->rowCount($this->remote, 'host'));
-        $this->assertRestored();
-    }
-
-    public function testAPrimaryDeviceWithoutACollectorStopsThePurge(): void
-    {
-        $this->primary->exec('UPDATE host SET poller_id = 0');
-        try {
-            $this->execute();
-            self::fail('A device with no collector was treated as moved.');
-        } catch (RuntimeException $error) {
-            self::assertSame('Primary collector identity unavailable', $error->getMessage());
-        }
-        self::assertSame(1, $this->rowCount($this->remote, 'host'));
-        self::assertSame(1, $this->rowCount($this->primary, 'poller_command'));
-    }
-
-    /**
-     * @param int $read Which read of the session variables comes back untyped.
-     * @param int $remaining Rows left on the collector.
-     */
-    #[\PHPUnit\Framework\Attributes\DataProvider('untypedSessionReads')]
-    public function testSessionVariablesThatAreNotTextAreNeverTrusted(int $read, string $message, int $remaining): void
-    {
-        $this->primary->setAttribute(PDO::ATTR_STATEMENT_CLASS, [QueuedPurgeUntypedVariables::class, [new \ArrayObject(['reads' => 0, 'untyped' => $read])]]);
-        try {
-            $this->execute();
-            self::fail('An untyped session variable was accepted.');
-        } catch (RuntimeException $error) {
-            self::assertSame($message, $error->getMessage());
-        }
-        self::assertSame($remaining, $this->rowCount($this->remote, 'host'));
-    }
-
     /** @return iterable<string, array{int, string, int}> */
     public static function untypedSessionReads(): iterable
     {
@@ -209,377 +142,14 @@ final class QueuedCollectorPurgeTest extends TestCase
         yield 'after restoring them' => [3, 'Collector session restoration failed', 0];
     }
 
-    public function testDeletedPrimaryDeviceStillAllowsItsLegitimateCleanup(): void
-    {
-        $this->primary->exec("UPDATE host SET poller_id=3,deleted='on'");
-        self::assertSame('purged', $this->execute());
-        self::assertSame(0, $this->rowCount($this->remote, 'host'));
-        self::assertSame(0, $this->rowCount($this->primary, 'poller_command'));
-        $this->assertRestored();
-    }
-
-    public function testMissingPrimaryDeviceStillAllowsVerifiedCleanup(): void
-    {
-        $this->primary->exec('DELETE FROM host');
-        self::assertSame('purged', $this->execute());
-        self::assertSame(0, $this->rowCount($this->remote, 'host'));
-        $this->assertRestored();
-    }
-
-    public function testFailedRemotePurgeRollsBackRemoteAndRetainsQueue(): void
-    {
-        $failure = null;
-        try {
-            $this->execute(static function (PDO $remote): bool {
-                $remote->exec('DELETE FROM host');
-                throw new RuntimeException('Actual callback failure');
-            });
-        } catch (RuntimeException $error) {
-            $failure = $error;
-        }
-        self::assertInstanceOf(RuntimeException::class, $failure);
-        self::assertSame('Actual callback failure', $failure->getMessage());
-        self::assertSame(1, $this->rowCount($this->remote, 'host'));
-        self::assertSame(1, $this->rowCount($this->primary, 'poller_command'));
-        $this->assertRestored();
-    }
-
-    public function testLateAcknowledgementMismatchRetainsCommandAfterCommittedRemoteAbsence(): void
-    {
-        $failure = null;
-        try {
-            $this->execute(function (PDO $remote): bool {
-                $remote->exec('DELETE FROM host');
-                $this->primary->exec("UPDATE poller_command SET time='2026-10-03 01:00:09'");
-                return true;
-            });
-        } catch (RuntimeException $error) {
-            $failure = $error;
-        }
-        self::assertInstanceOf(RuntimeException::class, $failure);
-        self::assertSame('Queued command acknowledgement changed', $failure->getMessage());
-        self::assertSame(0, $this->rowCount($this->remote, 'host'));
-        self::assertSame(1, $this->rowCount($this->primary, 'poller_command'));
-        self::assertSame('2026-10-03 01:00:00', $this->primary->query('SELECT time FROM poller_command')->fetchColumn());
-        $this->assertRestored();
-    }
-
-    public function testCallerOwnedPrimaryTransactionIsPreserved(): void
-    {
-        $this->primary->beginTransaction();
-        $failure = null;
-        try {
-            $this->execute();
-        } catch (RuntimeException $error) {
-            $failure = $error;
-        }
-        self::assertInstanceOf(RuntimeException::class, $failure);
-        self::assertSame('Owned collector transaction unavailable', $failure->getMessage());
-        self::assertTrue($this->primary->inTransaction());
-        self::assertSame(1, $this->rowCount($this->remote, 'host'));
-        $this->primary->rollBack();
-    }
-
-    public function testNontransactionalPrimaryQueueRefusesAllRemoteEffects(): void
-    {
-        $this->primary->exec('ALTER TABLE poller_command ENGINE=MyISAM');
-        $failure = null;
-        try {
-            $this->execute(static fn(): bool => throw new RuntimeException('Forbidden purge'));
-        } catch (RuntimeException $error) {
-            $failure = $error;
-        }
-        self::assertInstanceOf(RuntimeException::class, $failure);
-        self::assertStringContainsString('persistent transactional', $failure->getMessage());
-        self::assertSame(1, $this->rowCount($this->remote, 'host'));
-        self::assertSame(1, $this->rowCount($this->primary, 'poller_command'));
-        $this->assertRestored();
-    }
-
-    public function testOfflineCollectorCannotUseItsLocalQueueAsPrimary(): void
-    {
-        $this->expectException(RuntimeException::class);
-        QueuedCollectorPurge::primary(['poller_id' => 3,'connection' => 'offline'], ['local' => $this->remote], 'local', $this->primary);
-    }
-
-    public function testPrimaryAndOnlineCollectorResolveTheActualAuthoritativeConnection(): void
-    {
-        self::assertSame($this->primary, QueuedCollectorPurge::primary(['poller_id' => 1], ['primary' => $this->primary], 'primary', $this->remote));
-        self::assertSame($this->primary, QueuedCollectorPurge::primary(['poller_id' => 3,'connection' => 'online'], ['local' => $this->remote], 'local', $this->primary));
-    }
-
-    public function testNonPurgeAcknowledgementRetainsDifferentExactCommandBytes(): void
-    {
-        $other = ['action' => 99,'command' => '7:Unknown','time' => '2026-10-03 01:00:00','last_updated' => '2026-10-03 01:00:01'];
-        $this->primary->prepare('INSERT INTO poller_command VALUES (3,?,?,?,?)')->execute(array_values($other));
-        $this->primary->prepare('INSERT INTO poller_command VALUES (3,?,?,?,?)')->execute([99,'7:Another', $other['time'], $other['last_updated']]);
-        $failure = null;
-        try {
-            (new QueuedCollectorPurge(new \Kadupul\Platform\Infrastructure\Legacy\NativeReferenceWriteTransactionRunner()))->acknowledge($this->primary, 3, [...$other, 'command' => '7:Unknown ']);
-        } catch (RuntimeException $error) {
-            $failure = $error;
-        }
-        self::assertInstanceOf(RuntimeException::class, $failure);
-        self::assertSame('Queued command acknowledgement changed', $failure->getMessage());
-        self::assertSame(3, $this->rowCount($this->primary, 'poller_command'));
-        (new QueuedCollectorPurge(new \Kadupul\Platform\Infrastructure\Legacy\NativeReferenceWriteTransactionRunner()))->acknowledge($this->primary, 3, $other);
-        self::assertSame(2, $this->rowCount($this->primary, 'poller_command'));
-        self::assertSame('7:Another', $this->primary->query('SELECT command FROM poller_command WHERE action=99')->fetchColumn());
-    }
-
-    private function peer(string $role): PDO
+    protected function peer(string $role): PDO
     {
         $connection = new PDO(self::$dsns[$role], self::$user, self::$password, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
         $connection->exec('SET SESSION innodb_lock_wait_timeout = 1');
         return $connection;
     }
 
-    public function testActualPeerReturningAssignmentCannotOvertakeLockedPurge(): void
-    {
-        $primaryPeer = $this->peer('primary');
-        $remotePeer = $this->peer('remote');
-        $errors = [];
-        $result = $this->execute(function (PDO $remote) use ($primaryPeer, $remotePeer, &$errors): bool {
-            foreach ([[$primaryPeer, 'UPDATE host SET poller_id=3 WHERE id=7'], [$remotePeer, 'UPDATE host SET poller_id=3 WHERE id=7']] as [$peer, $sql]) {
-                try {
-                    $peer->exec($sql);
-                } catch (\PDOException $error) {
-                    $errors[] = $error->errorInfo[1] ?? null;
-                }
-            }
-            $remote->exec('DELETE FROM poller_item');
-            $remote->exec('DELETE FROM host');
-            return true;
-        });
-        self::assertSame('purged', $result);
-        self::assertSame([1205,1205], $errors);
-        self::assertSame(0, $this->rowCount($this->remote, 'host'));
-        self::assertSame(0, $this->rowCount($this->primary, 'poller_command'));
-        // A subsequent legitimate returning assignment succeeds after both owned locks release.
-        $primaryPeer->exec('UPDATE host SET poller_id=3 WHERE id=7');
-        $remotePeer->exec("INSERT INTO host VALUES(7,3,'')");
-        self::assertSame('3', (string) $primaryPeer->query('SELECT poller_id FROM host WHERE id=7')->fetchColumn());
-        self::assertSame(1, $this->rowCount($remotePeer, 'host'));
-        $this->assertRestored();
-    }
-
-    public function testMissingRemoteHostNextKeyLockBlocksReturningInsert(): void
-    {
-        $this->remote->exec('DELETE FROM host');
-        $peer = $this->peer('remote');
-        $failure = null;
-        $result = $this->execute(function (PDO $remote) use ($peer, &$failure): bool {
-            try {
-                $peer->exec("INSERT INTO host VALUES(7,3,'')");
-            } catch (\PDOException $error) {
-                $failure = $error;
-            }
-            $remote->exec('DELETE FROM poller_item');
-            return true;
-        });
-        self::assertSame('purged', $result);
-        self::assertInstanceOf(\PDOException::class, $failure);
-        self::assertSame(1205, $failure->errorInfo[1]);
-        self::assertSame(0, $this->rowCount($this->remote, 'host'));
-        $peer->exec("INSERT INTO host VALUES(7,3,'')");
-        self::assertSame(1, $this->rowCount($peer, 'host'));
-        $this->assertRestored();
-    }
-
-    public function testFalsePurgeOutcomeRollsBackAndRetainsExactCommand(): void
-    {
-        $failure = null;
-        try {
-            $this->execute(static function (PDO $remote): bool {
-                $remote->exec('DELETE FROM host');
-                return false;
-            });
-        } catch (RuntimeException $error) {
-            $failure = $error;
-        }
-        self::assertInstanceOf(RuntimeException::class, $failure);
-        self::assertSame('Collector purge could not be confirmed', $failure->getMessage());
-        self::assertSame(1, $this->rowCount($this->remote, 'host'));
-        self::assertSame($this->command['time'], $this->primary->query('SELECT time FROM poller_command')->fetchColumn());
-        $this->assertRestored();
-    }
-
-    public function testCallerOwnedRemoteTransactionIsNeitherCommittedNorRolledBack(): void
-    {
-        $this->remote->beginTransaction();
-        $this->remote->exec('DELETE FROM poller_item');
-        $failure = null;
-        try {
-            $this->execute();
-        } catch (RuntimeException $error) {
-            $failure = $error;
-        }
-        self::assertInstanceOf(RuntimeException::class, $failure);
-        self::assertSame('Owned collector transaction unavailable', $failure->getMessage());
-        self::assertTrue($this->remote->inTransaction());
-        self::assertSame(0, $this->rowCount($this->remote, 'poller_item'));
-        self::assertSame(1, $this->rowCount($this->primary, 'poller_command'));
-        $this->remote->rollBack();
-        self::assertSame(1, $this->rowCount($this->remote, 'poller_item'));
-        $this->assertRestored();
-    }
-
-    public function testReturningOwnerCommittedByAnotherSessionIsReadCurrently(): void
-    {
-        self::assertSame('1', (string) $this->primary->query('SELECT poller_id FROM host WHERE id=7')->fetchColumn());
-        $peer = $this->peer('primary');
-        $peer->beginTransaction();
-        $peer->exec('UPDATE host SET poller_id=3 WHERE id=7');
-        $peer->commit();
-        self::assertSame('obsolete', $this->execute(static fn(): bool => throw new RuntimeException('Forbidden purge')));
-        self::assertSame(1, $this->rowCount($this->remote, 'host'));
-        self::assertSame(0, $this->rowCount($this->primary, 'poller_command'));
-        $this->assertRestored();
-    }
-
-    public function testActualConsumerReturningAssignmentRetainsCurrentCopyAfterFetchedCommandCancellation(): void
-    {
-        $value = $this->consumer('return');
-        self::assertCount(1, $value['fetched']);
-        self::assertSame('3', (string) $value['primary_owner']);
-        self::assertSame([], $value['queue']);
-        self::assertSame('1', (string) $value['remote_host']);
-        self::assertSame('1', (string) $value['remote_polling']);
-        self::assertStringContainsString('Stale command skipped', implode("\n", $value['events']));
-        self::assertStringNotContainsString('Purged successfully', implode("\n", $value['events']));
-    }
-
-    public function testActualConsumerCurrentOwnerAcknowledgesWithoutDeletingCurrentCopy(): void
-    {
-        $value = $this->consumer('current');
-        self::assertSame([], $value['queue']);
-        self::assertSame('3', (string) $value['primary_owner']);
-        self::assertSame('1', (string) $value['remote_host']);
-        self::assertSame('1', (string) $value['remote_polling']);
-        self::assertStringContainsString('Stale command skipped', implode("\n", $value['events']));
-    }
-
-    public function testActualConsumerOfflineRoleFailureRetainsCommandAndCopy(): void
-    {
-        $value = $this->consumer('offline');
-        self::assertCount(1, $value['queue']);
-        self::assertSame($this->command['command'], $value['queue'][0]['command']);
-        self::assertSame($this->command['time'], $value['queue'][0]['time']);
-        self::assertSame('1', (string) $value['remote_host']);
-        self::assertStringContainsString('verify persisted state before retry', implode("\n", $value['events']));
-        self::assertStringNotContainsString('Purged successfully', implode("\n", $value['events']));
-    }
-
-    public function testActualConsumerUnknownCommandAcknowledgesOnlyFetchedIdentity(): void
-    {
-        $value = $this->consumer('unknown');
-        self::assertCount(1, $value['queue']);
-        self::assertSame('7:Added', $value['queue'][0]['command']);
-        self::assertSame('88', (string) $value['queue'][0]['action']);
-        self::assertSame('1', (string) $value['remote_host']);
-        self::assertStringContainsString('Unknown poller command issued', implode("\n", $value['events']));
-    }
-
-    public function testActualConsumerEmptyQueueDoesNotTouchCurrentCopy(): void
-    {
-        $value = $this->consumer('empty');
-        self::assertSame([], $value['fetched']);
-        self::assertSame([], $value['queue']);
-        self::assertSame('1', (string) $value['remote_host']);
-        self::assertSame('1', (string) $value['remote_polling']);
-        self::assertSame([], $value['events']);
-    }
-
-
-    public function testPostCommitRestorationFaultDoesNotInventRetainedCommand(): void
-    {
-        $this->primary = new QueuedPurgeFaultPdo(self::$dsns['primary'], self::$user, self::$password, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-        $failure = null;
-        try {
-            $this->execute();
-        } catch (RuntimeException $error) {
-            $failure = $error;
-        }
-        self::assertInstanceOf(RuntimeException::class, $failure);
-        self::assertSame('Collector session restoration failed', $failure->getMessage());
-        self::assertFalse($this->primary->inTransaction());
-        self::assertSame(0, $this->rowCount($this->remote, 'host'));
-        self::assertSame(0, $this->rowCount($this->remote, 'poller_item'));
-        self::assertSame(0, $this->rowCount($this->primary, 'poller_command'));
-    }
-
-    public function testActualConsumerPostCommitRestorationFailureLogsUncertaintyWithQueueGone(): void
-    {
-        $value = $this->consumer('restore-fault');
-        self::assertSame([], $value['queue']);
-        self::assertSame('3', (string) $value['primary_owner']);
-        self::assertSame('1', (string) $value['remote_host']);
-        self::assertStringContainsString('verify persisted state before retry', implode("\n", $value['events']));
-        self::assertStringNotContainsString('retained for retry', implode("\n", $value['events']));
-        self::assertStringNotContainsString('Purged successfully', implode("\n", $value['events']));
-    }
-
-    public function testActualConsumerPostDeleteReadFailureLogsUncertaintyWithQueueGone(): void
-    {
-        $value = $this->consumer('ack-fault');
-        self::assertSame([], $value['queue']);
-        self::assertSame('1', (string) $value['remote_host']);
-        self::assertStringContainsString('acknowledgement could not be confirmed; verify persisted state', implode("\n", $value['events']));
-        self::assertStringNotContainsString('retained for retry', implode("\n", $value['events']));
-    }
-
-
-    public function testActualHealthyConsumerPurgesAllDependentsBeforeAcknowledgingWithoutEnqueue(): void
-    {
-        $value = $this->consumer('healthy');
-        $this->assertHealthyDependencyIdentity($value);
-        self::assertSame([], $value['queue']);
-        self::assertSame('1', (string) $value['primary_owner']);
-        foreach ($value['dependents'] as $table => $count) {
-            self::assertSame(0, $count, $table);
-        }
-        self::assertStringContainsString('Purged successfully', implode("\n", $value['events']));
-        self::assertStringNotContainsString('ERROR', implode("\n", $value['events']));
-    }
-
-    public function testActualHealthyConsumerFailedRemoteDeleteRestoresAllDependentsAndRetainsCommand(): void
-    {
-        $value = $this->consumer('healthy-fail');
-        $this->assertHealthyDependencyIdentity($value);
-        self::assertCount(1, $value['queue']);
-        self::assertSame($this->command['time'], $value['queue'][0]['time']);
-        foreach ($value['dependents'] as $table => $count) {
-            self::assertSame(1, $count, $table);
-        }
-        self::assertStringContainsString('verify persisted state before retry', implode("\n", $value['events']));
-        self::assertStringNotContainsString('Purged successfully', implode("\n", $value['events']));
-    }
-
-    public function testActualHealthyConsumerDeletedCurrentDeviceAllowsLegitimateCleanup(): void
-    {
-        $value = $this->consumer('healthy-deleted');
-        $this->assertHealthyDependencyIdentity($value);
-        self::assertSame([], $value['queue']);
-        self::assertSame('3', (string) $value['primary_owner']);
-        foreach ($value['dependents'] as $table => $count) {
-            self::assertSame(0, $count, $table);
-        }
-        self::assertStringContainsString('Purged successfully', implode("\n", $value['events']));
-    }
-
-    public function testActualHealthyConsumerMissingPrimaryDeviceAllowsVerifiedLegitimateCleanup(): void
-    {
-        $value = $this->consumer('healthy-missing');
-        $this->assertHealthyDependencyIdentity($value);
-        self::assertSame([], $value['queue']);
-        self::assertFalse($value['primary_owner']);
-        foreach ($value['dependents'] as $table => $count) {
-            self::assertSame(0, $count, $table);
-        }
-        self::assertStringContainsString('Purged successfully', implode("\n", $value['events']));
-    }
-
-    private function assertHealthyDependencyIdentity(array $value): void
+    protected function assertHealthyDependencyIdentity(array $value): void
     {
         self::assertSame(hash_file('sha256', dirname(__DIR__, 2) . '/lib/api_device.php'), $value['api_sha256']);
         self::assertSame(hash_file('sha256', dirname(__DIR__, 2) . '/src/Inventory/Infrastructure/Legacy/DeviceCollectorReplication.php'), $value['verifier_sha256']);
@@ -593,7 +163,7 @@ final class QueuedCollectorPurgeTest extends TestCase
         self::assertSame(1, $value['unselected_polling']);
     }
 
-    private function consumer(string $mode): array
+    protected function consumer(string $mode): array
     {
         $process = new \Symfony\Component\Process\Process([PHP_BINARY, '-d', 'zend.exception_ignore_args=1', dirname(__DIR__) . '/Fixtures/queued-collector-consumer-native.php', $mode], dirname(__DIR__, 2), ['KADUPUL_PURGE_PRIMARY_DSN' => self::$dsns['primary'], 'KADUPUL_PURGE_REMOTE_DSN' => self::$dsns['remote'], 'KADUPUL_TEST_MYSQL_USER' => self::$user, 'KADUPUL_TEST_MYSQL_PASSWORD' => self::$password], timeout: 45);
         $process->run();
@@ -605,6 +175,412 @@ final class QueuedCollectorPurgeTest extends TestCase
         return $value;
     }
 }
+
+pest()->extend(QueuedCollectorPurgeFixture::class);
+
+dataset('untyped session reads', QueuedCollectorPurgeFixture::untypedSessionReads(...));
+
+test('healthy purge commits remote absence before exact acknowledgement', function (): void {
+    expect($this->execute())->toBe('purged');
+    expect($this->observations)->toBe([[true, true], 0]);
+    expect($this->rowCount($this->remote, 'host'))->toBe(0);
+    expect($this->rowCount($this->remote, 'poller_item'))->toBe(0);
+    expect($this->rowCount($this->primary, 'poller_command'))->toBe(0);
+    expect((int) $this->primary->query('SELECT poller_id FROM host')->fetchColumn())->toBe(1);
+    $this->assertRestored();
+});
+
+test('returning current owner cancels stale command without remote connection', function (): void {
+    $this->primary->exec('UPDATE host SET poller_id=3');
+    $calls = 0;
+    $result = (new QueuedCollectorPurge(new \Kadupul\Platform\Infrastructure\Legacy\NativeReferenceWriteTransactionRunner()))->run($this->primary, 3, $this->command, function () use (&$calls): PDO {
+        $calls++;
+        return $this->remote;
+    }, static fn(): bool => throw new RuntimeException('Forbidden purge'));
+    expect($result)->toBe('obsolete');
+    expect($calls)->toBe(0);
+    expect($this->rowCount($this->remote, 'host'))->toBe(1);
+    expect($this->rowCount($this->remote, 'poller_item'))->toBe(1);
+    expect($this->rowCount($this->primary, 'poller_command'))->toBe(0);
+    $this->assertRestored();
+});
+
+test('changed timestamp retains newer command and remote copy', function (): void {
+    $this->primary->exec("UPDATE poller_command SET last_updated='2026-10-03 01:00:02'");
+    expect($this->execute(static fn(): bool => throw new RuntimeException('Forbidden purge')))->toBe('changed');
+    expect($this->rowCount($this->primary, 'poller_command'))->toBe(1);
+    expect($this->rowCount($this->remote, 'host'))->toBe(1);
+    $this->assertRestored();
+});
+
+test('absent queue cannot purge any copy', function (): void {
+    $this->primary->exec('DELETE FROM poller_command');
+    expect($this->execute(static fn(): bool => throw new RuntimeException('Forbidden purge')))->toBe('changed');
+    expect($this->rowCount($this->remote, 'host'))->toBe(1);
+    $this->assertRestored();
+});
+
+test('a primary device without a collector stops the purge', function (): void {
+    $this->primary->exec('UPDATE host SET poller_id = 0');
+    try {
+        $this->execute();
+        self::fail('A device with no collector was treated as moved.');
+    } catch (RuntimeException $error) {
+        expect($error->getMessage())->toBe('Primary collector identity unavailable');
+    }
+    expect($this->rowCount($this->remote, 'host'))->toBe(1);
+    expect($this->rowCount($this->primary, 'poller_command'))->toBe(1);
+});
+
+/**
+ * @param int $read Which read of the session variables comes back untyped.
+ * @param int $remaining Rows left on the collector.
+ */
+test('session variables that are not text are never trusted', function (int $read, string $message, int $remaining): void {
+    $this->primary->setAttribute(PDO::ATTR_STATEMENT_CLASS, [QueuedPurgeUntypedVariables::class, [new \ArrayObject(['reads' => 0, 'untyped' => $read])]]);
+    try {
+        $this->execute();
+        self::fail('An untyped session variable was accepted.');
+    } catch (RuntimeException $error) {
+        expect($error->getMessage())->toBe($message);
+    }
+    expect($this->rowCount($this->remote, 'host'))->toBe($remaining);
+})->with('untyped session reads');
+
+test('deleted primary device still allows its legitimate cleanup', function (): void {
+    $this->primary->exec("UPDATE host SET poller_id=3,deleted='on'");
+    expect($this->execute())->toBe('purged');
+    expect($this->rowCount($this->remote, 'host'))->toBe(0);
+    expect($this->rowCount($this->primary, 'poller_command'))->toBe(0);
+    $this->assertRestored();
+});
+
+test('missing primary device still allows verified cleanup', function (): void {
+    $this->primary->exec('DELETE FROM host');
+    expect($this->execute())->toBe('purged');
+    expect($this->rowCount($this->remote, 'host'))->toBe(0);
+    $this->assertRestored();
+});
+
+test('failed remote purge rolls back remote and retains queue', function (): void {
+    $failure = null;
+    try {
+        $this->execute(static function (PDO $remote): bool {
+            $remote->exec('DELETE FROM host');
+            throw new RuntimeException('Actual callback failure');
+        });
+    } catch (RuntimeException $error) {
+        $failure = $error;
+    }
+    expect($failure)->toBeInstanceOf(RuntimeException::class);
+    expect($failure->getMessage())->toBe('Actual callback failure');
+    expect($this->rowCount($this->remote, 'host'))->toBe(1);
+    expect($this->rowCount($this->primary, 'poller_command'))->toBe(1);
+    $this->assertRestored();
+});
+
+test('late acknowledgement mismatch retains command after committed remote absence', function (): void {
+    $failure = null;
+    try {
+        $this->execute(function (PDO $remote): bool {
+            $remote->exec('DELETE FROM host');
+            $this->primary->exec("UPDATE poller_command SET time='2026-10-03 01:00:09'");
+            return true;
+        });
+    } catch (RuntimeException $error) {
+        $failure = $error;
+    }
+    expect($failure)->toBeInstanceOf(RuntimeException::class);
+    expect($failure->getMessage())->toBe('Queued command acknowledgement changed');
+    expect($this->rowCount($this->remote, 'host'))->toBe(0);
+    expect($this->rowCount($this->primary, 'poller_command'))->toBe(1);
+    expect($this->primary->query('SELECT time FROM poller_command')->fetchColumn())->toBe('2026-10-03 01:00:00');
+    $this->assertRestored();
+});
+
+test('caller owned primary transaction is preserved', function (): void {
+    $this->primary->beginTransaction();
+    $failure = null;
+    try {
+        $this->execute();
+    } catch (RuntimeException $error) {
+        $failure = $error;
+    }
+    expect($failure)->toBeInstanceOf(RuntimeException::class);
+    expect($failure->getMessage())->toBe('Owned collector transaction unavailable');
+    expect($this->primary->inTransaction())->toBeTrue();
+    expect($this->rowCount($this->remote, 'host'))->toBe(1);
+    $this->primary->rollBack();
+});
+
+test('nontransactional primary queue refuses all remote effects', function (): void {
+    $this->primary->exec('ALTER TABLE poller_command ENGINE=MyISAM');
+    $failure = null;
+    try {
+        $this->execute(static fn(): bool => throw new RuntimeException('Forbidden purge'));
+    } catch (RuntimeException $error) {
+        $failure = $error;
+    }
+    expect($failure)->toBeInstanceOf(RuntimeException::class);
+    expect($failure->getMessage())->toContain('persistent transactional');
+    expect($this->rowCount($this->remote, 'host'))->toBe(1);
+    expect($this->rowCount($this->primary, 'poller_command'))->toBe(1);
+    $this->assertRestored();
+});
+
+test('offline collector cannot use its local queue as primary', function (): void {
+    $this->expectException(RuntimeException::class);
+    QueuedCollectorPurge::primary(['poller_id' => 3,'connection' => 'offline'], ['local' => $this->remote], 'local', $this->primary);
+});
+
+test('primary and online collector resolve the actual authoritative connection', function (): void {
+    expect(QueuedCollectorPurge::primary(['poller_id' => 1], ['primary' => $this->primary], 'primary', $this->remote))->toBe($this->primary);
+    expect(QueuedCollectorPurge::primary(['poller_id' => 3,'connection' => 'online'], ['local' => $this->remote], 'local', $this->primary))->toBe($this->primary);
+});
+
+test('non purge acknowledgement retains different exact command bytes', function (): void {
+    $other = ['action' => 99,'command' => '7:Unknown','time' => '2026-10-03 01:00:00','last_updated' => '2026-10-03 01:00:01'];
+    $this->primary->prepare('INSERT INTO poller_command VALUES (3,?,?,?,?)')->execute(array_values($other));
+    $this->primary->prepare('INSERT INTO poller_command VALUES (3,?,?,?,?)')->execute([99,'7:Another', $other['time'], $other['last_updated']]);
+    $failure = null;
+    try {
+        (new QueuedCollectorPurge(new \Kadupul\Platform\Infrastructure\Legacy\NativeReferenceWriteTransactionRunner()))->acknowledge($this->primary, 3, [...$other, 'command' => '7:Unknown ']);
+    } catch (RuntimeException $error) {
+        $failure = $error;
+    }
+    expect($failure)->toBeInstanceOf(RuntimeException::class);
+    expect($failure->getMessage())->toBe('Queued command acknowledgement changed');
+    expect($this->rowCount($this->primary, 'poller_command'))->toBe(3);
+    (new QueuedCollectorPurge(new \Kadupul\Platform\Infrastructure\Legacy\NativeReferenceWriteTransactionRunner()))->acknowledge($this->primary, 3, $other);
+    expect($this->rowCount($this->primary, 'poller_command'))->toBe(2);
+    expect($this->primary->query('SELECT command FROM poller_command WHERE action=99')->fetchColumn())->toBe('7:Another');
+});
+
+test('actual peer returning assignment cannot overtake locked purge', function (): void {
+    $primaryPeer = $this->peer('primary');
+    $remotePeer = $this->peer('remote');
+    $errors = [];
+    $result = $this->execute(function (PDO $remote) use ($primaryPeer, $remotePeer, &$errors): bool {
+        foreach ([[$primaryPeer, 'UPDATE host SET poller_id=3 WHERE id=7'], [$remotePeer, 'UPDATE host SET poller_id=3 WHERE id=7']] as [$peer, $sql]) {
+            try {
+                $peer->exec($sql);
+            } catch (\PDOException $error) {
+                $errors[] = $error->errorInfo[1] ?? null;
+            }
+        }
+        $remote->exec('DELETE FROM poller_item');
+        $remote->exec('DELETE FROM host');
+        return true;
+    });
+    expect($result)->toBe('purged');
+    expect($errors)->toBe([1205,1205]);
+    expect($this->rowCount($this->remote, 'host'))->toBe(0);
+    expect($this->rowCount($this->primary, 'poller_command'))->toBe(0);
+    // A subsequent legitimate returning assignment succeeds after both owned locks release.
+    $primaryPeer->exec('UPDATE host SET poller_id=3 WHERE id=7');
+    $remotePeer->exec("INSERT INTO host VALUES(7,3,'')");
+    expect((string) $primaryPeer->query('SELECT poller_id FROM host WHERE id=7')->fetchColumn())->toBe('3');
+    expect($this->rowCount($remotePeer, 'host'))->toBe(1);
+    $this->assertRestored();
+});
+
+test('missing remote host next key lock blocks returning insert', function (): void {
+    $this->remote->exec('DELETE FROM host');
+    $peer = $this->peer('remote');
+    $failure = null;
+    $result = $this->execute(function (PDO $remote) use ($peer, &$failure): bool {
+        try {
+            $peer->exec("INSERT INTO host VALUES(7,3,'')");
+        } catch (\PDOException $error) {
+            $failure = $error;
+        }
+        $remote->exec('DELETE FROM poller_item');
+        return true;
+    });
+    expect($result)->toBe('purged');
+    expect($failure)->toBeInstanceOf(\PDOException::class);
+    expect($failure->errorInfo[1])->toBe(1205);
+    expect($this->rowCount($this->remote, 'host'))->toBe(0);
+    $peer->exec("INSERT INTO host VALUES(7,3,'')");
+    expect($this->rowCount($peer, 'host'))->toBe(1);
+    $this->assertRestored();
+});
+
+test('false purge outcome rolls back and retains exact command', function (): void {
+    $failure = null;
+    try {
+        $this->execute(static function (PDO $remote): bool {
+            $remote->exec('DELETE FROM host');
+            return false;
+        });
+    } catch (RuntimeException $error) {
+        $failure = $error;
+    }
+    expect($failure)->toBeInstanceOf(RuntimeException::class);
+    expect($failure->getMessage())->toBe('Collector purge could not be confirmed');
+    expect($this->rowCount($this->remote, 'host'))->toBe(1);
+    expect($this->primary->query('SELECT time FROM poller_command')->fetchColumn())->toBe($this->command['time']);
+    $this->assertRestored();
+});
+
+test('caller owned remote transaction is neither committed nor rolled back', function (): void {
+    $this->remote->beginTransaction();
+    $this->remote->exec('DELETE FROM poller_item');
+    $failure = null;
+    try {
+        $this->execute();
+    } catch (RuntimeException $error) {
+        $failure = $error;
+    }
+    expect($failure)->toBeInstanceOf(RuntimeException::class);
+    expect($failure->getMessage())->toBe('Owned collector transaction unavailable');
+    expect($this->remote->inTransaction())->toBeTrue();
+    expect($this->rowCount($this->remote, 'poller_item'))->toBe(0);
+    expect($this->rowCount($this->primary, 'poller_command'))->toBe(1);
+    $this->remote->rollBack();
+    expect($this->rowCount($this->remote, 'poller_item'))->toBe(1);
+    $this->assertRestored();
+});
+
+test('returning owner committed by another session is read currently', function (): void {
+    expect((string) $this->primary->query('SELECT poller_id FROM host WHERE id=7')->fetchColumn())->toBe('1');
+    $peer = $this->peer('primary');
+    $peer->beginTransaction();
+    $peer->exec('UPDATE host SET poller_id=3 WHERE id=7');
+    $peer->commit();
+    expect($this->execute(static fn(): bool => throw new RuntimeException('Forbidden purge')))->toBe('obsolete');
+    expect($this->rowCount($this->remote, 'host'))->toBe(1);
+    expect($this->rowCount($this->primary, 'poller_command'))->toBe(0);
+    $this->assertRestored();
+});
+
+test('actual consumer returning assignment retains current copy after fetched command cancellation', function (): void {
+    $value = $this->consumer('return');
+    expect($value['fetched'])->toHaveCount(1);
+    expect((string) $value['primary_owner'])->toBe('3');
+    expect($value['queue'])->toBe([]);
+    expect((string) $value['remote_host'])->toBe('1');
+    expect((string) $value['remote_polling'])->toBe('1');
+    expect(implode("\n", $value['events']))->toContain('Stale command skipped');
+    self::assertStringNotContainsString('Purged successfully', implode("\n", $value['events']));
+});
+
+test('actual consumer current owner acknowledges without deleting current copy', function (): void {
+    $value = $this->consumer('current');
+    expect($value['queue'])->toBe([]);
+    expect((string) $value['primary_owner'])->toBe('3');
+    expect((string) $value['remote_host'])->toBe('1');
+    expect((string) $value['remote_polling'])->toBe('1');
+    expect(implode("\n", $value['events']))->toContain('Stale command skipped');
+});
+
+test('actual consumer offline role failure retains command and copy', function (): void {
+    $value = $this->consumer('offline');
+    expect($value['queue'])->toHaveCount(1);
+    expect($value['queue'][0]['command'])->toBe($this->command['command']);
+    expect($value['queue'][0]['time'])->toBe($this->command['time']);
+    expect((string) $value['remote_host'])->toBe('1');
+    expect(implode("\n", $value['events']))->toContain('verify persisted state before retry');
+    self::assertStringNotContainsString('Purged successfully', implode("\n", $value['events']));
+});
+
+test('actual consumer unknown command acknowledges only fetched identity', function (): void {
+    $value = $this->consumer('unknown');
+    expect($value['queue'])->toHaveCount(1);
+    expect($value['queue'][0]['command'])->toBe('7:Added');
+    expect((string) $value['queue'][0]['action'])->toBe('88');
+    expect((string) $value['remote_host'])->toBe('1');
+    expect(implode("\n", $value['events']))->toContain('Unknown poller command issued');
+});
+
+test('actual consumer empty queue does not touch current copy', function (): void {
+    $value = $this->consumer('empty');
+    expect($value['fetched'])->toBe([]);
+    expect($value['queue'])->toBe([]);
+    expect((string) $value['remote_host'])->toBe('1');
+    expect((string) $value['remote_polling'])->toBe('1');
+    expect($value['events'])->toBe([]);
+});
+
+test('post commit restoration fault does not invent retained command', function (): void {
+    $this->primary = new QueuedPurgeFaultPdo(self::$dsns['primary'], self::$user, self::$password, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $failure = null;
+    try {
+        $this->execute();
+    } catch (RuntimeException $error) {
+        $failure = $error;
+    }
+    expect($failure)->toBeInstanceOf(RuntimeException::class);
+    expect($failure->getMessage())->toBe('Collector session restoration failed');
+    expect($this->primary->inTransaction())->toBeFalse();
+    expect($this->rowCount($this->remote, 'host'))->toBe(0);
+    expect($this->rowCount($this->remote, 'poller_item'))->toBe(0);
+    expect($this->rowCount($this->primary, 'poller_command'))->toBe(0);
+});
+
+test('actual consumer post commit restoration failure logs uncertainty with queue gone', function (): void {
+    $value = $this->consumer('restore-fault');
+    expect($value['queue'])->toBe([]);
+    expect((string) $value['primary_owner'])->toBe('3');
+    expect((string) $value['remote_host'])->toBe('1');
+    expect(implode("\n", $value['events']))->toContain('verify persisted state before retry');
+    self::assertStringNotContainsString('retained for retry', implode("\n", $value['events']));
+    self::assertStringNotContainsString('Purged successfully', implode("\n", $value['events']));
+});
+
+test('actual consumer post delete read failure logs uncertainty with queue gone', function (): void {
+    $value = $this->consumer('ack-fault');
+    expect($value['queue'])->toBe([]);
+    expect((string) $value['remote_host'])->toBe('1');
+    expect(implode("\n", $value['events']))->toContain('acknowledgement could not be confirmed; verify persisted state');
+    self::assertStringNotContainsString('retained for retry', implode("\n", $value['events']));
+});
+
+test('actual healthy consumer purges all dependents before acknowledging without enqueue', function (): void {
+    $value = $this->consumer('healthy');
+    $this->assertHealthyDependencyIdentity($value);
+    expect($value['queue'])->toBe([]);
+    expect((string) $value['primary_owner'])->toBe('1');
+    foreach ($value['dependents'] as $table => $count) {
+        expect($count)->toBe(0, $table);
+    }
+    expect(implode("\n", $value['events']))->toContain('Purged successfully');
+    self::assertStringNotContainsString('ERROR', implode("\n", $value['events']));
+});
+
+test('actual healthy consumer failed remote delete restores all dependents and retains command', function (): void {
+    $value = $this->consumer('healthy-fail');
+    $this->assertHealthyDependencyIdentity($value);
+    expect($value['queue'])->toHaveCount(1);
+    expect($value['queue'][0]['time'])->toBe($this->command['time']);
+    foreach ($value['dependents'] as $table => $count) {
+        expect($count)->toBe(1, $table);
+    }
+    expect(implode("\n", $value['events']))->toContain('verify persisted state before retry');
+    self::assertStringNotContainsString('Purged successfully', implode("\n", $value['events']));
+});
+
+test('actual healthy consumer deleted current device allows legitimate cleanup', function (): void {
+    $value = $this->consumer('healthy-deleted');
+    $this->assertHealthyDependencyIdentity($value);
+    expect($value['queue'])->toBe([]);
+    expect((string) $value['primary_owner'])->toBe('3');
+    foreach ($value['dependents'] as $table => $count) {
+        expect($count)->toBe(0, $table);
+    }
+    expect(implode("\n", $value['events']))->toContain('Purged successfully');
+});
+
+test('actual healthy consumer missing primary device allows verified legitimate cleanup', function (): void {
+    $value = $this->consumer('healthy-missing');
+    $this->assertHealthyDependencyIdentity($value);
+    expect($value['queue'])->toBe([]);
+    expect($value['primary_owner'])->toBeFalse();
+    foreach ($value['dependents'] as $table => $count) {
+        expect($count)->toBe(0, $table);
+    }
+    expect(implode("\n", $value['events']))->toContain('Purged successfully');
+});
 
 /** Native server failure injection; all transaction/row operations remain PDO. */
 final class QueuedPurgeFaultPdo extends PDO

@@ -1,455 +1,406 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\CliConsoleAccess;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Kadupul\IdentityAccess\Contract\OperatorDatabase;
 use Kadupul\IdentityAccess\Infrastructure\Cli\CliConsoleAccess;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
-final class CliConsoleAccessTest extends TestCase
+beforeEach(function (): void {
+    $this->db = seeded();
+});
+
+function seeded(): Connection
 {
-    private Connection $db;
-
-    protected function setUp(): void
-    {
-        $this->db = $this->seeded();
-    }
-
-    private function seeded(): Connection
-    {
-        $db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
-        // NOCASE stands in for MySQL's case-insensitive username collation.
-        foreach ([
-            "CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)",
-            "CREATE TABLE user_auth (id INTEGER PRIMARY KEY, username TEXT COLLATE NOCASE, realm INTEGER,
+    $db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    // NOCASE stands in for MySQL's case-insensitive username collation.
+    foreach ([
+        "CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)",
+        "CREATE TABLE user_auth (id INTEGER PRIMARY KEY, username TEXT COLLATE NOCASE, realm INTEGER,
                     enabled TEXT, locked TEXT, must_change_password TEXT)",
-            "CREATE TABLE user_auth_realm (user_id INTEGER, realm_id INTEGER)",
-            "CREATE TABLE user_auth_group (id INTEGER, enabled TEXT)",
-            "CREATE TABLE user_auth_group_members (group_id INTEGER, user_id INTEGER)",
-            "CREATE TABLE user_auth_group_realm (group_id INTEGER, realm_id INTEGER)",
-            "INSERT INTO user_auth VALUES (1, 'admin', 0, 'on', '', ''), (2, 'ops', 0, 'on', '', ''),
+        "CREATE TABLE user_auth_realm (user_id INTEGER, realm_id INTEGER)",
+        "CREATE TABLE user_auth_group (id INTEGER, enabled TEXT)",
+        "CREATE TABLE user_auth_group_members (group_id INTEGER, user_id INTEGER)",
+        "CREATE TABLE user_auth_group_realm (group_id INTEGER, realm_id INTEGER)",
+        "INSERT INTO user_auth VALUES (1, 'admin', 0, 'on', '', ''), (2, 'ops', 0, 'on', '', ''),
                     (3, 'locked', 0, 'on', 'on', ''), (4, 'off', 0, '', '', ''), (5, 'guest', 0, 'on', '', ''),
                     (6, 'pending', 0, 'on', '', 'on'), (7, 'noconsole', 0, 'on', '', ''),
                     (8, 'dup', 0, 'on', '', ''), (9, 'dup', 3, 'on', '', ''),
                     (10, 'twin', 0, 'on', '', ''), (11, 'TWIN', 3, 'on', '', '')",
-            "INSERT INTO user_auth_realm VALUES (1, 15), (1, 8), (3, 15), (3, 8), (4, 15), (4, 8),
+        "INSERT INTO user_auth_realm VALUES (1, 15), (1, 8), (3, 15), (3, 8), (4, 15), (4, 8),
                     (5, 8), (6, 8), (6, 15), (7, 15), (8, 8), (9, 8), (10, 8), (11, 8)",
-            "INSERT INTO user_auth_group VALUES (9, 'on')",
-            "INSERT INTO user_auth_group_members VALUES (9, 2)",
-            "INSERT INTO user_auth_group_realm VALUES (9, 15), (9, 8)",
-        ] as $statement) {
-            $db->executeStatement($statement);
-        }
-
-        return $db;
+        "INSERT INTO user_auth_group VALUES (9, 'on')",
+        "INSERT INTO user_auth_group_members VALUES (9, 2)",
+        "INSERT INTO user_auth_group_realm VALUES (9, 15), (9, 8)",
+    ] as $statement) {
+        $db->executeStatement($statement);
     }
 
-    private function access(?string $as): CliConsoleAccess
-    {
-        $access = new CliConsoleAccess($this->db, $this->db);
-        $access->select($as, OperatorDatabase::Local);
+    return $db;
+}
 
-        return $access;
-    }
+function access(?string $as): CliConsoleAccess
+{
+    $access = new CliConsoleAccess(test()->db, test()->db);
+    $access->select($as, OperatorDatabase::Local);
 
-    public function testAdminUserSettingIsTheDefaultActor(): void
-    {
-        $this->db->executeStatement("INSERT INTO settings VALUES ('admin_user', '1')");
-        $actor = $this->access(null)->actor();
-        self::assertSame([1, 'admin'], [$actor?->id, $actor?->username]);
-        self::assertTrue($this->access(null)->canAdministerInstallation($actor));
-    }
+    return $access;
+}
 
-    public function testNamedOperatorGetsRealmThroughGroup(): void
-    {
-        $access = $this->access('ops');
-        $actor = $access->actor();
-        self::assertSame(2, $actor?->id);
-        self::assertTrue($access->canAdministerInstallation($actor));
-        // Membership alone grants nothing; only the group's own realm 15 row does.
-        $this->db->executeStatement('DELETE FROM user_auth_group_realm WHERE group_id = 9 AND realm_id = 15');
-        self::assertSame(2, $access->actor()?->id);
-        self::assertFalse($access->canAdministerInstallation($actor));
-    }
+test('admin user setting is the default actor', function (): void {
+    $this->db->executeStatement("INSERT INTO settings VALUES ('admin_user', '1')");
+    $actor = access(null)->actor();
+    expect([$actor?->id, $actor?->username])->toBe([1, 'admin'])
+        ->and(access(null)->canAdministerInstallation($actor))->toBeTrue();
+});
 
-    public function testUpgradeRealmComesDirectlyOrFromAnEnabledGroupOnly(): void
-    {
-        $this->db->executeStatement("INSERT INTO settings VALUES ('admin_user', '1')");
-        $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (1, 26)');
-        $admin = $this->access(null);
-        self::assertTrue($admin->canUpgradeInstallation($admin->actor() ?? self::fail('admin resolves')));
-        $ops = $this->access('ops');
-        $actor = $ops->actor() ?? self::fail('ops resolves');
-        // Group 9 grants realms 8 and 15: enough to analyze, not to change the schema.
-        self::assertTrue($ops->canAdministerInstallation($actor));
-        self::assertFalse($ops->canUpgradeInstallation($actor));
-        $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 26)');
-        self::assertTrue($ops->canUpgradeInstallation($actor));
-        $this->db->executeStatement("UPDATE user_auth_group SET enabled = '' WHERE id = 9");
-        self::assertFalse($ops->canUpgradeInstallation($actor));
-    }
+test('named operator gets realm through group', function (): void {
+    $access = access('ops');
+    $actor = $access->actor();
+    expect($actor?->id)->toBe(2)
+        ->and($access->canAdministerInstallation($actor))->toBeTrue();
+    // Membership alone grants nothing; only the group's own realm 15 row does.
+    $this->db->executeStatement('DELETE FROM user_auth_group_realm WHERE group_id = 9 AND realm_id = 15');
+    expect($access->actor()?->id)->toBe(2)
+        ->and($access->canAdministerInstallation($actor))->toBeFalse();
+});
 
-    /** Admin (direct realm 15) and ops (realm 15 through group 9 only) under the realm 26 fallback. */
-    private function upgradeGrants(): array
-    {
-        $admin = $this->access('admin');
-        $ops = $this->access('ops');
+test('upgrade realm comes directly or from an enabled group only', function (): void {
+    $this->db->executeStatement("INSERT INTO settings VALUES ('admin_user', '1')");
+    $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (1, 26)');
+    $admin = access(null);
+    expect($admin->canUpgradeInstallation($admin->actor() ?? $this->fail('admin resolves')))->toBeTrue();
+    $ops = access('ops');
+    $actor = $ops->actor() ?? $this->fail('ops resolves');
+    // Group 9 grants realms 8 and 15: enough to analyze, not to change the schema.
+    expect($ops->canAdministerInstallation($actor))->toBeTrue()
+        ->and($ops->canUpgradeInstallation($actor))->toBeFalse();
+    $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 26)');
+    expect($ops->canUpgradeInstallation($actor))->toBeTrue();
+    $this->db->executeStatement("UPDATE user_auth_group SET enabled = '' WHERE id = 9");
+    expect($ops->canUpgradeInstallation($actor))->toBeFalse();
+});
+
+/** Admin (direct realm 15) and ops (realm 15 through group 9 only) under the realm 26 fallback. */
+function upgradeGrants(): array
+{
+    $admin = access('admin');
+    $ops = access('ops');
+
+    return [
+        $admin->canUpgradeInstallation($admin->actor() ?? test()->fail('admin resolves')),
+        $ops->canUpgradeInstallation($ops->actor() ?? test()->fail('ops resolves')),
+    ];
+}
+
+test('with no realm 26 holder a direct realm 15 holder may upgrade', function (): void {
+    expect(upgradeGrants())->toBe([true, false]);
+});
+
+test('the fallback grant writes nothing', function (): void {
+    $count = static fn(Connection $db): mixed => $db->fetchOne('SELECT COUNT(*) FROM user_auth_realm');
+    $before = $count($this->db);
+    expect(upgradeGrants())->toBe([true, false])
+        ->and($count($this->db))->toBe($before);
+});
+
+dataset('realm 26 holders', function (): iterable {
+    yield 'direct row for a disabled user' => ['INSERT INTO user_auth_realm VALUES (4, 26)', [false, false]];
+    yield 'direct row for a missing user' => ['INSERT INTO user_auth_realm VALUES (99, 26)', [false, false]];
+    yield 'enabled group with members' => ['INSERT INTO user_auth_group_realm VALUES (9, 26)', [false, true]];
+});
+
+test('any realm 26 holder ends the fallback', function (string $grant, array $expected): void {
+    $this->db->executeStatement($grant);
+    expect(upgradeGrants())->toBe($expected);
+})->with('realm 26 holders');
+
+test('a disabled group does not hold realm 26', function (): void {
+    // A group of its own, so disabling it leaves ops's realm 8 from group 9.
+    $this->db->executeStatement("INSERT INTO user_auth_group VALUES (13, '')");
+    $this->db->executeStatement('INSERT INTO user_auth_group_members VALUES (13, 1), (13, 2)');
+    $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (13, 26)');
+    expect(upgradeGrants())->toBe([true, false]);
+});
+
+test('a group without members does not hold realm 26', function (): void {
+    $this->db->executeStatement("INSERT INTO user_auth_group VALUES (12, 'on')");
+    $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (12, 26)');
+    expect(upgradeGrants())->toBe([true, false]);
+});
+
+test('the fallback is decided on the selected database', function (): void {
+    // Only the local copy has a realm 26 holder.
+    $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (4, 26)');
+    $access = new CliConsoleAccess($this->db, seeded());
+    $access->select('admin', OperatorDatabase::Main);
+    expect($access->canUpgradeInstallation($access->actor() ?? $this->fail('admin resolves on main')))->toBeTrue();
+    $access->select('admin', OperatorDatabase::Local);
+    expect($access->canUpgradeInstallation($access->actor() ?? $this->fail('admin resolves locally')))->toBeFalse();
+});
+
+test('the fallback keeps the account checks', function (): void {
+    // Both hold a direct realm 15, but pending must change its password and
+    // noconsole lacks realm 8, so neither resolves to an actor to check.
+    expect(access('pending')->actor())->toBeNull()
+        ->and(access('noconsole')->actor())->toBeNull();
+});
+
+test('realm 15 check ignores the realm 26 fallback', function (): void {
+    $grants = function (): array {
+        $admin = access('admin');
+        $ops = access('ops');
 
         return [
-            $admin->canUpgradeInstallation($admin->actor() ?? self::fail('admin resolves')),
-            $ops->canUpgradeInstallation($ops->actor() ?? self::fail('ops resolves')),
+            $admin->canAdministerInstallation($admin->actor() ?? $this->fail('admin resolves')),
+            $ops->canAdministerInstallation($ops->actor() ?? $this->fail('ops resolves')),
         ];
+    };
+    expect($grants())->toBe([true, true]);
+    $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (99, 26)');
+    expect($grants())->toBe([true, true]);
+    $this->db->executeStatement('DELETE FROM user_auth_group_realm WHERE group_id = 9 AND realm_id = 15');
+    expect($grants())->toBe([true, false]);
+});
+
+dataset('group tables', function (): iterable {
+    foreach (['user_auth_group_realm', 'user_auth_group', 'user_auth_group_members'] as $table) {
+        yield $table => [$table];
     }
+});
 
-    public function testWithNoRealm26HolderADirectRealm15HolderMayUpgrade(): void
-    {
-        self::assertSame([true, false], $this->upgradeGrants());
+// A database upgraded from before 1.x may lack any of the group tables.
+// auth.php then counts only direct rows, so a grant held through group 9
+// vanishes and querying the missing table must not throw.
+test('without a group table only direct realms count', function (string $table): void {
+    // Group 9 also holds realm 26, which would end the fallback if it counted.
+    $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 26)');
+    $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (2, 8)');
+    $this->db->executeStatement('DROP TABLE ' . $table);
+
+    $admin = access('admin');
+    $actor = $admin->actor() ?? $this->fail('admin resolves');
+    expect($admin->canAdministerInstallation($actor))->toBeTrue()
+        ->and($admin->canUpgradeInstallation($actor))->toBeTrue('direct realm 15 through the fallback');
+
+    $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (1, 26)');
+    expect(access('admin')->canUpgradeInstallation($actor))->toBeTrue('direct realm 26');
+
+    $ops = access('ops');
+    $actor = $ops->actor() ?? $this->fail('ops resolves through its direct realm 8');
+    expect([$ops->canAdministerInstallation($actor), $ops->canUpgradeInstallation($actor)])->toBe([false, false])
+        ->and(access('noconsole')->actor())->toBeNull();
+})->with('group tables');
+
+test('absent admin user row falls back to the declared default', function (): void {
+    expect(access(null)->actor()?->id)->toBe(1);
+});
+
+test('malformed admin user resolves no actor', function (string $value): void {
+    $this->db->executeStatement("INSERT INTO settings VALUES ('admin_user', ?)", [$value]);
+    expect(access(null)->actor())->toBeNull();
+})->with('malformed admin users');
+
+dataset('malformed admin users', function (): iterable {
+    // Each of these would cast to a real id, or to 0, under (int).
+    foreach (['1abc', '1.9', ' 1', '-1', '0', '', 'admin'] as $value) {
+        yield var_export($value, true) => [$value];
     }
+});
 
-    public function testTheFallbackGrantWritesNothing(): void
-    {
-        $count = static fn(Connection $db): mixed => $db->fetchOne('SELECT COUNT(*) FROM user_auth_realm');
-        $before = $count($this->db);
-        self::assertSame([true, false], $this->upgradeGrants());
-        self::assertSame($before, $count($this->db));
+test('realm from a disabled group is not granted', function (): void {
+    $this->db->executeStatement("INSERT INTO user_auth VALUES (12, 'grouped', 0, 'on', '', '')");
+    $this->db->executeStatement("INSERT INTO user_auth_group VALUES (10, '')");
+    $this->db->executeStatement('INSERT INTO user_auth_group_members VALUES (10, 12)');
+    $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (10, 8), (10, 15)');
+    expect(access('grouped')->actor())->toBeNull();
+    $this->db->executeStatement("UPDATE user_auth_group SET enabled = 'on' WHERE id = 10");
+    expect(access('grouped')->actor()?->id)->toBe(12);
+});
+
+test('locked account resolves no actor', function (): void {
+    expect(access('locked')->actor())->toBeNull()
+        ->and(access('off')->actor())->toBeNull();
+});
+
+test('unknown operator and missing realm look the same', function (): void {
+    expect(access('nobody')->actor())->toBeNull();
+    $this->db->executeStatement("INSERT INTO user_auth VALUES (13, 'viewer', 0, 'on', '', '')");
+    $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (13, 8)');
+    $viewer = access('viewer');
+    $actor = $viewer->actor();
+    expect($actor?->id)->toBe(13)
+        ->and($viewer->canAdministerInstallation($actor))->toBeFalse();
+});
+
+test('unsupported auth method resolves no actor', function (): void {
+    $this->db->executeStatement("INSERT INTO settings VALUES ('auth_method', '1')");
+    expect(access('ops')->actor())->not->toBeNull();
+    $this->db->executeStatement("UPDATE settings SET value = '0' WHERE name = 'auth_method'");
+    expect(access('ops')->actor())->toBeNull();
+});
+
+test('guest account resolves no actor', function (): void {
+    expect(access('guest')->actor())->not->toBeNull();
+    $this->db->executeStatement("INSERT INTO settings VALUES ('guest_user', '5')");
+    expect(access('guest')->actor())->toBeNull();
+    $this->db->executeStatement("UPDATE settings SET value = 'guest' WHERE name = 'guest_user'");
+    expect(access('guest')->actor())->toBeNull();
+});
+
+test('account without console realm resolves no actor', function (): void {
+    expect(access('noconsole')->actor())->toBeNull();
+});
+
+test('pending password change resolves no actor', function (): void {
+    expect(access('pending')->actor())->toBeNull();
+});
+
+test('ambiguous username resolves no actor', function (): void {
+    expect(access('dup')->actor())->toBeNull()
+        ->and(access('twin')->actor())->toBeNull();
+});
+
+test('operator is read from the selected database', function (): void {
+    $main = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    foreach (['settings (name TEXT, value TEXT)', 'user_auth (id INTEGER, username TEXT, realm INTEGER, enabled TEXT, locked TEXT, must_change_password TEXT)'] as $table) {
+        $main->executeStatement('CREATE TABLE ' . $table);
     }
+    $access = new CliConsoleAccess($this->db, $main);
+    $access->select('ops', OperatorDatabase::Main);
+    expect($access->actor())->toBeNull();
+    $access->select('ops', OperatorDatabase::Local);
+    expect($access->actor()?->id)->toBe(2);
+});
 
-    /** @return iterable<string, array{string, array{bool, bool}}> */
-    public static function realm26Holders(): iterable
-    {
-        yield 'direct row for a disabled user' => ['INSERT INTO user_auth_realm VALUES (4, 26)', [false, false]];
-        yield 'direct row for a missing user' => ['INSERT INTO user_auth_realm VALUES (99, 26)', [false, false]];
-        yield 'enabled group with members' => ['INSERT INTO user_auth_group_realm VALUES (9, 26)', [false, true]];
-    }
+test('resolving before selecting is an error', function (): void {
+    $this->expectException(\LogicException::class);
+    (new CliConsoleAccess($this->db, $this->db))->actor();
+});
 
-    /** @param array{bool, bool} $expected */
-    #[DataProvider('realm26Holders')]
-    public function testAnyRealm26HolderEndsTheFallback(string $grant, array $expected): void
-    {
-        $this->db->executeStatement($grant);
-        self::assertSame($expected, $this->upgradeGrants());
-    }
+test('user management is realm1 and realm 15 does not imply it', function (): void {
+    $access = access('ops');
+    $actor = $access->actor() ?? $this->fail('ops resolves');
+    // ops holds realms 15 and 8 through group 9 only.
+    expect($access->canManageUsers($actor))->toBeFalse();
 
-    public function testADisabledGroupDoesNotHoldRealm26(): void
-    {
-        // A group of its own, so disabling it leaves ops's realm 8 from group 9.
-        $this->db->executeStatement("INSERT INTO user_auth_group VALUES (13, '')");
-        $this->db->executeStatement('INSERT INTO user_auth_group_members VALUES (13, 1), (13, 2)');
-        $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (13, 26)');
-        self::assertSame([true, false], $this->upgradeGrants());
-    }
+    $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 1)');
+    expect($access->canManageUsers($actor))->toBeTrue('an enabled group grants it');
 
-    public function testAGroupWithoutMembersDoesNotHoldRealm26(): void
-    {
-        $this->db->executeStatement("INSERT INTO user_auth_group VALUES (12, 'on')");
-        $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (12, 26)');
-        self::assertSame([true, false], $this->upgradeGrants());
-    }
+    $this->db->executeStatement("UPDATE user_auth_group SET enabled = '' WHERE id = 9");
+    expect($access->canManageUsers($actor))->toBeFalse('a disabled group does not');
 
-    public function testTheFallbackIsDecidedOnTheSelectedDatabase(): void
-    {
-        // Only the local copy has a realm 26 holder.
-        $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (4, 26)');
-        $access = new CliConsoleAccess($this->db, $this->seeded());
-        $access->select('admin', OperatorDatabase::Main);
-        self::assertTrue($access->canUpgradeInstallation($access->actor() ?? self::fail('admin resolves on main')));
-        $access->select('admin', OperatorDatabase::Local);
-        self::assertFalse($access->canUpgradeInstallation($access->actor() ?? self::fail('admin resolves locally')));
-    }
+    $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (2, 1)');
+    expect($access->canManageUsers($actor))->toBeTrue('a direct grant does');
+});
 
-    public function testTheFallbackKeepsTheAccountChecks(): void
-    {
-        // Both hold a direct realm 15, but pending must change its password and
-        // noconsole lacks realm 8, so neither resolves to an actor to check.
-        self::assertNull($this->access('pending')->actor());
-        self::assertNull($this->access('noconsole')->actor());
-    }
+test('graph management is realm5 and realm 15 does not imply it', function (): void {
+    $access = access('ops');
+    $actor = $access->actor() ?? $this->fail('ops resolves');
+    expect($access->canManageGraphs($actor))->toBeFalse();
 
-    public function testRealm15CheckIgnoresTheRealm26Fallback(): void
-    {
-        $grants = function (): array {
-            $admin = $this->access('admin');
-            $ops = $this->access('ops');
+    $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 5)');
+    expect($access->canManageGraphs($actor))->toBeTrue('an enabled group grants it');
 
-            return [
-                $admin->canAdministerInstallation($admin->actor() ?? self::fail('admin resolves')),
-                $ops->canAdministerInstallation($ops->actor() ?? self::fail('ops resolves')),
-            ];
-        };
-        self::assertSame([true, true], $grants());
-        $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (99, 26)');
-        self::assertSame([true, true], $grants());
-        $this->db->executeStatement('DELETE FROM user_auth_group_realm WHERE group_id = 9 AND realm_id = 15');
-        self::assertSame([true, false], $grants());
-    }
+    $this->db->executeStatement("UPDATE user_auth_group SET enabled = '' WHERE id = 9");
+    expect($access->canManageGraphs($actor))->toBeFalse('a disabled group does not');
 
-    /** @return iterable<string, array{string}> */
-    public static function groupTables(): iterable
-    {
-        foreach (['user_auth_group_realm', 'user_auth_group', 'user_auth_group_members'] as $table) {
-            yield $table => [$table];
-        }
-    }
+    $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (2, 5)');
+    expect($access->canManageGraphs($actor))->toBeTrue('a direct grant does');
+});
 
-    /**
-     * A database upgraded from before 1.x may lack any of the group tables.
-     * auth.php then counts only direct rows, so a grant held through group 9
-     * vanishes and querying the missing table must not throw.
-     */
-    #[DataProvider('groupTables')]
-    public function testWithoutAGroupTableOnlyDirectRealmsCount(string $table): void
-    {
-        // Group 9 also holds realm 26, which would end the fallback if it counted.
-        $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 26)');
-        $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (2, 8)');
-        $this->db->executeStatement('DROP TABLE ' . $table);
+test('device management is realm3 and graphs do not imply it', function (): void {
+    $access = access('ops');
+    $actor = $access->actor() ?? $this->fail('ops resolves');
+    $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 5)');
+    expect($access->canManageDevices($actor))->toBeFalse('realm 5 is not realm 3');
 
-        $admin = $this->access('admin');
-        $actor = $admin->actor() ?? self::fail('admin resolves');
-        self::assertTrue($admin->canAdministerInstallation($actor));
-        self::assertTrue($admin->canUpgradeInstallation($actor), 'direct realm 15 through the fallback');
+    $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 3)');
+    expect($access->canManageDevices($actor))->toBeTrue('an enabled group grants it');
 
-        $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (1, 26)');
-        self::assertTrue($this->access('admin')->canUpgradeInstallation($actor), 'direct realm 26');
+    $this->db->executeStatement("UPDATE user_auth_group SET enabled = '' WHERE id = 9");
+    expect($access->canManageDevices($actor))->toBeFalse('a disabled group does not');
 
-        $ops = $this->access('ops');
-        $actor = $ops->actor() ?? self::fail('ops resolves through its direct realm 8');
-        self::assertSame([false, false], [$ops->canAdministerInstallation($actor), $ops->canUpgradeInstallation($actor)]);
-        self::assertNull($this->access('noconsole')->actor());
-    }
+    $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (2, 3)');
+    expect($access->canManageDevices($actor))->toBeTrue('a direct grant does');
+});
 
-    public function testAbsentAdminUserRowFallsBackToTheDeclaredDefault(): void
-    {
-        self::assertSame(1, $this->access(null)->actor()?->id);
-    }
+test('tree management is realm4 and neighbouring realms do not imply it', function (): void {
+    $access = access('ops');
+    $actor = $access->actor() ?? $this->fail('ops resolves');
+    $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 3)');
+    $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 5)');
+    expect($access->canManageTrees($actor))->toBeFalse('realms 3 and 5 are not realm 4');
 
-    #[DataProvider('malformedAdminUsers')]
-    public function testMalformedAdminUserResolvesNoActor(string $value): void
-    {
-        $this->db->executeStatement("INSERT INTO settings VALUES ('admin_user', ?)", [$value]);
-        self::assertNull($this->access(null)->actor());
-    }
+    $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 4)');
+    expect($access->canManageTrees($actor))->toBeTrue('an enabled group grants it');
 
-    /** @return iterable<string, array{string}> */
-    public static function malformedAdminUsers(): iterable
-    {
-        // Each of these would cast to a real id, or to 0, under (int).
-        foreach (['1abc', '1.9', ' 1', '-1', '0', '', 'admin'] as $value) {
-            yield var_export($value, true) => [$value];
-        }
-    }
+    $this->db->executeStatement("UPDATE user_auth_group SET enabled = '' WHERE id = 9");
+    expect($access->canManageTrees($actor))->toBeFalse('a disabled group does not');
 
-    public function testRealmFromADisabledGroupIsNotGranted(): void
-    {
-        $this->db->executeStatement("INSERT INTO user_auth VALUES (12, 'grouped', 0, 'on', '', '')");
-        $this->db->executeStatement("INSERT INTO user_auth_group VALUES (10, '')");
-        $this->db->executeStatement('INSERT INTO user_auth_group_members VALUES (10, 12)');
-        $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (10, 8), (10, 15)');
-        self::assertNull($this->access('grouped')->actor());
-        $this->db->executeStatement("UPDATE user_auth_group SET enabled = 'on' WHERE id = 10");
-        self::assertSame(12, $this->access('grouped')->actor()?->id);
-    }
+    $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (2, 4)');
+    expect($access->canManageTrees($actor))->toBeTrue('a direct grant does');
+});
 
-    public function testLockedAccountResolvesNoActor(): void
-    {
-        self::assertNull($this->access('locked')->actor());
-        self::assertNull($this->access('off')->actor());
-    }
-
-    public function testUnknownOperatorAndMissingRealmLookTheSame(): void
-    {
-        self::assertNull($this->access('nobody')->actor());
-        $this->db->executeStatement("INSERT INTO user_auth VALUES (13, 'viewer', 0, 'on', '', '')");
-        $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (13, 8)');
-        $viewer = $this->access('viewer');
-        $actor = $viewer->actor();
-        self::assertSame(13, $actor?->id);
-        self::assertFalse($viewer->canAdministerInstallation($actor));
-    }
-
-    public function testUnsupportedAuthMethodResolvesNoActor(): void
-    {
-        $this->db->executeStatement("INSERT INTO settings VALUES ('auth_method', '1')");
-        self::assertNotNull($this->access('ops')->actor());
-        $this->db->executeStatement("UPDATE settings SET value = '0' WHERE name = 'auth_method'");
-        self::assertNull($this->access('ops')->actor());
-    }
-
-    public function testGuestAccountResolvesNoActor(): void
-    {
-        self::assertNotNull($this->access('guest')->actor());
-        $this->db->executeStatement("INSERT INTO settings VALUES ('guest_user', '5')");
-        self::assertNull($this->access('guest')->actor());
-        $this->db->executeStatement("UPDATE settings SET value = 'guest' WHERE name = 'guest_user'");
-        self::assertNull($this->access('guest')->actor());
-    }
-
-    public function testAccountWithoutConsoleRealmResolvesNoActor(): void
-    {
-        self::assertNull($this->access('noconsole')->actor());
-    }
-
-    public function testPendingPasswordChangeResolvesNoActor(): void
-    {
-        self::assertNull($this->access('pending')->actor());
-    }
-
-    public function testAmbiguousUsernameResolvesNoActor(): void
-    {
-        self::assertNull($this->access('dup')->actor());
-        self::assertNull($this->access('twin')->actor());
-    }
-
-    public function testOperatorIsReadFromTheSelectedDatabase(): void
-    {
-        $main = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
-        foreach (['settings (name TEXT, value TEXT)', 'user_auth (id INTEGER, username TEXT, realm INTEGER, enabled TEXT, locked TEXT, must_change_password TEXT)'] as $table) {
-            $main->executeStatement('CREATE TABLE ' . $table);
-        }
-        $access = new CliConsoleAccess($this->db, $main);
-        $access->select('ops', OperatorDatabase::Main);
-        self::assertNull($access->actor());
-        $access->select('ops', OperatorDatabase::Local);
-        self::assertSame(2, $access->actor()?->id);
-    }
-
-    public function testResolvingBeforeSelectingIsAnError(): void
-    {
-        $this->expectException(\LogicException::class);
-        (new CliConsoleAccess($this->db, $this->db))->actor();
-    }
-
-    public function testUserManagementIsRealm1AndRealm15DoesNotImplyIt(): void
-    {
-        $access = $this->access('ops');
-        $actor = $access->actor() ?? self::fail('ops resolves');
-        // ops holds realms 15 and 8 through group 9 only.
-        self::assertFalse($access->canManageUsers($actor));
-
-        $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 1)');
-        self::assertTrue($access->canManageUsers($actor), 'an enabled group grants it');
-
-        $this->db->executeStatement("UPDATE user_auth_group SET enabled = '' WHERE id = 9");
-        self::assertFalse($access->canManageUsers($actor), 'a disabled group does not');
-
-        $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (2, 1)');
-        self::assertTrue($access->canManageUsers($actor), 'a direct grant does');
-    }
-
-    public function testGraphManagementIsRealm5AndRealm15DoesNotImplyIt(): void
-    {
-        $access = $this->access('ops');
-        $actor = $access->actor() ?? self::fail('ops resolves');
-        self::assertFalse($access->canManageGraphs($actor));
-
-        $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 5)');
-        self::assertTrue($access->canManageGraphs($actor), 'an enabled group grants it');
-
-        $this->db->executeStatement("UPDATE user_auth_group SET enabled = '' WHERE id = 9");
-        self::assertFalse($access->canManageGraphs($actor), 'a disabled group does not');
-
-        $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (2, 5)');
-        self::assertTrue($access->canManageGraphs($actor), 'a direct grant does');
-    }
-
-    public function testDeviceManagementIsRealm3AndGraphsDoNotImplyIt(): void
-    {
-        $access = $this->access('ops');
-        $actor = $access->actor() ?? self::fail('ops resolves');
-        $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 5)');
-        self::assertFalse($access->canManageDevices($actor), 'realm 5 is not realm 3');
-
-        $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 3)');
-        self::assertTrue($access->canManageDevices($actor), 'an enabled group grants it');
-
-        $this->db->executeStatement("UPDATE user_auth_group SET enabled = '' WHERE id = 9");
-        self::assertFalse($access->canManageDevices($actor), 'a disabled group does not');
-
-        $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (2, 3)');
-        self::assertTrue($access->canManageDevices($actor), 'a direct grant does');
-    }
-
-    public function testTreeManagementIsRealm4AndNeighbouringRealmsDoNotImplyIt(): void
-    {
-        $access = $this->access('ops');
-        $actor = $access->actor() ?? self::fail('ops resolves');
-        $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 3)');
-        $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 5)');
-        self::assertFalse($access->canManageTrees($actor), 'realms 3 and 5 are not realm 4');
-
-        $this->db->executeStatement('INSERT INTO user_auth_group_realm VALUES (9, 4)');
-        self::assertTrue($access->canManageTrees($actor), 'an enabled group grants it');
-
-        $this->db->executeStatement("UPDATE user_auth_group SET enabled = '' WHERE id = 9");
-        self::assertFalse($access->canManageTrees($actor), 'a disabled group does not');
-
-        $this->db->executeStatement('INSERT INTO user_auth_realm VALUES (2, 4)');
-        self::assertTrue($access->canManageTrees($actor), 'a direct grant does');
-    }
-
-    /** A web session's account, with the columns and credential mapping the session check reads. */
-    private function sessionDatabase(): Connection
-    {
-        $db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
-        foreach ([
-            'CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)',
-            'CREATE TABLE settings_user (user_id INTEGER, name TEXT, value TEXT)',
-            'CREATE TABLE user_auth (id INTEGER PRIMARY KEY, username TEXT COLLATE NOCASE, password TEXT, realm INTEGER,
+/** A web session's account, with the columns and credential mapping the session check reads. */
+function sessionDatabase(): Connection
+{
+    $db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    foreach ([
+        'CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)',
+        'CREATE TABLE settings_user (user_id INTEGER, name TEXT, value TEXT)',
+        'CREATE TABLE user_auth (id INTEGER PRIMARY KEY, username TEXT COLLATE NOCASE, password TEXT, realm INTEGER,
                     enabled TEXT, locked TEXT, must_change_password TEXT, password_change TEXT)',
-            'CREATE TABLE user_auth_realm (user_id INTEGER, realm_id INTEGER)',
-            "INSERT INTO user_auth VALUES (8, 'dup', 'local-hash', 0, 'on', '', '', 'on'), (9, 'dup', 'ldap-hash', 3, 'on', '', '', 'on')",
-            'INSERT INTO user_auth_realm VALUES (8, 8), (8, 15), (9, 8)',
-        ] as $statement) {
-            $db->executeStatement($statement);
-        }
-
-        return $db;
+        'CREATE TABLE user_auth_realm (user_id INTEGER, realm_id INTEGER)',
+        "INSERT INTO user_auth VALUES (8, 'dup', 'local-hash', 0, 'on', '', '', 'on'), (9, 'dup', 'ldap-hash', 3, 'on', '', '', 'on')",
+        'INSERT INTO user_auth_realm VALUES (8, 8), (8, 15), (9, 8)',
+    ] as $statement) {
+        $db->executeStatement($statement);
     }
 
-    private function sessionActor(Connection $db, int $id, string $credential): ?int
-    {
-        $access = new CliConsoleAccess($db, $db);
-        $access->selectSession($id, $credential, OperatorDatabase::Local);
-
-        return $access->actor()?->id;
-    }
-
-    public function testASessionSelectsItsAccountByIdWhenTheUsernameRepeatsAcrossRealms(): void
-    {
-        $db = $this->sessionDatabase();
-        self::assertSame(8, $this->sessionActor($db, 8, hash('sha256', 'local-hash')));
-        self::assertSame(9, $this->sessionActor($db, 9, hash('sha256', 'ldap-hash')));
-        $byName = new CliConsoleAccess($db, $db);
-        $byName->select('dup', OperatorDatabase::Local);
-        self::assertNull($byName->actor(), 'a name alone still names no one');
-    }
-
-    public function testASessionMustMatchItsCredential(): void
-    {
-        $db = $this->sessionDatabase();
-        self::assertNull($this->sessionActor($db, 8, hash('sha256', 'ldap-hash')));
-        self::assertNull($this->sessionActor($db, 8, 'not-a-credential'));
-        $db->executeStatement("UPDATE user_auth SET password = 'changed' WHERE id = 8");
-        self::assertNull($this->sessionActor($db, 8, hash('sha256', 'local-hash')), 'a password change revokes the session');
-    }
-
-    public function testASessionIsRefusedOnlyForAPasswordChangeThatLoginForces(): void
-    {
-        $db = $this->sessionDatabase();
-        $credential = hash('sha256', 'local-hash');
-        $db->executeStatement("UPDATE user_auth SET must_change_password = 'on', password_change = '' WHERE id = 8");
-        self::assertSame(8, $this->sessionActor($db, 8, $credential), 'login does not force a change the account may not make');
-        $db->executeStatement("UPDATE user_auth SET password_change = 'on' WHERE id = 8");
-        self::assertNull($this->sessionActor($db, 8, $credential));
-        $db->executeStatement("UPDATE user_auth SET must_change_password = 'on' WHERE id = 9");
-        self::assertSame(9, $this->sessionActor($db, 9, hash('sha256', 'ldap-hash')), 'login never forces it on a directory account');
-    }
+    return $db;
 }
+
+function sessionActor(Connection $db, int $id, string $credential): ?int
+{
+    $access = new CliConsoleAccess($db, $db);
+    $access->selectSession($id, $credential, OperatorDatabase::Local);
+
+    return $access->actor()?->id;
+}
+
+test('a session selects its account by id when the username repeats across realms', function (): void {
+    $db = sessionDatabase();
+    expect(sessionActor($db, 8, hash('sha256', 'local-hash')))->toBe(8)
+        ->and(sessionActor($db, 9, hash('sha256', 'ldap-hash')))->toBe(9);
+    $byName = new CliConsoleAccess($db, $db);
+    $byName->select('dup', OperatorDatabase::Local);
+    expect($byName->actor())->toBeNull('a name alone still names no one');
+});
+
+test('a session must match its credential', function (): void {
+    $db = sessionDatabase();
+    expect(sessionActor($db, 8, hash('sha256', 'ldap-hash')))->toBeNull()
+        ->and(sessionActor($db, 8, 'not-a-credential'))->toBeNull();
+    $db->executeStatement("UPDATE user_auth SET password = 'changed' WHERE id = 8");
+    expect(sessionActor($db, 8, hash('sha256', 'local-hash')))->toBeNull('a password change revokes the session');
+});
+
+test('a session is refused only for a password change that login forces', function (): void {
+    $db = sessionDatabase();
+    $credential = hash('sha256', 'local-hash');
+    $db->executeStatement("UPDATE user_auth SET must_change_password = 'on', password_change = '' WHERE id = 8");
+    expect(sessionActor($db, 8, $credential))->toBe(8, 'login does not force a change the account may not make');
+    $db->executeStatement("UPDATE user_auth SET password_change = 'on' WHERE id = 8");
+    expect(sessionActor($db, 8, $credential))->toBeNull();
+    $db->executeStatement("UPDATE user_auth SET must_change_password = 'on' WHERE id = 9");
+    expect(sessionActor($db, 9, hash('sha256', 'ldap-hash')))->toBe(9, 'login never forces it on a directory account');
+});

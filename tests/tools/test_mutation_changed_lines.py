@@ -113,7 +113,7 @@ class MutationChangedLinesTest(unittest.TestCase):
             shutil.copyfile(REPOSITORY / name, self.root / name)
         self.write("src/Guard.php", "<?php\nfunction guard(): int\n{\n    return 1;\n}\n")
         self.write("include/vendor/bin/infection", FAKE_INFECTION)
-        self.write("include/vendor/bin/phpunit", FAKE_PHPUNIT)
+        self.write("tests/vendor/bin/pest", FAKE_PHPUNIT)
         self.git("init", "--quiet", "--initial-branch=main")
         self.git("add", "infection.json5", "phpunit-symfony.xml", "src/Guard.php")
         self.commit("base")
@@ -254,7 +254,7 @@ class MutationChangedLinesTest(unittest.TestCase):
         self.run_wrapper()
 
         coverage = self.root / "var/infection/tmp/initial-coverage"
-        self.assertEqual([f"--configuration={self.root / 'phpunit-symfony.xml'}",
+        self.assertEqual(["--test-directory=.", f"--configuration={self.root / 'phpunit-symfony.xml'}",
                           f"--coverage-xml={coverage / 'coverage-xml'}",
                           f"--log-junit={coverage / 'junit.xml'}"], self.receipt("phpunit"))
         infection = self.receipt("infection")
@@ -268,7 +268,7 @@ class MutationChangedLinesTest(unittest.TestCase):
         self.run_wrapper()
 
         configuration = ElementTree.parse(self.root / "var/infection/phpunit/phpunit.xml").getroot()
-        self.assertEqual(str(self.root / "include/vendor/autoload.php"), configuration.get("bootstrap"))
+        self.assertEqual(str(self.root / "tests/bootstrap-symfony.php"), configuration.get("bootstrap"))
         self.assertEqual("default", configuration.get("executionOrder"))
         self.assertEqual("true", configuration.get("failOnWarning"))
         self.assertIn(b'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"',
@@ -304,6 +304,28 @@ class MutationChangedLinesTest(unittest.TestCase):
                 self.assertIn(message, result.stderr)
                 self.assertIn("tool failure, not a mutation result", self.summary_text())
                 self.assertIsNone(self.receipt("infection"))
+
+    def test_real_pest_coverage_remains_runnable(self):
+        import mutation_changed_lines as wrapper
+        folder = self.root / "coverage"
+        xml = folder / "coverage-xml"
+        xml.mkdir(parents=True)
+        test = self.root / "tests/Symfony/GuardTest.php"
+        test.parent.mkdir(parents=True, exist_ok=True)
+        test.touch()
+        report = folder / "junit.xml"
+        report.write_text(r'<testsuites><testsuite name="Symfony\GuardTest" file="Symfony/GuardTest.php">'
+                          r'<testcase class="Symfony\GuardTest" file="Symfony/GuardTest.php::guards"/>'
+                          '</testsuite></testsuites>')
+        source = xml / "Guard.php.xml"
+        source.write_text(r'<covered by="P\Symfony\GuardTest::__pest_evaluable_guards" count="1"/>')
+        self.assertEqual(wrapper.drop_unmapped_covering_tests(folder, self.root), 0)
+        self.assertIn(str(test), report.read_text())
+        self.assertIn(r'class="P\Symfony\GuardTest"', report.read_text())
+        self.assertIn('covered by=', source.read_text())
+        source.write_text(r'<covered by="P\Symfony\MissingTest::unknown" count="1"/>')
+        with self.assertRaisesRegex(wrapper.ToolFailure, "unmapped Pest"):
+            wrapper.drop_unmapped_covering_tests(folder, self.root)
 
     def test_child_process_coverage_ids_do_not_abort_infection(self):
         self.change_source()

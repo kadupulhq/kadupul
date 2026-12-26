@@ -5,12 +5,92 @@ declare(strict_types=1);
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\TestCase;
+namespace Kadupul\Tests\CredentialGenerationRead;
+
+use PDO;
+use PDOStatement;
+use RuntimeException;
+use stdClass;
+
+use function Kadupul\Tests\isolated;
 
 require_once dirname(__DIR__, 2) . '/lib/auth.php';
+
+dataset('faults', function (): iterable {
+    foreach ([false, true] as $coherent) {
+        foreach (['prepare', 'execute', 'state', 'fetch', 'unknown'] as $fault) {
+            yield ($coherent ? 'coherent reread' : 'mapping read') . '-' . $fault => [$fault, $coherent];
+        }
+    }
+});
+
+test('unconfirmed native read never falls back to password fingerprint', function (string $fault, bool $coherent): void {
+    $database = new CredentialGenerationFaultConnection($fault, $coherent);
+    $this->expectException(RuntimeException::class);
+    $this->expectExceptionMessage('Credential generation read could not be confirmed.');
+    auth_session_credential_generation(9, 'fixture-password', $database);
+})->with('faults');
+
+function configureDefaultConnection(PDO $database): void
+{
+    $GLOBALS['database_hostname'] = 'owned';
+    $GLOBALS['database_port'] = '0';
+    $GLOBALS['database_default'] = 'credential-fixture';
+    $GLOBALS['database_sessions'] = ['owned:0:credential-fixture' => $database];
+    $GLOBALS['config'] = [];
+    $_SESSION = ['sess_user_id' => 9, 'sess_user_credential' => auth_session_credential_key('fixture-password')];
+}
+
+test('default configured primary distinguishes missing mapping from actual legacy read failure', function (): void {
+    isolated(function (): void {
+        require dirname(__DIR__, 2) . '/lib/database.php';
+        require_once dirname(__DIR__) . '/Helpers/PhpSource.php';
+        eval(test_php_function_source(file_get_contents(dirname(__DIR__, 2) . '/lib/functions.php'), 'cacti_count'));
+        eval(test_php_function_source(file_get_contents(dirname(__DIR__, 2) . '/lib/functions.php'), 'clean_up_lines'));
+        $database = new CredentialGenerationFaultConnection('', false);
+        configureDefaultConnection($database);
+        expect(db_fetch_cell_prepared("SELECT value FROM settings_user WHERE user_id = ? AND name = 'auth_credential_generation'", [9], '', false))->toBeFalse()
+            ->and(auth_session_credentials_valid('fixture-password'))->toBeTrue();
+        $failed = new CredentialGenerationFaultConnection('state', false);
+        configureDefaultConnection($failed);
+        expect(db_fetch_cell_prepared("SELECT value FROM settings_user WHERE user_id = ? AND name = 'auth_credential_generation'", [9], '', false))->toBeFalse()
+            ->and($GLOBALS['database_last_error'])->toContain('DB Cell Failed!');
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Credential generation read could not be confirmed.');
+        auth_session_credentials_valid('fixture-password');
+    });
+});
+
+test('configured missing primary is refused before legacy fallback', function (): void {
+    isolated(function (): void {
+        configureDefaultConnection(new CredentialGenerationFaultConnection('', false));
+        $GLOBALS['database_sessions'] = [];
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Credential generation read could not be confirmed.');
+        auth_session_credentials_valid('fixture-password');
+    });
+});
+
+test('configured invalid primary is refused before legacy fallback', function (): void {
+    isolated(function (): void {
+        configureDefaultConnection(new CredentialGenerationFaultConnection('', false));
+        $GLOBALS['database_sessions']['owned:0:credential-fixture'] = new stdClass();
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Credential generation read could not be confirmed.');
+        auth_session_credentials_valid('fixture-password');
+    });
+});
+
+test('successful missing mapping retains the password fingerprint', function (): void {
+    $database = new CredentialGenerationFaultConnection('', false);
+    expect(auth_session_credential_generation(9, 'fixture-password', $database))->toBe(hash('sha256', 'fixture-password'));
+});
+
+test('successful coherent reread with missing account has no generation', function (): void {
+    $database = new CredentialGenerationFaultConnection('', true);
+    $database->exec('DELETE FROM user_auth WHERE id=9');
+    expect(auth_session_credential_generation(9, 'fixture-password', $database))->toBe('');
+});
 
 final class CredentialGenerationFaultStatement extends PDOStatement
 {
@@ -77,92 +157,5 @@ final class CredentialGenerationFaultConnection extends PDO
             $statement->fault = $this->fault;
         }
         return $statement;
-    }
-}
-
-final class CredentialGenerationReadTest extends TestCase
-{
-    public static function faults(): iterable
-    {
-        foreach ([false, true] as $coherent) {
-            foreach (['prepare', 'execute', 'state', 'fetch', 'unknown'] as $fault) {
-                yield ($coherent ? 'coherent reread' : 'mapping read') . '-' . $fault => [$fault, $coherent];
-            }
-        }
-    }
-
-    #[DataProvider('faults')]
-    public function testUnconfirmedNativeReadNeverFallsBackToPasswordFingerprint(string $fault, bool $coherent): void
-    {
-        $database = new CredentialGenerationFaultConnection($fault, $coherent);
-        $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('Credential generation read could not be confirmed.');
-        auth_session_credential_generation(9, 'fixture-password', $database);
-    }
-
-    private function configureDefaultConnection(PDO $database): void
-    {
-        $GLOBALS['database_hostname'] = 'owned';
-        $GLOBALS['database_port'] = '0';
-        $GLOBALS['database_default'] = 'credential-fixture';
-        $GLOBALS['database_sessions'] = ['owned:0:credential-fixture' => $database];
-        $GLOBALS['config'] = [];
-        $_SESSION = ['sess_user_id' => 9, 'sess_user_credential' => auth_session_credential_key('fixture-password')];
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testDefaultConfiguredPrimaryDistinguishesMissingMappingFromActualLegacyReadFailure(): void
-    {
-        require dirname(__DIR__, 2) . '/lib/database.php';
-        require dirname(__DIR__) . '/Helpers/PhpSource.php';
-        eval(test_php_function_source(file_get_contents(dirname(__DIR__, 2) . '/lib/functions.php'), 'cacti_count'));
-        eval(test_php_function_source(file_get_contents(dirname(__DIR__, 2) . '/lib/functions.php'), 'clean_up_lines'));
-        $database = new CredentialGenerationFaultConnection('', false);
-        $this->configureDefaultConnection($database);
-        self::assertFalse(db_fetch_cell_prepared("SELECT value FROM settings_user WHERE user_id = ? AND name = 'auth_credential_generation'", [9], '', false));
-        self::assertTrue(auth_session_credentials_valid('fixture-password'));
-        $failed = new CredentialGenerationFaultConnection('state', false);
-        $this->configureDefaultConnection($failed);
-        self::assertFalse(db_fetch_cell_prepared("SELECT value FROM settings_user WHERE user_id = ? AND name = 'auth_credential_generation'", [9], '', false));
-        self::assertStringContainsString('DB Cell Failed!', $GLOBALS['database_last_error']);
-        $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('Credential generation read could not be confirmed.');
-        auth_session_credentials_valid('fixture-password');
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testConfiguredMissingPrimaryIsRefusedBeforeLegacyFallback(): void
-    {
-        $this->configureDefaultConnection(new CredentialGenerationFaultConnection('', false));
-        $GLOBALS['database_sessions'] = [];
-        $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('Credential generation read could not be confirmed.');
-        auth_session_credentials_valid('fixture-password');
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testConfiguredInvalidPrimaryIsRefusedBeforeLegacyFallback(): void
-    {
-        $this->configureDefaultConnection(new CredentialGenerationFaultConnection('', false));
-        $GLOBALS['database_sessions']['owned:0:credential-fixture'] = new stdClass();
-        $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('Credential generation read could not be confirmed.');
-        auth_session_credentials_valid('fixture-password');
-    }
-
-    public function testSuccessfulMissingMappingRetainsThePasswordFingerprint(): void
-    {
-        $database = new CredentialGenerationFaultConnection('', false);
-        self::assertSame(hash('sha256', 'fixture-password'), auth_session_credential_generation(9, 'fixture-password', $database));
-    }
-
-    public function testSuccessfulCoherentRereadWithMissingAccountHasNoGeneration(): void
-    {
-        $database = new CredentialGenerationFaultConnection('', true);
-        $database->exec('DELETE FROM user_auth WHERE id=9');
-        self::assertSame('', auth_session_credential_generation(9, 'fixture-password', $database));
     }
 }

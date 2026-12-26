@@ -16,7 +16,7 @@ use Symfony\Component\Process\Process;
 
 // The SQL splitter lives beside the data query worker test; the database job
 // installs the application without its autoload-dev test namespace.
-require_once __DIR__ . '/DataQueryWorkerNativeTest.php';
+require_once __DIR__ . '/DataQueryWorkerNativeFixture.php';
 
 /**
  * Runs the unchanged Boost entry points (poller_boost.php, bin/console
@@ -24,19 +24,27 @@ require_once __DIR__ . '/DataQueryWorkerNativeTest.php';
  * as processes, with the real include/global.php bootstrap, against a schema
  * loaded from cacti.sql and RRD files written by a real RRDtool.
  */
-final class BoostApplicationNativeTest extends TestCase
+abstract class BoostApplicationNativeFixture extends TestCase
 {
-    private const int STEP = 300;
-    private const array SOURCES = [11, 12, 13, 14];
+    protected const int STEP = 300;
 
-    private static ?\PDO $administrator = null;
-    private static string $candidate = '';
-    private static string $directory = '';
-    private static string $dsn = '';
-    private static string $rrdtool = '';
-    private ?\PDO $db = null;
-    private string $schema = '';
-    private int $start = 0;
+    protected const array SOURCES = [11, 12, 13, 14];
+
+    protected static ?\PDO $administrator = null;
+
+    protected static string $candidate = '';
+
+    protected static string $directory = '';
+
+    protected static string $dsn = '';
+
+    protected static string $rrdtool = '';
+
+    protected ?\PDO $db = null;
+
+    protected string $schema = '';
+
+    protected int $start = 0;
 
     public static function setUpBeforeClass(): void
     {
@@ -121,7 +129,7 @@ final class BoostApplicationNativeTest extends TestCase
         );
         // Legacy install DDL contains historical zero timestamp defaults.
         $this->db->exec("SET SESSION sql_mode = ''");
-        foreach (DataQueryWorkerNativeTest::statements((string) file_get_contents(dirname(__DIR__, 2) . '/cacti.sql')) as $statement) {
+        foreach (DataQueryWorkerNativeFixture::statements((string) file_get_contents(dirname(__DIR__, 2) . '/cacti.sql')) as $statement) {
             $this->db->exec($statement);
         }
         $this->db->exec("SET SESSION sql_mode = DEFAULT");
@@ -137,193 +145,8 @@ final class BoostApplicationNativeTest extends TestCase
         $this->db = null;
     }
 
-    public function testForkedChildrenWriteEverySampleOnceThroughTheConsoleCommand(): void
-    {
-        $this->installSources(2, 'children');
-        $this->queue(1, 3);
-        // An orphaned source (no poller item) is dropped with the archive.
-        $this->db->exec("INSERT INTO poller_output_boost VALUES (99, 'value', FROM_UNIXTIME({$this->start}), '1')");
-
-        $run = $this->process(['bin/console', 'kadupul:boost:run', '--force', '--json']);
-        self::assertSame(0, $run->getExitCode(), $run->getOutput() . $run->getErrorOutput());
-        self::assertSame(['status' => 'ok'], json_decode(trim($run->getOutput()), true));
-
-        $this->assertCompletedRun(2, 3);
-    }
-
-    public function testQueueModeRunsItsPartitionsThroughARealMessengerConsumer(): void
-    {
-        $this->installSources(2, 'queue');
-        $this->queue(1, 3);
-        $consumer = new Process(
-            [PHP_BINARY, '-d', 'auto_prepend_file=', 'bin/console', 'messenger:consume', 'boost', '--limit=2', '--time-limit=240', '--no-interaction'],
-            self::$candidate,
-            $this->environment(),
-            null,
-            300
-        );
-        $consumer->start();
-        try {
-            $master = $this->process(['poller_boost.php', '--force']);
-            self::assertSame(0, $master->getExitCode(), $master->getOutput() . $master->getErrorOutput());
-            $consumer->wait();
-            self::assertSame(0, $consumer->getExitCode(), $consumer->getOutput() . $consumer->getErrorOutput());
-        } finally {
-            $consumer->stop(5);
-        }
-
-        $this->assertCompletedRun(2, 3);
-        self::assertSame('0', $this->db->query('SELECT COUNT(*) FROM kadupul_messenger_messages')->fetchColumn());
-    }
-
-    public function testAKilledRunKeepsItsArchivesAndTheNextRunWritesEverySample(): void
-    {
-        $this->installSources(2, 'children', self::$directory . '/rrdtool');
-        $this->queue(1, 2);
-        touch(self::$directory . '/hold');
-
-        $master = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', 'poller_boost.php', '--force'], self::$candidate, $this->environment(), null, 300);
-        $master->start();
-        $pids = [];
-        try {
-            $deadline = microtime(true) + 120;
-            while (!is_file(self::$directory . '/held') && $master->isRunning() && microtime(true) < $deadline) {
-                usleep(100000);
-            }
-            self::assertFileExists(self::$directory . '/held', $master->getOutput() . $master->getErrorOutput());
-            // The run has claimed its archives and a child wrote one source: kill every Boost process.
-            $pids = $this->db->query("SELECT pid FROM processes WHERE tasktype = 'boost'")->fetchAll(\PDO::FETCH_COLUMN);
-            self::assertNotEmpty($pids);
-        } finally {
-            // The master's whole tree (children it has not registered yet
-            // included), the registered Boost processes and every holding
-            // wrapper, also when an assertion failed. The hold stays until
-            // they are gone, so no late child writes its sources.
-            $victims = [...$this->processTree((int) $master->getPid()), ...array_map('intval', $pids)];
-            if (is_file(self::$directory . '/held')) {
-                $victims = [...$victims, ...array_map('intval', file(self::$directory . '/held', FILE_IGNORE_NEW_LINES) ?: [])];
-            }
-            $victims = array_values(array_unique(array_filter($victims, static fn(int $pid): bool => $pid > 0)));
-            foreach ($victims as $pid) {
-                posix_kill($pid, SIGKILL);
-            }
-            try {
-                $master->wait();
-            } catch (ProcessSignaledException) {
-                // The master was one of the processes killed.
-            }
-            $deadline = microtime(true) + 10;
-            while (array_filter($victims, static fn(int $pid): bool => posix_kill($pid, 0)) !== [] && microtime(true) < $deadline) {
-                usleep(50000);
-            }
-            unlink(self::$directory . '/hold');
-        }
-        // Each child wrote at most its first source before it was held.
-        $written = $this->sourcesWritten();
-        self::assertGreaterThanOrEqual(1, $written);
-        self::assertLessThan(count(self::SOURCES), $written);
-
-        $retained = $this->archives();
-        self::assertCount(1, $retained);
-        // The assignment survives the kill; workers delete none of it.
-        self::assertSame((string) count(self::SOURCES), $this->db->query('SELECT COUNT(*) FROM poller_output_boost_local_data_ids')->fetchColumn());
-        self::assertStringStartsWith('running', $this->setting('boost_poller_status'));
-
-        // New samples arrive before the next run, which claims the retained archive and a new rotation.
-        $this->queue(3, 3);
-        $rerun = $this->process(['poller_boost.php', '--force']);
-        self::assertSame(0, $rerun->getExitCode(), $rerun->getOutput() . $rerun->getErrorOutput());
-        // The written source's samples are sent again and RRDtool skips them, so only the stored values are exact.
-        $this->assertCompletedRun(2, 3, false);
-    }
-
-    public function testABacklogLargerThanOneRunsBudgetDrainsAcrossConsecutiveRuns(): void
-    {
-        $this->installSources(2, 'children');
-        // One step of every source is exactly one run's row budget.
-        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('boost_rrd_update_max_records', '" . count(self::SOURCES) . "')");
-        // Three archives retained by earlier runs, oldest first, and a fourth step still live.
-        // Rotation copies the shipped zero timestamp default, as the legacy session mode allows.
-        $this->db->exec("SET SESSION sql_mode = ''");
-        foreach ([1, 2, 3] as $step) {
-            $this->queue($step, $step);
-            $archive = 'poller_output_boost_arch_' . (1600000000 + $step);
-            $this->db->exec('RENAME TABLE poller_output_boost TO ' . $archive);
-            $this->db->exec('CREATE TABLE poller_output_boost LIKE ' . $archive);
-        }
-        $this->db->exec('SET SESSION sql_mode = DEFAULT');
-        $this->queue(4, 4);
-
-        foreach ([1, 2, 3, 4] as $run) {
-            $master = $this->process(['poller_boost.php', '--force']);
-            self::assertSame(0, $master->getExitCode(), 'run ' . $run . ': ' . $master->getOutput() . $master->getErrorOutput());
-            self::assertStringStartsWith('complete', $this->setting('boost_poller_status'), 'run ' . $run);
-            // The run claimed one table: it wrote one sample per source, and only that step.
-            $written = array_sum(array_map('intval', $this->db->query('SELECT status FROM poller_output_boost_processes')->fetchAll(\PDO::FETCH_COLUMN)));
-            self::assertSame(count(self::SOURCES), $written, 'run ' . $run);
-            $queued = 0;
-            foreach ($this->archives() as $archive) {
-                $queued += (int) $this->db->query('SELECT COUNT(*) FROM `' . $archive . '`')->fetchColumn();
-            }
-            self::assertSame(count(self::SOURCES) * (4 - $run), $queued, 'rows left after run ' . $run);
-            foreach (self::SOURCES as $id) {
-                $expected = [];
-                foreach (range(1, $run) as $step) {
-                    $expected[$this->start + $step * self::STEP] = (float) $this->value($id, $step);
-                }
-                self::assertSame($expected, $this->stored($id, $run), 'source ' . $id . ' after run ' . $run);
-            }
-        }
-
-        // Later rotations of the empty live table are claimed together and dropped.
-        self::assertNotSame([], $this->archives());
-        $master = $this->process(['poller_boost.php', '--force']);
-        self::assertSame(0, $master->getExitCode(), $master->getOutput() . $master->getErrorOutput());
-        self::assertSame([], $this->archives());
-        foreach (self::SOURCES as $id) {
-            self::assertCount(4, $this->stored($id, 4));
-        }
-    }
-
-    public function testTheCliUpgradeConvertsAMemoryAssignmentTableAndKeepsItsRows(): void
-    {
-        $this->db->exec("DROP TABLE poller_output_boost_local_data_ids;
-            CREATE TABLE poller_output_boost_local_data_ids (
-              local_data_id int(10) unsigned NOT NULL default '0',
-              process_handler int(10) unsigned DEFAULT '0',
-              PRIMARY KEY (local_data_id),
-              KEY process_handler (process_handler)
-            ) ENGINE=MEMORY;
-            INSERT INTO poller_output_boost_local_data_ids VALUES (7, 1), (8, NULL), (9, 2);
-            UPDATE version SET cacti = '1.2.41'");
-
-        $upgrade = $this->process(['cli/upgrade_database.php']);
-        self::assertSame(0, $upgrade->getExitCode(), $upgrade->getOutput() . $upgrade->getErrorOutput());
-        self::assertSame('1.2.44', $this->db->query('SELECT cacti FROM version')->fetchColumn());
-        self::assertSame(['InnoDB'], $this->db->query("SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'poller_output_boost_local_data_ids'")->fetchAll(\PDO::FETCH_COLUMN));
-        self::assertSame(['process_handler', 'local_data_id'], $this->db->query("SELECT COLUMN_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'poller_output_boost_local_data_ids' AND INDEX_NAME = 'PRIMARY' ORDER BY SEQ_IN_INDEX")->fetchAll(\PDO::FETCH_COLUMN));
-        self::assertSame(['7' => '1', '8' => '0', '9' => '2'], $this->db->query('SELECT local_data_id, process_handler FROM poller_output_boost_local_data_ids ORDER BY local_data_id')->fetchAll(\PDO::FETCH_KEY_PAIR));
-
-        $again = $this->process(['cli/upgrade_database.php']);
-        self::assertSame(0, $again->getExitCode(), $again->getOutput() . $again->getErrorOutput());
-        self::assertStringContainsString('already up to date', $again->getOutput());
-    }
-
-    public function testTheCliUpgradeStopsOnAnUnrecognisedTableWithoutWritingTheVersion(): void
-    {
-        $this->db->exec("ALTER TABLE poller_output_boost_local_data_ids ENGINE=MEMORY, DROP PRIMARY KEY, ADD PRIMARY KEY (process_handler);
-            INSERT INTO poller_output_boost_local_data_ids VALUES (7, 1), (8, 2);
-            UPDATE version SET cacti = '1.2.41'");
-
-        $upgrade = $this->process(['cli/upgrade_database.php']);
-        self::assertNotSame(0, $upgrade->getExitCode(), $upgrade->getOutput());
-        self::assertStringContainsString('poller_output_boost_local_data_ids', $upgrade->getOutput() . $upgrade->getErrorOutput());
-        self::assertSame('1.2.41', $this->db->query('SELECT cacti FROM version')->fetchColumn());
-        self::assertSame(['7' => '1', '8' => '2'], $this->db->query('SELECT local_data_id, process_handler FROM poller_output_boost_local_data_ids ORDER BY local_data_id')->fetchAll(\PDO::FETCH_KEY_PAIR));
-    }
-
     /** Graphed data sources without a template, with poller items and real RRD files. */
-    private function installSources(int $partitions, string $mode, ?string $rrdtool = null): void
+    protected function installSources(int $partitions, string $mode, ?string $rrdtool = null): void
     {
         foreach (self::SOURCES as $id) {
             $path = self::$candidate . '/rra/source_' . $id . '.rrd';
@@ -351,7 +174,7 @@ final class BoostApplicationNativeTest extends TestCase
     }
 
     /** Queue one sample per source for each step from $first to $last. */
-    private function queue(int $first, int $last): void
+    protected function queue(int $first, int $last): void
     {
         $insert = $this->db->prepare("INSERT INTO poller_output_boost (local_data_id, rrd_name, time, output) VALUES (?, 'value', FROM_UNIXTIME(?), ?)");
         foreach (self::SOURCES as $id) {
@@ -361,12 +184,12 @@ final class BoostApplicationNativeTest extends TestCase
         }
     }
 
-    private function value(int $id, int $step): int
+    protected function value(int $id, int $step): int
     {
         return $id * 100 + $step;
     }
 
-    private function assertCompletedRun(int $partitions, int $steps, bool $exactUpdates = true): void
+    protected function assertCompletedRun(int $partitions, int $steps, bool $exactUpdates = true): void
     {
         self::assertStringStartsWith('complete', $this->setting('boost_poller_status'));
         self::assertSame([], $this->archives());
@@ -392,7 +215,7 @@ final class BoostApplicationNativeTest extends TestCase
     }
 
     /** @return array<int, float> Stored values by timestamp. */
-    private function stored(int $id, int $steps): array
+    protected function stored(int $id, int $steps): array
     {
         $fetch = new Process([self::$rrdtool, 'fetch', self::$candidate . '/rra/source_' . $id . '.rrd', 'LAST', '--start', (string) $this->start, '--end', (string) ($this->start + $steps * self::STEP)]);
         self::assertSame(0, $fetch->run(), $fetch->getErrorOutput());
@@ -407,7 +230,7 @@ final class BoostApplicationNativeTest extends TestCase
     }
 
     /** @return list<int> the pid and all of its descendants */
-    private function processTree(int $pid): array
+    protected function processTree(int $pid): array
     {
         if ($pid <= 0) {
             return [];
@@ -424,7 +247,7 @@ final class BoostApplicationNativeTest extends TestCase
         return $tree;
     }
 
-    private function sourcesWritten(): int
+    protected function sourcesWritten(): int
     {
         $written = 0;
         foreach (self::SOURCES as $id) {
@@ -435,12 +258,12 @@ final class BoostApplicationNativeTest extends TestCase
     }
 
     /** @return list<string> */
-    private function archives(): array
+    protected function archives(): array
     {
         return $this->db->query("SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME LIKE 'poller\\_output\\_boost\\_arch\\_%' ORDER BY TABLE_NAME")->fetchAll(\PDO::FETCH_COLUMN);
     }
 
-    private function setting(string $name): string
+    protected function setting(string $name): string
     {
         $statement = $this->db->prepare('SELECT value FROM settings WHERE name = ?');
         $statement->execute([$name]);
@@ -448,7 +271,7 @@ final class BoostApplicationNativeTest extends TestCase
         return (string) $statement->fetchColumn();
     }
 
-    private function rrdtoolVersion(): string
+    protected function rrdtoolVersion(): string
     {
         $version = new Process([self::$rrdtool]);
         $version->run();
@@ -458,13 +281,13 @@ final class BoostApplicationNativeTest extends TestCase
     }
 
     /** @return array<string, string> */
-    private function environment(): array
+    protected function environment(): array
     {
         return ['KADUPUL_BOOST_APP_TEST_SCHEMA' => $this->schema];
     }
 
     /** @param list<string> $arguments */
-    private function process(array $arguments): Process
+    protected function process(array $arguments): Process
     {
         $process = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', ...$arguments], self::$candidate, $this->environment(), null, 300);
         $process->run();
@@ -472,3 +295,184 @@ final class BoostApplicationNativeTest extends TestCase
         return $process;
     }
 }
+
+pest()->extend(BoostApplicationNativeFixture::class);
+
+test('forked children write every sample once through the console command', function (): void {
+    $this->installSources(2, 'children');
+    $this->queue(1, 3);
+    // An orphaned source (no poller item) is dropped with the archive.
+    $this->db->exec("INSERT INTO poller_output_boost VALUES (99, 'value', FROM_UNIXTIME({$this->start}), '1')");
+
+    $run = $this->process(['bin/console', 'kadupul:boost:run', '--force', '--json']);
+    expect($run->getExitCode())->toBe(0, $run->getOutput() . $run->getErrorOutput());
+    expect(json_decode(trim($run->getOutput()), true))->toBe(['status' => 'ok']);
+
+    $this->assertCompletedRun(2, 3);
+});
+
+test('queue mode runs its partitions through a real messenger consumer', function (): void {
+    $this->installSources(2, 'queue');
+    $this->queue(1, 3);
+    $consumer = new Process(
+        [PHP_BINARY, '-d', 'auto_prepend_file=', 'bin/console', 'messenger:consume', 'boost', '--limit=2', '--time-limit=240', '--no-interaction'],
+        self::$candidate,
+        $this->environment(),
+        null,
+        300
+    );
+    $consumer->start();
+    try {
+        $master = $this->process(['poller_boost.php', '--force']);
+        expect($master->getExitCode())->toBe(0, $master->getOutput() . $master->getErrorOutput());
+        $consumer->wait();
+        expect($consumer->getExitCode())->toBe(0, $consumer->getOutput() . $consumer->getErrorOutput());
+    } finally {
+        $consumer->stop(5);
+    }
+
+    $this->assertCompletedRun(2, 3);
+    expect($this->db->query('SELECT COUNT(*) FROM kadupul_messenger_messages')->fetchColumn())->toBe('0');
+});
+
+test('a killed run keeps its archives and the next run writes every sample', function (): void {
+    $this->installSources(2, 'children', self::$directory . '/rrdtool');
+    $this->queue(1, 2);
+    touch(self::$directory . '/hold');
+
+    $master = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', 'poller_boost.php', '--force'], self::$candidate, $this->environment(), null, 300);
+    $master->start();
+    $pids = [];
+    try {
+        $deadline = microtime(true) + 120;
+        while (!is_file(self::$directory . '/held') && $master->isRunning() && microtime(true) < $deadline) {
+            usleep(100000);
+        }
+        self::assertFileExists(self::$directory . '/held', $master->getOutput() . $master->getErrorOutput());
+        // The run has claimed its archives and a child wrote one source: kill every Boost process.
+        $pids = $this->db->query("SELECT pid FROM processes WHERE tasktype = 'boost'")->fetchAll(\PDO::FETCH_COLUMN);
+        self::assertNotEmpty($pids);
+    } finally {
+        // The master's whole tree (children it has not registered yet
+        // included), the registered Boost processes and every holding
+        // wrapper, also when an assertion failed. The hold stays until
+        // they are gone, so no late child writes its sources.
+        $victims = [...$this->processTree((int) $master->getPid()), ...array_map('intval', $pids)];
+        if (is_file(self::$directory . '/held')) {
+            $victims = [...$victims, ...array_map('intval', file(self::$directory . '/held', FILE_IGNORE_NEW_LINES) ?: [])];
+        }
+        $victims = array_values(array_unique(array_filter($victims, static fn(int $pid): bool => $pid > 0)));
+        foreach ($victims as $pid) {
+            posix_kill($pid, SIGKILL);
+        }
+        try {
+            $master->wait();
+        } catch (ProcessSignaledException) {
+            // The master was one of the processes killed.
+        }
+        $deadline = microtime(true) + 10;
+        while (array_filter($victims, static fn(int $pid): bool => posix_kill($pid, 0)) !== [] && microtime(true) < $deadline) {
+            usleep(50000);
+        }
+        unlink(self::$directory . '/hold');
+    }
+    // Each child wrote at most its first source before it was held.
+    $written = $this->sourcesWritten();
+    self::assertGreaterThanOrEqual(1, $written);
+    self::assertLessThan(count(self::SOURCES), $written);
+
+    $retained = $this->archives();
+    expect($retained)->toHaveCount(1);
+    // The assignment survives the kill; workers delete none of it.
+    expect($this->db->query('SELECT COUNT(*) FROM poller_output_boost_local_data_ids')->fetchColumn())->toBe((string) count(self::SOURCES));
+    self::assertStringStartsWith('running', $this->setting('boost_poller_status'));
+
+    // New samples arrive before the next run, which claims the retained archive and a new rotation.
+    $this->queue(3, 3);
+    $rerun = $this->process(['poller_boost.php', '--force']);
+    expect($rerun->getExitCode())->toBe(0, $rerun->getOutput() . $rerun->getErrorOutput());
+    // The written source's samples are sent again and RRDtool skips them, so only the stored values are exact.
+    $this->assertCompletedRun(2, 3, false);
+});
+
+test('a backlog larger than one runs budget drains across consecutive runs', function (): void {
+    $this->installSources(2, 'children');
+    // One step of every source is exactly one run's row budget.
+    $this->db->exec("REPLACE INTO settings (name, value) VALUES ('boost_rrd_update_max_records', '" . count(self::SOURCES) . "')");
+    // Three archives retained by earlier runs, oldest first, and a fourth step still live.
+    // Rotation copies the shipped zero timestamp default, as the legacy session mode allows.
+    $this->db->exec("SET SESSION sql_mode = ''");
+    foreach ([1, 2, 3] as $step) {
+        $this->queue($step, $step);
+        $archive = 'poller_output_boost_arch_' . (1600000000 + $step);
+        $this->db->exec('RENAME TABLE poller_output_boost TO ' . $archive);
+        $this->db->exec('CREATE TABLE poller_output_boost LIKE ' . $archive);
+    }
+    $this->db->exec('SET SESSION sql_mode = DEFAULT');
+    $this->queue(4, 4);
+
+    foreach ([1, 2, 3, 4] as $run) {
+        $master = $this->process(['poller_boost.php', '--force']);
+        expect($master->getExitCode())->toBe(0, 'run ' . $run . ': ' . $master->getOutput() . $master->getErrorOutput());
+        self::assertStringStartsWith('complete', $this->setting('boost_poller_status'), 'run ' . $run);
+        // The run claimed one table: it wrote one sample per source, and only that step.
+        $written = array_sum(array_map('intval', $this->db->query('SELECT status FROM poller_output_boost_processes')->fetchAll(\PDO::FETCH_COLUMN)));
+        expect($written)->toBe(count(self::SOURCES), 'run ' . $run);
+        $queued = 0;
+        foreach ($this->archives() as $archive) {
+            $queued += (int) $this->db->query('SELECT COUNT(*) FROM `' . $archive . '`')->fetchColumn();
+        }
+        expect($queued)->toBe(count(self::SOURCES) * (4 - $run), 'rows left after run ' . $run);
+        foreach (self::SOURCES as $id) {
+            $expected = [];
+            foreach (range(1, $run) as $step) {
+                $expected[$this->start + $step * self::STEP] = (float) $this->value($id, $step);
+            }
+            expect($this->stored($id, $run))->toBe($expected, 'source ' . $id . ' after run ' . $run);
+        }
+    }
+
+    // Later rotations of the empty live table are claimed together and dropped.
+    self::assertNotSame([], $this->archives());
+    $master = $this->process(['poller_boost.php', '--force']);
+    expect($master->getExitCode())->toBe(0, $master->getOutput() . $master->getErrorOutput());
+    expect($this->archives())->toBe([]);
+    foreach (self::SOURCES as $id) {
+        expect($this->stored($id, 4))->toHaveCount(4);
+    }
+});
+
+test('the cli upgrade converts a memory assignment table and keeps its rows', function (): void {
+    $this->db->exec("DROP TABLE poller_output_boost_local_data_ids;
+        CREATE TABLE poller_output_boost_local_data_ids (
+          local_data_id int(10) unsigned NOT NULL default '0',
+          process_handler int(10) unsigned DEFAULT '0',
+          PRIMARY KEY (local_data_id),
+          KEY process_handler (process_handler)
+        ) ENGINE=MEMORY;
+        INSERT INTO poller_output_boost_local_data_ids VALUES (7, 1), (8, NULL), (9, 2);
+        UPDATE version SET cacti = '1.2.41'");
+
+    $upgrade = $this->process(['cli/upgrade_database.php']);
+    expect($upgrade->getExitCode())->toBe(0, $upgrade->getOutput() . $upgrade->getErrorOutput());
+    expect($this->db->query('SELECT cacti FROM version')->fetchColumn())->toBe('1.2.44');
+    expect($this->db->query("SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'poller_output_boost_local_data_ids'")->fetchAll(\PDO::FETCH_COLUMN))->toBe(['InnoDB']);
+    expect($this->db->query("SELECT COLUMN_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'poller_output_boost_local_data_ids' AND INDEX_NAME = 'PRIMARY' ORDER BY SEQ_IN_INDEX")->fetchAll(\PDO::FETCH_COLUMN))->toBe(['process_handler', 'local_data_id']);
+    expect($this->db->query('SELECT local_data_id, process_handler FROM poller_output_boost_local_data_ids ORDER BY local_data_id')->fetchAll(\PDO::FETCH_KEY_PAIR))->toBe(['7' => '1', '8' => '0', '9' => '2']);
+
+    $again = $this->process(['cli/upgrade_database.php']);
+    expect($again->getExitCode())->toBe(0, $again->getOutput() . $again->getErrorOutput());
+    expect($again->getOutput())->toContain('already up to date');
+});
+
+test('the cli upgrade stops on an unrecognised table without writing the version', function (): void {
+    $this->db->exec("ALTER TABLE poller_output_boost_local_data_ids ENGINE=MEMORY, DROP PRIMARY KEY, ADD PRIMARY KEY (process_handler);
+        INSERT INTO poller_output_boost_local_data_ids VALUES (7, 1), (8, 2);
+        UPDATE version SET cacti = '1.2.41'");
+
+    $upgrade = $this->process(['cli/upgrade_database.php']);
+    self::assertNotSame(0, $upgrade->getExitCode(), $upgrade->getOutput());
+    expect($upgrade->getOutput() . $upgrade->getErrorOutput())->toContain('poller_output_boost_local_data_ids');
+    expect($this->db->query('SELECT cacti FROM version')->fetchColumn())->toBe('1.2.41');
+    expect($this->db->query('SELECT local_data_id, process_handler FROM poller_output_boost_local_data_ids ORDER BY local_data_id')->fetchAll(\PDO::FETCH_KEY_PAIR))->toBe(['7' => '1', '8' => '2']);
+});

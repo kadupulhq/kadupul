@@ -11,17 +11,18 @@ on:
     branches: [main]
     paths:
       - 'src/**'
-      - 'tests/Symfony/**'
+      - 'tests/**'
       - 'phpunit-symfony.xml'
       - 'infection.json5'
       - 'composer.json'
       - 'composer.lock'
-      - 'tests/tools/mutation_changed_lines.py'
-      - 'tests/tools/test_mutation_changed_lines.py'
-      - 'tests/tools/requirements.txt'
       - '.github/workflows/mutation.yml'
   workflow_dispatch:
     inputs:
+      full:
+        description: Measure the complete src tree and enforce subsystem scores
+        type: boolean
+        default: false
       base:
         description: Branch, tag or commit to compare the dispatched ref with
         required: true
@@ -38,7 +39,7 @@ jobs:
   changed-lines:
     name: Mutation testing on changed lines (advisory)
     runs-on: ${{ vars.DO_RUNNERS_ENABLED == 'true' && github.actor != 'dependabot[bot]' && (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')) && fromJSON('["self-hosted","Linux","X64","kadupul-do"]') || 'ubuntu-latest' }}
-    timeout-minutes: 60
+    timeout-minutes: ${{ inputs.full && 360 || 60 }}
     permissions:
       contents: read
     steps:
@@ -90,7 +91,12 @@ jobs:
       - name: Compile browser assets
         run: php bin/console asset-map:compile
 
+      - name: Measure all source modules
+        if: inputs.full
+        run: mise exec "php@$KADUPUL_CI_PHP_VERSION" python@3.12.12 -- python tests/tools/mutation_full.py
+
       - name: Mutate changed lines
+        if: ${{ !inputs.full }}
         env:
           BASE_REF: ${{ github.event.pull_request.base.sha || inputs.base }}
         run: |
@@ -113,6 +119,7 @@ jobs:
           name: mutation-changed-lines
           retention-days: 14
           path: |
+            var/infection/full.json
             var/infection/summary.md
             var/infection/infection.json
             var/infection/infection.log

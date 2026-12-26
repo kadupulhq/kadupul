@@ -20,10 +20,10 @@ use Symfony\Component\Filesystem\Filesystem;
 trait ConsoleOperatorDatabase
 {
     /** @var list<string> */
-    private array $installationRoots = [];
+    protected array $installationRoots = [];
 
     /** User 1, admin, is admin_user and holds each realm named. */
-    private function operatorDatabase(int ...$realms): Connection
+    protected function operatorDatabase(int ...$realms): Connection
     {
         return $this->operatorSchema(true, $realms);
     }
@@ -32,13 +32,13 @@ trait ConsoleOperatorDatabase
      * The same schema without the group tables, as an installation that
      * predates them has it: CliConsoleAccess must then check direct realms only.
      */
-    private function operatorDatabaseWithoutGroups(int ...$realms): Connection
+    protected function operatorDatabaseWithoutGroups(int ...$realms): Connection
     {
         return $this->operatorSchema(false, $realms);
     }
 
     /** @param list<int> $realms */
-    private function operatorSchema(bool $groups, array $realms): Connection
+    protected function operatorSchema(bool $groups, array $realms): Connection
     {
         $db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
         foreach ([
@@ -65,7 +65,7 @@ trait ConsoleOperatorDatabase
     }
 
     /** A throwaway installation root with include/cacti_version and an empty log/. */
-    private function installationRoot(string $prefix): string
+    protected function installationRoot(string $prefix): string
     {
         $root = sys_get_temp_dir() . '/' . $prefix . bin2hex(random_bytes(8));
         (new Filesystem())->dumpFile($root . '/include/cacti_version', "1.3.0\n");

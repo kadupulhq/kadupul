@@ -8,38 +8,32 @@
 namespace Kadupul\Automation\Infrastructure\Legacy {
     function automation_update_device(int $id): mixed
     {
-        \Kadupul\Tests\DeviceRuleExecutionTest::$calls[] = $id;
+        \Kadupul\Tests\DeviceRuleExecutionFixture::$calls[] = $id;
         return $id === 9 ? false : true;
     }
 }
 
 namespace Kadupul\Tests {
     use Kadupul\Automation\Infrastructure\Legacy\LegacyDeviceRules;
-    use PHPUnit\Framework\TestCase;
 
-    final class DeviceRuleExecutionTest extends TestCase
-    {
-        public static array $calls = [];
-        public function testExistingRulesExecuteOncePerSelectedDevice(): void
-        {
-            self::$calls = [];
-            (new LegacyDeviceRules())->apply([7,8]);
-            self::assertSame([7,8], self::$calls);
+    test('existing rules execute once per selected device', function (): void {
+        DeviceRuleExecutionFixture::$calls = [];
+        (new LegacyDeviceRules())->apply([7,8]);
+        expect(DeviceRuleExecutionFixture::$calls)->toBe([7,8]);
+    });
+
+    test('invalid selection is rejected before any rules', function (): void {
+        DeviceRuleExecutionFixture::$calls = [];
+        try {
+            (new LegacyDeviceRules())->apply([7,'8']);
+            self::fail('Invalid selection accepted');
+        } catch (\InvalidArgumentException) {
+            expect(DeviceRuleExecutionFixture::$calls)->toBe([]);
         }
-        public function testInvalidSelectionIsRejectedBeforeAnyRules(): void
-        {
-            self::$calls = [];
-            try {
-                (new LegacyDeviceRules())->apply([7,'8']);
-                self::fail('Invalid selection accepted');
-            } catch (\InvalidArgumentException) {
-                self::assertSame([], self::$calls);
-            }
-        }
-        public function testFailedRuleResultCannotReportSuccess(): void
-        {
-            $this->expectException(\RuntimeException::class);
-            (new LegacyDeviceRules())->apply([9]);
-        }
-    }
+    });
+
+    test('failed rule result cannot report success', function (): void {
+        $this->expectException(\RuntimeException::class);
+        (new LegacyDeviceRules())->apply([9]);
+    });
 }

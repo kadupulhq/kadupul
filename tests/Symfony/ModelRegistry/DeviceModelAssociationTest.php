@@ -7,113 +7,97 @@
 
 declare(strict_types=1);
 
-namespace Kadupul\Tests\ModelRegistry;
+namespace Kadupul\Tests\ModelRegistry\DeviceModelAssociation;
 
 use Kadupul\ModelRegistry\Domain\AssociationState;
 use Kadupul\ModelRegistry\Domain\DeviceModelAssociation;
 use Kadupul\ModelRegistry\Domain\InvalidAssociationTransition;
 use Kadupul\ModelRegistry\Domain\VerificationRecord;
-use PHPUnit\Framework\TestCase;
+use Kadupul\Tests\ModelRegistry\ModelFixtures;
 
-final class DeviceModelAssociationTest extends TestCase
+function association(): DeviceModelAssociation
 {
-    private function association(): DeviceModelAssociation
-    {
-        return DeviceModelAssociation::discovered(7, ModelFixtures::identity('ietf-interfaces'), ModelFixtures::revision('2018-02-20'));
-    }
-
-    private function record(array $supported, array $unsupported = []): VerificationRecord
-    {
-        return new VerificationRecord(new \DateTimeImmutable('2026-06-01T00:00:00+00:00'), $supported, $unsupported);
-    }
-
-    public function testAdvertisedStartsAsAdvertisedWithNoSupportedPaths(): void
-    {
-        $association = $this->association();
-        self::assertSame(AssociationState::Advertised, $association->state());
-        self::assertSame([], $association->supportedPaths());
-        self::assertNull($association->verification());
-    }
-
-    public function testUnknownIsADistinctInitialStateFromUnsupported(): void
-    {
-        $unknown = DeviceModelAssociation::unknown(7, ModelFixtures::identity('x'), ModelFixtures::revision('2018-02-20'));
-        self::assertSame(AssociationState::Unknown, $unknown->state());
-        self::assertSame(AssociationState::Unsupported, $unknown->markUnsupported()->state());
-    }
-
-    public function testAdvertisedCannotBecomeVerifiedWithoutAVerificationRecord(): void
-    {
-        $this->expectException(InvalidAssociationTransition::class);
-        $this->association()->transitionTo(AssociationState::Verified, null);
-    }
-
-    public function testAdvertisedCannotBecomePartialWithoutAVerificationRecord(): void
-    {
-        $this->expectException(InvalidAssociationTransition::class);
-        $this->association()->transitionTo(AssociationState::Partial, null);
-    }
-
-    public function testNothingTransitionsBackToUnknown(): void
-    {
-        $this->expectException(InvalidAssociationTransition::class);
-        $this->association()->transitionTo(AssociationState::Unknown, null);
-    }
-
-    public function testFullVerificationRecordsSupportedPathsAndBecomesVerified(): void
-    {
-        $verified = $this->association()->verify($this->record(['/interfaces', '/interfaces/interface']));
-        self::assertSame(AssociationState::Verified, $verified->state());
-        self::assertSame(['/interfaces', '/interfaces/interface'], $verified->supportedPaths());
-    }
-
-    public function testVerificationWithUnsupportedPathsIsPartialAndKeepsBothSets(): void
-    {
-        $partial = $this->association()->verify($this->record(['/interfaces'], ['/interfaces/interface/statistics']));
-        self::assertSame(AssociationState::Partial, $partial->state());
-        self::assertSame(['/interfaces'], $partial->supportedPaths());
-        self::assertSame(['/interfaces/interface/statistics'], $partial->verification()?->unsupportedPaths());
-    }
-
-    public function testVerificationRequiresAtLeastOneSupportedPath(): void
-    {
-        $this->expectException(InvalidAssociationTransition::class);
-        $this->record([], ['/interfaces']);
-    }
-
-    public function testRediscoveryDoesNotDowngradeVerifiedOrPartial(): void
-    {
-        $verified = $this->association()->verify($this->record(['/interfaces']));
-        self::assertSame(AssociationState::Verified, $verified->rediscover()->state());
-        self::assertSame(['/interfaces'], $verified->rediscover()->supportedPaths());
-
-        $partial = $this->association()->verify($this->record(['/a'], ['/b']));
-        self::assertSame(AssociationState::Partial, $partial->rediscover()->state());
-    }
-
-    public function testRediscoveryDoesNotOverrideAnExplicitUnsupportedFinding(): void
-    {
-        self::assertSame(AssociationState::Unsupported, $this->association()->markUnsupported()->rediscover()->state());
-    }
-
-    public function testRediscoveryPromotesUnknownToAdvertised(): void
-    {
-        $unknown = DeviceModelAssociation::unknown(7, ModelFixtures::identity('x'), ModelFixtures::revision('2018-02-20'));
-        self::assertSame(AssociationState::Advertised, $unknown->rediscover()->state());
-    }
-
-    public function testAnExplicitNewObservationMayDowngradeVerified(): void
-    {
-        $verified = $this->association()->verify($this->record(['/interfaces']));
-        self::assertSame(AssociationState::Unsupported, $verified->markUnsupported()->state());
-        self::assertSame([], $verified->markUnsupported()->supportedPaths());
-        $partial = $verified->verify($this->record(['/interfaces'], ['/interfaces/interface']));
-        self::assertSame(AssociationState::Partial, $partial->state());
-    }
-
-    public function testUnsupportedCanBeReplacedByALaterVerification(): void
-    {
-        $again = $this->association()->markUnsupported()->verify($this->record(['/interfaces']));
-        self::assertSame(AssociationState::Verified, $again->state());
-    }
+    return DeviceModelAssociation::discovered(7, ModelFixtures::identity('ietf-interfaces'), ModelFixtures::revision('2018-02-20'));
 }
+
+function record(array $supported, array $unsupported = []): VerificationRecord
+{
+    return new VerificationRecord(new \DateTimeImmutable('2026-06-01T00:00:00+00:00'), $supported, $unsupported);
+}
+
+test('advertised starts as advertised with no supported paths', function (): void {
+    $association = association();
+    expect($association->state())->toBe(AssociationState::Advertised)
+        ->and($association->supportedPaths())->toBe([])
+        ->and($association->verification())->toBeNull();
+});
+
+test('unknown is a distinct initial state from unsupported', function (): void {
+    $unknown = DeviceModelAssociation::unknown(7, ModelFixtures::identity('x'), ModelFixtures::revision('2018-02-20'));
+    expect($unknown->state())->toBe(AssociationState::Unknown)
+        ->and($unknown->markUnsupported()->state())->toBe(AssociationState::Unsupported);
+});
+
+test('advertised cannot become verified without a verification record', function (): void {
+    $this->expectException(InvalidAssociationTransition::class);
+    association()->transitionTo(AssociationState::Verified, null);
+});
+
+test('advertised cannot become partial without a verification record', function (): void {
+    $this->expectException(InvalidAssociationTransition::class);
+    association()->transitionTo(AssociationState::Partial, null);
+});
+
+test('nothing transitions back to unknown', function (): void {
+    $this->expectException(InvalidAssociationTransition::class);
+    association()->transitionTo(AssociationState::Unknown, null);
+});
+
+test('full verification records supported paths and becomes verified', function (): void {
+    $verified = association()->verify(record(['/interfaces', '/interfaces/interface']));
+    expect($verified->state())->toBe(AssociationState::Verified)
+        ->and($verified->supportedPaths())->toBe(['/interfaces', '/interfaces/interface']);
+});
+
+test('verification with unsupported paths is partial and keeps both sets', function (): void {
+    $partial = association()->verify(record(['/interfaces'], ['/interfaces/interface/statistics']));
+    expect($partial->state())->toBe(AssociationState::Partial)
+        ->and($partial->supportedPaths())->toBe(['/interfaces'])
+        ->and($partial->verification()?->unsupportedPaths())->toBe(['/interfaces/interface/statistics']);
+});
+
+test('verification requires at least one supported path', function (): void {
+    $this->expectException(InvalidAssociationTransition::class);
+    record([], ['/interfaces']);
+});
+
+test('rediscovery does not downgrade verified or partial', function (): void {
+    $verified = association()->verify(record(['/interfaces']));
+    expect($verified->rediscover()->state())->toBe(AssociationState::Verified)
+        ->and($verified->rediscover()->supportedPaths())->toBe(['/interfaces']);
+
+    $partial = association()->verify(record(['/a'], ['/b']));
+    expect($partial->rediscover()->state())->toBe(AssociationState::Partial);
+});
+
+test('rediscovery does not override an explicit unsupported finding', function (): void {
+    expect(association()->markUnsupported()->rediscover()->state())->toBe(AssociationState::Unsupported);
+});
+
+test('rediscovery promotes unknown to advertised', function (): void {
+    $unknown = DeviceModelAssociation::unknown(7, ModelFixtures::identity('x'), ModelFixtures::revision('2018-02-20'));
+    expect($unknown->rediscover()->state())->toBe(AssociationState::Advertised);
+});
+
+test('an explicit new observation may downgrade verified', function (): void {
+    $verified = association()->verify(record(['/interfaces']));
+    expect($verified->markUnsupported()->state())->toBe(AssociationState::Unsupported)
+        ->and($verified->markUnsupported()->supportedPaths())->toBe([]);
+    $partial = $verified->verify(record(['/interfaces'], ['/interfaces/interface']));
+    expect($partial->state())->toBe(AssociationState::Partial);
+});
+
+test('unsupported can be replaced by a later verification', function (): void {
+    $again = association()->markUnsupported()->verify(record(['/interfaces']));
+    expect($again->state())->toBe(AssociationState::Verified);
+});

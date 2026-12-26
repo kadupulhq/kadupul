@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+includes:
+    - ../../phpstan.neon
+parameters:
+    scanDirectories:
+        - ../vendor/pestphp/pest/src
+        - ../vendor/nunomaduro/collision/src/Contracts
+    scanFiles:
+        - ../Helpers/PhpSource.php
+    symfony:
+        containerXmlPath: ../../var/cache/test/Kadupul_KernelTestDebugContainer.xml
+    additionalConstructors:
+        - Kadupul\Tests\CatalogRouteFixture::bootCatalog

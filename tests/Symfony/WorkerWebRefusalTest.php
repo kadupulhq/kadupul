@@ -11,7 +11,6 @@ namespace Kadupul\Tests;
 
 require_once __DIR__ . '/ApplicationWorker.php';
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -19,12 +18,12 @@ use Symfony\Component\Filesystem\Filesystem;
  * A web server that serves bin/ by mistake must not start a worker. The copy has
  * bin/ alone, so a worker that went on to load the application would fail instead.
  */
-final class WorkerWebRefusalTest extends TestCase
+abstract class WorkerWebRefusalFixture extends TestCase
 {
     /** The workers of the account pages say that access is denied; the others do not exist for a browser. */
-    private const array FORBIDDEN = ['bin/legacy-account-profile.php', 'bin/legacy-user-admin.php', 'bin/legacy-user-group-admin.php'];
+    protected const array FORBIDDEN = ['bin/legacy-account-profile.php', 'bin/legacy-user-admin.php', 'bin/legacy-user-group-admin.php'];
 
-    private static string $application = '';
+    protected static string $application = '';
 
     public static function setUpBeforeClass(): void
     {
@@ -45,13 +44,15 @@ final class WorkerWebRefusalTest extends TestCase
             yield $worker => [$worker];
         }
     }
-
-    #[DataProvider('workers')]
-    public function testAWorkerRefusesAWebRequestWithoutAWord(string $worker): void
-    {
-        [$head, $body] = explode("\r\n\r\n", (new ApplicationWorker(self::$application, $worker))->request(), 2);
-
-        self::assertStringStartsWith(in_array($worker, self::FORBIDDEN, true) ? 'HTTP/1.0 403 ' : 'HTTP/1.0 404 ', $head);
-        self::assertSame('', $body);
-    }
 }
+
+pest()->extend(WorkerWebRefusalFixture::class);
+
+dataset('workers', WorkerWebRefusalFixture::workers(...));
+
+test('a worker refuses a web request without a word', function (string $worker): void {
+    [$head, $body] = explode("\r\n\r\n", (new ApplicationWorker(self::$application, $worker))->request(), 2);
+
+    self::assertStringStartsWith(in_array($worker, self::FORBIDDEN, true) ? 'HTTP/1.0 403 ' : 'HTTP/1.0 404 ', $head);
+    expect($body)->toBe('');
+})->with('workers');

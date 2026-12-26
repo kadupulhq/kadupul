@@ -30,18 +30,24 @@ require_once __DIR__ . '/Fixtures/LegacyLoginParity.php';
  * names say so. They are recorded, not endorsed, so that the Symfony
  * authenticator changes them on purpose or not at all.
  */
-final class BasicLoginParityTest extends TestCase
+abstract class BasicLoginParityFixture extends TestCase
 {
     use LegacyLoginParity;
 
-    private const string USER = 'basic-user';
-    private const int USER_ID = 10;
-    private const string OTHER = 'basic-other';
-    private const int OTHER_ID = 12;
-    private const int GUEST_ID = 3;
-    private const int TEMPLATE_ID = 4;
+    protected const string USER = 'basic-user';
+
+    protected const int USER_ID = 10;
+
+    protected const string OTHER = 'basic-other';
+
+    protected const int OTHER_ID = 12;
+
+    protected const int GUEST_ID = 3;
+
+    protected const int TEMPLATE_ID = 4;
+
     // An unset password: the generation of a Basic account with no local password.
-    private const string EMPTY_PASSWORD_KEY = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
+    protected const string EMPTY_PASSWORD_KEY = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'; // gitleaks:allow generation for an empty password
 
     protected function setUp(): void
     {
@@ -82,7 +88,7 @@ final class BasicLoginParityTest extends TestCase
      * @param array<string, string> $form
      * @return array{status: int, location: ?string, cookies: array<string, string>, body: string, session: array<string, mixed>, elapsed_ms: int, php_errors: list<string>}
      */
-    private function basic(string $path, array $server, array $cookies = [], array $headers = [], array $form = [], bool $phpErrorsExpected = false): array
+    protected function basic(string $path, array $server, array $cookies = [], array $headers = [], array $form = [], bool $phpErrorsExpected = false): array
     {
         if ($server !== []) {
             $headers[] = 'X-Kadupul-Test-Server-Identity: ' . base64_encode(json_encode($server, JSON_THROW_ON_ERROR));
@@ -92,13 +98,13 @@ final class BasicLoginParityTest extends TestCase
     }
 
     /** @return array{status: int, location: ?string, cookies: array<string, string>, body: string, session: array<string, mixed>, elapsed_ms: int, php_errors: list<string>} */
-    private function gated(string $remoteUser, array $cookies = []): array
+    protected function gated(string $remoteUser, array $cookies = []): array
     {
         return $this->basic('/gated.php', ['REMOTE_USER' => $remoteUser], $cookies);
     }
 
     /** @return array{failed_attempts: int, locked: string, enabled: string} */
-    private function account(int $id = self::USER_ID): array
+    protected function account(int $id = self::USER_ID): array
     {
         $row = $this->database->fetchAssociative('SELECT failed_attempts, locked, enabled FROM user_auth WHERE id = ?', [$id]);
         self::assertIsArray($row);
@@ -107,7 +113,7 @@ final class BasicLoginParityTest extends TestCase
     }
 
     /** @return list<array{id: int, username: string, realm: int}> */
-    private function accounts(): array
+    protected function accounts(): array
     {
         return array_map(
             static fn(array $row): array => ['id' => (int) $row['id'], 'username' => (string) $row['username'], 'realm' => (int) $row['realm']],
@@ -116,7 +122,7 @@ final class BasicLoginParityTest extends TestCase
     }
 
     /** The full-page error auth_display_custom_error_message() prints; it is not the login form. */
-    private function failurePage(string $body): string
+    protected function failurePage(string $body): string
     {
         self::assertStringContainsString('<title>Kadupul Login Failure</title>', $body);
         self::assertSame(1, preg_match('#<div class="ui-state-error ui-corner-all"[^>]*><p>(.*?)</p><p>(.*?)</p></div>#s', $body, $match), 'The response is not the login failure page.');
@@ -127,14 +133,14 @@ final class BasicLoginParityTest extends TestCase
     }
 
     /** @param array{cookies: array<string, string>, session: array<string, mixed>} $response */
-    private function assertCookiesCleared(array $response): void
+    protected function assertCookiesCleared(array $response): void
     {
         self::assertSame(['Cacti' => 'deleted', 'cacti_remembers' => 'deleted'], $response['cookies']);
         self::assertSame([], $response['session']);
     }
 
     /** @param array{status: int, location: ?string, cookies: array<string, string>, body: string, session: array<string, mixed>} $response */
-    private function assertSignedIn(array $response, int $userId = self::USER_ID, string $credential = self::EMPTY_PASSWORD_KEY): void
+    protected function assertSignedIn(array $response, int $userId = self::USER_ID, string $credential = self::EMPTY_PASSWORD_KEY): void
     {
         self::assertSame(200, $response['status']);
         self::assertNull($response['location']);
@@ -145,522 +151,485 @@ final class BasicLoginParityTest extends TestCase
         self::assertArrayNotHasKey('cacti_remembers', $response['cookies'], 'Basic never issues a remembered login.');
     }
 
-    private function basicLine(string $username): string
+    protected function basicLine(string $username): string
     {
         return "LOGIN: User '" . $username . "' authenticated via Basic Authentication from IP Address '127.0.0.1'";
     }
 
     /** Store a token the way set_auth_cookie() does; the cookie's realm field names the account's realm, 2. */
-    private function seedToken(int $userId): string
+    protected function seedToken(int $userId): string
     {
         $token = bin2hex(random_bytes(32));
         $this->database->executeStatement('INSERT INTO user_auth_cache (user_id, hostname, last_update, token) VALUES (?, ?, NOW(), ?)', [$userId, '127.0.0.1', hash('sha512', $token)]);
 
         return $userId . ',2,' . $token;
     }
-
-    // ---- Server identity ----
-
-    public function testRemoteUserForAnEnabledBasicAccountSignsInAndBindsTheSessionToTheCredential(): void
-    {
-        $response = $this->gated(self::USER);
-
-        $this->assertSignedIn($response);
-        self::assertSame([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-        self::assertSame([$this->basicLine(self::USER)], $this->authLog());
-        self::assertSame(['failed_attempts' => 0, 'locked' => '', 'enabled' => 'on'], $this->account());
-    }
-
-    public function testSessionIsBoundToTheStoredCredentialGeneration(): void
-    {
-        $generation = bin2hex(random_bytes(32));
-        $this->database->insert('settings_user', ['user_id' => self::USER_ID, 'name' => 'auth_credential_generation', 'value' => self::EMPTY_PASSWORD_KEY . ':' . $generation]);
-
-        $this->assertSignedIn($this->gated(self::USER), self::USER_ID, $generation);
-    }
-
-    public function testRedirectRemoteUserSignsInTheSameWay(): void
-    {
-        $response = $this->basic('/gated.php', ['REDIRECT_REMOTE_USER' => self::USER]);
-
-        $this->assertSignedIn($response);
-        self::assertSame([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-        self::assertSame([$this->basicLine(self::USER)], $this->authLog());
-    }
-
-    public function testRemoteUserTakesPrecedenceOverRedirectRemoteUser(): void
-    {
-        $this->assertSignedIn($this->basic('/gated.php', ['REMOTE_USER' => self::OTHER, 'REDIRECT_REMOTE_USER' => self::USER]), self::OTHER_ID);
-    }
-
-    /**
-     * ADR 0010 section 8: an Authorization header alone never authenticates.
-     * PHP turns a client's Authorization: Basic header into PHP_AUTH_USER (here
-     * the built-in server; other SAPIs do the same whenever the header reaches
-     * PHP) without checking the password, so get_basic_auth_username() never
-     * reads it. With no server identity the request gets the misconfiguration
-     * page, exactly as if no header had been sent.
-     */
-    public function testClientAuthorizationHeaderWithoutRemoteUserIsRefusedAsNoIdentity(): void
-    {
-        $response = $this->basic('/gated.php', [], [], ['Authorization: Basic ' . base64_encode(self::USER . ':not-checked-fixture')]);
-
-        self::assertSame(200, $response['status']);
-        self::assertSame('Web Basic Authentication configured, but no username was passed from the web server. Please make sure you have authentication enabled on the web server.', $this->failurePage($response['body']));
-        $this->assertCookiesCleared($response);
-        self::assertSame([], $this->userLog());
-        self::assertSame(['ERROR: No username passed with Web Basic Authentication enabled.'], $this->authLog());
-        self::assertSame(['failed_attempts' => 0, 'locked' => '', 'enabled' => 'on'], $this->account());
-    }
-
-    /** Behind a server that sets REMOTE_USER itself (SSO, Kerberos), a client header cannot replace it. */
-    public function testServerRemoteUserWinsOverAClientAuthorizationHeader(): void
-    {
-        $response = $this->basic('/gated.php', ['REMOTE_USER' => self::USER], [], ['Authorization: Basic ' . base64_encode(self::OTHER . ':not-checked-fixture')]);
-
-        $this->assertSignedIn($response);
-        self::assertSame([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-        self::assertSame([$this->basicLine(self::USER)], $this->authLog());
-    }
-
-    public function testClientRemoteUserHeaderIsIgnored(): void
-    {
-        $response = $this->basic('/gated.php', [], [], ['Remote-User: ' . self::USER, 'X-Remote-User: ' . self::USER]);
-
-        self::assertSame(200, $response['status']);
-        self::assertSame('Web Basic Authentication configured, but no username was passed from the web server. Please make sure you have authentication enabled on the web server.', $this->failurePage($response['body']));
-        $this->assertCookiesCleared($response);
-        self::assertSame([], $this->userLog());
-    }
-
-    public function testNoServerIdentityShowsTheMisconfigurationPage(): void
-    {
-        $response = $this->basic('/gated.php', []);
-
-        self::assertSame(200, $response['status']);
-        self::assertSame('Web Basic Authentication configured, but no username was passed from the web server. Please make sure you have authentication enabled on the web server.', $this->failurePage($response['body']));
-        $this->assertCookiesCleared($response);
-        self::assertSame([], $this->userLog());
-        self::assertSame(['ERROR: No username passed with Web Basic Authentication enabled.'], $this->authLog());
-    }
-
-    public function testEmptyRemoteUserIsTreatedAsNoIdentity(): void
-    {
-        $response = $this->gated('');
-
-        self::assertSame(200, $response['status']);
-        self::assertSame('Web Basic Authentication configured, but no username was passed from the web server. Please make sure you have authentication enabled on the web server.', $this->failurePage($response['body']));
-        $this->assertCookiesCleared($response);
-        self::assertSame([], $this->userLog());
-        self::assertSame(['ERROR: No username passed with Web Basic Authentication enabled.'], $this->authLog());
-    }
-
-    /** Whitespace is not trimmed: it is looked up, and refused, as an unknown user named '  '. */
-    public function testWhitespaceRemoteUserIsRefusedAsAnUnknownUser(): void
-    {
-        $response = $this->gated('  ');
-
-        self::assertSame(200, $response['status']);
-        self::assertSame('   authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul.', $this->failurePage($response['body']));
-        $this->assertCookiesCleared($response);
-        self::assertSame([], $this->userLog());
-        self::assertSame(["LOGIN FAILED: User '  ' authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul.  Exiting."], $this->authLog());
-    }
-
-    /** MariaDB's PAD SPACE collation matches 'basic-user ' to 'basic-user'; user_log keeps the raw name. */
-    public function testTrailingSpaceInRemoteUserSignsInTheTrimmedAccountAndLogsTheRawName(): void
-    {
-        // MySQL 8+ utf8mb4_0900 collations are NO PAD, so the raw name names no account there.
-        if ((int) $this->database->fetchOne('SELECT COUNT(*) FROM user_auth WHERE username = ?', [self::USER . ' ']) === 0) {
-            $response = $this->gated(self::USER . ' ');
-            self::assertNotSame('GATED:' . self::USER_ID, $response['body']);
-            self::assertArrayNotHasKey('sess_user_id', $response['session']);
-            self::assertSame([], $this->userLog());
-
-            return;
-        }
-        $this->assertSignedIn($this->gated(self::USER . ' '));
-        self::assertSame([['username' => self::USER . ' ', 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-        self::assertSame([$this->basicLine(self::USER)], $this->authLog());
-    }
-
-    /** The case-insensitive collation matches; user_log keeps the presented spelling, cacti_log the stored one. */
-    public function testUsernameCaseIsIgnoredAndUserLogKeepsThePresentedSpelling(): void
-    {
-        $this->assertSignedIn($this->gated('Basic-User'));
-        self::assertSame([['username' => 'Basic-User', 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-        self::assertSame([$this->basicLine(self::USER)], $this->authLog());
-    }
-
-    public function testRealmSuffixAfterAtSignIsStripped(): void
-    {
-        $this->assertSignedIn($this->gated(self::USER . '@EXAMPLE.ORG'));
-        self::assertSame([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-    }
-
-    /** get_basic_auth_username() doubles every backslash, so a DOMAIN\user account stored as such never matches. */
-    public function testBackslashInRemoteUserIsDoubledAndNeverMatchesTheStoredAccount(): void
-    {
-        $this->database->insert('user_auth', ['id' => 13, 'username' => 'EXAMPLE\\basic', 'password' => '', 'realm' => 2, 'login_opts' => 3, 'enabled' => 'on']);
-        $this->database->insert('user_auth_realm', ['user_id' => 13, 'realm_id' => 7]);
-
-        $response = $this->gated('EXAMPLE\\basic');
-
-        self::assertSame(200, $response['status']);
-        self::assertSame('EXAMPLE\\\\basic authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul.', $this->failurePage($response['body']));
-        $this->assertCookiesCleared($response);
-        self::assertSame([], $this->userLog());
-        self::assertSame(["LOGIN FAILED: User 'EXAMPLE\\\\basic' authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul.  Exiting."], $this->authLog());
-    }
-
-    // ---- Unknown users, the template account and the guest ----
-
-    public function testUnknownUserWithoutTemplateOrGuestIsRefused(): void
-    {
-        $response = $this->gated('basic-nobody');
-
-        self::assertSame(200, $response['status']);
-        self::assertSame('basic-nobody authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul.', $this->failurePage($response['body']));
-        $this->assertCookiesCleared($response);
-        self::assertSame([], $this->userLog());
-        self::assertSame(["LOGIN FAILED: User 'basic-nobody' authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul.  Exiting."], $this->authLog());
-        self::assertCount(4, $this->accounts());
-    }
-
-    /**
-     * The copy is enabled and realm 2 even though the shipped template is disabled
-     * and realm 0. It gets a random password, so must_change_password is set but
-     * never acted on under method 2. The login lands through auth_login.php, so
-     * it redirects and logs the generic LOGIN line, not the Basic one.
-     */
-    public function testUnknownUserWithATemplateCreatesAnEnabledBasicAccount(): void
-    {
-        $this->database->update('settings', ['value' => 'template-user'], ['name' => 'user_template']);
-
-        $response = $this->gated('basic-new');
-
-        $created = $this->database->fetchAssociative("SELECT id, realm, enabled, must_change_password, password, login_opts FROM user_auth WHERE username = 'basic-new'");
-        self::assertIsArray($created);
-        $id = (int) $created['id'];
-        self::assertSame(['realm' => 2, 'enabled' => 'on', 'must_change_password' => 'on', 'login_opts' => 3], ['realm' => (int) $created['realm'], 'enabled' => $created['enabled'], 'must_change_password' => $created['must_change_password'], 'login_opts' => (int) $created['login_opts']]);
-        self::assertNotNull(password_get_info((string) $created['password'])['algo'], 'The copy gets a random password hash.');
-        self::assertSame([7], array_map('intval', $this->database->fetchFirstColumn('SELECT realm_id FROM user_auth_realm WHERE user_id = ?', [$id])));
-
-        self::assertSame(302, $response['status']);
-        self::assertSame('/graph_view.php', $response['location']);
-        self::assertSame(['sess_user_id' => $id, 'sess_user_credential' => hash('sha256', (string) $created['password'])], $response['session']);
-        self::assertArrayNotHasKey('cacti_remembers', $response['cookies']);
-        self::assertSame([['username' => 'basic-new', 'user_id' => $id, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-        self::assertSame([
-            "NOTE: User 'basic-new' does not exist, copying template user",
-            "LOGIN: User 'basic-new' authenticated from IP Address '127.0.0.1'",
-        ], $this->authLog());
-
-        $next = $this->basic('/gated.php', [], ['Cacti' => $response['cookies']['Cacti']]);
-        self::assertSame('GATED:' . $id, $next['body']);
-    }
-
-    public function testTemplateTakesPrecedenceOverTheGuestFallback(): void
-    {
-        $this->database->update('settings', ['value' => 'template-user'], ['name' => 'user_template']);
-        $this->database->update('settings', ['value' => 'guest'], ['name' => 'guest_user']);
-
-        $response = $this->gated('basic-new');
-
-        $id = (int) $this->database->fetchOne("SELECT id FROM user_auth WHERE username = 'basic-new' AND realm = 2");
-        self::assertGreaterThan(self::OTHER_ID, $id);
-        self::assertSame($id, $response['session']['sess_user_id'] ?? null);
-        self::assertSame([['username' => 'basic-new', 'user_id' => $id, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-    }
-
-    /** The unknown name is logged in user_log against the guest's id. */
-    public function testUnknownUserFallsBackToTheGuestWhenOnlyAGuestIsConfigured(): void
-    {
-        $this->database->update('settings', ['value' => 'guest'], ['name' => 'guest_user']);
-
-        $response = $this->gated('basic-nobody');
-
-        self::assertSame(302, $response['status']);
-        self::assertSame('/graph_view.php', $response['location']);
-        self::assertSame(['sess_user_id' => self::GUEST_ID, 'sess_user_credential' => self::EMPTY_PASSWORD_KEY], $response['session']);
-        self::assertSame([['username' => 'basic-nobody', 'user_id' => self::GUEST_ID, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-        self::assertSame([
-            "LOGIN: Authenticated user 'basic-nobody' using guest account 'guest'",
-            "LOGIN: Guest User 'guest' in use from IP Address '127.0.0.1'",
-        ], $this->authLog());
-        self::assertCount(4, $this->accounts());
-    }
-
-    /**
-     * On a page that does not allow the guest, include/auth.php drops the guest
-     * session and auth_login.php signs the guest in again, so every such request
-     * redirects to graph_view.php. The drop calls cacti_session_start(true) on a
-     * destroyed session, which raises a PHP warning.
-     */
-    public function testGuestFallbackSessionIsSignedInAgainOnEveryNonGuestPageWithAWarning(): void
-    {
-        $this->database->update('settings', ['value' => 'guest'], ['name' => 'guest_user']);
-        $first = $this->gated('basic-nobody');
-        file_put_contents($this->directory . '/cacti.log', '');
-
-        $next = $this->basic('/gated.php', ['REMOTE_USER' => 'basic-nobody'], ['Cacti' => $first['cookies']['Cacti']], phpErrorsExpected: true);
-
-        self::assertSame(302, $next['status']);
-        self::assertSame('/graph_view.php', $next['location']);
-        self::assertSame(['sess_user_id' => self::GUEST_ID, 'sess_user_credential' => self::EMPTY_PASSWORD_KEY], $next['session']);
-        self::assertSame([
-            "LOGIN: Authenticated user 'basic-nobody' using guest account 'guest'",
-            "LOGIN: Guest User 'guest' in use from IP Address '127.0.0.1'",
-        ], $this->authLog());
-        self::assertSame(['PHP Warning:  session_regenerate_id(): Session ID cannot be regenerated when there is no active session in lib/functions.php'], $next['php_errors']);
-    }
-
-    public function testRemoteUserNamedGuestWithoutAConfiguredGuestIsRefused(): void
-    {
-        $response = $this->gated('guest');
-
-        self::assertSame("guest authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul.", $this->failurePage($response['body']));
-        $this->assertCookiesCleared($response);
-        self::assertSame([], $this->userLog());
-    }
-
-    /** The guest row is realm 0, so the name does not match it directly; the guest fallback admits it. */
-    public function testRemoteUserNamedGuestWithAConfiguredGuestUsesTheGuestFallback(): void
-    {
-        $this->database->update('settings', ['value' => 'guest'], ['name' => 'guest_user']);
-
-        $response = $this->gated('guest');
-
-        self::assertSame(302, $response['status']);
-        self::assertSame(self::GUEST_ID, $response['session']['sess_user_id'] ?? null);
-        self::assertSame([['username' => 'guest', 'user_id' => self::GUEST_ID, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-        self::assertSame([
-            "LOGIN: Authenticated user 'guest' using guest account 'guest'",
-            "LOGIN: Guest User 'guest' in use from IP Address '127.0.0.1'",
-        ], $this->authLog());
-    }
-
-    // ---- Account state and realm ----
-
-    public function testDisabledAccountIsRefusedWith403AndNoUserLogRow(): void
-    {
-        $this->database->update('user_auth', ['enabled' => ''], ['id' => self::USER_ID]);
-
-        $response = $this->gated(self::USER);
-
-        self::assertSame(403, $response['status']);
-        self::assertSame('', $response['body']);
-        self::assertSame([], $response['session']);
-        self::assertSame([], $this->userLog());
-        self::assertSame(['SECURITY: auth transition blocked for unavailable, disabled or locked user: 10 reason: basic_auth'], $this->authLog());
-        self::assertSame(['failed_attempts' => 0, 'locked' => '', 'enabled' => ''], $this->account());
-    }
-
-    /** Reached directly, auth_login.php records a result 1 (success) row before it refuses the disabled account. */
-    public function testDisabledAccountAtTheLoginPageRecordsASuccessRowBeforeRefusing(): void
-    {
-        $this->database->update('user_auth', ['enabled' => ''], ['id' => self::USER_ID]);
-
-        $response = $this->basic('/auth_login.php', ['REMOTE_USER' => self::USER]);
-
-        self::assertSame(200, $response['status']);
-        self::assertSame('Access Denied!  User account disabled.', $this->failurePage($response['body']));
-        $this->assertCookiesCleared($response);
-        self::assertSame([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-        self::assertSame(["LOGIN: User 'basic-user' authenticated from IP Address '127.0.0.1'"], $this->authLog());
-    }
-
-    /** Basic never counts failures or clears an expired lock: the lock stands whatever lastfail says. */
-    public function testLockedAccountIsRefusedWith403AndTheCountersAreUntouched(): void
-    {
-        $this->database->update('user_auth', ['locked' => 'on', 'failed_attempts' => 3, 'lastfail' => time() - 16 * 60], ['id' => self::USER_ID]);
-
-        $response = $this->gated(self::USER);
-
-        self::assertSame(403, $response['status']);
-        self::assertSame([], $response['session']);
-        self::assertSame([], $this->userLog());
-        self::assertSame(['SECURITY: auth transition blocked for unavailable, disabled or locked user: 10 reason: basic_auth'], $this->authLog());
-        self::assertSame(['failed_attempts' => 3, 'locked' => 'on', 'enabled' => 'on'], $this->account());
-    }
-
-    /** Reached directly, auth_login.php records a success row, then the transition refuses with a PHP warning. */
-    public function testLockedAccountAtTheLoginPageRecordsASuccessRowAndWarns(): void
-    {
-        $this->database->update('user_auth', ['locked' => 'on', 'failed_attempts' => 3, 'lastfail' => time()], ['id' => self::USER_ID]);
-
-        $response = $this->basic('/auth_login.php', ['REMOTE_USER' => self::USER], phpErrorsExpected: true);
-
-        self::assertSame(200, $response['status']);
-        self::assertSame('Access Denied! User account locked.', $this->failurePage($response['body']));
-        $this->assertCookiesCleared($response);
-        self::assertSame([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-        self::assertSame([
-            "LOGIN: User 'basic-user' authenticated from IP Address '127.0.0.1'",
-            'SECURITY: auth transition blocked for unavailable, disabled or locked user: 10 reason: login',
-        ], $this->authLog());
-        self::assertSame(['failed_attempts' => 3, 'locked' => 'on', 'enabled' => 'on'], $this->account());
-        self::assertSame(['PHP Warning:  session_regenerate_id(): Session ID cannot be regenerated when there is no active session in lib/functions.php'], $response['php_errors']);
-    }
-
-    /**
-     * include/auth.php signs the user in before the page's realm check, so the
-     * session survives the denial. With no Referer under method 2, $goBack is
-     * never assigned and the denied page raises a PHP warning.
-     */
-    public function testNoRealmAccessKeepsTheSessionAndDeniesThePageWithAnUndefinedVariableWarning(): void
-    {
-        $this->database->delete('user_auth_realm', ['user_id' => self::USER_ID]);
-
-        $response = $this->basic('/gated.php', ['REMOTE_USER' => self::USER], phpErrorsExpected: true);
-
-        self::assertSame(200, $response['status']);
-        self::assertStringContainsString("<h1 class='loginHeading'>Permission Denied</h1>", $response['body']);
-        self::assertStringNotContainsString('GATED:', $response['body']);
-        self::assertSame(['sess_user_id' => self::USER_ID, 'sess_user_credential' => self::EMPTY_PASSWORD_KEY], $response['session']);
-        self::assertSame([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-        self::assertSame([$this->basicLine(self::USER)], $this->authLog());
-        self::assertSame(['PHP Warning:  Undefined variable $goBack in include/auth.php'], $response['php_errors']);
-    }
-
-    public function testNoRealmAccessAtTheLoginPageIsRefusedAfterASuccessRow(): void
-    {
-        $this->database->delete('user_auth_realm', ['user_id' => self::USER_ID]);
-
-        $response = $this->basic('/auth_login.php', ['REMOTE_USER' => self::USER]);
-
-        self::assertSame(200, $response['status']);
-        self::assertSame('You do not have access to any area of Kadupul.  Contact your administrator.', $this->failurePage($response['body']));
-        $this->assertCookiesCleared($response);
-        self::assertSame([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-        self::assertSame([
-            "LOGIN: User 'basic-user' authenticated from IP Address '127.0.0.1'",
-            'LOGIN FAILED: User basic-user with id 10 does not have access to any area of Kadupul.',
-        ], $this->authLog());
-    }
-
-    /** Only realm 2 rows are Basic accounts; an enabled local (realm 0) account of the same name is not one. */
-    public function testAccountWhoseRealmIsNotBasicIsRefused(): void
-    {
-        $this->database->update('user_auth', ['realm' => 0], ['id' => self::USER_ID]);
-
-        $response = $this->gated(self::USER);
-
-        self::assertSame('basic-user authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul.', $this->failurePage($response['body']));
-        $this->assertCookiesCleared($response);
-        self::assertSame([], $this->userLog());
-    }
-
-    /** With a template, the same name gets a second, realm 2 account beside the local one. */
-    public function testAccountWhoseRealmIsNotBasicGetsASeparateBasicCopyFromTheTemplate(): void
-    {
-        $this->database->update('user_auth', ['realm' => 0], ['id' => self::USER_ID]);
-        $this->database->update('settings', ['value' => 'template-user'], ['name' => 'user_template']);
-
-        $response = $this->gated(self::USER);
-
-        $copies = array_values(array_filter($this->accounts(), static fn(array $row): bool => $row['username'] === self::USER));
-        self::assertCount(2, $copies);
-        self::assertSame(['id' => self::USER_ID, 'username' => self::USER, 'realm' => 0], $copies[0]);
-        self::assertSame(2, $copies[1]['realm']);
-        self::assertSame(302, $response['status']);
-        self::assertSame($copies[1]['id'], $response['session']['sess_user_id'] ?? null);
-        self::assertSame([['username' => self::USER, 'user_id' => $copies[1]['id'], 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-    }
-
-    // ---- The login page, remembered logins and existing sessions ----
-
-    /** Method 2 needs no POST: the form fields and remember_me are ignored and no token is issued. */
-    public function testLoginPageSignsInTheServerIdentityAndIgnoresPostedCredentialsAndRememberMe(): void
-    {
-        $response = $this->basic('/auth_login.php', ['REMOTE_USER' => self::USER], form: ['action' => 'login', 'login_username' => self::OTHER, 'login_password' => 'Wrong-Fixture-2!', 'realm' => '0', 'remember_me' => 'on']);
-
-        self::assertSame(302, $response['status']);
-        self::assertSame('/graph_view.php', $response['location']);
-        self::assertSame(['sess_user_id' => self::USER_ID, 'sess_user_credential' => self::EMPTY_PASSWORD_KEY], $response['session']);
-        self::assertArrayNotHasKey('cacti_remembers', $response['cookies']);
-        self::assertSame([], $this->database->fetchAllAssociative('SELECT * FROM user_auth_cache'));
-        self::assertSame([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-        self::assertSame(["LOGIN: User 'basic-user' authenticated from IP Address '127.0.0.1'"], $this->authLog());
-    }
-
-    /**
-     * include/auth.php skips the remembered-login check under method 2, so a
-     * stored token that check_auth_cookie() would accept for this realm 2
-     * account is neither used nor revoked.
-     */
-    public function testRememberedCookieWithoutRemoteUserIsIgnored(): void
-    {
-        $cookie = $this->seedToken(self::USER_ID);
-
-        $response = $this->basic('/gated.php', [], ['cacti_remembers' => $cookie]);
-
-        self::assertSame('Web Basic Authentication configured, but no username was passed from the web server. Please make sure you have authentication enabled on the web server.', $this->failurePage($response['body']));
-        $this->assertCookiesCleared($response);
-        self::assertSame(1, (int) $this->database->fetchOne('SELECT COUNT(*) FROM user_auth_cache'));
-        self::assertSame([], $this->userLog());
-        self::assertSame(['ERROR: No username passed with Web Basic Authentication enabled.'], $this->authLog());
-    }
-
-    public function testRememberedCookieDoesNotChooseTheIdentityWhenRemoteUserIsPresent(): void
-    {
-        $cookie = $this->seedToken(self::USER_ID);
-        $stored = $this->database->fetchAllAssociative('SELECT * FROM user_auth_cache');
-
-        $response = $this->gated(self::OTHER, ['cacti_remembers' => $cookie]);
-
-        $this->assertSignedIn($response, self::OTHER_ID);
-        self::assertSame($stored, $this->database->fetchAllAssociative('SELECT * FROM user_auth_cache'), 'The token was neither rotated nor revoked.');
-        self::assertSame([['username' => self::OTHER, 'user_id' => self::OTHER_ID, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-    }
-
-    public function testEstablishedSessionSurvivesWithoutRemoteUser(): void
-    {
-        $first = $this->gated(self::USER);
-        $this->database->executeStatement('DELETE FROM user_log');
-        file_put_contents($this->directory . '/cacti.log', '');
-
-        $next = $this->basic('/gated.php', [], ['Cacti' => $first['cookies']['Cacti']]);
-
-        self::assertSame('GATED:' . self::USER_ID, $next['body']);
-        self::assertSame(['sess_user_id' => self::USER_ID, 'sess_user_credential' => self::EMPTY_PASSWORD_KEY], $next['session']);
-        self::assertSame([], $next['cookies']);
-        self::assertSame([], $this->userLog());
-        self::assertSame([], $this->authLog());
-    }
-
-    /** The session is not compared with the server identity again: a different REMOTE_USER keeps the first user. */
-    public function testEstablishedSessionIgnoresAChangedRemoteUser(): void
-    {
-        $first = $this->gated(self::USER);
-        $this->database->executeStatement('DELETE FROM user_log');
-        file_put_contents($this->directory . '/cacti.log', '');
-
-        $next = $this->gated(self::OTHER, ['Cacti' => $first['cookies']['Cacti']]);
-
-        self::assertSame('GATED:' . self::USER_ID, $next['body']);
-        self::assertSame(self::USER_ID, $next['session']['sess_user_id'] ?? null);
-        self::assertSame([], $this->userLog());
-        self::assertSame([], $this->authLog());
-    }
-
-    /** Logout Everywhere ends the session, but the next request with REMOTE_USER signs straight back in. */
-    public function testStaleGenerationSessionIsReplacedByAFreshBasicLogin(): void
-    {
-        $first = $this->gated(self::USER);
-        $generation = bin2hex(random_bytes(32));
-        $this->database->insert('settings_user', ['user_id' => self::USER_ID, 'name' => 'auth_credential_generation', 'value' => self::EMPTY_PASSWORD_KEY . ':' . $generation]);
-        $this->database->executeStatement('DELETE FROM user_log');
-        file_put_contents($this->directory . '/cacti.log', '');
-
-        $next = $this->gated(self::USER, ['Cacti' => $first['cookies']['Cacti']]);
-
-        $this->assertSignedIn($next, self::USER_ID, $generation);
-        self::assertNotSame($first['cookies']['Cacti'], $next['cookies']['Cacti']);
-        self::assertSame([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']], $this->userLog());
-        self::assertSame([
-            'NOTE: Session for user id 10 ended because its password binding is missing or changed',
-            $this->basicLine(self::USER),
-        ], $this->authLog());
-    }
 }
+
+pest()->extend(BasicLoginParityFixture::class);
+
+// ---- Server identity ----
+test('remote user for an enabled basic account signs in and binds the session to the credential', function (): void {
+    $response = $this->gated(self::USER);
+
+    $this->assertSignedIn($response);
+    expect($this->userLog())->toBe([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']]);
+    expect($this->authLog())->toBe([$this->basicLine(self::USER)]);
+    expect($this->account())->toBe(['failed_attempts' => 0, 'locked' => '', 'enabled' => 'on']);
+});
+
+test('session is bound to the stored credential generation', function (): void {
+    $generation = bin2hex(random_bytes(32));
+    $this->database->insert('settings_user', ['user_id' => self::USER_ID, 'name' => 'auth_credential_generation', 'value' => self::EMPTY_PASSWORD_KEY . ':' . $generation]);
+
+    $this->assertSignedIn($this->gated(self::USER), self::USER_ID, $generation);
+});
+
+test('redirect remote user signs in the same way', function (): void {
+    $response = $this->basic('/gated.php', ['REDIRECT_REMOTE_USER' => self::USER]);
+
+    $this->assertSignedIn($response);
+    expect($this->userLog())->toBe([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']]);
+    expect($this->authLog())->toBe([$this->basicLine(self::USER)]);
+});
+
+test('remote user takes precedence over redirect remote user', function (): void {
+    $this->assertSignedIn($this->basic('/gated.php', ['REMOTE_USER' => self::OTHER, 'REDIRECT_REMOTE_USER' => self::USER]), self::OTHER_ID);
+});
+
+/**
+ * ADR 0010 section 8: an Authorization header alone never authenticates.
+ * PHP turns a client's Authorization: Basic header into PHP_AUTH_USER (here
+ * the built-in server; other SAPIs do the same whenever the header reaches
+ * PHP) without checking the password, so get_basic_auth_username() never
+ * reads it. With no server identity the request gets the misconfiguration
+ * page, exactly as if no header had been sent.
+ */
+test('client authorization header without remote user is refused as no identity', function (): void {
+    $response = $this->basic('/gated.php', [], [], ['Authorization: Basic ' . base64_encode(self::USER . ':not-checked-fixture')]);
+
+    expect($response['status'])->toBe(200);
+    expect($this->failurePage($response['body']))->toBe('Web Basic Authentication configured, but no username was passed from the web server. Please make sure you have authentication enabled on the web server.');
+    $this->assertCookiesCleared($response);
+    expect($this->userLog())->toBe([]);
+    expect($this->authLog())->toBe(['ERROR: No username passed with Web Basic Authentication enabled.']);
+    expect($this->account())->toBe(['failed_attempts' => 0, 'locked' => '', 'enabled' => 'on']);
+});
+
+/** Behind a server that sets REMOTE_USER itself (SSO, Kerberos), a client header cannot replace it. */
+test('server remote user wins over a client authorization header', function (): void {
+    $response = $this->basic('/gated.php', ['REMOTE_USER' => self::USER], [], ['Authorization: Basic ' . base64_encode(self::OTHER . ':not-checked-fixture')]);
+
+    $this->assertSignedIn($response);
+    expect($this->userLog())->toBe([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']]);
+    expect($this->authLog())->toBe([$this->basicLine(self::USER)]);
+});
+
+test('client remote user header is ignored', function (): void {
+    $response = $this->basic('/gated.php', [], [], ['Remote-User: ' . self::USER, 'X-Remote-User: ' . self::USER]);
+
+    expect($response['status'])->toBe(200);
+    expect($this->failurePage($response['body']))->toBe('Web Basic Authentication configured, but no username was passed from the web server. Please make sure you have authentication enabled on the web server.');
+    $this->assertCookiesCleared($response);
+    expect($this->userLog())->toBe([]);
+});
+
+test('no server identity shows the misconfiguration page', function (): void {
+    $response = $this->basic('/gated.php', []);
+
+    expect($response['status'])->toBe(200);
+    expect($this->failurePage($response['body']))->toBe('Web Basic Authentication configured, but no username was passed from the web server. Please make sure you have authentication enabled on the web server.');
+    $this->assertCookiesCleared($response);
+    expect($this->userLog())->toBe([]);
+    expect($this->authLog())->toBe(['ERROR: No username passed with Web Basic Authentication enabled.']);
+});
+
+test('empty remote user is treated as no identity', function (): void {
+    $response = $this->gated('');
+
+    expect($response['status'])->toBe(200);
+    expect($this->failurePage($response['body']))->toBe('Web Basic Authentication configured, but no username was passed from the web server. Please make sure you have authentication enabled on the web server.');
+    $this->assertCookiesCleared($response);
+    expect($this->userLog())->toBe([]);
+    expect($this->authLog())->toBe(['ERROR: No username passed with Web Basic Authentication enabled.']);
+});
+
+/** Whitespace is not trimmed: it is looked up, and refused, as an unknown user named '  '. */
+test('whitespace remote user is refused as an unknown user', function (): void {
+    $response = $this->gated('  ');
+
+    expect($response['status'])->toBe(200);
+    expect($this->failurePage($response['body']))->toBe('   authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul.');
+    $this->assertCookiesCleared($response);
+    expect($this->userLog())->toBe([]);
+    expect($this->authLog())->toBe(["LOGIN FAILED: User '  ' authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul.  Exiting."]);
+});
+
+/** MariaDB's PAD SPACE collation matches 'basic-user ' to 'basic-user'; user_log keeps the raw name. */
+test('trailing space in remote user signs in the trimmed account and logs the raw name', function (): void {
+    // MySQL 8+ utf8mb4_0900 collations are NO PAD, so the raw name names no account there.
+    if ((int) $this->database->fetchOne('SELECT COUNT(*) FROM user_auth WHERE username = ?', [self::USER . ' ']) === 0) {
+        $response = $this->gated(self::USER . ' ');
+        self::assertNotSame('GATED:' . self::USER_ID, $response['body']);
+        self::assertArrayNotHasKey('sess_user_id', $response['session']);
+        expect($this->userLog())->toBe([]);
+
+        return;
+    }
+    $this->assertSignedIn($this->gated(self::USER . ' '));
+    expect($this->userLog())->toBe([['username' => self::USER . ' ', 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']]);
+    expect($this->authLog())->toBe([$this->basicLine(self::USER)]);
+});
+
+/** The case-insensitive collation matches; user_log keeps the presented spelling, cacti_log the stored one. */
+test('username case is ignored and user log keeps the presented spelling', function (): void {
+    $this->assertSignedIn($this->gated('Basic-User'));
+    expect($this->userLog())->toBe([['username' => 'Basic-User', 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']]);
+    expect($this->authLog())->toBe([$this->basicLine(self::USER)]);
+});
+
+test('realm suffix after at sign is stripped', function (): void {
+    $this->assertSignedIn($this->gated(self::USER . '@EXAMPLE.ORG'));
+    expect($this->userLog())->toBe([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']]);
+});
+
+/** get_basic_auth_username() doubles every backslash, so a DOMAIN\user account stored as such never matches. */
+test('backslash in remote user is doubled and never matches the stored account', function (): void {
+    $this->database->insert('user_auth', ['id' => 13, 'username' => 'EXAMPLE\\basic', 'password' => '', 'realm' => 2, 'login_opts' => 3, 'enabled' => 'on']);
+    $this->database->insert('user_auth_realm', ['user_id' => 13, 'realm_id' => 7]);
+
+    $response = $this->gated('EXAMPLE\\basic');
+
+    expect($response['status'])->toBe(200);
+    expect($this->failurePage($response['body']))->toBe('EXAMPLE\\\\basic authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul.');
+    $this->assertCookiesCleared($response);
+    expect($this->userLog())->toBe([]);
+    expect($this->authLog())->toBe(["LOGIN FAILED: User 'EXAMPLE\\\\basic' authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul.  Exiting."]);
+});
+
+// ---- Unknown users, the template account and the guest ----
+test('unknown user without template or guest is refused', function (): void {
+    $response = $this->gated('basic-nobody');
+
+    expect($response['status'])->toBe(200);
+    expect($this->failurePage($response['body']))->toBe('basic-nobody authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul.');
+    $this->assertCookiesCleared($response);
+    expect($this->userLog())->toBe([]);
+    expect($this->authLog())->toBe(["LOGIN FAILED: User 'basic-nobody' authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul.  Exiting."]);
+    expect($this->accounts())->toHaveCount(4);
+});
+
+/**
+ * The copy is enabled and realm 2 even though the shipped template is disabled
+ * and realm 0. It gets a random password, so must_change_password is set but
+ * never acted on under method 2. The login lands through auth_login.php, so
+ * it redirects and logs the generic LOGIN line, not the Basic one.
+ */
+test('unknown user with a template creates an enabled basic account', function (): void {
+    $this->database->update('settings', ['value' => 'template-user'], ['name' => 'user_template']);
+
+    $response = $this->gated('basic-new');
+
+    $created = $this->database->fetchAssociative("SELECT id, realm, enabled, must_change_password, password, login_opts FROM user_auth WHERE username = 'basic-new'");
+    expect($created)->toBeArray();
+    $id = (int) $created['id'];
+    expect(['realm' => (int) $created['realm'], 'enabled' => $created['enabled'], 'must_change_password' => $created['must_change_password'], 'login_opts' => (int) $created['login_opts']])->toBe(['realm' => 2, 'enabled' => 'on', 'must_change_password' => 'on', 'login_opts' => 3]);
+    self::assertNotNull(password_get_info((string) $created['password'])['algo'], 'The copy gets a random password hash.');
+    expect(array_map('intval', $this->database->fetchFirstColumn('SELECT realm_id FROM user_auth_realm WHERE user_id = ?', [$id])))->toBe([7]);
+
+    expect($response['status'])->toBe(302);
+    expect($response['location'])->toBe('/graph_view.php');
+    expect($response['session'])->toBe(['sess_user_id' => $id, 'sess_user_credential' => hash('sha256', (string) $created['password'])]);
+    self::assertArrayNotHasKey('cacti_remembers', $response['cookies']);
+    expect($this->userLog())->toBe([['username' => 'basic-new', 'user_id' => $id, 'result' => 1, 'ip' => '127.0.0.1']]);
+    expect($this->authLog())->toBe([
+        "NOTE: User 'basic-new' does not exist, copying template user",
+        "LOGIN: User 'basic-new' authenticated from IP Address '127.0.0.1'",
+    ]);
+
+    $next = $this->basic('/gated.php', [], ['Cacti' => $response['cookies']['Cacti']]);
+    expect($next['body'])->toBe('GATED:' . $id);
+});
+
+test('template takes precedence over the guest fallback', function (): void {
+    $this->database->update('settings', ['value' => 'template-user'], ['name' => 'user_template']);
+    $this->database->update('settings', ['value' => 'guest'], ['name' => 'guest_user']);
+
+    $response = $this->gated('basic-new');
+
+    $id = (int) $this->database->fetchOne("SELECT id FROM user_auth WHERE username = 'basic-new' AND realm = 2");
+    expect($id)->toBeGreaterThan(self::OTHER_ID);
+    expect($response['session']['sess_user_id'] ?? null)->toBe($id);
+    expect($this->userLog())->toBe([['username' => 'basic-new', 'user_id' => $id, 'result' => 1, 'ip' => '127.0.0.1']]);
+});
+
+/** The unknown name is logged in user_log against the guest's id. */
+test('unknown user falls back to the guest when only a guest is configured', function (): void {
+    $this->database->update('settings', ['value' => 'guest'], ['name' => 'guest_user']);
+
+    $response = $this->gated('basic-nobody');
+
+    expect($response['status'])->toBe(302);
+    expect($response['location'])->toBe('/graph_view.php');
+    expect($response['session'])->toBe(['sess_user_id' => self::GUEST_ID, 'sess_user_credential' => self::EMPTY_PASSWORD_KEY]);
+    expect($this->userLog())->toBe([['username' => 'basic-nobody', 'user_id' => self::GUEST_ID, 'result' => 1, 'ip' => '127.0.0.1']]);
+    expect($this->authLog())->toBe([
+        "LOGIN: Authenticated user 'basic-nobody' using guest account 'guest'",
+        "LOGIN: Guest User 'guest' in use from IP Address '127.0.0.1'",
+    ]);
+    expect($this->accounts())->toHaveCount(4);
+});
+
+/**
+ * On a page that does not allow the guest, include/auth.php drops the guest
+ * session and auth_login.php signs the guest in again, so every such request
+ * redirects to graph_view.php. The drop calls cacti_session_start(true) on a
+ * destroyed session, which raises a PHP warning.
+ */
+test('guest fallback session is signed in again on every non guest page with a warning', function (): void {
+    $this->database->update('settings', ['value' => 'guest'], ['name' => 'guest_user']);
+    $first = $this->gated('basic-nobody');
+    file_put_contents($this->directory . '/cacti.log', '');
+
+    $next = $this->basic('/gated.php', ['REMOTE_USER' => 'basic-nobody'], ['Cacti' => $first['cookies']['Cacti']], phpErrorsExpected: true);
+
+    expect($next['status'])->toBe(302);
+    expect($next['location'])->toBe('/graph_view.php');
+    expect($next['session'])->toBe(['sess_user_id' => self::GUEST_ID, 'sess_user_credential' => self::EMPTY_PASSWORD_KEY]);
+    expect($this->authLog())->toBe([
+        "LOGIN: Authenticated user 'basic-nobody' using guest account 'guest'",
+        "LOGIN: Guest User 'guest' in use from IP Address '127.0.0.1'",
+    ]);
+    expect($next['php_errors'])->toBe(['PHP Warning:  session_regenerate_id(): Session ID cannot be regenerated when there is no active session in lib/functions.php']);
+});
+
+test('remote user named guest without a configured guest is refused', function (): void {
+    $response = $this->gated('guest');
+
+    expect($this->failurePage($response['body']))->toBe("guest authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul.");
+    $this->assertCookiesCleared($response);
+    expect($this->userLog())->toBe([]);
+});
+
+/** The guest row is realm 0, so the name does not match it directly; the guest fallback admits it. */
+test('remote user named guest with a configured guest uses the guest fallback', function (): void {
+    $this->database->update('settings', ['value' => 'guest'], ['name' => 'guest_user']);
+
+    $response = $this->gated('guest');
+
+    expect($response['status'])->toBe(302);
+    expect($response['session']['sess_user_id'] ?? null)->toBe(self::GUEST_ID);
+    expect($this->userLog())->toBe([['username' => 'guest', 'user_id' => self::GUEST_ID, 'result' => 1, 'ip' => '127.0.0.1']]);
+    expect($this->authLog())->toBe([
+        "LOGIN: Authenticated user 'guest' using guest account 'guest'",
+        "LOGIN: Guest User 'guest' in use from IP Address '127.0.0.1'",
+    ]);
+});
+
+// ---- Account state and realm ----
+test('disabled account is refused with 403 and no user log row', function (): void {
+    $this->database->update('user_auth', ['enabled' => ''], ['id' => self::USER_ID]);
+
+    $response = $this->gated(self::USER);
+
+    expect($response['status'])->toBe(403);
+    expect($response['body'])->toBe('');
+    expect($response['session'])->toBe([]);
+    expect($this->userLog())->toBe([]);
+    expect($this->authLog())->toBe(['SECURITY: auth transition blocked for unavailable, disabled or locked user: 10 reason: basic_auth']);
+    expect($this->account())->toBe(['failed_attempts' => 0, 'locked' => '', 'enabled' => '']);
+});
+
+/** Reached directly, auth_login.php records a result 1 (success) row before it refuses the disabled account. */
+test('disabled account at the login page records a success row before refusing', function (): void {
+    $this->database->update('user_auth', ['enabled' => ''], ['id' => self::USER_ID]);
+
+    $response = $this->basic('/auth_login.php', ['REMOTE_USER' => self::USER]);
+
+    expect($response['status'])->toBe(200);
+    expect($this->failurePage($response['body']))->toBe('Access Denied!  User account disabled.');
+    $this->assertCookiesCleared($response);
+    expect($this->userLog())->toBe([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']]);
+    expect($this->authLog())->toBe(["LOGIN: User 'basic-user' authenticated from IP Address '127.0.0.1'"]);
+});
+
+/** Basic never counts failures or clears an expired lock: the lock stands whatever lastfail says. */
+test('locked account is refused with 403 and the counters are untouched', function (): void {
+    $this->database->update('user_auth', ['locked' => 'on', 'failed_attempts' => 3, 'lastfail' => time() - 16 * 60], ['id' => self::USER_ID]);
+
+    $response = $this->gated(self::USER);
+
+    expect($response['status'])->toBe(403);
+    expect($response['session'])->toBe([]);
+    expect($this->userLog())->toBe([]);
+    expect($this->authLog())->toBe(['SECURITY: auth transition blocked for unavailable, disabled or locked user: 10 reason: basic_auth']);
+    expect($this->account())->toBe(['failed_attempts' => 3, 'locked' => 'on', 'enabled' => 'on']);
+});
+
+/** Reached directly, auth_login.php records a success row, then the transition refuses with a PHP warning. */
+test('locked account at the login page records a success row and warns', function (): void {
+    $this->database->update('user_auth', ['locked' => 'on', 'failed_attempts' => 3, 'lastfail' => time()], ['id' => self::USER_ID]);
+
+    $response = $this->basic('/auth_login.php', ['REMOTE_USER' => self::USER], phpErrorsExpected: true);
+
+    expect($response['status'])->toBe(200);
+    expect($this->failurePage($response['body']))->toBe('Access Denied! User account locked.');
+    $this->assertCookiesCleared($response);
+    expect($this->userLog())->toBe([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']]);
+    expect($this->authLog())->toBe([
+        "LOGIN: User 'basic-user' authenticated from IP Address '127.0.0.1'",
+        'SECURITY: auth transition blocked for unavailable, disabled or locked user: 10 reason: login',
+    ]);
+    expect($this->account())->toBe(['failed_attempts' => 3, 'locked' => 'on', 'enabled' => 'on']);
+    expect($response['php_errors'])->toBe(['PHP Warning:  session_regenerate_id(): Session ID cannot be regenerated when there is no active session in lib/functions.php']);
+});
+
+/**
+ * include/auth.php signs the user in before the page's realm check, so the
+ * session survives the denial. With no Referer under method 2, $goBack is
+ * never assigned and the denied page raises a PHP warning.
+ */
+test('no realm access keeps the session and denies the page with an undefined variable warning', function (): void {
+    $this->database->delete('user_auth_realm', ['user_id' => self::USER_ID]);
+
+    $response = $this->basic('/gated.php', ['REMOTE_USER' => self::USER], phpErrorsExpected: true);
+
+    expect($response['status'])->toBe(200);
+    expect($response['body'])->toContain("<h1 class='loginHeading'>Permission Denied</h1>");
+    self::assertStringNotContainsString('GATED:', $response['body']);
+    expect($response['session'])->toBe(['sess_user_id' => self::USER_ID, 'sess_user_credential' => self::EMPTY_PASSWORD_KEY]);
+    expect($this->userLog())->toBe([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']]);
+    expect($this->authLog())->toBe([$this->basicLine(self::USER)]);
+    expect($response['php_errors'])->toBe(['PHP Warning:  Undefined variable $goBack in include/auth.php']);
+});
+
+test('no realm access at the login page is refused after a success row', function (): void {
+    $this->database->delete('user_auth_realm', ['user_id' => self::USER_ID]);
+
+    $response = $this->basic('/auth_login.php', ['REMOTE_USER' => self::USER]);
+
+    expect($response['status'])->toBe(200);
+    expect($this->failurePage($response['body']))->toBe('You do not have access to any area of Kadupul.  Contact your administrator.');
+    $this->assertCookiesCleared($response);
+    expect($this->userLog())->toBe([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']]);
+    expect($this->authLog())->toBe([
+        "LOGIN: User 'basic-user' authenticated from IP Address '127.0.0.1'",
+        'LOGIN FAILED: User basic-user with id 10 does not have access to any area of Kadupul.',
+    ]);
+});
+
+/** Only realm 2 rows are Basic accounts; an enabled local (realm 0) account of the same name is not one. */
+test('account whose realm is not basic is refused', function (): void {
+    $this->database->update('user_auth', ['realm' => 0], ['id' => self::USER_ID]);
+
+    $response = $this->gated(self::USER);
+
+    expect($this->failurePage($response['body']))->toBe('basic-user authenticated by Web Server, but both Template and Guest Users are not defined in Kadupul.');
+    $this->assertCookiesCleared($response);
+    expect($this->userLog())->toBe([]);
+});
+
+/** With a template, the same name gets a second, realm 2 account beside the local one. */
+test('account whose realm is not basic gets a separate basic copy from the template', function (): void {
+    $this->database->update('user_auth', ['realm' => 0], ['id' => self::USER_ID]);
+    $this->database->update('settings', ['value' => 'template-user'], ['name' => 'user_template']);
+
+    $response = $this->gated(self::USER);
+
+    $copies = array_values(array_filter($this->accounts(), static fn(array $row): bool => $row['username'] === self::USER));
+    expect($copies)->toHaveCount(2);
+    expect($copies[0])->toBe(['id' => self::USER_ID, 'username' => self::USER, 'realm' => 0]);
+    expect($copies[1]['realm'])->toBe(2);
+    expect($response['status'])->toBe(302);
+    expect($response['session']['sess_user_id'] ?? null)->toBe($copies[1]['id']);
+    expect($this->userLog())->toBe([['username' => self::USER, 'user_id' => $copies[1]['id'], 'result' => 1, 'ip' => '127.0.0.1']]);
+});
+
+// ---- The login page, remembered logins and existing sessions ----
+/** Method 2 needs no POST: the form fields and remember_me are ignored and no token is issued. */
+test('login page signs in the server identity and ignores posted credentials and remember me', function (): void {
+    $response = $this->basic('/auth_login.php', ['REMOTE_USER' => self::USER], form: ['action' => 'login', 'login_username' => self::OTHER, 'login_password' => 'Wrong-Fixture-2!', 'realm' => '0', 'remember_me' => 'on']);
+
+    expect($response['status'])->toBe(302);
+    expect($response['location'])->toBe('/graph_view.php');
+    expect($response['session'])->toBe(['sess_user_id' => self::USER_ID, 'sess_user_credential' => self::EMPTY_PASSWORD_KEY]);
+    self::assertArrayNotHasKey('cacti_remembers', $response['cookies']);
+    expect($this->database->fetchAllAssociative('SELECT * FROM user_auth_cache'))->toBe([]);
+    expect($this->userLog())->toBe([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']]);
+    expect($this->authLog())->toBe(["LOGIN: User 'basic-user' authenticated from IP Address '127.0.0.1'"]);
+});
+
+/**
+ * include/auth.php skips the remembered-login check under method 2, so a
+ * stored token that check_auth_cookie() would accept for this realm 2
+ * account is neither used nor revoked.
+ */
+test('remembered cookie without remote user is ignored', function (): void {
+    $cookie = $this->seedToken(self::USER_ID);
+
+    $response = $this->basic('/gated.php', [], ['cacti_remembers' => $cookie]);
+
+    expect($this->failurePage($response['body']))->toBe('Web Basic Authentication configured, but no username was passed from the web server. Please make sure you have authentication enabled on the web server.');
+    $this->assertCookiesCleared($response);
+    expect((int) $this->database->fetchOne('SELECT COUNT(*) FROM user_auth_cache'))->toBe(1);
+    expect($this->userLog())->toBe([]);
+    expect($this->authLog())->toBe(['ERROR: No username passed with Web Basic Authentication enabled.']);
+});
+
+test('remembered cookie does not choose the identity when remote user is present', function (): void {
+    $cookie = $this->seedToken(self::USER_ID);
+    $stored = $this->database->fetchAllAssociative('SELECT * FROM user_auth_cache');
+
+    $response = $this->gated(self::OTHER, ['cacti_remembers' => $cookie]);
+
+    $this->assertSignedIn($response, self::OTHER_ID);
+    expect($this->database->fetchAllAssociative('SELECT * FROM user_auth_cache'))->toBe($stored, 'The token was neither rotated nor revoked.');
+    expect($this->userLog())->toBe([['username' => self::OTHER, 'user_id' => self::OTHER_ID, 'result' => 1, 'ip' => '127.0.0.1']]);
+});
+
+test('established session survives without remote user', function (): void {
+    $first = $this->gated(self::USER);
+    $this->database->executeStatement('DELETE FROM user_log');
+    file_put_contents($this->directory . '/cacti.log', '');
+
+    $next = $this->basic('/gated.php', [], ['Cacti' => $first['cookies']['Cacti']]);
+
+    expect($next['body'])->toBe('GATED:' . self::USER_ID);
+    expect($next['session'])->toBe(['sess_user_id' => self::USER_ID, 'sess_user_credential' => self::EMPTY_PASSWORD_KEY]);
+    expect($next['cookies'])->toBe([]);
+    expect($this->userLog())->toBe([]);
+    expect($this->authLog())->toBe([]);
+});
+
+/** The session is not compared with the server identity again: a different REMOTE_USER keeps the first user. */
+test('established session ignores a changed remote user', function (): void {
+    $first = $this->gated(self::USER);
+    $this->database->executeStatement('DELETE FROM user_log');
+    file_put_contents($this->directory . '/cacti.log', '');
+
+    $next = $this->gated(self::OTHER, ['Cacti' => $first['cookies']['Cacti']]);
+
+    expect($next['body'])->toBe('GATED:' . self::USER_ID);
+    expect($next['session']['sess_user_id'] ?? null)->toBe(self::USER_ID);
+    expect($this->userLog())->toBe([]);
+    expect($this->authLog())->toBe([]);
+});
+
+/** Logout Everywhere ends the session, but the next request with REMOTE_USER signs straight back in. */
+test('stale generation session is replaced by a fresh basic login', function (): void {
+    $first = $this->gated(self::USER);
+    $generation = bin2hex(random_bytes(32));
+    $this->database->insert('settings_user', ['user_id' => self::USER_ID, 'name' => 'auth_credential_generation', 'value' => self::EMPTY_PASSWORD_KEY . ':' . $generation]);
+    $this->database->executeStatement('DELETE FROM user_log');
+    file_put_contents($this->directory . '/cacti.log', '');
+
+    $next = $this->gated(self::USER, ['Cacti' => $first['cookies']['Cacti']]);
+
+    $this->assertSignedIn($next, self::USER_ID, $generation);
+    self::assertNotSame($first['cookies']['Cacti'], $next['cookies']['Cacti']);
+    expect($this->userLog())->toBe([['username' => self::USER, 'user_id' => self::USER_ID, 'result' => 1, 'ip' => '127.0.0.1']]);
+    expect($this->authLog())->toBe([
+        'NOTE: Session for user id 10 ended because its password binding is missing or changed',
+        $this->basicLine(self::USER),
+    ]);
+});

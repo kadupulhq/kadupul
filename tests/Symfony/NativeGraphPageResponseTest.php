@@ -5,43 +5,34 @@ declare(strict_types=1);
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\NativeGraphPageResponse;
 
 use Kadupul\Graphing\Infrastructure\Legacy\NativeGraphPageResponse;
-use PHPUnit\Framework\TestCase;
 
-final class NativeGraphPageResponseTest extends TestCase
-{
-    public function testOutputLeftInANestedNativeBufferIsKeptAndEveryBufferIsClosed(): void
-    {
-        $level = ob_get_level();
-        $response = NativeGraphPageResponse::capture(static function (): void {
-            print 'page ';
-            ob_start();
-            print 'form ';
-            ob_start();
-            print 'field';
-        });
+test('output left in a nested native buffer is kept and every buffer is closed', function (): void {
+    $level = ob_get_level();
+    $response = NativeGraphPageResponse::capture(static function (): void {
+        print 'page ';
+        ob_start();
+        print 'form ';
+        ob_start();
+        print 'field';
+    });
 
-        self::assertSame($level, ob_get_level());
-        self::assertSame('page form field', $response->getContent());
-        self::assertSame(200, $response->getStatusCode());
-        self::assertSame('no-store, private', $response->headers->get('Cache-Control'));
-    }
+    expect(ob_get_level())->toBe($level)
+        ->and($response->getContent())->toBe('page form field')
+        ->and($response->getStatusCode())->toBe(200)
+        ->and($response->headers->get('Cache-Control'))->toBe('no-store, private');
+});
 
-    public function testAFailedOperationLeavesNoBufferBehind(): void
-    {
-        $level = ob_get_level();
-        try {
-            NativeGraphPageResponse::capture(static function (): void {
-                print 'partial';
-                ob_start();
-                throw new \RuntimeException('native failure');
-            });
-            self::fail('The native failure was not propagated.');
-        } catch (\RuntimeException $error) {
-            self::assertSame('native failure', $error->getMessage());
-        }
-        self::assertSame($level, ob_get_level());
-    }
-}
+test('a failed operation leaves no buffer behind', function (): void {
+    $level = ob_get_level();
+    expect(fn() => NativeGraphPageResponse::capture(static function (): void {
+        print 'partial';
+        ob_start();
+        throw new \RuntimeException('native failure');
+    }))->toThrow(function (\RuntimeException $error): void {
+        expect($error->getMessage())->toBe('native failure');
+    }, message: 'The native failure was not propagated.');
+    expect(ob_get_level())->toBe($level);
+});

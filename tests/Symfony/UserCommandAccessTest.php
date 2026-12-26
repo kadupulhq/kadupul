@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\UserCommandAccess;
 
 use Kadupul\IdentityAccess\Application\Command\UserCommandAccess;
 use Kadupul\IdentityAccess\Application\Command\UserManagementDenied;
@@ -17,115 +17,95 @@ use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Contract\CollectorTopology;
 use Kadupul\IdentityAccess\Contract\ConsoleOperator;
 use Kadupul\IdentityAccess\Contract\OperatorDatabase;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
-final class UserCommandAccessTest extends TestCase
+beforeEach(function (): void {
+    $this->events = [];
+});
+
+function access(bool $collector = false, bool $manage = true, ?Actor $actor = new Actor(7, 'admin'), ?ConsoleOperator &$operator = null): UserCommandAccess
 {
-    /** @var list<AuditEvent> */
-    private array $events = [];
+    $operator = test()->createMock(ConsoleOperator::class);
+    $operator->method('actor')->willReturn($actor);
+    $operator->method('canManageUsers')->willReturn($manage);
+    $topology = test()->createStub(CollectorTopology::class);
+    $topology->method('isRemoteCollector')->willReturn($collector);
+    $trail = test()->createStub(AuditTrail::class);
+    $trail->method('record')->willReturnCallback(function (AuditEvent $event): void {
+        test()->events = [...test()->events, $event];
+    });
 
-    private function access(bool $collector = false, bool $manage = true, ?Actor $actor = new Actor(7, 'admin'), ?ConsoleOperator &$operator = null): UserCommandAccess
-    {
-        $operator = $this->createMock(ConsoleOperator::class);
-        $operator->method('actor')->willReturn($actor);
-        $operator->method('canManageUsers')->willReturn($manage);
-        $topology = $this->createStub(CollectorTopology::class);
-        $topology->method('isRemoteCollector')->willReturn($collector);
-        $trail = $this->createStub(AuditTrail::class);
-        $trail->method('record')->willReturnCallback(function (AuditEvent $event): void {
-            $this->events[] = $event;
-        });
+    return new UserCommandAccess($operator, $topology, $trail);
+}
 
-        return new UserCommandAccess($operator, $topology, $trail);
+dataset('targets', function (): iterable {
+    yield 'primary' => [false, false, OperatorDatabase::Local];
+    yield 'primary with --local' => [false, true, OperatorDatabase::Local];
+    yield 'collector' => [true, false, OperatorDatabase::Main];
+    yield 'collector with --local' => [true, true, OperatorDatabase::Local];
+});
+
+test('it works on the database the original scripts used', function (bool $collector, bool $local, OperatorDatabase $expected): void {
+    $scope = access($collector, operator: $operator)->select('user.copy', $local, null, true);
+
+    expect($scope->database)->toBe($expected)
+        ->and($scope->actor->id)->toBe(7)
+        ->and($this->events)->toBe([]);
+})->with('targets');
+
+test('it selects the operator on the target database', function (): void {
+    $access = access(true, operator: $operator);
+    $operator->expects($this->once())->method('select')->with('ops', OperatorDatabase::Main);
+
+    $access->select('user.copy', false, 'ops', true);
+});
+
+test('an operator without user management is refused and audited', function (): void {
+    $access = access(manage: false);
+
+    expect(fn() => $access->select('user.copy', false, null, true))->toThrow(function (UserManagementDenied $denied): void {
+        expect($denied->actorId)->toBe(7);
+    }, message: 'The refusal was not raised.');
+    expect($this->events)->toHaveCount(1)
+        ->and(fields($this->events[0]))->toBe(['user.copy', 'database', 'local', 'denied', 'denied', 7]);
+});
+
+test('a dry run refusal carries the dry run suffix', function (): void {
+    try {
+        access(manage: false)->select('user.copy', false, null, false);
+    } catch (UserManagementDenied) {
     }
 
-    /** @return iterable<string, array{bool, bool, OperatorDatabase}> */
-    public static function targets(): iterable
-    {
-        yield 'primary' => [false, false, OperatorDatabase::Local];
-        yield 'primary with --local' => [false, true, OperatorDatabase::Local];
-        yield 'collector' => [true, false, OperatorDatabase::Main];
-        yield 'collector with --local' => [true, true, OperatorDatabase::Local];
-    }
+    expect($this->events[0]->action)->toBe('user.copy.dry-run');
+});
 
-    #[DataProvider('targets')]
-    public function testItWorksOnTheDatabaseTheOriginalScriptsUsed(bool $collector, bool $local, OperatorDatabase $expected): void
-    {
-        $scope = $this->access($collector, operator: $operator)->select('user.copy', $local, null, true);
+test('an unknown operator is refused without an actor', function (): void {
+    expect(fn() => access(true, actor: null)->select('user.copy', false, 'nobody', true))->toThrow(function (UserManagementDenied $denied): void {
+        expect($denied->actorId)->toBeNull();
+    }, message: 'The refusal was not raised.');
+    expect($this->events[0]->actorId)->toBeNull()
+        ->and($this->events[0]->targetId)->toBe('main');
+});
 
-        self::assertSame($expected, $scope->database);
-        self::assertSame(7, $scope->actor->id);
-        self::assertSame([], $this->events);
-    }
+test('an empty operator name is refused instead of falling back to the admin setting', function (): void {
+    $access = access(operator: $operator);
+    $operator->expects($this->never())->method('select');
 
-    public function testItSelectsTheOperatorOnTheTargetDatabase(): void
-    {
-        $access = $this->access(true, operator: $operator);
-        $operator->expects(self::once())->method('select')->with('ops', OperatorDatabase::Main);
+    $this->expectException(UserManagementDenied::class);
+    $access->select('user.copy', false, '', true);
+});
 
-        $access->select('user.copy', false, 'ops', true);
-    }
+test('a change is audited against the target database', function (): void {
+    $access = access(true);
+    $scope = $access->select('user.copy', false, null, true);
 
-    public function testAnOperatorWithoutUserManagementIsRefusedAndAudited(): void
-    {
-        $access = $this->access(manage: false);
+    $access->change($access->correlation(), $scope, 'user.copy', 'user', 'abc123', false);
 
-        try {
-            $access->select('user.copy', false, null, true);
-            self::fail('The refusal was not raised.');
-        } catch (UserManagementDenied $denied) {
-            self::assertSame(7, $denied->actorId);
-        }
-        self::assertCount(1, $this->events);
-        self::assertSame(['user.copy', 'database', 'local', 'denied', 'denied', 7], $this->fields($this->events[0]));
-    }
+    expect($this->events[0]->targetId)->toBe('main:abc123')
+        ->and($this->events[0]->outcome)->toBe(AuditEvent::FAILED);
+});
 
-    public function testADryRunRefusalCarriesTheDryRunSuffix(): void
-    {
-        try {
-            $this->access(manage: false)->select('user.copy', false, null, false);
-        } catch (UserManagementDenied) {
-        }
-
-        self::assertSame('user.copy.dry-run', $this->events[0]->action);
-    }
-
-    public function testAnUnknownOperatorIsRefusedWithoutAnActor(): void
-    {
-        try {
-            $this->access(true, actor: null)->select('user.copy', false, 'nobody', true);
-            self::fail('The refusal was not raised.');
-        } catch (UserManagementDenied $denied) {
-            self::assertNull($denied->actorId);
-        }
-        self::assertNull($this->events[0]->actorId);
-        self::assertSame('main', $this->events[0]->targetId);
-    }
-
-    public function testAnEmptyOperatorNameIsRefusedInsteadOfFallingBackToTheAdminSetting(): void
-    {
-        $access = $this->access(operator: $operator);
-        $operator->expects(self::never())->method('select');
-
-        $this->expectException(UserManagementDenied::class);
-        $access->select('user.copy', false, '', true);
-    }
-
-    public function testAChangeIsAuditedAgainstTheTargetDatabase(): void
-    {
-        $access = $this->access(true);
-        $scope = $access->select('user.copy', false, null, true);
-
-        $access->change($access->correlation(), $scope, 'user.copy', 'user', 'abc123', false);
-
-        self::assertSame('main:abc123', $this->events[0]->targetId);
-        self::assertSame(AuditEvent::FAILED, $this->events[0]->outcome);
-    }
-
-    /** @return list<int|string|null> */
-    private function fields(AuditEvent $event): array
-    {
-        return [$event->action, $event->targetType, $event->targetId, $event->decision, $event->outcome, $event->actorId];
-    }
+/** @return list<int|string|null> */
+function fields(AuditEvent $event): array
+{
+    return [$event->action, $event->targetType, $event->targetId, $event->decision, $event->outcome, $event->actorId];
 }

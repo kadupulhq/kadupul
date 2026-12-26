@@ -22,7 +22,7 @@ trait UnremovableWorkerBuffer
      * @param \Closure(): T $run
      * @return T
      */
-    private static function withUnremovableBuffer(\Closure $run): mixed
+    protected static function withUnremovableBuffer(\Closure $run): mixed
     {
         $config = self::$candidate . '/include/config.php';
         $original = (string) file_get_contents($config);

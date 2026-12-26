@@ -19,12 +19,13 @@ use PHPUnit\Framework\TestCase;
  * is_graph_allowed(), for the same accounts, graphs and database, under every
  * graph_auth_method.
  */
-final class GraphVisibilityParityNativeTest extends TestCase
+abstract class GraphVisibilityParityNativeFixture extends TestCase
 {
     use NativeLegacyInstallation;
 
-    private const array USERS = [11, 12, 13, 14, 15, 16, 17, 18, 19];
-    private const array GRAPHS = [1, 2, 3, 4, 5];
+    protected const array USERS = [11, 12, 13, 14, 15, 16, 17, 18, 19];
+
+    protected const array GRAPHS = [1, 2, 3, 4, 5];
 
     protected function setUp(): void
     {
@@ -78,35 +79,37 @@ final class GraphVisibilityParityNativeTest extends TestCase
         yield 'device based' => [3];
         yield 'graph template based' => [4];
     }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('modes')]
-    public function testTheVoterSeesExactlyTheGraphsIsGraphAllowedAdmits(int $mode): void
-    {
-        $this->database->prepare("INSERT INTO settings (name, value) VALUES ('graph_auth_method', ?)")->execute([(string) $mode]);
-        $pairs = [];
-        foreach (self::USERS as $user) {
-            foreach (self::GRAPHS as $graph) {
-                $pairs[] = [$user, $graph];
-            }
-        }
-        $probe = $this->runProbe('graph-parity-probe.php', json_encode($pairs, JSON_THROW_ON_ERROR));
-        $lines = preg_grep('/^PARITY=/', explode("\n", $probe->getOutput()));
-        self::assertCount(1, $lines, $probe->getOutput() . $probe->getErrorOutput());
-        $legacy = json_decode(substr((string) reset($lines), 7), true, 4, JSON_THROW_ON_ERROR);
-
-        preg_match('/host=([^;]+)/', $this->installationDsn(), $host);
-        preg_match('/port=(\d+)/', $this->installationDsn(), $port);
-        $graphs = DriverManager::getConnection(['driver' => 'pdo_mysql', 'host' => $host[1] ?? '127.0.0.1', 'port' => (int) ($port[1] ?? 3306),
-            'dbname' => $this->schema, 'user' => getenv('KADUPUL_TEST_MYSQL_ADMIN_USER') ?: 'root', 'password' => getenv('KADUPUL_TEST_MYSQL_ADMIN_PASSWORD') ?: '']);
-        $access = new LegacyResourceAccess($this->createStub(DatabaseConnection::class), $graphs);
-        $voter = [];
-        foreach ($pairs as [$user, $graph]) {
-            $voter[$user . ':' . $graph] = $access->canViewGraph($user, $graph);
-        }
-
-        self::assertSame($legacy, $voter);
-        // Each mode admits some graphs and refuses others, so neither side is trivially constant.
-        self::assertContains(true, $voter);
-        self::assertContains(false, $voter);
-    }
 }
+
+pest()->extend(GraphVisibilityParityNativeFixture::class);
+
+dataset('modes', GraphVisibilityParityNativeFixture::modes(...));
+
+test('the voter sees exactly the graphs is graph allowed admits', function (int $mode): void {
+    $this->database->prepare("INSERT INTO settings (name, value) VALUES ('graph_auth_method', ?)")->execute([(string) $mode]);
+    $pairs = [];
+    foreach (self::USERS as $user) {
+        foreach (self::GRAPHS as $graph) {
+            $pairs[] = [$user, $graph];
+        }
+    }
+    $probe = $this->runProbe('graph-parity-probe.php', json_encode($pairs, JSON_THROW_ON_ERROR));
+    $lines = preg_grep('/^PARITY=/', explode("\n", $probe->getOutput()));
+    expect($lines)->toHaveCount(1, $probe->getOutput() . $probe->getErrorOutput());
+    $legacy = json_decode(substr((string) reset($lines), 7), true, 4, JSON_THROW_ON_ERROR);
+
+    preg_match('/host=([^;]+)/', $this->installationDsn(), $host);
+    preg_match('/port=(\d+)/', $this->installationDsn(), $port);
+    $graphs = DriverManager::getConnection(['driver' => 'pdo_mysql', 'host' => $host[1] ?? '127.0.0.1', 'port' => (int) ($port[1] ?? 3306),
+        'dbname' => $this->schema, 'user' => getenv('KADUPUL_TEST_MYSQL_ADMIN_USER') ?: 'root', 'password' => getenv('KADUPUL_TEST_MYSQL_ADMIN_PASSWORD') ?: '']);
+    $access = new LegacyResourceAccess($this->createStub(DatabaseConnection::class), $graphs);
+    $voter = [];
+    foreach ($pairs as [$user, $graph]) {
+        $voter[$user . ':' . $graph] = $access->canViewGraph($user, $graph);
+    }
+
+    expect($voter)->toBe($legacy);
+    // Each mode admits some graphs and refuses others, so neither side is trivially constant.
+    self::assertContains(true, $voter);
+    self::assertContains(false, $voter);
+})->with('modes');

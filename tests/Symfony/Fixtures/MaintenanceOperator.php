@@ -19,13 +19,13 @@ use Kadupul\Platform\Application\Port\DatabaseMaintenance;
 trait MaintenanceOperator
 {
     /** @var list<AuditEvent> */
-    private array $events = [];
+    protected array $events = [];
 
     /**
      * $upgrade is Installation/Upgrades (realm 26) and $utilities is
      * Settings/Utilities (realm 15). A null actor is an operator nobody knows.
      */
-    private function maintenanceTarget(bool $collector = false, bool $upgrade = true, bool $utilities = true, ?Actor $actor = new Actor(1, 'admin')): MaintenanceTarget
+    protected function maintenanceTarget(bool $collector = false, bool $upgrade = true, bool $utilities = true, ?Actor $actor = new Actor(1, 'admin')): MaintenanceTarget
     {
         $operator = $this->createStub(ConsoleOperator::class);
         $operator->method('actor')->willReturn($actor);
@@ -37,7 +37,7 @@ trait MaintenanceOperator
         return new MaintenanceTarget($operator, $maintenance);
     }
 
-    private function recordingAudit(): SchemaChangeAudit
+    protected function recordingAudit(): SchemaChangeAudit
     {
         $trail = $this->createStub(AuditTrail::class);
         $trail->method('record')->willReturnCallback(function (AuditEvent $event): void {

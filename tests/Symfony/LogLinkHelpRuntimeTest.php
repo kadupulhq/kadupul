@@ -7,56 +7,46 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\LogLinkHelpRuntime;
 
 use Kadupul\Platform\Infrastructure\Legacy\HelpErrorRuntime;
 use Kadupul\Platform\Infrastructure\Legacy\LogPurgeRuntime;
 use Kadupul\Platform\Infrastructure\Legacy\LogViewRuntime;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
-use PHPUnit\Framework\TestCase;
 
-/**
- * The worker side of the log, link and help pages against the production
- * lib/ helpers. Only the database, realm and mail boundaries are replaced, so
- * each test runs alone: lib/ declares global functions.
- */
-final class LogLinkHelpRuntimeTest extends TestCase
-{
-    private string $root;
-    private string $directory;
+use function Kadupul\Tests\isolated;
 
-    protected function setUp(): void
-    {
-        $this->root = dirname(__DIR__, 2);
-        $this->directory = sys_get_temp_dir() . '/kadupul-runtime-' . bin2hex(random_bytes(8));
-        mkdir($this->directory . '/log', 0700, true);
-    }
+// The worker side of the log, link and help pages against the production
+// lib/ helpers. Only the database, realm and mail boundaries are replaced, so
+// each test runs alone: lib/ declares global functions.
 
-    protected function tearDown(): void
-    {
-        $remove = static function (string $path) use (&$remove): void {
-            if (is_link($path) || is_file($path)) {
-                unlink($path);
-            } elseif (is_dir($path)) {
-                foreach (scandir($path) ?: [] as $entry) {
-                    if ($entry !== '.' && $entry !== '..') {
-                        $remove($path . '/' . $entry);
-                    }
+beforeEach(function (): void {
+    $this->root = dirname(__DIR__, 2);
+    $this->directory = sys_get_temp_dir() . '/kadupul-runtime-' . bin2hex(random_bytes(8));
+    mkdir($this->directory . '/log', 0700, true);
+});
+
+afterEach(function (): void {
+    $remove = static function (string $path) use (&$remove): void {
+        if (is_link($path) || is_file($path)) {
+            unlink($path);
+        } elseif (is_dir($path)) {
+            foreach (scandir($path) ?: [] as $entry) {
+                if ($entry !== '.' && $entry !== '..') {
+                    $remove($path . '/' . $entry);
                 }
-                rmdir($path);
             }
-        };
-        $remove($this->directory);
-    }
+            rmdir($path);
+        }
+    };
+    $remove($this->directory);
+});
 
-    /** @param list<int> $realms @param array<string, string> $options */
-    private function boot(array $realms, array $options = [], ?array $link = null): void
-    {
-        require_once $this->root . '/include/global_constants.php';
-        $GLOBALS['runtime_fixture'] = ['realms' => $realms, 'link' => $link, 'mail' => [], 'claims' => [], 'set' => []];
-        eval(<<<'PHP'
+/** @param list<int> $realms @param array<string, string> $options */
+function boot(array $realms, array $options = [], ?array $link = null): void
+{
+    require_once test()->root . '/include/global_constants.php';
+    $GLOBALS['runtime_fixture'] = ['realms' => $realms, 'link' => $link, 'mail' => [], 'claims' => [], 'set' => []];
+    eval(<<<'PHP'
             function is_realm_allowed($realm, $reset = false)
             {
                 return in_array($realm, $GLOBALS['runtime_fixture']['realms'], true);
@@ -158,150 +148,135 @@ final class LogLinkHelpRuntimeTest extends TestCase
                 return htmlspecialchars(sprintf(...$arguments));
             }
             PHP);
-        $GLOBALS['config'] = [
-            'base_path' => $this->directory, 'url_path' => '/kadupul/', 'is_web' => false, 'poller_id' => 1,
-            'config_options_array' => $options + [
-                'path_cactilog' => $this->directory . '/log/cacti.log', 'path_stderrlog' => '', 'log_verbosity' => '2',
-                'num_rows_log' => '500', 'max_display_rows' => '1000', 'log_refresh_interval' => '60', 'clog_exclude' => '',
-                'selective_debug' => '', 'selective_plugin_debug' => '', 'log_destination' => '1',
-            ],
-        ];
-        $_SESSION = ['sess_user_id' => 42];
-        // The production helpers the runtimes call; their database and session
-        // neighbours above are replaced.
-        require_once $this->root . '/tests/Helpers/PhpSource.php';
-        foreach (['lib/functions.php' => ['tail_file', 'determine_display_log_entry', 'cacti_path_is_within', 'cacti_normalize_windows_path', 'cacti_sizeof', 'get_current_page', 'check_changed', 'kill_session_var', 'is_base64_encoded'],
-            'lib/html.php' => ['html_escape', 'html_escape_charset']] as $file => $functions) {
-            $source = file_get_contents($this->root . '/' . $file);
-            self::assertIsString($source);
-            foreach ($functions as $function) {
-                eval(test_php_function_source($source, $function));
-            }
+    $GLOBALS['config'] = [
+        'base_path' => test()->directory, 'url_path' => '/kadupul/', 'is_web' => false, 'poller_id' => 1,
+        'config_options_array' => $options + [
+            'path_cactilog' => test()->directory . '/log/cacti.log', 'path_stderrlog' => '', 'log_verbosity' => '2',
+            'num_rows_log' => '500', 'max_display_rows' => '1000', 'log_refresh_interval' => '60', 'clog_exclude' => '',
+            'selective_debug' => '', 'selective_plugin_debug' => '', 'log_destination' => '1',
+        ],
+    ];
+    $_SESSION = ['sess_user_id' => 42];
+    // The production helpers the runtimes call; their database and session
+    // neighbours above are replaced.
+    require_once test()->root . '/tests/Helpers/PhpSource.php';
+    foreach (['lib/functions.php' => ['tail_file', 'determine_display_log_entry', 'cacti_path_is_within', 'cacti_normalize_windows_path', 'cacti_sizeof', 'get_current_page', 'check_changed', 'kill_session_var', 'is_base64_encoded'],
+        'lib/html.php' => ['html_escape', 'html_escape_charset']] as $file => $functions) {
+        $source = file_get_contents(test()->root . '/' . $file);
+        expect($source)->toBeString();
+        foreach ($functions as $function) {
+            eval(test_php_function_source($source, $function));
         }
-        require_once $this->root . '/lib/html_utility.php';
     }
+    require_once test()->root . '/lib/html_utility.php';
+}
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testLogPurgeNeedsLogAdministrationAndReportsEachOutcome(): void
-    {
-        $this->boot([19]);
+test('log purge needs log administration and reports each outcome', function (): void {
+    isolated(function (): void {
+        boot([19]);
         try {
             (new LogPurgeRuntime())->purge('cacti.log');
-            self::fail('Log Viewing alone must not purge.');
+            $this->fail('Log Viewing alone must not purge.');
         } catch (\RuntimeException $error) {
-            self::assertSame('Log administration was revoked.', $error->getMessage());
+            expect($error->getMessage())->toBe('Log administration was revoked.');
         }
         $GLOBALS['runtime_fixture']['realms'] = [18];
         file_put_contents($this->directory . '/log/cacti.log', "old line\n");
         file_put_contents($this->directory . '/log/cacti.log-20261201', "archived\n");
         $_SESSION['sess_messages'] = ['other_page' => 'kept', 'clog_purged' => 'stale'];
 
-        self::assertSame(['outcome' => 'clog_invalid'], (new LogPurgeRuntime())->purge('passwd'));
-        self::assertSame(['outcome' => 'clog_missing'], (new LogPurgeRuntime())->purge('cacti.log-20250101'));
-        self::assertSame(['outcome' => 'clog_remove'], (new LogPurgeRuntime())->purge('cacti.log-20261201'));
-        self::assertFileDoesNotExist($this->directory . '/log/cacti.log-20261201');
-        self::assertSame(['outcome' => 'clog_purged'], (new LogPurgeRuntime())->purge('cacti.log'));
+        expect((new LogPurgeRuntime())->purge('passwd'))->toBe(['outcome' => 'clog_invalid'])
+            ->and((new LogPurgeRuntime())->purge('cacti.log-20250101'))->toBe(['outcome' => 'clog_missing'])
+            ->and((new LogPurgeRuntime())->purge('cacti.log-20261201'))->toBe(['outcome' => 'clog_remove'])
+            ->and($this->directory . '/log/cacti.log-20261201')->not->toBeFile()
+            ->and((new LogPurgeRuntime())->purge('cacti.log'))->toBe(['outcome' => 'clog_purged']);
         $log = (string) file_get_contents($this->directory . '/log/cacti.log');
-        self::assertStringNotContainsString('old line', $log);
-        self::assertStringContainsString('Log Cleared from Web Management Interface', $log);
+        expect($log)->not->toContain('old line')
+            ->toContain('Log Cleared from Web Management Interface');
         // Messages another page raised survive; the stale purge message is restored, not reported.
-        self::assertEqualsCanonicalizing(['other_page' => 'kept', 'clog_purged' => 'stale'], $_SESSION['sess_messages']);
+        expect($_SESSION['sess_messages'])->toEqualCanonicalizing(['other_page' => 'kept', 'clog_purged' => 'stale']);
 
         // A purge that raised no outcome is not reported as any outcome, and
         // the stale message is still not taken for it.
         $GLOBALS['runtime_fixture']['silent'] = true;
         file_put_contents($this->directory . '/log/cacti.log-20261202', "archived\n");
-        try {
-            (new LogPurgeRuntime())->purge('cacti.log-20261202');
-            self::fail('A purge without an outcome must not be confirmed.');
-        } catch (\RuntimeException $error) {
-            self::assertSame('The log purge outcome could not be confirmed.', $error->getMessage());
-        }
-        self::assertEqualsCanonicalizing(['other_page' => 'kept', 'clog_purged' => 'stale'], $_SESSION['sess_messages']);
-    }
+        expect(fn() => (new LogPurgeRuntime())->purge('cacti.log-20261202'))->toThrow(function (\RuntimeException $error): void {
+            expect($error->getMessage())->toBe('The log purge outcome could not be confirmed.');
+        }, message: 'A purge without an outcome must not be confirmed.');
+        expect($_SESSION['sess_messages'])->toEqualCanonicalizing(['other_page' => 'kept', 'clog_purged' => 'stale']);
+    });
+});
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testLogViewChecksTheRealmAndAppliesTheExclusionToViewersOnly(): void
-    {
+test('log view checks the realm and applies the exclusion to viewers only', function (): void {
+    isolated(function (): void {
         file_put_contents($this->directory . '/log/cacti.log', "2026-12-01 STATS: secret-host polled\n2026-12-01 ERROR: Device[7] failed\n");
-        $this->boot([], ['clog_exclude' => '/secret/']);
+        boot([], ['clog_exclude' => '/secret/']);
         foreach ([true, false] as $administrator) {
-            try {
-                (new LogViewRuntime())->view($administrator, [], false);
-                self::fail('A viewer without a log realm must be refused.');
-            } catch (\RuntimeException $error) {
-                self::assertSame('Log access was revoked.', $error->getMessage());
-            }
+            expect(fn() => (new LogViewRuntime())->view($administrator, [], false))->toThrow(function (\RuntimeException $error): void {
+                expect($error->getMessage())->toBe('Log access was revoked.');
+            }, message: 'A viewer without a log realm must be refused.');
         }
         $GLOBALS['runtime_fixture']['realms'] = [19];
-        try {
-            (new LogViewRuntime())->view(true, [], false);
-            self::fail('Log Viewing must not open the administrator view.');
-        } catch (\RuntimeException) {
-        }
+        expect(fn() => (new LogViewRuntime())->view(true, [], false))->toThrow(\RuntimeException::class, message: 'Log Viewing must not open the administrator view.');
         $viewer = (new LogViewRuntime())->view(false, ['reverse' => '2'], false);
-        self::assertSame('filtered', $viewer['scope']);
+        expect($viewer['scope'])->toBe('filtered');
         // The excluded line is gone; the device reference became an edit link.
-        self::assertCount(1, $viewer['rows']);
-        self::assertSame('clogError', $viewer['rows'][0][0]);
-        self::assertStringContainsString("host.php?action=edit&amp;id=7", $viewer['rows'][0][1]);
-        self::assertStringNotContainsString('secret-host', implode('', array_column($viewer['rows'], 1)));
-        self::assertFalse($viewer['limited']);
+        expect($viewer['rows'])->toHaveCount(1)
+            ->and($viewer['rows'][0][0])->toBe('clogError')
+            ->and($viewer['rows'][0][1])->toContain("host.php?action=edit&amp;id=7")
+            ->and(implode('', array_column($viewer['rows'], 1)))->not->toContain('secret-host')
+            ->and($viewer['limited'])->toBeFalse();
 
         $GLOBALS['runtime_fixture']['realms'] = [18];
         $administrator = (new LogViewRuntime())->view(true, ['reverse' => '2'], true);
-        self::assertSame('admin', $administrator['scope']);
-        self::assertCount(2, $administrator['rows']);
+        expect($administrator['scope'])->toBe('admin')
+            ->and($administrator['rows'])->toHaveCount(2);
 
         // A valid search pattern reaches tail_file() and is returned as typed.
         $searched = (new LogViewRuntime())->view(true, ['reverse' => '2', 'rfilter' => 'Device\\[7\\]'], false);
-        self::assertNull($searched['regex_error']);
-        self::assertSame('Device\\[7\\]', $searched['filters']['rfilter']);
-        self::assertCount(1, $searched['rows']);
-        self::assertStringContainsString('failed', $searched['rows'][0][1]);
-    }
+        expect($searched['regex_error'])->toBeNull()
+            ->and($searched['filters']['rfilter'])->toBe('Device\\[7\\]')
+            ->and($searched['rows'])->toHaveCount(1)
+            ->and($searched['rows'][0][1])->toContain('failed');
+    });
+});
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testABrokenExclusionWithholdsLinesAndIsReportedOncePerHour(): void
-    {
+test('a broken exclusion withholds lines and is reported once per hour', function (): void {
+    isolated(function (): void {
         file_put_contents($this->directory . '/log/cacti.log', "2026-12-01 STATS: polled\n");
-        $this->boot([19], ['clog_exclude' => '/(unclosed/']);
+        boot([19], ['clog_exclude' => '/(unclosed/']);
         $first = (new LogViewRuntime())->view(false, [], false);
-        self::assertSame([], $first['rows']);
-        self::assertTrue($first['limited']);
+        expect($first['rows'])->toBe([])
+            ->and($first['limited'])->toBeTrue();
         $reported = $GLOBALS['runtime_fixture']['set']['clog_exclude_invalid_reported'] ?? '';
-        self::assertMatchesRegularExpression('/\A[0-9a-f]{64}:\d+\z/', $reported);
+        expect($reported)->toMatch('/\A[0-9a-f]{64}:\d+\z/');
         $before = substr_count((string) file_get_contents($this->directory . '/log/cacti.log'), 'is Invalid');
-        self::assertSame(1, $before);
+        expect($before)->toBe(1);
         (new LogViewRuntime())->view(false, [], false);
-        self::assertSame(1, substr_count((string) file_get_contents($this->directory . '/log/cacti.log'), 'is Invalid'));
+        expect(substr_count((string) file_get_contents($this->directory . '/log/cacti.log'), 'is Invalid'))->toBe(1);
 
         // A long pattern that compiles is not reported.
         $GLOBALS['config']['config_options_array']['clog_exclude'] = '/' . str_repeat('a', 60) . ';/';
         unset($GLOBALS['config']['config_options_array']['clog_exclude_invalid_reported']);
         $GLOBALS['runtime_fixture']['set'] = [];
         (new LogViewRuntime())->view(false, [], false);
-        self::assertSame([], $GLOBALS['runtime_fixture']['set']);
-    }
+        expect($GLOBALS['runtime_fixture']['set'])->toBe([]);
+    });
+});
 
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testHelpErrorsAreDebouncedAndMailedEscaped(): void
-    {
+test('help errors are debounced and mailed escaped', function (): void {
+    isolated(function (): void {
         touch($this->directory . '/host.php');
-        $this->boot([]);
-        self::assertSame(['reported' => true], (new HelpErrorRuntime())->report('host.php?x=<b>', 500, $this->directory));
-        self::assertSame(['reported' => false], (new HelpErrorRuntime())->report('host.php', 500, $this->directory));
-        self::assertCount(1, $GLOBALS['runtime_fixture']['mail']);
-        self::assertStringContainsString('host.php?x=&lt;b&gt;', $GLOBALS['runtime_fixture']['mail'][0][1]);
-        self::assertSame(['page_error_user_42', 'page_error_host.php'], $GLOBALS['runtime_fixture']['claims']);
+        boot([]);
+        expect((new HelpErrorRuntime())->report('host.php?x=<b>', 500, $this->directory))->toBe(['reported' => true])
+            ->and((new HelpErrorRuntime())->report('host.php', 500, $this->directory))->toBe(['reported' => false])
+            ->and($GLOBALS['runtime_fixture']['mail'])->toHaveCount(1)
+            ->and($GLOBALS['runtime_fixture']['mail'][0][1])->toContain('host.php?x=&lt;b&gt;')
+            ->and($GLOBALS['runtime_fixture']['claims'])->toBe(['page_error_user_42', 'page_error_host.php']);
 
         // A request value that names no installed script shares one debounce key.
         $_SESSION = ['sess_user_id' => 43];
         (new HelpErrorRuntime())->report('<script>.php', 404, $this->directory);
-        self::assertSame(['page_error_user_43', 'page_error_unknown'], array_slice($GLOBALS['runtime_fixture']['claims'], 2));
-    }
-}
+        expect(array_slice($GLOBALS['runtime_fixture']['claims'], 2))->toBe(['page_error_user_43', 'page_error_unknown']);
+    });
+});

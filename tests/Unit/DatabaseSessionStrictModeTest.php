@@ -52,7 +52,9 @@ test('strict mode keeps presented IDs, replaces unusable ones, and detects colli
         foreach (['KADUPUL_TEST_MYSQL_ADMIN_PASSWORD', 'KADUPUL_TEST_MYSQL_PASSWORD'] as $key) $environment[$key] = $fixturePassword;
         $environment['KADUPUL_SESSION_FIXTURE_DSN'] = $dsn . ';dbname=' . $schema;
         $environment['PHP_CLI_SERVER_WORKERS'] = '4';
-        $server = proc_open([getenv('KADUPUL_TEST_SESSION_PHP') ?: PHP_BINARY, '-d', 'error_reporting=32767', '-S', $address, $root . '/tests/Fixtures/database-session-registration-web.php'], [0 => ['file', '/dev/null', 'r'], 1 => ['file', '/dev/null', 'a'], 2 => ['file', '/dev/null', 'a']], $pipes, $root, $environment);
+        // The server's workers outlive a signal sent to it alone, so it gets a process group of its own.
+        $php = getenv('KADUPUL_TEST_SESSION_PHP') ?: PHP_BINARY;
+        $server = proc_open([PHP_BINARY, '-r', 'posix_setsid(); pcntl_exec($argv[1], array_slice($argv, 2));', '--', $php, '-d', 'error_reporting=32767', '-S', $address, $root . '/tests/Fixtures/database-session-registration-web.php'], [0 => ['file', '/dev/null', 'r'], 1 => ['file', '/dev/null', 'a'], 2 => ['file', '/dev/null', 'a']], $pipes, $root, $environment);
         expect(is_resource($server))->toBeTrue();
         $ready = false;
         $previous = set_error_handler(static function (int $severity, string $message, string $file, int $line) use (&$previous): bool {
@@ -141,9 +143,13 @@ test('strict mode keeps presented IDs, replaces unusable ones, and detects colli
         expect($rows($regenerated['regenerated']))->toBe(1);
     } finally {
         if (is_resource($server)) {
-            proc_terminate($server);
+            $group = proc_get_status($server)['pid'];
+            posix_kill(-$group, SIGTERM);
             proc_close($server);
+            for ($attempt = 0; $attempt < 200 && posix_kill(-$group, 0); $attempt++) usleep(10000);
+            $stopped = !posix_kill(-$group, 0);
         }
         if ($created) $database->exec('DROP DATABASE `' . $schema . '`');
     }
+    expect($stopped)->toBeTrue('a server worker is still running');
 });

@@ -9,43 +9,11 @@ use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/../../../Helpers/PestCodeCoverageCompatibility.php';
 
-final class PermissionMutationNativeTest extends TestCase
+abstract class PermissionMutationNativeFixture extends TestCase
 {
     use \PestCodeCoverageCompatibility;
 
-    private static bool $evidenceChecked = false;
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('singleAssociationCases')]
-    public function testSingleAssociationWritesRetainAtomicEpochsAndCallerOwnership(array $scenario): void
-    {
-        $scenario['engine'] = getenv('PERMISSION_MUTATION_TEST_ENGINE') ?: 'sqlite';
-        $scenario['kind'] = 'single';
-        $state = $this->runNative($scenario);
-        self::assertRememberedLoginsFollowEpochs($state);
-        $failed = $scenario['failure'] !== '';
-        self::assertSame(!$failed, $state['result']);
-        self::assertNull($state['error']);
-        self::assertSame($scenario['caller'], $state['transaction_open']);
-        self::assertSame(array(0, $failed ? 7 : 8, 7, !$failed && $scenario['group'] ? 8 : 7), array_map('intval', array_column($state['epochs'], 'reset_perms')));
-        $column = $scenario['group'] ? 'group_id' : 'user_id';
-        $expected = array(array($column => 42, 'item_id' => 100, 'type' => 1), array($column => 42, 'item_id' => 101, 'type' => 1), array($column => 43, 'item_id' => 100, 'type' => 1));
-        if (!$failed) {
-            if ($scenario['associate']) {
-                array_splice($expected, 2, 0, array(array($column => 42, 'item_id' => 102, 'type' => 1)));
-            } else {
-                array_shift($expected);
-            }
-        }
-        self::assertSame($expected, $state['permissions']);
-        self::assertCount(3, $state['memberships']);
-        self::assertSame($state['initial_session'], $state['session']);
-        self::assertSame(array(), $state['messages']);
-        if ($scenario['caller']) {
-            self::assertSame(1, $state['caller_work']);
-            self::assertSame(0, $state['rollback_caller_work']);
-            self::assertSame(2, $state['rollback_permissions']);
-        }
-    }
+    protected static bool $evidenceChecked = false;
 
     public static function singleAssociationCases(): array
     {
@@ -58,27 +26,6 @@ final class PermissionMutationNativeTest extends TestCase
             }
         }
         return $cases;
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('deleteReceiptCases')]
-    public function testAbsentDeletesAndUnconfirmedReceiptsPreserveState(array $scenario): void
-    {
-        $scenario['engine'] = getenv('PERMISSION_MUTATION_TEST_ENGINE') ?: 'sqlite';
-        $scenario['self'] = true;
-        $state = $this->runNative($scenario);
-        self::assertRememberedLoginsFollowEpochs($state);
-        self::assertSame(!array_key_exists('affected_outcome', $scenario), $state['result']);
-        self::assertNull($state['error']);
-        self::assertSame($scenario['caller'], $state['transaction_open']);
-        self::assertSame(array(0, 7, 7, 7), array_map('intval', array_column($state['epochs'], 'reset_perms')));
-        self::assertCount(3, $state['permissions']);
-        self::assertCount(3, $state['memberships']);
-        self::assertSame($state['initial_session'], $state['session']);
-        self::assertSame(array(), $state['messages']);
-        if ($scenario['caller']) {
-            self::assertSame(1, $state['caller_work']);
-            self::assertSame(0, $state['rollback_caller_work']);
-        }
     }
 
     public static function deleteReceiptCases(): array
@@ -97,27 +44,6 @@ final class PermissionMutationNativeTest extends TestCase
         return $cases;
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('mixedDeleteCases')]
-    public function testNoopSelectionsDoNotConsumeTheRealMutationsEpoch(array $scenario): void
-    {
-        $scenario['engine'] = getenv('PERMISSION_MUTATION_TEST_ENGINE') ?: 'sqlite';
-        $scenario['kind'] = 'mixed';
-        $scenario['self'] = true;
-        $state = $this->runNative($scenario);
-        self::assertRememberedLoginsFollowEpochs($state);
-        self::assertSame('permsg', $state['result']);
-        self::assertNull($state['error']);
-        self::assertSame($scenario['caller'], $state['transaction_open']);
-        self::assertSame(array(0, 8, 7, $scenario['group'] ? 8 : 7), array_map('intval', array_column($state['epochs'], 'reset_perms')));
-        self::assertCount(2, $state['permissions']);
-        self::assertSame($scenario['group'] ? $state['initial_session'] : array('sess_user_id' => 42), $state['session']);
-        self::assertSame(array(), $state['messages']);
-        if ($scenario['caller']) {
-            self::assertSame(1, $state['caller_work']);
-            self::assertSame(0, $state['rollback_caller_work']);
-        }
-    }
-
     public static function mixedDeleteCases(): array
     {
         $cases = array();
@@ -129,43 +55,6 @@ final class PermissionMutationNativeTest extends TestCase
             }
         }
         return $cases;
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('cases')]
-    public function testAtomicMutationAndEpochOutcomes(array $scenario): void
-    {
-        $scenario['engine'] = getenv('PERMISSION_MUTATION_TEST_ENGINE') ?: 'sqlite';
-        $state = $this->runNative($scenario);
-        self::assertRememberedLoginsFollowEpochs($state);
-        $failure = $scenario['failure'] ?? '';
-        $failed = $failure !== '';
-        self::assertSame(!$failed, $state['result']);
-        self::assertSame($scenario['caller'] ?? false, $state['transaction_open']);
-        self::assertNull($state['error']);
-        $epochs = array_column($state['epochs'], 'reset_perms', 'id');
-        $old = $scenario['epoch'] ?? 7;
-        self::assertSame($failed ? $old : ($old === 4294967295 ? 1 : $old + 1), (int) $epochs[42]);
-        self::assertSame(0, (int) $epochs[41]);
-        self::assertSame(7, (int) $epochs[43]);
-        $group = $scenario['group'] ?? false;
-        $kind = $scenario['kind'] ?? 'typed';
-        self::assertSame(!$failed && $group && $kind !== 'membership' ? 8 : 7, (int) $epochs[44]);
-        self::assertCount(!$failed && $kind === 'typed' ? 2 : 3, $state['permissions']);
-        self::assertCount(!$failed && $kind === 'membership' ? 2 : 3, $state['memberships']);
-        self::assertSame(!$failed && $kind === 'policy' ? 1 : 2, $state['policy']);
-        if ($scenario['caller'] ?? false) {
-            self::assertSame(1, $state['caller_work']);
-            self::assertSame(0, $state['rollback_caller_work']);
-            self::assertSame(2, $state['rollback_permissions']);
-        }
-        if ($kind === 'membership' && !$group) {
-            $queries = $state['first_mutation_queries'];
-            $groupLock = array_search('SELECT id FROM user_auth_group WHERE id = ?' . ($scenario['engine'] === 'sqlite' ? '' : ' FOR UPDATE'), $queries, true);
-            $userLock = array_search('SELECT id, reset_perms FROM user_auth WHERE id IN (?) ORDER BY id' . ($scenario['engine'] === 'sqlite' ? '' : ' FOR UPDATE'), $queries, true);
-            self::assertIsInt($groupLock);
-            self::assertIsInt($userLock);
-            self::assertLessThan($userLock, $groupLock);
-        }
     }
 
     public static function cases(): array
@@ -190,63 +79,13 @@ final class PermissionMutationNativeTest extends TestCase
         return $cases;
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('batchCases')]
-    public function testMaximumConfiguredBatchHasBoundedMetadataAndEpochWork(bool $group, int $members): void
-    {
-        $scenario = array('engine' => getenv('PERMISSION_MUTATION_TEST_ENGINE') ?: 'sqlite', 'kind' => 'batch', 'group' => $group, 'size' => 5000, 'members' => $members);
-        $state = $this->runNative($scenario);
-        self::assertRememberedLoginsFollowEpochs($state);
-        self::assertSame('permsg', $state['result']);
-        self::assertNull($state['error']);
-        self::assertFalse($state['transaction_open']);
-        self::assertCount(1, $state['permissions']);
-        self::assertSame(8, (int) array_column($state['epochs'], 'reset_perms', 'id')[42]);
-        // Remembered-login expiry adds one statement per 1000-user epoch chunk.
-        self::assertLessThanOrEqual(3 * $scenario['size'] + 20 + intdiv($members + 999, 1000), $state['mutation_queries']);
-        self::assertSame(array(), $state['messages']);
-        if ($group) {
-            self::assertCount($members + 2, $state['epochs']);
-            foreach ($state['epochs'] as $account) {
-                self::assertSame($account['id'] == 41 ? 0 : ($account['id'] == 43 ? 7 : 8), (int) $account['reset_perms']);
-            }
-        }
-    }
-
     public static function batchCases(): array
     {
         return array('user' => array(false, 2), 'group with 2500 members' => array(true, 2500));
     }
 
-    public function testFailureInLaterEpochChunkRollsBackEarlierChunkAndPermission(): void
-    {
-        $state = $this->runNative(array('engine' => getenv('PERMISSION_MUTATION_TEST_ENGINE') ?: 'sqlite', 'group' => true, 'members' => 2500, 'failure' => 'epoch', 'failed_user' => 1500));
-        self::assertRememberedLoginsFollowEpochs($state);
-        self::assertFalse($state['result']);
-        self::assertCount(3, $state['permissions']);
-        self::assertFalse($state['transaction_open']);
-        self::assertCount(2502, $state['epochs']);
-        foreach ($state['epochs'] as $account) {
-            self::assertSame($account['id'] == 41 ? 0 : 7, (int) $account['reset_perms']);
-        }
-    }
-
-    public function testSupportedEngineRefusesNontransactionalAndTemporaryTablesBeforeMutation(): void
-    {
-        $engine = getenv('PERMISSION_MUTATION_TEST_ENGINE');
-        if (!$engine) {
-            self::markTestSkipped('Actual MySQL/MariaDB table-contract cases require the isolated engine runner.');
-        }
-        foreach (array('myisam', 'shadow') as $failure) {
-            $state = $this->runNative(array('engine' => $engine, 'failure' => $failure));
-            self::assertFalse($state['result']);
-            self::assertSame(RuntimeException::class, $state['error']);
-            self::assertCount(3, $state['permissions']);
-            self::assertFalse($state['transaction_open']);
-        }
-    }
-
     /** A permission change that advanced a user's epoch also expires that user's remembered logins (upstream Cacti #7600). */
-    private static function assertRememberedLoginsFollowEpochs(array $state): void
+    protected static function assertRememberedLoginsFollowEpochs(array $state): void
     {
         $epochs = array_column($state['epochs'], 'reset_perms', 'id');
         $unchanged = array();
@@ -258,7 +97,7 @@ final class PermissionMutationNativeTest extends TestCase
         self::assertSame($unchanged, $state['remembered']);
     }
 
-    private function runNative(array $scenario): array
+    protected function runNative(array $scenario): array
     {
         $root = dirname(__DIR__, 4);
         $directory = sys_get_temp_dir() . '/permission-mutation-' . bin2hex(random_bytes(8));
@@ -309,3 +148,164 @@ final class PermissionMutationNativeTest extends TestCase
         }
     }
 }
+
+pest()->extend(PermissionMutationNativeFixture::class);
+
+dataset('single association cases', PermissionMutationNativeFixture::singleAssociationCases(...));
+
+dataset('delete receipt cases', PermissionMutationNativeFixture::deleteReceiptCases(...));
+
+dataset('mixed delete cases', PermissionMutationNativeFixture::mixedDeleteCases(...));
+
+dataset('cases', PermissionMutationNativeFixture::cases(...));
+
+dataset('batch cases', PermissionMutationNativeFixture::batchCases(...));
+
+test('single association writes retain atomic epochs and caller ownership', function (array $scenario): void {
+    $scenario['engine'] = getenv('PERMISSION_MUTATION_TEST_ENGINE') ?: 'sqlite';
+    $scenario['kind'] = 'single';
+    $state = $this->runNative($scenario);
+    self::assertRememberedLoginsFollowEpochs($state);
+    $failed = $scenario['failure'] !== '';
+    expect($state['result'])->toBe(!$failed);
+    expect($state['error'])->toBeNull();
+    expect($state['transaction_open'])->toBe($scenario['caller']);
+    expect(array_map('intval', array_column($state['epochs'], 'reset_perms')))->toBe(array(0, $failed ? 7 : 8, 7, !$failed && $scenario['group'] ? 8 : 7));
+    $column = $scenario['group'] ? 'group_id' : 'user_id';
+    $expected = array(array($column => 42, 'item_id' => 100, 'type' => 1), array($column => 42, 'item_id' => 101, 'type' => 1), array($column => 43, 'item_id' => 100, 'type' => 1));
+    if (!$failed) {
+        if ($scenario['associate']) {
+            array_splice($expected, 2, 0, array(array($column => 42, 'item_id' => 102, 'type' => 1)));
+        } else {
+            array_shift($expected);
+        }
+    }
+    expect($state['permissions'])->toBe($expected);
+    expect($state['memberships'])->toHaveCount(3);
+    expect($state['session'])->toBe($state['initial_session']);
+    expect($state['messages'])->toBe(array());
+    if ($scenario['caller']) {
+        expect($state['caller_work'])->toBe(1);
+        expect($state['rollback_caller_work'])->toBe(0);
+        expect($state['rollback_permissions'])->toBe(2);
+    }
+})->with('single association cases');
+
+test('absent deletes and unconfirmed receipts preserve state', function (array $scenario): void {
+    $scenario['engine'] = getenv('PERMISSION_MUTATION_TEST_ENGINE') ?: 'sqlite';
+    $scenario['self'] = true;
+    $state = $this->runNative($scenario);
+    self::assertRememberedLoginsFollowEpochs($state);
+    expect($state['result'])->toBe(!array_key_exists('affected_outcome', $scenario));
+    expect($state['error'])->toBeNull();
+    expect($state['transaction_open'])->toBe($scenario['caller']);
+    expect(array_map('intval', array_column($state['epochs'], 'reset_perms')))->toBe(array(0, 7, 7, 7));
+    expect($state['permissions'])->toHaveCount(3);
+    expect($state['memberships'])->toHaveCount(3);
+    expect($state['session'])->toBe($state['initial_session']);
+    expect($state['messages'])->toBe(array());
+    if ($scenario['caller']) {
+        expect($state['caller_work'])->toBe(1);
+        expect($state['rollback_caller_work'])->toBe(0);
+    }
+})->with('delete receipt cases');
+
+test('noop selections do not consume the real mutations epoch', function (array $scenario): void {
+    $scenario['engine'] = getenv('PERMISSION_MUTATION_TEST_ENGINE') ?: 'sqlite';
+    $scenario['kind'] = 'mixed';
+    $scenario['self'] = true;
+    $state = $this->runNative($scenario);
+    self::assertRememberedLoginsFollowEpochs($state);
+    expect($state['result'])->toBe('permsg');
+    expect($state['error'])->toBeNull();
+    expect($state['transaction_open'])->toBe($scenario['caller']);
+    expect(array_map('intval', array_column($state['epochs'], 'reset_perms')))->toBe(array(0, 8, 7, $scenario['group'] ? 8 : 7));
+    expect($state['permissions'])->toHaveCount(2);
+    expect($state['session'])->toBe($scenario['group'] ? $state['initial_session'] : array('sess_user_id' => 42));
+    expect($state['messages'])->toBe(array());
+    if ($scenario['caller']) {
+        expect($state['caller_work'])->toBe(1);
+        expect($state['rollback_caller_work'])->toBe(0);
+    }
+})->with('mixed delete cases');
+
+test('atomic mutation and epoch outcomes', function (array $scenario): void {
+    $scenario['engine'] = getenv('PERMISSION_MUTATION_TEST_ENGINE') ?: 'sqlite';
+    $state = $this->runNative($scenario);
+    self::assertRememberedLoginsFollowEpochs($state);
+    $failure = $scenario['failure'] ?? '';
+    $failed = $failure !== '';
+    expect($state['result'])->toBe(!$failed);
+    expect($state['transaction_open'])->toBe($scenario['caller'] ?? false);
+    expect($state['error'])->toBeNull();
+    $epochs = array_column($state['epochs'], 'reset_perms', 'id');
+    $old = $scenario['epoch'] ?? 7;
+    expect((int) $epochs[42])->toBe($failed ? $old : ($old === 4294967295 ? 1 : $old + 1));
+    expect((int) $epochs[41])->toBe(0);
+    expect((int) $epochs[43])->toBe(7);
+    $group = $scenario['group'] ?? false;
+    $kind = $scenario['kind'] ?? 'typed';
+    expect((int) $epochs[44])->toBe(!$failed && $group && $kind !== 'membership' ? 8 : 7);
+    expect($state['permissions'])->toHaveCount(!$failed && $kind === 'typed' ? 2 : 3);
+    expect($state['memberships'])->toHaveCount(!$failed && $kind === 'membership' ? 2 : 3);
+    expect($state['policy'])->toBe(!$failed && $kind === 'policy' ? 1 : 2);
+    if ($scenario['caller'] ?? false) {
+        expect($state['caller_work'])->toBe(1);
+        expect($state['rollback_caller_work'])->toBe(0);
+        expect($state['rollback_permissions'])->toBe(2);
+    }
+    if ($kind === 'membership' && !$group) {
+        $queries = $state['first_mutation_queries'];
+        $groupLock = array_search('SELECT id FROM user_auth_group WHERE id = ?' . ($scenario['engine'] === 'sqlite' ? '' : ' FOR UPDATE'), $queries, true);
+        $userLock = array_search('SELECT id, reset_perms FROM user_auth WHERE id IN (?) ORDER BY id' . ($scenario['engine'] === 'sqlite' ? '' : ' FOR UPDATE'), $queries, true);
+        self::assertIsInt($groupLock);
+        self::assertIsInt($userLock);
+        self::assertLessThan($userLock, $groupLock);
+    }
+})->with('cases');
+
+test('maximum configured batch has bounded metadata and epoch work', function (bool $group, int $members): void {
+    $scenario = array('engine' => getenv('PERMISSION_MUTATION_TEST_ENGINE') ?: 'sqlite', 'kind' => 'batch', 'group' => $group, 'size' => 5000, 'members' => $members);
+    $state = $this->runNative($scenario);
+    self::assertRememberedLoginsFollowEpochs($state);
+    expect($state['result'])->toBe('permsg');
+    expect($state['error'])->toBeNull();
+    expect($state['transaction_open'])->toBeFalse();
+    expect($state['permissions'])->toHaveCount(1);
+    expect((int) array_column($state['epochs'], 'reset_perms', 'id')[42])->toBe(8);
+    // Remembered-login expiry adds one statement per 1000-user epoch chunk.
+    self::assertLessThanOrEqual(3 * $scenario['size'] + 20 + intdiv($members + 999, 1000), $state['mutation_queries']);
+    expect($state['messages'])->toBe(array());
+    if ($group) {
+        expect($state['epochs'])->toHaveCount($members + 2);
+        foreach ($state['epochs'] as $account) {
+            expect((int) $account['reset_perms'])->toBe($account['id'] == 41 ? 0 : ($account['id'] == 43 ? 7 : 8));
+        }
+    }
+})->with('batch cases');
+
+test('failure in later epoch chunk rolls back earlier chunk and permission', function (): void {
+    $state = $this->runNative(array('engine' => getenv('PERMISSION_MUTATION_TEST_ENGINE') ?: 'sqlite', 'group' => true, 'members' => 2500, 'failure' => 'epoch', 'failed_user' => 1500));
+    self::assertRememberedLoginsFollowEpochs($state);
+    expect($state['result'])->toBeFalse();
+    expect($state['permissions'])->toHaveCount(3);
+    expect($state['transaction_open'])->toBeFalse();
+    expect($state['epochs'])->toHaveCount(2502);
+    foreach ($state['epochs'] as $account) {
+        expect((int) $account['reset_perms'])->toBe($account['id'] == 41 ? 0 : 7);
+    }
+});
+
+test('supported engine refuses nontransactional and temporary tables before mutation', function (): void {
+    $engine = getenv('PERMISSION_MUTATION_TEST_ENGINE');
+    if (!$engine) {
+        self::markTestSkipped('Actual MySQL/MariaDB table-contract cases require the isolated engine runner.');
+    }
+    foreach (array('myisam', 'shadow') as $failure) {
+        $state = $this->runNative(array('engine' => $engine, 'failure' => $failure));
+        expect($state['result'])->toBeFalse();
+        expect($state['error'])->toBe(RuntimeException::class);
+        expect($state['permissions'])->toHaveCount(3);
+        expect($state['transaction_open'])->toBeFalse();
+    }
+});

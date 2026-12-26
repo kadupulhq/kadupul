@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace Kadupul\Tests\Monitoring;
+namespace Kadupul\Tests\Monitoring\DiscoverDeviceCapabilities;
 
 use Kadupul\Monitoring\Application\DiscoverDeviceCapabilities;
 use Kadupul\Monitoring\Domain\Capability;
@@ -20,246 +20,223 @@ use Kadupul\Telemetry\Contract\CollectionErrorCode;
 use Kadupul\Telemetry\Contract\CollectionStatus;
 use Kadupul\Tests\Monitoring\Fakes\FakeOpenConfigCapabilityProvider;
 use Kadupul\Tests\Monitoring\Fakes\FakeSnmpCapabilityProvider;
-use PHPUnit\Framework\TestCase;
+use Kadupul\Tests\Monitoring\RegistryFixture;
 
-final class DiscoverDeviceCapabilitiesTest extends TestCase
-{
-    private const DEVICE = 42;
+const DEVICE = 42;
 
-    private FakeOpenConfigCapabilityProvider $gnmi;
-    private FakeSnmpCapabilityProvider $snmp;
-    private InMemoryDeviceCapabilityStore $store;
-    private DiscoverDeviceCapabilities $discover;
+beforeEach(function (): void {
+    $this->gnmi = new FakeOpenConfigCapabilityProvider();
+    $this->snmp = new FakeSnmpCapabilityProvider();
+    $this->store = new InMemoryDeviceCapabilityStore();
+    $this->discover = new DiscoverDeviceCapabilities([$this->gnmi, $this->snmp], $this->store, RegistryFixture::catalog());
+});
 
-    protected function setUp(): void
-    {
-        $this->gnmi = new FakeOpenConfigCapabilityProvider();
-        $this->snmp = new FakeSnmpCapabilityProvider();
-        $this->store = new InMemoryDeviceCapabilityStore();
-        $this->discover = new DiscoverDeviceCapabilities([$this->gnmi, $this->snmp], $this->store, RegistryFixture::catalog());
-    }
+test('results from every provider are merged with registry capabilities', function (): void {
+    advertiseOpenConfig();
+    $this->snmp->verify(DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV);
 
-    public function testResultsFromEveryProviderAreMergedWithRegistryCapabilities(): void
-    {
-        $this->advertiseOpenConfig();
-        $this->snmp->verify(self::DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV);
+    $result = ($this->discover)(DEVICE);
 
-        $result = ($this->discover)(self::DEVICE);
+    expect($result->status())->toBe(CollectionStatus::Succeeded)
+        ->and($result->errors)->toBe([]);
+    $interfaces = only($result, 'openconfig-interfaces');
+    expect($interfaces->status)->toBe(CapabilityStatus::Advertised)
+        ->and($interfaces->source)->toBe('gnmi')
+        ->and($interfaces->provides)->toBe(['openconfig-interfaces']);
+    $ifMib = only($result, 'IF-MIB');
+    expect($ifMib->status)->toBe(CapabilityStatus::Verified)
+        ->and($ifMib->source)->toBe('snmp')
+        ->and($ifMib->provides)->toBe(['snmp:if-mib'])
+        ->and($this->store->capabilitiesFor(DEVICE))->toHaveCount(3);
+});
 
-        self::assertSame(CollectionStatus::Succeeded, $result->status());
-        self::assertSame([], $result->errors);
-        $interfaces = $this->only($result, 'openconfig-interfaces');
-        self::assertSame(CapabilityStatus::Advertised, $interfaces->status);
-        self::assertSame('gnmi', $interfaces->source);
-        self::assertSame(['openconfig-interfaces'], $interfaces->provides);
-        $ifMib = $this->only($result, 'IF-MIB');
-        self::assertSame(CapabilityStatus::Verified, $ifMib->status);
-        self::assertSame('snmp', $ifMib->source);
-        self::assertSame(['snmp:if-mib'], $ifMib->provides);
-        self::assertCount(3, $this->store->capabilitiesFor(self::DEVICE));
-    }
+test('repeating discovery yields an equal result and no duplicate records', function (): void {
+    advertiseOpenConfig();
+    $this->snmp->advertise(DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV);
 
-    public function testRepeatingDiscoveryYieldsAnEqualResultAndNoDuplicateRecords(): void
-    {
-        $this->advertiseOpenConfig();
-        $this->snmp->advertise(self::DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV);
+    $first = ($this->discover)(DEVICE);
+    $stored = $this->store->capabilitiesFor(DEVICE);
+    $second = ($this->discover)(DEVICE);
 
-        $first = ($this->discover)(self::DEVICE);
-        $stored = $this->store->capabilitiesFor(self::DEVICE);
-        $second = ($this->discover)(self::DEVICE);
+    expect($second)->toEqual($first)
+        ->and($this->store->capabilitiesFor(DEVICE))->toEqual($stored)
+        ->and($this->store->capabilitiesFor(DEVICE))->toHaveCount(3);
+});
 
-        self::assertEquals($first, $second);
-        self::assertEquals($stored, $this->store->capabilitiesFor(self::DEVICE));
-        self::assertCount(3, $this->store->capabilitiesFor(self::DEVICE));
-    }
+test('an advertisement does not weaken a stored verification outcome', function (): void {
+    $this->snmp->verify(DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV);
+    $this->snmp->report(DEVICE, 'urn:example:ent', 'ENTITY-MIB', '2005-08-10', CapabilityStatus::Unsupported, 'entPhysicalTable returned noSuchObject');
+    ($this->discover)(DEVICE);
 
-    public function testAnAdvertisementDoesNotWeakenAStoredVerificationOutcome(): void
-    {
-        $this->snmp->verify(self::DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV);
-        $this->snmp->report(self::DEVICE, 'urn:example:ent', 'ENTITY-MIB', '2005-08-10', CapabilityStatus::Unsupported, 'entPhysicalTable returned noSuchObject');
-        ($this->discover)(self::DEVICE);
+    $this->snmp->advertise(DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV);
+    $this->snmp->report(DEVICE, 'urn:example:ent', 'ENTITY-MIB', '2005-08-10', CapabilityStatus::Unknown);
+    ($this->discover)(DEVICE);
 
-        $this->snmp->advertise(self::DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV);
-        $this->snmp->report(self::DEVICE, 'urn:example:ent', 'ENTITY-MIB', '2005-08-10', CapabilityStatus::Unknown);
-        ($this->discover)(self::DEVICE);
+    $stored = storedByName();
+    expect($stored['IF-MIB']->status)->toBe(CapabilityStatus::Verified)
+        ->and($stored['ENTITY-MIB']->status)->toBe(CapabilityStatus::Unsupported)
+        ->and($stored['ENTITY-MIB']->reason)->toBe('entPhysicalTable returned noSuchObject');
+});
 
-        $stored = $this->storedByName();
-        self::assertSame(CapabilityStatus::Verified, $stored['IF-MIB']->status);
-        self::assertSame(CapabilityStatus::Unsupported, $stored['ENTITY-MIB']->status);
-        self::assertSame('entPhysicalTable returned noSuchObject', $stored['ENTITY-MIB']->reason);
-    }
+test('a new verification outcome replaces an earlier one', function (): void {
+    $this->snmp->verify(DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV);
+    ($this->discover)(DEVICE);
+    $this->snmp->report(DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV, CapabilityStatus::Unsupported, 'ifXTable timed out');
 
-    public function testANewVerificationOutcomeReplacesAnEarlierOne(): void
-    {
-        $this->snmp->verify(self::DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV);
-        ($this->discover)(self::DEVICE);
-        $this->snmp->report(self::DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV, CapabilityStatus::Unsupported, 'ifXTable timed out');
+    $result = ($this->discover)(DEVICE);
 
-        $result = ($this->discover)(self::DEVICE);
+    expect(only($result, 'IF-MIB')->status)->toBe(CapabilityStatus::Unsupported)
+        ->and(only($result, 'IF-MIB')->reason)->toBe('ifXTable timed out');
+});
 
-        self::assertSame(CapabilityStatus::Unsupported, $this->only($result, 'IF-MIB')->status);
-        self::assertSame('ifXTable timed out', $this->only($result, 'IF-MIB')->reason);
-    }
+test('a failing provider is reported and does not abort the others', function (): void {
+    $this->snmp->verify(DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV);
+    advertiseOpenConfig();
+    ($this->discover)(DEVICE);
+    $this->gnmi->failWith(new \RuntimeException('connection refused on port 9339'));
 
-    public function testAFailingProviderIsReportedAndDoesNotAbortTheOthers(): void
-    {
-        $this->snmp->verify(self::DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV);
-        $this->advertiseOpenConfig();
-        ($this->discover)(self::DEVICE);
-        $this->gnmi->failWith(new \RuntimeException('connection refused on port 9339'));
+    $result = ($this->discover)(DEVICE);
 
-        $result = ($this->discover)(self::DEVICE);
+    expect($this->snmp->calls)->toBe(2)
+        ->and($result->status())->toBe(CollectionStatus::Partial)
+        ->and($result->errors)->toHaveCount(1)
+        ->and($result->errors[0]->code)->toBe(CollectionErrorCode::Unavailable)
+        ->and($result->errors[0]->message)->toContain('gnmi')
+        ->toContain('connection refused on port 9339');
+    // The previous gNMI results stay as they were.
+    expect(only($result, 'openconfig-interfaces')->status)->toBe(CapabilityStatus::Advertised)
+        ->and(only($result, 'IF-MIB')->status)->toBe(CapabilityStatus::Verified);
+});
 
-        self::assertSame(2, $this->snmp->calls);
-        self::assertSame(CollectionStatus::Partial, $result->status());
-        self::assertCount(1, $result->errors);
-        self::assertSame(CollectionErrorCode::Unavailable, $result->errors[0]->code);
-        self::assertStringContainsString('gnmi', $result->errors[0]->message);
-        self::assertStringContainsString('connection refused on port 9339', $result->errors[0]->message);
-        // The previous gNMI results stay as they were.
-        self::assertSame(CapabilityStatus::Advertised, $this->only($result, 'openconfig-interfaces')->status);
-        self::assertSame(CapabilityStatus::Verified, $this->only($result, 'IF-MIB')->status);
-    }
+test('every provider failing is a failed discovery', function (): void {
+    $this->gnmi->failWith(new \RuntimeException('timeout'));
+    $this->snmp->failWith(new \RuntimeException('no response from agent'));
 
-    public function testEveryProviderFailingIsAFailedDiscovery(): void
-    {
-        $this->gnmi->failWith(new \RuntimeException('timeout'));
-        $this->snmp->failWith(new \RuntimeException('no response from agent'));
+    $result = ($this->discover)(DEVICE);
 
-        $result = ($this->discover)(self::DEVICE);
+    expect($result->status())->toBe(CollectionStatus::Failed)
+        ->and($result->errors)->toHaveCount(2);
+});
 
-        self::assertSame(CollectionStatus::Failed, $result->status());
-        self::assertCount(2, $result->errors);
-    }
-
-    public function testAProviderAnsweringForAnotherDeviceIsAnErrorNotData(): void
-    {
-        $this->snmp->verify(7, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV);
-        $wrong = new class implements \Kadupul\Monitoring\Application\Port\CapabilityProvider {
-            public function protocol(): string
-            {
-                return 'snmp';
-            }
-
-            public function discoverCapabilities(int $deviceId): CapabilityDiscoveryResult
-            {
-                return new CapabilityDiscoveryResult(7, []);
-            }
-        };
-        $discover = new DiscoverDeviceCapabilities([$wrong], $this->store, RegistryFixture::catalog());
-
-        $result = $discover(self::DEVICE);
-
-        self::assertSame(CollectionStatus::Failed, $result->status());
-        self::assertStringContainsString('device 7', $result->errors[0]->message);
-    }
-
-    public function testAnUnregisteredModelIsUnknownWithAReason(): void
-    {
-        $this->gnmi->advertise(self::DEVICE, 'http://example.net/yang/vendor-qos', 'vendor-qos', '2023-01-01');
-
-        $result = ($this->discover)(self::DEVICE);
-
-        $qos = $this->only($result, 'vendor-qos');
-        self::assertSame(CapabilityStatus::Unknown, $qos->status);
-        self::assertSame([], $qos->provides);
-        self::assertStringContainsString('not registered', (string) $qos->reason);
-        // The device's own claim is kept as it was reported.
-        self::assertSame(CapabilityStatus::Advertised, $this->storedByName()['vendor-qos']->status);
-    }
-
-    public function testAnUnregisteredRevisionOfAKnownModelIsUnknown(): void
-    {
-        $this->gnmi->advertise(self::DEVICE, RegistryFixture::OC_INTERFACES_NS, 'openconfig-interfaces', '2015-01-01');
-
-        $qos = $this->only(($this->discover)(self::DEVICE), 'openconfig-interfaces');
-
-        self::assertSame(CapabilityStatus::Unknown, $qos->status);
-        self::assertStringContainsString('2015-01-01', (string) $qos->reason);
-    }
-
-    public function testAMissingDependencyMakesTheCapabilityPartial(): void
-    {
-        $this->gnmi->verify(self::DEVICE, RegistryFixture::OC_INTERFACES_NS, 'openconfig-interfaces', RegistryFixture::OC_INTERFACES_REV);
-
-        $interfaces = $this->only(($this->discover)(self::DEVICE), 'openconfig-interfaces');
-
-        self::assertSame(CapabilityStatus::Partial, $interfaces->status);
-        self::assertStringContainsString('openconfig-types', (string) $interfaces->reason);
-        self::assertStringContainsString('does not advertise', (string) $interfaces->reason);
-        self::assertSame(['openconfig-interfaces'], $interfaces->provides);
-        // Once the device advertises the dependency the assessment recovers; the
-        // stored verification was never downgraded.
-        $this->gnmi->advertise(self::DEVICE, RegistryFixture::OC_TYPES_NS, 'openconfig-types', RegistryFixture::OC_TYPES_REV);
-        self::assertSame(CapabilityStatus::Verified, $this->only(($this->discover)(self::DEVICE), 'openconfig-interfaces')->status);
-    }
-
-    public function testADependencyBelowTheRequiredRevisionMakesTheCapabilityUnsupported(): void
-    {
-        $this->gnmi->advertise(self::DEVICE, RegistryFixture::OC_INTERFACES_NS, 'openconfig-interfaces', RegistryFixture::OC_INTERFACES_REV);
-        $this->gnmi->advertise(self::DEVICE, RegistryFixture::OC_TYPES_NS, 'openconfig-types', '2017-01-01');
-
-        $interfaces = $this->only(($this->discover)(self::DEVICE), 'openconfig-interfaces');
-
-        self::assertSame(CapabilityStatus::Unsupported, $interfaces->status);
-        self::assertStringContainsString('2019-04-16', (string) $interfaces->reason);
-        self::assertStringContainsString('2017-01-01', (string) $interfaces->reason);
-    }
-
-    public function testAWithdrawnAdvertisementBecomesUnknownButAVerifiedModelIsKept(): void
-    {
-        $this->advertiseOpenConfig();
-        $this->snmp->verify(self::DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV);
-        ($this->discover)(self::DEVICE);
-        $this->gnmi->withdraw(self::DEVICE, RegistryFixture::OC_INTERFACES_NS, 'openconfig-interfaces');
-        $this->snmp->withdraw(self::DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB');
-
-        $result = ($this->discover)(self::DEVICE);
-
-        $interfaces = $this->only($result, 'openconfig-interfaces');
-        self::assertSame(CapabilityStatus::Unknown, $interfaces->status);
-        self::assertSame('No longer advertised over gnmi.', $interfaces->reason);
-        self::assertSame(CapabilityStatus::Verified, $this->only($result, 'IF-MIB')->status);
-        self::assertSame(['IF-MIB'], array_map(static fn(Capability $c): string => $c->model->name, $result->notReported));
-    }
-
-    public function testAProviderMayOnlyReportItsOwnProtocol(): void
-    {
-        $this->expectException(InvalidCapability::class);
-        $this->expectExceptionMessage('protocol');
-
-        new Capability(new ModelReference('yang', 'urn:x', 'x', '2020-01-01'), 'SNMP v2', CapabilityStatus::Advertised);
-    }
-
-    public function testAModelReferenceRejectsAnUnknownFamily(): void
-    {
-        $this->expectException(InvalidCapability::class);
-
-        new ModelReference('mib', 'urn:x', 'x', '1');
-    }
-
-    private function advertiseOpenConfig(): void
-    {
-        $this->gnmi->advertise(self::DEVICE, RegistryFixture::OC_INTERFACES_NS, 'openconfig-interfaces', RegistryFixture::OC_INTERFACES_REV);
-        $this->gnmi->advertise(self::DEVICE, RegistryFixture::OC_TYPES_NS, 'openconfig-types', RegistryFixture::OC_TYPES_REV);
-    }
-
-    private function only(CapabilityDiscoveryResult $result, string $name): Capability
-    {
-        $matches = array_values(array_filter($result->capabilities, static fn(Capability $c): bool => $c->model->name === $name));
-        self::assertCount(1, $matches, $name);
-
-        return $matches[0];
-    }
-
-    /** @return array<string, Capability> */
-    private function storedByName(): array
-    {
-        $byName = [];
-        foreach ($this->store->capabilitiesFor(self::DEVICE) as $capability) {
-            $byName[$capability->model->name] = $capability;
+test('a provider answering for another device is an error not data', function (): void {
+    $this->snmp->verify(7, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV);
+    $wrong = new class implements \Kadupul\Monitoring\Application\Port\CapabilityProvider {
+        public function protocol(): string
+        {
+            return 'snmp';
         }
 
-        return $byName;
+        public function discoverCapabilities(int $deviceId): CapabilityDiscoveryResult
+        {
+            return new CapabilityDiscoveryResult(7, []);
+        }
+    };
+    $discover = new DiscoverDeviceCapabilities([$wrong], $this->store, RegistryFixture::catalog());
+
+    $result = $discover(DEVICE);
+
+    expect($result->status())->toBe(CollectionStatus::Failed)
+        ->and($result->errors[0]->message)->toContain('device 7');
+});
+
+test('an unregistered model is unknown with a reason', function (): void {
+    $this->gnmi->advertise(DEVICE, 'http://example.net/yang/vendor-qos', 'vendor-qos', '2023-01-01');
+
+    $result = ($this->discover)(DEVICE);
+
+    $qos = only($result, 'vendor-qos');
+    expect($qos->status)->toBe(CapabilityStatus::Unknown)
+        ->and($qos->provides)->toBe([])
+        ->and((string) $qos->reason)->toContain('not registered');
+    // The device's own claim is kept as it was reported.
+    expect(storedByName()['vendor-qos']->status)->toBe(CapabilityStatus::Advertised);
+});
+
+test('an unregistered revision of a known model is unknown', function (): void {
+    $this->gnmi->advertise(DEVICE, RegistryFixture::OC_INTERFACES_NS, 'openconfig-interfaces', '2015-01-01');
+
+    $qos = only(($this->discover)(DEVICE), 'openconfig-interfaces');
+
+    expect($qos->status)->toBe(CapabilityStatus::Unknown)
+        ->and((string) $qos->reason)->toContain('2015-01-01');
+});
+
+test('a missing dependency makes the capability partial', function (): void {
+    $this->gnmi->verify(DEVICE, RegistryFixture::OC_INTERFACES_NS, 'openconfig-interfaces', RegistryFixture::OC_INTERFACES_REV);
+
+    $interfaces = only(($this->discover)(DEVICE), 'openconfig-interfaces');
+
+    expect($interfaces->status)->toBe(CapabilityStatus::Partial)
+        ->and((string) $interfaces->reason)->toContain('openconfig-types')
+        ->and((string) $interfaces->reason)->toContain('does not advertise')
+        ->and($interfaces->provides)->toBe(['openconfig-interfaces']);
+    // Once the device advertises the dependency the assessment recovers; the
+    // stored verification was never downgraded.
+    $this->gnmi->advertise(DEVICE, RegistryFixture::OC_TYPES_NS, 'openconfig-types', RegistryFixture::OC_TYPES_REV);
+    expect(only(($this->discover)(DEVICE), 'openconfig-interfaces')->status)->toBe(CapabilityStatus::Verified);
+});
+
+test('a dependency below the required revision makes the capability unsupported', function (): void {
+    $this->gnmi->advertise(DEVICE, RegistryFixture::OC_INTERFACES_NS, 'openconfig-interfaces', RegistryFixture::OC_INTERFACES_REV);
+    $this->gnmi->advertise(DEVICE, RegistryFixture::OC_TYPES_NS, 'openconfig-types', '2017-01-01');
+
+    $interfaces = only(($this->discover)(DEVICE), 'openconfig-interfaces');
+
+    expect($interfaces->status)->toBe(CapabilityStatus::Unsupported)
+        ->and((string) $interfaces->reason)->toContain('2019-04-16')
+        ->and((string) $interfaces->reason)->toContain('2017-01-01');
+});
+
+test('a withdrawn advertisement becomes unknown but a verified model is kept', function (): void {
+    advertiseOpenConfig();
+    $this->snmp->verify(DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB', RegistryFixture::IF_MIB_REV);
+    ($this->discover)(DEVICE);
+    $this->gnmi->withdraw(DEVICE, RegistryFixture::OC_INTERFACES_NS, 'openconfig-interfaces');
+    $this->snmp->withdraw(DEVICE, RegistryFixture::IF_MIB_NS, 'IF-MIB');
+
+    $result = ($this->discover)(DEVICE);
+
+    $interfaces = only($result, 'openconfig-interfaces');
+    expect($interfaces->status)->toBe(CapabilityStatus::Unknown)
+        ->and($interfaces->reason)->toBe('No longer advertised over gnmi.')
+        ->and(only($result, 'IF-MIB')->status)->toBe(CapabilityStatus::Verified)
+        ->and(array_map(static fn(Capability $c): string => $c->model->name, $result->notReported))->toBe(['IF-MIB']);
+});
+
+test('a provider may only report its own protocol', function (): void {
+    $this->expectException(InvalidCapability::class);
+    $this->expectExceptionMessage('protocol');
+
+    new Capability(new ModelReference('yang', 'urn:x', 'x', '2020-01-01'), 'SNMP v2', CapabilityStatus::Advertised);
+});
+
+test('a model reference rejects an unknown family', function (): void {
+    $this->expectException(InvalidCapability::class);
+
+    new ModelReference('mib', 'urn:x', 'x', '1');
+});
+
+function advertiseOpenConfig(): void
+{
+    test()->gnmi->advertise(DEVICE, RegistryFixture::OC_INTERFACES_NS, 'openconfig-interfaces', RegistryFixture::OC_INTERFACES_REV);
+    test()->gnmi->advertise(DEVICE, RegistryFixture::OC_TYPES_NS, 'openconfig-types', RegistryFixture::OC_TYPES_REV);
+}
+
+function only(CapabilityDiscoveryResult $result, string $name): Capability
+{
+    $matches = array_values(array_filter($result->capabilities, static fn(Capability $c): bool => $c->model->name === $name));
+    expect($matches)->toHaveCount(1, $name);
+
+    return $matches[0];
+}
+
+/** @return array<string, Capability> */
+function storedByName(): array
+{
+    $byName = [];
+    foreach (test()->store->capabilitiesFor(DEVICE) as $capability) {
+        $byName[$capability->model->name] = $capability;
     }
+
+    return $byName;
 }

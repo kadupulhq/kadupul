@@ -7,67 +7,57 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\DeviceAssociationCommit;
 
 use Kadupul\Inventory\Infrastructure\Legacy\DeviceAssociationWriter;
 use PDO;
-use PHPUnit\Framework\TestCase;
 
-final class DeviceAssociationCommitTest extends TestCase
-{
-    public function testPrimaryCommitPrecedesRemoteAndFailuresCannotPublishSuccess(): void
-    {
-        foreach (['success', 'primary-false', 'primary-throw', 'remote-false', 'remote-throw'] as $failure) {
-            $events = [];
-            $primary = $this->createMock(PDO::class);
-            $remote = $this->createMock(PDO::class);
-            foreach (['primary' => $primary, 'remote' => $remote] as $name => $db) {
-                $db->method('inTransaction')->willReturn(true);
-                $db->method('commit')->willReturnCallback(static function () use (&$events, $name, $failure): bool {
-                    $events[] = $name;
-                    if ($failure === $name . '-throw') {
-                        throw new \RuntimeException('driver failure');
-                    }
-                    return $failure !== $name . '-false';
-                });
-            }
-            $error = null;
-            try {
-                (new DeviceAssociationWriter())->commit($primary, $remote);
-            } catch (\RuntimeException $caught) {
-                $error = $caught;
-            }
-            self::assertSame(str_starts_with($failure, 'primary') ? ['primary'] : ['primary', 'remote'], $events);
-            self::assertSame($failure !== 'success', $error !== null);
+test('primary commit precedes remote and failures cannot publish success', function (): void {
+    foreach (['success', 'primary-false', 'primary-throw', 'remote-false', 'remote-throw'] as $failure) {
+        $events = [];
+        $primary = $this->createMock(PDO::class);
+        $remote = $this->createMock(PDO::class);
+        foreach (['primary' => $primary, 'remote' => $remote] as $name => $db) {
+            $db->method('inTransaction')->willReturn(true);
+            $db->method('commit')->willReturnCallback(static function () use (&$events, $name, $failure): bool {
+                $events[] = $name;
+                if ($failure === $name . '-throw') {
+                    throw new \RuntimeException('driver failure');
+                }
+                return $failure !== $name . '-false';
+            });
         }
-    }
-
-    public function testLostTransactionStateRejectsCommitOnBothConnections(): void
-    {
-        foreach (['primary', 'remote'] as $missing) {
-            $primary = $this->createMock(PDO::class);
-            $remote = $this->createMock(PDO::class);
-            foreach (['primary' => $primary, 'remote' => $remote] as $name => $db) {
-                $db->method('inTransaction')->willReturn($name !== $missing);
-                $db->expects(self::never())->method('commit');
-            }
-            try {
-                (new DeviceAssociationWriter())->commit($primary, $remote);
-                self::fail('Lost transaction state was accepted');
-            } catch (\RuntimeException $error) {
-                self::assertSame('Association transaction unavailable', $error->getMessage());
-            }
+        $error = null;
+        try {
+            (new DeviceAssociationWriter())->commit($primary, $remote);
+        } catch (\RuntimeException $caught) {
+            $error = $caught;
         }
+        expect($events)->toBe(str_starts_with($failure, 'primary') ? ['primary'] : ['primary', 'remote'])
+            ->and($error !== null)->toBe($failure !== 'success');
     }
+});
 
-    public function testLocalSuccessCommitsTheActualCallerTransaction(): void
-    {
-        $db = new PDO('sqlite::memory:');
-        $db->exec('CREATE TABLE host_graph (host_id INTEGER,graph_template_id INTEGER)');
-        $db->beginTransaction();
-        $db->exec('INSERT INTO host_graph VALUES (7,9)');
-        (new DeviceAssociationWriter())->commit($db, null);
-        self::assertFalse($db->inTransaction());
-        self::assertSame(1, (int) $db->query('SELECT COUNT(*) FROM host_graph')->fetchColumn());
+test('lost transaction state rejects commit on both connections', function (): void {
+    foreach (['primary', 'remote'] as $missing) {
+        $primary = $this->createMock(PDO::class);
+        $remote = $this->createMock(PDO::class);
+        foreach (['primary' => $primary, 'remote' => $remote] as $name => $db) {
+            $db->method('inTransaction')->willReturn($name !== $missing);
+            $db->expects($this->never())->method('commit');
+        }
+        expect(fn() => (new DeviceAssociationWriter())->commit($primary, $remote))->toThrow(function (\RuntimeException $error): void {
+            expect($error->getMessage())->toBe('Association transaction unavailable');
+        }, message: 'Lost transaction state was accepted');
     }
-}
+});
+
+test('local success commits the actual caller transaction', function (): void {
+    $db = new PDO('sqlite::memory:');
+    $db->exec('CREATE TABLE host_graph (host_id INTEGER,graph_template_id INTEGER)');
+    $db->beginTransaction();
+    $db->exec('INSERT INTO host_graph VALUES (7,9)');
+    (new DeviceAssociationWriter())->commit($db, null);
+    expect($db->inTransaction())->toBeFalse()
+        ->and((int) $db->query('SELECT COUNT(*) FROM host_graph')->fetchColumn())->toBe(1);
+});

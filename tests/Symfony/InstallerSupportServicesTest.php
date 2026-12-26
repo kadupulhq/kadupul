@@ -22,88 +22,17 @@ use Kadupul\Platform\Infrastructure\Legacy\InstallerLogger;
 use Kadupul\Platform\Infrastructure\Legacy\InstallerMigrationDatabase;
 use Kadupul\Platform\Infrastructure\Legacy\InstallerMigrationProgress;
 use Kadupul\Platform\Infrastructure\Legacy\NativeInstallerFunctions;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\Filesystem\Filesystem;
 
 /** Exercise extracted rules through their actual native boundary and task-owned resources. */
-#[RunTestsInSeparateProcesses]
-#[PreserveGlobalState(false)]
-final class InstallerSupportServicesTest extends TestCase
-{
-    /** @var array<string, \Closure> Failure injection belongs at the external native operations. */
-    public static array $handlers = [];
-    /** @var list<array{0: string, 1: list<mixed>}> Exact native handoffs in order. */
-    public static array $calls = [];
-    /** @var array<string, mixed> Mutable native settings for each isolated test. */
-    public static array $options = [];
-    /** Task-owned fixture directory, never an application installation. */
-    private string $directory;
-    /** Typed native bridge under test. */
-    private NativeInstallerFunctions $native;
+require_once __DIR__ . '/InstallerSupportServicesFixture.php';
 
-    /** Preserve producer signatures while allowing independent external outcomes. */
-    public static function invoke(string $name, array $arguments): mixed
-    {
-        self::$calls[] = [$name, $arguments];
-        if (isset(self::$handlers[$name])) {
-            return (self::$handlers[$name])(...$arguments);
-        }
-        return match ($name) {
-            'read_config_option' => self::$options[$arguments[0]] ?? '',
-            'config_value_exists' => array_key_exists($arguments[0], self::$options),
-            'clean_up_lines' => $arguments[0],
-            '__' => count($arguments) === 1 ? $arguments[0] : vsprintf($arguments[0], array_slice($arguments, 1)),
-            'db_error' => $GLOBALS['database_last_error'] ?? false,
-            'db_fetch_cell_prepared', 'db_fetch_cell' => false,
-            'db_fetch_row_prepared', 'db_fetch_assoc_prepared', 'db_fetch_assoc' => [],
-            'db_execute_prepared', 'db_execute', 'db_table_exists', 'db_column_exists', 'db_add_column', 'db_remove_column' => true,
-            'db_index_matches' => 0,
-            'db_index_exists', 'db_connect_real', 'replicate_out', 'sql_save' => false,
-            default => null,
-        };
-    }
+pest()->extend(InstallerSupportServicesFixture::class);
 
-    /** Every test uses a fresh runtime and a private writable installation skeleton. */
-    protected function setUp(): void
-    {
-        $root = dirname(__DIR__, 2);
-        require $root . '/include/global_constants.php';
-        require $root . '/install/functions.php';
-        require $root . '/tests/Fixtures/installer-support-hooks.php';
-        $this->directory = sys_get_temp_dir() . '/installer-services-' . bin2hex(random_bytes(10));
-        mkdir($this->directory, 0700);
-        mkdir($this->directory . '/log', 0700);
-        $this->native = new NativeInstallerFunctions();
-        $GLOBALS['config'] = ['base_path' => $this->directory, 'cacti_db_version' => '1.2.30'];
-        $GLOBALS['database_last_error'] = false;
-        $GLOBALS['cacti_upgrade_version'] = '1.3.0';
-        $GLOBALS['database_upgrade_status'] = [];
-        $_SESSION = [];
-    }
-
-    /** Remove only the private fixture tree created by this test. */
-    protected function tearDown(): void
-    {
-        (new Filesystem())->remove($this->directory);
-    }
-
-    /** Assertions inspect progress separately from PHPUnit output. */
-    private function quiet(\Closure $operation): mixed
-    {
-        ob_start();
-        try {
-            return $operation();
-        } finally {
-            ob_end_clean();
-        }
-    }
-
-    /** Stored empty rows, zero values, nested defaults and pre-upgrade LDAP policy retain their identities. */
-    public function testDefaultPrimingPreservesStoredValuesAndOnlyMarksConfirmedCompletion(): void
-    {
+/** Stored empty rows, zero values, nested defaults and pre-upgrade LDAP policy retain their identities. */
+test('default priming preserves stored values and only marks confirmed completion', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $stored = ['kept' => '0', 'empty' => '', 'ldap_encryption' => '1'];
         self::$handlers['db_fetch_cell_prepared'] = static fn(string $sql, array $parameters): mixed => $stored[$parameters[0]] ?? false;
         self::$handlers['db_fetch_cell'] = static fn(): string => '0';
@@ -118,18 +47,18 @@ final class InstallerSupportServicesTest extends TestCase
             'ignored' => 'invalid',
         ]];
         \prime_default_settings();
-        $this->assertSame(['kept' => '0', 'empty' => '', 'ldap_encryption' => '1', 'fresh' => 'new', 'ldap_tls_certificate' => 0, 'nested_value' => 0], $stored);
-        $this->assertTrue($_SESSION['settings_primed']);
+        expect($stored)->toBe(['kept' => '0', 'empty' => '', 'ldap_encryption' => '1', 'fresh' => 'new', 'ldap_tls_certificate' => 0, 'nested_value' => 0]);
+        expect($_SESSION['settings_primed'])->toBeTrue();
         $count = count(self::$calls);
         \prime_default_settings();
-        $this->assertCount($count, self::$calls);
+        expect(self::$calls)->toHaveCount($count);
         $defaults = new InstallerDefaultSettings($this->native);
-        $this->assertSame(2, $defaults->ldapDefault(2, 'new_install'));
-        $this->assertSame(2, $defaults->ldapDefault(2, ''));
+        expect($defaults->ldapDefault(2, 'new_install'))->toBe(2);
+        expect($defaults->ldapDefault(2, ''))->toBe(2);
         self::$handlers['db_fetch_cell_prepared'] = static fn(): string => '0';
-        $this->assertSame(2, $defaults->ldapDefault(2, '1.2.30'));
+        expect($defaults->ldapDefault(2, '1.2.30'))->toBe(2);
         self::$handlers['db_fetch_cell'] = static fn(): string => '1';
-        $this->assertSame(0, $defaults->ldapDefault(2, '1.2.30'));
+        expect($defaults->ldapDefault(2, '1.2.30'))->toBe(0);
         self::$handlers['db_execute_prepared'] = static fn(): bool => false;
         self::$handlers['db_fetch_cell_prepared'] = static fn(): bool => false;
         unset($_SESSION['settings_primed']);
@@ -139,68 +68,70 @@ final class InstallerSupportServicesTest extends TestCase
         } catch (\RuntimeException) {
             $this->assertArrayNotHasKey('settings_primed', $_SESSION);
         }
-    }
+    });
+});
 
-    /** The writer uses the explicitly selected local PDO and leaves other settings intact. */
-    public function testConfigurationWriterUsesExactLocalConnectionAndReportsFailure(): void
-    {
+/** The writer uses the explicitly selected local PDO and leaves other settings intact. */
+test('configuration writer uses exact local connection and reports failure', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $database = new \PDO('sqlite::memory:');
         $database->exec('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
         $database->exec("INSERT INTO settings VALUES ('retained', 'unchanged')");
         self::$handlers['db_execute_prepared'] = function (string $sql, array $parameters, bool $log, object $connection) use ($database): bool {
-            $this->assertSame($database, $connection);
-            $this->assertFalse($log);
+            expect($connection)->toBe($database);
+            expect($log)->toBeFalse();
             return $connection->prepare($sql)->execute($parameters);
         };
         $writer = new InstallerConfigurationWriter($this->native);
         $writer->write('path_cactilog', '/wrong.txt', $this->directory, $database);
         $writer->write('path_stderrlog', '/accepted.log', $this->directory, $database);
-        $this->assertSame('unchanged', $database->query("SELECT value FROM settings WHERE name='retained'")->fetchColumn());
-        $this->assertSame($this->directory . '/log/cacti.log', $database->query("SELECT value FROM settings WHERE name='path_cactilog'")->fetchColumn());
-        $this->assertSame('/accepted.log', $database->query("SELECT value FROM settings WHERE name='path_stderrlog'")->fetchColumn());
+        expect($database->query("SELECT value FROM settings WHERE name='retained'")->fetchColumn())->toBe('unchanged');
+        expect($database->query("SELECT value FROM settings WHERE name='path_cactilog'")->fetchColumn())->toBe($this->directory . '/log/cacti.log');
+        expect($database->query("SELECT value FROM settings WHERE name='path_stderrlog'")->fetchColumn())->toBe('/accepted.log');
         $writer->write('another', 'value', $this->directory, null);
-        $this->assertSame('set_config_option', self::$calls[array_key_last(self::$calls)][0]);
+        expect(self::$calls[array_key_last(self::$calls)][0])->toBe('set_config_option');
         self::$handlers['db_execute_prepared'] = static fn(): bool => false;
         try {
             $writer->write('another', 'value', $this->directory, $database);
             $this->fail('Write failure ignored.');
         } catch (\RuntimeException $error) {
-            $this->assertStringContainsString('could not be stored', $error->getMessage());
+            expect($error->getMessage())->toContain('could not be stored');
         }
         $this->expectException(\InvalidArgumentException::class);
         $writer->write('path_cactilog', [], $this->directory, null);
-    }
+    });
+});
 
-    /** Numeric string verbosity and force-echo remain independent from file logging. */
-    public function testLoggerPreservesLevelsFormattingAndCheckedFileOutcomes(): void
-    {
+/** Numeric string verbosity and force-echo remain independent from file logging. */
+test('logger preserves levels formatting and checked file outcomes', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $logger = new InstallerLogger($this->native, new MockClock('2026-11-01 12:34:56 UTC'));
         foreach ([1 => 'always', 2 => 'general', 3 => 'info', 4 => 'notice', 5 => 'debug'] as $level => $name) {
-            $this->assertSame($name, InstallerLogger::label((string) $level));
-            $this->assertSame((string) $level, InstallerLogger::normalize((string) $level));
+            expect(InstallerLogger::label((string) $level))->toBe($name);
+            expect(InstallerLogger::normalize((string) $level))->toBe((string) $level);
         }
-        $this->assertSame('Unknown (2.5)', InstallerLogger::label(2.5));
-        $this->assertSame(1, InstallerLogger::normalize(null));
-        $this->assertSame(3, InstallerLogger::normalize('invalid', 3));
+        expect(InstallerLogger::label(2.5))->toBe('Unknown (2.5)');
+        expect(InstallerLogger::normalize(null))->toBe(1);
+        expect(InstallerLogger::normalize('invalid', 3))->toBe(3);
         ob_start();
-        $this->assertSame(1, InstallerLogger::normalize(-1));
-        $this->assertSame(5, InstallerLogger::normalize(8));
-        $this->assertStringContainsString('Level too low', ob_get_clean());
-        self::$options = ['log_install' => '5'];
+        expect(InstallerLogger::normalize(-1))->toBe(1);
+        expect(InstallerLogger::normalize(8))->toBe(5);
+        expect(ob_get_clean())->toContain('Level too low');
+        self::$installerOptions = ['log_install' => '5'];
         $logger->write('schema', 'first', FILE_APPEND, 3, false, false, $this->directory);
-        $this->assertSame('[2026-11-01 12:34:56] [ info    ] first' . PHP_EOL, file_get_contents($this->directory . '/log/install-schema.log'));
+        expect(file_get_contents($this->directory . '/log/install-schema.log'))->toBe('[2026-11-01 12:34:56] [ info    ] first' . PHP_EOL);
         $logger->write('', 'second', FILE_APPEND, 3, false, false, $this->directory);
         $this->assertFileExists($this->directory . '/log/install-general.log');
         $logger->write('schema', 'replaced', 0, 3, false, false, $this->directory);
         $this->assertStringNotContainsString('first', file_get_contents($this->directory . '/log/install-schema.log'));
-        self::$options = ['log_install' => '1'];
+        self::$installerOptions = ['log_install' => '1'];
         ob_start();
         $logger->write('disabled', 'forced', FILE_APPEND, 5, true, true, $this->directory);
-        $this->assertStringContainsString('forced', ob_get_clean());
+        expect(ob_get_clean())->toContain('forced');
         $this->assertFileDoesNotExist($this->directory . '/log/install-disabled.log');
         $logger->record(5, 'native-hook', '', true, $this->directory);
-        $this->assertSame('set_config_option', self::$calls[array_key_last(self::$calls)][0]);
-        self::$options = ['log_install' => '5'];
+        expect(self::$calls[array_key_last(self::$calls)][0])->toBe('set_config_option');
+        self::$installerOptions = ['log_install' => '5'];
         try {
             $logger->write('../outside', 'denied', FILE_APPEND, 1, false, false, $this->directory);
             $this->fail('Invalid section accepted.');
@@ -211,78 +142,82 @@ final class InstallerSupportServicesTest extends TestCase
             $logger->write('missing', 'failed', FILE_APPEND, 1, false, false, $this->directory . '/absent');
             $this->fail('Failed log write ignored.');
         } catch (\RuntimeException $error) {
-            $this->assertStringContainsString('could not be written', $error->getMessage());
+            expect($error->getMessage())->toContain('could not be written');
         }
         $this->expectException(\InvalidArgumentException::class);
         InstallerLogger::normalize('bad', []);
-    }
+    });
+});
 
-    /** Migration status values and zero/skip/error distinctions match shipped native constants. */
-    public function testMigrationDatabaseRetainsDriverStatusesAndReadSignatures(): void
-    {
-        $this->assertSame([DB_STATUS_ERROR, DB_STATUS_WARNING, DB_STATUS_RESTART, DB_STATUS_SUCCESS, DB_STATUS_SKIPPED], array_map(static fn(MigrationStatus $s): int => $s->value, MigrationStatus::cases()));
+/** Migration status values and zero/skip/error distinctions match shipped native constants. */
+test('migration database retains driver statuses and read signatures', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        expect(array_map(static fn(MigrationStatus $s): int => $s->value, MigrationStatus::cases()))->toBe([DB_STATUS_ERROR, DB_STATUS_WARNING, DB_STATUS_RESTART, DB_STATUS_SUCCESS, DB_STATUS_SKIPPED]);
         $db = new InstallerMigrationDatabase($this->native);
-        $this->assertSame(3, $this->quiet(fn() => $db->execute('SELECT ?', [0])));
-        $this->assertSame(3, $db->execute('SELECT 1', [], false));
+        expect($this->quiet(fn() => $db->execute('SELECT ?', [0])))->toBe(3);
+        expect($db->execute('SELECT 1', [], false))->toBe(3);
         self::$handlers['db_execute_prepared'] = static fn(): bool => false;
-        $this->assertSame(0, $this->quiet(fn() => $db->execute('SELECT 1')));
+        expect($this->quiet(fn() => $db->execute('SELECT 1')))->toBe(0);
         self::$handlers['db_execute_prepared'] = static fn(): bool => true;
         foreach (['db_fetch_cell_prepared', 'db_fetch_row_prepared', 'db_fetch_assoc_prepared'] as $reader) {
             self::$handlers[$reader] = static fn(): string => 'observed';
             $GLOBALS['database_last_error'] = 'stale-failure';
-            $this->assertSame(['status' => 3, 'data' => 'observed'], $this->quiet(fn() => $db->fetch($reader, 'SELECT ?', [1])));
+            expect($this->quiet(fn() => $db->fetch($reader, 'SELECT ?', [1])))->toBe(['status' => 3, 'data' => 'observed']);
         }
         self::$handlers['db_error'] = static fn(): string => 'fixture-failed-read';
-        $this->assertSame(0, $this->quiet(fn() => $db->fetch('db_fetch_cell_prepared', 'SELECT 1', [], false))['status']);
+        expect($this->quiet(fn() => $db->fetch('db_fetch_cell_prepared', 'SELECT 1', [], false))['status'])->toBe(0);
         unset(self::$handlers['db_error']);
         $this->expectException(\InvalidArgumentException::class);
         $db->fetch('arbitrary_function', 'SELECT 1');
-    }
-    /** Upgrade helpers preserve skip decisions and stop after refused index removal. */
-    public function testMigrationSchemaOperationsKeepAllNativeOutcomes(): void
-    {
+    });
+});
+
+/** Upgrade helpers preserve skip decisions and stop after refused index removal. */
+test('migration schema operations keep all native outcomes', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $db = new InstallerMigrationDatabase($this->native);
-        $this->assertSame(4, $this->quiet(fn() => $db->addKey('host', 'KEY', 'idx', ['id'])));
+        expect($this->quiet(fn() => $db->addKey('host', 'KEY', 'idx', ['id'])))->toBe(4);
         self::$handlers['db_index_matches'] = static fn(): int => 1;
-        $this->assertSame(3, $this->quiet(fn() => $db->addKey('host', 'KEY', 'PRIMARY', 'id', 'BTREE')));
+        expect($this->quiet(fn() => $db->addKey('host', 'KEY', 'PRIMARY', 'id', 'BTREE')))->toBe(3);
         self::$handlers['db_index_exists'] = static fn(): bool => true;
-        $this->assertSame(3, $this->quiet(fn() => $db->addKey('host', 'UNIQUE KEY', 'idx', ['id'])));
-        $this->assertSame(3, $this->quiet(fn() => $db->dropKey('host', 'KEY', 'PRIMARY')));
+        expect($this->quiet(fn() => $db->addKey('host', 'UNIQUE KEY', 'idx', ['id'])))->toBe(3);
+        expect($this->quiet(fn() => $db->dropKey('host', 'KEY', 'PRIMARY')))->toBe(3);
         self::$handlers['db_execute_prepared'] = static fn(): bool => false;
-        $this->assertSame(0, $this->quiet(fn() => $db->addKey('host', 'KEY', 'idx', ['id'])));
-        $this->assertSame(0, $this->quiet(fn() => $db->dropTable('host')));
+        expect($this->quiet(fn() => $db->addKey('host', 'KEY', 'idx', ['id'])))->toBe(0);
+        expect($this->quiet(fn() => $db->dropTable('host')))->toBe(0);
         self::$handlers['db_execute_prepared'] = static fn(): bool => true;
-        $this->assertSame(3, $this->quiet(fn() => $db->dropTable('host')));
+        expect($this->quiet(fn() => $db->dropTable('host')))->toBe(3);
         self::$handlers['db_table_exists'] = static fn(string $table): bool => $table !== 'destination';
-        $this->assertSame(3, $this->quiet(fn() => $db->renameTable('host', 'destination')));
-        $this->assertSame(4, $this->quiet(fn() => $db->renameTable('host', 'existing')));
-        $this->assertSame(3, $this->quiet(fn() => $db->dropColumn('host', 'field')));
+        expect($this->quiet(fn() => $db->renameTable('host', 'destination')))->toBe(3);
+        expect($this->quiet(fn() => $db->renameTable('host', 'existing')))->toBe(4);
+        expect($this->quiet(fn() => $db->dropColumn('host', 'field')))->toBe(3);
         self::$handlers['db_remove_column'] = static fn(): bool => false;
-        $this->assertSame(0, $this->quiet(fn() => $db->dropColumn('host', 'field')));
+        expect($this->quiet(fn() => $db->dropColumn('host', 'field')))->toBe(0);
         self::$handlers['db_column_exists'] = static fn(): bool => false;
-        $this->assertSame(4, $this->quiet(fn() => $db->dropColumn('host', 'field')));
-        $this->assertSame(3, $db->addColumn('host', ['name' => 'field'])['status']);
+        expect($this->quiet(fn() => $db->dropColumn('host', 'field')))->toBe(4);
+        expect($db->addColumn('host', ['name' => 'field'])['status'])->toBe(3);
         self::$handlers['db_add_column'] = static fn(): bool => false;
-        $this->assertSame(0, $db->addColumn('host', ['name' => 'field'])['status']);
+        expect($db->addColumn('host', ['name' => 'field'])['status'])->toBe(0);
         self::$handlers['db_column_exists'] = static fn(): bool => true;
-        $this->assertSame(3, $db->addColumn('host', ['name' => 'field'])['status']);
-        $this->assertSame(4, $db->addColumn('host', ['name' => 'field'], false)['status']);
+        expect($db->addColumn('host', ['name' => 'field'])['status'])->toBe(3);
+        expect($db->addColumn('host', ['name' => 'field'], false)['status'])->toBe(4);
         self::$handlers['db_table_exists'] = static fn(): bool => false;
         $missing = $db->addColumn('host', ['name' => 'field']);
-        $this->assertSame(1, $missing['status']);
-        $this->assertStringContainsString('missing', $missing['warning']);
-        $this->assertSame(1, $this->quiet(fn() => \db_install_add_column('host', ['name' => 'field'])));
-        $this->assertStringContainsString('missing', $GLOBALS['database_last_error']);
-        $this->assertSame(4, $this->quiet(fn() => $db->dropTable('absent')));
-    }
+        expect($missing['status'])->toBe(1);
+        expect($missing['warning'])->toContain('missing');
+        expect($this->quiet(fn() => \db_install_add_column('host', ['name' => 'field'])))->toBe(1);
+        expect($GLOBALS['database_last_error'])->toContain('missing');
+        expect($this->quiet(fn() => $db->dropTable('absent')))->toBe(4);
+    });
+});
 
-    /** A failed lookup or destination write must not delete the old setting. */
-    public function testSettingRenameKeepsFailedOperationsRetryable(): void
-    {
+/** A failed lookup or destination write must not delete the old setting. */
+test('setting rename keeps failed operations retryable', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $db = new InstallerMigrationDatabase($this->native);
         self::$handlers['db_fetch_cell_prepared'] = static fn(string $sql): string => str_contains($sql, 'COUNT') ? '0' : 'old-value';
         $this->quiet(fn() => $db->swapSetting('old', 'new'));
-        $this->assertSame(['new', 'old'], array_values(array_filter(self::$calls, static fn(array $call): bool => $call[0] === 'db_execute_prepared'))[0][1][1]);
+        expect(array_values(array_filter(self::$calls, static fn(array $call): bool => $call[0] === 'db_execute_prepared'))[0][1][1])->toBe(['new', 'old']);
         self::$handlers['db_fetch_cell_prepared'] = static fn(string $sql): string => str_contains($sql, 'COUNT') ? '1' : 'old-value';
         $this->quiet(fn() => $db->swapSetting('old', 'new'));
         self::$handlers['db_execute_prepared'] = static fn(): bool => false;
@@ -290,14 +225,14 @@ final class InstallerSupportServicesTest extends TestCase
             $this->quiet(fn() => $db->swapSetting('old', 'new'));
             $this->fail('Failed write accepted.');
         } catch (\RuntimeException $error) {
-            $this->assertStringContainsString('replacement failed', $error->getMessage());
+            expect($error->getMessage())->toContain('replacement failed');
         }
         self::$handlers['db_error'] = static fn(): bool => true;
         try {
             $this->quiet(fn() => $db->swapSetting('old', 'new'));
             $this->fail('Failed first read accepted.');
         } catch (\RuntimeException $error) {
-            $this->assertStringContainsString('lookup failed', $error->getMessage());
+            expect($error->getMessage())->toContain('lookup failed');
         }
         $reads = 0;
         self::$handlers['db_error'] = static function () use (&$reads): bool {
@@ -307,26 +242,27 @@ final class InstallerSupportServicesTest extends TestCase
             $this->quiet(fn() => $db->swapSetting('old', 'new'));
             $this->fail('Failed second read accepted.');
         } catch (\RuntimeException $error) {
-            $this->assertStringContainsString('lookup failed', $error->getMessage());
+            expect($error->getMessage())->toContain('lookup failed');
         }
-    }
+    });
+});
 
-    /** Progress keeps status/SQL structure while withholding bound values and checking cache writes. */
-    public function testMigrationProgressRetainsVersionCacheWithoutBoundValues(): void
-    {
+/** Progress keeps status/SQL structure while withholding bound values and checking cache writes. */
+test('migration progress retains version cache without bound values', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $progress = new InstallerMigrationProgress($this->native);
         $cache = [];
         $this->quiet(function () use ($progress, &$cache) {
             return $progress->record(3, 'UPDATE settings SET value = ?', ['private-fixture-canary'], '1.3.0', false, $cache);
         });
-        $this->assertSame('UPDATE settings SET value = ?', $cache['1.3.0'][0]['sql']);
+        expect($cache['1.3.0'][0]['sql'])->toBe('UPDATE settings SET value = ?');
         $this->assertStringNotContainsString('private-fixture-canary', json_encode($cache));
         $file = tempnam($this->directory, 'cache-');
         $cache['file'] = $file;
         $this->quiet(function () use ($progress, &$cache) {
             return $progress->record(0, 'SELECT ?, ?', [0], '1.3.0', 'failed', $cache);
         });
-        $this->assertStringContainsString('2 parameters expected, 1 provided', file_get_contents($file));
+        expect(file_get_contents($file))->toContain('2 parameters expected, 1 provided');
         foreach ([4, 1, 99] as $status) {
             $this->quiet(function () use ($progress, &$cache, $status) {
                 return $progress->record($status, 'SELECT 1', null, '1.3.0', false, $cache);
@@ -339,7 +275,7 @@ final class InstallerSupportServicesTest extends TestCase
             });
             $this->fail('Malformed cache accepted.');
         } catch (\RuntimeException $error) {
-            $this->assertStringContainsString('Invalid', $error->getMessage());
+            expect($error->getMessage())->toContain('Invalid');
         }
         $bad = ['file' => $this->directory . '/missing'];
         try {
@@ -348,7 +284,7 @@ final class InstallerSupportServicesTest extends TestCase
             });
             $this->fail('Missing cache accepted.');
         } catch (\RuntimeException $error) {
-            $this->assertStringContainsString('unavailable', $error->getMessage());
+            expect($error->getMessage())->toContain('unavailable');
         }
         $bad = ['file' => __FILE__];
         try {
@@ -357,96 +293,100 @@ final class InstallerSupportServicesTest extends TestCase
             });
             $this->fail('Foreign cache destination accepted.');
         } catch (\RuntimeException $error) {
-            $this->assertStringContainsString('destination', $error->getMessage());
+            expect($error->getMessage())->toContain('destination');
         }
         $this->expectException(\RuntimeException::class);
         $this->quiet(function () use ($progress, &$cache) {
             return $progress->record(3, 'SELECT 1', null, 'file', false, $cache);
         });
-    }
+    });
+});
 
-    /** Probe outcomes include failed create/drop and always close a successfully opened connection. */
-    public function testDatabaseDiagnosticsPreserveBooleanStringProtocol(): void
-    {
+/** Probe outcomes include failed create/drop and always close a successfully opened connection. */
+test('database diagnostics preserve boolean string protocol', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $diagnostics = new InstallerDatabaseDiagnostics($this->native);
-        $this->assertSame('{"status":"false"}', $diagnostics->connection([]));
+        expect($diagnostics->connection([]))->toBe('{"status":"false"}');
         $connection = new \stdClass();
         self::$handlers['db_connect_real'] = static fn(): object => $connection;
-        $this->assertSame('{"status":"true"}', $diagnostics->connection(['fixture-host']));
-        $this->assertSame(['db_close', [$connection]], self::$calls[array_key_last(self::$calls)]);
-        $this->assertTrue($diagnostics->temporaryTable());
+        expect($diagnostics->connection(['fixture-host']))->toBe('{"status":"true"}');
+        expect(self::$calls[array_key_last(self::$calls)])->toBe(['db_close', [$connection]]);
+        expect($diagnostics->temporaryTable())->toBeTrue();
         self::$handlers['db_execute'] = static fn(): bool => false;
-        $this->assertFalse($diagnostics->temporaryTable());
+        expect($diagnostics->temporaryTable())->toBeFalse();
         $calls = 0;
         self::$handlers['db_execute'] = static function () use (&$calls): bool {
             return ++$calls === 1;
         };
-        $this->assertFalse($diagnostics->temporaryTable());
-    }
+        expect($diagnostics->temporaryTable())->toBeFalse();
+    });
+});
 
-    /** Release CSV values remain bound data, including quotes, and failures do not become success. */
-    public function testColorImportUsesBoundValuesAndDistinguishesMissingOrMalformedCatalogs(): void
-    {
+/** Release CSV values remain bound data, including quotes, and failures do not become success. */
+test('color import uses bound values and distinguishes missing or malformed catalogs', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $import = new InstallerColorImport($this->directory, $this->native);
-        $this->assertFalse($import->import());
+        expect($import->import())->toBeFalse();
         mkdir($this->directory . '/install', 0700);
         $file = $this->directory . '/install/colors.csv';
         file_put_contents($file, "1,ABCDEF,Owner's color\n2,012345,Other\n");
         self::$handlers['db_fetch_cell_prepared'] = static fn(string $sql, array $args): mixed => $args[0] === 'ABCDEF' ? 'ABCDEF' : false;
-        $this->assertTrue($import->import());
+        expect($import->import())->toBeTrue();
         $writes = array_values(array_filter(self::$calls, static fn(array $call): bool => $call[0] === 'db_execute_prepared'));
-        $this->assertSame(["Owner's color", 'ABCDEF'], $writes[0][1][1]);
+        expect($writes[0][1][1])->toBe(["Owner's color", 'ABCDEF']);
         $this->assertStringNotContainsString("Owner's", $writes[0][1][0]);
         self::$handlers['db_execute_prepared'] = static fn(): bool => false;
         try {
             $import->import();
             $this->fail('Color write failure ignored.');
         } catch (\RuntimeException $error) {
-            $this->assertStringContainsString('stored', $error->getMessage());
+            expect($error->getMessage())->toContain('stored');
         }
         self::$handlers['db_error'] = static fn(): bool => true;
         try {
             $import->import();
             $this->fail('Color read failure ignored.');
         } catch (\RuntimeException $error) {
-            $this->assertStringContainsString('lookup failed', $error->getMessage());
+            expect($error->getMessage())->toContain('lookup failed');
         }
         unset(self::$handlers['db_error']);
         file_put_contents($file, 'invalid');
         $this->expectException(\RuntimeException::class);
         $import->import();
-    }
+    });
+});
 
-    /** Replication results preserve skipped, stale, failed and confirmed collectors independently. */
-    public function testCollectorSynchronizationPreservesPartialOutcomes(): void
-    {
-        self::$options['poller_interval'] = '60';
+/** Replication results preserve skipped, stale, failed and confirmed collectors independently. */
+test('collector synchronization preserves partial outcomes', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        self::$installerOptions['poller_interval'] = '60';
         $sync = new InstallerCollectorSynchronization($this->native);
-        $this->assertSame(['success' => [], 'failed' => [], 'skipped' => [], 'timeout' => [], 'total' => 0], $sync->run());
+        expect($sync->run())->toBe(['success' => [], 'failed' => [], 'skipped' => [], 'timeout' => [], 'total' => 0]);
         self::$handlers['db_fetch_assoc'] = static fn(): array => [
             ['id' => '2', 'status' => '0', 'gap' => '1'], ['id' => '3', 'status' => '2', 'gap' => '121'],
             ['id' => '4', 'status' => '2', 'gap' => '2'], ['id' => '5', 'status' => '2', 'gap' => '2'],
         ];
         self::$handlers['replicate_out'] = static fn(string $id): bool => $id === '4';
-        $this->assertSame(['success' => ['4'], 'failed' => ['5'], 'skipped' => ['2'], 'timeout' => ['3'], 'total' => 4], $sync->run());
+        expect($sync->run())->toBe(['success' => ['4'], 'failed' => ['5'], 'skipped' => ['2'], 'timeout' => ['3'], 'total' => 4]);
         foreach ([false, [null], [['id' => '2', 'status' => 'bad', 'gap' => '1']]] as $bad) {
             self::$handlers['db_fetch_assoc'] = static fn(): mixed => $bad;
             try {
                 $sync->run();
                 $this->fail('Malformed collector read accepted.');
             } catch (\RuntimeException $error) {
-                $this->assertStringContainsString('collector', strtolower($error->getMessage()));
+                expect(strtolower($error->getMessage()))->toContain('collector');
             }
         }
-        self::$options['poller_interval'] = 'invalid';
+        self::$installerOptions['poller_interval'] = 'invalid';
         $this->expectException(\RuntimeException::class);
         $sync->run();
-    }
+    });
+});
 
-    /** A never-run collector's zero timestamp produces SQL NULL, not a numeric age. */
-    public function testCollectorSynchronizationAcceptsUnknownAgeWithoutReplication(): void
-    {
-        self::$options['poller_interval'] = '60';
+/** A never-run collector's zero timestamp produces SQL NULL, not a numeric age. */
+test('collector synchronization accepts unknown age without replication', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        self::$installerOptions['poller_interval'] = '60';
         self::$handlers['db_fetch_assoc'] = static fn(): array => [
             ['id' => '2', 'status' => '0', 'gap' => null],
             ['id' => '3', 'status' => '3', 'gap' => null],
@@ -455,37 +395,39 @@ final class InstallerSupportServicesTest extends TestCase
             ['id' => '6', 'status' => '6', 'gap' => null],
             ['id' => '7', 'status' => '2', 'gap' => null],
         ];
-        $this->assertSame([
+        expect((new InstallerCollectorSynchronization($this->native))->run())->toBe([
             'success' => [], 'failed' => [], 'skipped' => ['2', '3', '4', '5', '6'],
             'timeout' => ['7'], 'total' => 6,
-        ], (new InstallerCollectorSynchronization($this->native))->run());
-        $this->assertSame([], array_values(array_filter(self::$calls, static fn(array $call): bool => in_array($call[0], ['replicate_out', 'db_execute_prepared'], true))));
-    }
+        ]);
+        expect(array_values(array_filter(self::$calls, static fn(array $call): bool => in_array($call[0], ['replicate_out', 'db_execute_prepared'], true))))->toBe([]);
+    });
+});
 
-    /** Only named release-owned automation rules are repaired; user changes are preserved. */
-    public function testAutomationRepairKeepsReleaseHashesAndSkipsUserRenamedRules(): void
-    {
+/** Only named release-owned automation rules are repaired; user changes are preserved. */
+test('automation repair keeps release hashes and skips user renamed rules', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $repair = new InstallerAutomationRepair($this->native);
         $repair->repair();
-        $this->assertCount(0, array_filter(self::$calls, static fn(array $call): bool => $call[0] === 'db_execute_prepared'));
+        expect(array_filter(self::$calls, static fn(array $call): bool => $call[0] === 'db_execute_prepared'))->toHaveCount(0);
         self::$handlers['db_fetch_row_prepared'] = static fn(string $sql, array $args): array => $args[0] === 1 ? ['id' => 1] : [];
         self::$handlers['db_fetch_cell_prepared'] = static fn(string $sql): string => str_contains($sql, 'snmp_query_graph') ? '18' : '8';
         $repair->repair();
         $writes = array_values(array_filter(self::$calls, static fn(array $call): bool => $call[0] === 'db_execute_prepared'));
-        $this->assertCount(1, $writes);
-        $this->assertSame(['8', '18', 1], $writes[0][1][1]);
+        expect($writes)->toHaveCount(1);
+        expect($writes[0][1][1])->toBe(['8', '18', 1]);
         self::$calls = [];
         self::$handlers['db_fetch_row_prepared'] = static fn(string $sql, array $args): array => ['id' => $args[0]];
         self::$handlers['db_fetch_cell_prepared'] = static fn(string $sql, array $args): int|false => in_array($args[0], ['9343eab1f4d88b0e61ffc9d020f35414', '46c4ee688932cf6370459527eceb8ef3'], true) ? 8 : false;
         $repair->repair();
         $writes = array_values(array_filter(self::$calls, static fn(array $call): bool => $call[0] === 'db_execute_prepared'));
-        $this->assertCount(1, $writes);
-        $this->assertSame([8, 8, 3], $writes[0][1][1]);
-    }
+        expect($writes)->toHaveCount(1);
+        expect($writes[0][1][1])->toBe([8, 8, 3]);
+    });
+});
 
-    /** Remote registration selects its explicit connection and preserves adjacent configuration text. */
-    public function testCollectorConfigurationUsesRemoteSessionAndAtomicLiteralAssignment(): void
-    {
+/** Remote registration selects its explicit connection and preserves adjacent configuration text. */
+test('collector configuration uses remote session and atomic literal assignment', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         mkdir($this->directory . '/include', 0700);
         $file = $this->directory . '/include/config.php';
         $source = '<?php // $poller_id in a comment' . "\n" . '$poller_id = 1;' . "\n" . '$retained = "literal $poller_id";' . "\n";
@@ -494,65 +436,67 @@ final class InstallerSupportServicesTest extends TestCase
         $connection = new \stdClass();
         self::$handlers['db_connect_real'] = static fn(): object => $connection;
         self::$handlers['db_fetch_cell_prepared'] = function (string $sql, array $args, string $column, bool $log, object $db) use ($connection): string {
-            $this->assertSame('', $column);
-            $this->assertSame($connection, $db);
+            expect($column)->toBe('');
+            expect($db)->toBe($connection);
             return '7';
         };
         $configuration = new InstallerCollectorConfiguration($this->directory, $this->native);
-        $this->assertSame('', $configuration->update(['remote-arguments'], []));
-        $this->assertSame(str_replace('$poller_id = 1;', '$poller_id = 7;', $source), file_get_contents($file));
-        $this->assertSame(0600, fileperms($file) & 0777);
-        $this->assertSame(['db_close', [$connection]], self::$calls[array_key_last(self::$calls)]);
+        expect($configuration->update(['remote-arguments'], []))->toBe('');
+        expect(file_get_contents($file))->toBe(str_replace('$poller_id = 1;', '$poller_id = 7;', $source));
+        expect(fileperms($file) & 0777)->toBe(0600);
+        expect(self::$calls[array_key_last(self::$calls)])->toBe(['db_close', [$connection]]);
         $fallback = new InstallerCollectorConfiguration($this->directory, new NativeInstallerFunctions(static fn(): bool => false));
-        $this->assertSame('', $fallback->update([], []));
+        expect($fallback->update([], []))->toBe('');
         file_put_contents($file, '<?php $poller_id = 1; $poller_id; // retained read');
-        $this->assertSame('', $configuration->update([], []));
-        $this->assertSame('<?php $poller_id = 7; $poller_id; // retained read', file_get_contents($file));
+        expect($configuration->update([], []))->toBe('');
+        expect(file_get_contents($file))->toBe('<?php $poller_id = 7; $poller_id; // retained read');
         self::$handlers['db_fetch_cell_prepared'] = static fn(): bool => false;
         self::$handlers['sql_save'] = static fn(): int => 9;
-        $this->assertSame('', $configuration->update([], ['dbdefault' => 'local']));
+        expect($configuration->update([], ['dbdefault' => 'local']))->toBe('');
         self::$handlers['sql_save'] = static fn(): int => 0;
-        $this->assertStringContainsString('poller id', $configuration->update([], []));
+        expect($configuration->update([], []))->toContain('poller id');
         self::$handlers['db_error'] = static fn(): string => 'failed';
-        $this->assertStringContainsString('poller id', $configuration->update([], []));
+        expect($configuration->update([], []))->toContain('poller id');
         unset(self::$handlers['db_error']);
         self::$handlers['db_connect_real'] = static fn(): bool => false;
-        $this->assertSame('Failed to connect database', $configuration->update([], []));
+        expect($configuration->update([], []))->toBe('Failed to connect database');
         self::$handlers['db_connect_real'] = static fn(): object => $connection;
         self::$handlers['db_fetch_cell_prepared'] = static fn(): string => '7';
         foreach (['<?php $other = 1;', '<?php $poller_id=1; $poller_id=2;', '<?php invalid syntax'] as $malformed) {
             file_put_contents($file, $malformed);
-            $this->assertSame('Failed to update configuration file', $configuration->update([], []));
-            $this->assertSame($malformed, file_get_contents($file));
+            expect($configuration->update([], []))->toBe('Failed to update configuration file');
+            expect(file_get_contents($file))->toBe($malformed);
         }
         file_put_contents($file, '');
-        $this->assertSame('Failed to read configuration file', $configuration->update([], []));
+        expect($configuration->update([], []))->toBe('Failed to read configuration file');
         unlink($file);
-        $this->assertSame('Configuration file is not writable', $configuration->update([], []));
-    }
+        expect($configuration->update([], []))->toBe('Configuration file is not writable');
+    });
+});
 
-    /** An unconfirmed database acknowledgement is a failed synchronization outcome after remote publication. */
-    public function testReplicationAcknowledgementFailureDoesNotPublishOverallSuccess(): void
-    {
-        self::$options['poller_interval'] = '60';
+/** An unconfirmed database acknowledgement is a failed synchronization outcome after remote publication. */
+test('replication acknowledgement failure does not publish overall success', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        self::$installerOptions['poller_interval'] = '60';
         self::$handlers['db_fetch_assoc'] = static fn(): array => [['id' => '4', 'status' => '2', 'gap' => '1']];
         self::$handlers['replicate_out'] = static fn(): bool => true;
         self::$handlers['db_execute_prepared'] = static fn(): bool => false;
         $result = (new InstallerCollectorSynchronization($this->native))->run();
-        $this->assertSame([], $result['success']);
-        $this->assertSame(['4'], $result['failed']);
-    }
+        expect($result['success'])->toBe([]);
+        expect($result['failed'])->toBe(['4']);
+    });
+});
 
-    /** Automation failures stop before publishing broken template references or a successful result. */
-    public function testAutomationFailuresNeverBecomeAConfirmedRepair(): void
-    {
+/** Automation failures stop before publishing broken template references or a successful result. */
+test('automation failures never become a confirmed repair', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $repair = new InstallerAutomationRepair($this->native);
         self::$handlers['db_error'] = static fn(): string => 'failed';
         try {
             $repair->repair();
             $this->fail('Failed rule lookup accepted.');
         } catch (\RuntimeException $error) {
-            $this->assertStringContainsString('lookup failed', $error->getMessage());
+            expect($error->getMessage())->toContain('lookup failed');
         }
         unset(self::$handlers['db_error']);
         self::$handlers['db_fetch_row_prepared'] = static fn(): array => ['id' => 1];
@@ -564,7 +508,7 @@ final class InstallerSupportServicesTest extends TestCase
             $repair->repair();
             $this->fail('Failed template lookup accepted.');
         } catch (\RuntimeException $error) {
-            $this->assertStringContainsString('references', $error->getMessage());
+            expect($error->getMessage())->toContain('references');
         }
         $GLOBALS['database_last_error'] = false;
         $reads = 0;
@@ -578,20 +522,21 @@ final class InstallerSupportServicesTest extends TestCase
             $repair->repair();
             $this->fail('Failed graph-template lookup accepted.');
         } catch (\RuntimeException $error) {
-            $this->assertStringContainsString('references', $error->getMessage());
+            expect($error->getMessage())->toContain('references');
         }
-        $this->assertSame(2, $reads);
-        $this->assertCount(0, array_filter(self::$calls, static fn(array $call): bool => $call[0] === 'db_execute_prepared'));
+        expect($reads)->toBe(2);
+        expect(array_filter(self::$calls, static fn(array $call): bool => $call[0] === 'db_execute_prepared'))->toHaveCount(0);
         $GLOBALS['database_last_error'] = false;
         self::$handlers['db_fetch_cell_prepared'] = static fn(): int => 8;
         self::$handlers['db_execute_prepared'] = static fn(): bool => false;
         $this->expectException(\RuntimeException::class);
         $repair->repair();
-    }
+    });
+});
 
-    /** Configuration write and verification failures retain explicit failure outcomes and close the remote session. */
-    public function testCollectorConfigurationFailureStagesRetainTheOriginalFile(): void
-    {
+/** Configuration write and verification failures retain explicit failure outcomes and close the remote session. */
+test('collector configuration failure stages retain the original file', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         mkdir($this->directory . '/include', 0700);
         $file = $this->directory . '/include/config.php';
         $source = '<?php $poller_id = (int) (1);';
@@ -602,26 +547,27 @@ final class InstallerSupportServicesTest extends TestCase
         $files = $this->createMock(Filesystem::class);
         $files->method('dumpFile')->willThrowException(new \Symfony\Component\Filesystem\Exception\IOException('fixture replacement refused'));
         $configuration = new InstallerCollectorConfiguration($this->directory, $this->native, $files);
-        $this->assertSame('Failed to update configuration file', $configuration->update([], []));
-        $this->assertSame($source, file_get_contents($file));
+        expect($configuration->update([], []))->toBe('Failed to update configuration file');
+        expect(file_get_contents($file))->toBe($source);
         $files = $this->createMock(Filesystem::class);
         $configuration = new InstallerCollectorConfiguration($this->directory, $this->native, $files);
-        $this->assertSame('Failed to confirm configuration file', $configuration->update([], []));
+        expect($configuration->update([], []))->toBe('Failed to confirm configuration file');
         self::$handlers['db_fetch_cell_prepared'] = static function () use ($file): int {
             file_put_contents($file, '<?php $poller_id = 2; // changed');
             return 7;
         };
-        $this->assertSame('Configuration file changed during installation', $configuration->update([], []));
-        $this->assertSame('<?php $poller_id = 2; // changed', file_get_contents($file));
+        expect($configuration->update([], []))->toBe('Configuration file changed during installation');
+        expect(file_get_contents($file))->toBe('<?php $poller_id = 2; // changed');
         self::$handlers['db_fetch_cell_prepared'] = static fn(): int => 7;
         file_put_contents($file, '<?php function local_only() { $poller_id = 3; }');
-        $this->assertSame('Failed to update configuration file', $configuration->update([], []));
-        $this->assertSame(['db_close', [$connection]], self::$calls[array_key_last(self::$calls)]);
-    }
+        expect($configuration->update([], []))->toBe('Failed to update configuration file');
+        expect(self::$calls[array_key_last(self::$calls)])->toBe(['db_close', [$connection]]);
+    });
+});
 
-    /** Real filesystem permission refusal must remain an error for log and migration-cache appends. */
-    public function testAppendPermissionFailuresNeverBecomeSuccessfulDiagnostics(): void
-    {
+/** Real filesystem permission refusal must remain an error for log and migration-cache appends. */
+test('append permission failures never become successful diagnostics', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $path = $this->directory . '/log/install-refused.log';
         $cachePath = $this->directory . '/migration-cache';
         file_put_contents($path, 'original');
@@ -630,19 +576,19 @@ final class InstallerSupportServicesTest extends TestCase
         chmod($this->directory . '/log', 0755);
         chmod($path, 0400);
         chmod($cachePath, 0400);
-        self::$options['log_install'] = '5';
+        self::$installerOptions['log_install'] = '5';
         $identity = posix_geteuid();
         if ($identity === 0) {
-            $this->assertTrue(posix_seteuid(65534));
+            expect(posix_seteuid(65534))->toBeTrue();
         }
         try {
             try {
                 (new InstallerLogger($this->native))->write('refused', 'failed', FILE_APPEND, 1, false, false, $this->directory);
                 $this->fail('Log append refusal ignored.');
             } catch (\RuntimeException $error) {
-                $this->assertStringContainsString('could not be written', $error->getMessage());
+                expect($error->getMessage())->toContain('could not be written');
             }
-            self::$options['log_install'] = '1';
+            self::$installerOptions['log_install'] = '1';
             $cache = ['file' => $cachePath];
             try {
                 $this->quiet(function () use (&$cache): void {
@@ -650,22 +596,23 @@ final class InstallerSupportServicesTest extends TestCase
                 });
                 $this->fail('Cache append refusal ignored.');
             } catch (\RuntimeException $error) {
-                $this->assertStringContainsString('could not be written', $error->getMessage());
+                expect($error->getMessage())->toContain('could not be written');
             }
         } finally {
             if ($identity === 0) {
-                $this->assertTrue(posix_seteuid(0));
+                expect(posix_seteuid(0))->toBeTrue();
             }
             chmod($this->directory, 0700);
             chmod($this->directory . '/log', 0700);
         }
-        $this->assertSame('original', file_get_contents($path));
-        $this->assertSame('original', file_get_contents($cachePath));
-    }
+        expect(file_get_contents($path))->toBe('original');
+        expect(file_get_contents($cachePath))->toBe('original');
+    });
+});
 
-    /** PHP stream errors must not turn an unread or prematurely stopped CSV into an empty successful import. */
-    public function testColorImportRejectsOpenAndLateReadFailures(): void
-    {
+/** PHP stream errors must not turn an unread or prematurely stopped CSV into an empty successful import. */
+test('color import rejects open and late read failures', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         stream_wrapper_register('installerfail', InstallerReadFailureStream::class);
         try {
             foreach ([false, true] as $open) {
@@ -675,17 +622,18 @@ final class InstallerSupportServicesTest extends TestCase
                     (new InstallerColorImport('installerfail://release', $this->native))->import();
                     $this->fail('Failed CSV read accepted.');
                 } catch (\RuntimeException $error) {
-                    $this->assertStringContainsString($open ? 'completely read' : 'could not be read', $error->getMessage());
+                    expect($error->getMessage())->toContain($open ? 'completely read' : 'could not be read');
                 }
             }
         } finally {
             stream_wrapper_unregister('installerfail');
         }
-    }
+    });
+});
 
-    /** The native backend selects the injected providers instead of falling back to procedural catalog calls. */
-    public function testNativeBackendUsesTheInjectedCatalogServices(): void
-    {
+/** The native backend selects the injected providers instead of falling back to procedural catalog calls. */
+test('native backend uses the injected catalog services', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
         $root = dirname(__DIR__, 2);
         self::$handlers['get_cacti_base_tables'] = static fn(): array => [];
         $backend = new \Kadupul\Platform\Infrastructure\Legacy\NativeInstallerBackend(
@@ -696,9 +644,8 @@ final class InstallerSupportServicesTest extends TestCase
             tableCatalog: new \Kadupul\Platform\Infrastructure\Legacy\InstallerTableCatalog($this->native),
         );
         $reader = new \ReflectionMethod($backend, 'nativeList');
-        $this->assertCount(30, $reader->invoke($backend, 'install_setup_get_templates'));
-        $this->assertSame([], $reader->invoke($backend, 'install_setup_get_tables'));
-        $this->assertSame([], array_filter(self::$calls, static fn(array $call): bool => in_array($call[0], ['install_setup_get_templates', 'install_setup_get_tables'], true)));
-    }
-
-}
+        expect($reader->invoke($backend, 'install_setup_get_templates'))->toHaveCount(30);
+        expect($reader->invoke($backend, 'install_setup_get_tables'))->toBe([]);
+        expect(array_filter(self::$calls, static fn(array $call): bool => in_array($call[0], ['install_setup_get_templates', 'install_setup_get_tables'], true)))->toBe([]);
+    });
+});

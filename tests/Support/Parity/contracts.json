@@ -1,0 +1,82 @@
+{
+  "rrd.update": {
+    "legacy": "1e8eaca26b84b128c39ce8cc8ece42d7ff76aac1:lib/rrd.php#rrdtool_function_update",
+    "modern": "src/Graphing/Infrastructure/Rrd/RrdUpdateFormatter.php#format",
+    "backends": ["php"],
+    "invariant": "Exact ordered --template values at the command boundary. One call per row in Cacti, one or more rows per call in Kadupul. No file changes.",
+    "scenarios": [
+      ["empty", [], []],
+      ["zero", [[1000000000, "0"]], [["speed", "1000000000:0"]]],
+      ["unknown", [[1000000000, null]], [["speed", "1000000000:U"]]],
+      ["negative", [[1000000000, "-0.125"]], [["speed", "1000000000:-0.125"]]],
+      ["precision", [[1000000000, "9223372036854775809.123456789"]], [["speed", "1000000000:9223372036854775809.123456789"]]],
+      ["unordered-gap", [[1000001200, "3.5"], [1000000000, "0"], [1000000300, null]], [["speed", "1000000000:0"], ["speed", "1000000300:U"], ["speed", "1000001200:3.5"]]],
+      ["clock-limit", [[1000003900, "1"]], [["speed", "1000003900:1"]]]
+    ]
+  },
+  "rrd.graph": {
+    "legacy": "1e8eaca26b84b128c39ce8cc8ece42d7ff76aac1:lib/rrd.php#rrdtool_function_update",
+    "modern": "src/Graphing/Infrastructure/Rrd/RrdUpdateFormatter.php#format",
+    "backends": ["php"],
+    "invariant": "Replay emitted update commands in an independent 300-second GAUGE archive. Double each sample with RRDtool CDEF. The first sample after a missed heartbeat is unknown. Only sample.rrd may be written.",
+    "scenarios": [
+      ["empty", [], [["1000000800", null], ["1000001100", null], ["1000001400", null], ["1000001700", null], ["1000002000", null], ["1000002300", null]]],
+      ["edges", [[1000000800, "0"], [1000001100, "0.125"], [1000001400, "-0.25"], [1000001700, "4"], [1000002000, "0"], [1000002300, "1.5"]], [["1000000800", 0.0], ["1000001100", 0.25], ["1000001400", -0.5], ["1000001700", 8.0], ["1000002000", 0.0], ["1000002300", 3.0]]],
+      ["unknown-gap-recovery", [[1000000800, "0"], [1000001100, null], [1000001400, "-1.125"], [1000002000, "1"], [1000002300, "1.25"]], [["1000000800", 0.0], ["1000001100", null], ["1000001400", -2.25], ["1000001700", null], ["1000002000", null], ["1000002300", 2.5]]],
+      ["out-of-order", [[1000001400, "5.125"], [1000000800, "-1"], [1000001100, "2"]], [["1000000800", -2.0], ["1000001100", 4.0], ["1000001400", 10.25], ["1000001700", null], ["1000002000", null], ["1000002300", null]]]
+    ]
+  },
+  "permissions.tree": {
+    "legacy": "lib/auth.php#is_tree_allowed",
+    "modern": "src/Graphing/Infrastructure/Persistence/DbalTreeAccess.php#allowsTree",
+    "backends": ["mariadb:10.6", "mariadb:10.11", "mariadb:11.8", "mysql:8.0", "mysql:8.4", "mysql:9.7"],
+    "invariant": "For actor 5 and tree 3, policy 1 excludes exceptions and policy 2 admits exceptions. Only enabled groups contribute. No persistent writes.",
+    "scenarios": [
+      ["allowed", [1, false, null], true],
+      ["denied", [2, false, null], false],
+      ["exception-denied", [1, true, null], false],
+      ["exception-allowed", [2, true, null], true],
+      ["invalid-policy", [0, false, null], false],
+      ["disabled-group", [2, false, ""], false],
+      ["enabled-group", [2, false, "on"], true]
+    ]
+  },
+  "cdef.token": {
+    "legacy": "lib/cdef.php#get_cdef_item_name",
+    "modern": "src/GraphDefinition/Domain/CdefFunctions.php#rpn",
+    "backends": ["php"],
+    "invariant": "RRDtool token for a recorded stored row, preserving the exact custom string. The legacy lookup must consume row 7 once. No database or filesystem writes.",
+    "scenarios": [
+      ["unknown", [1, "20", "1.7.2"], "UNKN"],
+      ["add-nan", [1, "27", "1.7.2"], "ADDNAN"],
+      ["trend-nan", [1, "29", "1.7.2"], "TRENDNAN"],
+      ["step", [1, "50", "1.7.2"], "STEPWIDTH"],
+      ["last-pre-round", [1, "58", "1.7.2"], "ROLL"],
+      ["round", [1, "59", "1.8.0"], "ROUND"],
+      ["subtract", [2, "2", "1.7.2"], "-"],
+      ["divide", [2, "4", "1.7.2"], "/"],
+      ["zero", [6, "0", "1.7.2"], "0"],
+      ["negative", [6, "-1.25", "1.7.2"], "-1.25"],
+      ["empty", [6, "", "1.7.2"], ""],
+      ["source", [4, "CURRENT_DATA_SOURCE", "1.7.2"], "CURRENT_DATA_SOURCE"]
+    ]
+  },
+  "vdef.token": {
+    "legacy": "lib/vdef.php#get_vdef_item_name",
+    "modern": "src/GraphDefinition/Domain/VdefFunctions.php#rrdValue",
+    "backends": ["php"],
+    "invariant": "RRDtool token for a recorded stored row, preserving the exact custom string. The legacy lookup must consume row 7 once. No database or filesystem writes.",
+    "scenarios": [
+      ["minimum", [1, "2", "1.7.2"], "MINIMUM"],
+      ["average", [1, "3", "1.7.2"], "AVERAGE"],
+      ["last", [1, "5", "1.7.2"], "LAST"],
+      ["first", [1, "6", "1.7.2"], "FIRST"],
+      ["percent-nan", [1, "9", "1.7.2"], "PERCENTNAN"],
+      ["last-function", [1, "12", "1.7.2"], "LSLCORREL"],
+      ["zero", [6, "0", "1.7.2"], "0"],
+      ["negative", [6, "-1.25", "1.7.2"], "-1.25"],
+      ["empty", [6, "", "1.7.2"], ""],
+      ["source", [4, "CURRENT_DATA_SOURCE", "1.7.2"], "CURRENT_DATA_SOURCE"]
+    ]
+  }
+}

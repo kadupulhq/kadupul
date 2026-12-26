@@ -25,18 +25,27 @@ require_once dirname(__DIR__, 2) . '/src/Inventory/Infrastructure/Legacy/QueuedC
 require_once dirname(__DIR__) . '/Helpers/PhpSource.php';
 
 /** Fixed-code business/failure contracts, without devices or interleaved writers. */
-final class PollerCacheBufferWriteTest extends TestCase
+abstract class PollerCacheBufferWriteFixture extends TestCase
 {
-    private static ?PDO $administrator = null;
-    private static array $schemas = [];
-    private static array $dsns = [];
-    private static string $user;
-    private static string $password;
-    private PDO $primary;
-    private PDO $remote;
-    private string $prefix;
-    private string $suffix;
-    private array $previousGlobals = [];
+    protected static ?PDO $administrator = null;
+
+    protected static array $schemas = [];
+
+    protected static array $dsns = [];
+
+    protected static string $user;
+
+    protected static string $password;
+
+    protected PDO $primary;
+
+    protected PDO $remote;
+
+    protected string $prefix;
+
+    protected string $suffix;
+
+    protected array $previousGlobals = [];
 
     public static function setUpBeforeClass(): void
     {
@@ -137,23 +146,23 @@ final class PollerCacheBufferWriteTest extends TestCase
         $this->previousGlobals = [];
     }
 
-    private function tuple(int $id = 11, int $poller = 3, int $host = 7, string $payload = 'plugin ! scalar'): string
+    protected function tuple(int $id = 11, int $poller = 3, int $host = 7, string $payload = 'plugin ! scalar'): string
     {
         $values = [$id, $poller, $host, 1, 'owned', '', 0, 500, '', '', '', '', '', '', '', 161, 'traffic', '/owned/fixture.rrd', 1, 300, 0, $payload, '', '', 1];
         return '(' . implode(', ', array_map(fn($value): string => is_int($value) ? (string) $value : $this->primary->quote($value), $values)) . ')';
     }
 
-    private function apply(array $ids = [11], ?array $items = null, int $poller = 3, ?PDO $remote = null, ?PDO $primary = null): ?int
+    protected function apply(array $ids = [11], ?array $items = null, int $poller = 3, ?PDO $remote = null, ?PDO $primary = null): ?int
     {
         return (new PollerCacheBufferWrite(new \Kadupul\Platform\Infrastructure\Legacy\NativeReferenceWriteTransactionRunner()))->write($primary ?? $this->primary, $ids, $items ?? [$this->tuple()], $poller, $this->prefix, $this->suffix, fn(): PDO => $remote ?? $this->remote, static fn(): bool => true);
     }
 
-    private function rows(PDO $database): array
+    protected function rows(PDO $database): array
     {
         return $database->query('SELECT local_data_id,poller_id,host_id,arg1,present FROM poller_item ORDER BY local_data_id,rrd_name')->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    private function refused(callable $operation): void
+    protected function refused(callable $operation): void
     {
         $error = null;
         try {
@@ -163,353 +172,331 @@ final class PollerCacheBufferWriteTest extends TestCase
         }
         self::assertInstanceOf(RuntimeException::class, $error);
     }
-
-    public function testHealthyCurrentOwnerPreservesPayloadAndDefaults(): void
-    {
-        self::assertIsInt($this->apply());
-        self::assertSame($this->rows($this->primary), $this->rows($this->remote));
-        self::assertSame('plugin ! scalar', $this->rows($this->primary)[0]['arg1']);
-        self::assertSame(1, (int) $this->rows($this->primary)[0]['present']);
-        self::assertFalse($this->primary->inTransaction());
-        self::assertFalse($this->remote->inTransaction());
-    }
-
-    public function testActualQueryOutputTypeSelectionAndMalformedCommitCleanup(): void
-    {
-        $root = dirname(__DIR__, 2);
-        $coverage = \PHPUnit\Runner\CodeCoverage::instance()->isActive()
-            ? \PHPUnit\Runner\CodeCoverage::instance()->codeCoverage() : null;
-        $directory = sys_get_temp_dir() . '/output-type-coverage-' . bin2hex(random_bytes(8));
-        self::assertTrue(mkdir($directory, 0700));
-        $environment = array_merge(getenv(), [
-            'KADUPUL_OUTPUT_TYPE_DSN' => self::$dsns['primary'],
-            'KADUPUL_OUTPUT_TYPE_USER' => self::$user,
-            'KADUPUL_OUTPUT_TYPE_PASSWORD' => self::$password,
-            'KADUPUL_OUTPUT_TYPE_COVERAGE' => $coverage === null ? '' : $directory,
-        ]);
-        $process = new \Symfony\Component\Process\Process([PHP_BINARY, '-d', 'zend.exception_ignore_args=1', '-d', 'pcov.directory=' . $root,
-            '-d', 'pcov.exclude=~/(include/vendor|tests)/~',
-            $root . '/tests/Fixtures/poller-output-type-native.php', $root], $root, $environment);
-        $process->setTimeout(30);
-        try {
-            $process->run();
-            self::assertTrue($process->isSuccessful(), $process->getErrorOutput());
-            self::assertSame('', $process->getErrorOutput());
-            $result = json_decode($process->getOutput(), true, 512, JSON_THROW_ON_ERROR);
-            self::assertSame(['traffic_in'], $result['selected']['13']);
-            self::assertSame(['traffic_in', 'traffic_out'], $result['selected']['empty']);
-            self::assertSame(['traffic_in', 'traffic_out'], $result['selected']['missing']);
-            foreach (['1 OR 1=1', ' 13', '-1', '1e3'] as $invalid) {
-                self::assertSame([], $result['selected'][$invalid]);
-                self::assertSame([], $result['committed'][$invalid]);
-                self::assertSame(0, $result['queries'][$invalid]);
-            }
-            self::assertSame(['traffic_in'], $result['committed']['13']);
-            self::assertSame(['traffic_in', 'traffic_out'], $result['committed']['empty']);
-            self::assertSame(['traffic_in', 'traffic_out'], $result['committed']['missing']);
-            self::assertSame([17, 11, '13'], $result['parameters']['13']);
-            self::assertSame([17, 11], $result['parameters']['empty']);
-            self::assertSame([17, 11], $result['parameters']['missing']);
-            self::assertSame(8, count($result['warnings']));
-            foreach ($result['warnings'] as $warning) {
-                self::assertSame('PCACHE', $warning[1]);
-                self::assertStringContainsString('local_data_id 11 and data_template_data_id 21', $warning[0]);
-            }
-            if ($coverage !== null) {
-                require_once dirname(__DIR__) . '/Helpers/NativeChildCoverageEvidence.php';
-                $reports = glob($directory . '/*.coverage');
-                self::assertCount(1, $reports);
-                $sources = ['lib/utility.php', 'lib/database.php', 'lib/api_poller.php', 'lib/data_query.php', 'lib/xml.php', 'lib/functions.php',
-                    'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php',
-                    'src/Inventory/Infrastructure/Legacy/ConfirmedRows.php', 'src/Inventory/Infrastructure/Legacy/PollerCacheBufferWrite.php', 'src/Inventory/Infrastructure/Legacy/QueuedCollectorPurge.php',
-                    'src/Platform/Infrastructure/Legacy/NativeReferenceWriteTransactionRunner.php', 'src/Platform/Infrastructure/Legacy/LegacyReferenceWriteTransaction.php',
-                    'cacti.sql', 'resource/snmp_queries/interface.xml', 'tests/Helpers/NativeChildCoverageEvidence.php', 'tests/Fixtures/rrd-process-coverage.php'];
-                $markers = ['selection-valid', 'selection-empty', 'selection-missing', 'malformed-refused', 'commit-cleanup', 'operator-warning'];
-                $hits = ['lib/utility.php', 'lib/database.php', 'lib/api_poller.php', 'lib/data_query.php', 'lib/xml.php',
-                    'src/Inventory/Infrastructure/Legacy/ConfirmedRows.php', 'src/Inventory/Infrastructure/Legacy/PollerCacheBufferWrite.php', 'src/Inventory/Infrastructure/Legacy/QueuedCollectorPurge.php',
-                    'src/Platform/Infrastructure/Legacy/NativeReferenceWriteTransactionRunner.php', 'src/Platform/Infrastructure/Legacy/LegacyReferenceWriteTransaction.php'];
-                $arguments = [$reports[0], $root, 'tests/Fixtures/poller-output-type-native.php', 'query-output-types-v1', $sources, $markers, $hits];
-                $measured = \NativeChildCoverageEvidence::load(...$arguments);
-                $warningLine = null;
-                foreach (file($root . '/lib/utility.php') as $line => $text) {
-                    if (str_contains($text, 'WARNING: Invalid output_type for local_data_id')) {
-                        $warningLine = $line + 1;
-                        break;
-                    }
-                }
-                self::assertIsInt($warningLine);
-                self::assertNotEmpty($measured->getData()->lineCoverage()[realpath($root . '/lib/utility.php')][$warningLine] ?? [], 'The changed malformed-output diagnostic must execute.');
-                self::assertSame(
-                    count($sources) + count($markers) + 10,
-                    \NativeChildCoverageEvidence::verifyRejections(...[...$arguments, 'lib/boost.php'])
-                );
-                $coverage->merge($measured);
-            }
-        } finally {
-            foreach (glob($directory . '/*') as $file) {
-                unlink($file);
-            }
-            rmdir($directory);
-        }
-    }
-
-    public function testActualCommonWrapperUsesCapturedPrimaryAndDefaultHostZero(): void
-    {
-        if (!function_exists('poller_update_poller_cache_from_buffer')) {
-            $source = file_get_contents(dirname(__DIR__, 2) . '/lib/utility.php');
-            self::assertIsString($source);
-            eval('namespace { ' . \test_php_function_source($source, 'poller_update_poller_cache_from_buffer') . ' }');
-        }
-        $GLOBALS['config'] = ['poller_id' => 1, 'is_web' => false, 'config_options_array' => 'malformed prior cache'];
-        $GLOBALS['database_hostname'] = 'owned';
-        $GLOBALS['database_port'] = 1;
-        $GLOBALS['database_default'] = 'fixture';
-        $GLOBALS['database_sessions'] = ['owned:1:fixture' => $this->primary];
-        $items = [$this->tuple(12, 1, 0, 'actual wrapper')];
-        self::assertTrue(\poller_update_poller_cache_from_buffer([12], $items));
-        self::assertSame('actual wrapper', $this->rows($this->primary)[0]['arg1']);
-        self::assertSame([], $this->rows($this->remote));
-        self::assertIsInt($GLOBALS['config']['config_options_array']['time_last_change_poller_item']);
-        $GLOBALS['config']['is_web'] = true;
-        $_SESSION['sess_config_array'] = 'malformed prior cache';
-        \poller_update_poller_cache_from_buffer([12], $items);
-        self::assertIsInt($_SESSION['sess_config_array']['time_last_change_poller_item']);
-        self::assertSame($this->primary, QueuedCollectorPurge::primary(['poller_id' => 3, 'connection' => 'online'], [], 'unused', $this->primary));
-        $this->refused(fn() => QueuedCollectorPurge::primary(['poller_id' => 3, 'connection' => 'offline'], [], 'unused', $this->remote));
-    }
-
-    public function testReindexCacheRebuildReportsSuccessToItsCallers(): void
-    {
-        $source = file_get_contents(dirname(__DIR__, 2) . '/lib/poller.php');
-        self::assertIsString($source);
-        $library = sys_get_temp_dir() . '/reindex-return-' . bin2hex(random_bytes(8));
-        self::assertTrue(mkdir($library, 0700));
-        file_put_contents($library . '/data_query.php', '<?php');
-        file_put_contents($library . '/snmp.php', '<?php');
-        // The function runs in its own namespace so these stubs cannot shadow the real database layer.
-        eval('namespace Kadupul\\ReindexReturnProbe { const SQL_NO_CACHE = \'\';'
-            . ' function db_fetch_row_prepared() { return []; }'
-            . ' function db_fetch_cell_prepared() { return null; }'
-            . ' function get_data_query_array() { return []; }'
-            . ' function cacti_sizeof($value) { return is_array($value) ? count($value) : 0; }'
-            . \test_php_function_source($source, 'update_reindex_cache') . ' }');
-        $GLOBALS['config'] = ['library_path' => $library];
-        try {
-            // A device with no host-query association has no index to rebuild, and the caller still sees success.
-            self::assertTrue(\Kadupul\ReindexReturnProbe\update_reindex_cache(7, 3));
-        } finally {
-            unlink($library . '/data_query.php');
-            unlink($library . '/snmp.php');
-            rmdir($library);
-        }
-    }
-
-    public function testDeletedHostAndMalformedPluginIdentityRefuse(): void
-    {
-        $this->primary->exec("UPDATE host SET deleted='on' WHERE id=7");
-        $this->refused(fn() => $this->apply());
-        $this->refused(fn() => $this->apply([11], ['not a tuple']));
-        self::assertSame([], $this->rows($this->primary));
-        self::assertSame([], $this->rows($this->remote));
-    }
-
-    public function testActualDisabledAndInvalidSnmpProducerOmissionsAllowCleanup(): void
-    {
-        $base = dirname(__DIR__, 2);
-        require_once $base . '/lib/database.php';
-        require_once $base . '/lib/api_poller.php';
-        if (!defined('POLLER_ACTION_SNMP')) {
-            require $base . '/include/global_constants.php';
-        }
-        foreach (['cacti_sizeof', 'cacti_count', 'clean_up_lines'] as $function) {
-            if (!function_exists($function)) {
-                $source = file_get_contents($base . '/lib/functions.php');
-                self::assertIsString($source);
-                eval('namespace { ' . \test_php_function_source($source, $function) . ' }');
-            }
-        }
-        $GLOBALS['database_hostname'] = 'owned';
-        $GLOBALS['database_port'] = 1;
-        $GLOBALS['database_default'] = 'fixture';
-        $GLOBALS['database_sessions'] = ['owned:1:fixture' => $this->primary];
-        $GLOBALS['database_total_queries'] = 0;
-        $GLOBALS['config'] = ['is_web' => false, 'poller_id' => 1];
-        $this->apply();
-        $this->primary->exec("INSERT INTO host(id,poller_id,disabled) VALUES(8,3,'on'),(9,3,'')");
-        $this->primary->exec('UPDATE host SET snmp_version=0 WHERE id=9');
-        $disabled = \api_poller_cache_item_add(8, [], 11, 300, POLLER_ACTION_SNMP, 'traffic', 1);
-        $invalid = \api_poller_cache_item_add(9, [], 11, 300, POLLER_ACTION_SNMP, 'traffic', 1);
-        self::assertNull($disabled);
-        self::assertNull($invalid);
-        self::assertIsInt($this->apply([11], [$disabled, $invalid, false, '']));
-        self::assertSame([], $this->rows($this->primary));
-        self::assertSame([], $this->rows($this->remote));
-    }
-
-    public function testHostZeroUsesDefaultPrimaryAndDoesNotConnectRemote(): void
-    {
-        $calls = 0;
-        $result = (new PollerCacheBufferWrite(new \Kadupul\Platform\Infrastructure\Legacy\NativeReferenceWriteTransactionRunner()))->write($this->primary, [12], [$this->tuple(12, 1, 0)], 1, $this->prefix, $this->suffix, function () use (&$calls): bool {
-            $calls++;
-            return false;
-        }, static fn(): bool => true);
-        self::assertIsInt($result);
-        self::assertSame(0, $calls);
-        self::assertSame(0, (int) $this->rows($this->primary)[0]['host_id']);
-    }
-
-    public function testEmptyItemsStillCleanSelectedCache(): void
-    {
-        $this->apply();
-        self::assertIsInt($this->apply([11], []));
-        self::assertSame([], $this->rows($this->primary));
-        self::assertSame([], $this->rows($this->remote));
-    }
-
-    public function testNoSelectionPreservesTimestampWithoutPollingWrites(): void
-    {
-        self::assertIsInt($this->apply([], []));
-        self::assertSame('1', (string) $this->primary->query('SELECT COUNT(*) FROM settings')->fetchColumn());
-        self::assertSame([], $this->rows($this->primary));
-        self::assertSame([], $this->rows($this->remote));
-    }
-
-    public function testBatchKeepsEveryRawPayloadAcrossPackets(): void
-    {
-        $items = [];
-        for ($i = 0; $i < 6; $i++) {
-            $items[] = $this->tuple(11, 3, 7, str_repeat('x', 55000) . $i);
-        }
-        self::assertIsInt($this->apply([11], $items));
-        self::assertSame(str_repeat('x', 55000) . '5', $this->rows($this->primary)[0]['arg1']);
-        self::assertSame($this->rows($this->primary), $this->rows($this->remote));
-    }
-
-    public function testUnavailableRemoteKeepsPrimaryAndOneWarning(): void
-    {
-        $warnings = 0;
-        $result = (new PollerCacheBufferWrite(new \Kadupul\Platform\Infrastructure\Legacy\NativeReferenceWriteTransactionRunner()))->write($this->primary, [11], [$this->tuple()], 3, $this->prefix, $this->suffix, static fn(): bool => false, function () use (&$warnings): void {
-            $warnings++;
-        });
-        self::assertIsInt($result);
-        self::assertSame(1, $warnings);
-        self::assertCount(1, $this->rows($this->primary));
-        self::assertSame([], $this->rows($this->remote));
-    }
-
-    public function testMismatchedOwnerRefusesBeforeAnyMutation(): void
-    {
-        $this->primary->exec('UPDATE host SET poller_id=1 WHERE id=7');
-        $this->refused(fn() => $this->apply());
-        self::assertSame([], $this->rows($this->primary));
-        self::assertSame([], $this->rows($this->remote));
-    }
-
-    public function testMissingHostAndSourceRefuseBeforeCleanup(): void
-    {
-        $this->primary->exec('DELETE FROM host WHERE id=7');
-        $this->refused(fn() => $this->apply([11], []));
-        $this->refused(fn() => $this->apply([999], []));
-        self::assertSame([], $this->rows($this->primary));
-    }
-
-    public function testCallerSavepointSuccessKeepsUnrelatedWorkPending(): void
-    {
-        $this->primary->beginTransaction();
-        $this->remote->beginTransaction();
-        $this->primary->exec("INSERT INTO settings VALUES('caller','pending')");
-        $this->apply();
-        self::assertTrue($this->primary->inTransaction());
-        self::assertTrue($this->remote->inTransaction());
-        self::assertSame('pending', $this->primary->query("SELECT value FROM settings WHERE name='caller'")->fetchColumn());
-        $this->primary->rollBack();
-        $this->remote->rollBack();
-        self::assertSame([], $this->rows($this->primary));
-        self::assertSame([], $this->rows($this->remote));
-    }
-
-    public function testCallerFailureRollsBackOnlyOperation(): void
-    {
-        $this->primary->beginTransaction();
-        $this->primary->exec("INSERT INTO settings VALUES('caller','pending')");
-        $this->remote->exec("CREATE TRIGGER refuse_cache BEFORE INSERT ON poller_item FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='fixture refusal'");
-        $this->refused(fn() => $this->apply());
-        self::assertTrue($this->primary->inTransaction());
-        self::assertSame('pending', $this->primary->query("SELECT value FROM settings WHERE name='caller'")->fetchColumn());
-        self::assertSame([], $this->rows($this->primary));
-        $this->primary->rollBack();
-    }
-
-    public function testPrepareExecuteFetchAndWriteFailureRefuse(): void
-    {
-        foreach (['prepare', 'execute', 'fetch', 'write'] as $fault) {
-            $this->primary->fault = $fault;
-            $this->refused(fn() => $this->apply());
-            $this->primary->fault = null;
-            self::assertSame([], $this->rows($this->primary));
-            self::assertSame([], $this->rows($this->remote));
-            self::assertFalse($this->primary->inTransaction());
-        }
-    }
-
-    public function testCommitFailureHasExplicitPartialOutcome(): void
-    {
-        $this->primary->fault = 'commit';
-        $this->refused(fn() => $this->apply());
-        self::assertFalse($this->primary->inTransaction());
-        self::assertSame([], $this->rows($this->primary));
-        // The other server already committed; never claim distributed rollback.
-        self::assertCount(1, $this->rows($this->remote));
-    }
-
-    public function testStoredOwnershipChangesRefuseAndRollBackBothUnits(): void
-    {
-        foreach ([$this->primary, $this->remote] as $database) {
-            $database->exec('CREATE TRIGGER changed_cache_owner BEFORE INSERT ON poller_item FOR EACH ROW SET NEW.host_id=8');
-            $this->refused(fn() => $this->apply());
-            self::assertSame([], $this->rows($this->primary));
-            self::assertSame([], $this->rows($this->remote));
-            self::assertFalse($this->primary->inTransaction());
-            self::assertFalse($this->remote->inTransaction());
-            $database->exec('DROP TRIGGER changed_cache_owner');
-        }
-    }
-
-    public function testReadbackPreservesOtherPollersAndRecordsOutsideCleanup(): void
-    {
-        foreach ([$this->primary, $this->remote] as $database) {
-            $database->exec("INSERT INTO poller_item(local_data_id,poller_id,host_id,rrd_name,arg1,present) VALUES(11,2,99,'historical','retain',0)");
-        }
-        self::assertIsInt($this->apply([], [$this->tuple()]));
-        self::assertSame($this->rows($this->primary), $this->rows($this->remote));
-        self::assertCount(2, $this->rows($this->primary));
-        self::assertSame('retain', $this->rows($this->primary)[0]['arg1']);
-        self::assertSame(0, (int) $this->rows($this->primary)[0]['present']);
-        self::assertSame('plugin ! scalar', $this->rows($this->primary)[1]['arg1']);
-    }
-
-    public function testChangedTimestampRefusesWithoutClaimingRemoteRollback(): void
-    {
-        $this->primary->exec("CREATE TRIGGER changed_cache_timestamp BEFORE INSERT ON settings FOR EACH ROW SET NEW.value=IF(NEW.name='time_last_change_poller_item','changed',NEW.value)");
-        $this->refused(fn() => $this->apply());
-        self::assertSame([], $this->rows($this->primary));
-        self::assertSame(0, (int) $this->primary->query('SELECT COUNT(*) FROM settings')->fetchColumn());
-        self::assertCount(1, $this->rows($this->remote));
-        self::assertFalse($this->primary->inTransaction());
-    }
-
-    public function testCleanupReadbackRefusesRetainedSelectedRows(): void
-    {
-        $this->apply();
-        $before = $this->rows($this->primary);
-        $this->primary->exec('CREATE TRIGGER retain_cache_marker BEFORE UPDATE ON poller_item FOR EACH ROW SET NEW.present=OLD.present');
-        $this->refused(fn() => $this->apply([11], []));
-        self::assertSame($before, $this->rows($this->primary));
-        self::assertSame($before, $this->rows($this->remote));
-        self::assertFalse($this->primary->inTransaction());
-        self::assertFalse($this->remote->inTransaction());
-    }
 }
+
+pest()->extend(PollerCacheBufferWriteFixture::class);
+
+test('healthy current owner preserves payload and defaults', function (): void {
+    self::assertIsInt($this->apply());
+    expect($this->rows($this->remote))->toBe($this->rows($this->primary));
+    expect($this->rows($this->primary)[0]['arg1'])->toBe('plugin ! scalar');
+    expect((int) $this->rows($this->primary)[0]['present'])->toBe(1);
+    expect($this->primary->inTransaction())->toBeFalse();
+    expect($this->remote->inTransaction())->toBeFalse();
+});
+
+test('actual query output type selection and malformed commit cleanup', function (): void {
+    $root = dirname(__DIR__, 2);
+    $coverage = \PHPUnit\Runner\CodeCoverage::instance()->isActive()
+        ? \PHPUnit\Runner\CodeCoverage::instance()->codeCoverage() : null;
+    $directory = sys_get_temp_dir() . '/output-type-coverage-' . bin2hex(random_bytes(8));
+    expect(mkdir($directory, 0700))->toBeTrue();
+    $environment = array_merge(getenv(), [
+        'KADUPUL_OUTPUT_TYPE_DSN' => self::$dsns['primary'],
+        'KADUPUL_OUTPUT_TYPE_USER' => self::$user,
+        'KADUPUL_OUTPUT_TYPE_PASSWORD' => self::$password,
+        'KADUPUL_OUTPUT_TYPE_COVERAGE' => $coverage === null ? '' : $directory,
+    ]);
+    $process = new \Symfony\Component\Process\Process([PHP_BINARY, '-d', 'zend.exception_ignore_args=1', '-d', 'pcov.directory=' . $root,
+        '-d', 'pcov.exclude=~/(include/vendor|tests)/~',
+        $root . '/tests/Fixtures/poller-output-type-native.php', $root], $root, $environment);
+    $process->setTimeout(30);
+    try {
+        $process->run();
+        expect($process->isSuccessful())->toBeTrue($process->getErrorOutput());
+        expect($process->getErrorOutput())->toBe('');
+        $result = json_decode($process->getOutput(), true, 512, JSON_THROW_ON_ERROR);
+        expect($result['selected']['13'])->toBe(['traffic_in']);
+        expect($result['selected']['empty'])->toBe(['traffic_in', 'traffic_out']);
+        expect($result['selected']['missing'])->toBe(['traffic_in', 'traffic_out']);
+        foreach (['1 OR 1=1', ' 13', '-1', '1e3'] as $invalid) {
+            expect($result['selected'][$invalid])->toBe([]);
+            expect($result['committed'][$invalid])->toBe([]);
+            expect($result['queries'][$invalid])->toBe(0);
+        }
+        expect($result['committed']['13'])->toBe(['traffic_in']);
+        expect($result['committed']['empty'])->toBe(['traffic_in', 'traffic_out']);
+        expect($result['committed']['missing'])->toBe(['traffic_in', 'traffic_out']);
+        expect($result['parameters']['13'])->toBe([17, 11, '13']);
+        expect($result['parameters']['empty'])->toBe([17, 11]);
+        expect($result['parameters']['missing'])->toBe([17, 11]);
+        expect(count($result['warnings']))->toBe(8);
+        foreach ($result['warnings'] as $warning) {
+            expect($warning[1])->toBe('PCACHE');
+            expect($warning[0])->toContain('local_data_id 11 and data_template_data_id 21');
+        }
+        if ($coverage !== null) {
+            require_once dirname(__DIR__) . '/Helpers/NativeChildCoverageEvidence.php';
+            $reports = glob($directory . '/*.coverage');
+            expect($reports)->toHaveCount(1);
+            $sources = ['lib/utility.php', 'lib/database.php', 'lib/api_poller.php', 'lib/data_query.php', 'lib/xml.php', 'lib/functions.php',
+                'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php',
+                'src/Inventory/Infrastructure/Legacy/ConfirmedRows.php', 'src/Inventory/Infrastructure/Legacy/PollerCacheBufferWrite.php', 'src/Inventory/Infrastructure/Legacy/QueuedCollectorPurge.php',
+                'src/Platform/Infrastructure/Legacy/NativeReferenceWriteTransactionRunner.php', 'src/Platform/Infrastructure/Legacy/LegacyReferenceWriteTransaction.php',
+                'cacti.sql', 'resource/snmp_queries/interface.xml', 'tests/Helpers/NativeChildCoverageEvidence.php', 'tests/Fixtures/rrd-process-coverage.php'];
+            $markers = ['selection-valid', 'selection-empty', 'selection-missing', 'malformed-refused', 'commit-cleanup', 'operator-warning'];
+            $hits = ['lib/utility.php', 'lib/database.php', 'lib/api_poller.php', 'lib/data_query.php', 'lib/xml.php',
+                'src/Inventory/Infrastructure/Legacy/ConfirmedRows.php', 'src/Inventory/Infrastructure/Legacy/PollerCacheBufferWrite.php', 'src/Inventory/Infrastructure/Legacy/QueuedCollectorPurge.php',
+                'src/Platform/Infrastructure/Legacy/NativeReferenceWriteTransactionRunner.php', 'src/Platform/Infrastructure/Legacy/LegacyReferenceWriteTransaction.php'];
+            $arguments = [$reports[0], $root, 'tests/Fixtures/poller-output-type-native.php', 'query-output-types-v1', $sources, $markers, $hits];
+            $measured = \NativeChildCoverageEvidence::load(...$arguments);
+            $warningLine = null;
+            foreach (file($root . '/lib/utility.php') as $line => $text) {
+                if (str_contains($text, 'WARNING: Invalid output_type for local_data_id')) {
+                    $warningLine = $line + 1;
+                    break;
+                }
+            }
+            self::assertIsInt($warningLine);
+            self::assertNotEmpty($measured->getData()->lineCoverage()[realpath($root . '/lib/utility.php')][$warningLine] ?? [], 'The changed malformed-output diagnostic must execute.');
+            expect(\NativeChildCoverageEvidence::verifyRejections(...[...$arguments, 'lib/boost.php']))->toBe(count($sources) + count($markers) + 10);
+            $coverage->merge($measured);
+        }
+    } finally {
+        foreach (glob($directory . '/*') as $file) {
+            unlink($file);
+        }
+        rmdir($directory);
+    }
+});
+
+test('actual common wrapper uses captured primary and default host zero', function (): void {
+    if (!function_exists('poller_update_poller_cache_from_buffer')) {
+        $source = file_get_contents(dirname(__DIR__, 2) . '/lib/utility.php');
+        expect($source)->toBeString();
+        eval('namespace { ' . \test_php_function_source($source, 'poller_update_poller_cache_from_buffer') . ' }');
+    }
+    $GLOBALS['config'] = ['poller_id' => 1, 'is_web' => false, 'config_options_array' => 'malformed prior cache'];
+    $GLOBALS['database_hostname'] = 'owned';
+    $GLOBALS['database_port'] = 1;
+    $GLOBALS['database_default'] = 'fixture';
+    $GLOBALS['database_sessions'] = ['owned:1:fixture' => $this->primary];
+    $items = [$this->tuple(12, 1, 0, 'actual wrapper')];
+    expect(\poller_update_poller_cache_from_buffer([12], $items))->toBeTrue();
+    expect($this->rows($this->primary)[0]['arg1'])->toBe('actual wrapper');
+    expect($this->rows($this->remote))->toBe([]);
+    self::assertIsInt($GLOBALS['config']['config_options_array']['time_last_change_poller_item']);
+    $GLOBALS['config']['is_web'] = true;
+    $_SESSION['sess_config_array'] = 'malformed prior cache';
+    \poller_update_poller_cache_from_buffer([12], $items);
+    self::assertIsInt($_SESSION['sess_config_array']['time_last_change_poller_item']);
+    expect(QueuedCollectorPurge::primary(['poller_id' => 3, 'connection' => 'online'], [], 'unused', $this->primary))->toBe($this->primary);
+    $this->refused(fn() => QueuedCollectorPurge::primary(['poller_id' => 3, 'connection' => 'offline'], [], 'unused', $this->remote));
+});
+
+test('reindex cache rebuild reports success to its callers', function (): void {
+    $source = file_get_contents(dirname(__DIR__, 2) . '/lib/poller.php');
+    expect($source)->toBeString();
+    $library = sys_get_temp_dir() . '/reindex-return-' . bin2hex(random_bytes(8));
+    expect(mkdir($library, 0700))->toBeTrue();
+    file_put_contents($library . '/data_query.php', '<?php');
+    file_put_contents($library . '/snmp.php', '<?php');
+    // The function runs in its own namespace so these stubs cannot shadow the real database layer.
+    eval('namespace Kadupul\\ReindexReturnProbe { const SQL_NO_CACHE = \'\';'
+        . ' function db_fetch_row_prepared() { return []; }'
+        . ' function db_fetch_cell_prepared() { return null; }'
+        . ' function get_data_query_array() { return []; }'
+        . ' function cacti_sizeof($value) { return is_array($value) ? count($value) : 0; }'
+        . \test_php_function_source($source, 'update_reindex_cache') . ' }');
+    $GLOBALS['config'] = ['library_path' => $library];
+    try {
+        // A device with no host-query association has no index to rebuild, and the caller still sees success.
+        expect(\Kadupul\ReindexReturnProbe\update_reindex_cache(7, 3))->toBeTrue();
+    } finally {
+        unlink($library . '/data_query.php');
+        unlink($library . '/snmp.php');
+        rmdir($library);
+    }
+});
+
+test('deleted host and malformed plugin identity refuse', function (): void {
+    $this->primary->exec("UPDATE host SET deleted='on' WHERE id=7");
+    $this->refused(fn() => $this->apply());
+    $this->refused(fn() => $this->apply([11], ['not a tuple']));
+    expect($this->rows($this->primary))->toBe([]);
+    expect($this->rows($this->remote))->toBe([]);
+});
+
+test('actual disabled and invalid snmp producer omissions allow cleanup', function (): void {
+    $base = dirname(__DIR__, 2);
+    require_once $base . '/lib/database.php';
+    require_once $base . '/lib/api_poller.php';
+    if (!defined('POLLER_ACTION_SNMP')) {
+        require $base . '/include/global_constants.php';
+    }
+    foreach (['cacti_sizeof', 'cacti_count', 'clean_up_lines'] as $function) {
+        if (!function_exists($function)) {
+            $source = file_get_contents($base . '/lib/functions.php');
+            expect($source)->toBeString();
+            eval('namespace { ' . \test_php_function_source($source, $function) . ' }');
+        }
+    }
+    $GLOBALS['database_hostname'] = 'owned';
+    $GLOBALS['database_port'] = 1;
+    $GLOBALS['database_default'] = 'fixture';
+    $GLOBALS['database_sessions'] = ['owned:1:fixture' => $this->primary];
+    $GLOBALS['database_total_queries'] = 0;
+    $GLOBALS['config'] = ['is_web' => false, 'poller_id' => 1];
+    $this->apply();
+    $this->primary->exec("INSERT INTO host(id,poller_id,disabled) VALUES(8,3,'on'),(9,3,'')");
+    $this->primary->exec('UPDATE host SET snmp_version=0 WHERE id=9');
+    $disabled = \api_poller_cache_item_add(8, [], 11, 300, POLLER_ACTION_SNMP, 'traffic', 1);
+    $invalid = \api_poller_cache_item_add(9, [], 11, 300, POLLER_ACTION_SNMP, 'traffic', 1);
+    expect($disabled)->toBeNull();
+    expect($invalid)->toBeNull();
+    self::assertIsInt($this->apply([11], [$disabled, $invalid, false, '']));
+    expect($this->rows($this->primary))->toBe([]);
+    expect($this->rows($this->remote))->toBe([]);
+});
+
+test('host zero uses default primary and does not connect remote', function (): void {
+    $calls = 0;
+    $result = (new PollerCacheBufferWrite(new \Kadupul\Platform\Infrastructure\Legacy\NativeReferenceWriteTransactionRunner()))->write($this->primary, [12], [$this->tuple(12, 1, 0)], 1, $this->prefix, $this->suffix, function () use (&$calls): bool {
+        $calls++;
+        return false;
+    }, static fn(): bool => true);
+    self::assertIsInt($result);
+    expect($calls)->toBe(0);
+    expect((int) $this->rows($this->primary)[0]['host_id'])->toBe(0);
+});
+
+test('empty items still clean selected cache', function (): void {
+    $this->apply();
+    self::assertIsInt($this->apply([11], []));
+    expect($this->rows($this->primary))->toBe([]);
+    expect($this->rows($this->remote))->toBe([]);
+});
+
+test('no selection preserves timestamp without polling writes', function (): void {
+    self::assertIsInt($this->apply([], []));
+    expect((string) $this->primary->query('SELECT COUNT(*) FROM settings')->fetchColumn())->toBe('1');
+    expect($this->rows($this->primary))->toBe([]);
+    expect($this->rows($this->remote))->toBe([]);
+});
+
+test('batch keeps every raw payload across packets', function (): void {
+    $items = [];
+    for ($i = 0; $i < 6; $i++) {
+        $items[] = $this->tuple(11, 3, 7, str_repeat('x', 55000) . $i);
+    }
+    self::assertIsInt($this->apply([11], $items));
+    expect($this->rows($this->primary)[0]['arg1'])->toBe(str_repeat('x', 55000) . '5');
+    expect($this->rows($this->remote))->toBe($this->rows($this->primary));
+});
+
+test('unavailable remote keeps primary and one warning', function (): void {
+    $warnings = 0;
+    $result = (new PollerCacheBufferWrite(new \Kadupul\Platform\Infrastructure\Legacy\NativeReferenceWriteTransactionRunner()))->write($this->primary, [11], [$this->tuple()], 3, $this->prefix, $this->suffix, static fn(): bool => false, function () use (&$warnings): void {
+        $warnings++;
+    });
+    self::assertIsInt($result);
+    expect($warnings)->toBe(1);
+    expect($this->rows($this->primary))->toHaveCount(1);
+    expect($this->rows($this->remote))->toBe([]);
+});
+
+test('mismatched owner refuses before any mutation', function (): void {
+    $this->primary->exec('UPDATE host SET poller_id=1 WHERE id=7');
+    $this->refused(fn() => $this->apply());
+    expect($this->rows($this->primary))->toBe([]);
+    expect($this->rows($this->remote))->toBe([]);
+});
+
+test('missing host and source refuse before cleanup', function (): void {
+    $this->primary->exec('DELETE FROM host WHERE id=7');
+    $this->refused(fn() => $this->apply([11], []));
+    $this->refused(fn() => $this->apply([999], []));
+    expect($this->rows($this->primary))->toBe([]);
+});
+
+test('caller savepoint success keeps unrelated work pending', function (): void {
+    $this->primary->beginTransaction();
+    $this->remote->beginTransaction();
+    $this->primary->exec("INSERT INTO settings VALUES('caller','pending')");
+    $this->apply();
+    expect($this->primary->inTransaction())->toBeTrue();
+    expect($this->remote->inTransaction())->toBeTrue();
+    expect($this->primary->query("SELECT value FROM settings WHERE name='caller'")->fetchColumn())->toBe('pending');
+    $this->primary->rollBack();
+    $this->remote->rollBack();
+    expect($this->rows($this->primary))->toBe([]);
+    expect($this->rows($this->remote))->toBe([]);
+});
+
+test('caller failure rolls back only operation', function (): void {
+    $this->primary->beginTransaction();
+    $this->primary->exec("INSERT INTO settings VALUES('caller','pending')");
+    $this->remote->exec("CREATE TRIGGER refuse_cache BEFORE INSERT ON poller_item FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='fixture refusal'");
+    $this->refused(fn() => $this->apply());
+    expect($this->primary->inTransaction())->toBeTrue();
+    expect($this->primary->query("SELECT value FROM settings WHERE name='caller'")->fetchColumn())->toBe('pending');
+    expect($this->rows($this->primary))->toBe([]);
+    $this->primary->rollBack();
+});
+
+test('prepare execute fetch and write failure refuse', function (): void {
+    foreach (['prepare', 'execute', 'fetch', 'write'] as $fault) {
+        $this->primary->fault = $fault;
+        $this->refused(fn() => $this->apply());
+        $this->primary->fault = null;
+        expect($this->rows($this->primary))->toBe([]);
+        expect($this->rows($this->remote))->toBe([]);
+        expect($this->primary->inTransaction())->toBeFalse();
+    }
+});
+
+test('commit failure has explicit partial outcome', function (): void {
+    $this->primary->fault = 'commit';
+    $this->refused(fn() => $this->apply());
+    expect($this->primary->inTransaction())->toBeFalse();
+    expect($this->rows($this->primary))->toBe([]);
+    // The other server already committed; never claim distributed rollback.
+    expect($this->rows($this->remote))->toHaveCount(1);
+});
+
+test('stored ownership changes refuse and roll back both units', function (): void {
+    foreach ([$this->primary, $this->remote] as $database) {
+        $database->exec('CREATE TRIGGER changed_cache_owner BEFORE INSERT ON poller_item FOR EACH ROW SET NEW.host_id=8');
+        $this->refused(fn() => $this->apply());
+        expect($this->rows($this->primary))->toBe([]);
+        expect($this->rows($this->remote))->toBe([]);
+        expect($this->primary->inTransaction())->toBeFalse();
+        expect($this->remote->inTransaction())->toBeFalse();
+        $database->exec('DROP TRIGGER changed_cache_owner');
+    }
+});
+
+test('readback preserves other pollers and records outside cleanup', function (): void {
+    foreach ([$this->primary, $this->remote] as $database) {
+        $database->exec("INSERT INTO poller_item(local_data_id,poller_id,host_id,rrd_name,arg1,present) VALUES(11,2,99,'historical','retain',0)");
+    }
+    self::assertIsInt($this->apply([], [$this->tuple()]));
+    expect($this->rows($this->remote))->toBe($this->rows($this->primary));
+    expect($this->rows($this->primary))->toHaveCount(2);
+    expect($this->rows($this->primary)[0]['arg1'])->toBe('retain');
+    expect((int) $this->rows($this->primary)[0]['present'])->toBe(0);
+    expect($this->rows($this->primary)[1]['arg1'])->toBe('plugin ! scalar');
+});
+
+test('changed timestamp refuses without claiming remote rollback', function (): void {
+    $this->primary->exec("CREATE TRIGGER changed_cache_timestamp BEFORE INSERT ON settings FOR EACH ROW SET NEW.value=IF(NEW.name='time_last_change_poller_item','changed',NEW.value)");
+    $this->refused(fn() => $this->apply());
+    expect($this->rows($this->primary))->toBe([]);
+    expect((int) $this->primary->query('SELECT COUNT(*) FROM settings')->fetchColumn())->toBe(0);
+    expect($this->rows($this->remote))->toHaveCount(1);
+    expect($this->primary->inTransaction())->toBeFalse();
+});
+
+test('cleanup readback refuses retained selected rows', function (): void {
+    $this->apply();
+    $before = $this->rows($this->primary);
+    $this->primary->exec('CREATE TRIGGER retain_cache_marker BEFORE UPDATE ON poller_item FOR EACH ROW SET NEW.present=OLD.present');
+    $this->refused(fn() => $this->apply([11], []));
+    expect($this->rows($this->primary))->toBe($before);
+    expect($this->rows($this->remote))->toBe($before);
+    expect($this->primary->inTransaction())->toBeFalse();
+    expect($this->remote->inTransaction())->toBeFalse();
+});
 
 final class BufferReceiptPdo extends PDO
 {

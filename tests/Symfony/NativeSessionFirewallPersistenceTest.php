@@ -7,40 +7,32 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\NativeSessionFirewallPersistence;
 
 use Kadupul\IdentityAccess\Infrastructure\Legacy\ReadOnlyDatabaseSessionHandler;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\SessionIdentity;
 use Kadupul\Kernel;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
-final class NativeSessionFirewallPersistenceTest extends TestCase
-{
-    public static function sessions(): iterable
-    {
-        foreach ([false, true] as $database) {
-            foreach (['/session', '/about/legacy'] as $path) {
-                foreach (['current', 'password-replaced', 'disabled', 'locked', 'guest', 'forced-change', 'no-console-realm'] as $state) {
-                    yield ($database ? 'database' : 'file') . $path . ':' . $state => [$database, $path, $state];
-                }
+use function Kadupul\Tests\isolated;
+
+dataset('sessions', function (): iterable {
+    foreach ([false, true] as $database) {
+        foreach (['/session', '/about/legacy'] as $path) {
+            foreach (['current', 'password-replaced', 'disabled', 'locked', 'guest', 'forced-change', 'no-console-realm'] as $state) {
+                yield ($database ? 'database' : 'file') . $path . ':' . $state => [$database, $path, $state];
             }
         }
     }
+});
 
-    #[DataProvider('sessions')]
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testNativePayloadIsValidatedByTheRealFirewall(bool $databaseSessions, string $path, string $state): void
-    {
+test('native payload is validated by the real firewall', function (bool $databaseSessions, string $path, string $state): void {
+    isolated(function () use ($databaseSessions, $path, $state): void {
         $directory = sys_get_temp_dir() . '/native-firewall-' . bin2hex(random_bytes(8));
-        $this->assertTrue(mkdir($directory, 0700));
+        expect(mkdir($directory, 0700))->toBeTrue();
         $pdo = new \PDO('sqlite::memory:', options: [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION, \PDO::ATTR_DEFAULT_FETCH_MODE => \PDO::FETCH_ASSOC]);
         $pdo->exec("CREATE TABLE user_auth (id INTEGER PRIMARY KEY, username TEXT, enabled TEXT, locked TEXT, password TEXT);
             INSERT INTO user_auth VALUES (9, 'operator', 'on', '', 'stored-hash');
@@ -59,14 +51,14 @@ final class NativeSessionFirewallPersistenceTest extends TestCase
         $connection->method('get')->willReturn($pdo);
         session_save_path($directory);
         session_name('Cacti');
-        $this->assertTrue(session_start(['use_cookies' => false]));
+        expect(session_start(['use_cookies' => false]))->toBeTrue();
         $_SESSION = ['cacti_cwd' => $directory, 'sess_user_id' => 9, 'sess_user_credential' => hash('sha256', 'stored-hash')];
         if ($state === 'forced-change') {
             $_SESSION['sess_change_password'] = true;
         }
         $id = session_id();
         $payload = session_encode();
-        $this->assertTrue(session_write_close());
+        expect(session_write_close())->toBeTrue();
         if ($databaseSessions) {
             $pdo->prepare('INSERT INTO sessions VALUES (?, ?, ?)')->execute([$id, $payload, time()]);
         }
@@ -94,30 +86,30 @@ final class NativeSessionFirewallPersistenceTest extends TestCase
             ]);
             $response = $kernel->handle($request);
             $allowed = $state === 'current' || ($state === 'no-console-realm' && $path === '/about/legacy');
-            $this->assertSame($allowed ? ($path === '/session' ? 200 : 302) : 401, $response->getStatusCode());
+            expect($response->getStatusCode())->toBe($allowed ? ($path === '/session' ? 200 : 302) : 401);
             $token = $container->get(TokenStorageInterface::class)->getToken();
             if ($allowed) {
-                $this->assertInstanceOf(SessionIdentity::class, $token?->getUser());
-                $this->assertSame('9', $token->getUserIdentifier());
+                expect($token?->getUser())->toBeInstanceOf(SessionIdentity::class)
+                    ->and($token->getUserIdentifier())->toBe('9');
                 if ($path === '/session') {
-                    $this->assertSame(['id' => 9, 'username' => 'operator'], json_decode($response->getContent(), true, flags: JSON_THROW_ON_ERROR));
+                    expect(json_decode($response->getContent(), true, flags: JSON_THROW_ON_ERROR))->toBe(['id' => 9, 'username' => 'operator']);
                 } else {
-                    $this->assertSame('/monitoring/app.php/about', $response->headers->get('Location'));
+                    expect($response->headers->get('Location'))->toBe('/monitoring/app.php/about');
                 }
                 $stored = $databaseSessions
                     ? $pdo->query('SELECT data FROM sessions')->fetchColumn()
                     : file_get_contents($directory . '/sess_' . $id);
-                $this->assertSame($payload, $stored, 'Firewall authentication must retain the legacy payload exactly.');
+                expect($stored)->toBe($payload, 'Firewall authentication must retain the legacy payload exactly.');
             } else {
-                $this->assertNull($token);
+                expect($token)->toBeNull();
             }
-            $this->assertFalse($request->hasSession(), 'Symfony must not create a second session bag.');
-            $this->assertSame(PHP_SESSION_NONE, session_status());
-            $this->assertTrue($response->headers->hasCacheControlDirective('no-store'));
+            expect($request->hasSession())->toBeFalse('Symfony must not create a second session bag.')
+                ->and(session_status())->toBe(PHP_SESSION_NONE)
+                ->and($response->headers->hasCacheControlDirective('no-store'))->toBeTrue();
             if (in_array($state, ['password-replaced', 'disabled', 'locked'], true)) {
-                $this->assertSame(0, $databaseSessions
+                expect($databaseSessions
                     ? (int) $pdo->query('SELECT COUNT(*) FROM sessions')->fetchColumn()
-                    : count(glob($directory . '/sess_*')));
+                    : count(glob($directory . '/sess_*')))->toBe(0);
             }
         } finally {
             $kernel->shutdown();
@@ -129,5 +121,5 @@ final class NativeSessionFirewallPersistenceTest extends TestCase
             }
             rmdir($directory);
         }
-    }
-}
+    });
+})->with('sessions');

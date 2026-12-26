@@ -5,19 +5,19 @@ declare(strict_types=1);
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/../../../Helpers/PhpSource.php';
 require_once __DIR__ . '/../../../Helpers/PestCodeCoverageCompatibility.php';
 require_once __DIR__ . '/../../../Helpers/GraphDataRemovalCoverageRegistration.php';
 
-final class GraphDataRemovalNativeTest extends TestCase
+abstract class GraphDataRemovalNativeFixture extends TestCase
 {
     use PestCodeCoverageCompatibility;
-    private static bool $evidenceChecked = false;
 
-    private function runCascade(array $scenario): array
+    protected static bool $evidenceChecked = false;
+
+    protected function runCascade(array $scenario): array
     {
         $scenario += array('operation' => 'graph-data-removal', 'config' => array('graph_auth_method' => 1));
         $root = dirname(__DIR__, 4);
@@ -66,19 +66,6 @@ final class GraphDataRemovalNativeTest extends TestCase
         }
     }
 
-    #[DataProvider('admitted')]
-    public function testAdmittedControllerModesRetainTheirMutationAndHookContracts(array $scenario, array $graphs, array $sources, array $items, array $hooks): void
-    {
-        $state = $this->runCascade($scenario);
-        self::assertSame(array(), $state['messages']);
-        self::assertSame($graphs, $state['graphs']);
-        self::assertSame($sources, $state['sources']);
-        self::assertSame($items, $state['items']);
-        self::assertSame($hooks, array_column($state['hooks'], 0));
-        self::assertSame(array(), $state['protected_queries']);
-        self::assertFalse($state['transaction']);
-    }
-
     public static function admitted(): iterable
     {
         yield 'graph only' => [array('resource' => 'graph','mode' => 1), [201,202,203], [300,301,302,303], [601,602], ['graphs_remove','snmp-graphs','graphs_action_bottom']];
@@ -88,22 +75,6 @@ final class GraphDataRemovalNativeTest extends TestCase
         yield 'source and graphs' => [array('resource' => 'data','mode' => 3), [201,202,203], [301,302,303], [601,602], ['graphs_remove','data_source_remove','snmp-data','data_source_action_bottom']];
         yield 'host zero source' => [array('resource' => 'data','mode' => 1,'ids' => [302]), [200,201,202,203], [300,301,303], [600,601,602], ['data_source_remove','snmp-data','data_source_action_bottom']];
         yield 'duplicate source selection' => [array('resource' => 'data','mode' => 1,'ids' => [300,300]), [200,201,202,203], [301,302,303], [600,601,602], ['data_source_remove','snmp-data','data_source_action_bottom']];
-    }
-
-    #[DataProvider('denied')]
-    public function testDeniedWholeSelectionStopsBeforeProtectedReadsHooksAndWrites(array $scenario): void
-    {
-        $state = $this->runCascade($scenario);
-        self::assertSame([200,201,202,203], $state['graphs']);
-        self::assertSame([300,301,302,303], $state['sources']);
-        self::assertSame([600,601,602], $state['items']);
-        self::assertSame(array(), $state['hooks']);
-        self::assertSame(array(), $state['writes']);
-        self::assertSame(array(), $state['reads']);
-        self::assertSame(array(), $state['protected_queries']);
-        self::assertSame(array(), $state['remote_calls']);
-        self::assertCount(1, $state['messages']);
-        self::assertStringNotContainsString('secret', $state['html']);
     }
 
     public static function denied(): iterable
@@ -122,19 +93,6 @@ final class GraphDataRemovalNativeTest extends TestCase
         foreach ([0,4,'1e0',[],null] as $mode) yield 'invalid mode ' . json_encode($mode) => [array('resource' => 'data','mode' => $mode)];
     }
 
-    #[DataProvider('hookChanges')]
-    public function testHookScopeChangesRollBackLocalWorkBeforeFurtherMutations(array $scenario, string $hook): void
-    {
-        $state = $this->runCascade($scenario);
-        self::assertSame([200,201,202,203], $state['graphs']);
-        self::assertSame([300,301,302,303], $state['sources']);
-        self::assertSame([600,601,602], $state['items']);
-        self::assertContains($hook, array_column($state['hooks'], 0));
-        self::assertNotContains('data_source_action_bottom', array_column($state['hooks'], 0));
-        self::assertNotContains('graphs_action_bottom', array_column($state['hooks'], 0));
-        self::assertCount(1, $state['messages']);
-    }
-
     public static function hookChanges(): iterable
     {
         foreach ([['resource' => 'data','mode' => 2,'hook' => 'graph_items_remove'],['resource' => 'data','mode' => 3,'hook' => 'graphs_remove'],['resource' => 'graph','mode' => 2,'hook' => 'data_source_remove']] as $case) {
@@ -144,19 +102,6 @@ final class GraphDataRemovalNativeTest extends TestCase
         }
     }
 
-    #[DataProvider('statementFailures')]
-    public function testLocalFailurePreservesCallerOwnedTransactionAndChildState(string $resource, int $mode, string $statement): void
-    {
-        $state = $this->runCascade(['resource' => $resource,'mode' => $mode,'write_failure' => $statement,'caller_transaction' => true]);
-        self::assertSame([200,201,202,203], $state['graphs']);
-        self::assertSame([300,301,302,303], $state['sources']);
-        self::assertSame([600,601,602], $state['items']);
-        self::assertSame(1, $state['caller']);
-        self::assertTrue($state['transaction']);
-        self::assertCount(1, $state['messages']);
-        self::assertSame([['data_template_data_id' => 400,'value' => 'owned'],['data_template_data_id' => 401,'value' => 'foreign']], $state['inputs']);
-    }
-
     public static function statementFailures(): iterable
     {
         yield ['graph',1,'DELETE FROM graph_local'];
@@ -164,82 +109,109 @@ final class GraphDataRemovalNativeTest extends TestCase
         yield ['data',2,'DELETE FROM data_source_stats_yearly'];
         yield ['data',3,'DELETE FROM data_local'];
     }
+}
 
-    public function testCollectorHandoffUsesActualPollerIdAndOneConnection(): void
-    {
-        $state = $this->runCascade(['resource' => 'data','mode' => 2,'remote' => true]);
-        self::assertSame([[3,true]], $state['remote_calls']);
-        self::assertSame([301,302,303], $state['sources']);
-        self::assertSame([301,302,303], $state['remote_sources']);
-        self::assertSame([601,602], $state['remote_items']);
-        self::assertSame([], $state['messages']);
+pest()->extend(GraphDataRemovalNativeFixture::class);
+
+dataset('admitted', GraphDataRemovalNativeFixture::admitted(...));
+
+dataset('denied', GraphDataRemovalNativeFixture::denied(...));
+
+dataset('hook changes', GraphDataRemovalNativeFixture::hookChanges(...));
+
+dataset('statement failures', GraphDataRemovalNativeFixture::statementFailures(...));
+
+test('admitted controller modes retain their mutation and hook contracts', function (array $scenario, array $graphs, array $sources, array $items, array $hooks): void {
+    $state = $this->runCascade($scenario);
+    expect($state['messages'])->toBe(array());
+    expect($state['graphs'])->toBe($graphs);
+    expect($state['sources'])->toBe($sources);
+    expect($state['items'])->toBe($items);
+    expect(array_column($state['hooks'], 0))->toBe($hooks);
+    expect($state['protected_queries'])->toBe(array());
+    expect($state['transaction'])->toBeFalse();
+})->with('admitted');
+
+test('denied whole selection stops before protected reads hooks and writes', function (array $scenario): void {
+    $state = $this->runCascade($scenario);
+    expect($state['graphs'])->toBe([200,201,202,203]);
+    expect($state['sources'])->toBe([300,301,302,303]);
+    expect($state['items'])->toBe([600,601,602]);
+    expect($state['hooks'])->toBe(array());
+    expect($state['writes'])->toBe(array());
+    expect($state['reads'])->toBe(array());
+    expect($state['protected_queries'])->toBe(array());
+    expect($state['remote_calls'])->toBe(array());
+    expect($state['messages'])->toHaveCount(1);
+    self::assertStringNotContainsString('secret', $state['html']);
+})->with('denied');
+
+test('hook scope changes roll back local work before further mutations', function (array $scenario, string $hook): void {
+    $state = $this->runCascade($scenario);
+    expect($state['graphs'])->toBe([200,201,202,203]);
+    expect($state['sources'])->toBe([300,301,302,303]);
+    expect($state['items'])->toBe([600,601,602]);
+    self::assertContains($hook, array_column($state['hooks'], 0));
+    self::assertNotContains('data_source_action_bottom', array_column($state['hooks'], 0));
+    self::assertNotContains('graphs_action_bottom', array_column($state['hooks'], 0));
+    expect($state['messages'])->toHaveCount(1);
+})->with('hook changes');
+
+test('local failure preserves caller owned transaction and child state', function (string $resource, int $mode, string $statement): void {
+    $state = $this->runCascade(['resource' => $resource,'mode' => $mode,'write_failure' => $statement,'caller_transaction' => true]);
+    expect($state['graphs'])->toBe([200,201,202,203]);
+    expect($state['sources'])->toBe([300,301,302,303]);
+    expect($state['items'])->toBe([600,601,602]);
+    expect($state['caller'])->toBe(1);
+    expect($state['transaction'])->toBeTrue();
+    expect($state['messages'])->toHaveCount(1);
+    expect($state['inputs'])->toBe([['data_template_data_id' => 400,'value' => 'owned'],['data_template_data_id' => 401,'value' => 'foreign']]);
+})->with('statement failures');
+
+test('collector handoff uses actual poller id and one connection', function (): void {
+    $state = $this->runCascade(['resource' => 'data','mode' => 2,'remote' => true]);
+    expect($state['remote_calls'])->toBe([[3,true]]);
+    expect($state['sources'])->toBe([301,302,303]);
+    expect($state['remote_sources'])->toBe([301,302,303]);
+    expect($state['remote_items'])->toBe([601,602]);
+    expect($state['messages'])->toBe([]);
+});
+
+test('collector failure reports partial state and does not publish success', function (): void {
+    $state = $this->runCascade(['resource' => 'data','mode' => 2,'remote' => true,'remote_write_failure_at' => 2]);
+    expect($state['sources'])->toBe([300,301,302,303]);
+    expect($state['items'])->toBe([600,601,602]);
+    expect($state['remote_items'])->toBe([601,602]);
+    expect($state['messages'])->toHaveCount(1);
+    expect($state['messages'][0][1])->toContain('collector changes may be partial');
+    self::assertNotContains('data_source_action_bottom', array_column($state['hooks'], 0));
+});
+
+test('confirmation reads names only after full scope admission', function (): void {
+    foreach (['graph','data'] as $resource) {
+        $state = $this->runCascade(['resource' => $resource,'confirm' => true]);
+        expect($state['messages'])->toBe([]);
+        expect($state['writes'])->toBe([]);
+        expect($state['html'])->toContain('selected_items');
+        self::assertNotEmpty($state['protected_queries']);
     }
+});
 
-    public function testCollectorFailureReportsPartialStateAndDoesNotPublishSuccess(): void
-    {
-        $state = $this->runCascade(['resource' => 'data','mode' => 2,'remote' => true,'remote_write_failure_at' => 2]);
-        self::assertSame([300,301,302,303], $state['sources']);
-        self::assertSame([600,601,602], $state['items']);
-        self::assertSame([601,602], $state['remote_items']);
-        self::assertCount(1, $state['messages']);
-        self::assertStringContainsString('collector changes may be partial', $state['messages'][0][1]);
-        self::assertNotContains('data_source_action_bottom', array_column($state['hooks'], 0));
-    }
+test('exclusive foreign source is denied before graph or source mutation', function (): void {
+    $state = $this->runCascade(['resource' => 'graph','mode' => 2,'denied_source' => true,'remove_foreign_item' => true]);
+    expect($state['graphs'])->toBe([200,201,202,203]);
+    expect($state['sources'])->toBe([300,301,302,303]);
+    expect($state['items'])->toBe([600,602]);
+    expect($state['writes'])->toBe([]);
+    expect($state['hooks'])->toBe([]);
+    expect($state['messages'])->toHaveCount(1);
+});
 
-    public function testConfirmationReadsNamesOnlyAfterFullScopeAdmission(): void
-    {
-        foreach (['graph','data'] as $resource) {
-            $state = $this->runCascade(['resource' => $resource,'confirm' => true]);
-            self::assertSame([], $state['messages']);
-            self::assertSame([], $state['writes']);
-            self::assertStringContainsString('selected_items', $state['html']);
-            self::assertNotEmpty($state['protected_queries']);
-        }
-    }
-
-    public function testExclusiveForeignSourceIsDeniedBeforeGraphOrSourceMutation(): void
-    {
-        $state = $this->runCascade(['resource' => 'graph','mode' => 2,'denied_source' => true,'remove_foreign_item' => true]);
-        self::assertSame([200,201,202,203], $state['graphs']);
-        self::assertSame([300,301,302,303], $state['sources']);
-        self::assertSame([600,602], $state['items']);
-        self::assertSame([], $state['writes']);
-        self::assertSame([], $state['hooks']);
-        self::assertCount(1, $state['messages']);
-    }
-
-    public function testSafeDefaultConfirmationRemainsReachableWithoutAdjacentPermission(): void
-    {
-        foreach (['graph' => 'denied_source', 'data' => 'denied_graph'] as $resource => $denial) {
-            $state = $this->runCascade(['resource' => $resource,'confirm' => true,$denial => true]);
-            self::assertSame([], $state['messages']);
-            self::assertStringNotContainsString('foreign', $state['html']);
-            $document = new DOMDocument();
-            $previousErrors = libxml_use_internal_errors(true);
-            try {
-                $document->loadHTML($state['html']);
-            } finally {
-                libxml_clear_errors();
-                libxml_use_internal_errors($previousErrors);
-            }
-            $xpath = new DOMXPath($document);
-            $selected = $xpath->query('//input[@name="selected_items"]')->item(0);
-            self::assertNotNull($selected);
-            $ids = unserialize($selected->getAttribute('value'), ['allowed_classes' => false]);
-            self::assertSame([$resource === 'graph' ? '200' : '300'], $ids);
-            self::assertSame(0, $xpath->query('//input[@name="delete_type" and (@value="2" or @value="3")]')->length);
-            $executed = $this->runCascade(['resource' => $resource,'ids' => $ids,'omit_mode' => true,$denial => true]);
-            self::assertSame([], $executed['messages']);
-            self::assertSame($resource === 'graph' ? [201,202,203] : [200,201,202,203], $executed['graphs']);
-            self::assertSame($resource === 'data' ? [301,302,303] : [300,301,302,303], $executed['sources']);
-        }
-    }
-
-    public function testItemOnlyChoiceRemainsReachableWhenAggregateParentIsDenied(): void
-    {
-        $state = $this->runCascade(['resource' => 'data','confirm' => true,'aggregate' => true,'denied_aggregate' => true]);
-        self::assertSame([], $state['messages']);
-        self::assertStringNotContainsString('aggregate parent secret', $state['html']);
+test('safe default confirmation remains reachable without adjacent permission', function (): void {
+    foreach (['graph' => 'denied_source', 'data' => 'denied_graph'] as $resource => $denial) {
+        $state = $this->runCascade(['resource' => $resource,'confirm' => true,$denial => true]);
+        expect($state['messages'])->toBe([]);
+        self::assertStringNotContainsString('foreign', $state['html']);
         $document = new DOMDocument();
         $previousErrors = libxml_use_internal_errors(true);
         try {
@@ -249,65 +221,86 @@ final class GraphDataRemovalNativeTest extends TestCase
             libxml_use_internal_errors($previousErrors);
         }
         $xpath = new DOMXPath($document);
-        self::assertSame(1, $xpath->query('//input[@name="delete_type" and @value="1" and @checked]')->length);
-        self::assertSame(1, $xpath->query('//input[@name="delete_type" and @value="2"]')->length);
-        self::assertSame(0, $xpath->query('//input[@name="delete_type" and @value="3"]')->length);
-        $executed = $this->runCascade(['resource' => 'data','mode' => 2,'aggregate' => true,'denied_aggregate' => true]);
-        self::assertSame([], $executed['messages']);
-        self::assertSame([200,201,202,203], $executed['graphs']);
-        self::assertSame([601,602], $executed['items']);
+        $selected = $xpath->query('//input[@name="selected_items"]')->item(0);
+        self::assertNotNull($selected);
+        $ids = unserialize($selected->getAttribute('value'), ['allowed_classes' => false]);
+        expect($ids)->toBe([$resource === 'graph' ? '200' : '300']);
+        expect($xpath->query('//input[@name="delete_type" and (@value="2" or @value="3")]')->length)->toBe(0);
+        $executed = $this->runCascade(['resource' => $resource,'ids' => $ids,'omit_mode' => true,$denial => true]);
+        expect($executed['messages'])->toBe([]);
+        expect($executed['graphs'])->toBe($resource === 'graph' ? [201,202,203] : [200,201,202,203]);
+        expect($executed['sources'])->toBe($resource === 'data' ? [301,302,303] : [300,301,302,303]);
     }
+});
 
-    public function testMaximumSupportedSelectionUsesBoundedQueriesAndOneRemovalHook(): void
-    {
-        $small = $this->runCascade(['resource' => 'data','mode' => 1,'batch_size' => 1000]);
-        $large = $this->runCascade(['resource' => 'data','mode' => 1,'batch_size' => 10000]);
-        self::assertSame([], $large['messages']);
-        self::assertSame([300,301,302,303], $large['sources']);
-        self::assertSame(1, count(array_filter($large['hooks'], static fn($hook) => $hook[0] === 'data_source_remove')));
-        self::assertLessThanOrEqual($small['native_queries'] + 500, $large['native_queries']);
-        self::assertLessThan(750, $large['native_queries']);
+test('item only choice remains reachable when aggregate parent is denied', function (): void {
+    $state = $this->runCascade(['resource' => 'data','confirm' => true,'aggregate' => true,'denied_aggregate' => true]);
+    expect($state['messages'])->toBe([]);
+    self::assertStringNotContainsString('aggregate parent secret', $state['html']);
+    $document = new DOMDocument();
+    $previousErrors = libxml_use_internal_errors(true);
+    try {
+        $document->loadHTML($state['html']);
+    } finally {
+        libxml_clear_errors();
+        libxml_use_internal_errors($previousErrors);
     }
+    $xpath = new DOMXPath($document);
+    expect($xpath->query('//input[@name="delete_type" and @value="1" and @checked]')->length)->toBe(1);
+    expect($xpath->query('//input[@name="delete_type" and @value="2"]')->length)->toBe(1);
+    expect($xpath->query('//input[@name="delete_type" and @value="3"]')->length)->toBe(0);
+    $executed = $this->runCascade(['resource' => 'data','mode' => 2,'aggregate' => true,'denied_aggregate' => true]);
+    expect($executed['messages'])->toBe([]);
+    expect($executed['graphs'])->toBe([200,201,202,203]);
+    expect($executed['items'])->toBe([601,602]);
+});
 
-    public function testDependencyCeilingRefusesOversizedMaterializationBeforeTitlesHooksOrWrites(): void
-    {
-        $admitted = $this->runCascade(['resource' => 'data','mode' => 2,'dependent_items' => 9999]);
-        $small = $this->runCascade(['resource' => 'data','mode' => 2,'dependent_items' => 999]);
-        self::assertSame([], $admitted['messages']);
-        self::assertSame([601,602], $admitted['items']);
-        self::assertSame($small['native_queries'], $admitted['native_queries']);
-        $denied = $this->runCascade(['resource' => 'data','mode' => 2,'dependent_items' => 10000]);
-        self::assertCount(1, $denied['messages']);
-        self::assertStringContainsString('Select fewer records', $denied['messages'][0][1]);
-        self::assertSame([], $denied['hooks']);
-        self::assertSame([], $denied['writes']);
-        self::assertSame([], $denied['protected_queries']);
-        self::assertSame([300,301,302,303], $denied['sources']);
-        self::assertCount(10003, $denied['items']);
-        self::assertLessThan(30, $denied['native_queries']);
-        $preview = $this->runCascade(['resource' => 'data','confirm' => true,'dependent_items' => 10000]);
-        self::assertSame([], $preview['messages']);
-        self::assertStringNotContainsString('name=\'delete_type\'', $preview['html']);
-        self::assertStringContainsString('selected_items', $preview['html']);
-        self::assertSame([], $preview['writes']);
-    }
+test('maximum supported selection uses bounded queries and one removal hook', function (): void {
+    $small = $this->runCascade(['resource' => 'data','mode' => 1,'batch_size' => 1000]);
+    $large = $this->runCascade(['resource' => 'data','mode' => 1,'batch_size' => 10000]);
+    expect($large['messages'])->toBe([]);
+    expect($large['sources'])->toBe([300,301,302,303]);
+    expect(count(array_filter($large['hooks'], static fn($hook) => $hook[0] === 'data_source_remove')))->toBe(1);
+    self::assertLessThanOrEqual($small['native_queries'] + 500, $large['native_queries']);
+    self::assertLessThan(750, $large['native_queries']);
+});
 
-    public function testConfiguredSchemaCaseEquivalenceFollowsActualEngineMode(): void
-    {
-        foreach ([1,2] as $mode) {
-            $state = $this->runCascade(['resource' => 'graph','configured_schema' => 'AUTH','schema_case_mode' => $mode]);
-            self::assertSame([], $state['messages']);
-            self::assertSame([201,202,203], $state['graphs']);
-        }
-        foreach ([['configured_schema' => 'AUTH','schema_case_mode' => 0],
-            ['configured_schema' => 'other','schema_case_mode' => 2],
-            ['configured_schema' => 'AUTH','schema_case_mode' => 'invalid'],
-            ['configured_schema' => 'AUTH','schema_case_mode' => 2,'schema_metadata_failure' => true]] as $case) {
-            $state = $this->runCascade(['resource' => 'graph'] + $case);
-            self::assertSame([200,201,202,203], $state['graphs']);
-            self::assertSame([], $state['hooks']);
-            self::assertSame([], $state['writes']);
-            self::assertCount(1, $state['messages']);
-        }
+test('dependency ceiling refuses oversized materialization before titles hooks or writes', function (): void {
+    $admitted = $this->runCascade(['resource' => 'data','mode' => 2,'dependent_items' => 9999]);
+    $small = $this->runCascade(['resource' => 'data','mode' => 2,'dependent_items' => 999]);
+    expect($admitted['messages'])->toBe([]);
+    expect($admitted['items'])->toBe([601,602]);
+    expect($admitted['native_queries'])->toBe($small['native_queries']);
+    $denied = $this->runCascade(['resource' => 'data','mode' => 2,'dependent_items' => 10000]);
+    expect($denied['messages'])->toHaveCount(1);
+    expect($denied['messages'][0][1])->toContain('Select fewer records');
+    expect($denied['hooks'])->toBe([]);
+    expect($denied['writes'])->toBe([]);
+    expect($denied['protected_queries'])->toBe([]);
+    expect($denied['sources'])->toBe([300,301,302,303]);
+    expect($denied['items'])->toHaveCount(10003);
+    self::assertLessThan(30, $denied['native_queries']);
+    $preview = $this->runCascade(['resource' => 'data','confirm' => true,'dependent_items' => 10000]);
+    expect($preview['messages'])->toBe([]);
+    self::assertStringNotContainsString('name=\'delete_type\'', $preview['html']);
+    expect($preview['html'])->toContain('selected_items');
+    expect($preview['writes'])->toBe([]);
+});
+
+test('configured schema case equivalence follows actual engine mode', function (): void {
+    foreach ([1,2] as $mode) {
+        $state = $this->runCascade(['resource' => 'graph','configured_schema' => 'AUTH','schema_case_mode' => $mode]);
+        expect($state['messages'])->toBe([]);
+        expect($state['graphs'])->toBe([201,202,203]);
     }
-}
+    foreach ([['configured_schema' => 'AUTH','schema_case_mode' => 0],
+        ['configured_schema' => 'other','schema_case_mode' => 2],
+        ['configured_schema' => 'AUTH','schema_case_mode' => 'invalid'],
+        ['configured_schema' => 'AUTH','schema_case_mode' => 2,'schema_metadata_failure' => true]] as $case) {
+        $state = $this->runCascade(['resource' => 'graph'] + $case);
+        expect($state['graphs'])->toBe([200,201,202,203]);
+        expect($state['hooks'])->toBe([]);
+        expect($state['writes'])->toBe([]);
+        expect($state['messages'])->toHaveCount(1);
+    }
+});

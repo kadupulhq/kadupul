@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests\IdentityAccess;
+namespace Kadupul\Tests\IdentityAccess\DomainPolicies;
 
 use Kadupul\IdentityAccess\Domain\GraphAuthMode;
 use Kadupul\IdentityAccess\Domain\PasswordComplexity;
@@ -19,108 +19,96 @@ use Kadupul\IdentityAccess\Domain\Policy\PrincipalVisibilityProfile;
 use Kadupul\IdentityAccess\Domain\Policy\TreeVisibilityPolicy;
 use Kadupul\IdentityAccess\Domain\Policy\VisibilityRuleSet;
 use Kadupul\IdentityAccess\Domain\VisibilityDefault;
-use PHPUnit\Framework\TestCase;
 
-final class DomainPoliciesTest extends TestCase
-{
-    public function testDeviceVisibilityEnforcesExceptionsAndAuthModes(): void
-    {
-        $policy = new DeviceVisibilityPolicy();
-        $allowExceptDevice5 = new PrincipalVisibilityProfile(
-            graphs: new VisibilityRuleSet(VisibilityDefault::Deny),
-            devices: new VisibilityRuleSet(VisibilityDefault::Allow, [5]),
-            trees: new VisibilityRuleSet(VisibilityDefault::Allow),
-            graphTemplates: new VisibilityRuleSet(VisibilityDefault::Allow),
-        );
+test('device visibility enforces exceptions and auth modes', function (): void {
+    $policy = new DeviceVisibilityPolicy();
+    $allowExceptDevice5 = new PrincipalVisibilityProfile(
+        graphs: new VisibilityRuleSet(VisibilityDefault::Deny),
+        devices: new VisibilityRuleSet(VisibilityDefault::Allow, [5]),
+        trees: new VisibilityRuleSet(VisibilityDefault::Allow),
+        graphTemplates: new VisibilityRuleSet(VisibilityDefault::Allow),
+    );
 
-        // Explicit device exception is never bypassed in DeviceOnly mode.
-        $this->assertFalse($policy->canViewDevice(5, GraphAuthMode::DeviceOnly, [$allowExceptDevice5]));
-        $this->assertTrue($policy->canViewDevice(6, GraphAuthMode::DeviceOnly, [$allowExceptDevice5]));
+    // Explicit device exception is never bypassed in DeviceOnly mode.
+    expect($policy->canViewDevice(5, GraphAuthMode::DeviceOnly, [$allowExceptDevice5]))->toBeFalse()
+        ->and($policy->canViewDevice(6, GraphAuthMode::DeviceOnly, [$allowExceptDevice5]))->toBeTrue();
 
-        // In Restrictive mode, device 6 with graph 10 on allowed template 2 is visible; device 5 is denied.
-        $graphs = [['graphId' => 10, 'graphTemplateId' => 2]];
-        $this->assertFalse($policy->canViewDevice(5, GraphAuthMode::Restrictive, [$allowExceptDevice5], $graphs));
-        $this->assertTrue($policy->canViewDevice(6, GraphAuthMode::Restrictive, [$allowExceptDevice5], $graphs));
+    // In Restrictive mode, device 6 with graph 10 on allowed template 2 is visible; device 5 is denied.
+    $graphs = [['graphId' => 10, 'graphTemplateId' => 2]];
+    expect($policy->canViewDevice(5, GraphAuthMode::Restrictive, [$allowExceptDevice5], $graphs))->toBeFalse()
+        ->and($policy->canViewDevice(6, GraphAuthMode::Restrictive, [$allowExceptDevice5], $graphs))->toBeTrue();
 
-        // An enabled group profile granting device 5 makes it visible through union semantics.
-        $groupGrantingDevice5 = new PrincipalVisibilityProfile(
-            graphs: new VisibilityRuleSet(VisibilityDefault::Deny),
-            devices: new VisibilityRuleSet(VisibilityDefault::Deny, [5]),
-            trees: new VisibilityRuleSet(VisibilityDefault::Deny),
-            graphTemplates: new VisibilityRuleSet(VisibilityDefault::Deny),
-        );
-        $this->assertTrue($policy->canViewDevice(5, GraphAuthMode::DeviceOnly, [$allowExceptDevice5, $groupGrantingDevice5]));
-    }
+    // An enabled group profile granting device 5 makes it visible through union semantics.
+    $groupGrantingDevice5 = new PrincipalVisibilityProfile(
+        graphs: new VisibilityRuleSet(VisibilityDefault::Deny),
+        devices: new VisibilityRuleSet(VisibilityDefault::Deny, [5]),
+        trees: new VisibilityRuleSet(VisibilityDefault::Deny),
+        graphTemplates: new VisibilityRuleSet(VisibilityDefault::Deny),
+    );
+    expect($policy->canViewDevice(5, GraphAuthMode::DeviceOnly, [$allowExceptDevice5, $groupGrantingDevice5]))->toBeTrue();
+});
 
-    public function testGraphVisibilityAcrossAllFourModes(): void
-    {
-        $policy = new GraphVisibilityPolicy();
-        $profile = new PrincipalVisibilityProfile(
-            graphs: new VisibilityRuleSet(VisibilityDefault::Deny),
-            devices: new VisibilityRuleSet(VisibilityDefault::Deny, [10]),
-            trees: new VisibilityRuleSet(VisibilityDefault::Deny),
-            graphTemplates: new VisibilityRuleSet(VisibilityDefault::Deny, [20]),
-        );
+test('graph visibility across all four modes', function (): void {
+    $policy = new GraphVisibilityPolicy();
+    $profile = new PrincipalVisibilityProfile(
+        graphs: new VisibilityRuleSet(VisibilityDefault::Deny),
+        devices: new VisibilityRuleSet(VisibilityDefault::Deny, [10]),
+        trees: new VisibilityRuleSet(VisibilityDefault::Deny),
+        graphTemplates: new VisibilityRuleSet(VisibilityDefault::Deny, [20]),
+    );
 
-        // Device 10 allowed, template 99 denied.
-        $this->assertTrue($policy->canViewGraph(1, 10, 99, GraphAuthMode::Permissive, [$profile]));
-        $this->assertFalse($policy->canViewGraph(1, 10, 99, GraphAuthMode::Restrictive, [$profile]));
-        $this->assertTrue($policy->canViewGraph(1, 10, 99, GraphAuthMode::DeviceOnly, [$profile]));
-        $this->assertFalse($policy->canViewGraph(1, 10, 99, GraphAuthMode::GraphTemplateOnly, [$profile]));
+    // Device 10 allowed, template 99 denied.
+    expect($policy->canViewGraph(1, 10, 99, GraphAuthMode::Permissive, [$profile]))->toBeTrue()
+        ->and($policy->canViewGraph(1, 10, 99, GraphAuthMode::Restrictive, [$profile]))->toBeFalse()
+        ->and($policy->canViewGraph(1, 10, 99, GraphAuthMode::DeviceOnly, [$profile]))->toBeTrue()
+        ->and($policy->canViewGraph(1, 10, 99, GraphAuthMode::GraphTemplateOnly, [$profile]))->toBeFalse();
 
-        // Device 10 AND template 20 both allowed passes Restrictive.
-        $this->assertTrue($policy->canViewGraph(1, 10, 20, GraphAuthMode::Restrictive, [$profile]));
-    }
+    // Device 10 AND template 20 both allowed passes Restrictive.
+    expect($policy->canViewGraph(1, 10, 20, GraphAuthMode::Restrictive, [$profile]))->toBeTrue();
+});
 
-    public function testTreeVisibilityAndOwnershipRules(): void
-    {
-        $policy = new TreeVisibilityPolicy();
-        $denyExceptTree4 = new PrincipalVisibilityProfile(
-            graphs: new VisibilityRuleSet(VisibilityDefault::Deny),
-            devices: new VisibilityRuleSet(VisibilityDefault::Deny),
-            trees: new VisibilityRuleSet(VisibilityDefault::Deny, [4]),
-            graphTemplates: new VisibilityRuleSet(VisibilityDefault::Deny),
-        );
+test('tree visibility and ownership rules', function (): void {
+    $policy = new TreeVisibilityPolicy();
+    $denyExceptTree4 = new PrincipalVisibilityProfile(
+        graphs: new VisibilityRuleSet(VisibilityDefault::Deny),
+        devices: new VisibilityRuleSet(VisibilityDefault::Deny),
+        trees: new VisibilityRuleSet(VisibilityDefault::Deny, [4]),
+        graphTemplates: new VisibilityRuleSet(VisibilityDefault::Deny),
+    );
 
-        $this->assertTrue($policy->canViewTree(4, [$denyExceptTree4]));
-        $this->assertFalse($policy->canViewTree(5, [$denyExceptTree4]));
+    expect($policy->canViewTree(4, [$denyExceptTree4]))->toBeTrue()
+        ->and($policy->canViewTree(5, [$denyExceptTree4]))->toBeFalse();
 
-        $this->assertTrue($policy->canManageTree(7, 99, true, false));
-        $this->assertTrue($policy->canManageTree(7, 7, false, true));
-        $this->assertFalse($policy->canManageTree(7, 99, false, true));
-        $this->assertFalse($policy->canManageTree(0, 0, true, true));
-    }
+    expect($policy->canManageTree(7, 99, true, false))->toBeTrue()
+        ->and($policy->canManageTree(7, 7, false, true))->toBeTrue()
+        ->and($policy->canManageTree(7, 99, false, true))->toBeFalse()
+        ->and($policy->canManageTree(0, 0, true, true))->toBeFalse();
+});
 
-    public function testLockoutPolicyCapsWindowAndUsesStrictExpiry(): void
-    {
-        $disabled = new LockoutPolicy(0, 15);
-        $this->assertFalse($disabled->isEnabled());
-        $this->assertFalse($disabled->shouldLock(100));
-        $this->assertFalse($disabled->hasLockoutExpired(0, 999999));
+test('lockout policy caps window and uses strict expiry', function (): void {
+    $disabled = new LockoutPolicy(0, 15);
+    expect($disabled->isEnabled())->toBeFalse()
+        ->and($disabled->shouldLock(100))->toBeFalse()
+        ->and($disabled->hasLockoutExpired(0, 999999))->toBeFalse();
 
-        $capped = new LockoutPolicy(3, 5000);
-        $this->assertSame(1440, $capped->unlockMinutes);
-        $this->assertSame(86400, $capped->unlockWindowSeconds());
-        $this->assertFalse($capped->shouldLock(2));
-        $this->assertTrue($capped->shouldLock(3));
-        $this->assertFalse($capped->hasLockoutExpired(1000, 87400));
-        $this->assertTrue($capped->hasLockoutExpired(1000, 87401));
+    $capped = new LockoutPolicy(3, 5000);
+    expect($capped->unlockMinutes)->toBe(1440)
+        ->and($capped->unlockWindowSeconds())->toBe(86400)
+        ->and($capped->shouldLock(2))->toBeFalse()
+        ->and($capped->shouldLock(3))->toBeTrue()
+        ->and($capped->hasLockoutExpired(1000, 87400))->toBeFalse()
+        ->and($capped->hasLockoutExpired(1000, 87401))->toBeTrue();
 
-        $manualUnlock = new LockoutPolicy(3, 0);
-        $this->assertFalse($manualUnlock->hasLockoutExpired(0, 999999));
-    }
+    $manualUnlock = new LockoutPolicy(3, 0);
+    expect($manualUnlock->hasLockoutExpired(0, 999999))->toBeFalse();
+});
 
-    public function testPasswordComplexityPolicyReportsViolations(): void
-    {
-        $checker = new PasswordComplexity();
-        $strict = new PasswordComplexityPolicy(true, 10, true, true, true);
-        $this->assertSame(
-            ['min_length', 'require_number', 'require_mixed_case', 'require_special'],
-            $strict->violations('short', $checker),
-        );
-        $this->assertTrue($strict->isSatisfiedBy('ValidPass9!', $checker));
+test('password complexity policy reports violations', function (): void {
+    $checker = new PasswordComplexity();
+    $strict = new PasswordComplexityPolicy(true, 10, true, true, true);
+    expect($strict->violations('short', $checker))->toBe(['min_length', 'require_number', 'require_mixed_case', 'require_special'])
+        ->and($strict->isSatisfiedBy('ValidPass9!', $checker))->toBeTrue();
 
-        $relaxed = new PasswordComplexityPolicy(false);
-        $this->assertTrue($relaxed->isSatisfiedBy('a', $checker));
-    }
-}
+    $relaxed = new PasswordComplexityPolicy(false);
+    expect($relaxed->isSatisfiedBy('a', $checker))->toBeTrue();
+});

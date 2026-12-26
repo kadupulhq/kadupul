@@ -30,7 +30,7 @@ trait SqliteWorkerCandidate
      * @param array<string, list<string>> $bootstrap shipped functions, by file, that a worker's bootstrap loads
      * @param string $standIns PHP source of the functions the test answers for
      */
-    private static function prepareSqliteCandidate(string $worker, array $libraries, array $bootstrap, string $standIns): void
+    protected static function prepareSqliteCandidate(string $worker, array $libraries, array $bootstrap, string $standIns): void
     {
         $root = dirname(__DIR__, 2);
         self::$directory = (string) realpath(sys_get_temp_dir()) . '/sqlite-worker-' . bin2hex(random_bytes(8));
@@ -56,7 +56,7 @@ trait SqliteWorkerCandidate
     }
 
     /** @param list<string> $functions */
-    private static function shipped(string $file, array $functions): string
+    protected static function shipped(string $file, array $functions): string
     {
         $source = (string) file_get_contents(dirname(__DIR__, 2) . '/' . $file);
 
@@ -64,7 +64,7 @@ trait SqliteWorkerCandidate
     }
 
     /** Starts the test on an empty database holding $schema. */
-    private function createSqliteDatabase(string $schema): void
+    protected function createSqliteDatabase(string $schema): void
     {
         $this->schema = self::$candidate . '/' . bin2hex(random_bytes(8)) . '.sqlite';
         $this->db = new \PDO('sqlite:' . $this->schema, options: [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION, \PDO::ATTR_STRINGIFY_FETCHES => true]);
@@ -72,7 +72,7 @@ trait SqliteWorkerCandidate
     }
 
     /** @return list<array<string, ?string>> */
-    private function rows(string $sql): array
+    protected function rows(string $sql): array
     {
         return $this->db->query($sql)->fetchAll(\PDO::FETCH_ASSOC);
     }

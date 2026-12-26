@@ -20,19 +20,26 @@ use Symfony\Component\Process\Process;
  * installation configuration. The fixture plugins record the order in which
  * lib/plugins.php calls their setup.php functions.
  */
-final class PluginManagementNativeTest extends TestCase
+abstract class PluginManagementNativeFixture extends TestCase
 {
-    private const int ACTOR = 42;
+    protected const int ACTOR = 42;
 
-    private static ?bool $childPcovLoaded = null;
-    private static bool $coverageRejectionsVerified = false;
-    private ?\PDO $database = null;
-    private string $schema = '';
-    private string $directory = '';
-    private string $dsn = '';
-    private string $credential = '';
+    protected static ?bool $childPcovLoaded = null;
+
+    protected static bool $coverageRejectionsVerified = false;
+
+    protected ?\PDO $database = null;
+
+    protected string $schema = '';
+
+    protected string $directory = '';
+
+    protected string $dsn = '';
+
+    protected string $credential = '';
+
     /** The handed-off session of the previous worker, for cases that span requests. */
-    private ?string $session = null;
+    protected ?string $session = null;
 
     protected function setUp(): void
     {
@@ -115,139 +122,8 @@ final class PluginManagementNativeTest extends TestCase
         }
     }
 
-    public function testAdministratorInstallsEnablesDisablesAndUninstallsThroughLibPlugins(): void
-    {
-        $list = $this->list();
-        self::assertSame(['blockedplug', 'exitplug', 'fixtureplug', 'newerplug', 'noinstall', 'secondplug', 'throwplug'], $this->directories($list));
-        $newer = $this->row($list, 'newerplug');
-        self::assertSame([-1, 'Requires: Kadupul >= 99.0.0'], [$newer['status'], $newer['compatibility']]);
-        $blocked = $this->row($list, 'blockedplug');
-        self::assertSame(0, $blocked['status']);
-        self::assertStringContainsString('Absentdep', (string) $blocked['install_blocker']);
-        self::assertNull($this->row($list, 'fixtureplug')['install_blocker']);
-        self::assertSame([], $this->calls(), 'Listing loads INFO files only; no setup.php function runs.');
-
-        $installed = $this->act('install', 'fixtureplug');
-        self::assertSame(['status' => 'ok', 'actor' => self::ACTOR, 'outcome' => 'done', 'plugin_status' => 4, 'show_installed' => false, 'messages' => []], $installed);
-        self::assertSame(['fixtureplug:version', 'fixtureplug:install', 'fixtureplug:check_config'], $this->calls());
-        self::assertSame([['top_header_tabs', 'fixtureplug_tabs', 0]], $this->hooks('fixtureplug'));
-
-        $enabled = $this->act('enable', 'fixtureplug');
-        self::assertSame(['done', 1], [$enabled['outcome'], $enabled['plugin_status']]);
-        self::assertSame('fixtureplug:check_config', $this->calls()[3]);
-        self::assertSame([['top_header_tabs', 'fixtureplug_tabs', 1]], $this->hooks('fixtureplug'));
-
-        $disabled = $this->act('disable', 'fixtureplug');
-        self::assertSame(['done', 4], [$disabled['outcome'], $disabled['plugin_status']]);
-        // api_plugin_disable_hooks() marks the plugin's hooks with status 4.
-        self::assertSame([['top_header_tabs', 'fixtureplug_tabs', 4]], $this->hooks('fixtureplug'));
-
-        $uninstalled = $this->act('uninstall', 'fixtureplug');
-        self::assertSame(['done', null], [$uninstalled['outcome'], $uninstalled['plugin_status']]);
-        self::assertSame('fixtureplug:uninstall', array_slice($this->calls(), -1)[0]);
-        self::assertSame([], $this->hooks('fixtureplug'));
-    }
-
-    public function testRefusedAndFailedInstallsReportWithoutHookCalls(): void
-    {
-        $refused = $this->act('install', 'blockedplug');
-        self::assertSame('refused', $refused['outcome']);
-        self::assertNull($refused['plugin_status'], 'A refused install records nothing.');
-        self::assertCount(1, $refused['messages']);
-        self::assertSame(3, $refused['messages'][0]['level']);
-        self::assertStringContainsString('Absentdep', $refused['messages'][0]['text']);
-        self::assertSame([], $this->calls(), 'A refused install runs no setup.php function.');
-
-        $incompatible = $this->act('install', 'newerplug');
-        self::assertSame(['refused', null], [$incompatible['outcome'], $incompatible['plugin_status']]);
-        self::assertStringContainsString('Requires: Kadupul >= 99.0.0', $incompatible['messages'][0]['text']);
-        self::assertSame([], $this->calls(), 'An incompatible plugin\'s setup.php never runs.');
-        self::assertSame(0, (int) $this->database?->query('SELECT COUNT(*) FROM plugin_config')->fetchColumn(), 'Refusals write nothing.');
-
-        $failed = $this->act('install', 'noinstall');
-        self::assertSame('failed', $failed['outcome'], 'api_plugin_install() returned false.');
-        self::assertSame(0, $failed['plugin_status'], 'api_plugin_install() recorded the plugin before it found no install function.');
-        self::assertCount(1, $failed['messages']);
-        self::assertSame(3, $failed['messages'][0]['level']);
-        self::assertStringContainsString("plugin_noinstall_install()", $failed['messages'][0]['text']);
-        self::assertSame(['noinstall:version'], $this->calls());
-
-        $unknown = $this->act('enable', 'fixtureplug');
-        self::assertSame(['unknown', null, []], [$unknown['outcome'], $unknown['plugin_status'], $unknown['messages']]);
-        self::assertSame(['noinstall:version'], $this->calls(), 'An action on an unrecorded plugin runs nothing.');
-    }
-
-    public function testRevokedRealmStopsBothWorkersBeforeAnyPluginCode(): void
-    {
-        $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 101');
-        foreach ([$this->worker('legacy-plugin-list.php', ['filters' => [], 'clear' => false]), $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => 'fixtureplug'])] as $child) {
-            // The realm was revoked after the parent admitted the actor; the
-            // worker answers with the typed denial the parent renders as 403.
-            self::assertSame(0, $child->getExitCode(), $child->getErrorOutput());
-            self::assertSame(['status' => 'ok', 'actor' => self::ACTOR, 'outcome' => 'denied'], json_decode($child->getOutput(), true, 8, JSON_THROW_ON_ERROR));
-        }
-        self::assertSame([], $this->calls());
-        self::assertSame(0, (int) $this->database->query('SELECT COUNT(*) FROM plugin_config')->fetchColumn());
-    }
-
-    public function testAPermissionChangeIsAppliedInsteadOfEndingTheWorkers(): void
-    {
-        $this->worker('legacy-plugin-list.php', ['filters' => [], 'clear' => false]);
-        // An administrator changes the account's permissions while it is signed in.
-        $this->database->exec('UPDATE user_auth SET reset_perms = reset_perms + 1 WHERE id = ' . self::ACTOR);
-        $listed = $this->worker('legacy-plugin-list.php', ['filters' => [], 'clear' => false], reuseSession: true);
-        self::assertSame(0, $listed->getExitCode(), $listed->getErrorOutput() . $listed->getOutput());
-        self::assertContains('fixtureplug', array_column(json_decode($listed->getOutput(), true, 16, JSON_THROW_ON_ERROR)['rows'], 'directory'));
-        $this->database->exec('UPDATE user_auth SET reset_perms = reset_perms + 1 WHERE id = ' . self::ACTOR);
-        $installed = $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => 'fixtureplug'], reuseSession: true);
-        self::assertSame(0, $installed->getExitCode(), $installed->getErrorOutput() . $installed->getOutput());
-        self::assertSame('done', json_decode($installed->getOutput(), true, 16, JSON_THROW_ON_ERROR)['outcome']);
-
-        // A revocation in the same session is applied too, before any plugin code runs.
-        $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = ' . self::ACTOR . ' AND realm_id = 101');
-        $this->database->exec('UPDATE user_auth SET reset_perms = reset_perms + 1 WHERE id = ' . self::ACTOR);
-        $calls = $this->calls();
-        $revoked = $this->worker('legacy-plugin-action.php', ['action' => 'uninstall', 'directory' => 'fixtureplug'], reuseSession: true);
-        self::assertSame(['status' => 'ok', 'actor' => self::ACTOR, 'outcome' => 'denied'], json_decode($revoked->getOutput(), true, 8, JSON_THROW_ON_ERROR));
-        self::assertSame($calls, $this->calls());
-    }
-
-    public function testLoadOrderMovesThroughLibPlugins(): void
-    {
-        $this->act('install', 'fixtureplug');
-        $this->act('install', 'secondplug');
-        self::assertSame(['fixtureplug', 'secondplug'], $this->loadOrder());
-        // The list shows recorded plugins in load order, then unrecorded directories.
-        self::assertSame(['fixtureplug', 'secondplug'], array_slice(array_column($this->list()['rows'], 'directory'), 0, 2));
-
-        self::assertSame('done', $this->act('moveup', 'secondplug')['outcome']);
-        self::assertSame(['secondplug', 'fixtureplug'], $this->loadOrder());
-        self::assertSame(['secondplug', 'fixtureplug'], array_slice(array_column($this->list()['rows'], 'directory'), 0, 2));
-        self::assertSame('done', $this->act('movedown', 'secondplug')['outcome']);
-        self::assertSame(['fixtureplug', 'secondplug'], $this->loadOrder());
-        self::assertSame('unknown', $this->act('moveup', 'throwplug')['outcome'], 'An unrecorded plugin is not moved.');
-        self::assertSame(['fixtureplug', 'secondplug'], $this->loadOrder());
-    }
-
-    public function testInstallThatThrowsOrExitsIsNeverReportedAsDone(): void
-    {
-        $thrown = $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => 'throwplug']);
-        self::assertSame(1, $thrown->getExitCode());
-        self::assertSame('{"status":"failed"}', $thrown->getOutput());
-        self::assertSame(['throwplug:version', 'throwplug:install'], $this->calls());
-        // api_plugin_install() recorded the plugin before its install function
-        // threw, so the parent can only report the outcome as unknown.
-        self::assertSame(['throwplug'], $this->loadOrder());
-
-        $exited = $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => 'exitplug']);
-        // exit inside plugin code ends the worker without a result envelope,
-        // which the parent reports as an unknown outcome.
-        self::assertSame('', $exited->getOutput(), 'An exit leaves no result envelope.');
-        self::assertSame(['throwplug:version', 'throwplug:install', 'exitplug:version', 'exitplug:install'], $this->calls());
-    }
-
     /** @return list<string> plugin_config directories in load order */
-    private function loadOrder(): array
+    protected function loadOrder(): array
     {
         $rows = $this->database?->query('SELECT directory FROM plugin_config ORDER BY id')->fetchAll(\PDO::FETCH_COLUMN);
         self::assertIsArray($rows);
@@ -255,15 +131,7 @@ final class PluginManagementNativeTest extends TestCase
         return array_values(array_map(strval(...), $rows));
     }
 
-    public function testWorkerRejectsADirectoryOutsideTheActionGrammar(): void
-    {
-        $child = $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => '../fixtureplug']);
-        self::assertSame(1, $child->getExitCode());
-        self::assertSame('{"status":"failed"}', $child->getOutput());
-        self::assertSame([], $this->calls());
-    }
-
-    private function plugin(string $name, string $requires, bool $hasInstall, string $compat = '1.0', string $install = ''): void
+    protected function plugin(string $name, string $requires, bool $hasInstall, string $compat = '1.0', string $install = ''): void
     {
         $folder = $this->directory . '/plugins/' . $name;
         self::assertTrue(mkdir($folder, 0700));
@@ -281,7 +149,7 @@ final class PluginManagementNativeTest extends TestCase
     }
 
     /** @return array<string, mixed> */
-    private function list(): array
+    protected function list(): array
     {
         $child = $this->worker('legacy-plugin-list.php', ['filters' => ['sort_column' => 'id'], 'clear' => false]);
         self::assertSame(0, $child->getExitCode(), $child->getErrorOutput() . $child->getOutput());
@@ -299,7 +167,7 @@ final class PluginManagementNativeTest extends TestCase
      * @param array<string, mixed> $list
      * @return list<string>
      */
-    private function directories(array $list): array
+    protected function directories(array $list): array
     {
         $names = array_column($list['rows'], 'directory');
         sort($names);
@@ -311,7 +179,7 @@ final class PluginManagementNativeTest extends TestCase
      * @param array<string, mixed> $list
      * @return array<string, mixed>
      */
-    private function row(array $list, string $directory): array
+    protected function row(array $list, string $directory): array
     {
         foreach ($list['rows'] as $row) {
             if ($row['directory'] === $directory) {
@@ -322,7 +190,7 @@ final class PluginManagementNativeTest extends TestCase
     }
 
     /** @return array<string, mixed> */
-    private function act(string $action, string $directory): array
+    protected function act(string $action, string $directory): array
     {
         $child = $this->worker('legacy-plugin-action.php', ['action' => $action, 'directory' => $directory]);
         self::assertSame(0, $child->getExitCode(), $child->getErrorOutput() . $child->getOutput());
@@ -334,7 +202,7 @@ final class PluginManagementNativeTest extends TestCase
     }
 
     /** @return list<string> */
-    private function calls(): array
+    protected function calls(): array
     {
         $file = $this->directory . '/calls.log';
 
@@ -342,7 +210,7 @@ final class PluginManagementNativeTest extends TestCase
     }
 
     /** @return list<array{0: string, 1: string, 2: int}> */
-    private function hooks(string $plugin): array
+    protected function hooks(string $plugin): array
     {
         $statement = $this->database?->prepare('SELECT hook, `function`, status FROM plugin_hooks WHERE name = ? ORDER BY id');
         self::assertNotNull($statement);
@@ -351,7 +219,7 @@ final class PluginManagementNativeTest extends TestCase
         return array_map(static fn(array $row): array => [$row['hook'], $row['function'], (int) $row['status']], $statement->fetchAll(\PDO::FETCH_ASSOC));
     }
 
-    private function importCoverage(string $worker, string $scenario): void
+    protected function importCoverage(string $worker, string $scenario): void
     {
         require_once dirname(__DIR__, 2) . '/Helpers/NativeChildCoverageEvidence.php';
         require_once __DIR__ . '/PluginManagementCoverageRegistration.php';
@@ -380,7 +248,7 @@ final class PluginManagementNativeTest extends TestCase
     }
 
     /** @param array<string, mixed> $entry */
-    private function worker(string $script, array $entry, bool $reuseSession = false): Process
+    protected function worker(string $script, array $entry, bool $reuseSession = false): Process
     {
         $environment = [
             'KADUPUL_BROWSER_DENIAL_SOURCE_ROOT' => dirname(__DIR__, 3),
@@ -426,3 +294,137 @@ final class PluginManagementNativeTest extends TestCase
         return $child;
     }
 }
+
+pest()->extend(PluginManagementNativeFixture::class);
+
+test('administrator installs enables disables and uninstalls through lib plugins', function (): void {
+    $list = $this->list();
+    expect($this->directories($list))->toBe(['blockedplug', 'exitplug', 'fixtureplug', 'newerplug', 'noinstall', 'secondplug', 'throwplug']);
+    $newer = $this->row($list, 'newerplug');
+    expect([$newer['status'], $newer['compatibility']])->toBe([-1, 'Requires: Kadupul >= 99.0.0']);
+    $blocked = $this->row($list, 'blockedplug');
+    expect($blocked['status'])->toBe(0);
+    expect((string) $blocked['install_blocker'])->toContain('Absentdep');
+    expect($this->row($list, 'fixtureplug')['install_blocker'])->toBeNull();
+    expect($this->calls())->toBe([], 'Listing loads INFO files only; no setup.php function runs.');
+
+    $installed = $this->act('install', 'fixtureplug');
+    expect($installed)->toBe(['status' => 'ok', 'actor' => self::ACTOR, 'outcome' => 'done', 'plugin_status' => 4, 'show_installed' => false, 'messages' => []]);
+    expect($this->calls())->toBe(['fixtureplug:version', 'fixtureplug:install', 'fixtureplug:check_config']);
+    expect($this->hooks('fixtureplug'))->toBe([['top_header_tabs', 'fixtureplug_tabs', 0]]);
+
+    $enabled = $this->act('enable', 'fixtureplug');
+    expect([$enabled['outcome'], $enabled['plugin_status']])->toBe(['done', 1]);
+    expect($this->calls()[3])->toBe('fixtureplug:check_config');
+    expect($this->hooks('fixtureplug'))->toBe([['top_header_tabs', 'fixtureplug_tabs', 1]]);
+
+    $disabled = $this->act('disable', 'fixtureplug');
+    expect([$disabled['outcome'], $disabled['plugin_status']])->toBe(['done', 4]);
+    // api_plugin_disable_hooks() marks the plugin's hooks with status 4.
+    expect($this->hooks('fixtureplug'))->toBe([['top_header_tabs', 'fixtureplug_tabs', 4]]);
+
+    $uninstalled = $this->act('uninstall', 'fixtureplug');
+    expect([$uninstalled['outcome'], $uninstalled['plugin_status']])->toBe(['done', null]);
+    expect(array_slice($this->calls(), -1)[0])->toBe('fixtureplug:uninstall');
+    expect($this->hooks('fixtureplug'))->toBe([]);
+});
+
+test('refused and failed installs report without hook calls', function (): void {
+    $refused = $this->act('install', 'blockedplug');
+    expect($refused['outcome'])->toBe('refused');
+    expect($refused['plugin_status'])->toBeNull('A refused install records nothing.');
+    expect($refused['messages'])->toHaveCount(1);
+    expect($refused['messages'][0]['level'])->toBe(3);
+    expect($refused['messages'][0]['text'])->toContain('Absentdep');
+    expect($this->calls())->toBe([], 'A refused install runs no setup.php function.');
+
+    $incompatible = $this->act('install', 'newerplug');
+    expect([$incompatible['outcome'], $incompatible['plugin_status']])->toBe(['refused', null]);
+    expect($incompatible['messages'][0]['text'])->toContain('Requires: Kadupul >= 99.0.0');
+    expect($this->calls())->toBe([], 'An incompatible plugin\'s setup.php never runs.');
+    expect((int) $this->database?->query('SELECT COUNT(*) FROM plugin_config')->fetchColumn())->toBe(0, 'Refusals write nothing.');
+
+    $failed = $this->act('install', 'noinstall');
+    expect($failed['outcome'])->toBe('failed', 'api_plugin_install() returned false.');
+    expect($failed['plugin_status'])->toBe(0, 'api_plugin_install() recorded the plugin before it found no install function.');
+    expect($failed['messages'])->toHaveCount(1);
+    expect($failed['messages'][0]['level'])->toBe(3);
+    expect($failed['messages'][0]['text'])->toContain("plugin_noinstall_install()");
+    expect($this->calls())->toBe(['noinstall:version']);
+
+    $unknown = $this->act('enable', 'fixtureplug');
+    expect([$unknown['outcome'], $unknown['plugin_status'], $unknown['messages']])->toBe(['unknown', null, []]);
+    expect($this->calls())->toBe(['noinstall:version'], 'An action on an unrecorded plugin runs nothing.');
+});
+
+test('revoked realm stops both workers before any plugin code', function (): void {
+    $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 101');
+    foreach ([$this->worker('legacy-plugin-list.php', ['filters' => [], 'clear' => false]), $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => 'fixtureplug'])] as $child) {
+        // The realm was revoked after the parent admitted the actor; the
+        // worker answers with the typed denial the parent renders as 403.
+        expect($child->getExitCode())->toBe(0, $child->getErrorOutput());
+        expect(json_decode($child->getOutput(), true, 8, JSON_THROW_ON_ERROR))->toBe(['status' => 'ok', 'actor' => self::ACTOR, 'outcome' => 'denied']);
+    }
+    expect($this->calls())->toBe([]);
+    expect((int) $this->database->query('SELECT COUNT(*) FROM plugin_config')->fetchColumn())->toBe(0);
+});
+
+test('a permission change is applied instead of ending the workers', function (): void {
+    $this->worker('legacy-plugin-list.php', ['filters' => [], 'clear' => false]);
+    // An administrator changes the account's permissions while it is signed in.
+    $this->database->exec('UPDATE user_auth SET reset_perms = reset_perms + 1 WHERE id = ' . self::ACTOR);
+    $listed = $this->worker('legacy-plugin-list.php', ['filters' => [], 'clear' => false], reuseSession: true);
+    expect($listed->getExitCode())->toBe(0, $listed->getErrorOutput() . $listed->getOutput());
+    self::assertContains('fixtureplug', array_column(json_decode($listed->getOutput(), true, 16, JSON_THROW_ON_ERROR)['rows'], 'directory'));
+    $this->database->exec('UPDATE user_auth SET reset_perms = reset_perms + 1 WHERE id = ' . self::ACTOR);
+    $installed = $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => 'fixtureplug'], reuseSession: true);
+    expect($installed->getExitCode())->toBe(0, $installed->getErrorOutput() . $installed->getOutput());
+    expect(json_decode($installed->getOutput(), true, 16, JSON_THROW_ON_ERROR)['outcome'])->toBe('done');
+
+    // A revocation in the same session is applied too, before any plugin code runs.
+    $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = ' . self::ACTOR . ' AND realm_id = 101');
+    $this->database->exec('UPDATE user_auth SET reset_perms = reset_perms + 1 WHERE id = ' . self::ACTOR);
+    $calls = $this->calls();
+    $revoked = $this->worker('legacy-plugin-action.php', ['action' => 'uninstall', 'directory' => 'fixtureplug'], reuseSession: true);
+    expect(json_decode($revoked->getOutput(), true, 8, JSON_THROW_ON_ERROR))->toBe(['status' => 'ok', 'actor' => self::ACTOR, 'outcome' => 'denied']);
+    expect($this->calls())->toBe($calls);
+});
+
+test('load order moves through lib plugins', function (): void {
+    $this->act('install', 'fixtureplug');
+    $this->act('install', 'secondplug');
+    expect($this->loadOrder())->toBe(['fixtureplug', 'secondplug']);
+    // The list shows recorded plugins in load order, then unrecorded directories.
+    expect(array_slice(array_column($this->list()['rows'], 'directory'), 0, 2))->toBe(['fixtureplug', 'secondplug']);
+
+    expect($this->act('moveup', 'secondplug')['outcome'])->toBe('done');
+    expect($this->loadOrder())->toBe(['secondplug', 'fixtureplug']);
+    expect(array_slice(array_column($this->list()['rows'], 'directory'), 0, 2))->toBe(['secondplug', 'fixtureplug']);
+    expect($this->act('movedown', 'secondplug')['outcome'])->toBe('done');
+    expect($this->loadOrder())->toBe(['fixtureplug', 'secondplug']);
+    expect($this->act('moveup', 'throwplug')['outcome'])->toBe('unknown', 'An unrecorded plugin is not moved.');
+    expect($this->loadOrder())->toBe(['fixtureplug', 'secondplug']);
+});
+
+test('install that throws or exits is never reported as done', function (): void {
+    $thrown = $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => 'throwplug']);
+    expect($thrown->getExitCode())->toBe(1);
+    expect($thrown->getOutput())->toBe('{"status":"failed"}');
+    expect($this->calls())->toBe(['throwplug:version', 'throwplug:install']);
+    // api_plugin_install() recorded the plugin before its install function
+    // threw, so the parent can only report the outcome as unknown.
+    expect($this->loadOrder())->toBe(['throwplug']);
+
+    $exited = $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => 'exitplug']);
+    // exit inside plugin code ends the worker without a result envelope,
+    // which the parent reports as an unknown outcome.
+    expect($exited->getOutput())->toBe('', 'An exit leaves no result envelope.');
+    expect($this->calls())->toBe(['throwplug:version', 'throwplug:install', 'exitplug:version', 'exitplug:install']);
+});
+
+test('worker rejects a directory outside the action grammar', function (): void {
+    $child = $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => '../fixtureplug']);
+    expect($child->getExitCode())->toBe(1);
+    expect($child->getOutput())->toBe('{"status":"failed"}');
+    expect($this->calls())->toBe([]);
+});

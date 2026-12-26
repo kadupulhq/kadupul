@@ -22,32 +22,42 @@ use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Kernel;
 use Kadupul\Platform\Contract\LegacyConfiguration;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-final class TreeItemsRoutesTest extends TestCase
+abstract class TreeItemsRoutesFixture extends TestCase
 {
-    private const string REVISION = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
+    protected const string REVISION = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
 
-    private Kernel $kernel;
-    private ?Actor $actor;
-    private bool $denied = false;
-    private bool $revoked = false;
+    protected Kernel $kernel;
+
+    protected ?Actor $actor;
+
+    protected bool $denied = false;
+
+    protected bool $revoked = false;
+
     /** @var list<int> */
-    private array $hiddenTrees = [];
+    protected array $hiddenTrees = [];
+
     /** @var list<TreeNodeOperation> */
-    private array $operations = [];
+    protected array $operations = [];
+
     /** Thrown by the page's own permission check, after the route's realm check has passed. */
-    private ?\Throwable $accessFailure = null;
-    private ?\Throwable $storeFailure = null;
+    protected ?\Throwable $accessFailure = null;
+
+    protected ?\Throwable $storeFailure = null;
+
     public ?\Throwable $readFailure = null;
+
     public ?\Throwable $writeFailure = null;
+
     /** Replaces what the editor answers to an operation. */
     public ?string $answer = null;
+
     /** How many more times the session answers with its actor. */
-    private int $sessionReads = PHP_INT_MAX;
+    protected int $sessionReads = PHP_INT_MAX;
 
     protected function setUp(): void
     {
@@ -99,7 +109,7 @@ final class TreeItemsRoutesTest extends TestCase
         $container->set(TreeStore::class, $store);
 
         $editor = new class ($this) implements TreeNodeEditor {
-            public function __construct(private readonly TreeItemsRoutesTest $test) {}
+            public function __construct(private readonly TreeItemsRoutesFixture $test) {}
 
             public function treeOf(int $actorId, string $branch): int
             {
@@ -264,199 +274,6 @@ final class TreeItemsRoutesTest extends TestCase
         $this->operations[] = $operation;
     }
 
-    public function testAnonymousAndUnauthorizedRequestsAreRefusedBeforeReadingNodes(): void
-    {
-        foreach ([[null, false, 401], [new Actor(42, 'operator'), true, 403]] as [$actor, $denied, $status]) {
-            $this->actor = $actor;
-            $this->denied = $denied;
-            self::assertSame($status, $this->get('/graphing/trees/2/items')->getStatusCode());
-            self::assertSame($status, $this->get('/graphing/trees/nodes/get_node?tree_id=2&id=%23')->getStatusCode());
-            self::assertSame($status, $this->get('/graphing/trees/available/sites')->getStatusCode());
-            self::assertSame($status, $this->get('/graphing/trees/legacy?action=edit&id=2')->getStatusCode());
-            self::assertSame($status, $this->post('/graphing/trees/nodes/create_node', ['tree_id' => '2', 'id' => '#', 'position' => '0', 'text' => 'Root', '_token' => 'csrf-token'])->getStatusCode());
-        }
-        self::assertSame([], $this->operations);
-    }
-
-    public function testTheLegacyAddressRefusesAnAccountWhoseTreeAccessEndedAfterTheRouteGrant(): void
-    {
-        $this->revoked = true;
-
-        self::assertSame(403, $this->get('/graphing/trees/legacy?action=edit&id=2')->getStatusCode());
-    }
-
-    public function testTreePermissionsAndLockStatesControlTheItemsEditor(): void
-    {
-        $this->hiddenTrees = [2];
-        self::assertSame(403, $this->get('/graphing/trees/2/items')->getStatusCode());
-        $this->hiddenTrees = [];
-
-        self::assertSame(404, $this->get('/graphing/trees/99/items')->getStatusCode());
-
-        // Locked by actor: editable controls and escaped labels, zero inline scripts/handlers.
-        $locked = $this->get('/graphing/trees/2/items?saved=1');
-        self::assertSame(200, $locked->getStatusCode());
-        $html = (string) $locked->getContent();
-        self::assertStringContainsString('Trees [edit: Locked By Actor &lt;b&gt;]', $html);
-        self::assertStringContainsString('<output>Save Successful.</output>', $html);
-        self::assertStringContainsString('Branch &lt;img src=x&gt;', $html);
-        self::assertStringNotContainsString('<img src=x>', $html);
-        self::assertStringContainsString('Add Branch', $html);
-        $dom = new \DOMDocument();
-        self::assertTrue(@$dom->loadHTML($html));
-        $xpath = new \DOMXPath($dom);
-        self::assertSame(0, $xpath->query('//script[not(@src)] | //@*[starts-with(name(), "on")]')->length);
-        // Move dropdown for branch 21 omits both itself and its descendant 23, while 23 can move to Root or 21.
-        // Untitled branch 24 stays visible in the table row for repair/deletion but is excluded from all parent dropdowns.
-        self::assertSame(1, $xpath->query('//tr[@data-node-id="tbranch:24"]')->length);
-        self::assertSame(0, $xpath->query('//select/option[@value="tbranch:24"]')->length);
-        self::assertSame(0, $xpath->query('//select[@id="move-parent-21"]/option[@value="tbranch:21" or @value="tbranch:23"]')->length);
-        self::assertSame(1, $xpath->query('//select[@id="move-parent-23"]/option[@value="tbranch:21"]')->length);
-
-        // Locked by another user: read-only items and warning message.
-        $other = (string) $this->get('/graphing/trees/3/items')->getContent();
-        self::assertStringContainsString('other &lt;script&gt;', $other);
-        self::assertStringContainsString('To edit the tree, you must first unlock it and then lock it as yourself', $other);
-        self::assertStringNotContainsString('operation" value="create_node"', $other);
-
-        // Unlocked tree: read-only items and prompt to lock first; POST returns 409 without writing.
-        $unlocked = (string) $this->get('/graphing/trees/4/items')->getContent();
-        self::assertStringContainsString('To Edit this tree, you must first lock it by pressing the Edit Tree button.', $unlocked);
-        $refused = $this->post('/graphing/trees/4/items', [
-            '_token' => 'csrf-token',
-            'operation' => 'create_node',
-            'id' => '#',
-            'position' => '0',
-            'text' => 'Blocked',
-        ]);
-        self::assertSame(409, $refused->getStatusCode());
-        self::assertSame([], $this->operations);
-    }
-
-    public function testHtmlFormAndNodeEndpointsValidateCsrfMethodsAndForgedSuffixes(): void
-    {
-        // Missing CSRF token on HTML form -> 422, on AJAX node endpoint -> 403.
-        self::assertSame(422, $this->post('/graphing/trees/2/items', [
-            'operation' => 'create_node',
-            'id' => '#',
-            'position' => '0',
-            'text' => 'No Token',
-        ])->getStatusCode());
-        self::assertSame(403, $this->post('/graphing/trees/nodes/create_node', [
-            'tree_id' => '2',
-            'id' => '#',
-            'position' => '0',
-            'text' => 'No Token',
-        ])->getStatusCode());
-
-        // Method enforcement on node and available endpoints.
-        self::assertSame(405, $this->get('/graphing/trees/nodes/delete_node?tree_id=2&id=tbranch:21')->getStatusCode());
-        self::assertSame(405, $this->post('/graphing/trees/nodes/get_node', ['tree_id' => '2', 'id' => '#'])->getStatusCode());
-        self::assertSame(405, $this->post('/graphing/trees/available/sites', [])->getStatusCode());
-
-        // Forged leaf suffix on a branch must be refused with 403 so recursive branch deletion cannot be bypassed.
-        self::assertSame(403, $this->post('/graphing/trees/nodes/delete_node', [
-            '_token' => 'csrf-token',
-            'tree_id' => '2',
-            'id' => 'tbranch:21_thost:7',
-        ])->getStatusCode());
-
-        // Cross-tree branch reference on tree 2's item form is refused.
-        self::assertSame(403, $this->post('/graphing/trees/2/items', [
-            '_token' => 'csrf-token',
-            'operation' => 'set_branch_sort',
-            'nodeid' => 'tbranch:31',
-            'type' => 'alpha',
-        ])->getStatusCode());
-        self::assertSame([], $this->operations);
-
-        // Unsigned 64-bit BIGINT branch identifier succeeds when locked by actor.
-        $renamed = $this->post('/graphing/trees/nodes/rename_node', [
-            '_token' => 'csrf-token',
-            'tree_id' => '2',
-            'id' => 'tbranch:18446744073709551615',
-            'text' => 'Bigint Branch',
-        ]);
-        self::assertSame(200, $renamed->getStatusCode());
-        self::assertSame('{"id":"tbranch:18446744073709551615","result":"true"}', $renamed->getContent());
-
-        // HTML form create_node redirects 303 back to items page.
-        $created = $this->post('/graphing/trees/2/items', [
-            '_token' => 'csrf-token',
-            'operation' => 'create_node',
-            'id' => '#',
-            'position' => '0',
-            'text' => 'Core Network',
-        ]);
-        self::assertSame(303, $created->getStatusCode());
-        self::assertSame('/graphing/trees/2/items?saved=1', $created->headers->get('Location'));
-        self::assertCount(2, $this->operations);
-
-        // Read endpoints return expected payloads.
-        self::assertSame('hsgt', $this->get('/graphing/trees/nodes/get_host_sort?nodeid=tbranch:22_thost:7')->getContent());
-        self::assertSame('alpha', $this->get('/graphing/trees/nodes/get_branch_sort?nodeid=tbranch:21')->getContent());
-        self::assertStringContainsString('North &amp; HQ', (string) $this->get('/graphing/trees/available/sites')->getContent());
-
-        // Cycle moves, blank renames, bare-branch copies and mismatched sort node kinds are rejected before editor->perform().
-        $beforeCount = count($this->operations);
-        self::assertSame(400, $this->post('/graphing/trees/nodes/move_node', [
-            '_token' => 'csrf-token',
-            'tree_id' => '2',
-            'id' => 'tbranch:21',
-            'parent' => 'tbranch:23',
-            'position' => '0',
-        ])->getStatusCode());
-        self::assertSame(422, $this->post('/graphing/trees/2/items', [
-            '_token' => 'csrf-token',
-            'operation' => 'move_node',
-            'id' => 'tbranch:21',
-            'parent' => 'tbranch:23',
-            'position' => '0',
-        ])->getStatusCode());
-        self::assertSame(400, $this->post('/graphing/trees/nodes/rename_node', [
-            '_token' => 'csrf-token',
-            'tree_id' => '2',
-            'id' => 'tbranch:21',
-            'text' => '   ',
-        ])->getStatusCode());
-        self::assertSame(400, $this->post('/graphing/trees/nodes/copy_node', [
-            '_token' => 'csrf-token',
-            'tree_id' => '2',
-            'id' => 'tbranch:21',
-            'parent' => '#',
-            'position' => '0',
-        ])->getStatusCode());
-        self::assertSame(400, $this->post('/graphing/trees/nodes/set_host_sort', [
-            '_token' => 'csrf-token',
-            'nodeid' => 'tbranch:21',
-            'type' => 'hsdq',
-        ])->getStatusCode());
-        self::assertSame(400, $this->post('/graphing/trees/nodes/set_branch_sort', [
-            '_token' => 'csrf-token',
-            'nodeid' => 'tbranch:22',
-            'type' => 'alpha',
-        ])->getStatusCode());
-        self::assertCount($beforeCount, $this->operations);
-    }
-
-    public function testLegacyTreesEndpointRedirectsGetsAndExpiresPosts(): void
-    {
-        self::assertSame('/graphing/trees?filter=alpha&rows=50&page=2', $this->get('/graphing/trees/legacy?filter=alpha&rows=50&page=2&header=false')->headers->get('Location'));
-        self::assertSame('/graphing/trees', $this->get('/graphing/trees/legacy?clear=true&filter=alpha')->headers->get('Location'));
-        self::assertSame('/graphing/trees/new', $this->get('/graphing/trees/legacy?action=edit')->headers->get('Location'));
-        self::assertSame('/graphing/trees/2/items', $this->get('/graphing/trees/legacy?action=edit&id=2')->headers->get('Location'));
-        self::assertSame('/graphing/trees/available/hosts?filter=core&site_id=1', $this->get('/graphing/trees/legacy?action=hosts&filter=core&site_id=1')->headers->get('Location'));
-        self::assertSame('/graphing/trees/nodes/get_node?tree_id=2&id=%23', $this->get('/graphing/trees/legacy?action=get_node&tree_id=2&id=%23')->headers->get('Location'));
-
-        foreach (['save', 'actions', 'lock', 'unlock', 'sortasc', 'tree_up', 'ajax_dnd'] as $expired) {
-            self::assertSame(409, $this->get('/graphing/trees/legacy?action=' . $expired)->getStatusCode(), $expired);
-            self::assertSame(409, $this->post('/graphing/trees/legacy?action=' . $expired, ['action' => $expired])->getStatusCode(), $expired);
-        }
-        self::assertSame(409, $this->post('/graphing/trees/legacy', ['action' => 'delete_node'])->getStatusCode());
-        self::assertSame(405, $this->get('/graphing/trees/legacy?action=delete_node&id=tbranch:21')->getStatusCode());
-        self::assertSame(400, $this->get('/graphing/trees/legacy?action=edit&id=bad')->getStatusCode());
-    }
-
     /** @return iterable<string, array{?\Throwable, int, int, int}> the refusal, how often the session answers and the statuses */
     public static function pageRefusals(): iterable
     {
@@ -465,25 +282,6 @@ final class TreeItemsRoutesTest extends TestCase
         yield 'permission check unavailable' => [new \RuntimeException('private database detail'), PHP_INT_MAX, 502, 502];
         // The route's realm check saw the session; the page no longer does.
         yield 'session gone after the route check' => [null, 1, 401, 401];
-    }
-
-    #[DataProvider('pageRefusals')]
-    public function testThePagesOwnPermissionCheckStopsEveryEndpoint(?\Throwable $refusal, int $sessionReads, int $items, int $endpoints): void
-    {
-        $this->accessFailure = $refusal;
-
-        foreach ([
-            '/graphing/trees/2/items' => $items,
-            '/graphing/trees/nodes/get_node?tree_id=2&id=%23' => $endpoints,
-            '/graphing/trees/available/sites' => $endpoints,
-        ] as $path => $status) {
-            $this->sessionReads = $sessionReads;
-            $response = $this->get($path);
-            self::assertSame($status, $response->getStatusCode(), $path);
-            self::assertStringNotContainsString('private database detail', (string) $response->getContent(), $path);
-            self::assertStringNotContainsString('North', (string) $response->getContent(), $path);
-        }
-        self::assertSame([], $this->operations);
     }
 
     /** @return iterable<string, array{string, int, string}> */
@@ -497,15 +295,6 @@ final class TreeItemsRoutesTest extends TestCase
         yield 'available: search as a list' => ['/graphing/trees/available/graphs?filter[]=x', 400, ''];
     }
 
-    #[DataProvider('refusedRequests')]
-    public function testARequestForSomethingThePageDoesNotOfferIsRefused(string $path, int $status, string $message): void
-    {
-        $response = $this->get($path);
-
-        self::assertSame($status, $response->getStatusCode());
-        self::assertSame($message, $response->getContent());
-    }
-
     /** @return iterable<string, array{string, \Throwable, int, string}> */
     public static function failedReads(): iterable
     {
@@ -517,27 +306,6 @@ final class TreeItemsRoutesTest extends TestCase
         yield 'available: session ended' => ['/graphing/trees/available/sites', new TreeAccessDenied(true), 401, 'Access denied.'];
         yield 'available: filter' => ['/graphing/trees/available/sites', new \InvalidArgumentException(), 400, ''];
         yield 'available: unavailable' => ['/graphing/trees/available/sites', $broken, 502, ''];
-    }
-
-    #[DataProvider('failedReads')]
-    public function testAReadThatFailsIsReportedWithoutItsDetail(string $path, \Throwable $failure, int $status, string $message): void
-    {
-        $this->readFailure = $failure;
-
-        $response = $this->get($path);
-
-        self::assertSame($status, $response->getStatusCode());
-        self::assertSame($message, $response->getContent());
-    }
-
-    public function testATreeThatCannotBeReadIsNotShown(): void
-    {
-        $this->storeFailure = new \RuntimeException('private database detail');
-
-        $response = $this->get('/graphing/trees/2/items');
-
-        self::assertSame(502, $response->getStatusCode());
-        self::assertSame('Unable to load the tree. Reload before retrying.', $response->getContent());
     }
 
     /** @return iterable<string, array{int, array<string, string>, ?\Throwable, int, string}> */
@@ -554,34 +322,6 @@ final class TreeItemsRoutesTest extends TestCase
         yield 'unknown outcome' => [2, $rename, new \RuntimeException('private database detail'), 502, 'Save outcome is uncertain. Reload before retrying.'];
     }
 
-    /** @param array<string, string> $fields */
-    #[DataProvider('refusedItemChanges')]
-    public function testARefusedItemChangeSaysWhy(int $tree, array $fields, ?\Throwable $failure, int $status, string $message): void
-    {
-        $this->writeFailure = $failure;
-
-        $response = $this->post('/graphing/trees/' . $tree . '/items', $fields + ['_token' => 'csrf-token']);
-
-        self::assertSame($status, $response->getStatusCode());
-        self::assertStringContainsString($message, (string) $response->getContent());
-        self::assertStringNotContainsString('private database detail', (string) $response->getContent());
-        self::assertNull($response->headers->get('Location'));
-        self::assertSame([], $this->operations);
-    }
-
-    public function testASavedItemChangeKeepsTheSearchPanesFilters(): void
-    {
-        $response = $this->post('/graphing/trees/2/items?sfilter=north&site_id=1,2&gfilter=', [
-            'operation' => 'rename_node',
-            'id' => 'tbranch:21',
-            'text' => 'Renamed',
-            '_token' => 'csrf-token',
-        ]);
-
-        self::assertSame(303, $response->getStatusCode());
-        self::assertSame('/graphing/trees/2/items?saved=1&sfilter=north&site_id=1,2', str_replace('%2C', ',', (string) $response->headers->get('Location')));
-    }
-
     /** @return iterable<string, array{\Throwable, int}> */
     public static function failedNodeOperations(): iterable
     {
@@ -589,17 +329,6 @@ final class TreeItemsRoutesTest extends TestCase
         yield 'session ended' => [new TreeAccessDenied(true), 401];
         yield 'invalid' => [new \InvalidArgumentException('private detail'), 400];
         yield 'unknown outcome' => [new \RuntimeException('private detail'), 502];
-    }
-
-    #[DataProvider('failedNodeOperations')]
-    public function testAFailedNodeOperationAnswersWithItsStatusAlone(\Throwable $failure, int $status): void
-    {
-        $this->writeFailure = $failure;
-
-        $response = $this->node('rename_node', ['id' => 'tbranch:21', 'text' => 'Renamed']);
-
-        self::assertSame($status, $response->getStatusCode());
-        self::assertSame($status === 400 || $status === 502 ? '' : 'Access denied.', $response->getContent());
     }
 
     /** @return iterable<string, array{string, array<string, string>, string}> */
@@ -612,41 +341,316 @@ final class TreeItemsRoutesTest extends TestCase
     }
 
     /** @param array<string, string> $fields */
-    #[DataProvider('unusableAnswers')]
-    public function testAnAnswerThatDoesNotConfirmTheChangeIsAFailure(string $action, array $fields, string $answer): void
-    {
-        $this->answer = $answer;
-
-        $response = $this->node($action, $fields);
-
-        self::assertSame(502, $response->getStatusCode());
-        self::assertSame('', $response->getContent());
-    }
-
-    public function testACopyAndAChildListAnswerInTheirOwnForms(): void
-    {
-        $this->answer = 'tbranch:26';
-        $copy = $this->node('copy_node', ['id' => 'tbranch:22_thost:7', 'parent' => '#', 'position' => '0']);
-        self::assertSame(['tbranch:26', 'text/plain; charset=UTF-8'], [$copy->getContent(), $copy->headers->get('Content-Type')]);
-
-        $head = $this->kernel->handle(Request::create('/graphing/trees/nodes/get_node?tree_id=2&id=%23', 'HEAD'));
-        self::assertSame([200, ''], [$head->getStatusCode(), $head->getContent()]);
-    }
-
-    /** @param array<string, string> $fields */
-    private function node(string $action, array $fields): Response
+    protected function node(string $action, array $fields): Response
     {
         return $this->post('/graphing/trees/nodes/' . $action, $fields + ['tree_id' => '2', '_token' => 'csrf-token']);
     }
 
-    private function get(string $uri): Response
+    protected function get(string $uri): Response
     {
         return $this->kernel->handle(Request::create($uri));
     }
 
     /** @param array<string, mixed> $body */
-    private function post(string $uri, array $body): Response
+    protected function post(string $uri, array $body): Response
     {
         return $this->kernel->handle(Request::create($uri, 'POST', $body, server: ['HTTP_ORIGIN' => 'http://localhost']));
     }
 }
+
+pest()->extend(TreeItemsRoutesFixture::class);
+
+dataset('page refusals', TreeItemsRoutesFixture::pageRefusals(...));
+
+dataset('refused requests', TreeItemsRoutesFixture::refusedRequests(...));
+
+dataset('failed reads', TreeItemsRoutesFixture::failedReads(...));
+
+dataset('refused item changes', TreeItemsRoutesFixture::refusedItemChanges(...));
+
+dataset('failed node operations', TreeItemsRoutesFixture::failedNodeOperations(...));
+
+dataset('unusable answers', TreeItemsRoutesFixture::unusableAnswers(...));
+
+test('anonymous and unauthorized requests are refused before reading nodes', function (): void {
+    foreach ([[null, false, 401], [new Actor(42, 'operator'), true, 403]] as [$actor, $denied, $status]) {
+        $this->actor = $actor;
+        $this->denied = $denied;
+        expect($this->get('/graphing/trees/2/items')->getStatusCode())->toBe($status);
+        expect($this->get('/graphing/trees/nodes/get_node?tree_id=2&id=%23')->getStatusCode())->toBe($status);
+        expect($this->get('/graphing/trees/available/sites')->getStatusCode())->toBe($status);
+        expect($this->get('/graphing/trees/legacy?action=edit&id=2')->getStatusCode())->toBe($status);
+        expect($this->post('/graphing/trees/nodes/create_node', ['tree_id' => '2', 'id' => '#', 'position' => '0', 'text' => 'Root', '_token' => 'csrf-token'])->getStatusCode())->toBe($status);
+    }
+    expect($this->operations)->toBe([]);
+});
+
+test('the legacy address refuses an account whose tree access ended after the route grant', function (): void {
+    $this->revoked = true;
+
+    expect($this->get('/graphing/trees/legacy?action=edit&id=2')->getStatusCode())->toBe(403);
+});
+
+test('tree permissions and lock states control the items editor', function (): void {
+    $this->hiddenTrees = [2];
+    expect($this->get('/graphing/trees/2/items')->getStatusCode())->toBe(403);
+    $this->hiddenTrees = [];
+
+    expect($this->get('/graphing/trees/99/items')->getStatusCode())->toBe(404);
+
+    // Locked by actor: editable controls and escaped labels, zero inline scripts/handlers.
+    $locked = $this->get('/graphing/trees/2/items?saved=1');
+    expect($locked->getStatusCode())->toBe(200);
+    $html = (string) $locked->getContent();
+    expect($html)->toContain('Trees [edit: Locked By Actor &lt;b&gt;]');
+    expect($html)->toContain('<output>Save Successful.</output>');
+    expect($html)->toContain('Branch &lt;img src=x&gt;');
+    self::assertStringNotContainsString('<img src=x>', $html);
+    expect($html)->toContain('Add Branch');
+    $dom = new \DOMDocument();
+    expect(@$dom->loadHTML($html))->toBeTrue();
+    $xpath = new \DOMXPath($dom);
+    expect($xpath->query('//script[not(@src)] | //@*[starts-with(name(), "on")]')->length)->toBe(0);
+    // Move dropdown for branch 21 omits both itself and its descendant 23, while 23 can move to Root or 21.
+    // Untitled branch 24 stays visible in the table row for repair/deletion but is excluded from all parent dropdowns.
+    expect($xpath->query('//tr[@data-node-id="tbranch:24"]')->length)->toBe(1);
+    expect($xpath->query('//select/option[@value="tbranch:24"]')->length)->toBe(0);
+    expect($xpath->query('//select[@id="move-parent-21"]/option[@value="tbranch:21" or @value="tbranch:23"]')->length)->toBe(0);
+    expect($xpath->query('//select[@id="move-parent-23"]/option[@value="tbranch:21"]')->length)->toBe(1);
+
+    // Locked by another user: read-only items and warning message.
+    $other = (string) $this->get('/graphing/trees/3/items')->getContent();
+    expect($other)->toContain('other &lt;script&gt;');
+    expect($other)->toContain('To edit the tree, you must first unlock it and then lock it as yourself');
+    self::assertStringNotContainsString('operation" value="create_node"', $other);
+
+    // Unlocked tree: read-only items and prompt to lock first; POST returns 409 without writing.
+    $unlocked = (string) $this->get('/graphing/trees/4/items')->getContent();
+    expect($unlocked)->toContain('To Edit this tree, you must first lock it by pressing the Edit Tree button.');
+    $refused = $this->post('/graphing/trees/4/items', [
+        '_token' => 'csrf-token',
+        'operation' => 'create_node',
+        'id' => '#',
+        'position' => '0',
+        'text' => 'Blocked',
+    ]);
+    expect($refused->getStatusCode())->toBe(409);
+    expect($this->operations)->toBe([]);
+});
+
+test('html form and node endpoints validate csrf methods and forged suffixes', function (): void {
+    // Missing CSRF token on HTML form -> 422, on AJAX node endpoint -> 403.
+    expect($this->post('/graphing/trees/2/items', [
+        'operation' => 'create_node',
+        'id' => '#',
+        'position' => '0',
+        'text' => 'No Token',
+    ])->getStatusCode())->toBe(422);
+    expect($this->post('/graphing/trees/nodes/create_node', [
+        'tree_id' => '2',
+        'id' => '#',
+        'position' => '0',
+        'text' => 'No Token',
+    ])->getStatusCode())->toBe(403);
+
+    // Method enforcement on node and available endpoints.
+    expect($this->get('/graphing/trees/nodes/delete_node?tree_id=2&id=tbranch:21')->getStatusCode())->toBe(405);
+    expect($this->post('/graphing/trees/nodes/get_node', ['tree_id' => '2', 'id' => '#'])->getStatusCode())->toBe(405);
+    expect($this->post('/graphing/trees/available/sites', [])->getStatusCode())->toBe(405);
+
+    // Forged leaf suffix on a branch must be refused with 403 so recursive branch deletion cannot be bypassed.
+    expect($this->post('/graphing/trees/nodes/delete_node', [
+        '_token' => 'csrf-token',
+        'tree_id' => '2',
+        'id' => 'tbranch:21_thost:7',
+    ])->getStatusCode())->toBe(403);
+
+    // Cross-tree branch reference on tree 2's item form is refused.
+    expect($this->post('/graphing/trees/2/items', [
+        '_token' => 'csrf-token',
+        'operation' => 'set_branch_sort',
+        'nodeid' => 'tbranch:31',
+        'type' => 'alpha',
+    ])->getStatusCode())->toBe(403);
+    expect($this->operations)->toBe([]);
+
+    // Unsigned 64-bit BIGINT branch identifier succeeds when locked by actor.
+    $renamed = $this->post('/graphing/trees/nodes/rename_node', [
+        '_token' => 'csrf-token',
+        'tree_id' => '2',
+        'id' => 'tbranch:18446744073709551615',
+        'text' => 'Bigint Branch',
+    ]);
+    expect($renamed->getStatusCode())->toBe(200);
+    expect($renamed->getContent())->toBe('{"id":"tbranch:18446744073709551615","result":"true"}');
+
+    // HTML form create_node redirects 303 back to items page.
+    $created = $this->post('/graphing/trees/2/items', [
+        '_token' => 'csrf-token',
+        'operation' => 'create_node',
+        'id' => '#',
+        'position' => '0',
+        'text' => 'Core Network',
+    ]);
+    expect($created->getStatusCode())->toBe(303);
+    expect($created->headers->get('Location'))->toBe('/graphing/trees/2/items?saved=1');
+    expect($this->operations)->toHaveCount(2);
+
+    // Read endpoints return expected payloads.
+    expect($this->get('/graphing/trees/nodes/get_host_sort?nodeid=tbranch:22_thost:7')->getContent())->toBe('hsgt');
+    expect($this->get('/graphing/trees/nodes/get_branch_sort?nodeid=tbranch:21')->getContent())->toBe('alpha');
+    expect((string) $this->get('/graphing/trees/available/sites')->getContent())->toContain('North &amp; HQ');
+
+    // Cycle moves, blank renames, bare-branch copies and mismatched sort node kinds are rejected before editor->perform().
+    $beforeCount = count($this->operations);
+    expect($this->post('/graphing/trees/nodes/move_node', [
+        '_token' => 'csrf-token',
+        'tree_id' => '2',
+        'id' => 'tbranch:21',
+        'parent' => 'tbranch:23',
+        'position' => '0',
+    ])->getStatusCode())->toBe(400);
+    expect($this->post('/graphing/trees/2/items', [
+        '_token' => 'csrf-token',
+        'operation' => 'move_node',
+        'id' => 'tbranch:21',
+        'parent' => 'tbranch:23',
+        'position' => '0',
+    ])->getStatusCode())->toBe(422);
+    expect($this->post('/graphing/trees/nodes/rename_node', [
+        '_token' => 'csrf-token',
+        'tree_id' => '2',
+        'id' => 'tbranch:21',
+        'text' => '   ',
+    ])->getStatusCode())->toBe(400);
+    expect($this->post('/graphing/trees/nodes/copy_node', [
+        '_token' => 'csrf-token',
+        'tree_id' => '2',
+        'id' => 'tbranch:21',
+        'parent' => '#',
+        'position' => '0',
+    ])->getStatusCode())->toBe(400);
+    expect($this->post('/graphing/trees/nodes/set_host_sort', [
+        '_token' => 'csrf-token',
+        'nodeid' => 'tbranch:21',
+        'type' => 'hsdq',
+    ])->getStatusCode())->toBe(400);
+    expect($this->post('/graphing/trees/nodes/set_branch_sort', [
+        '_token' => 'csrf-token',
+        'nodeid' => 'tbranch:22',
+        'type' => 'alpha',
+    ])->getStatusCode())->toBe(400);
+    expect($this->operations)->toHaveCount($beforeCount);
+});
+
+test('legacy trees endpoint redirects gets and expires posts', function (): void {
+    expect($this->get('/graphing/trees/legacy?filter=alpha&rows=50&page=2&header=false')->headers->get('Location'))->toBe('/graphing/trees?filter=alpha&rows=50&page=2');
+    expect($this->get('/graphing/trees/legacy?clear=true&filter=alpha')->headers->get('Location'))->toBe('/graphing/trees');
+    expect($this->get('/graphing/trees/legacy?action=edit')->headers->get('Location'))->toBe('/graphing/trees/new');
+    expect($this->get('/graphing/trees/legacy?action=edit&id=2')->headers->get('Location'))->toBe('/graphing/trees/2/items');
+    expect($this->get('/graphing/trees/legacy?action=hosts&filter=core&site_id=1')->headers->get('Location'))->toBe('/graphing/trees/available/hosts?filter=core&site_id=1');
+    expect($this->get('/graphing/trees/legacy?action=get_node&tree_id=2&id=%23')->headers->get('Location'))->toBe('/graphing/trees/nodes/get_node?tree_id=2&id=%23');
+
+    foreach (['save', 'actions', 'lock', 'unlock', 'sortasc', 'tree_up', 'ajax_dnd'] as $expired) {
+        expect($this->get('/graphing/trees/legacy?action=' . $expired)->getStatusCode())->toBe(409, $expired);
+        expect($this->post('/graphing/trees/legacy?action=' . $expired, ['action' => $expired])->getStatusCode())->toBe(409, $expired);
+    }
+    expect($this->post('/graphing/trees/legacy', ['action' => 'delete_node'])->getStatusCode())->toBe(409);
+    expect($this->get('/graphing/trees/legacy?action=delete_node&id=tbranch:21')->getStatusCode())->toBe(405);
+    expect($this->get('/graphing/trees/legacy?action=edit&id=bad')->getStatusCode())->toBe(400);
+});
+
+test('the pages own permission check stops every endpoint', function (?\Throwable $refusal, int $sessionReads, int $items, int $endpoints): void {
+    $this->accessFailure = $refusal;
+
+    foreach ([
+        '/graphing/trees/2/items' => $items,
+        '/graphing/trees/nodes/get_node?tree_id=2&id=%23' => $endpoints,
+        '/graphing/trees/available/sites' => $endpoints,
+    ] as $path => $status) {
+        $this->sessionReads = $sessionReads;
+        $response = $this->get($path);
+        expect($response->getStatusCode())->toBe($status, $path);
+        self::assertStringNotContainsString('private database detail', (string) $response->getContent(), $path);
+        self::assertStringNotContainsString('North', (string) $response->getContent(), $path);
+    }
+    expect($this->operations)->toBe([]);
+})->with('page refusals');
+
+test('a request for something the page does not offer is refused', function (string $path, int $status, string $message): void {
+    $response = $this->get($path);
+
+    expect($response->getStatusCode())->toBe($status);
+    expect($response->getContent())->toBe($message);
+})->with('refused requests');
+
+test('a read that fails is reported without its detail', function (string $path, \Throwable $failure, int $status, string $message): void {
+    $this->readFailure = $failure;
+
+    $response = $this->get($path);
+
+    expect($response->getStatusCode())->toBe($status);
+    expect($response->getContent())->toBe($message);
+})->with('failed reads');
+
+test('a tree that cannot be read is not shown', function (): void {
+    $this->storeFailure = new \RuntimeException('private database detail');
+
+    $response = $this->get('/graphing/trees/2/items');
+
+    expect($response->getStatusCode())->toBe(502);
+    expect($response->getContent())->toBe('Unable to load the tree. Reload before retrying.');
+});
+
+/** @param array<string, string> $fields */
+test('a refused item change says why', function (int $tree, array $fields, ?\Throwable $failure, int $status, string $message): void {
+    $this->writeFailure = $failure;
+
+    $response = $this->post('/graphing/trees/' . $tree . '/items', $fields + ['_token' => 'csrf-token']);
+
+    expect($response->getStatusCode())->toBe($status);
+    expect((string) $response->getContent())->toContain($message);
+    self::assertStringNotContainsString('private database detail', (string) $response->getContent());
+    expect($response->headers->get('Location'))->toBeNull();
+    expect($this->operations)->toBe([]);
+})->with('refused item changes');
+
+test('a saved item change keeps the search panes filters', function (): void {
+    $response = $this->post('/graphing/trees/2/items?sfilter=north&site_id=1,2&gfilter=', [
+        'operation' => 'rename_node',
+        'id' => 'tbranch:21',
+        'text' => 'Renamed',
+        '_token' => 'csrf-token',
+    ]);
+
+    expect($response->getStatusCode())->toBe(303);
+    expect(str_replace('%2C', ',', (string) $response->headers->get('Location')))->toBe('/graphing/trees/2/items?saved=1&sfilter=north&site_id=1,2');
+});
+
+test('a failed node operation answers with its status alone', function (\Throwable $failure, int $status): void {
+    $this->writeFailure = $failure;
+
+    $response = $this->node('rename_node', ['id' => 'tbranch:21', 'text' => 'Renamed']);
+
+    expect($response->getStatusCode())->toBe($status);
+    expect($response->getContent())->toBe($status === 400 || $status === 502 ? '' : 'Access denied.');
+})->with('failed node operations');
+
+/** @param array<string, string> $fields */
+test('an answer that does not confirm the change is a failure', function (string $action, array $fields, string $answer): void {
+    $this->answer = $answer;
+
+    $response = $this->node($action, $fields);
+
+    expect($response->getStatusCode())->toBe(502);
+    expect($response->getContent())->toBe('');
+})->with('unusable answers');
+
+test('a copy and a child list answer in their own forms', function (): void {
+    $this->answer = 'tbranch:26';
+    $copy = $this->node('copy_node', ['id' => 'tbranch:22_thost:7', 'parent' => '#', 'position' => '0']);
+    expect([$copy->getContent(), $copy->headers->get('Content-Type')])->toBe(['tbranch:26', 'text/plain; charset=UTF-8']);
+
+    $head = $this->kernel->handle(Request::create('/graphing/trees/nodes/get_node?tree_id=2&id=%23', 'HEAD'));
+    expect([$head->getStatusCode(), $head->getContent()])->toBe([200, '']);
+});

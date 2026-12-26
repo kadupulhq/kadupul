@@ -13,7 +13,6 @@ use Kadupul\IdentityAccess\Contract\LocalePreference;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Infrastructure\Symfony\LocaleSubscriber;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -30,11 +29,11 @@ use Symfony\Component\HttpKernel\HttpKernelInterface;
  * weighted list, and its first range by weight that names a locale with a
  * catalog wins. Each of those cases notes what the first-entry rule chose.
  */
-final class LegacyLocaleResolutionTest extends TestCase
+abstract class LegacyLocaleResolutionFixture extends TestCase
 {
-    private const ROOT = __DIR__ . '/../..';
+    protected const ROOT = __DIR__ . '/../..';
 
-    private static ?string $base = null;
+    protected static ?string $base = null;
 
     public static function setUpBeforeClass(): void
     {
@@ -68,20 +67,6 @@ final class LegacyLocaleResolutionTest extends TestCase
         rmdir($base . '/var/cache');
         rmdir($base . '/var');
         rmdir($base);
-    }
-
-    /**
-     * @param array<string, mixed> $fixture
-     * @param array<string, mixed> $expected
-     */
-    #[DataProvider('scenarios')]
-    public function testLegacyBootstrapSelectsTheCharacterizedLocale(array $fixture, array $expected): void
-    {
-        $result = self::bootstrap($fixture);
-        foreach ($expected as $key => $value) {
-            self::assertArrayHasKey($key, $result);
-            self::assertSame($value, $result[$key], $key);
-        }
     }
 
     /** @return iterable<string, array{array<string, mixed>, array<string, mixed>}> */
@@ -256,47 +241,6 @@ final class LegacyLocaleResolutionTest extends TestCase
         ];
     }
 
-    /**
-     * The same settings, forced language, saved preference, Accept-Language
-     * and plugins reach a Symfony route through LocaleSubscriber, which must
-     * show the language the legacy page shows.
-     *
-     * @param array<string, mixed> $fixture
-     */
-    #[DataProvider('sharedSources')]
-    public function testSymfonyRoutesShowTheLegacyLanguage(array $fixture, string $symfony): void
-    {
-        $legacy = self::bootstrap($fixture)['CACTI_LOCALE'];
-        self::assertSame($symfony, match ($legacy) {
-            'en-US' => 'en',
-            'fr-FR' => 'fr',
-            default => str_replace('-', '_', $legacy),
-        });
-
-        $pdo = new \PDO('sqlite::memory:');
-        $pdo->exec('CREATE TABLE settings (name TEXT, value TEXT); CREATE TABLE plugin_config (id INTEGER PRIMARY KEY, directory TEXT)');
-        foreach ($fixture['settings'] ?? [] as $name => $value) {
-            $pdo->prepare('INSERT INTO settings VALUES (?, ?)')->execute([$name, $value]);
-        }
-        foreach ($fixture['plugins'] ?? [] as $directory) {
-            $pdo->prepare('INSERT INTO plugin_config (directory) VALUES (?)')->execute([$directory]);
-        }
-        $database = $this->createStub(DatabaseConnection::class);
-        $database->method('get')->willReturn($pdo);
-        $preference = $this->createStub(LocalePreference::class);
-        $preference->method('preferredLocale')->willReturn($fixture['saved'][7]['user_language'] ?? null);
-        $configuration = $this->createStub(LegacyConfiguration::class);
-        $configuration->method('values')->willReturn(['forced_locale' => $fixture['forced'] ?? null]);
-        $request = Request::create('/inventory/sites', 'GET', [], ['Cacti' => 'fixture']);
-        $request->attributes->set('_route', 'inventory_sites');
-        if (array_key_exists('accept', $fixture)) {
-            $request->headers->set('Accept-Language', $fixture['accept']);
-        }
-        (new LocaleSubscriber($preference, $database, $configuration, (string) self::$base))->onRequest(new RequestEvent($this->createStub(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST));
-
-        self::assertSame($symfony, $request->attributes->get('_locale'));
-    }
-
     /** @return iterable<string, array{array<string, mixed>, string}> */
     public static function sharedSources(): iterable
     {
@@ -327,7 +271,7 @@ final class LegacyLocaleResolutionTest extends TestCase
      * @param array<string, mixed> $fixture
      * @return array<string, mixed>
      */
-    private static function bootstrap(array $fixture): array
+    protected static function bootstrap(array $fixture): array
     {
         self::assertNotNull(self::$base);
         $command = [PHP_BINARY, '-d', 'error_reporting=' . (E_ALL & ~E_DEPRECATED), self::ROOT . '/tests/Fixtures/legacy-locale-native.php', realpath(self::ROOT), json_encode($fixture, JSON_THROW_ON_ERROR), self::$base];
@@ -345,3 +289,60 @@ final class LegacyLocaleResolutionTest extends TestCase
         return $result;
     }
 }
+
+pest()->extend(LegacyLocaleResolutionFixture::class);
+
+dataset('scenarios', LegacyLocaleResolutionFixture::scenarios(...));
+
+dataset('shared sources', LegacyLocaleResolutionFixture::sharedSources(...));
+
+/**
+ * @param array<string, mixed> $fixture
+ * @param array<string, mixed> $expected
+ */
+test('legacy bootstrap selects the characterized locale', function (array $fixture, array $expected): void {
+    $result = self::bootstrap($fixture);
+    foreach ($expected as $key => $value) {
+        self::assertArrayHasKey($key, $result);
+        expect($result[$key])->toBe($value, $key);
+    }
+})->with('scenarios');
+
+/**
+ * The same settings, forced language, saved preference, Accept-Language
+ * and plugins reach a Symfony route through LocaleSubscriber, which must
+ * show the language the legacy page shows.
+ *
+ * @param array<string, mixed> $fixture
+ */
+test('symfony routes show the legacy language', function (array $fixture, string $symfony): void {
+    $legacy = self::bootstrap($fixture)['CACTI_LOCALE'];
+    expect(match ($legacy) {
+        'en-US' => 'en',
+        'fr-FR' => 'fr',
+        default => str_replace('-', '_', $legacy),
+    })->toBe($symfony);
+
+    $pdo = new \PDO('sqlite::memory:');
+    $pdo->exec('CREATE TABLE settings (name TEXT, value TEXT); CREATE TABLE plugin_config (id INTEGER PRIMARY KEY, directory TEXT)');
+    foreach ($fixture['settings'] ?? [] as $name => $value) {
+        $pdo->prepare('INSERT INTO settings VALUES (?, ?)')->execute([$name, $value]);
+    }
+    foreach ($fixture['plugins'] ?? [] as $directory) {
+        $pdo->prepare('INSERT INTO plugin_config (directory) VALUES (?)')->execute([$directory]);
+    }
+    $database = $this->createStub(DatabaseConnection::class);
+    $database->method('get')->willReturn($pdo);
+    $preference = $this->createStub(LocalePreference::class);
+    $preference->method('preferredLocale')->willReturn($fixture['saved'][7]['user_language'] ?? null);
+    $configuration = $this->createStub(LegacyConfiguration::class);
+    $configuration->method('values')->willReturn(['forced_locale' => $fixture['forced'] ?? null]);
+    $request = Request::create('/inventory/sites', 'GET', [], ['Cacti' => 'fixture']);
+    $request->attributes->set('_route', 'inventory_sites');
+    if (array_key_exists('accept', $fixture)) {
+        $request->headers->set('Accept-Language', $fixture['accept']);
+    }
+    (new LocaleSubscriber($preference, $database, $configuration, (string) self::$base))->onRequest(new RequestEvent($this->createStub(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST));
+
+    expect($request->attributes->get('_locale'))->toBe($symfony);
+})->with('shared sources');

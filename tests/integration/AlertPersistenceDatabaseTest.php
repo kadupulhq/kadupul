@@ -18,11 +18,6 @@ declare(strict_types=1);
 
 namespace AlertPersistenceDatabaseTest;
 
-$applicationLoader = require dirname(__DIR__, 2) . '/include/vendor/autoload.php';
-// CI installs the application with --no-dev, so autoload-dev does not map the shared test fakes.
-$applicationLoader->addPsr4('Kadupul\\Tests\\', dirname(__DIR__) . '/Symfony/');
-
-use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Kadupul\Alerting\Application\EvaluateRules;
 use Kadupul\Alerting\Application\EvaluationReport;
@@ -43,10 +38,406 @@ use Kadupul\Alerting\Infrastructure\Dbal\DsstatsRateSource;
 use Kadupul\Tests\Alerting\Fakes\MockClockAdapter;
 use Kadupul\Tests\Alerting\Fakes\RecordingLogger;
 use Kadupul\Tests\Alerting\Fakes\StoredIncidents;
-use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
 
+$applicationLoader = require dirname(__DIR__, 2) . '/include/vendor/autoload.php';
+// CI installs the application with --no-dev, so autoload-dev does not map the shared test fakes.
+$applicationLoader->addPsr4('Kadupul\\Tests\\', dirname(__DIR__) . '/Symfony/');
 const TABLES = ['alert_rule', 'alert_rule_state', 'alert_incident', 'alert_notification', 'alert_baseline_sample', 'settings', 'host', 'data_local', 'data_template_data', 'data_template_rrd', 'data_source_stats_hourly_cache', 'data_source_stats_hourly_last'];
+
+const NOW = 1_800_000_000;
+const STEP = 300;
+
+beforeEach(function (): void {
+    $this->schema = '';
+    $dsn = getenv('KADUPUL_TEST_MYSQL_DSN');
+    if ($dsn === false || $dsn === '') {
+        $this->markTestSkipped('Set KADUPUL_TEST_MYSQL_DSN to a task-owned MariaDB or MySQL server; these alert persistence tests were not run.');
+    }
+    parse_str(str_replace(';', '&', substr($dsn, strlen('mysql:'))), $target);
+    $prefix = getenv('KADUPUL_TEST_MYSQL_ADMIN_USER') ? 'KADUPUL_TEST_MYSQL_ADMIN_' : 'KADUPUL_TEST_MYSQL_';
+    $this->schema = 'alert_persist_' . bin2hex(random_bytes(6));
+    $this->database = DriverManager::getConnection([
+        'driver' => 'pdo_mysql',
+        'host' => is_string($target['host'] ?? null) ? $target['host'] : '127.0.0.1',
+        'port' => (int) ($target['port'] ?? 3306),
+        'user' => (string) (getenv($prefix . 'USER') ?: 'root'),
+        'password' => (string) (getenv($prefix . 'PASSWORD') ?: ''),
+        'charset' => 'utf8mb4',
+    ]);
+    $this->database->executeStatement('CREATE DATABASE `' . $this->schema . '`');
+    $this->database->executeStatement('USE `' . $this->schema . '`');
+    // The legacy session modes (lib/database.php) so the shipped zero-date DDL loads on MySQL too.
+    $this->database->executeStatement("SET SESSION sql_mode = 'NO_ENGINE_SUBSTITUTION,ALLOW_INVALID_DATES'");
+    $this->database->executeStatement("SET time_zone = '+00:00'");
+
+    $sql = file_get_contents(dirname(__DIR__, 2) . '/cacti.sql');
+    expect($sql)->toBeString();
+    foreach (TABLES as $table) {
+        expect(preg_match('/^CREATE TABLE `?' . $table . '`? \(.*?^\s*\) [^;\n]*;/ms', $sql, $create))->toBe(1, $table);
+        $this->database->executeStatement(rtrim($create[0], ';'));
+    }
+    $this->database->insert('settings', ['name' => 'dsstats_enable', 'value' => 'on']);
+
+    $this->clock = new MockClock(new \DateTimeImmutable('@' . NOW));
+    $this->states = new CountingStates(new DbalRuleStateStore($this->database));
+    $this->incidents = new DbalIncidentRepository($this->database);
+});
+
+afterEach(function (): void {
+    if (isset($this->database)) {
+        if ($this->schema !== '') {
+            $this->database->executeStatement('DROP DATABASE IF EXISTS `' . $this->schema . '`');
+        }
+        $this->database->close();
+    }
+});
+
+function evaluate(?IncidentRepository $incidents = null, int $batchSize = 100, float $budgetSeconds = 30.0, ?RecordingLogger $logger = null): EvaluationReport
+{
+    $evaluate = new EvaluateRules(
+        new DsstatsRateSource(test()->database),
+        new DsstatsBaselineSource(test()->database),
+        new DbalRuleRepository(test()->database),
+        test()->states,
+        $incidents ?? test()->incidents,
+        new DbalNotificationQueue(test()->database),
+        new DbalEvaluationCursor(test()->database),
+        new MockClockAdapter(test()->clock),
+        new DbalTransactionRunner(test()->database),
+        $logger ?? new RecordingLogger(),
+    );
+
+    return $evaluate($batchSize, $budgetSeconds);
+}
+
+/** A device, a data source on it and a rule on its traffic_in (gt 90, clear 80). */
+function watch(int $ruleId, int $localDataId, int $hostId, int $forCycles = 1): void
+{
+    if ($hostId > 0 && test()->database->fetchOne('SELECT COUNT(*) FROM host WHERE id = ?', [$hostId]) == 0) {
+        test()->database->insert('host', ['id' => $hostId, 'description' => 'device ' . $hostId, 'hostname' => '192.0.2.' . $hostId]);
+    }
+    test()->database->insert('data_local', ['id' => $localDataId, 'host_id' => $hostId]);
+    test()->database->insert('data_template_data', ['local_data_id' => $localDataId, 'rrd_step' => STEP, 'name' => 'ds ' . $localDataId]);
+    test()->database->insert('data_template_rrd', ['local_data_id' => $localDataId, 'data_source_name' => 'traffic_in']);
+    test()->database->insert('alert_rule', ['id' => $ruleId, 'local_data_id' => $localDataId, 'rrd_name' => 'traffic_in', 'comparator' => 'gt', 'trigger_threshold' => 90, 'clear_threshold' => 80, 'for_cycles' => $forCycles]);
+}
+
+/** One dsstats cycle for the series; a NULL rate is a counter's first cycle after a restart. */
+function sample(int $localDataId, int $time, ?float $rate): void
+{
+    test()->database->executeStatement(
+        'INSERT INTO data_source_stats_hourly_cache (local_data_id, rrd_name, time, value) VALUES (?, ?, FROM_UNIXTIME(?), ?)',
+        [$localDataId, 'traffic_in', $time, $rate],
+    );
+    test()->database->executeStatement(
+        'INSERT INTO data_source_stats_hourly_last (local_data_id, rrd_name, value, calculated) VALUES (?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE value = VALUES(value), calculated = VALUES(calculated)',
+        [$localDataId, 'traffic_in', $rate, $rate],
+    );
+}
+
+function at(int $time): void
+{
+    test()->clock->sleep($time - test()->clock->now()->getTimestamp());
+}
+
+/** @return array<string, int|null>|false */
+function stateRow(int $ruleId): array|false
+{
+    $row = test()->database->fetchAssociative('SELECT incident_open, consecutive_breaches, consecutive_oks, is_unknown, last_observed_at FROM alert_rule_state WHERE rule_id = ?', [$ruleId]);
+
+    return $row === false ? false : array_map(static fn(mixed $value): ?int => $value === null ? null : (int) $value, $row);
+}
+
+/** @return list<string> the kind of each queued notification, oldest first */
+function notifications(): array
+{
+    return array_map('strval', test()->database->fetchFirstColumn('SELECT kind FROM alert_notification ORDER BY id'));
+}
+
+test('state and incident written in one transaction', function (): void {
+    watch(1, 101, 10, forCycles: 2);
+    $this->states->save(1, new RuleState(false, 1, 0, false, NOW - STEP));
+    $before = stateRow(1);
+    sample(101, NOW, 95.0);
+
+    expect(fn() => evaluate(new FailingIncidents($this->incidents)))->toThrow(function (\RuntimeException $e): void {
+        expect($e->getMessage())->toBe('injected failure after the incident insert');
+    }, message: 'The injected incident failure was not reported.');
+
+    expect($before)->toBe(['incident_open' => 0, 'consecutive_breaches' => 1, 'consecutive_oks' => 0, 'is_unknown' => 0, 'last_observed_at' => NOW - STEP])
+        ->and(stateRow(1))->toBe($before, 'The state saved before the incident insert was rolled back with it.')
+        ->and(StoredIncidents::forRule($this->database, 1))->toBe([], 'The incident insert was rolled back.')
+        ->and($this->database->isTransactionActive())->toBeFalse();
+
+    // The same observation is still new, so the retry opens the incident.
+    // InnoDB does not return the rolled-back insert's auto-increment id.
+    evaluate();
+    $incidents = StoredIncidents::forRule($this->database, 1);
+    expect($incidents)->toHaveCount(1)
+        ->and([$incidents[0]->status, $incidents[0]->openedAt])->toBe([IncidentStatus::Open, NOW])
+        ->and(stateRow(1))->toBe(['incident_open' => 1, 'consecutive_breaches' => 2, 'consecutive_oks' => 0, 'is_unknown' => 0, 'last_observed_at' => NOW]);
+});
+
+test('a failed recovery write keeps the incident open', function (): void {
+    watch(1, 101, 10);
+    sample(101, NOW, 95.0);
+    evaluate();
+    sample(101, NOW + STEP, 50.0);
+    at(NOW + STEP);
+    $open = stateRow(1);
+
+    expect(fn() => evaluate(new FailingIncidents($this->incidents)))->toThrow(\RuntimeException::class, message: 'The injected incident failure was not reported.');
+
+    expect(stateRow(1))->toBe($open)
+        ->and(StoredIncidents::forRule($this->database, 1))->toEqual([new Incident(1, 1, IncidentStatus::Open, NOW)]);
+});
+
+test('the runner leaves a callers transaction to the caller', function (): void {
+    $runner = new DbalTransactionRunner($this->database);
+    foreach ([5, 6, 7] as $rule) {
+        watch($rule, 100 + $rule, 10);
+    }
+    $this->database->beginTransaction();
+    $this->incidents->open(5, 100);
+    try {
+        $runner->run(function (): void {
+            $this->incidents->open(6, 100);
+            throw new \RuntimeException('inner failure');
+        });
+    } catch (\RuntimeException) {
+    }
+    $runner->run(function (): void {
+        $this->incidents->open(7, 100);
+    });
+
+    expect($this->database->isTransactionActive())->toBeTrue()
+        ->and(array_map('strval', $this->database->fetchFirstColumn('SELECT rule_id FROM alert_incident ORDER BY rule_id')))->toBe(['5', '7']);
+    $this->database->rollBack();
+    expect((string) $this->database->fetchOne('SELECT COUNT(*) FROM alert_incident'))->toBe('0');
+});
+
+test('memory table reset produces unknown not recovery', function (): void {
+    watch(1, 101, 10);
+    sample(101, NOW, 95.0);
+    evaluate();
+    expect($this->states->saves)->toBe(1);
+
+    // A database restart empties both MEMORY tables.
+    $this->database->executeStatement('DELETE FROM data_source_stats_hourly_last');
+    $this->database->executeStatement('DELETE FROM data_source_stats_hourly_cache');
+    at(NOW + STEP);
+    $report = evaluate();
+
+    expect($report->inactiveReason)->toBeNull('Empty tables are unknown, not an unavailable source.')
+        ->and(stateRow(1))->toBe(['incident_open' => 1, 'consecutive_breaches' => 1, 'consecutive_oks' => 0, 'is_unknown' => 1, 'last_observed_at' => NOW])
+        ->and($this->states->saves)->toBe(2);
+
+    // A counter's first cycle after the restart has no rate yet.
+    sample(101, NOW + 2 * STEP, null);
+    at(NOW + 2 * STEP);
+    evaluate();
+    evaluate();
+    expect($this->states->saves)->toBe(2, 'Staying unknown, also across reloads, writes nothing.')
+        ->and(StoredIncidents::forRule($this->database, 1))->toEqual([new Incident(1, 1, IncidentStatus::Open, NOW)], 'No recovery during the gap.')
+        ->and(notifications())->toBe(['opened'], 'Nothing is queued during the gap.');
+
+    // The second cycle has a rate again; only a real ok recovers.
+    sample(101, NOW + 3 * STEP, 50.0);
+    at(NOW + 3 * STEP);
+    evaluate();
+    expect(StoredIncidents::forRule($this->database, 1))->toEqual([new Incident(1, 1, IncidentStatus::Closed, NOW, NOW + 3 * STEP)])
+        ->and(stateRow(1))->toBe(['incident_open' => 0, 'consecutive_breaches' => 0, 'consecutive_oks' => 0, 'is_unknown' => 0, 'last_observed_at' => NOW + 3 * STEP]);
+});
+
+test('deleted data source closes incident as orphaned without notification', function (): void {
+    watch(1, 101, 10);
+    watch(2, 102, 10);
+    sample(101, NOW, 95.0);
+    sample(102, NOW, 95.0);
+    evaluate();
+
+    // What api_data_source_remove() deletes for the data source.
+    foreach (['data_local' => 'id', 'data_template_data' => 'local_data_id', 'data_template_rrd' => 'local_data_id', 'data_source_stats_hourly_cache' => 'local_data_id', 'data_source_stats_hourly_last' => 'local_data_id'] as $table => $column) {
+        $this->database->executeStatement('DELETE FROM ' . $table . ' WHERE ' . $column . ' = 101');
+    }
+    at(NOW + 60);
+    $report = evaluate();
+
+    expect($report->orphaned)->toBe(1)
+        ->and(StoredIncidents::forRule($this->database, 1))->toEqual([new Incident(1, 1, IncidentStatus::Orphaned, NOW, NOW + 60)])
+        ->and(stateRow(1))->toBeFalse('The orphaned rule starts again from no state.')
+        ->and(notifications())->toBe(['opened', 'opened'], 'An orphaned incident queues no notification.')
+        ->and(StoredIncidents::forRule($this->database, 2))->toEqual([new Incident(2, 2, IncidentStatus::Open, NOW)], 'Other rules are untouched.');
+
+    at(NOW + STEP);
+    $again = evaluate();
+    expect($again->orphaned)->toBe(0, 'An orphan is handled once.')
+        ->and(StoredIncidents::forRule($this->database, 1))->toHaveCount(1)
+        ->and(stateRow(1))->toBeFalse();
+});
+
+test('removed devices rrd names and rules orphan their incidents', function (): void {
+    watch(1, 101, 10);
+    watch(2, 102, 11);
+    watch(3, 103, 12);
+    watch(4, 104, 13);
+    watch(5, 105, 0);
+    watch(6, 106, 14);
+    foreach ([101, 102, 103, 104, 105, 106] as $id) {
+        sample($id, NOW, 95.0);
+    }
+    evaluate();
+    expect((int) $this->database->fetchOne('SELECT COUNT(*) FROM alert_incident WHERE active_rule_id IS NOT NULL'))->toBe(6);
+
+    $this->database->executeStatement('DELETE FROM host WHERE id = 10');
+    $this->database->executeStatement("UPDATE host SET deleted = 'on' WHERE id = 11");
+    $this->database->executeStatement("UPDATE data_template_rrd SET data_source_name = 'traffic_out' WHERE local_data_id = 103");
+    $this->database->executeStatement('DELETE FROM alert_rule WHERE id = 4');
+    // The column's collation ignores case; the rule names one exact series.
+    $this->database->executeStatement("UPDATE data_template_rrd SET data_source_name = 'TRAFFIC_IN' WHERE local_data_id = 106");
+    at(NOW + 60);
+    $report = evaluate();
+
+    expect($report->orphaned)->toBe(5);
+    foreach ([1, 2, 3, 4, 6] as $rule) {
+        expect(array_map(static fn(Incident $incident): IncidentStatus => $incident->status, StoredIncidents::forRule($this->database, $rule)))->toBe([IncidentStatus::Orphaned], 'rule ' . $rule)
+            ->and(stateRow($rule))->toBeFalse('rule ' . $rule);
+    }
+
+    // The device's data sources were kept and their last rates are still
+    // fresh, but a rule whose series is gone is not evaluated again.
+    at(NOW + 120);
+    expect(evaluate()->orphaned)->toBe(0);
+    foreach ([1, 2, 3, 6] as $rule) {
+        expect(StoredIncidents::forRule($this->database, $rule))->toHaveCount(1, 'rule ' . $rule)
+            ->and(stateRow($rule))->toBeFalse('rule ' . $rule);
+    }
+    expect(StoredIncidents::forRule($this->database, 5)[0]->status)->toBe(IncidentStatus::Open, 'A data source with no device is not an orphan.')
+        ->and(notifications())->toBe(array_fill(0, 6, 'opened'), 'Only the six openings were queued.');
+});
+
+test('a disabled device keeps its incident open and unknown for as long as it lasts', function (): void {
+    watch(1, 101, 10);
+    sample(101, NOW, 95.0);
+    evaluate();
+    $this->database->executeStatement("UPDATE host SET disabled = 'on' WHERE id = 10");
+
+    // The poller stops sampling a disabled device, so its rate goes stale.
+    foreach ([3 * STEP, 86_400, 30 * 86_400] as $later) {
+        at(NOW + $later);
+        $report = evaluate();
+        expect($report->orphaned)->toBe(0);
+    }
+
+    expect(StoredIncidents::forRule($this->database, 1))->toEqual([new Incident(1, 1, IncidentStatus::Open, NOW)])
+        ->and(stateRow(1)['is_unknown'])->toBe(1)
+        ->and($this->states->saves)->toBe(2, 'Opened once, became unknown once, then nothing.');
+});
+
+test('counters saturate within the column', function (): void {
+    watch(1, 101, 10);
+    $this->states->save(1, new RuleState(true, RuleState::COUNTER_LIMIT, 0, false, NOW - STEP));
+    $this->database->insert('alert_incident', ['rule_id' => 1, 'status' => 'open', 'active_rule_id' => 1, 'opened_at' => NOW - STEP, 'local_data_id' => 101, 'rrd_name' => 'traffic_in', 'rule_kind' => 'threshold']);
+    sample(101, NOW, 95.0);
+
+    evaluate();
+
+    expect(stateRow(1)['consecutive_breaches'])->toBe(RuleState::COUNTER_LIMIT)
+        ->and(stateRow(1)['last_observed_at'])->toBe(NOW);
+});
+
+test('an unreadable state row skips only its rule across a cursor wrap', function (): void {
+    foreach ([1, 2, 3, 4, 5] as $rule) {
+        watch($rule, 100 + $rule, 10);
+        sample(100 + $rule, NOW, 95.0);
+    }
+    // An ok run on a closed rule: no verdict sequence writes this.
+    $this->database->insert('alert_rule_state', ['rule_id' => 3, 'incident_open' => 0, 'consecutive_oks' => 2, 'last_observed_at' => NOW - STEP]);
+    $bad = stateRow(3);
+    $logger = new RecordingLogger();
+    $cursor = new DbalEvaluationCursor($this->database);
+
+    $runs = [];
+    foreach (range(1, 4) as $run) {
+        // A zero budget runs one batch of two per call.
+        $report = evaluate(batchSize: 2, budgetSeconds: 0.0, logger: $logger);
+        $runs[] = [$report->evaluated, $report->failed, $cursor->position()];
+    }
+
+    expect($runs)->toBe([[2, 0, 2], [1, 1, 4], [1, 0, 0], [0, 0, 2]], 'The cursor passes rule 3 and wraps to rules 1 and 2.');
+    foreach ([1, 2, 4, 5] as $rule) {
+        expect(StoredIncidents::forRule($this->database, $rule))->toEqual([new Incident($rule < 3 ? $rule : $rule - 1, $rule, IncidentStatus::Open, NOW)], 'rule ' . $rule);
+    }
+    expect(StoredIncidents::forRule($this->database, 3))->toBe([])
+        ->and(stateRow(3))->toBe($bad, 'The unreadable row is left for an operator.')
+        ->and($logger->records)->toHaveCount(1)
+        ->and($logger->records[0]['context']['rule'])->toBe(3)
+        ->and($logger->records[0]['context']['reason'])->toContain('alert_rule_state 3')
+        ->and($this->database->isTransactionActive())->toBeFalse();
+});
+
+test('an incident that disagrees with the state skips only that rule', function (): void {
+    watch(1, 101, 10);
+    watch(2, 102, 10);
+    // Rule 1 has an open incident, but no state row says so.
+    $this->database->insert('alert_incident', ['rule_id' => 1, 'status' => 'open', 'active_rule_id' => 1, 'opened_at' => NOW - STEP, 'local_data_id' => 101, 'rrd_name' => 'traffic_in', 'rule_kind' => 'threshold']);
+    sample(101, NOW, 95.0);
+    sample(102, NOW, 95.0);
+    $logger = new RecordingLogger();
+
+    $report = evaluate(logger: $logger);
+
+    expect([$report->evaluated, $report->failed])->toBe([1, 1])
+        ->and(stateRow(1))->toBeFalse('The state save was rolled back with the refused insert.')
+        ->and(StoredIncidents::forRule($this->database, 1))->toEqual([new Incident(1, 1, IncidentStatus::Open, NOW - STEP)])
+        ->and(StoredIncidents::forRule($this->database, 2)[0]->status)->toBe(IncidentStatus::Open)
+        ->and($logger->records[0]['context']['rule'])->toBe(1)
+        ->and((new DbalEvaluationCursor($this->database))->position())->toBe(0)
+        ->and($this->database->isTransactionActive())->toBeFalse();
+
+    expect(evaluate()->failed)->toBe(1, 'It stays skipped until the rows agree.');
+});
+
+test('more orphans than a batch are ended over several runs', function (): void {
+    foreach ([1, 2, 3, 4, 5, 9] as $rule) {
+        watch($rule, 100 + $rule, 10);
+        sample(100 + $rule, NOW, 95.0);
+    }
+    evaluate();
+    $this->database->executeStatement('DELETE FROM data_local WHERE id IN (101, 102, 103, 104, 105)');
+
+    $runs = [];
+    foreach (range(1, 4) as $run) {
+        at(NOW + $run * STEP);
+        sample(109, NOW + $run * STEP, 95.0);
+        $report = evaluate(batchSize: 2);
+        $runs[] = [$report->orphaned, $report->evaluated];
+    }
+
+    expect($runs)->toBe([[2, 1], [2, 1], [1, 1], [0, 1]], 'At most a batch of orphans per run, and rule 9 is evaluated every run.');
+    foreach ([1, 2, 3, 4, 5] as $rule) {
+        expect(array_map(static fn(Incident $incident): IncidentStatus => $incident->status, StoredIncidents::forRule($this->database, $rule)))->toBe([IncidentStatus::Orphaned], 'rule ' . $rule)
+            ->and(stateRow($rule))->toBeFalse('rule ' . $rule);
+    }
+    expect(StoredIncidents::forRule($this->database, 9)[0]->status)->toBe(IncidentStatus::Open)
+        ->and(notifications())->toBe(array_fill(0, 6, 'opened'), 'Only the six openings were queued.');
+});
+
+test('an orphan with an unreadable state row is removed', function (): void {
+    watch(1, 101, 10);
+    $this->database->insert('alert_incident', ['rule_id' => 1, 'status' => 'open', 'active_rule_id' => 1, 'opened_at' => NOW - STEP, 'local_data_id' => 101, 'rrd_name' => 'traffic_in', 'rule_kind' => 'threshold']);
+    $this->database->insert('alert_rule_state', ['rule_id' => 1, 'incident_open' => 2, 'last_observed_at' => NOW - STEP]);
+    $this->database->executeStatement('DELETE FROM data_local WHERE id = 101');
+
+    $report = evaluate();
+
+    expect([$report->orphaned, $report->failed])->toBe([1, 0])
+        ->and(stateRow(1))->toBeFalse()
+        ->and(StoredIncidents::forRule($this->database, 1))->toEqual([new Incident(1, 1, IncidentStatus::Orphaned, NOW - STEP, NOW)])
+        ->and(evaluate()->orphaned)->toBe(0);
+});
 
 /** Counts saves, so a test can tell an unchanged state from a rewritten one. */
 final class CountingStates implements RuleStateStore
@@ -97,428 +488,5 @@ final readonly class FailingIncidents implements IncidentRepository
     public function orphan(array $ruleIds, int $at): int
     {
         return $this->inner->orphan($ruleIds, $at);
-    }
-}
-
-final class AlertPersistenceDatabaseTest extends TestCase
-{
-    private const int NOW = 1_800_000_000;
-    private const int STEP = 300;
-
-    private Connection $database;
-    private string $schema = '';
-    private MockClock $clock;
-    private CountingStates $states;
-    private DbalIncidentRepository $incidents;
-
-    protected function setUp(): void
-    {
-        $dsn = getenv('KADUPUL_TEST_MYSQL_DSN');
-        if ($dsn === false || $dsn === '') {
-            self::markTestSkipped('Set KADUPUL_TEST_MYSQL_DSN to a task-owned MariaDB or MySQL server; these alert persistence tests were not run.');
-        }
-        parse_str(str_replace(';', '&', substr($dsn, strlen('mysql:'))), $target);
-        $prefix = getenv('KADUPUL_TEST_MYSQL_ADMIN_USER') ? 'KADUPUL_TEST_MYSQL_ADMIN_' : 'KADUPUL_TEST_MYSQL_';
-        $this->schema = 'alert_persist_' . bin2hex(random_bytes(6));
-        $this->database = DriverManager::getConnection([
-            'driver' => 'pdo_mysql',
-            'host' => is_string($target['host'] ?? null) ? $target['host'] : '127.0.0.1',
-            'port' => (int) ($target['port'] ?? 3306),
-            'user' => (string) (getenv($prefix . 'USER') ?: 'root'),
-            'password' => (string) (getenv($prefix . 'PASSWORD') ?: ''),
-            'charset' => 'utf8mb4',
-        ]);
-        $this->database->executeStatement('CREATE DATABASE `' . $this->schema . '`');
-        $this->database->executeStatement('USE `' . $this->schema . '`');
-        // The legacy session modes (lib/database.php) so the shipped zero-date DDL loads on MySQL too.
-        $this->database->executeStatement("SET SESSION sql_mode = 'NO_ENGINE_SUBSTITUTION,ALLOW_INVALID_DATES'");
-        $this->database->executeStatement("SET time_zone = '+00:00'");
-
-        $sql = file_get_contents(dirname(__DIR__, 2) . '/cacti.sql');
-        self::assertIsString($sql);
-        foreach (TABLES as $table) {
-            self::assertSame(1, preg_match('/^CREATE TABLE `?' . $table . '`? \(.*?^\s*\) [^;\n]*;/ms', $sql, $create), $table);
-            $this->database->executeStatement(rtrim($create[0], ';'));
-        }
-        $this->database->insert('settings', ['name' => 'dsstats_enable', 'value' => 'on']);
-
-        $this->clock = new MockClock(new \DateTimeImmutable('@' . self::NOW));
-        $this->states = new CountingStates(new DbalRuleStateStore($this->database));
-        $this->incidents = new DbalIncidentRepository($this->database);
-    }
-
-    protected function tearDown(): void
-    {
-        if (isset($this->database)) {
-            if ($this->schema !== '') {
-                $this->database->executeStatement('DROP DATABASE IF EXISTS `' . $this->schema . '`');
-            }
-            $this->database->close();
-        }
-    }
-
-    private function evaluate(?IncidentRepository $incidents = null, int $batchSize = 100, float $budgetSeconds = 30.0, ?RecordingLogger $logger = null): EvaluationReport
-    {
-        $evaluate = new EvaluateRules(
-            new DsstatsRateSource($this->database),
-            new DsstatsBaselineSource($this->database),
-            new DbalRuleRepository($this->database),
-            $this->states,
-            $incidents ?? $this->incidents,
-            new DbalNotificationQueue($this->database),
-            new DbalEvaluationCursor($this->database),
-            new MockClockAdapter($this->clock),
-            new DbalTransactionRunner($this->database),
-            $logger ?? new RecordingLogger(),
-        );
-
-        return $evaluate($batchSize, $budgetSeconds);
-    }
-
-    /** A device, a data source on it and a rule on its traffic_in (gt 90, clear 80). */
-    private function watch(int $ruleId, int $localDataId, int $hostId, int $forCycles = 1): void
-    {
-        if ($hostId > 0 && $this->database->fetchOne('SELECT COUNT(*) FROM host WHERE id = ?', [$hostId]) == 0) {
-            $this->database->insert('host', ['id' => $hostId, 'description' => 'device ' . $hostId, 'hostname' => '192.0.2.' . $hostId]);
-        }
-        $this->database->insert('data_local', ['id' => $localDataId, 'host_id' => $hostId]);
-        $this->database->insert('data_template_data', ['local_data_id' => $localDataId, 'rrd_step' => self::STEP, 'name' => 'ds ' . $localDataId]);
-        $this->database->insert('data_template_rrd', ['local_data_id' => $localDataId, 'data_source_name' => 'traffic_in']);
-        $this->database->insert('alert_rule', ['id' => $ruleId, 'local_data_id' => $localDataId, 'rrd_name' => 'traffic_in', 'comparator' => 'gt', 'trigger_threshold' => 90, 'clear_threshold' => 80, 'for_cycles' => $forCycles]);
-    }
-
-    /** One dsstats cycle for the series; a NULL rate is a counter's first cycle after a restart. */
-    private function sample(int $localDataId, int $time, ?float $rate): void
-    {
-        $this->database->executeStatement(
-            'INSERT INTO data_source_stats_hourly_cache (local_data_id, rrd_name, time, value) VALUES (?, ?, FROM_UNIXTIME(?), ?)',
-            [$localDataId, 'traffic_in', $time, $rate],
-        );
-        $this->database->executeStatement(
-            'INSERT INTO data_source_stats_hourly_last (local_data_id, rrd_name, value, calculated) VALUES (?, ?, ?, ?)
-            ON DUPLICATE KEY UPDATE value = VALUES(value), calculated = VALUES(calculated)',
-            [$localDataId, 'traffic_in', $rate, $rate],
-        );
-    }
-
-    private function at(int $time): void
-    {
-        $this->clock->sleep($time - $this->clock->now()->getTimestamp());
-    }
-
-    /** @return array<string, int|null>|false */
-    private function stateRow(int $ruleId): array|false
-    {
-        $row = $this->database->fetchAssociative('SELECT incident_open, consecutive_breaches, consecutive_oks, is_unknown, last_observed_at FROM alert_rule_state WHERE rule_id = ?', [$ruleId]);
-
-        return $row === false ? false : array_map(static fn(mixed $value): ?int => $value === null ? null : (int) $value, $row);
-    }
-
-    /** @return list<string> the kind of each queued notification, oldest first */
-    private function notifications(): array
-    {
-        return array_map('strval', $this->database->fetchFirstColumn('SELECT kind FROM alert_notification ORDER BY id'));
-    }
-
-    public function testStateAndIncidentWrittenInOneTransaction(): void
-    {
-        $this->watch(1, 101, 10, forCycles: 2);
-        $this->states->save(1, new RuleState(false, 1, 0, false, self::NOW - self::STEP));
-        $before = $this->stateRow(1);
-        $this->sample(101, self::NOW, 95.0);
-
-        try {
-            $this->evaluate(new FailingIncidents($this->incidents));
-            self::fail('The injected incident failure was not reported.');
-        } catch (\RuntimeException $e) {
-            self::assertSame('injected failure after the incident insert', $e->getMessage());
-        }
-
-        self::assertSame(['incident_open' => 0, 'consecutive_breaches' => 1, 'consecutive_oks' => 0, 'is_unknown' => 0, 'last_observed_at' => self::NOW - self::STEP], $before);
-        self::assertSame($before, $this->stateRow(1), 'The state saved before the incident insert was rolled back with it.');
-        self::assertSame([], StoredIncidents::forRule($this->database, 1), 'The incident insert was rolled back.');
-        self::assertFalse($this->database->isTransactionActive());
-
-        // The same observation is still new, so the retry opens the incident.
-        // InnoDB does not return the rolled-back insert's auto-increment id.
-        $this->evaluate();
-        $incidents = StoredIncidents::forRule($this->database, 1);
-        self::assertCount(1, $incidents);
-        self::assertSame([IncidentStatus::Open, self::NOW], [$incidents[0]->status, $incidents[0]->openedAt]);
-        self::assertSame(['incident_open' => 1, 'consecutive_breaches' => 2, 'consecutive_oks' => 0, 'is_unknown' => 0, 'last_observed_at' => self::NOW], $this->stateRow(1));
-    }
-
-    public function testAFailedRecoveryWriteKeepsTheIncidentOpen(): void
-    {
-        $this->watch(1, 101, 10);
-        $this->sample(101, self::NOW, 95.0);
-        $this->evaluate();
-        $this->sample(101, self::NOW + self::STEP, 50.0);
-        $this->at(self::NOW + self::STEP);
-        $open = $this->stateRow(1);
-
-        try {
-            $this->evaluate(new FailingIncidents($this->incidents));
-            self::fail('The injected incident failure was not reported.');
-        } catch (\RuntimeException) {
-        }
-
-        self::assertSame($open, $this->stateRow(1));
-        self::assertEquals([new Incident(1, 1, IncidentStatus::Open, self::NOW)], StoredIncidents::forRule($this->database, 1));
-    }
-
-    public function testTheRunnerLeavesACallersTransactionToTheCaller(): void
-    {
-        $runner = new DbalTransactionRunner($this->database);
-        foreach ([5, 6, 7] as $rule) {
-            $this->watch($rule, 100 + $rule, 10);
-        }
-        $this->database->beginTransaction();
-        $this->incidents->open(5, 100);
-        try {
-            $runner->run(function (): void {
-                $this->incidents->open(6, 100);
-                throw new \RuntimeException('inner failure');
-            });
-        } catch (\RuntimeException) {
-        }
-        $runner->run(function (): void {
-            $this->incidents->open(7, 100);
-        });
-
-        self::assertTrue($this->database->isTransactionActive());
-        self::assertSame(['5', '7'], array_map('strval', $this->database->fetchFirstColumn('SELECT rule_id FROM alert_incident ORDER BY rule_id')));
-        $this->database->rollBack();
-        self::assertSame('0', (string) $this->database->fetchOne('SELECT COUNT(*) FROM alert_incident'));
-    }
-
-    public function testMemoryTableResetProducesUnknownNotRecovery(): void
-    {
-        $this->watch(1, 101, 10);
-        $this->sample(101, self::NOW, 95.0);
-        $this->evaluate();
-        self::assertSame(1, $this->states->saves);
-
-        // A database restart empties both MEMORY tables.
-        $this->database->executeStatement('DELETE FROM data_source_stats_hourly_last');
-        $this->database->executeStatement('DELETE FROM data_source_stats_hourly_cache');
-        $this->at(self::NOW + self::STEP);
-        $report = $this->evaluate();
-
-        self::assertNull($report->inactiveReason, 'Empty tables are unknown, not an unavailable source.');
-        self::assertSame(['incident_open' => 1, 'consecutive_breaches' => 1, 'consecutive_oks' => 0, 'is_unknown' => 1, 'last_observed_at' => self::NOW], $this->stateRow(1));
-        self::assertSame(2, $this->states->saves);
-
-        // A counter's first cycle after the restart has no rate yet.
-        $this->sample(101, self::NOW + 2 * self::STEP, null);
-        $this->at(self::NOW + 2 * self::STEP);
-        $this->evaluate();
-        $this->evaluate();
-        self::assertSame(2, $this->states->saves, 'Staying unknown, also across reloads, writes nothing.');
-        self::assertEquals([new Incident(1, 1, IncidentStatus::Open, self::NOW)], StoredIncidents::forRule($this->database, 1), 'No recovery during the gap.');
-        self::assertSame(['opened'], $this->notifications(), 'Nothing is queued during the gap.');
-
-        // The second cycle has a rate again; only a real ok recovers.
-        $this->sample(101, self::NOW + 3 * self::STEP, 50.0);
-        $this->at(self::NOW + 3 * self::STEP);
-        $this->evaluate();
-        self::assertEquals([new Incident(1, 1, IncidentStatus::Closed, self::NOW, self::NOW + 3 * self::STEP)], StoredIncidents::forRule($this->database, 1));
-        self::assertSame(['incident_open' => 0, 'consecutive_breaches' => 0, 'consecutive_oks' => 0, 'is_unknown' => 0, 'last_observed_at' => self::NOW + 3 * self::STEP], $this->stateRow(1));
-    }
-
-    public function testDeletedDataSourceClosesIncidentAsOrphanedWithoutNotification(): void
-    {
-        $this->watch(1, 101, 10);
-        $this->watch(2, 102, 10);
-        $this->sample(101, self::NOW, 95.0);
-        $this->sample(102, self::NOW, 95.0);
-        $this->evaluate();
-
-        // What api_data_source_remove() deletes for the data source.
-        foreach (['data_local' => 'id', 'data_template_data' => 'local_data_id', 'data_template_rrd' => 'local_data_id', 'data_source_stats_hourly_cache' => 'local_data_id', 'data_source_stats_hourly_last' => 'local_data_id'] as $table => $column) {
-            $this->database->executeStatement('DELETE FROM ' . $table . ' WHERE ' . $column . ' = 101');
-        }
-        $this->at(self::NOW + 60);
-        $report = $this->evaluate();
-
-        self::assertSame(1, $report->orphaned);
-        self::assertEquals([new Incident(1, 1, IncidentStatus::Orphaned, self::NOW, self::NOW + 60)], StoredIncidents::forRule($this->database, 1));
-        self::assertFalse($this->stateRow(1), 'The orphaned rule starts again from no state.');
-        self::assertSame(['opened', 'opened'], $this->notifications(), 'An orphaned incident queues no notification.');
-        self::assertEquals([new Incident(2, 2, IncidentStatus::Open, self::NOW)], StoredIncidents::forRule($this->database, 2), 'Other rules are untouched.');
-
-        $this->at(self::NOW + self::STEP);
-        $again = $this->evaluate();
-        self::assertSame(0, $again->orphaned, 'An orphan is handled once.');
-        self::assertCount(1, StoredIncidents::forRule($this->database, 1));
-        self::assertFalse($this->stateRow(1));
-    }
-
-    public function testRemovedDevicesRrdNamesAndRulesOrphanTheirIncidents(): void
-    {
-        $this->watch(1, 101, 10);
-        $this->watch(2, 102, 11);
-        $this->watch(3, 103, 12);
-        $this->watch(4, 104, 13);
-        $this->watch(5, 105, 0);
-        $this->watch(6, 106, 14);
-        foreach ([101, 102, 103, 104, 105, 106] as $id) {
-            $this->sample($id, self::NOW, 95.0);
-        }
-        $this->evaluate();
-        self::assertSame(6, (int) $this->database->fetchOne('SELECT COUNT(*) FROM alert_incident WHERE active_rule_id IS NOT NULL'));
-
-        $this->database->executeStatement('DELETE FROM host WHERE id = 10');
-        $this->database->executeStatement("UPDATE host SET deleted = 'on' WHERE id = 11");
-        $this->database->executeStatement("UPDATE data_template_rrd SET data_source_name = 'traffic_out' WHERE local_data_id = 103");
-        $this->database->executeStatement('DELETE FROM alert_rule WHERE id = 4');
-        // The column's collation ignores case; the rule names one exact series.
-        $this->database->executeStatement("UPDATE data_template_rrd SET data_source_name = 'TRAFFIC_IN' WHERE local_data_id = 106");
-        $this->at(self::NOW + 60);
-        $report = $this->evaluate();
-
-        self::assertSame(5, $report->orphaned);
-        foreach ([1, 2, 3, 4, 6] as $rule) {
-            self::assertSame([IncidentStatus::Orphaned], array_map(static fn(Incident $incident): IncidentStatus => $incident->status, StoredIncidents::forRule($this->database, $rule)), 'rule ' . $rule);
-            self::assertFalse($this->stateRow($rule), 'rule ' . $rule);
-        }
-
-        // The device's data sources were kept and their last rates are still
-        // fresh, but a rule whose series is gone is not evaluated again.
-        $this->at(self::NOW + 120);
-        self::assertSame(0, $this->evaluate()->orphaned);
-        foreach ([1, 2, 3, 6] as $rule) {
-            self::assertCount(1, StoredIncidents::forRule($this->database, $rule), 'rule ' . $rule);
-            self::assertFalse($this->stateRow($rule), 'rule ' . $rule);
-        }
-        self::assertSame(IncidentStatus::Open, StoredIncidents::forRule($this->database, 5)[0]->status, 'A data source with no device is not an orphan.');
-        self::assertSame(array_fill(0, 6, 'opened'), $this->notifications(), 'Only the six openings were queued.');
-    }
-
-    public function testADisabledDeviceKeepsItsIncidentOpenAndUnknownForAsLongAsItLasts(): void
-    {
-        $this->watch(1, 101, 10);
-        $this->sample(101, self::NOW, 95.0);
-        $this->evaluate();
-        $this->database->executeStatement("UPDATE host SET disabled = 'on' WHERE id = 10");
-
-        // The poller stops sampling a disabled device, so its rate goes stale.
-        foreach ([3 * self::STEP, 86_400, 30 * 86_400] as $later) {
-            $this->at(self::NOW + $later);
-            $report = $this->evaluate();
-            self::assertSame(0, $report->orphaned);
-        }
-
-        self::assertEquals([new Incident(1, 1, IncidentStatus::Open, self::NOW)], StoredIncidents::forRule($this->database, 1));
-        self::assertSame(1, $this->stateRow(1)['is_unknown']);
-        self::assertSame(2, $this->states->saves, 'Opened once, became unknown once, then nothing.');
-    }
-
-    public function testCountersSaturateWithinTheColumn(): void
-    {
-        $this->watch(1, 101, 10);
-        $this->states->save(1, new RuleState(true, RuleState::COUNTER_LIMIT, 0, false, self::NOW - self::STEP));
-        $this->database->insert('alert_incident', ['rule_id' => 1, 'status' => 'open', 'active_rule_id' => 1, 'opened_at' => self::NOW - self::STEP, 'local_data_id' => 101, 'rrd_name' => 'traffic_in', 'rule_kind' => 'threshold']);
-        $this->sample(101, self::NOW, 95.0);
-
-        $this->evaluate();
-
-        self::assertSame(RuleState::COUNTER_LIMIT, $this->stateRow(1)['consecutive_breaches']);
-        self::assertSame(self::NOW, $this->stateRow(1)['last_observed_at']);
-    }
-
-    public function testAnUnreadableStateRowSkipsOnlyItsRuleAcrossACursorWrap(): void
-    {
-        foreach ([1, 2, 3, 4, 5] as $rule) {
-            $this->watch($rule, 100 + $rule, 10);
-            $this->sample(100 + $rule, self::NOW, 95.0);
-        }
-        // An ok run on a closed rule: no verdict sequence writes this.
-        $this->database->insert('alert_rule_state', ['rule_id' => 3, 'incident_open' => 0, 'consecutive_oks' => 2, 'last_observed_at' => self::NOW - self::STEP]);
-        $bad = $this->stateRow(3);
-        $logger = new RecordingLogger();
-        $cursor = new DbalEvaluationCursor($this->database);
-
-        $runs = [];
-        foreach (range(1, 4) as $run) {
-            // A zero budget runs one batch of two per call.
-            $report = $this->evaluate(batchSize: 2, budgetSeconds: 0.0, logger: $logger);
-            $runs[] = [$report->evaluated, $report->failed, $cursor->position()];
-        }
-
-        self::assertSame([[2, 0, 2], [1, 1, 4], [1, 0, 0], [0, 0, 2]], $runs, 'The cursor passes rule 3 and wraps to rules 1 and 2.');
-        foreach ([1, 2, 4, 5] as $rule) {
-            self::assertEquals([new Incident($rule < 3 ? $rule : $rule - 1, $rule, IncidentStatus::Open, self::NOW)], StoredIncidents::forRule($this->database, $rule), 'rule ' . $rule);
-        }
-        self::assertSame([], StoredIncidents::forRule($this->database, 3));
-        self::assertSame($bad, $this->stateRow(3), 'The unreadable row is left for an operator.');
-        self::assertCount(1, $logger->records);
-        self::assertSame(3, $logger->records[0]['context']['rule']);
-        self::assertStringContainsString('alert_rule_state 3', $logger->records[0]['context']['reason']);
-        self::assertFalse($this->database->isTransactionActive());
-    }
-
-    public function testAnIncidentThatDisagreesWithTheStateSkipsOnlyThatRule(): void
-    {
-        $this->watch(1, 101, 10);
-        $this->watch(2, 102, 10);
-        // Rule 1 has an open incident, but no state row says so.
-        $this->database->insert('alert_incident', ['rule_id' => 1, 'status' => 'open', 'active_rule_id' => 1, 'opened_at' => self::NOW - self::STEP, 'local_data_id' => 101, 'rrd_name' => 'traffic_in', 'rule_kind' => 'threshold']);
-        $this->sample(101, self::NOW, 95.0);
-        $this->sample(102, self::NOW, 95.0);
-        $logger = new RecordingLogger();
-
-        $report = $this->evaluate(logger: $logger);
-
-        self::assertSame([1, 1], [$report->evaluated, $report->failed]);
-        self::assertFalse($this->stateRow(1), 'The state save was rolled back with the refused insert.');
-        self::assertEquals([new Incident(1, 1, IncidentStatus::Open, self::NOW - self::STEP)], StoredIncidents::forRule($this->database, 1));
-        self::assertSame(IncidentStatus::Open, StoredIncidents::forRule($this->database, 2)[0]->status);
-        self::assertSame(1, $logger->records[0]['context']['rule']);
-        self::assertSame(0, (new DbalEvaluationCursor($this->database))->position());
-        self::assertFalse($this->database->isTransactionActive());
-
-        self::assertSame(1, $this->evaluate()->failed, 'It stays skipped until the rows agree.');
-    }
-
-    public function testMoreOrphansThanABatchAreEndedOverSeveralRuns(): void
-    {
-        foreach ([1, 2, 3, 4, 5, 9] as $rule) {
-            $this->watch($rule, 100 + $rule, 10);
-            $this->sample(100 + $rule, self::NOW, 95.0);
-        }
-        $this->evaluate();
-        $this->database->executeStatement('DELETE FROM data_local WHERE id IN (101, 102, 103, 104, 105)');
-
-        $runs = [];
-        foreach (range(1, 4) as $run) {
-            $this->at(self::NOW + $run * self::STEP);
-            $this->sample(109, self::NOW + $run * self::STEP, 95.0);
-            $report = $this->evaluate(batchSize: 2);
-            $runs[] = [$report->orphaned, $report->evaluated];
-        }
-
-        self::assertSame([[2, 1], [2, 1], [1, 1], [0, 1]], $runs, 'At most a batch of orphans per run, and rule 9 is evaluated every run.');
-        foreach ([1, 2, 3, 4, 5] as $rule) {
-            self::assertSame([IncidentStatus::Orphaned], array_map(static fn(Incident $incident): IncidentStatus => $incident->status, StoredIncidents::forRule($this->database, $rule)), 'rule ' . $rule);
-            self::assertFalse($this->stateRow($rule), 'rule ' . $rule);
-        }
-        self::assertSame(IncidentStatus::Open, StoredIncidents::forRule($this->database, 9)[0]->status);
-        self::assertSame(array_fill(0, 6, 'opened'), $this->notifications(), 'Only the six openings were queued.');
-    }
-
-    public function testAnOrphanWithAnUnreadableStateRowIsRemoved(): void
-    {
-        $this->watch(1, 101, 10);
-        $this->database->insert('alert_incident', ['rule_id' => 1, 'status' => 'open', 'active_rule_id' => 1, 'opened_at' => self::NOW - self::STEP, 'local_data_id' => 101, 'rrd_name' => 'traffic_in', 'rule_kind' => 'threshold']);
-        $this->database->insert('alert_rule_state', ['rule_id' => 1, 'incident_open' => 2, 'last_observed_at' => self::NOW - self::STEP]);
-        $this->database->executeStatement('DELETE FROM data_local WHERE id = 101');
-
-        $report = $this->evaluate();
-
-        self::assertSame([1, 0], [$report->orphaned, $report->failed]);
-        self::assertFalse($this->stateRow(1));
-        self::assertEquals([new Incident(1, 1, IncidentStatus::Orphaned, self::NOW - self::STEP, self::NOW)], StoredIncidents::forRule($this->database, 1));
-        self::assertSame(0, $this->evaluate()->orphaned);
     }
 }

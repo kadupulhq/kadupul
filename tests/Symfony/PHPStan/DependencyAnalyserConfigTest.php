@@ -7,26 +7,20 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests\PHPStan;
+namespace Kadupul\Tests\PHPStan\DependencyAnalyserConfig;
 
-use PHPUnit\Framework\TestCase;
 use ShipMonk\ComposerDependencyAnalyser\Config\Configuration;
 use ShipMonk\ComposerDependencyAnalyser\Config\ErrorType;
 
-/**
- * The in-repo PHPStan rules use PHPStan's bundled php-parser, which is not a
- * Composer dependency. The analyser may accept that under tools/phpstan only.
- */
-final class DependencyAnalyserConfigTest extends TestCase
-{
-    public function testPhpParserIsAShadowDependencyOnlyForThePhpstanRules(): void
-    {
-        $root = dirname(__DIR__, 3);
-        $configuration = require $root . '/tools/composer-dependency-analyser.php';
-        self::assertInstanceOf(Configuration::class, $configuration);
-        $ignores = $configuration->getIgnoreList();
+// The in-repo PHPStan rules use PHPStan's bundled php-parser, which is not a
+// Composer dependency. The analyser may accept that under tools/phpstan only.
 
-        self::assertTrue($ignores->shouldIgnoreError(ErrorType::SHADOW_DEPENDENCY, $root . '/tools/phpstan/Rules/LiteralSqlRule.php', 'nikic/php-parser'));
-        self::assertFalse($ignores->shouldIgnoreError(ErrorType::SHADOW_DEPENDENCY, $root . '/src/Kernel.php', 'nikic/php-parser'));
-    }
-}
+test('php parser is a shadow dependency only for the phpstan rules', function (): void {
+    $root = dirname(__DIR__, 3);
+    $configuration = require $root . '/tools/composer-dependency-analyser.php';
+    expect($configuration)->toBeInstanceOf(Configuration::class);
+    $ignores = $configuration->getIgnoreList();
+
+    expect($ignores->shouldIgnoreError(ErrorType::SHADOW_DEPENDENCY, $root . '/tools/phpstan/Rules/LiteralSqlRule.php', 'nikic/php-parser'))->toBeTrue()
+        ->and($ignores->shouldIgnoreError(ErrorType::SHADOW_DEPENDENCY, $root . '/src/Kernel.php', 'nikic/php-parser'))->toBeFalse();
+});

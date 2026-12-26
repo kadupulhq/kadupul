@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
 
@@ -19,16 +18,16 @@ use Symfony\Component\Yaml\Yaml;
  * Legacy pages keep gettext (include/global_languages.php); only code that has
  * been migrated to Symfony Translation is held to these rules.
  */
-final class TranslationCatalogTest extends TestCase
+abstract class TranslationCatalogFixture extends TestCase
 {
-    private const ROOT = __DIR__ . '/../..';
+    protected const ROOT = __DIR__ . '/../..';
 
     /**
      * Legacy-page helpers that render inside legacy gettext pages and have no
      * container to reach a Symfony translator. Counts pin the current calls so
      * a new gettext call in src/ fails this test.
      */
-    private const GETTEXT_ALLOWLIST = [
+    protected const GETTEXT_ALLOWLIST = [
         // Password-policy messages that auth_changepassword.php shows stay in the legacy gettext catalogs.
         'src/IdentityAccess/Infrastructure/Legacy/NativeLocalCredentials.php' => 1,
         'src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php' => 2,
@@ -40,22 +39,22 @@ final class TranslationCatalogTest extends TestCase
         'src/Platform/Infrastructure/Legacy/InstallerToolPaths.php' => 1,
     ];
 
-    private const GETTEXT_FUNCTIONS = ['__', '__esc', '_n', '__x', '_x', 'gettext', '_'];
+    protected const GETTEXT_FUNCTIONS = ['__', '__esc', '_n', '__x', '_x', 'gettext', '_'];
 
     /** @var array<string, mixed>|null */
-    private static ?array $manifest = null;
+    protected static ?array $manifest = null;
 
     /** @var list<string>|null */
-    private static ?array $translatedLocales = null;
+    protected static ?array $translatedLocales = null;
 
     /** @var list<string>|null */
-    private static ?array $sparseYamlOverrides = null;
+    protected static ?array $sparseYamlOverrides = null;
 
     /** @var array<string, list<string>>|null */
-    private static ?array $scripts = null;
+    protected static ?array $scripts = null;
 
     /** @return array<string, mixed> */
-    private static function manifest(): array
+    protected static function manifest(): array
     {
         if (self::$manifest !== null) {
             return self::$manifest;
@@ -67,7 +66,7 @@ final class TranslationCatalogTest extends TestCase
         return self::$manifest = $decoded;
     }
 
-    private static function toSymfonyLocale(string $bcp47): string
+    protected static function toSymfonyLocale(string $bcp47): string
     {
         // Symfony locale names: fr-FR is fr, others use an underscore.
         return $bcp47 === 'fr-FR' ? 'fr' : str_replace('-', '_', $bcp47);
@@ -79,7 +78,7 @@ final class TranslationCatalogTest extends TestCase
      *
      * @return list<string>
      */
-    private static function translatedLocales(): array
+    protected static function translatedLocales(): array
     {
         if (self::$translatedLocales !== null) {
             return self::$translatedLocales;
@@ -107,7 +106,7 @@ final class TranslationCatalogTest extends TestCase
      *
      * @return list<string>
      */
-    private static function sparseYamlOverrides(): array
+    protected static function sparseYamlOverrides(): array
     {
         if (self::$sparseYamlOverrides !== null) {
             return self::$sparseYamlOverrides;
@@ -131,7 +130,7 @@ final class TranslationCatalogTest extends TestCase
      *
      * @return array<string, list<string>>
      */
-    private static function scripts(): array
+    protected static function scripts(): array
     {
         if (self::$scripts !== null) {
             return self::$scripts;
@@ -166,10 +165,10 @@ final class TranslationCatalogTest extends TestCase
     }
 
     /** @var array<string, array<string, string>> */
-    private static array $catalogs = [];
+    protected static array $catalogs = [];
 
     /** @return array<string, string> */
-    private static function catalog(string $domain, string $locale): array
+    protected static function catalog(string $domain, string $locale): array
     {
         $name = $domain . '.' . $locale;
         if (isset(self::$catalogs[$name])) {
@@ -186,120 +185,7 @@ final class TranslationCatalogTest extends TestCase
         return self::$catalogs[$name] = array_combine(array_map('strval', array_keys($messages)), $messages);
     }
 
-    public function testManifestSingleSourceOfTruthMetadataIsValid(): void
-    {
-        $manifest = self::manifest();
-        self::assertSame('en-US', $manifest['source_fallback'] ?? null);
-        $declared = $manifest['translated_locales'] ?? null;
-        $sparse = $manifest['sparse_yaml_overrides'] ?? null;
-        $scripts = $manifest['scripts'] ?? null;
-        self::assertIsArray($declared);
-        self::assertIsArray($sparse);
-        self::assertIsArray($scripts);
-        self::assertSame(['en-GB'], $sparse);
-        self::assertCount(count($declared) - count($sparse), self::translatedLocales());
-        foreach ($sparse as $locale) {
-            self::assertContains($locale, $declared);
-        }
-        foreach ($scripts as $locale => $scriptList) {
-            self::assertContains($locale, $declared);
-            self::assertIsArray($scriptList);
-            self::assertNotSame([], $scriptList);
-            foreach ($scriptList as $script) {
-                self::assertIsString($script);
-                self::assertSame(1, preg_match('/\A[A-Z][A-Za-z_]+\z/D', $script));
-            }
-        }
-    }
-
-    #[DataProvider('domains')]
-    public function testEnglishAndTranslatedLocalesDefineTheSameMessages(string $domain): void
-    {
-        $english = self::catalog($domain, 'en');
-        foreach (self::translatedLocales() as $locale) {
-            $translated = self::catalog($domain, $locale);
-            self::assertSame([], array_values(array_diff_key($english, $translated)), $domain . ' is missing ' . $locale . ' messages');
-            self::assertSame([], array_values(array_diff_key($translated, $english)), $domain . ' has extra ' . $locale . ' messages');
-        }
-    }
-
-    #[DataProvider('domains')]
-    public function testMessagesAreNotBlankAndKeepPlaceholders(string $domain): void
-    {
-        $english = self::catalog($domain, 'en');
-        foreach (self::translatedLocales() as $locale) {
-            foreach (self::catalog($domain, $locale) as $id => $message) {
-                $id = (string) $id;
-                self::assertNotSame('', trim($message), $domain . ' ' . $locale . ': ' . $id);
-                // A plural form may drop %count% ("Every %count% Day" becomes "Chaque jour") but must not invent one.
-                self::assertSame([], array_diff(self::placeholders($message), self::placeholders($id)), $domain . ' ' . $locale . ': ' . $id);
-                if (self::isIcuDomain($domain)) {
-                    self::assertSame([], self::icuProblems($locale, $id, $message), $domain . ' ' . $locale . ': ' . $id);
-                }
-            }
-        }
-        foreach ($english as $id => $message) {
-            self::assertNotSame('', trim($message), $domain . ' en: ' . $id);
-            if (self::isIcuDomain($domain)) {
-                self::assertSame([], self::icuProblems('en', $id, $message), $domain . ' en: ' . $id);
-            }
-        }
-    }
-
-    public function testOtherLocaleCatalogsAreShippedLocalesWithKnownMessages(): void
-    {
-        $shipped = array_merge(self::translatedLocales(), self::sparseYamlOverrides());
-        $count = 0;
-        foreach (glob(self::ROOT . '/config/translations/*.*.yaml') ?: [] as $file) {
-            if (preg_match('/\A([a-z_]+(?:\+intl-icu)?)\.([A-Za-z_]+)\.yaml\z/D', basename($file), $match) !== 1) {
-                self::fail('Unexpected translation file name: ' . basename($file));
-            }
-            [, $domain, $locale] = $match;
-            if ($locale === 'en') {
-                continue;
-            }
-            ++$count;
-            self::assertContains($locale, $shipped, basename($file) . ' names no shipped locale');
-            $english = self::catalog($domain, 'en');
-            $messages = self::catalog($domain, $locale);
-            self::assertSame([], array_values(array_diff(array_keys($messages), array_keys($english))), basename($file) . ' has messages English lacks');
-            foreach ($messages as $id => $message) {
-                $id = (string) $id;
-                self::assertNotSame('', trim($message), basename($file) . ': ' . $id);
-                self::assertSame([], array_diff(self::placeholders($message), self::placeholders($id)), basename($file) . ': ' . $id);
-                if (self::isIcuDomain($domain)) {
-                    self::assertSame([], self::icuProblems($locale, $id, $message), basename($file) . ': ' . $id);
-                }
-                self::assertSame(1, preg_match('/\A[^\p{Cc}]*\z/u', $message), basename($file) . ' has a control character: ' . $id);
-            }
-        }
-        self::assertGreaterThan(0, $count, 'No other-locale catalogs were discovered.');
-    }
-
-    /** @return list<string> */
-    /**
-     * The legacy catalogs carry "Class" with the translation of "Classic" (a theme name), so a device class filter copied from
-     * them reads as a style. A device class label must come from a message that means one, or stay English.
-     */
-    public function testTheDeviceClassFilterIsNotTheClassicThemeName(): void
-    {
-        $checked = 0;
-        foreach (self::translatedLocales() as $locale) {
-            $file = self::ROOT . '/locales/po/' . str_replace('_', '-', $locale) . '.po';
-            if (!is_file($file)) {
-                continue;
-            }
-            $po = (string) file_get_contents($file);
-            if (preg_match('/^msgid "Classic"\nmsgstr "(.+)"$/m', $po, $classic) !== 1) {
-                continue;
-            }
-            self::assertNotSame($classic[1], self::catalog('administration', $locale)['Class'] ?? null, $locale . ' names the device class filter after the Classic theme.');
-            ++$checked;
-        }
-        self::assertGreaterThan(40, $checked);
-    }
-
-    private static function placeholders(string $message): array
+    protected static function placeholders(string $message): array
     {
         preg_match_all('/%\w+%/', $message, $matches);
 
@@ -307,13 +193,13 @@ final class TranslationCatalogTest extends TestCase
     }
 
     /** `<domain>+intl-icu` holds ICU MessageFormat messages, which name their arguments in braces. */
-    private static function isIcuDomain(string $domain): bool
+    protected static function isIcuDomain(string $domain): bool
     {
         return str_ends_with($domain, '+intl-icu');
     }
 
     /** @return list<string> the argument names of an ICU message, such as count and number */
-    private static function icuArguments(string $message): array
+    protected static function icuArguments(string $message): array
     {
         preg_match_all('/\{\s*(\w+)\s*[,}]/', $message, $matches);
 
@@ -327,7 +213,7 @@ final class TranslationCatalogTest extends TestCase
      *
      * @return list<string>
      */
-    private static function icuProblems(string $locale, string $id, string $message): array
+    protected static function icuProblems(string $locale, string $id, string $message): array
     {
         $problems = [];
         $arguments = array_diff(self::icuArguments($message), self::icuArguments($id));
@@ -351,72 +237,33 @@ final class TranslationCatalogTest extends TestCase
         return $problems;
     }
 
-    public function testIcuProblemsAreDetected(): void
-    {
-        $key = '{count, plural, one {{number} Day} other {{number} Days}}';
+    protected const PRINTF = '/%(?:\d+\$)?[-+0#]?\d*(?:\.\d+)?[sdfuxXeEgGcbo](?![A-Za-z])|%\s\d/';
 
-        self::assertSame([], self::icuProblems('pl_PL', $key, '{count, plural, =1 {{number} dzień} few {{number} dni} other {{number} dni}}'));
-        self::assertSame([], self::icuProblems('fr', $key, "{count, plural, =1 {{number} jour} other {l''intervalle de {number} jours}}"));
-        self::assertNotSame([], self::icuProblems('fr', $key, '{count, plural, =1 {{number} jour}}'), 'a message with no other branch');
-        self::assertNotSame([], self::icuProblems('fr', $key, '{count, plural, =1 {{number} jour} other {l\'{number} jours}}'), 'an apostrophe before a brace quotes it');
-        self::assertNotSame([], self::icuProblems('fr', $key, '{count, plural, =1 {{total} jour} other {{total} jours}}'), 'an argument the key lacks');
-        self::assertNotSame([], self::icuProblems('fr', $key, '{number} jours'), 'no plural selection');
-        self::assertNotSame([], self::icuProblems('fr', $key, '{count, plural, =1 {} other {}}'), 'blank output');
-    }
+    protected const ENTITY = '/&(?:#\d+|#[xX][0-9A-Fa-f]+|[A-Za-z][A-Za-z0-9]*);/';
 
-    private const PRINTF = '/%(?:\d+\$)?[-+0#]?\d*(?:\.\d+)?[sdfuxXeEgGcbo](?![A-Za-z])|%\s\d/';
+    protected const SPLIT_ENTITY = '/&(?:lt|gt|amp|quot|apos|nbsp) ;|& #\d+;/';
 
-    private const ENTITY = '/&(?:#\d+|#[xX][0-9A-Fa-f]+|[A-Za-z][A-Za-z0-9]*);/';
-
-    private const SPLIT_ENTITY = '/&(?:lt|gt|amp|quot|apos|nbsp) ;|& #\d+;/';
-
-    private const UNCLOSED_HTML_TAG = '/<[A-Za-z][^<>]*(?=<|\z)/';
+    protected const UNCLOSED_HTML_TAG = '/<[A-Za-z][^<>]*(?=<|\z)/';
 
     /** @var list<string> */
-    private const BALANCED_HTML_TAGS = ['b', 'i', 'strong', 'em', 'u', 'a', 'code', 'span', 'p', 'div', 'li', 'ul', 'ol'];
+    protected const BALANCED_HTML_TAGS = ['b', 'i', 'strong', 'em', 'u', 'a', 'code', 'span', 'p', 'div', 'li', 'ul', 'ol'];
 
-    private const RRD_OPTION_LABEL = '/^.*\S \((--[^()&]+?)[ =]?(?:&lt;.*)?\)\z/';
+    protected const RRD_OPTION_LABEL = '/^.*\S \((--[^()&]+?)[ =]?(?:&lt;.*)?\)\z/';
 
     /** @var list<string> */
-    private const RRD_SYNTAX_TOKENS = [
+    protected const RRD_SYNTAX_TOKENS = [
         '(dash-offset=offset)',
         '(dashes[=on_s[,off_s[,on_s,off_s]...]])',
     ];
 
     /** @var list<string> */
-    private const CJK_LOCALES = ['ja_JP', 'ko_KR', 'zh_CN', 'zh_TW'];
+    protected const CJK_LOCALES = ['ja_JP', 'ko_KR', 'zh_CN', 'zh_TW'];
 
-    private const SPACE = '[\s\x{00A0}\x{3000}]';
+    protected const SPACE = '[\s\x{00A0}\x{3000}]';
 
     // Directional marks, embeddings, isolates and the byte order mark. Zero-width
     // joiners and non-joiners are ordinary inside Persian, Telugu and Hindi words.
-    private const INVISIBLE = '[\x{200E}\x{200F}\x{202A}-\x{202E}\x{2066}-\x{2069}\x{FEFF}]';
-
-    #[DataProvider('domains')]
-    public function testTranslatedValuesAreWellFormed(string $domain): void
-    {
-        $english = self::catalog($domain, 'en');
-        $problems = [];
-        $locales = self::translatedLocales();
-        foreach (self::sparseYamlOverrides() as $sparse) {
-            if (is_file(self::ROOT . '/config/translations/' . $domain . '.' . $sparse . '.yaml')) {
-                $locales[] = $sparse;
-            }
-        }
-        foreach ($locales as $locale) {
-            foreach (self::catalog($domain, $locale) as $id => $message) {
-                $id = (string) $id;
-                if (!isset($english[$id])) {
-                    continue;
-                }
-                foreach (self::valueProblems($locale, $id, $message, $english[$id]) as $reason) {
-                    $problems[] = $domain . '.' . $locale . '.yaml [' . $id . ']: ' . $reason;
-                }
-            }
-        }
-
-        self::assertSame([], $problems);
-    }
+    protected const INVISIBLE = '[\x{200E}\x{200F}\x{202A}-\x{202E}\x{2066}-\x{2069}\x{FEFF}]';
 
     /**
      * Reasons a translated value cannot be right, judged against the English
@@ -511,83 +358,6 @@ final class TranslationCatalogTest extends TestCase
         return $problems;
     }
 
-    public function testValueProblemsAreDetected(): void
-    {
-        $reasons = static fn(string $locale, string $id, string $message, ?string $source = null): string => implode('; ', self::valueProblems($locale, $id, $message, $source ?? $id));
-
-        self::assertSame('', $reasons('ru_RU', 'SNMP Options', 'Параметры SNMP'));
-        self::assertSame('', $reasons('ja_JP', 'Delete Device', 'デバイスを削除'));
-        self::assertSame('', $reasons('fa_IR', 'Devices', "دستگاه\u{200C}ها"));
-        self::assertSame('', $reasons('de_DE', '%count% of %total% [%pct%]', '%count% von %total% [%pct%]'));
-        self::assertSame('', $reasons('fr', 'Usage is above 90%', 'L’utilisation dépasse 90 % depuis hier'));
-        self::assertSame('', $reasons('nl_NL', 'csrf', 'Het formulier kon niet worden gecontroleerd.', 'The form could not be verified.'));
-        self::assertSame('', $reasons('zh_CN', 'csrf', '无法验证表单。请重新加载并重试。', 'The form could not be verified. Reload it and try again.'));
-        self::assertSame('', $reasons('th_TH', 'disabled', 'ปิดใช้งานการจัดการสินทรัพย์แล้ว', 'Asset management is disabled.'));
-        self::assertSame('', $reasons('de_DE', 'Right Axis (--right-axis)', 'Rechte Achse (--right-axis)'));
-        self::assertSame('', $reasons('de_DE', 'Dash Offset (dash-offset=offset)', 'Strich-Abstand (dash-offset=offset)'));
-        self::assertSame('', $reasons('de_DE', 'Dashes (dashes[=on_s[,off_s[,on_s,off_s]...]])', 'Striche (dashes[=on_s[,off_s[,on_s,off_s]...]])'));
-        self::assertSame('', $reasons('es_ES', 'Import cacti.sql first.', 'Importe cacti.sql primero.'));
-        self::assertSame('', $reasons('de_DE', 'Kadupul timeout', 'Kadupul-Zeitlimit'));
-        self::assertStringContainsString('script foreign to bg_BG', $reasons('bg_BG', 'Running', '실행 중'));
-        self::assertStringContainsString('script foreign to de_DE', $reasons('de_DE', 'ALLOW', '允許'));
-        self::assertStringContainsString('script foreign to ja_JP', $reasons('ja_JP', 'Unknown', '알려지지 않음'));
-        self::assertStringContainsString('printf-style', $reasons('ru_RU', 'This Day', '%d День'));
-        self::assertStringContainsString('printf-style', $reasons('el_GR', 'Week(s)', 'Εβδομάδα(ες) %s'));
-        self::assertStringContainsString('printf-style', $reasons('pl_PL', 'Rows', '%1$s wierszy'));
-        self::assertStringContainsString('printf-style', $reasons('vi_VN', 'Named Colors', '% 1 is the number of paths'));
-        self::assertStringContainsString('HTML entity', $reasons('tr_TR', 'Update RRA', 'RRA&#39;yı Güncelle'));
-        self::assertStringContainsString('splits an HTML entity', $reasons('fr', 'A > B', 'A &gt ; B'));
-        self::assertStringContainsString('unclosed HTML tag', $reasons('de_DE', 'Bold', '<b Fett'));
-        self::assertStringContainsString('unbalanced <i>', $reasons('de_DE', 'Italic', '<i>Kursiv<i>'));
-        self::assertStringContainsString('drops the RRDtool option --right-axis', $reasons('de_DE', 'Right Axis (--right-axis)', 'Rechte Achse (--rechte-achse)'));
-        self::assertStringContainsString('alters the RRDtool syntax (dash-offset=offset)', $reasons('de_DE', 'Dash Offset (dash-offset=offset)', 'Strich-Abstand (dash-offset=Abstand)'));
-        self::assertStringContainsString('alters the RRDtool syntax (dashes[=on_s[,off_s[,on_s,off_s]...]])', $reasons('ru_RU', 'Dashes (dashes[=on_s[,off_s[,on_s,off_s]...]])', 'Тире (тире [=on_s[,off_s[,on_s,off_s]...]])'));
-        self::assertStringContainsString('alters the schema filename cacti.sql', $reasons('es_ES', 'Import cacti.sql first.', 'Importe Kadupul.sql primero.'));
-        self::assertStringContainsString('unexpected "Cacti" brand', $reasons('de_DE', 'Kadupul timeout', 'Cacti-Zeitlimit'));
-        self::assertStringContainsString('trailing whitespace', $reasons('ko_KR', 'Graphs', '그래프 '));
-        self::assertStringContainsString('leading whitespace', $reasons('tr_TR', 'Options', ' Seçenekler'));
-        self::assertStringContainsString('adds a trailing colon', $reasons('ko_KR', 'Color Name', '색상명:'));
-        self::assertStringContainsString('drops the trailing colon', $reasons('ja_JP', 'Licensed under the GPL:', 'GPLの下でライセンスされています。'));
-        self::assertSame('', $reasons('ja_JP', 'Licensed under the GPL:', 'GPLの下でライセンスされています：'));
-        self::assertStringContainsString('period after "?" or "!"', $reasons('uk_UA', 'Disable Network %name%!', 'Вимкнути мережу %name%!.'));
-        self::assertStringContainsString('period after "?" or "!"', $reasons('zh_CN', 'Continue?', '继续？。'));
-        self::assertSame('', $reasons('de_DE', 'Continue?', 'Fortfahren?'));
-        self::assertStringContainsString('invisible', $reasons('he_IL', 'ROOT', "\u{202B}Root"));
-        self::assertStringContainsString('invisible', $reasons('sv_SE', 'Numeric', "\u{FEFF}Numerisk"));
-        self::assertStringContainsString('repeats the symbolic key', $reasons('nl_NL', 'csrf', 'csrf', 'The form could not be verified.'));
-        self::assertStringContainsString('appears to translate symbolic key "capacity"', $reasons('af_ZA', 'capacity', 'kapasiteit', 'The pilot capacity has been reached. Review scope before expanding it.'));
-        self::assertStringContainsString('appears to translate symbolic key "dependency_cycle"', $reasons('zh_TW', 'dependency_cycle', '相依性循環', 'This dependency would create a cycle.'));
-    }
-
-    public function testSourceUsesNoGettextOutsideLegacyPageHelpers(): void
-    {
-        $found = [];
-        $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(self::ROOT . '/src', \FilesystemIterator::SKIP_DOTS));
-        foreach ($files as $file) {
-            if ($file->getExtension() !== 'php') {
-                continue;
-            }
-            $tokens = \PhpToken::tokenize((string) file_get_contents($file->getPathname()));
-            $code = array_values(array_filter($tokens, static fn(\PhpToken $token): bool => !$token->isIgnorable()));
-            foreach ($code as $index => $token) {
-                $previous = $code[$index - 1] ?? null;
-                if (
-                    // `\__()` is one T_NAME_FULLY_QUALIFIED token, not a T_STRING.
-                    (($token->is(T_STRING) && in_array($token->text, self::GETTEXT_FUNCTIONS, true))
-                        || ($token->is(T_NAME_FULLY_QUALIFIED) && in_array(substr($token->text, 1), self::GETTEXT_FUNCTIONS, true)))
-                    && ($code[$index + 1] ?? null)?->text === '('
-                    && !($previous?->is([T_OBJECT_OPERATOR, T_NULLSAFE_OBJECT_OPERATOR, T_DOUBLE_COLON, T_FUNCTION, T_NEW]))
-                ) {
-                    $relative = substr($file->getPathname(), strlen(self::ROOT) + 1);
-                    $found[$relative] = ($found[$relative] ?? 0) + 1;
-                }
-            }
-        }
-        ksort($found);
-
-        self::assertSame(self::GETTEXT_ALLOWLIST, $found, 'Migrated code must use Symfony Translation, not gettext.');
-    }
-
     /** @return iterable<string, array{string}> */
     public static function templates(): iterable
     {
@@ -600,12 +370,6 @@ final class TranslationCatalogTest extends TestCase
             }
         }
         self::assertGreaterThan(0, $count, 'No templates were discovered.');
-    }
-
-    #[DataProvider('templates')]
-    public function testTemplatesHaveNoLiteralVisibleText(string $path): void
-    {
-        self::assertSame([], self::literalText((string) file_get_contents($path)));
     }
 
     /**
@@ -664,7 +428,7 @@ final class TranslationCatalogTest extends TestCase
         return array_values(array_filter($found, static fn(string $text): bool => $text !== ''));
     }
 
-    private static function visible(string $text): string
+    protected static function visible(string $text): string
     {
         $text = (string) preg_replace('/\{\{.*?\}\}|\{%.*?%\}/s', '', $text);
         $text = trim((string) preg_replace('/\s+/', ' ', html_entity_decode($text)));
@@ -676,16 +440,242 @@ final class TranslationCatalogTest extends TestCase
 
         return preg_match('/[A-Za-z]{2}/', str_replace('Kadupul', '', $text)) === 1 ? $text : '';
     }
-
-    public function testLiteralTextDetectionFindsUntranslatedMarkup(): void
-    {
-        self::assertSame([], self::literalText("<h1>{{ 'Sites'|trans({}, 'inventory') }} · Kadupul</h1>{% trans %}Hello <b>x</b>{% endtrans %}"));
-        self::assertSame(['Sites'], self::literalText('<h1>Sites</h1>'));
-        self::assertSame(['Search'], self::literalText('<input title="Search" value="{{ x }}">'));
-        self::assertSame(['Go'], self::literalText('<input type="submit" value="Go">'));
-        self::assertSame(['Close dialog'], self::literalText("<script>alert('Close dialog');</script>"));
-        self::assertSame([], self::literalText("<script>select('#a'); if (x > 0) { return select('#b'); }</script>"));
-        self::assertSame(['Graph is unavailable.'], self::literalText("<script>select('#a'); show('Graph is unavailable.'); select('#b');</script>"));
-        self::assertSame([], self::literalText('<option value="ASC">{{ x }}</option><script>var a = "x";</script>'));
-    }
 }
+
+pest()->extend(TranslationCatalogFixture::class);
+
+dataset('domains', TranslationCatalogFixture::domains(...));
+
+dataset('templates', TranslationCatalogFixture::templates(...));
+
+test('manifest single source of truth metadata is valid', function (): void {
+    $manifest = self::manifest();
+    expect($manifest['source_fallback'] ?? null)->toBe('en-US');
+    $declared = $manifest['translated_locales'] ?? null;
+    $sparse = $manifest['sparse_yaml_overrides'] ?? null;
+    $scripts = $manifest['scripts'] ?? null;
+    expect($declared)->toBeArray();
+    expect($sparse)->toBeArray();
+    expect($scripts)->toBeArray();
+    expect($sparse)->toBe(['en-GB']);
+    expect(self::translatedLocales())->toHaveCount(count($declared) - count($sparse));
+    foreach ($sparse as $locale) {
+        self::assertContains($locale, $declared);
+    }
+    foreach ($scripts as $locale => $scriptList) {
+        self::assertContains($locale, $declared);
+        expect($scriptList)->toBeArray();
+        self::assertNotSame([], $scriptList);
+        foreach ($scriptList as $script) {
+            expect($script)->toBeString();
+            expect(preg_match('/\A[A-Z][A-Za-z_]+\z/D', $script))->toBe(1);
+        }
+    }
+});
+
+test('english and translated locales define the same messages', function (string $domain): void {
+    $english = self::catalog($domain, 'en');
+    foreach (self::translatedLocales() as $locale) {
+        $translated = self::catalog($domain, $locale);
+        expect(array_values(array_diff_key($english, $translated)))->toBe([], $domain . ' is missing ' . $locale . ' messages');
+        expect(array_values(array_diff_key($translated, $english)))->toBe([], $domain . ' has extra ' . $locale . ' messages');
+    }
+})->with('domains');
+
+test('messages are not blank and keep placeholders', function (string $domain): void {
+    $english = self::catalog($domain, 'en');
+    foreach (self::translatedLocales() as $locale) {
+        foreach (self::catalog($domain, $locale) as $id => $message) {
+            $id = (string) $id;
+            self::assertNotSame('', trim($message), $domain . ' ' . $locale . ': ' . $id);
+            // A plural form may drop %count% ("Every %count% Day" becomes "Chaque jour") but must not invent one.
+            expect(array_diff(self::placeholders($message), self::placeholders($id)))->toBe([], $domain . ' ' . $locale . ': ' . $id);
+            if (self::isIcuDomain($domain)) {
+                expect(self::icuProblems($locale, $id, $message))->toBe([], $domain . ' ' . $locale . ': ' . $id);
+            }
+        }
+    }
+    foreach ($english as $id => $message) {
+        self::assertNotSame('', trim($message), $domain . ' en: ' . $id);
+        if (self::isIcuDomain($domain)) {
+            expect(self::icuProblems('en', $id, $message))->toBe([], $domain . ' en: ' . $id);
+        }
+    }
+})->with('domains');
+
+test('other locale catalogs are shipped locales with known messages', function (): void {
+    $shipped = array_merge(self::translatedLocales(), self::sparseYamlOverrides());
+    $count = 0;
+    foreach (glob(self::ROOT . '/config/translations/*.*.yaml') ?: [] as $file) {
+        if (preg_match('/\A([a-z_]+(?:\+intl-icu)?)\.([A-Za-z_]+)\.yaml\z/D', basename($file), $match) !== 1) {
+            self::fail('Unexpected translation file name: ' . basename($file));
+        }
+        [, $domain, $locale] = $match;
+        if ($locale === 'en') {
+            continue;
+        }
+        ++$count;
+        self::assertContains($locale, $shipped, basename($file) . ' names no shipped locale');
+        $english = self::catalog($domain, 'en');
+        $messages = self::catalog($domain, $locale);
+        expect(array_values(array_diff(array_keys($messages), array_keys($english))))->toBe([], basename($file) . ' has messages English lacks');
+        foreach ($messages as $id => $message) {
+            $id = (string) $id;
+            self::assertNotSame('', trim($message), basename($file) . ': ' . $id);
+            expect(array_diff(self::placeholders($message), self::placeholders($id)))->toBe([], basename($file) . ': ' . $id);
+            if (self::isIcuDomain($domain)) {
+                expect(self::icuProblems($locale, $id, $message))->toBe([], basename($file) . ': ' . $id);
+            }
+            expect(preg_match('/\A[^\p{Cc}]*\z/u', $message))->toBe(1, basename($file) . ' has a control character: ' . $id);
+        }
+    }
+    expect($count)->toBeGreaterThan(0, 'No other-locale catalogs were discovered.');
+});
+
+/** @return list<string> */
+/**
+ * The legacy catalogs carry "Class" with the translation of "Classic" (a theme name), so a device class filter copied from
+ * them reads as a style. A device class label must come from a message that means one, or stay English.
+ */
+test('the device class filter is not the classic theme name', function (): void {
+    $checked = 0;
+    foreach (self::translatedLocales() as $locale) {
+        $file = self::ROOT . '/locales/po/' . str_replace('_', '-', $locale) . '.po';
+        if (!is_file($file)) {
+            continue;
+        }
+        $po = (string) file_get_contents($file);
+        if (preg_match('/^msgid "Classic"\nmsgstr "(.+)"$/m', $po, $classic) !== 1) {
+            continue;
+        }
+        self::assertNotSame($classic[1], self::catalog('administration', $locale)['Class'] ?? null, $locale . ' names the device class filter after the Classic theme.');
+        ++$checked;
+    }
+    expect($checked)->toBeGreaterThan(40);
+});
+
+test('icu problems are detected', function (): void {
+    $key = '{count, plural, one {{number} Day} other {{number} Days}}';
+
+    expect(self::icuProblems('pl_PL', $key, '{count, plural, =1 {{number} dzień} few {{number} dni} other {{number} dni}}'))->toBe([]);
+    expect(self::icuProblems('fr', $key, "{count, plural, =1 {{number} jour} other {l''intervalle de {number} jours}}"))->toBe([]);
+    self::assertNotSame([], self::icuProblems('fr', $key, '{count, plural, =1 {{number} jour}}'), 'a message with no other branch');
+    self::assertNotSame([], self::icuProblems('fr', $key, '{count, plural, =1 {{number} jour} other {l\'{number} jours}}'), 'an apostrophe before a brace quotes it');
+    self::assertNotSame([], self::icuProblems('fr', $key, '{count, plural, =1 {{total} jour} other {{total} jours}}'), 'an argument the key lacks');
+    self::assertNotSame([], self::icuProblems('fr', $key, '{number} jours'), 'no plural selection');
+    self::assertNotSame([], self::icuProblems('fr', $key, '{count, plural, =1 {} other {}}'), 'blank output');
+});
+
+test('translated values are well formed', function (string $domain): void {
+    $english = self::catalog($domain, 'en');
+    $problems = [];
+    $locales = self::translatedLocales();
+    foreach (self::sparseYamlOverrides() as $sparse) {
+        if (is_file(self::ROOT . '/config/translations/' . $domain . '.' . $sparse . '.yaml')) {
+            $locales[] = $sparse;
+        }
+    }
+    foreach ($locales as $locale) {
+        foreach (self::catalog($domain, $locale) as $id => $message) {
+            $id = (string) $id;
+            if (!isset($english[$id])) {
+                continue;
+            }
+            foreach (self::valueProblems($locale, $id, $message, $english[$id]) as $reason) {
+                $problems[] = $domain . '.' . $locale . '.yaml [' . $id . ']: ' . $reason;
+            }
+        }
+    }
+
+    expect($problems)->toBe([]);
+})->with('domains');
+
+test('value problems are detected', function (): void {
+    $reasons = static fn(string $locale, string $id, string $message, ?string $source = null): string => implode('; ', self::valueProblems($locale, $id, $message, $source ?? $id));
+
+    expect($reasons('ru_RU', 'SNMP Options', 'Параметры SNMP'))->toBe('');
+    expect($reasons('ja_JP', 'Delete Device', 'デバイスを削除'))->toBe('');
+    expect($reasons('fa_IR', 'Devices', "دستگاه\u{200C}ها"))->toBe('');
+    expect($reasons('de_DE', '%count% of %total% [%pct%]', '%count% von %total% [%pct%]'))->toBe('');
+    expect($reasons('fr', 'Usage is above 90%', 'L’utilisation dépasse 90 % depuis hier'))->toBe('');
+    expect($reasons('nl_NL', 'csrf', 'Het formulier kon niet worden gecontroleerd.', 'The form could not be verified.'))->toBe('');
+    expect($reasons('zh_CN', 'csrf', '无法验证表单。请重新加载并重试。', 'The form could not be verified. Reload it and try again.'))->toBe('');
+    expect($reasons('th_TH', 'disabled', 'ปิดใช้งานการจัดการสินทรัพย์แล้ว', 'Asset management is disabled.'))->toBe('');
+    expect($reasons('de_DE', 'Right Axis (--right-axis)', 'Rechte Achse (--right-axis)'))->toBe('');
+    expect($reasons('de_DE', 'Dash Offset (dash-offset=offset)', 'Strich-Abstand (dash-offset=offset)'))->toBe('');
+    expect($reasons('de_DE', 'Dashes (dashes[=on_s[,off_s[,on_s,off_s]...]])', 'Striche (dashes[=on_s[,off_s[,on_s,off_s]...]])'))->toBe('');
+    expect($reasons('es_ES', 'Import cacti.sql first.', 'Importe cacti.sql primero.'))->toBe('');
+    expect($reasons('de_DE', 'Kadupul timeout', 'Kadupul-Zeitlimit'))->toBe('');
+    expect($reasons('bg_BG', 'Running', '실행 중'))->toContain('script foreign to bg_BG');
+    expect($reasons('de_DE', 'ALLOW', '允許'))->toContain('script foreign to de_DE');
+    expect($reasons('ja_JP', 'Unknown', '알려지지 않음'))->toContain('script foreign to ja_JP');
+    expect($reasons('ru_RU', 'This Day', '%d День'))->toContain('printf-style');
+    expect($reasons('el_GR', 'Week(s)', 'Εβδομάδα(ες) %s'))->toContain('printf-style');
+    expect($reasons('pl_PL', 'Rows', '%1$s wierszy'))->toContain('printf-style');
+    expect($reasons('vi_VN', 'Named Colors', '% 1 is the number of paths'))->toContain('printf-style');
+    expect($reasons('tr_TR', 'Update RRA', 'RRA&#39;yı Güncelle'))->toContain('HTML entity');
+    expect($reasons('fr', 'A > B', 'A &gt ; B'))->toContain('splits an HTML entity');
+    expect($reasons('de_DE', 'Bold', '<b Fett'))->toContain('unclosed HTML tag');
+    expect($reasons('de_DE', 'Italic', '<i>Kursiv<i>'))->toContain('unbalanced <i>');
+    expect($reasons('de_DE', 'Right Axis (--right-axis)', 'Rechte Achse (--rechte-achse)'))->toContain('drops the RRDtool option --right-axis');
+    expect($reasons('de_DE', 'Dash Offset (dash-offset=offset)', 'Strich-Abstand (dash-offset=Abstand)'))->toContain('alters the RRDtool syntax (dash-offset=offset)');
+    expect($reasons('ru_RU', 'Dashes (dashes[=on_s[,off_s[,on_s,off_s]...]])', 'Тире (тире [=on_s[,off_s[,on_s,off_s]...]])'))->toContain('alters the RRDtool syntax (dashes[=on_s[,off_s[,on_s,off_s]...]])');
+    expect($reasons('es_ES', 'Import cacti.sql first.', 'Importe Kadupul.sql primero.'))->toContain('alters the schema filename cacti.sql');
+    expect($reasons('de_DE', 'Kadupul timeout', 'Cacti-Zeitlimit'))->toContain('unexpected "Cacti" brand');
+    expect($reasons('ko_KR', 'Graphs', '그래프 '))->toContain('trailing whitespace');
+    expect($reasons('tr_TR', 'Options', ' Seçenekler'))->toContain('leading whitespace');
+    expect($reasons('ko_KR', 'Color Name', '색상명:'))->toContain('adds a trailing colon');
+    expect($reasons('ja_JP', 'Licensed under the GPL:', 'GPLの下でライセンスされています。'))->toContain('drops the trailing colon');
+    expect($reasons('ja_JP', 'Licensed under the GPL:', 'GPLの下でライセンスされています：'))->toBe('');
+    expect($reasons('uk_UA', 'Disable Network %name%!', 'Вимкнути мережу %name%!.'))->toContain('period after "?" or "!"');
+    expect($reasons('zh_CN', 'Continue?', '继续？。'))->toContain('period after "?" or "!"');
+    expect($reasons('de_DE', 'Continue?', 'Fortfahren?'))->toBe('');
+    expect($reasons('he_IL', 'ROOT', "\u{202B}Root"))->toContain('invisible');
+    expect($reasons('sv_SE', 'Numeric', "\u{FEFF}Numerisk"))->toContain('invisible');
+    expect($reasons('nl_NL', 'csrf', 'csrf', 'The form could not be verified.'))->toContain('repeats the symbolic key');
+    expect($reasons('af_ZA', 'capacity', 'kapasiteit', 'The pilot capacity has been reached. Review scope before expanding it.'))->toContain('appears to translate symbolic key "capacity"');
+    expect($reasons('zh_TW', 'dependency_cycle', '相依性循環', 'This dependency would create a cycle.'))->toContain('appears to translate symbolic key "dependency_cycle"');
+});
+
+test('source uses no gettext outside legacy page helpers', function (): void {
+    $found = [];
+    $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(self::ROOT . '/src', \FilesystemIterator::SKIP_DOTS));
+    foreach ($files as $file) {
+        if ($file->getExtension() !== 'php') {
+            continue;
+        }
+        $tokens = \PhpToken::tokenize((string) file_get_contents($file->getPathname()));
+        $code = array_values(array_filter($tokens, static fn(\PhpToken $token): bool => !$token->isIgnorable()));
+        foreach ($code as $index => $token) {
+            $previous = $code[$index - 1] ?? null;
+            if (
+                // `\__()` is one T_NAME_FULLY_QUALIFIED token, not a T_STRING.
+                (($token->is(T_STRING) && in_array($token->text, self::GETTEXT_FUNCTIONS, true))
+                    || ($token->is(T_NAME_FULLY_QUALIFIED) && in_array(substr($token->text, 1), self::GETTEXT_FUNCTIONS, true)))
+                && ($code[$index + 1] ?? null)?->text === '('
+                && !($previous?->is([T_OBJECT_OPERATOR, T_NULLSAFE_OBJECT_OPERATOR, T_DOUBLE_COLON, T_FUNCTION, T_NEW]))
+            ) {
+                $relative = substr($file->getPathname(), strlen(self::ROOT) + 1);
+                $found[$relative] = ($found[$relative] ?? 0) + 1;
+            }
+        }
+    }
+    ksort($found);
+
+    expect($found)->toBe(self::GETTEXT_ALLOWLIST, 'Migrated code must use Symfony Translation, not gettext.');
+});
+
+test('templates have no literal visible text', function (string $path): void {
+    expect(self::literalText((string) file_get_contents($path)))->toBe([]);
+})->with('templates');
+
+test('literal text detection finds untranslated markup', function (): void {
+    expect(self::literalText("<h1>{{ 'Sites'|trans({}, 'inventory') }} · Kadupul</h1>{% trans %}Hello <b>x</b>{% endtrans %}"))->toBe([]);
+    expect(self::literalText('<h1>Sites</h1>'))->toBe(['Sites']);
+    expect(self::literalText('<input title="Search" value="{{ x }}">'))->toBe(['Search']);
+    expect(self::literalText('<input type="submit" value="Go">'))->toBe(['Go']);
+    expect(self::literalText("<script>alert('Close dialog');</script>"))->toBe(['Close dialog']);
+    expect(self::literalText("<script>select('#a'); if (x > 0) { return select('#b'); }</script>"))->toBe([]);
+    expect(self::literalText("<script>select('#a'); show('Graph is unavailable.'); select('#b');</script>"))->toBe(['Graph is unavailable.']);
+    expect(self::literalText('<option value="ASC">{{ x }}</option><script>var a = "x";</script>'))->toBe([]);
+});

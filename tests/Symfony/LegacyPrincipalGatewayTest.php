@@ -23,77 +23,15 @@ use Kadupul\IdentityAccess\Domain\UserGroupRejected;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyUserAdminGateway;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyUserGroupGateway;
 use Kadupul\Tests\Fixtures\RecordedIdentityWorker;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
-final class LegacyPrincipalGatewayTest extends TestCase
+abstract class LegacyPrincipalGatewayFixture extends TestCase
 {
     use RecordedIdentityWorker;
 
-    private const array REVISIONS = [7 => 'a', 42 => 'b', 43 => 'c'];
-    private const array REJECTIONS = ['user_admin' => UserAdminRejected::class, 'user_group' => UserGroupRejected::class];
+    protected const array REVISIONS = [7 => 'a', 42 => 'b', 43 => 'c'];
 
-    /** Each record of a selection has its own audit event, and a skipped one is denied. */
-    public function testABulkActionIsAuditedForEveryRecord(): void
-    {
-        $skipped = [['id' => 7, 'name' => 'operator', 'message' => 'You are not allowed to disable the current login account.']];
-        $this->answer = ['status' => 'ok', 'skipped' => $skipped];
-        self::assertSame($skipped, new LegacyUserAdminGateway($this->worker())->apply(7, 'disable', self::REVISIONS));
-        self::assertSame([
-            ['user_admin.disable', '7', AuditEvent::DENIED],
-            ['user_admin.disable', '42', AuditEvent::SUCCEEDED],
-            ['user_admin.disable', '43', AuditEvent::SUCCEEDED],
-        ], $this->events);
-
-        $this->events = [];
-        $this->answer = ['status' => 'ok'];
-        new LegacyUserGroupGateway($this->worker())->apply(7, 'delete', [5 => 'a', 6 => 'b']);
-        self::assertSame([['user_group.delete', '5', AuditEvent::SUCCEEDED], ['user_group.delete', '6', AuditEvent::SUCCEEDED]], $this->events);
-    }
-
-    public function testABulkActionThatDoesNotSucceedIsAuditedForEveryRecord(): void
-    {
-        foreach (['rejected' => [EditRejected::class, AuditEvent::DENIED], 'failed' => [\RuntimeException::class, AuditEvent::FAILED]] as $status => [$error, $outcome]) {
-            $this->events = [];
-            $this->answer = ['status' => $status];
-            try {
-                new LegacyUserAdminGateway($this->worker())->apply(7, 'batch-copy', self::REVISIONS);
-                self::fail($status . ' was accepted.');
-            } catch (\Throwable $caught) {
-                self::assertInstanceOf($error, $caught);
-            }
-            self::assertSame([['user_admin.batch_copy', '7', $outcome], ['user_admin.batch_copy', '42', $outcome], ['user_admin.batch_copy', '43', $outcome]], $this->events);
-        }
-    }
-
-    /** The records changed before a bulk action stopped are not audited as failed, and the page can name them. */
-    public function testAStoppedBulkActionIsAuditedByWhatItDid(): void
-    {
-        $skipped = [['id' => 7, 'name' => 'operator', 'message' => 'You are not allowed to delete the current login account.']];
-        foreach (['failed' => [\RuntimeException::class, AuditEvent::FAILED], 'rejected' => [EditRejected::class, AuditEvent::DENIED]] as $status => [$reason, $outcome]) {
-            $this->events = [];
-            $this->answer = ['status' => $status, 'changed' => [42], 'skipped' => $skipped];
-            try {
-                new LegacyUserAdminGateway($this->worker())->apply(7, 'delete', self::REVISIONS);
-                self::fail($status . ' was accepted.');
-            } catch (SelectionPartlyChanged $stopped) {
-                self::assertSame([[42], $skipped], [$stopped->changed, $stopped->skipped]);
-                self::assertInstanceOf($reason, $stopped->reason);
-            }
-            self::assertSame([['user_admin.delete', '7', AuditEvent::DENIED], ['user_admin.delete', '42', AuditEvent::SUCCEEDED], ['user_admin.delete', '43', $outcome]], $this->events);
-        }
-
-        $this->events = [];
-        $this->answer = ['status' => 'failed', 'changed' => [5], 'skipped' => []];
-        try {
-            new LegacyUserGroupGateway($this->worker())->apply(7, 'disable', [5 => 'a', 6 => 'b']);
-            self::fail('A stopped action was accepted.');
-        } catch (SelectionPartlyChanged) {
-        }
-        self::assertSame([['user_group.disable', '5', AuditEvent::SUCCEEDED], ['user_group.disable', '6', AuditEvent::FAILED]], $this->events);
-    }
+    protected const array REJECTIONS = ['user_admin' => UserAdminRejected::class, 'user_group' => UserGroupRejected::class];
 
     /** @return iterable<string, array{string, \Closure(UserAdminGateway|UserGroupGateway): mixed, string, string, array<string, mixed>}> kind, write, audited action, worker action, payload */
     public static function writes(): iterable
@@ -114,45 +52,6 @@ final class LegacyPrincipalGatewayTest extends TestCase
         yield 'user group general' => ['user_group', static fn($gateway) => $gateway->saveGeneral(1, 7, $group, 'rev'), 'save_general', 'save_general', ['id' => 7, 'data' => $group, 'expected_revision' => 'rev']];
     }
 
-    /**
-     * @param \Closure(UserAdminGateway|UserGroupGateway): mixed $write
-     * @param array<string, mixed> $payload
-     */
-    #[DataProvider('writes')]
-    public function testAWriteIsOneAuditedCommandOnTheMainDatabase(string $kind, \Closure $write, string $audited, string $action, array $payload): void
-    {
-        $this->answer['saved_id'] = 7;
-        $write($this->gateway($kind));
-
-        self::assertSame([['actor' => 1, 'action' => $action, 'database' => 'main', 'payload' => $payload]], $this->given());
-        self::assertSame([[$kind . '.' . $audited, '7', AuditEvent::SUCCEEDED]], $this->events);
-        self::assertSame([[1, AuditEvent::ALLOWED]], $this->decisions);
-    }
-
-    /** A new record is audited under the id it was saved with, and before that it has none. */
-    public function testANewRecordIsAuditedUnderItsOwnId(): void
-    {
-        $this->answer['saved_id'] = 15;
-        self::assertSame(15, $this->gateway('user_admin')->saveGeneral(1, 0, ['username' => 'operator'], null));
-        self::assertSame(15, $this->gateway('user_group')->saveGeneral(1, 0, ['name' => 'Operators'], null));
-        $this->gateway('user_admin')->submitPluginForm(1, 0, [], []);
-        $this->answer = ['status' => 'rejected'];
-        foreach ([['user_admin', ['username' => 'operator']], ['user_group', ['name' => 'Operators']]] as [$kind, $data]) {
-            self::assertInstanceOf(self::REJECTIONS[$kind], $this->failure(fn() => $this->gateway($kind)->saveGeneral(1, 0, $data, null)));
-        }
-
-        self::assertSame([
-            ['user_admin.create', '15', AuditEvent::SUCCEEDED],
-            ['user_group.create', '15', AuditEvent::SUCCEEDED],
-            ['user_admin.plugin_save', '15', AuditEvent::SUCCEEDED],
-            ['user_admin.create', 'new', AuditEvent::DENIED],
-            ['user_group.create', 'new', AuditEvent::DENIED],
-        ], $this->events);
-        // The fields that the form left out reach the worker as empty values.
-        self::assertSame(['username' => 'operator', 'full_name' => '', 'email_address' => ''], $this->commands[0]['payload']['data']);
-        self::assertSame(['name' => 'Operators', 'description' => ''], $this->commands[1]['payload']['data']);
-    }
-
     /** @return iterable<string, array{string, mixed}> kind, saved id */
     public static function unidentifiedSaves(): iterable
     {
@@ -161,15 +60,6 @@ final class LegacyPrincipalGatewayTest extends TestCase
                 yield $kind . ' ' . $case => [$kind, $savedId];
             }
         }
-    }
-
-    #[DataProvider('unidentifiedSaves')]
-    public function testASaveThatNamesNoRecordIsNotASuccess(string $kind, mixed $savedId): void
-    {
-        $this->answer['saved_id'] = $savedId;
-        $error = $this->failure(fn() => $this->gateway($kind)->saveGeneral(1, 7, ['username' => 'operator', 'name' => 'Operators'], 'rev'));
-        self::assertInstanceOf(\RuntimeException::class, $error);
-        self::assertStringEndsWith('save did not return a valid identifier.', $error->getMessage());
     }
 
     /** @return iterable<string, array{string, \Closure(UserAdminGateway|UserGroupGateway): mixed, string, ?string, array<string, int|string>}> kind, call, message, field, parameters */
@@ -212,20 +102,6 @@ final class LegacyPrincipalGatewayTest extends TestCase
         yield 'copy of two users' => ['user_admin', static fn($gateway) => $gateway->apply(1, 'copy', [7 => 'a', 8 => 'b']), 'Select a single User to copy.', null, []];
     }
 
-    /**
-     * @param \Closure(UserAdminGateway|UserGroupGateway): mixed $call
-     * @param array<string, int|string> $parameters
-     */
-    #[DataProvider('invalidRequests')]
-    public function testAnInvalidRequestNeverReachesTheWorker(string $kind, \Closure $call, string $message, ?string $field, array $parameters): void
-    {
-        $error = $this->failure(fn() => $call($this->gateway($kind)));
-        self::assertInstanceOf(self::REJECTIONS[$kind], $error);
-        self::assertSame([$message, $field, $parameters], [$error->getMessage(), $error->field, $error->parameters]);
-        self::assertSame([], $this->commands);
-        self::assertSame([], $this->events);
-    }
-
     /** @return iterable<string, array{string, array<string, mixed>, class-string<\Throwable>, string, string}> kind, answer, error, message, outcome */
     public static function unsuccessfulAnswers(): iterable
     {
@@ -243,131 +119,244 @@ final class LegacyPrincipalGatewayTest extends TestCase
         }
     }
 
-    /**
-     * @param array<string, mixed> $answer
-     * @param class-string<\Throwable> $error
-     */
-    #[DataProvider('unsuccessfulAnswers')]
-    public function testAnAnswerOtherThanSuccessIsAnErrorAndAuditedAsOne(string $kind, array $answer, string $error, string $message, string $outcome): void
-    {
-        $this->answer = $answer;
-        $caught = $this->failure(fn() => $this->gateway($kind)->saveRealms(1, 7, [8], 'rev'));
-        self::assertInstanceOf($error, $caught);
-        self::assertSame($message, $caught->getMessage());
-        self::assertSame([[$kind . '.save_realms', '7', $outcome]], $this->events);
-
-        // The same answer to a read is the same error, and a read is not audited.
-        self::assertInstanceOf($error, $this->failure(fn() => $this->gateway($kind)->find(1, 7)));
-        self::assertCount(1, $this->events);
-    }
-
-    /** A process that ends badly after it reported success may not have finished its write. */
-    public function testASuccessfulStatusOfAFailedProcessIsAnError(): void
-    {
-        $this->processOk = false;
-        self::assertInstanceOf(\RuntimeException::class, $this->failure(fn() => $this->gateway('user_admin')->saveRealms(1, 7, [8], 'rev')));
-        self::assertSame([['user_admin.save_realms', '7', AuditEvent::FAILED]], $this->events);
-    }
-
-    public function testARejectionNamesItsFieldAndItsWellFormedParameters(): void
-    {
-        $this->answer = ['status' => 'rejected', 'message' => 'Use %max% of %name%.', 'field' => 'username', 'parameters' => ['%max%' => 50, '%name%' => 'x', '%list%' => ['x'], 3 => 'y']];
-        foreach (self::REJECTIONS as $kind => $rejection) {
-            $error = $this->failure(fn() => $this->gateway($kind)->saveRealms(1, 7, [8], 'rev'));
-            self::assertInstanceOf($rejection, $error);
-            self::assertSame(['username', ['%max%' => 50, '%name%' => 'x']], [$error->field, $error->parameters]);
-        }
-    }
-
-    /** An audit trail that cannot be written does not turn a finished write into a failed one. */
-    public function testAWriteStandsWhenTheAuditTrailIsUnavailable(): void
-    {
-        $this->auditAvailable = false;
-        $this->gateway('user_group')->saveRealms(1, 7, [8], 'rev');
-        self::assertCount(1, $this->commands);
-        self::assertSame([], $this->events);
-    }
-
-    /** A read uses the web connection, is given no session and is not audited. */
-    public function testReadsStayOnTheWebConnection(): void
-    {
-        $this->browserRequest();
-        $this->answer += ['id' => 7];
-        foreach (array_keys(self::REJECTIONS) as $kind) {
-            $this->commands = [];
-            self::assertSame(['status' => 'ok', 'id' => 7], $this->gateway($kind)->find(1, 7, 'permsg', ['page' => 2]));
-            $this->gateway($kind)->select(1, 'delete', [7, 8]);
-            self::assertSame([
-                ['actor' => 1, 'action' => 'find', 'database' => 'web', 'payload' => ['id' => 7, 'tab' => 'permsg', 'filters' => ['page' => 2]]],
-                ['actor' => 1, 'action' => 'select', 'database' => 'web', 'payload' => ['operation' => 'delete', 'ids' => [7, 8]]],
-            ], $this->given());
-            self::assertSame([], array_filter(array_column($this->commands, 'session_id')));
-        }
-        self::assertSame([], $this->events);
-    }
-
-    /** Only complete records can be confirmed: without its id or its revision, one could not be checked again. */
-    public function testMalformedPartsOfASelectionAreLeftOut(): void
-    {
-        $this->answer += [
-            'items' => [['id' => 7, 'name' => 'operator', 'revision' => 'a'], ['id' => 8, 'name' => ['x'], 'revision' => 'b'], ['id' => '9', 'name' => 'text id', 'revision' => 'c'], ['id' => 10, 'name' => 'no revision'], 'x'],
-            'realms' => [0 => 'Local', '3' => 'LDAP', 'x' => 'Text', 4 => ['x']],
-            'template_users' => [4 => 'guest', 'x' => 'Text', 5 => null],
-        ];
-        $items = [['id' => 7, 'name' => 'operator', 'revision' => 'a'], ['id' => 8, 'name' => '', 'revision' => 'b']];
-        self::assertSame(['items' => $items, 'realms' => [0 => 'Local', 3 => 'LDAP'], 'template_users' => [4 => 'guest']], $this->gateway('user_admin')->select(1, 'copy', [7]));
-        self::assertSame($items, $this->gateway('user_group')->select(1, 'copy', [7, 8]));
-
-        $this->answer = ['status' => 'ok', 'items' => 'x', 'realms' => 'x', 'template_users' => 'x'];
-        self::assertSame(['items' => [], 'realms' => [], 'template_users' => []], $this->gateway('user_admin')->select(1, 'delete', [7]));
-        self::assertSame([], $this->gateway('user_group')->select(1, 'delete', [7]));
-    }
-
-    /** A signed-out administrator cannot save what would change the session: the worker is not started. */
-    public function testASessionWriteOfABrowserWithoutASessionIsRefused(): void
-    {
-        $this->browserRequest();
-        foreach (['save_settings' => static fn($gateway) => $gateway->saveSettings(1, 7, ['a' => 'b'], 'rev'), 'save_general' => static fn($gateway) => $gateway->saveGeneral(1, 7, ['username' => 'operator'], 'rev')] as $action => $write) {
-            $this->events = [];
-            $error = $this->failure(fn() => $write($this->gateway('user_admin')));
-            self::assertInstanceOf(\RuntimeException::class, $error);
-            self::assertSame('Administrator session is unavailable.', $error->getMessage());
-            self::assertSame([['user_admin.' . $action, '7', AuditEvent::FAILED]], $this->events);
-        }
-        self::assertSame([], $this->commands);
-
-        // The other writes change no session, so they are not given one.
-        $this->gateway('user_admin')->saveRealms(1, 7, [8], 'rev');
-        self::assertSame(['', ''], [$this->commands[0]['session_id'], $this->commands[0]['session_path']]);
-        $this->gateway('user_group')->saveSettings(1, 7, ['a' => 'b'], 'rev');
-        self::assertSame(['script', 'actor', 'action', 'database', 'payload'], array_keys($this->commands[1]));
-    }
-
-    #[RunInSeparateProcess]
-    #[PreserveGlobalState(false)]
-    public function testASessionWriteIsGivenTheAdministratorsOwnSession(): void
-    {
-        $session = $this->browserSession(static function (): void {
-            $_SESSION['sess_user_id'] = 1;
-        });
-        $this->gateway('user_admin')->saveSettings(1, 7, ['a' => 'b'], 'rev');
-        self::assertSame([$session, session_save_path()], [$this->commands[0]['session_id'], $this->commands[0]['session_path']]);
-        self::assertSame(['REMOTE_ADDR' => '192.0.2.7', 'HTTP_USER_AGENT' => 'Probe', 'HTTPS' => 'on'], $this->commands[0]['server']);
-
-        // The session of another account is refused, not used.
-        self::assertInstanceOf(\RuntimeException::class, $this->failure(fn() => $this->gateway('user_admin')->saveSettings(2, 7, ['a' => 'b'], 'rev')));
-        self::assertCount(1, $this->commands);
-        self::assertSame(PHP_SESSION_NONE, session_status());
-    }
-
-    private function gateway(string $kind): UserAdminGateway|UserGroupGateway
+    protected function gateway(string $kind): UserAdminGateway|UserGroupGateway
     {
         return $kind === 'user_admin' ? new LegacyUserAdminGateway($this->worker()) : new LegacyUserGroupGateway($this->worker());
     }
 
     /** @return list<array<string, mixed>> what every command has, whichever worker it was for */
-    private function given(): array
+    protected function given(): array
     {
         return array_map(static fn(array $command): array => array_intersect_key($command, ['actor' => 1, 'action' => 1, 'database' => 1, 'payload' => 1]), $this->commands);
     }
 }
+
+pest()->extend(LegacyPrincipalGatewayFixture::class);
+
+dataset('writes', LegacyPrincipalGatewayFixture::writes(...));
+
+dataset('unidentified saves', LegacyPrincipalGatewayFixture::unidentifiedSaves(...));
+
+dataset('invalid requests', LegacyPrincipalGatewayFixture::invalidRequests(...));
+
+dataset('unsuccessful answers', LegacyPrincipalGatewayFixture::unsuccessfulAnswers(...));
+
+/** Each record of a selection has its own audit event, and a skipped one is denied. */
+test('a bulk action is audited for every record', function (): void {
+    $skipped = [['id' => 7, 'name' => 'operator', 'message' => 'You are not allowed to disable the current login account.']];
+    $this->answer = ['status' => 'ok', 'skipped' => $skipped];
+    expect(new LegacyUserAdminGateway($this->worker())->apply(7, 'disable', self::REVISIONS))->toBe($skipped);
+    expect($this->events)->toBe([
+        ['user_admin.disable', '7', AuditEvent::DENIED],
+        ['user_admin.disable', '42', AuditEvent::SUCCEEDED],
+        ['user_admin.disable', '43', AuditEvent::SUCCEEDED],
+    ]);
+
+    $this->events = [];
+    $this->answer = ['status' => 'ok'];
+    new LegacyUserGroupGateway($this->worker())->apply(7, 'delete', [5 => 'a', 6 => 'b']);
+    expect($this->events)->toBe([['user_group.delete', '5', AuditEvent::SUCCEEDED], ['user_group.delete', '6', AuditEvent::SUCCEEDED]]);
+});
+
+test('a bulk action that does not succeed is audited for every record', function (): void {
+    foreach (['rejected' => [EditRejected::class, AuditEvent::DENIED], 'failed' => [\RuntimeException::class, AuditEvent::FAILED]] as $status => [$error, $outcome]) {
+        $this->events = [];
+        $this->answer = ['status' => $status];
+        try {
+            new LegacyUserAdminGateway($this->worker())->apply(7, 'batch-copy', self::REVISIONS);
+            self::fail($status . ' was accepted.');
+        } catch (\Throwable $caught) {
+            expect($caught)->toBeInstanceOf($error);
+        }
+        expect($this->events)->toBe([['user_admin.batch_copy', '7', $outcome], ['user_admin.batch_copy', '42', $outcome], ['user_admin.batch_copy', '43', $outcome]]);
+    }
+});
+
+/** The records changed before a bulk action stopped are not audited as failed, and the page can name them. */
+test('a stopped bulk action is audited by what it did', function (): void {
+    $skipped = [['id' => 7, 'name' => 'operator', 'message' => 'You are not allowed to delete the current login account.']];
+    foreach (['failed' => [\RuntimeException::class, AuditEvent::FAILED], 'rejected' => [EditRejected::class, AuditEvent::DENIED]] as $status => [$reason, $outcome]) {
+        $this->events = [];
+        $this->answer = ['status' => $status, 'changed' => [42], 'skipped' => $skipped];
+        try {
+            new LegacyUserAdminGateway($this->worker())->apply(7, 'delete', self::REVISIONS);
+            self::fail($status . ' was accepted.');
+        } catch (SelectionPartlyChanged $stopped) {
+            expect([$stopped->changed, $stopped->skipped])->toBe([[42], $skipped]);
+            expect($stopped->reason)->toBeInstanceOf($reason);
+        }
+        expect($this->events)->toBe([['user_admin.delete', '7', AuditEvent::DENIED], ['user_admin.delete', '42', AuditEvent::SUCCEEDED], ['user_admin.delete', '43', $outcome]]);
+    }
+
+    $this->events = [];
+    $this->answer = ['status' => 'failed', 'changed' => [5], 'skipped' => []];
+    try {
+        new LegacyUserGroupGateway($this->worker())->apply(7, 'disable', [5 => 'a', 6 => 'b']);
+        self::fail('A stopped action was accepted.');
+    } catch (SelectionPartlyChanged) {
+    }
+    expect($this->events)->toBe([['user_group.disable', '5', AuditEvent::SUCCEEDED], ['user_group.disable', '6', AuditEvent::FAILED]]);
+});
+
+/**
+ * @param \Closure(UserAdminGateway|UserGroupGateway): mixed $write
+ * @param array<string, mixed> $payload
+ */
+test('a write is one audited command on the main database', function (string $kind, \Closure $write, string $audited, string $action, array $payload): void {
+    $this->answer['saved_id'] = 7;
+    $write($this->gateway($kind));
+
+    expect($this->given())->toBe([['actor' => 1, 'action' => $action, 'database' => 'main', 'payload' => $payload]]);
+    expect($this->events)->toBe([[$kind . '.' . $audited, '7', AuditEvent::SUCCEEDED]]);
+    expect($this->decisions)->toBe([[1, AuditEvent::ALLOWED]]);
+})->with('writes');
+
+/** A new record is audited under the id it was saved with, and before that it has none. */
+test('a new record is audited under its own id', function (): void {
+    $this->answer['saved_id'] = 15;
+    expect($this->gateway('user_admin')->saveGeneral(1, 0, ['username' => 'operator'], null))->toBe(15);
+    expect($this->gateway('user_group')->saveGeneral(1, 0, ['name' => 'Operators'], null))->toBe(15);
+    $this->gateway('user_admin')->submitPluginForm(1, 0, [], []);
+    $this->answer = ['status' => 'rejected'];
+    foreach ([['user_admin', ['username' => 'operator']], ['user_group', ['name' => 'Operators']]] as [$kind, $data]) {
+        expect($this->failure(fn() => $this->gateway($kind)->saveGeneral(1, 0, $data, null)))->toBeInstanceOf(self::REJECTIONS[$kind]);
+    }
+
+    expect($this->events)->toBe([
+        ['user_admin.create', '15', AuditEvent::SUCCEEDED],
+        ['user_group.create', '15', AuditEvent::SUCCEEDED],
+        ['user_admin.plugin_save', '15', AuditEvent::SUCCEEDED],
+        ['user_admin.create', 'new', AuditEvent::DENIED],
+        ['user_group.create', 'new', AuditEvent::DENIED],
+    ]);
+    // The fields that the form left out reach the worker as empty values.
+    expect($this->commands[0]['payload']['data'])->toBe(['username' => 'operator', 'full_name' => '', 'email_address' => '']);
+    expect($this->commands[1]['payload']['data'])->toBe(['name' => 'Operators', 'description' => '']);
+});
+
+test('a save that names no record is not a success', function (string $kind, mixed $savedId): void {
+    $this->answer['saved_id'] = $savedId;
+    $error = $this->failure(fn() => $this->gateway($kind)->saveGeneral(1, 7, ['username' => 'operator', 'name' => 'Operators'], 'rev'));
+    expect($error)->toBeInstanceOf(\RuntimeException::class);
+    self::assertStringEndsWith('save did not return a valid identifier.', $error->getMessage());
+})->with('unidentified saves');
+
+/**
+ * @param \Closure(UserAdminGateway|UserGroupGateway): mixed $call
+ * @param array<string, int|string> $parameters
+ */
+test('an invalid request never reaches the worker', function (string $kind, \Closure $call, string $message, ?string $field, array $parameters): void {
+    $error = $this->failure(fn() => $call($this->gateway($kind)));
+    expect($error)->toBeInstanceOf(self::REJECTIONS[$kind]);
+    expect([$error->getMessage(), $error->field, $error->parameters])->toBe([$message, $field, $parameters]);
+    expect($this->commands)->toBe([]);
+    expect($this->events)->toBe([]);
+})->with('invalid requests');
+
+/**
+ * @param array<string, mixed> $answer
+ * @param class-string<\Throwable> $error
+ */
+test('an answer other than success is an error and audited as one', function (string $kind, array $answer, string $error, string $message, string $outcome): void {
+    $this->answer = $answer;
+    $caught = $this->failure(fn() => $this->gateway($kind)->saveRealms(1, 7, [8], 'rev'));
+    expect($caught)->toBeInstanceOf($error);
+    expect($caught->getMessage())->toBe($message);
+    expect($this->events)->toBe([[$kind . '.save_realms', '7', $outcome]]);
+
+    // The same answer to a read is the same error, and a read is not audited.
+    expect($this->failure(fn() => $this->gateway($kind)->find(1, 7)))->toBeInstanceOf($error);
+    expect($this->events)->toHaveCount(1);
+})->with('unsuccessful answers');
+
+/** A process that ends badly after it reported success may not have finished its write. */
+test('a successful status of a failed process is an error', function (): void {
+    $this->processOk = false;
+    expect($this->failure(fn() => $this->gateway('user_admin')->saveRealms(1, 7, [8], 'rev')))->toBeInstanceOf(\RuntimeException::class);
+    expect($this->events)->toBe([['user_admin.save_realms', '7', AuditEvent::FAILED]]);
+});
+
+test('a rejection names its field and its well formed parameters', function (): void {
+    $this->answer = ['status' => 'rejected', 'message' => 'Use %max% of %name%.', 'field' => 'username', 'parameters' => ['%max%' => 50, '%name%' => 'x', '%list%' => ['x'], 3 => 'y']];
+    foreach (self::REJECTIONS as $kind => $rejection) {
+        $error = $this->failure(fn() => $this->gateway($kind)->saveRealms(1, 7, [8], 'rev'));
+        expect($error)->toBeInstanceOf($rejection);
+        expect([$error->field, $error->parameters])->toBe(['username', ['%max%' => 50, '%name%' => 'x']]);
+    }
+});
+
+/** An audit trail that cannot be written does not turn a finished write into a failed one. */
+test('a write stands when the audit trail is unavailable', function (): void {
+    $this->auditAvailable = false;
+    $this->gateway('user_group')->saveRealms(1, 7, [8], 'rev');
+    expect($this->commands)->toHaveCount(1);
+    expect($this->events)->toBe([]);
+});
+
+/** A read uses the web connection, is given no session and is not audited. */
+test('reads stay on the web connection', function (): void {
+    $this->browserRequest();
+    $this->answer += ['id' => 7];
+    foreach (array_keys(self::REJECTIONS) as $kind) {
+        $this->commands = [];
+        expect($this->gateway($kind)->find(1, 7, 'permsg', ['page' => 2]))->toBe(['status' => 'ok', 'id' => 7]);
+        $this->gateway($kind)->select(1, 'delete', [7, 8]);
+        expect($this->given())->toBe([
+            ['actor' => 1, 'action' => 'find', 'database' => 'web', 'payload' => ['id' => 7, 'tab' => 'permsg', 'filters' => ['page' => 2]]],
+            ['actor' => 1, 'action' => 'select', 'database' => 'web', 'payload' => ['operation' => 'delete', 'ids' => [7, 8]]],
+        ]);
+        expect(array_filter(array_column($this->commands, 'session_id')))->toBe([]);
+    }
+    expect($this->events)->toBe([]);
+});
+
+/** Only complete records can be confirmed: without its id or its revision, one could not be checked again. */
+test('malformed parts of a selection are left out', function (): void {
+    $this->answer += [
+        'items' => [['id' => 7, 'name' => 'operator', 'revision' => 'a'], ['id' => 8, 'name' => ['x'], 'revision' => 'b'], ['id' => '9', 'name' => 'text id', 'revision' => 'c'], ['id' => 10, 'name' => 'no revision'], 'x'],
+        'realms' => [0 => 'Local', '3' => 'LDAP', 'x' => 'Text', 4 => ['x']],
+        'template_users' => [4 => 'guest', 'x' => 'Text', 5 => null],
+    ];
+    $items = [['id' => 7, 'name' => 'operator', 'revision' => 'a'], ['id' => 8, 'name' => '', 'revision' => 'b']];
+    expect($this->gateway('user_admin')->select(1, 'copy', [7]))->toBe(['items' => $items, 'realms' => [0 => 'Local', 3 => 'LDAP'], 'template_users' => [4 => 'guest']]);
+    expect($this->gateway('user_group')->select(1, 'copy', [7, 8]))->toBe($items);
+
+    $this->answer = ['status' => 'ok', 'items' => 'x', 'realms' => 'x', 'template_users' => 'x'];
+    expect($this->gateway('user_admin')->select(1, 'delete', [7]))->toBe(['items' => [], 'realms' => [], 'template_users' => []]);
+    expect($this->gateway('user_group')->select(1, 'delete', [7]))->toBe([]);
+});
+
+/** A signed-out administrator cannot save what would change the session: the worker is not started. */
+test('a session write of a browser without a session is refused', function (): void {
+    $this->browserRequest();
+    foreach (['save_settings' => static fn($gateway) => $gateway->saveSettings(1, 7, ['a' => 'b'], 'rev'), 'save_general' => static fn($gateway) => $gateway->saveGeneral(1, 7, ['username' => 'operator'], 'rev')] as $action => $write) {
+        $this->events = [];
+        $error = $this->failure(fn() => $write($this->gateway('user_admin')));
+        expect($error)->toBeInstanceOf(\RuntimeException::class);
+        expect($error->getMessage())->toBe('Administrator session is unavailable.');
+        expect($this->events)->toBe([['user_admin.' . $action, '7', AuditEvent::FAILED]]);
+    }
+    expect($this->commands)->toBe([]);
+
+    // The other writes change no session, so they are not given one.
+    $this->gateway('user_admin')->saveRealms(1, 7, [8], 'rev');
+    expect([$this->commands[0]['session_id'], $this->commands[0]['session_path']])->toBe(['', '']);
+    $this->gateway('user_group')->saveSettings(1, 7, ['a' => 'b'], 'rev');
+    expect(array_keys($this->commands[1]))->toBe(['script', 'actor', 'action', 'database', 'payload']);
+});
+
+test('a session write is given the administrators own session', function (): void {
+    \Kadupul\Tests\isolated(function (): void {
+        $session = $this->browserSession(static function (): void {
+            $_SESSION['sess_user_id'] = 1;
+        });
+        $this->gateway('user_admin')->saveSettings(1, 7, ['a' => 'b'], 'rev');
+        expect([$this->commands[0]['session_id'], $this->commands[0]['session_path']])->toBe([$session, session_save_path()]);
+        expect($this->commands[0]['server'])->toBe(['REMOTE_ADDR' => '192.0.2.7', 'HTTP_USER_AGENT' => 'Probe', 'HTTPS' => 'on']);
+
+        // The session of another account is refused, not used.
+        expect($this->failure(fn() => $this->gateway('user_admin')->saveSettings(2, 7, ['a' => 'b'], 'rev')))->toBeInstanceOf(\RuntimeException::class);
+        expect($this->commands)->toHaveCount(1);
+        expect(session_status())->toBe(PHP_SESSION_NONE);
+    });
+});

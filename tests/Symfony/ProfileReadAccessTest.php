@@ -7,49 +7,36 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\ProfileReadAccess;
 
 use Kadupul\Graphing\Application\Port\DataSourceProfileAccess;
 use Kadupul\Graphing\Application\Query\DataSourceProfileAccessDenied;
 use Kadupul\Graphing\Contract\ProfileReadDenied;
 use Kadupul\Graphing\Infrastructure\Persistence\DbalProfileReadAccess;
 use Kadupul\IdentityAccess\Contract\Actor;
-use PHPUnit\Framework\TestCase;
 
-final class ProfileReadAccessTest extends TestCase
-{
-    public function testAdmittedProfilePolicyIsDelegatedWithoutWriteChecks(): void
-    {
+test('admitted profile policy is delegated without write checks', function (): void {
+    $policy = $this->createMock(DataSourceProfileAccess::class);
+    $policy->expects($this->once())->method('authorize')->willReturn(new Actor(42, 'operator'));
+    $policy->expects($this->never())->method('assertCurrent');
+    expect((new DbalProfileReadAccess($policy))->authorize())->toBeNull();
+});
+
+test('denials preserve the authentication outcome', function (): void {
+    foreach ([false, true] as $anonymous) {
         $policy = $this->createMock(DataSourceProfileAccess::class);
-        $policy->expects(self::once())->method('authorize')->willReturn(new Actor(42, 'operator'));
-        $policy->expects(self::never())->method('assertCurrent');
-        self::assertNull((new DbalProfileReadAccess($policy))->authorize());
+        $policy->method('authorize')->willThrowException(new DataSourceProfileAccessDenied($anonymous));
+        expect(fn() => (new DbalProfileReadAccess($policy))->authorize())->toThrow(function (ProfileReadDenied $error) use (&$anonymous): void {
+            expect($error->unauthenticated)->toBe($anonymous);
+        }, message: 'Profile denial was swallowed');
     }
+});
 
-    public function testDenialsPreserveTheAuthenticationOutcome(): void
-    {
-        foreach ([false, true] as $anonymous) {
-            $policy = $this->createMock(DataSourceProfileAccess::class);
-            $policy->method('authorize')->willThrowException(new DataSourceProfileAccessDenied($anonymous));
-            try {
-                (new DbalProfileReadAccess($policy))->authorize();
-                self::fail('Profile denial was swallowed');
-            } catch (ProfileReadDenied $error) {
-                self::assertSame($anonymous, $error->unauthenticated);
-            }
-        }
-    }
-
-    public function testBackendFailureIsNotConvertedToAnAccessDecision(): void
-    {
-        $policy = $this->createMock(DataSourceProfileAccess::class);
-        $failure = new \RuntimeException('unavailable');
-        $policy->method('authorize')->willThrowException($failure);
-        try {
-            (new DbalProfileReadAccess($policy))->authorize();
-            self::fail('Backend failure was swallowed');
-        } catch (\RuntimeException $error) {
-            self::assertSame($failure, $error);
-        }
-    }
-}
+test('backend failure is not converted to an access decision', function (): void {
+    $policy = $this->createMock(DataSourceProfileAccess::class);
+    $failure = new \RuntimeException('unavailable');
+    $policy->method('authorize')->willThrowException($failure);
+    expect(fn() => (new DbalProfileReadAccess($policy))->authorize())->toThrow(function (\RuntimeException $error) use (&$failure): void {
+        expect($error)->toBe($failure);
+    }, message: 'Backend failure was swallowed');
+});

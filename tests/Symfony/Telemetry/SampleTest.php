@@ -22,170 +22,118 @@ use Kadupul\Telemetry\Contract\Sample;
 use Kadupul\Telemetry\Contract\SampleValue;
 use Kadupul\Telemetry\Contract\Unit;
 use Kadupul\Telemetry\Contract\UnknownValue;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
-final class SampleTest extends TestCase
-{
-    public function testTimestampIsConvertedToUtcAndKeepsMicroseconds(): void
-    {
-        $local = new \DateTimeImmutable('2026-03-01 12:00:00.123456', new \DateTimeZone('America/New_York'));
+require_once __DIR__ . '/SampleFixture.php';
 
-        $sample = self::sample(timestamp: $local);
+pest()->extend(SampleFixture::class);
 
-        self::assertSame('UTC', $sample->timestamp->getTimezone()->getName());
-        self::assertSame('2026-03-01T17:00:00.123456+00:00', $sample->timestamp->format('Y-m-d\TH:i:s.uP'));
-        self::assertSame($local->getTimestamp(), $sample->timestamp->getTimestamp());
-    }
+dataset('invalid device ids', SampleFixture::invalidDeviceIds(...));
 
-    public function testDefaults(): void
-    {
-        $sample = self::sample();
+test('timestamp is converted to utc and keeps microseconds', function (): void {
+    $local = new \DateTimeImmutable('2026-03-01 12:00:00.123456', new \DateTimeZone('America/New_York'));
 
-        self::assertSame(DataQuality::Good, $sample->quality);
-        self::assertFalse($sample->deviceRestarted);
-        self::assertNull($sample->counterWidth);
-        self::assertSame([], $sample->labels);
-    }
+    $sample = self::sample(timestamp: $local);
 
-    public function testLabelsAreSortedByKeySoEqualSetsShareASeriesKey(): void
-    {
-        $a = self::sample(labels: ['b' => '2', 'a' => '1']);
-        $b = self::sample(labels: ['a' => '1', 'b' => '2']);
+    expect($sample->timestamp->getTimezone()->getName())->toBe('UTC');
+    expect($sample->timestamp->format('Y-m-d\TH:i:s.uP'))->toBe('2026-03-01T17:00:00.123456+00:00');
+    expect($sample->timestamp->getTimestamp())->toBe($local->getTimestamp());
+});
 
-        self::assertSame(['a' => '1', 'b' => '2'], $a->labels);
-        self::assertSame($a->seriesKey(), $b->seriesKey());
-        self::assertNotSame($a->seriesKey(), self::sample(labels: ['a' => '1'])->seriesKey());
-    }
+test('defaults', function (): void {
+    $sample = self::sample();
 
-    public function testSeriesKeySeparatesResources(): void
-    {
-        self::assertNotSame(
-            self::sample()->seriesKey(),
-            self::sample(resource: new ResourceId('interface', 'eth1'))->seriesKey(),
-        );
-    }
+    expect($sample->quality)->toBe(DataQuality::Good);
+    expect($sample->deviceRestarted)->toBeFalse();
+    expect($sample->counterWidth)->toBeNull();
+    expect($sample->labels)->toBe([]);
+});
 
-    public function testSeriesKeySeparatesDevicesWithEqualResourceNames(): void
-    {
-        self::assertNotSame(self::sample(deviceId: 1)->seriesKey(), self::sample(deviceId: 2)->seriesKey());
-    }
+test('labels are sorted by key so equal sets share a series key', function (): void {
+    $a = self::sample(labels: ['b' => '2', 'a' => '1']);
+    $b = self::sample(labels: ['a' => '1', 'b' => '2']);
 
-    public function testSeriesKeyIsTheSameWhicheverProtocolOrSourceTextProducedTheReading(): void
-    {
-        self::assertSame(
-            self::sample(protocol: CollectionProtocol::Snmp, source: 'snmp')->seriesKey(),
-            self::sample(protocol: CollectionProtocol::Gnmi, source: 'collector-7')->seriesKey(),
-        );
-    }
+    expect($a->labels)->toBe(['a' => '1', 'b' => '2']);
+    expect($b->seriesKey())->toBe($a->seriesKey());
+    self::assertNotSame($a->seriesKey(), self::sample(labels: ['a' => '1'])->seriesKey());
+});
 
-    public function testSampleCarriesItsDeviceAndCollectionProtocol(): void
-    {
-        $sample = self::sample(deviceId: 57, protocol: CollectionProtocol::Gnmi, source: 'snmp');
+test('series key separates resources', function (): void {
+    self::assertNotSame(
+        self::sample()->seriesKey(),
+        self::sample(resource: new ResourceId('interface', 'eth1'))->seriesKey(),
+    );
+});
 
-        self::assertSame(57, $sample->deviceId);
-        self::assertSame(CollectionProtocol::Gnmi, $sample->protocol);
-        self::assertSame('snmp', $sample->source);
-    }
+test('series key separates devices with equal resource names', function (): void {
+    self::assertNotSame(self::sample(deviceId: 1)->seriesKey(), self::sample(deviceId: 2)->seriesKey());
+});
 
-    /** @return iterable<string, array{int}> */
-    public static function invalidDeviceIds(): iterable
-    {
-        yield 'zero' => [0];
-        yield 'negative' => [-3];
-    }
+test('series key is the same whichever protocol or source text produced the reading', function (): void {
+    expect(self::sample(protocol: CollectionProtocol::Gnmi, source: 'collector-7')->seriesKey())->toBe(self::sample(protocol: CollectionProtocol::Snmp, source: 'snmp')->seriesKey());
+});
 
-    #[DataProvider('invalidDeviceIds')]
-    public function testDeviceIdMustBePositive(int $deviceId): void
-    {
-        $this->expectException(InvalidTelemetryValue::class);
-        $this->expectExceptionMessage('A sample needs the positive id of the device it was collected from; got ' . $deviceId . '.');
+test('sample carries its device and collection protocol', function (): void {
+    $sample = self::sample(deviceId: 57, protocol: CollectionProtocol::Gnmi, source: 'snmp');
 
-        self::sample(deviceId: $deviceId);
-    }
+    expect($sample->deviceId)->toBe(57);
+    expect($sample->protocol)->toBe(CollectionProtocol::Gnmi);
+    expect($sample->source)->toBe('snmp');
+});
 
-    public function testEmptyLabelKeyIsRejected(): void
-    {
-        $this->expectException(InvalidTelemetryValue::class);
+test('device id must be positive', function (int $deviceId): void {
+    $this->expectException(InvalidTelemetryValue::class);
+    $this->expectExceptionMessage('A sample needs the positive id of the device it was collected from; got ' . $deviceId . '.');
 
-        self::sample(labels: ['' => 'x']);
-    }
+    self::sample(deviceId: $deviceId);
+})->with('invalid device ids');
 
-    public function testSourceMustBeALowercaseToken(): void
-    {
-        $this->expectException(InvalidTelemetryValue::class);
+test('empty label key is rejected', function (): void {
+    $this->expectException(InvalidTelemetryValue::class);
 
-        self::sample(source: 'SNMP v2');
-    }
+    self::sample(labels: ['' => 'x']);
+});
 
-    public function testValueMustFitTheDeclaredWidth(): void
-    {
-        $this->expectException(InvalidTelemetryValue::class);
+test('source must be a lowercase token', function (): void {
+    $this->expectException(InvalidTelemetryValue::class);
 
-        self::sample(value: CounterValue::fromString('4294967296'), width: CounterWidth::Bits32);
-    }
+    self::sample(source: 'SNMP v2');
+});
 
-    public function testEachSampleHasAMetricTypeAndUnit(): void
-    {
-        $sample = self::sample();
+test('value must fit the declared width', function (): void {
+    $this->expectException(InvalidTelemetryValue::class);
 
-        self::assertSame(MetricType::Counter, $sample->type);
-        self::assertSame(Unit::Octets, $sample->unit);
-    }
+    self::sample(value: CounterValue::fromString('4294967296'), width: CounterWidth::Bits32);
+});
 
-    public function testSampleCarriesAnyRawValueType(): void
-    {
-        $gauge = new Sample(42, CollectionProtocol::Snmp, new MetricId('device.temperature'), new ResourceId('sensor', 't1'), MetricType::Gauge, Unit::Count, new \DateTimeImmutable('2026-03-01', new \DateTimeZone('UTC')), GaugeValue::fromString('-12.5'));
-        $unknown = new Sample(42, CollectionProtocol::Snmp, new MetricId('interface.in_octets'), new ResourceId('interface', 'eth0'), MetricType::Counter, Unit::Octets, new \DateTimeImmutable('2026-03-01', new \DateTimeZone('UTC')), UnknownValue::instance());
+test('each sample has a metric type and unit', function (): void {
+    $sample = self::sample();
 
-        self::assertSame('-12.5', $gauge->value->toWire());
-        self::assertSame('U', $unknown->value->toWire());
-    }
+    expect($sample->type)->toBe(MetricType::Counter);
+    expect($sample->unit)->toBe(Unit::Octets);
+});
 
-    public function testCounterMetricsRejectNonCounterValues(): void
-    {
-        $this->expectException(InvalidTelemetryValue::class);
+test('sample carries any raw value type', function (): void {
+    $gauge = new Sample(42, CollectionProtocol::Snmp, new MetricId('device.temperature'), new ResourceId('sensor', 't1'), MetricType::Gauge, Unit::Count, new \DateTimeImmutable('2026-03-01', new \DateTimeZone('UTC')), GaugeValue::fromString('-12.5'));
+    $unknown = new Sample(42, CollectionProtocol::Snmp, new MetricId('interface.in_octets'), new ResourceId('interface', 'eth0'), MetricType::Counter, Unit::Octets, new \DateTimeImmutable('2026-03-01', new \DateTimeZone('UTC')), UnknownValue::instance());
 
-        self::sample(value: GaugeValue::fromString('1.5'));
-    }
+    expect($gauge->value->toWire())->toBe('-12.5');
+    expect($unknown->value->toWire())->toBe('U');
+});
 
-    public function testCounterWidthRequiresACounterValue(): void
-    {
-        $this->expectException(InvalidTelemetryValue::class);
+test('counter metrics reject non counter values', function (): void {
+    $this->expectException(InvalidTelemetryValue::class);
 
-        self::sample(value: UnknownValue::instance(), width: CounterWidth::Bits32);
-    }
+    self::sample(value: GaugeValue::fromString('1.5'));
+});
 
-    public function testMicrosecondsSurviveForEveryValueType(): void
-    {
-        $at = new \DateTimeImmutable('2026-03-01 00:00:00.000001', new \DateTimeZone('UTC'));
+test('counter width requires a counter value', function (): void {
+    $this->expectException(InvalidTelemetryValue::class);
 
-        self::assertSame('000001', self::sample(timestamp: $at, value: UnknownValue::instance())->timestamp->format('u'));
-    }
+    self::sample(value: UnknownValue::instance(), width: CounterWidth::Bits32);
+});
 
-    /** @param array<string, string> $labels */
-    public static function sample(
-        ?\DateTimeImmutable $timestamp = null,
-        ?SampleValue $value = null,
-        array $labels = [],
-        string $source = 'snmp',
-        ?CounterWidth $width = null,
-        ?ResourceId $resource = null,
-        int $deviceId = 42,
-        CollectionProtocol $protocol = CollectionProtocol::Snmp,
-    ): Sample {
-        return new Sample(
-            deviceId: $deviceId,
-            protocol: $protocol,
-            metric: new MetricId('interface.in_octets'),
-            resource: $resource ?? new ResourceId('interface', 'eth0'),
-            type: MetricType::Counter,
-            unit: Unit::Octets,
-            timestamp: $timestamp ?? new \DateTimeImmutable('2026-03-01 00:00:00', new \DateTimeZone('UTC')),
-            value: $value ?? CounterValue::fromInt(1),
-            labels: $labels,
-            source: $source,
-            counterWidth: $width,
-        );
-    }
-}
+test('microseconds survive for every value type', function (): void {
+    $at = new \DateTimeImmutable('2026-03-01 00:00:00.000001', new \DateTimeZone('UTC'));
+
+    expect(self::sample(timestamp: $at, value: UnknownValue::instance())->timestamp->format('u'))->toBe('000001');
+});

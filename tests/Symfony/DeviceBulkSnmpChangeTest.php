@@ -7,63 +7,53 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\DeviceBulkSnmpChange;
 
 use Kadupul\Inventory\Domain\DeviceBulkSnmpChange;
-use Kadupul\Inventory\Domain\DeviceSnmpConfiguration;
-use PHPUnit\Framework\TestCase;
 
-final class DeviceBulkSnmpChangeTest extends TestCase
+function stored(): array
 {
-    private function stored(): array
-    {
-        return ['snmp_version' => '3', 'snmp_auth_protocol' => 'SHA', 'snmp_priv_protocol' => 'AES', 'snmp_context' => 'original', 'snmp_engine_id' => 'original-engine', 'snmp_community' => 'original-community', 'snmp_username' => 'original-user', 'snmp_password' => 'original-password', 'snmp_priv_passphrase' => 'original-privacy'];
-    }
-
-    public function testPartialUpdatePreservesEveryUncheckedSettingAndSecret(): void
-    {
-        $stored = $this->stored();
-        foreach ([true, false] as $value) {
-            $change = new DeviceBulkSnmpChange(['keep_credentials' => $value, 'snmp_context' => 'new-context']);
-            self::assertSame(array_replace($stored, ['snmp_context' => 'new-context']), $change->resolve($stored));
-        }
-        $change = new DeviceBulkSnmpChange(['keep_credentials' => false, 'snmp_password' => 'replacement-password']);
-        self::assertSame(array_replace($stored, ['snmp_password' => 'replacement-password']), $change->resolve($stored));
-    }
-
-    public function testExplicitVersionChangeRetainsUncheckedStoredCredentials(): void
-    {
-        foreach (['0', '1', '2'] as $version) {
-            $stored = $this->stored();
-            $change = new DeviceBulkSnmpChange(['keep_credentials' => true, 'snmp_version' => $version]);
-            self::assertSame(array_replace($stored, ['snmp_version' => $version]), $change->resolve($stored));
-        }
-    }
-
-    public function testSelectedProtocolUsesTheDevicesActualVersionAndCredentials(): void
-    {
-        $change = new DeviceBulkSnmpChange(['keep_credentials' => true, 'snmp_priv_protocol' => 'AES256']);
-        self::assertSame('AES256', $change->resolve($this->stored())['snmp_priv_protocol']);
-        $this->expectException(\InvalidArgumentException::class);
-        $change->resolve(array_replace($this->stored(), ['snmp_auth_protocol' => '[None]']));
-    }
-
-    public function testUntouchedSubmissionCannotConstructAWriteCommand(): void
-    {
-        $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Select at least one supported SNMP setting.');
-        new DeviceBulkSnmpChange(['keep_credentials' => true]);
-    }
-
-    public function testInvalidSelectedInputsFailBeforeResolvingSecrets(): void
-    {
-        foreach ([['snmp_version' => null], ['snmp_version' => '4'], ['snmp_auth_protocol' => 'bogus'], ['snmp_context' => str_repeat('x', 65)], ['snmp_password' => "bad\0text"], ['extra' => 'ignored'], ['snmp_context' => []]] as $fields) {
-            try {
-                new DeviceBulkSnmpChange(['keep_credentials' => false] + $fields);
-                self::fail('Invalid selected setting accepted');
-            } catch (\InvalidArgumentException) {
-                self::assertTrue(true);
-            }
-        }
-    }
+    return ['snmp_version' => '3', 'snmp_auth_protocol' => 'SHA', 'snmp_priv_protocol' => 'AES', 'snmp_context' => 'original', 'snmp_engine_id' => 'original-engine', 'snmp_community' => 'original-community', 'snmp_username' => 'original-user', 'snmp_password' => 'original-password', 'snmp_priv_passphrase' => 'original-privacy'];
 }
+
+test('partial update preserves every unchecked setting and secret', function (): void {
+    $stored = stored();
+    foreach ([true, false] as $value) {
+        $change = new DeviceBulkSnmpChange(['keep_credentials' => $value, 'snmp_context' => 'new-context']);
+        expect($change->resolve($stored))->toBe(array_replace($stored, ['snmp_context' => 'new-context']));
+    }
+    $change = new DeviceBulkSnmpChange(['keep_credentials' => false, 'snmp_password' => 'replacement-password']);
+    expect($change->resolve($stored))->toBe(array_replace($stored, ['snmp_password' => 'replacement-password']));
+});
+
+test('explicit version change retains unchecked stored credentials', function (): void {
+    foreach (['0', '1', '2'] as $version) {
+        $stored = stored();
+        $change = new DeviceBulkSnmpChange(['keep_credentials' => true, 'snmp_version' => $version]);
+        expect($change->resolve($stored))->toBe(array_replace($stored, ['snmp_version' => $version]));
+    }
+});
+
+test('selected protocol uses the devices actual version and credentials', function (): void {
+    $change = new DeviceBulkSnmpChange(['keep_credentials' => true, 'snmp_priv_protocol' => 'AES256']);
+    expect($change->resolve(stored())['snmp_priv_protocol'])->toBe('AES256');
+    $this->expectException(\InvalidArgumentException::class);
+    $change->resolve(array_replace(stored(), ['snmp_auth_protocol' => '[None]']));
+});
+
+test('untouched submission cannot construct a write command', function (): void {
+    $this->expectException(\InvalidArgumentException::class);
+    $this->expectExceptionMessage('Select at least one supported SNMP setting.');
+    new DeviceBulkSnmpChange(['keep_credentials' => true]);
+});
+
+test('invalid selected inputs fail before resolving secrets', function (): void {
+    foreach ([['snmp_version' => null], ['snmp_version' => '4'], ['snmp_auth_protocol' => 'bogus'], ['snmp_context' => str_repeat('x', 65)], ['snmp_password' => "bad\0text"], ['extra' => 'ignored'], ['snmp_context' => []]] as $fields) {
+        try {
+            new DeviceBulkSnmpChange(['keep_credentials' => false] + $fields);
+            $this->fail('Invalid selected setting accepted');
+        } catch (\InvalidArgumentException) {
+            expect(true)->toBeTrue();
+        }
+    }
+});

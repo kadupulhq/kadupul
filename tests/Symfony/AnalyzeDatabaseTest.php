@@ -29,18 +29,18 @@ use Kadupul\Platform\Infrastructure\Legacy\LegacyOperatorLog;
 use Kadupul\Platform\Infrastructure\Persistence\DbalDatabaseMaintenance;
 use Kadupul\Platform\Infrastructure\Symfony\SystemClock;
 use Kadupul\Tests\Fixtures\RealMariaDb;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\Filesystem\Filesystem;
 
-final class AnalyzeDatabaseTest extends TestCase
+abstract class AnalyzeDatabaseFixture extends TestCase
 {
     use RealMariaDb;
 
-    private string $root;
-    private MockClock $clock;
+    protected string $root;
+
+    protected MockClock $clock;
 
     protected function setUp(): void
     {
@@ -54,7 +54,7 @@ final class AnalyzeDatabaseTest extends TestCase
         (new Filesystem())->remove($this->root);
     }
 
-    private function access(bool $allowed): ConsoleOperator&MockObject
+    protected function access(bool $allowed): ConsoleOperator&MockObject
     {
         $access = $this->createMock(ConsoleOperator::class);
         $access->method('actor')->willReturn(new Actor(1, 'admin'));
@@ -63,13 +63,13 @@ final class AnalyzeDatabaseTest extends TestCase
         return $access;
     }
 
-    private function analyze(DatabaseMaintenance $maintenance): AnalyzeDatabase
+    protected function analyze(DatabaseMaintenance $maintenance): AnalyzeDatabase
     {
         return new AnalyzeDatabase(new MaintenanceTarget($this->access(true), $maintenance), $maintenance, new SystemClock($this->clock));
     }
 
     /** Every call the use case makes must carry the same target it computed. */
-    private function maintenance(bool $collector, DatabaseTarget $expected): DatabaseMaintenance
+    protected function maintenance(bool $collector, DatabaseTarget $expected): DatabaseMaintenance
     {
         $m = $this->createMock(DatabaseMaintenance::class);
         $m->method('isRemoteCollector')->willReturn($collector);
@@ -87,7 +87,7 @@ final class AnalyzeDatabaseTest extends TestCase
         return $m;
     }
 
-    private function settings(string $log): Connection
+    protected function settings(string $log): Connection
     {
         $db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
         $db->executeStatement('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
@@ -96,7 +96,7 @@ final class AnalyzeDatabaseTest extends TestCase
         return $db;
     }
 
-    private function adapter(Connection $local, ?Connection $main = null): DbalDatabaseMaintenance
+    protected function adapter(Connection $local, ?Connection $main = null): DbalDatabaseMaintenance
     {
         return new DbalDatabaseMaintenance(
             $local,
@@ -107,7 +107,7 @@ final class AnalyzeDatabaseTest extends TestCase
     }
 
     /** A connection with the real MariaDB platform, so identifier quoting is DBAL's own. */
-    private function mariaDb(): Connection&MockObject
+    protected function mariaDb(): Connection&MockObject
     {
         return $this->getMockBuilder(Connection::class)
             ->setConstructorArgs([['serverVersion' => '11.8.0-MariaDB'], new MySqlDriver()])
@@ -116,63 +116,12 @@ final class AnalyzeDatabaseTest extends TestCase
     }
 
     /** @param list<array<string, string>> $rows */
-    private function rows(array $rows): Result
+    protected function rows(array $rows): Result
     {
         $result = $this->createStub(Result::class);
         $result->method('fetchAllAssociative')->willReturn($rows);
 
         return $result;
-    }
-
-    public function testAnalyzesEveryTableAndLogsStats(): void
-    {
-        $report = $this->analyze($this->maintenance(false, DatabaseTarget::Local))(false, null);
-        self::assertFalse($report->main);
-        self::assertTrue($report->noBinlog);
-        self::assertEquals([new TableAnalysis('host', AnalysisOutcome::Succeeded), new TableAnalysis('settings', AnalysisOutcome::Failed)], $report->tables);
-        self::assertSame(3, $report->seconds);
-    }
-
-    public function testCollectorWithoutLocalFlagUsesTheMainDatabase(): void
-    {
-        $report = $this->analyze($this->maintenance(true, DatabaseTarget::Main))(false, null);
-        self::assertTrue($report->main);
-    }
-
-    public function testMissingRealmStopsBeforeAnyTableIsTouched(): void
-    {
-        $m = $this->createMock(DatabaseMaintenance::class);
-        $m->expects(self::never())->method('tables');
-        $this->expectException(InstallationAccessDenied::class);
-        (new AnalyzeDatabase(new MaintenanceTarget($this->access(false), $m), $m, new SystemClock($this->clock)))(false, null);
-    }
-
-    public function testCollectorWithoutMainConfigurationFails(): void
-    {
-        // The main connection reports a missing configuration by throwing when
-        // it first connects; the use case must let that propagate.
-        $m = $this->createMock(DatabaseMaintenance::class);
-        $m->method('isRemoteCollector')->willReturn(true);
-        $m->method('binlogEnabled')->with(DatabaseTarget::Main)->willThrowException(new MainDatabaseNotConfigured());
-        $this->expectException(MainDatabaseNotConfigured::class);
-        $this->analyze($m)(false, null);
-    }
-
-    public function testCollectorLocalFlagUsesTheLocalDatabase(): void
-    {
-        $report = $this->analyze($this->maintenance(true, DatabaseTarget::Local))(true, null);
-        self::assertFalse($report->main);
-    }
-
-    #[DataProvider('operatorDatabases')]
-    public function testOperatorIsCheckedOnTheTargetDatabase(bool $collector, bool $local, OperatorDatabase $expected): void
-    {
-        $operator = $this->access(true);
-        $operator->expects(self::once())->method('select')->with('ops', $expected);
-        $m = $this->createStub(DatabaseMaintenance::class);
-        $m->method('isRemoteCollector')->willReturn($collector);
-        $m->method('tables')->willReturn([]);
-        (new AnalyzeDatabase(new MaintenanceTarget($operator, $m), $m, new SystemClock($this->clock)))($local, 'ops');
     }
 
     /** @return iterable<string, array{bool, bool, OperatorDatabase}> */
@@ -183,111 +132,151 @@ final class AnalyzeDatabaseTest extends TestCase
         yield 'collector' => [true, false, OperatorDatabase::Main];
         yield 'collector with --local' => [true, true, OperatorDatabase::Local];
     }
+}
 
-    public function testEmptyOperatorIsRefusedBeforeAnyLookup(): void
-    {
-        $operator = $this->createMock(ConsoleOperator::class);
-        $operator->expects(self::never())->method(self::anything());
-        $m = $this->createMock(DatabaseMaintenance::class);
-        $m->expects(self::never())->method(self::anything());
-        $this->expectException(InstallationAccessDenied::class);
-        (new AnalyzeDatabase(new MaintenanceTarget($operator, $m), $m, new SystemClock($this->clock)))(false, '');
-    }
+pest()->extend(AnalyzeDatabaseFixture::class);
 
-    public function testTableNamesAreQuotedAsIdentifiers(): void
-    {
-        $db = $this->mariaDb();
-        $db->expects(self::once())->method('executeQuery')->with('ANALYZE NO_WRITE_TO_BINLOG TABLE `we``ird`')->willReturn($this->rows([
-            ['Table' => 'we`ird', 'Op' => 'analyze', 'Msg_type' => 'status', 'Msg_text' => 'OK'],
-        ]));
+dataset('operator databases', AnalyzeDatabaseFixture::operatorDatabases(...));
 
-        self::assertTrue($this->adapter($db)->analyze(DatabaseTarget::Local, 'we`ird', true));
-    }
+test('analyzes every table and logs stats', function (): void {
+    $report = $this->analyze($this->maintenance(false, DatabaseTarget::Local))(false, null);
+    expect($report->main)->toBeFalse();
+    expect($report->noBinlog)->toBeTrue();
+    expect($report->tables)->toEqual([new TableAnalysis('host', AnalysisOutcome::Succeeded), new TableAnalysis('settings', AnalysisOutcome::Failed)]);
+    expect($report->seconds)->toBe(3);
+});
 
-    public function testAnalyzeOmitsBinlogModifierWhenItIsNotNeeded(): void
-    {
-        $db = $this->mariaDb();
-        $db->expects(self::once())->method('executeQuery')->with('ANALYZE TABLE `table_name`')->willReturn($this->rows([
-            ['Table' => 'table_name', 'Op' => 'analyze', 'Msg_type' => 'status', 'Msg_text' => 'OK'],
-        ]));
+test('collector without local flag uses the main database', function (): void {
+    $report = $this->analyze($this->maintenance(true, DatabaseTarget::Main))(false, null);
+    expect($report->main)->toBeTrue();
+});
 
-        self::assertTrue($this->adapter($db)->analyze(DatabaseTarget::Local, 'table_name', false));
-    }
+test('missing realm stops before any table is touched', function (): void {
+    $m = $this->createMock(DatabaseMaintenance::class);
+    $m->expects(self::never())->method('tables');
+    $this->expectException(InstallationAccessDenied::class);
+    (new AnalyzeDatabase(new MaintenanceTarget($this->access(false), $m), $m, new SystemClock($this->clock)))(false, null);
+});
 
-    public function testAnalyzeReturnsFalseWhenAnyRowReportsAnError(): void
-    {
-        $db = $this->mariaDb();
-        $db->method('executeQuery')->willReturn($this->rows([
-            ['Table' => 't', 'Op' => 'analyze', 'Msg_type' => 'status', 'Msg_text' => 'OK'],
-            // MariaDB reports the type in mixed case; the check must not depend on it.
-            ['Table' => 't', 'Op' => 'analyze', 'Msg_type' => 'Error', 'Msg_text' => 'boom'],
-        ]));
+test('collector without main configuration fails', function (): void {
+    // The main connection reports a missing configuration by throwing when
+    // it first connects; the use case must let that propagate.
+    $m = $this->createMock(DatabaseMaintenance::class);
+    $m->method('isRemoteCollector')->willReturn(true);
+    $m->expects(test()->atLeastOnce())->method('binlogEnabled')->with(DatabaseTarget::Main)->willThrowException(new MainDatabaseNotConfigured());
+    $this->expectException(MainDatabaseNotConfigured::class);
+    $this->analyze($m)(false, null);
+});
 
-        self::assertFalse($this->adapter($db)->analyze(DatabaseTarget::Local, 't', false));
-    }
+test('collector local flag uses the local database', function (): void {
+    $report = $this->analyze($this->maintenance(true, DatabaseTarget::Local))(true, null);
+    expect($report->main)->toBeFalse();
+});
 
-    public function testAnalyzeReturnsFalseWhenTheQueryThrows(): void
-    {
-        $db = $this->mariaDb();
-        $db->method('executeQuery')->willThrowException(new ConnectionException('gone'));
+test('operator is checked on the target database', function (bool $collector, bool $local, OperatorDatabase $expected): void {
+    $operator = $this->access(true);
+    $operator->expects(self::once())->method('select')->with('ops', $expected);
+    $m = $this->createStub(DatabaseMaintenance::class);
+    $m->method('isRemoteCollector')->willReturn($collector);
+    $m->method('tables')->willReturn([]);
+    (new AnalyzeDatabase(new MaintenanceTarget($operator, $m), $m, new SystemClock($this->clock)))($local, 'ops');
+})->with('operator databases');
 
-        self::assertFalse($this->adapter($db)->analyze(DatabaseTarget::Local, 't', false));
-    }
+test('empty operator is refused before any lookup', function (): void {
+    $operator = $this->createMock(ConsoleOperator::class);
+    $operator->expects(self::never())->method(self::anything());
+    $m = $this->createMock(DatabaseMaintenance::class);
+    $m->expects(self::never())->method(self::anything());
+    $this->expectException(InstallationAccessDenied::class);
+    (new AnalyzeDatabase(new MaintenanceTarget($operator, $m), $m, new SystemClock($this->clock)))(false, '');
+});
 
-    public function testEachTargetUsesItsOwnConnection(): void
-    {
-        $local = $this->mariaDb();
-        $local->expects(self::never())->method('executeQuery');
-        $main = $this->mariaDb();
-        $main->expects(self::once())->method('executeQuery')->willReturn($this->rows([]));
+test('table names are quoted as identifiers', function (): void {
+    $db = $this->mariaDb();
+    $db->expects(self::once())->method('executeQuery')->with('ANALYZE NO_WRITE_TO_BINLOG TABLE `we``ird`')->willReturn($this->rows([
+        ['Table' => 'we`ird', 'Op' => 'analyze', 'Msg_type' => 'status', 'Msg_text' => 'OK'],
+    ]));
 
-        self::assertTrue($this->adapter($local, $main)->analyze(DatabaseTarget::Main, 't', false));
-    }
+    expect($this->adapter($db)->analyze(DatabaseTarget::Local, 'we`ird', true))->toBeTrue();
+});
 
-    public function testRecordStatsLogsThroughTheSelectedConnection(): void
-    {
-        $main = $this->settings($this->root . '/log/main.log');
-        $local = $this->settings($this->root . '/log/local.log');
+test('analyze omits binlog modifier when it is not needed', function (): void {
+    $db = $this->mariaDb();
+    $db->expects(self::once())->method('executeQuery')->with('ANALYZE TABLE `table_name`')->willReturn($this->rows([
+        ['Table' => 'table_name', 'Op' => 'analyze', 'Msg_type' => 'status', 'Msg_text' => 'OK'],
+    ]));
 
-        $this->adapter($local, $main)->recordStats(DatabaseTarget::Main, 'message');
+    expect($this->adapter($db)->analyze(DatabaseTarget::Local, 'table_name', false))->toBeTrue();
+});
 
-        self::assertSame("01/01/2026 00:00:00 - SYSTEM message\n", (string) file_get_contents($this->root . '/log/main.log'));
-        self::assertFileDoesNotExist($this->root . '/log/local.log');
-    }
+test('analyze returns false when any row reports an error', function (): void {
+    $db = $this->mariaDb();
+    $db->method('executeQuery')->willReturn($this->rows([
+        ['Table' => 't', 'Op' => 'analyze', 'Msg_type' => 'status', 'Msg_text' => 'OK'],
+        // MariaDB reports the type in mixed case; the check must not depend on it.
+        ['Table' => 't', 'Op' => 'analyze', 'Msg_type' => 'Error', 'Msg_text' => 'boom'],
+    ]));
 
-    public function testAnalyzeAgainstARealMariaDbConnection(): void
-    {
-        $db = $this->realMariaDb();
+    expect($this->adapter($db)->analyze(DatabaseTarget::Local, 't', false))->toBeFalse();
+});
 
-        $prefix = 'kadupul_analyze_' . bin2hex(random_bytes(6));
-        $tables = [$prefix . '_a', $prefix . '_b', $prefix . '_c'];
-        // Setup sits inside the try too, so a table created before a failing
-        // CREATE is still dropped.
-        try {
-            foreach ($tables as $table) {
-                $db->executeStatement('DROP TABLE IF EXISTS `' . $table . '`');
-                $db->executeStatement('CREATE TABLE `' . $table . '` (id INT PRIMARY KEY)');
-            }
+test('analyze returns false when the query throws', function (): void {
+    $db = $this->mariaDb();
+    $db->method('executeQuery')->willThrowException(new ConnectionException('gone'));
 
-            $maintenance = $this->adapter($db);
-            self::assertSame([], array_diff($tables, $maintenance->tables(DatabaseTarget::Local)));
-            $maintenance->binlogEnabled(DatabaseTarget::Local);
-            foreach ($tables as $table) {
-                foreach ([false, true] as $noBinlog) {
-                    self::assertTrue($maintenance->analyze(DatabaseTarget::Local, $table, $noBinlog));
-                    self::assertSame('1', (string) $db->fetchOne('SELECT 1'));
-                }
-            }
+    expect($this->adapter($db)->analyze(DatabaseTarget::Local, 't', false))->toBeFalse();
+});
 
-            self::assertFalse($maintenance->analyze(DatabaseTarget::Local, $prefix . '_missing', true));
+test('each target uses its own connection', function (): void {
+    $local = $this->mariaDb();
+    $local->expects(self::never())->method('executeQuery');
+    $main = $this->mariaDb();
+    $main->expects(self::once())->method('executeQuery')->willReturn($this->rows([]));
 
-            // An unconsumed ANALYZE TABLE result set would make the server refuse
-            // the next statement; confirm a normal query still runs afterward.
-            self::assertSame('1', (string) $db->fetchOne('SELECT 1'));
-        } finally {
-            foreach ($tables as $table) {
-                $db->executeStatement('DROP TABLE IF EXISTS `' . $table . '`');
+    expect($this->adapter($local, $main)->analyze(DatabaseTarget::Main, 't', false))->toBeTrue();
+});
+
+test('record stats logs through the selected connection', function (): void {
+    $main = $this->settings($this->root . '/log/main.log');
+    $local = $this->settings($this->root . '/log/local.log');
+
+    $this->adapter($local, $main)->recordStats(DatabaseTarget::Main, 'message');
+
+    expect((string) file_get_contents($this->root . '/log/main.log'))->toBe("01/01/2026 00:00:00 - SYSTEM message\n");
+    self::assertFileDoesNotExist($this->root . '/log/local.log');
+});
+
+test('analyze against a real maria db connection', function (): void {
+    $db = $this->realMariaDb();
+
+    $prefix = 'kadupul_analyze_' . bin2hex(random_bytes(6));
+    $tables = [$prefix . '_a', $prefix . '_b', $prefix . '_c'];
+    // Setup sits inside the try too, so a table created before a failing
+    // CREATE is still dropped.
+    try {
+        foreach ($tables as $table) {
+            $db->executeStatement('DROP TABLE IF EXISTS `' . $table . '`');
+            $db->executeStatement('CREATE TABLE `' . $table . '` (id INT PRIMARY KEY)');
+        }
+
+        $maintenance = $this->adapter($db);
+        expect(array_diff($tables, $maintenance->tables(DatabaseTarget::Local)))->toBe([]);
+        $maintenance->binlogEnabled(DatabaseTarget::Local);
+        foreach ($tables as $table) {
+            foreach ([false, true] as $noBinlog) {
+                expect($maintenance->analyze(DatabaseTarget::Local, $table, $noBinlog))->toBeTrue();
+                expect((string) $db->fetchOne('SELECT 1'))->toBe('1');
             }
         }
+
+        expect($maintenance->analyze(DatabaseTarget::Local, $prefix . '_missing', true))->toBeFalse();
+
+        // An unconsumed ANALYZE TABLE result set would make the server refuse
+        // the next statement; confirm a normal query still runs afterward.
+        expect((string) $db->fetchOne('SELECT 1'))->toBe('1');
+    } finally {
+        foreach ($tables as $table) {
+            $db->executeStatement('DROP TABLE IF EXISTS `' . $table . '`');
+        }
     }
-}
+});

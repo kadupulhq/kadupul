@@ -7,83 +7,75 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests;
+namespace Kadupul\Tests\RecordLocalLoginFailure;
 
 use Kadupul\IdentityAccess\Application\Command\RecordLocalLoginFailure;
 use Kadupul\IdentityAccess\Application\Port\AccountLockoutFailure;
 use Kadupul\IdentityAccess\Application\Port\AccountLockoutStatus;
-use PHPUnit\Framework\TestCase;
 
-final class RecordLocalLoginFailureTest extends TestCase
-{
-    public function testDisabledPolicySkipsPersistence(): void
-    {
-        $status = $this->createMock(AccountLockoutStatus::class);
-        $status->expects(self::once())->method('failureLimit')->willReturn(0);
-        $failure = $this->createMock(AccountLockoutFailure::class);
-        $failure->expects(self::never())->method('find');
+test('disabled policy skips persistence', function (): void {
+    $status = $this->createMock(AccountLockoutStatus::class);
+    $status->expects($this->once())->method('failureLimit')->willReturn(0);
+    $failure = $this->createMock(AccountLockoutFailure::class);
+    $failure->expects($this->never())->method('find');
 
-        self::assertNull((new RecordLocalLoginFailure($status, $failure))('alice', 0, 123, '192.0.2.1'));
-    }
+    expect((new RecordLocalLoginFailure($status, $failure))('alice', 0, 123, '192.0.2.1'))->toBeNull();
+});
 
-    public function testUnknownAccountHasNoCounterOrAuditMutation(): void
-    {
-        $status = $this->createMock(AccountLockoutStatus::class);
-        $status->method('failureLimit')->willReturn(3);
-        $failure = $this->createMock(AccountLockoutFailure::class);
-        $failure->expects(self::once())->method('find')->with('alice', '01')->willReturn(null);
-        $failure->expects(self::never())->method('increment');
-        $failure->expects(self::never())->method('recordAudit');
+test('unknown account has no counter or audit mutation', function (): void {
+    $status = $this->createMock(AccountLockoutStatus::class);
+    $status->method('failureLimit')->willReturn(3);
+    $failure = $this->createMock(AccountLockoutFailure::class);
+    $failure->expects($this->once())->method('find')->with('alice', '01')->willReturn(null);
+    $failure->expects($this->never())->method('increment');
+    $failure->expects($this->never())->method('recordAudit');
 
-        $result = (new RecordLocalLoginFailure($status, $failure))('alice', '01', 123, '192.0.2.1');
-        self::assertNotNull($result);
-        self::assertFalse($result->accountFound);
-    }
+    $result = (new RecordLocalLoginFailure($status, $failure))('alice', '01', 123, '192.0.2.1');
+    expect($result)->not->toBeNull()
+        ->and($result->accountFound)->toBeFalse();
+});
 
-    public function testThresholdLocksBeforeWritingAuditAndReturnsLockedOutcome(): void
-    {
-        $status = $this->createMock(AccountLockoutStatus::class);
-        $status->method('failureLimit')->willReturn(3);
-        $events = [];
-        $failure = $this->createMock(AccountLockoutFailure::class);
-        $failure->expects(self::once())->method('find')->with('alice', 0)->willReturn(['id' => 42, 'enabled' => 'on', 'locked' => '']);
-        $failure->expects(self::once())->method('increment')->with('alice', 0, 123)->willReturnCallback(static function () use (&$events): void {
-            $events[] = 'increment';
-        });
-        $failure->expects(self::once())->method('failedAttempts')->with('alice', 0)->willReturnCallback(static function () use (&$events): int {
-            $events[] = 'count';
-            return 3;
-        });
-        $failure->expects(self::once())->method('recordProgress')->with('alice', 3, 3)->willReturnCallback(static function () use (&$events): void {
-            $events[] = 'progress';
-        });
-        $failure->expects(self::once())->method('lock')->with('alice', 0)->willReturnCallback(static function () use (&$events): void {
-            $events[] = 'lock';
-        });
-        $failure->expects(self::once())->method('recordAudit')->with('alice', 42, '192.0.2.1')->willReturnCallback(static function () use (&$events): void {
-            $events[] = 'audit';
-        });
+test('threshold locks before writing audit and returns locked outcome', function (): void {
+    $status = $this->createMock(AccountLockoutStatus::class);
+    $status->method('failureLimit')->willReturn(3);
+    $events = [];
+    $failure = $this->createMock(AccountLockoutFailure::class);
+    $failure->expects($this->once())->method('find')->with('alice', 0)->willReturn(['id' => 42, 'enabled' => 'on', 'locked' => '']);
+    $failure->expects($this->once())->method('increment')->with('alice', 0, 123)->willReturnCallback(static function () use (&$events): void {
+        $events[] = 'increment';
+    });
+    $failure->expects($this->once())->method('failedAttempts')->with('alice', 0)->willReturnCallback(static function () use (&$events): int {
+        $events[] = 'count';
+        return 3;
+    });
+    $failure->expects($this->once())->method('recordProgress')->with('alice', 3, 3)->willReturnCallback(static function () use (&$events): void {
+        $events[] = 'progress';
+    });
+    $failure->expects($this->once())->method('lock')->with('alice', 0)->willReturnCallback(static function () use (&$events): void {
+        $events[] = 'lock';
+    });
+    $failure->expects($this->once())->method('recordAudit')->with('alice', 42, '192.0.2.1')->willReturnCallback(static function () use (&$events): void {
+        $events[] = 'audit';
+    });
 
-        $result = (new RecordLocalLoginFailure($status, $failure))('alice', 0, 123, '192.0.2.1');
-        self::assertSame(['increment', 'count', 'progress', 'lock', 'audit'], $events);
-        self::assertNotNull($result);
-        self::assertTrue($result->locked);
-        self::assertSame(3, $result->failedAttempts);
-    }
+    $result = (new RecordLocalLoginFailure($status, $failure))('alice', 0, 123, '192.0.2.1');
+    expect($events)->toBe(['increment', 'count', 'progress', 'lock', 'audit'])
+        ->and($result)->not->toBeNull()
+        ->and($result->locked)->toBeTrue()
+        ->and($result->failedAttempts)->toBe(3);
+});
 
-    public function testDisabledAccountStillIncrementsButSkipsFailureAudit(): void
-    {
-        $status = $this->createMock(AccountLockoutStatus::class);
-        $status->method('failureLimit')->willReturn(3);
-        $failure = $this->createMock(AccountLockoutFailure::class);
-        $failure->method('find')->willReturn(['id' => 42, 'enabled' => '', 'locked' => '']);
-        $failure->expects(self::once())->method('increment')->with('alice', 0, 123);
-        $failure->expects(self::never())->method('failedAttempts');
-        $failure->expects(self::never())->method('recordProgress');
-        $failure->expects(self::never())->method('recordAudit');
+test('disabled account still increments but skips failure audit', function (): void {
+    $status = $this->createMock(AccountLockoutStatus::class);
+    $status->method('failureLimit')->willReturn(3);
+    $failure = $this->createMock(AccountLockoutFailure::class);
+    $failure->method('find')->willReturn(['id' => 42, 'enabled' => '', 'locked' => '']);
+    $failure->expects($this->once())->method('increment')->with('alice', 0, 123);
+    $failure->expects($this->never())->method('failedAttempts');
+    $failure->expects($this->never())->method('recordProgress');
+    $failure->expects($this->never())->method('recordAudit');
 
-        $result = (new RecordLocalLoginFailure($status, $failure))('alice', 0, 123, '192.0.2.1');
-        self::assertNotNull($result);
-        self::assertTrue($result->disabled);
-    }
-}
+    $result = (new RecordLocalLoginFailure($status, $failure))('alice', 0, 123, '192.0.2.1');
+    expect($result)->not->toBeNull()
+        ->and($result->disabled)->toBeTrue();
+});

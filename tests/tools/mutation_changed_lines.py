@@ -204,7 +204,7 @@ def run_initial_tests(arguments, root, coverage):
         shutil.rmtree(coverage)
     coverage.mkdir(parents=True)
     command = [arguments.php, "-d", f"pcov.directory={root / SOURCE_DIRECTORY}",
-               str(root / "include/vendor/bin/phpunit"), f"--configuration={root / PHPUNIT_CONFIG}",
+               str(root / "tests/vendor/bin/pest"), "--test-directory=.", f"--configuration={root / PHPUNIT_CONFIG}",
                f"--coverage-xml={coverage / 'coverage-xml'}", f"--log-junit={coverage / 'junit.xml'}"]
     print("+ " + " ".join(command), flush=True)
     status = subprocess.run(command, cwd=root).returncode
@@ -218,7 +218,7 @@ def run_initial_tests(arguments, root, coverage):
     return tests
 
 
-def drop_unmapped_covering_tests(coverage):
+def drop_unmapped_covering_tests(coverage, root=None):
     """Remove covering-test ids the JUnit log cannot resolve; return how many.
 
     Native harnesses merge child-process coverage into the run under ids such
@@ -232,6 +232,26 @@ def drop_unmapped_covering_tests(coverage):
         log = ElementTree.parse(coverage / "junit.xml").getroot()
     except (OSError, ElementTree.ParseError, DefusedXmlException) as error:
         raise ToolFailure(f"cannot read the initial JUnit log: {error}") from error
+    # Pest prints human names in JUnit and emits P\ classes in coverage.
+    # Infection needs the latter and a real file, without Pest's ::description.
+    root = root or Path(__file__).resolve().parents[2]
+    changed = False
+    for item in log.iter():
+        file = item.get("file", "").partition("::")[0]
+        if not file.startswith("Symfony/"):
+            continue
+        path = (root / "tests" / file).resolve()
+        if not path.is_relative_to(root / "tests/Symfony") or not path.is_file():
+            raise ToolFailure(f"cannot locate Pest test {file}")
+        attribute = "class" if item.tag == "testcase" else "name"
+        name = item.get(attribute, "")
+        if not name.startswith("Symfony\\"):
+            raise ToolFailure(f"unexpected Pest class for {file}")
+        item.set(attribute, "P\\" + name)
+        item.set("file", str(path))
+        changed = True
+    if changed:
+        (coverage / "junit.xml").write_bytes(ElementTree.tostring(log, encoding="utf-8", xml_declaration=True))
     known = {element.get("name") for element in log.iter("testsuite")}
     known |= {element.get("class") for element in log.iter("testcase")}
     known.discard(None)
@@ -246,6 +266,8 @@ def drop_unmapped_covering_tests(coverage):
         nonlocal dropped
         if resolvable(html.unescape(match.group(1))):
             return match.group(0)
+        if match.group(1).startswith("P\\"):
+            raise ToolFailure(f"unmapped Pest coverage ID {match.group(1)}")
         dropped += 1
         return ""
 
@@ -266,7 +288,7 @@ def run_infection(command, root):
     with subprocess.Popen(command, cwd=root, stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT, text=True, errors="replace") as process:
         for line in process.stdout:
-            sys.stdout.write(line)
+            print(line, end="", flush=True)
             output.append(line)
     sys.stdout.flush()
     return process.returncode, "".join(output)

@@ -23,23 +23,31 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /** The managers.php list actions and Notifications and Logs tabs through their Symfony routes. */
-final class NotificationReceiverTabRoutesTest extends TestCase
+abstract class NotificationReceiverTabRoutesFixture extends TestCase
 {
     // cactiNotifyDeviceDown exactly as the MIB parser stores CACTI-MIB in snmpagent_cache.
-    private const string STORED_OID = '.1.3.6.1.4.1.23925.3.2.2';
-    private const string REVISION = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+    protected const string STORED_OID = '.1.3.6.1.4.1.23925.3.2.2';
 
-    private Kernel $kernel;
-    private ?Actor $actor;
-    private bool $denied = false;
-    private int $reads = 0;
-    private int $collector = 1;
+    protected const string REVISION = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+
+    protected Kernel $kernel;
+
+    protected ?Actor $actor;
+
+    protected bool $denied = false;
+
+    protected int $reads = 0;
+
+    protected int $collector = 1;
+
     /** @var list<list<mixed>> */
-    private array $writes = [];
+    protected array $writes = [];
+
     /** @var list<array<string, mixed>> */
-    private array $filters = [];
+    protected array $filters = [];
+
     /** @var array<string, \Throwable> what each mocked port throws instead of answering */
-    private array $failures = [];
+    protected array $failures = [];
 
     protected function setUp(): void
     {
@@ -109,238 +117,8 @@ final class NotificationReceiverTabRoutesTest extends TestCase
         $this->kernel->shutdown();
     }
 
-    public function testAnonymousAndUnauthorizedRequestsStopBeforeAnyRead(): void
-    {
-        foreach ([[null, false, 401], [new Actor(42, 'operator'), true, 403]] as [$actor, $denied, $status]) {
-            $this->actor = $actor;
-            $this->denied = $denied;
-            foreach (['/utilities/notification-receivers/7/notifications', '/utilities/notification-receivers/7/logs', '/utilities/notification-receivers/actions/delete?ids[]=7',
-                '/utilities/notification-receivers/7/notifications/forward?oids[]=1.3.6.1.6.3.1.1.5.3', '/utilities/notification-receivers/legacy?action=edit&id=7'] as $path) {
-                self::assertSame($status, $this->get($path)->getStatusCode(), $path);
-            }
-            self::assertSame($status, $this->post('/utilities/notification-receivers/7/logs/purge', ['notification_receiver_selection' => ['_token' => 'csrf-token']])->getStatusCode());
-        }
-        self::assertSame(0, $this->reads);
-        self::assertSame([], $this->writes);
-    }
-
-    public function testTabsEscapeDataAndPassOnlyListedFilters(): void
-    {
-        $page = $this->get('/utilities/notification-receivers/7/notifications?mib=IF-MIB&filter=link');
-        self::assertSame(200, $page->getStatusCode());
-        self::assertStringContainsString('link&lt;Down&gt;', (string) $page->getContent());
-        self::assertSame(['filter' => 'link', 'rows' => -1, 'page' => 1, 'mib' => 'IF-MIB'], $this->filters[0]);
-        // A MIB the cache does not list, and arrays, are refused before the query.
-        foreach (["mib=X'%20OR%20'1'='1", 'mib[]=IF-MIB', 'rows=7', 'page=0', 'filter[]=x'] as $query) {
-            self::assertSame(400, $this->get('/utilities/notification-receivers/7/notifications?' . $query)->getStatusCode(), $query);
-        }
-        $logs = $this->get('/utilities/notification-receivers/7/logs?severity=4');
-        self::assertStringContainsString('&lt;script&gt;x&lt;/script&gt;', (string) $logs->getContent());
-        self::assertSame(4, $this->filters[1]['severity']);
-        self::assertSame(400, $this->get('/utilities/notification-receivers/7/logs?severity=1)%20OR%20(1')->getStatusCode());
-        self::assertSame(404, $this->get('/utilities/notification-receivers/9/logs')->getStatusCode());
-        self::assertSame(1, count($this->filters) - 1);
-    }
-
-    public function testBulkActionsConfirmThenApplyWithCsrf(): void
-    {
-        $confirm = $this->get('/utilities/notification-receivers/actions/delete?ids[]=7');
-        self::assertSame(200, $confirm->getStatusCode());
-        self::assertStringContainsString('Core &lt;b&gt;', (string) $confirm->getContent());
-        self::assertSame([], $this->writes);
-        $fields = ['selection' => '[7]', 'revisions' => '{"7":"' . self::REVISION . '"}'];
-        self::assertSame(422, $this->post('/utilities/notification-receivers/actions/delete?ids[]=7', ['notification_receiver_selection' => $fields])->getStatusCode());
-        self::assertSame(422, $this->post('/utilities/notification-receivers/actions/delete?ids[]=7', ['notification_receiver_selection' => ['selection' => '[8]'] + $fields + ['_token' => 'csrf-token']])->getStatusCode());
-        self::assertSame([], $this->writes);
-        $done = $this->post('/utilities/notification-receivers/actions/delete?ids[]=7', ['notification_receiver_selection' => $fields + ['_token' => 'csrf-token']]);
-        self::assertSame(303, $done->getStatusCode());
-        self::assertSame([['apply', 42, 'delete', [7], [7 => self::REVISION]]], $this->writes);
-        self::assertSame(400, $this->get('/utilities/notification-receivers/actions/delete')->getStatusCode());
-        self::assertSame(404, $this->get('/utilities/notification-receivers/actions/enable?ids[]=9')->getStatusCode());
-    }
-
-    public function testForwardingAndPurgeArePostsWithCsrf(): void
-    {
-        $url = '/utilities/notification-receivers/7/notifications/forward?oids[]=1.3.6.1.6.3.1.1.5.3';
-        self::assertSame(200, $this->get($url)->getStatusCode());
-        self::assertSame(422, $this->post($url, ['notification_receiver_selection' => ['selection' => '["1.3.6.1.6.3.1.1.5.3"]']])->getStatusCode());
-        self::assertSame(303, $this->post($url, ['notification_receiver_selection' => ['selection' => '["1.3.6.1.6.3.1.1.5.3"]', '_token' => 'csrf-token']])->getStatusCode());
-        self::assertSame(400, $this->get('/utilities/notification-receivers/7/notifications/stop?oids[]=1.3%27')->getStatusCode());
-        self::assertSame(405, $this->get('/utilities/notification-receivers/7/logs/purge')->getStatusCode());
-        self::assertSame(422, $this->post('/utilities/notification-receivers/7/logs/purge', [])->getStatusCode());
-        self::assertSame(303, $this->post('/utilities/notification-receivers/7/logs/purge', ['notification_receiver_selection' => ['_token' => 'csrf-token']])->getStatusCode());
-        self::assertSame([['forward', 42, 7, ['1.3.6.1.6.3.1.1.5.3'], true], ['purge', 42, 7]], $this->writes);
-    }
-
-    public function testStoredMibOidsCanBeForwardedAndMalformedOnesAreRefused(): void
-    {
-        $url = '/utilities/notification-receivers/7/notifications/forward?oids[]=' . self::STORED_OID;
-        self::assertSame(200, $this->get($url)->getStatusCode());
-        $selection = json_encode([self::STORED_OID], JSON_THROW_ON_ERROR);
-        self::assertSame(303, $this->post($url, ['notification_receiver_selection' => ['selection' => $selection, '_token' => 'csrf-token']])->getStatusCode());
-        self::assertSame([['forward', 42, 7, [self::STORED_OID], true]], $this->writes);
-        foreach (['.', '..1.3', '.1.3.', '1..3', ' .1.3', '.1.3 ', '.' . str_repeat('1.', 24) . '11'] as $oid) {
-            self::assertSame(400, $this->get('/utilities/notification-receivers/7/notifications/forward?oids[]=' . rawurlencode($oid))->getStatusCode(), $oid);
-        }
-        self::assertSame([['forward', 42, 7, [self::STORED_OID], true]], $this->writes);
-    }
-
-    public function testChangesOnARemoteCollectorAreRefusedBeforeTheFormIsProcessed(): void
-    {
-        $this->collector = 2;
-        self::assertSame(200, $this->get('/utilities/notification-receivers/7/logs')->getStatusCode());
-        $token = ['_token' => 'csrf-token'];
-        foreach ([
-            '/utilities/notification-receivers/actions/delete?ids[]=7' => ['notification_receiver_selection' => ['selection' => '[7]', 'revisions' => '{"7":"' . self::REVISION . '"}'] + $token],
-            '/utilities/notification-receivers/7/notifications/forward?oids[]=1.3.6.1.6.3.1.1.5.3' => ['notification_receiver_selection' => ['selection' => '["1.3.6.1.6.3.1.1.5.3"]'] + $token],
-            '/utilities/notification-receivers/7/logs/purge' => ['notification_receiver_selection' => $token],
-            '/utilities/notification-receivers/7/edit' => ['notification_receiver' => $token],
-            '/utilities/notification-receivers/new' => ['notification_receiver' => $token],
-        ] as $path => $body) {
-            $refused = $this->post($path, $body);
-            self::assertSame(409, $refused->getStatusCode(), $path);
-            self::assertSame('Notification receivers can only be changed on the Main Data Collector.', $refused->getContent(), $path);
-        }
-        self::assertSame([], $this->writes);
-    }
-
-    public function testLegacyUrlsReachTheMatchingPagesAndOldPostsDoNotWrite(): void
-    {
-        self::assertSame('/utilities/notification-receivers/7/logs?severity=4', $this->get('/utilities/notification-receivers/legacy?action=edit&id=7&tab=logs&severity=4')->headers->get('Location'));
-        self::assertSame('/utilities/notification-receivers/7/edit', $this->get('/utilities/notification-receivers/legacy?action=edit&id=7')->headers->get('Location'));
-        self::assertSame('/utilities/notification-receivers/new', $this->get('/utilities/notification-receivers/legacy?action=edit')->headers->get('Location'));
-        $bulk = $this->post('/utilities/notification-receivers/legacy', ['action' => 'actions', 'drp_action' => '3', 'chk_7' => 'on']);
-        self::assertSame([303, '/utilities/notification-receivers/actions/disable?ids%5B0%5D=7'], [$bulk->getStatusCode(), $bulk->headers->get('Location')]);
-        self::assertSame(409, $this->post('/utilities/notification-receivers/legacy', ['action' => 'edit', 'id' => '7', 'tab' => 'logs', 'purge' => '1'])->getStatusCode());
-        // A replayed legacy General save, including control characters in a credential.
-        self::assertSame(409, $this->post('/utilities/notification-receivers/legacy', ['action' => 'save', 'id' => '7', 'hostname' => 'trap.example', 'snmp_version' => '3', 'snmp_password' => "pass\rword1"])->getStatusCode());
-        self::assertSame(400, $this->get('/utilities/notification-receivers/legacy?action=edit&id=7%27')->getStatusCode());
-        self::assertSame([], $this->writes);
-    }
-
-    public function testAnUnfinishedRealmCheckIsA502AndAnExpiredSignInA401OnEveryRoute(): void
-    {
-        $routes = [
-            fn(): Response => $this->get('/utilities/notification-receivers/7/notifications'),
-            fn(): Response => $this->get('/utilities/notification-receivers/7/logs'),
-            fn(): Response => $this->get('/utilities/notification-receivers/7/notifications/forward?oids[]=1.3.6.1.6.3.1.1.5.3'),
-            fn(): Response => $this->post('/utilities/notification-receivers/7/logs/purge', ['notification_receiver_selection' => ['_token' => 'csrf-token']]),
-            fn(): Response => $this->get('/utilities/notification-receivers/actions/delete?ids[]=7'),
-            fn(): Response => $this->get('/utilities/notification-receivers/legacy?action=edit&id=7'),
-        ];
-        foreach ([[new \RuntimeException('realm tables unavailable'), 502, 'Unable to load the notification receiver. Reload before retrying.'], [new NotificationReceiverAccessDenied(true), 401, 'Access denied.']] as [$failure, $status, $message]) {
-            foreach ($routes as $index => $route) {
-                $this->failures['authorize'] = $failure;
-                $response = $route();
-                self::assertSame([$status, $message], [$response->getStatusCode(), $response->getContent()], (string) $index);
-            }
-        }
-        self::assertSame([0, []], [$this->reads, $this->writes]);
-    }
-
-    public function testFailedReadsAreReportedWithoutWriting(): void
-    {
-        foreach ([
-            ['find', '/utilities/notification-receivers/7/logs'],
-            ['mibs', '/utilities/notification-receivers/7/notifications'],
-            ['notifications', '/utilities/notification-receivers/7/notifications'],
-            ['log', '/utilities/notification-receivers/7/logs'],
-            ['findNotifications', '/utilities/notification-receivers/7/notifications/forward?oids[]=1.3.6.1.6.3.1.1.5.3'],
-            ['findSelection', '/utilities/notification-receivers/actions/enable?ids[]=7'],
-        ] as [$port, $path]) {
-            $this->failures[$port] = new \RuntimeException('tables unavailable');
-            $failed = $this->get($path);
-            self::assertSame([502, 'Unable to load the notification receiver. Reload before retrying.'], [$failed->getStatusCode(), $failed->getContent()], $port);
-        }
-        self::assertSame([], $this->writes);
-    }
-
-    public function testEachForwardingAndPurgeOutcomeHasItsOwnStatusAndMessage(): void
-    {
-        $url = '/utilities/notification-receivers/7/notifications/stop?oids[]=1.3.6.1.6.3.1.1.5.3';
-        $fields = ['selection' => '["1.3.6.1.6.3.1.1.5.3"]', '_token' => 'csrf-token'];
-        self::assertSame(404, $this->get('/utilities/notification-receivers/7/notifications/stop?oids[]=1.3.6.1.6.3.1.1.5.9')->getStatusCode());
-        foreach ([
-            [new NotificationReceiverAccessDenied(false), 403, 'Access denied.'],
-            [new \InvalidArgumentException('Notification receiver not found.'), 404, 'Notification receiver not found.'],
-            [new \InvalidArgumentException('One or more selected notifications no longer exist.'), 404, 'One or more selected notifications no longer exist.'],
-            [new \InvalidArgumentException('Invalid notification selection.'), 422, 'Invalid notification selection.'],
-            [new \RuntimeException('connection lost'), 502, 'The outcome is uncertain. Check the notification receiver before retrying.'],
-        ] as [$failure, $status, $message]) {
-            $this->failures['setForwarding'] = $failure;
-            $response = $this->post($url, ['notification_receiver_selection' => $fields]);
-            self::assertSame($status, $response->getStatusCode(), $message);
-            self::assertStringContainsString($message, (string) $response->getContent());
-        }
-        foreach ([['selection' => '["1.3.6.1.4.1.1"]'] + $fields, $fields + ['revisions' => '{}']] as $forged) {
-            $refused = $this->post($url, ['notification_receiver_selection' => $forged]);
-            self::assertSame(422, $refused->getStatusCode());
-            self::assertStringContainsString('Invalid notification selection.', (string) $refused->getContent());
-        }
-        foreach ([
-            [new NotificationReceiverAccessDenied(true), 401, 'Access denied.'],
-            [new \InvalidArgumentException('Notification receiver not found.'), 404, 'Notification receiver not found.'],
-            [new \RuntimeException('connection lost'), 502, 'The outcome is uncertain. Check the notification receiver before retrying.'],
-        ] as [$failure, $status, $message]) {
-            $this->failures['purgeLog'] = $failure;
-            $response = $this->post('/utilities/notification-receivers/7/logs/purge', ['notification_receiver_selection' => ['_token' => 'csrf-token']]);
-            self::assertSame([$status, $message], [$response->getStatusCode(), $response->getContent()]);
-        }
-        self::assertSame([], $this->writes);
-    }
-
-    public function testEachBulkOutcomeHasItsOwnStatusAndMessage(): void
-    {
-        $url = '/utilities/notification-receivers/actions/disable?ids[]=7';
-        $fields = ['selection' => '[7]', 'revisions' => '{"7":"' . self::REVISION . '"}', '_token' => 'csrf-token'];
-        foreach ([
-            [new NotificationReceiverAccessDenied(false), 403, 'Access denied.'],
-            [new \InvalidArgumentException('One or more selected notification receivers changed since you opened this page. Reload before retrying.'), 409, 'changed since you opened this page'],
-            [new \InvalidArgumentException('One or more selected notification receivers no longer exist.'), 404, 'One or more selected notification receivers no longer exist.'],
-            [new \RuntimeException('connection lost'), 502, 'The outcome is uncertain. Check the notification receiver before retrying.'],
-        ] as [$failure, $status, $message]) {
-            $this->failures['apply'] = $failure;
-            $response = $this->post($url, ['notification_receiver_selection' => $fields]);
-            self::assertSame($status, $response->getStatusCode(), $message);
-            self::assertStringContainsString($message, (string) $response->getContent());
-        }
-        foreach ([
-            'unexpected field' => [$fields + ['operation' => 'delete'], 'Unexpected fields were submitted.'],
-            'not JSON' => [['revisions' => '{"7":'] + $fields, 'Invalid notification receiver selection.'],
-            'revision that is not text' => [['revisions' => '{"7":5}'] + $fields, 'Invalid notification receiver selection.'],
-        ] as $case => [$forged, $message]) {
-            $refused = $this->post($url, ['notification_receiver_selection' => $forged]);
-            self::assertSame(422, $refused->getStatusCode(), $case);
-            self::assertStringContainsString($message, (string) $refused->getContent(), $case);
-        }
-        $over = implode('&', array_map(static fn(int $id): string => 'ids[]=' . $id, range(1, 101)));
-        foreach (['ids[a]=7', $over, 'ids[]=0', 'ids=7'] as $query) {
-            self::assertSame(400, $this->get('/utilities/notification-receivers/actions/disable?' . $query)->getStatusCode(), $query);
-        }
-        foreach (['oids=1.3.6', 'oids[a]=1.3.6', ''] as $query) {
-            self::assertSame(400, $this->get('/utilities/notification-receivers/7/notifications/forward?' . $query)->getStatusCode(), $query);
-        }
-        self::assertSame('You must select at least one notification object.', $this->get('/utilities/notification-receivers/7/notifications/forward')->getContent());
-        self::assertSame([], $this->writes);
-    }
-
-    public function testLegacyUrlsKeepOnlyListedFiltersAndRefuseMalformedActions(): void
-    {
-        self::assertSame('/utilities/notification-receivers?filter=core&rows=25', $this->get('/utilities/notification-receivers/legacy?filter=core&rows=25&page[]=2&mib=IF-MIB')->headers->get('Location'));
-        self::assertSame('/utilities/notification-receivers/7/notifications?mib=IF-MIB&page=2', $this->get('/utilities/notification-receivers/legacy?action=edit&id=7&tab=notifications&mib=IF-MIB&page=2&severity=4')->headers->get('Location'));
-        self::assertSame(400, $this->get('/utilities/notification-receivers/legacy?action=purge')->getStatusCode());
-        self::assertSame(400, $this->get('/utilities/notification-receivers/legacy?tab[]=logs')->getStatusCode());
-        // The Notifications tab posted its own actions with the receiver id; they open the current tab.
-        $tab = $this->post('/utilities/notification-receivers/legacy', ['action' => 'actions', 'id' => '7', 'drp_action' => '2', 'chk_IF-MIB__linkDown' => 'on']);
-        self::assertSame([303, '/utilities/notification-receivers/7/notifications'], [$tab->getStatusCode(), $tab->headers->get('Location')]);
-        foreach ([['action' => 'actions', 'id' => '7', 'drp_action' => '3'], ['action' => 'actions', 'drp_action' => '9', 'chk_7' => 'on']] as $fields) {
-            self::assertSame(400, $this->post('/utilities/notification-receivers/legacy', $fields)->getStatusCode());
-        }
-        self::assertSame([], $this->writes);
-    }
-
     /** Throws the failure set for a mocked port, once; returns null otherwise. */
-    private function failIfSet(string $port): null
+    protected function failIfSet(string $port): null
     {
         $failure = $this->failures[$port] ?? null;
         unset($this->failures[$port]);
@@ -350,14 +128,234 @@ final class NotificationReceiverTabRoutesTest extends TestCase
         return null;
     }
 
-    private function get(string $uri): Response
+    protected function get(string $uri): Response
     {
         return $this->kernel->handle(Request::create($uri));
     }
 
     /** @param array<string, mixed> $fields */
-    private function post(string $uri, array $fields): Response
+    protected function post(string $uri, array $fields): Response
     {
         return $this->kernel->handle(Request::create($uri, 'POST', $fields, server: ['HTTP_ORIGIN' => 'http://localhost']));
     }
 }
+
+pest()->extend(NotificationReceiverTabRoutesFixture::class);
+
+test('anonymous and unauthorized requests stop before any read', function (): void {
+    foreach ([[null, false, 401], [new Actor(42, 'operator'), true, 403]] as [$actor, $denied, $status]) {
+        $this->actor = $actor;
+        $this->denied = $denied;
+        foreach (['/utilities/notification-receivers/7/notifications', '/utilities/notification-receivers/7/logs', '/utilities/notification-receivers/actions/delete?ids[]=7',
+            '/utilities/notification-receivers/7/notifications/forward?oids[]=1.3.6.1.6.3.1.1.5.3', '/utilities/notification-receivers/legacy?action=edit&id=7'] as $path) {
+            expect($this->get($path)->getStatusCode())->toBe($status, $path);
+        }
+        expect($this->post('/utilities/notification-receivers/7/logs/purge', ['notification_receiver_selection' => ['_token' => 'csrf-token']])->getStatusCode())->toBe($status);
+    }
+    expect($this->reads)->toBe(0);
+    expect($this->writes)->toBe([]);
+});
+
+test('tabs escape data and pass only listed filters', function (): void {
+    $page = $this->get('/utilities/notification-receivers/7/notifications?mib=IF-MIB&filter=link');
+    expect($page->getStatusCode())->toBe(200);
+    expect((string) $page->getContent())->toContain('link&lt;Down&gt;');
+    expect($this->filters[0])->toBe(['filter' => 'link', 'rows' => -1, 'page' => 1, 'mib' => 'IF-MIB']);
+    // A MIB the cache does not list, and arrays, are refused before the query.
+    foreach (["mib=X'%20OR%20'1'='1", 'mib[]=IF-MIB', 'rows=7', 'page=0', 'filter[]=x'] as $query) {
+        expect($this->get('/utilities/notification-receivers/7/notifications?' . $query)->getStatusCode())->toBe(400, $query);
+    }
+    $logs = $this->get('/utilities/notification-receivers/7/logs?severity=4');
+    expect((string) $logs->getContent())->toContain('&lt;script&gt;x&lt;/script&gt;');
+    expect($this->filters[1]['severity'])->toBe(4);
+    expect($this->get('/utilities/notification-receivers/7/logs?severity=1)%20OR%20(1')->getStatusCode())->toBe(400);
+    expect($this->get('/utilities/notification-receivers/9/logs')->getStatusCode())->toBe(404);
+    expect(count($this->filters) - 1)->toBe(1);
+});
+
+test('bulk actions confirm then apply with csrf', function (): void {
+    $confirm = $this->get('/utilities/notification-receivers/actions/delete?ids[]=7');
+    expect($confirm->getStatusCode())->toBe(200);
+    expect((string) $confirm->getContent())->toContain('Core &lt;b&gt;');
+    expect($this->writes)->toBe([]);
+    $fields = ['selection' => '[7]', 'revisions' => '{"7":"' . self::REVISION . '"}'];
+    expect($this->post('/utilities/notification-receivers/actions/delete?ids[]=7', ['notification_receiver_selection' => $fields])->getStatusCode())->toBe(422);
+    expect($this->post('/utilities/notification-receivers/actions/delete?ids[]=7', ['notification_receiver_selection' => ['selection' => '[8]'] + $fields + ['_token' => 'csrf-token']])->getStatusCode())->toBe(422);
+    expect($this->writes)->toBe([]);
+    $done = $this->post('/utilities/notification-receivers/actions/delete?ids[]=7', ['notification_receiver_selection' => $fields + ['_token' => 'csrf-token']]);
+    expect($done->getStatusCode())->toBe(303);
+    expect($this->writes)->toBe([['apply', 42, 'delete', [7], [7 => self::REVISION]]]);
+    expect($this->get('/utilities/notification-receivers/actions/delete')->getStatusCode())->toBe(400);
+    expect($this->get('/utilities/notification-receivers/actions/enable?ids[]=9')->getStatusCode())->toBe(404);
+});
+
+test('forwarding and purge are posts with csrf', function (): void {
+    $url = '/utilities/notification-receivers/7/notifications/forward?oids[]=1.3.6.1.6.3.1.1.5.3';
+    expect($this->get($url)->getStatusCode())->toBe(200);
+    expect($this->post($url, ['notification_receiver_selection' => ['selection' => '["1.3.6.1.6.3.1.1.5.3"]']])->getStatusCode())->toBe(422);
+    expect($this->post($url, ['notification_receiver_selection' => ['selection' => '["1.3.6.1.6.3.1.1.5.3"]', '_token' => 'csrf-token']])->getStatusCode())->toBe(303);
+    expect($this->get('/utilities/notification-receivers/7/notifications/stop?oids[]=1.3%27')->getStatusCode())->toBe(400);
+    expect($this->get('/utilities/notification-receivers/7/logs/purge')->getStatusCode())->toBe(405);
+    expect($this->post('/utilities/notification-receivers/7/logs/purge', [])->getStatusCode())->toBe(422);
+    expect($this->post('/utilities/notification-receivers/7/logs/purge', ['notification_receiver_selection' => ['_token' => 'csrf-token']])->getStatusCode())->toBe(303);
+    expect($this->writes)->toBe([['forward', 42, 7, ['1.3.6.1.6.3.1.1.5.3'], true], ['purge', 42, 7]]);
+});
+
+test('stored mib oids can be forwarded and malformed ones are refused', function (): void {
+    $url = '/utilities/notification-receivers/7/notifications/forward?oids[]=' . self::STORED_OID;
+    expect($this->get($url)->getStatusCode())->toBe(200);
+    $selection = json_encode([self::STORED_OID], JSON_THROW_ON_ERROR);
+    expect($this->post($url, ['notification_receiver_selection' => ['selection' => $selection, '_token' => 'csrf-token']])->getStatusCode())->toBe(303);
+    expect($this->writes)->toBe([['forward', 42, 7, [self::STORED_OID], true]]);
+    foreach (['.', '..1.3', '.1.3.', '1..3', ' .1.3', '.1.3 ', '.' . str_repeat('1.', 24) . '11'] as $oid) {
+        expect($this->get('/utilities/notification-receivers/7/notifications/forward?oids[]=' . rawurlencode($oid))->getStatusCode())->toBe(400, $oid);
+    }
+    expect($this->writes)->toBe([['forward', 42, 7, [self::STORED_OID], true]]);
+});
+
+test('changes on a remote collector are refused before the form is processed', function (): void {
+    $this->collector = 2;
+    expect($this->get('/utilities/notification-receivers/7/logs')->getStatusCode())->toBe(200);
+    $token = ['_token' => 'csrf-token'];
+    foreach ([
+        '/utilities/notification-receivers/actions/delete?ids[]=7' => ['notification_receiver_selection' => ['selection' => '[7]', 'revisions' => '{"7":"' . self::REVISION . '"}'] + $token],
+        '/utilities/notification-receivers/7/notifications/forward?oids[]=1.3.6.1.6.3.1.1.5.3' => ['notification_receiver_selection' => ['selection' => '["1.3.6.1.6.3.1.1.5.3"]'] + $token],
+        '/utilities/notification-receivers/7/logs/purge' => ['notification_receiver_selection' => $token],
+        '/utilities/notification-receivers/7/edit' => ['notification_receiver' => $token],
+        '/utilities/notification-receivers/new' => ['notification_receiver' => $token],
+    ] as $path => $body) {
+        $refused = $this->post($path, $body);
+        expect($refused->getStatusCode())->toBe(409, $path);
+        expect($refused->getContent())->toBe('Notification receivers can only be changed on the Main Data Collector.', $path);
+    }
+    expect($this->writes)->toBe([]);
+});
+
+test('legacy urls reach the matching pages and old posts do not write', function (): void {
+    expect($this->get('/utilities/notification-receivers/legacy?action=edit&id=7&tab=logs&severity=4')->headers->get('Location'))->toBe('/utilities/notification-receivers/7/logs?severity=4');
+    expect($this->get('/utilities/notification-receivers/legacy?action=edit&id=7')->headers->get('Location'))->toBe('/utilities/notification-receivers/7/edit');
+    expect($this->get('/utilities/notification-receivers/legacy?action=edit')->headers->get('Location'))->toBe('/utilities/notification-receivers/new');
+    $bulk = $this->post('/utilities/notification-receivers/legacy', ['action' => 'actions', 'drp_action' => '3', 'chk_7' => 'on']);
+    expect([$bulk->getStatusCode(), $bulk->headers->get('Location')])->toBe([303, '/utilities/notification-receivers/actions/disable?ids%5B0%5D=7']);
+    expect($this->post('/utilities/notification-receivers/legacy', ['action' => 'edit', 'id' => '7', 'tab' => 'logs', 'purge' => '1'])->getStatusCode())->toBe(409);
+    // A replayed legacy General save, including control characters in a credential.
+    expect($this->post('/utilities/notification-receivers/legacy', ['action' => 'save', 'id' => '7', 'hostname' => 'trap.example', 'snmp_version' => '3', 'snmp_password' => "pass\rword1"])->getStatusCode())->toBe(409);
+    expect($this->get('/utilities/notification-receivers/legacy?action=edit&id=7%27')->getStatusCode())->toBe(400);
+    expect($this->writes)->toBe([]);
+});
+
+test('an unfinished realm check is a 502 and an expired sign in a 401 on every route', function (): void {
+    $routes = [
+        fn(): Response => $this->get('/utilities/notification-receivers/7/notifications'),
+        fn(): Response => $this->get('/utilities/notification-receivers/7/logs'),
+        fn(): Response => $this->get('/utilities/notification-receivers/7/notifications/forward?oids[]=1.3.6.1.6.3.1.1.5.3'),
+        fn(): Response => $this->post('/utilities/notification-receivers/7/logs/purge', ['notification_receiver_selection' => ['_token' => 'csrf-token']]),
+        fn(): Response => $this->get('/utilities/notification-receivers/actions/delete?ids[]=7'),
+        fn(): Response => $this->get('/utilities/notification-receivers/legacy?action=edit&id=7'),
+    ];
+    foreach ([[new \RuntimeException('realm tables unavailable'), 502, 'Unable to load the notification receiver. Reload before retrying.'], [new NotificationReceiverAccessDenied(true), 401, 'Access denied.']] as [$failure, $status, $message]) {
+        foreach ($routes as $index => $route) {
+            $this->failures['authorize'] = $failure;
+            $response = $route();
+            expect([$response->getStatusCode(), $response->getContent()])->toBe([$status, $message], (string) $index);
+        }
+    }
+    expect([$this->reads, $this->writes])->toBe([0, []]);
+});
+
+test('failed reads are reported without writing', function (): void {
+    foreach ([
+        ['find', '/utilities/notification-receivers/7/logs'],
+        ['mibs', '/utilities/notification-receivers/7/notifications'],
+        ['notifications', '/utilities/notification-receivers/7/notifications'],
+        ['log', '/utilities/notification-receivers/7/logs'],
+        ['findNotifications', '/utilities/notification-receivers/7/notifications/forward?oids[]=1.3.6.1.6.3.1.1.5.3'],
+        ['findSelection', '/utilities/notification-receivers/actions/enable?ids[]=7'],
+    ] as [$port, $path]) {
+        $this->failures[$port] = new \RuntimeException('tables unavailable');
+        $failed = $this->get($path);
+        expect([$failed->getStatusCode(), $failed->getContent()])->toBe([502, 'Unable to load the notification receiver. Reload before retrying.'], $port);
+    }
+    expect($this->writes)->toBe([]);
+});
+
+test('each forwarding and purge outcome has its own status and message', function (): void {
+    $url = '/utilities/notification-receivers/7/notifications/stop?oids[]=1.3.6.1.6.3.1.1.5.3';
+    $fields = ['selection' => '["1.3.6.1.6.3.1.1.5.3"]', '_token' => 'csrf-token'];
+    expect($this->get('/utilities/notification-receivers/7/notifications/stop?oids[]=1.3.6.1.6.3.1.1.5.9')->getStatusCode())->toBe(404);
+    foreach ([
+        [new NotificationReceiverAccessDenied(false), 403, 'Access denied.'],
+        [new \InvalidArgumentException('Notification receiver not found.'), 404, 'Notification receiver not found.'],
+        [new \InvalidArgumentException('One or more selected notifications no longer exist.'), 404, 'One or more selected notifications no longer exist.'],
+        [new \InvalidArgumentException('Invalid notification selection.'), 422, 'Invalid notification selection.'],
+        [new \RuntimeException('connection lost'), 502, 'The outcome is uncertain. Check the notification receiver before retrying.'],
+    ] as [$failure, $status, $message]) {
+        $this->failures['setForwarding'] = $failure;
+        $response = $this->post($url, ['notification_receiver_selection' => $fields]);
+        expect($response->getStatusCode())->toBe($status, $message);
+        expect((string) $response->getContent())->toContain($message);
+    }
+    foreach ([['selection' => '["1.3.6.1.4.1.1"]'] + $fields, $fields + ['revisions' => '{}']] as $forged) {
+        $refused = $this->post($url, ['notification_receiver_selection' => $forged]);
+        expect($refused->getStatusCode())->toBe(422);
+        expect((string) $refused->getContent())->toContain('Invalid notification selection.');
+    }
+    foreach ([
+        [new NotificationReceiverAccessDenied(true), 401, 'Access denied.'],
+        [new \InvalidArgumentException('Notification receiver not found.'), 404, 'Notification receiver not found.'],
+        [new \RuntimeException('connection lost'), 502, 'The outcome is uncertain. Check the notification receiver before retrying.'],
+    ] as [$failure, $status, $message]) {
+        $this->failures['purgeLog'] = $failure;
+        $response = $this->post('/utilities/notification-receivers/7/logs/purge', ['notification_receiver_selection' => ['_token' => 'csrf-token']]);
+        expect([$response->getStatusCode(), $response->getContent()])->toBe([$status, $message]);
+    }
+    expect($this->writes)->toBe([]);
+});
+
+test('each bulk outcome has its own status and message', function (): void {
+    $url = '/utilities/notification-receivers/actions/disable?ids[]=7';
+    $fields = ['selection' => '[7]', 'revisions' => '{"7":"' . self::REVISION . '"}', '_token' => 'csrf-token'];
+    foreach ([
+        [new NotificationReceiverAccessDenied(false), 403, 'Access denied.'],
+        [new \InvalidArgumentException('One or more selected notification receivers changed since you opened this page. Reload before retrying.'), 409, 'changed since you opened this page'],
+        [new \InvalidArgumentException('One or more selected notification receivers no longer exist.'), 404, 'One or more selected notification receivers no longer exist.'],
+        [new \RuntimeException('connection lost'), 502, 'The outcome is uncertain. Check the notification receiver before retrying.'],
+    ] as [$failure, $status, $message]) {
+        $this->failures['apply'] = $failure;
+        $response = $this->post($url, ['notification_receiver_selection' => $fields]);
+        expect($response->getStatusCode())->toBe($status, $message);
+        expect((string) $response->getContent())->toContain($message);
+    }
+    foreach ([
+        'unexpected field' => [$fields + ['operation' => 'delete'], 'Unexpected fields were submitted.'],
+        'not JSON' => [['revisions' => '{"7":'] + $fields, 'Invalid notification receiver selection.'],
+        'revision that is not text' => [['revisions' => '{"7":5}'] + $fields, 'Invalid notification receiver selection.'],
+    ] as $case => [$forged, $message]) {
+        $refused = $this->post($url, ['notification_receiver_selection' => $forged]);
+        expect($refused->getStatusCode())->toBe(422, $case);
+        self::assertStringContainsString($message, (string) $refused->getContent(), $case);
+    }
+    $over = implode('&', array_map(static fn(int $id): string => 'ids[]=' . $id, range(1, 101)));
+    foreach (['ids[a]=7', $over, 'ids[]=0', 'ids=7'] as $query) {
+        expect($this->get('/utilities/notification-receivers/actions/disable?' . $query)->getStatusCode())->toBe(400, $query);
+    }
+    foreach (['oids=1.3.6', 'oids[a]=1.3.6', ''] as $query) {
+        expect($this->get('/utilities/notification-receivers/7/notifications/forward?' . $query)->getStatusCode())->toBe(400, $query);
+    }
+    expect($this->get('/utilities/notification-receivers/7/notifications/forward')->getContent())->toBe('You must select at least one notification object.');
+    expect($this->writes)->toBe([]);
+});
+
+test('legacy urls keep only listed filters and refuse malformed actions', function (): void {
+    expect($this->get('/utilities/notification-receivers/legacy?filter=core&rows=25&page[]=2&mib=IF-MIB')->headers->get('Location'))->toBe('/utilities/notification-receivers?filter=core&rows=25');
+    expect($this->get('/utilities/notification-receivers/legacy?action=edit&id=7&tab=notifications&mib=IF-MIB&page=2&severity=4')->headers->get('Location'))->toBe('/utilities/notification-receivers/7/notifications?mib=IF-MIB&page=2');
+    expect($this->get('/utilities/notification-receivers/legacy?action=purge')->getStatusCode())->toBe(400);
+    expect($this->get('/utilities/notification-receivers/legacy?tab[]=logs')->getStatusCode())->toBe(400);
+    // The Notifications tab posted its own actions with the receiver id; they open the current tab.
+    $tab = $this->post('/utilities/notification-receivers/legacy', ['action' => 'actions', 'id' => '7', 'drp_action' => '2', 'chk_IF-MIB__linkDown' => 'on']);
+    expect([$tab->getStatusCode(), $tab->headers->get('Location')])->toBe([303, '/utilities/notification-receivers/7/notifications']);
+    foreach ([['action' => 'actions', 'id' => '7', 'drp_action' => '3'], ['action' => 'actions', 'drp_action' => '9', 'chk_7' => 'on']] as $fields) {
+        expect($this->post('/utilities/notification-receivers/legacy', $fields)->getStatusCode())->toBe(400);
+    }
+    expect($this->writes)->toBe([]);
+});
