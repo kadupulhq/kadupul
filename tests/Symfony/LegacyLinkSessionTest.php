@@ -90,7 +90,7 @@ function request(string $scenario, string $storage, string $stage): array
 
 function sources(): array
 {
-    return ['composer.lock', 'tests/Helpers/PhpSource.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'include/session.php', 'cacti.sql', 'lib/session_data.php', 'lib/session_metadata.php', 'lib/session_store.php', 'src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php', 'lib/functions.php', 'lib/auth.php', 'link.php', 'src/Navigation/Domain/ExternalLink.php', 'src/Navigation/Infrastructure/Legacy/LegacyLinkStore.php', 'src/Navigation/Infrastructure/Legacy/LegacyLinkAccess.php', 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php', 'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php', 'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php'];
+    return ['composer.lock', 'tests/Helpers/PhpSource.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'include/session.php', 'cacti.sql', 'lib/session_data.php', 'lib/session_metadata.php', 'lib/session_store.php', 'src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php', 'lib/functions.php', 'lib/auth.php', 'link.php', 'templates/navigation/native_link.html.twig', 'src/Navigation/Infrastructure/Symfony/NativeLinkPage.php', 'src/Navigation/Domain/ExternalLink.php', 'src/Navigation/Infrastructure/Legacy/LegacyLinkStore.php', 'src/Navigation/Infrastructure/Legacy/LegacyLinkAccess.php', 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php', 'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php', 'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php'];
 }
 
 test('installed content retains html and global execution scope', function (): void {
@@ -104,7 +104,22 @@ test('missing content keeps the native notice', function (): void {
     request('current', 'file', 'init');
     $state = request('current', 'file', 'content-missing');
     expect($state['status'])->toBe(200)
-        ->and($state['output'])->toContain("The file 'page.php' does not exist!!");
+        ->and(html_entity_decode($state['output']))->toContain("The file 'page.php' does not exist!!");
+});
+
+test('viewer escapes the frame attributes and keeps the sandbox', function (): void {
+    request('current', 'file', 'init');
+    $state = request('current', 'file', 'frame-attributes');
+    expect($state['output'])->toContain('src="https://example.com/view?a=1&amp;b=2"')
+        ->toContain('title="Viewer &quot;A&quot; &lt;tag&gt;"')
+        ->toContain('sandbox="allow-scripts allow-popups allow-forms"')
+        ->not->toContain('allow-same-origin');
+});
+
+test('missing content displays the filename as text', function (): void {
+    request('current', 'file', 'init');
+    $state = request('current', 'file', 'unsafe-filename');
+    expect($state['output'])->toContain('&lt;tag&gt;.php')->not->toContain('<tag>');
 });
 
 test('header suppressed viewer rechecks credentials before lookup', function (string $scenario, string $storage): void {
