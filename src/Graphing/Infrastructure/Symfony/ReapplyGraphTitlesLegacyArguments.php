@@ -18,6 +18,7 @@ final class ReapplyGraphTitlesLegacyArguments extends HostSelectionLegacyArgumen
     protected function selectionFlags(): array
     {
         return [
+            '--id' => ['host-id', true],
             '-s' => ['filter', true],
             '--filter' => ['filter', true],
         ];
@@ -26,7 +27,7 @@ final class ReapplyGraphTitlesLegacyArguments extends HostSelectionLegacyArgumen
     #[\Override]
     protected function usage(): string
     {
-        return 'usage: poller_graphs_reapply_names.php --host-id=[id|all][N1,N2,...] [--filter=[string] [--debug]';
+        return 'usage: poller_graphs_reapply_names.php --host-id=<id|all|N1,N2,...> [--filter=<string>] [--debug]';
     }
 
     #[\Override]
@@ -38,7 +39,10 @@ final class ReapplyGraphTitlesLegacyArguments extends HostSelectionLegacyArgumen
     #[\Override]
     protected function required(): array
     {
-        return ["    --host-id=id|all|N1,N2,... - The devices id, 'all' or a comma delimited list of id's"];
+        return [
+            "    --host-id=id|all|N1,N2,... - The device ID, 'all' or a comma-separated list of IDs",
+            '    --id and -id               - Aliases for --host-id',
+        ];
     }
 
     #[\Override]
