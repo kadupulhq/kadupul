@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Tests\IdentityAccess\AccountApiTokenRoutes;
 
 use Kadupul\IdentityAccess\Application\Command\ApiTokenRefusal;
+use Kadupul\IdentityAccess\Application\Command\ConfirmPassword;
 use Kadupul\IdentityAccess\Application\Port\AccountLockoutFailure;
 use Kadupul\IdentityAccess\Application\Port\AccountLockoutStatus;
 use Kadupul\IdentityAccess\Application\Port\ApiTokenStore;
@@ -188,6 +189,14 @@ test('an account without a local password asks an administrator', function (int 
         ->and($response->getStatusCode())->toBe(422)
         ->and([$this->added, $this->failures])->toBe([[], 0]);
 })->with(['directory account' => [3, 'x'], 'no stored password' => [0, '']]);
+
+test('an account that loses its local password while it answers is refused', function (): void {
+    $confirm = $this->kernel->getContainer()->get('test.service_container')->get(ConfirmPassword::class);
+    $this->accountRealm = 3;
+
+    expect($confirm(USER, PASSWORD, '192.0.2.1'))->toBeFalse()
+        ->and($this->failures)->toBe(0);
+});
 
 test('revoking is confirmed only for a token that was revoked', function (int $id, string $location): void {
     $this->listed = [new ApiToken(41, USER, 'backup', CredentialGeneration::fromHex(str_repeat('c', 64)), 1_800_000_000, 1_800_086_400, null, null)];

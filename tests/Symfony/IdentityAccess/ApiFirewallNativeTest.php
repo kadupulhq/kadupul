@@ -25,6 +25,7 @@ use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 
@@ -213,6 +214,12 @@ test('an HTTP error keeps its headers', function (): void {
     $this->assertRefusal(503, 'UNAVAILABLE');
     expect($this->response()->headers->get('Retry-After'))->toBe('30')
         ->and((string) $this->response()->getContent())->not->toContain('secret detail');
+});
+
+test('other client errors keep their status', function (): void {
+    $this->api($this->issue(), fn(): Response => throw new ConflictHttpException('secret detail'));
+
+    $this->assertRefusal(409, 'INVALID_ARGUMENT');
 });
 
 test('an unexpected error shows no detail', function (): void {

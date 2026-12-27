@@ -127,6 +127,17 @@ test('issuing waits for a concurrent request of the same account', function (): 
     expect(add(7, 'a'))->toBeInt();
 });
 
+test('a row that does not hold a token is an error, not a usable token', function (string $change, string $value): void {
+    add(7, 'a');
+    $this->database->executeStatement('ALTER TABLE user_api_token MODIFY ' . $change);
+    $this->database->executeStatement('UPDATE user_api_token SET ' . $value);
+
+    expect(fn() => $this->store->findByHash(str_repeat('a', 64)))->toThrow(\UnexpectedValueException::class, 'An API token column held an unexpected value.');
+})->with([
+    'no name' => ['name varchar(100) NULL', 'name = NULL'],
+    'expiry that is not a time' => ['expires varchar(20) NOT NULL', "expires = '9e9'"],
+]);
+
 test('a use is recorded at most once a minute', function (): void {
     $id = add(7, 'a');
     $lastUsed = fn(): ?int => $this->store->findByHash(str_repeat('a', 64))?->lastUsed;
