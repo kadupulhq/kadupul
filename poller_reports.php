@@ -172,7 +172,9 @@ if (cacti_sizeof($reports)) {
 		$current_user = db_fetch_row_prepared('SELECT * FROM user_auth WHERE id = ?', array($report['user_id']));
 		if ($current_user === false) {
 			$number_failed++;
-			reports_log('ERROR: Unable to read the owner of report ' . $report['id'] . '.', true, 'REPORTS', POLLER_VERBOSITY_LOW);
+			reports_log(
+				'ERROR: Unable to read the owner of report ' . $report['id'] . '.', true, 'REPORTS', POLLER_VERBOSITY_LOW
+			);
 			continue;
 		}
 		if (isset($report['email'])) {
@@ -190,7 +192,10 @@ if (cacti_sizeof($reports)) {
 
 /* record statistics even when no report is due */
 $end = microtime(true);
-$reports_stats = sprintf('Time:%01.4f Reports:%d Attempted:%d Failed:%d Skipped:%d', $end - $start, $number_sent, $number_attempted, $number_failed, $number_skipped);
+$reports_stats = sprintf(
+	'Time:%01.4f Reports:%d Attempted:%d Failed:%d Skipped:%d',
+	$end - $start, $number_sent, $number_attempted, $number_failed, $number_skipped
+);
 reports_log('REPORTS STATS: ' . $reports_stats, true, 'REPORTS', POLLER_VERBOSITY_LOW);
 if (!db_execute_prepared('REPLACE INTO settings (name, value) VALUES ("stats_reports", ?)', array($reports_stats))) {
 	$run_failed = true;

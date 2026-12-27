@@ -25,7 +25,19 @@
 */
 
 /** Pass $info_array to retain completed object results if a later import fails. */
-function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphans = false, $replace_svalues = false, $import_hashes = array(), $class = '', $data_input_allowed = null, &$refused_hashes = array(), bool $strict_xml = false, &$info_array = null) {
+function import_xml_data(
+	&$xml_data,
+	$import_as_new,
+	$profile_id,
+	$remove_orphans = false,
+	$replace_svalues = false,
+	$import_hashes = array(),
+	$class = '',
+	$data_input_allowed = null,
+	&$refused_hashes = array(),
+	bool $strict_xml = false,
+	&$info_array = null
+) {
 	global $config, $hash_type_codes, $cacti_version_codes, $ignorable_hashes, $preview_only;
 	global $import_debug_info, $import_messages, $legacy_template;
 
@@ -302,7 +314,9 @@ function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphan
 					$repair++;
 					break;
 				case 'host_template':
-					$cache_add = xml_to_host_template($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache, $host_template_data, $class);
+					$cache_add = xml_to_host_template(
+						$dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache, $host_template_data, $class
+					);
 					if ($cache_add === false) {
 						return false;
 					}
@@ -334,7 +348,9 @@ function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphan
 					$repair++;
 					break;
 				case 'data_query':
-					$cache_add = xml_to_data_query($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache, $files, $replace_svalues);
+					$cache_add = xml_to_data_query(
+						$dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache, $files, $replace_svalues
+					);
 					if ($cache_add === false) {
 						return false;
 					}

@@ -139,7 +139,9 @@ if (cacti_sizeof($parms)) {
 
 			$import_messages = array();
 			$completed = array();
-			$debug_data = import_xml_data($xml_data, false, $id, $remove_orphans, $replace_svalues, strict_xml: true, info_array: $completed);
+			$debug_data = import_xml_data(
+				$xml_data, false, $id, $remove_orphans, $replace_svalues, strict_xml: true, info_array: $completed
+			);
 			$failed = $debug_data === false || cacti_sizeof($import_messages) > 0;
 
 			if (!$failed) {
