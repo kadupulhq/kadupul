@@ -27,9 +27,12 @@ unstaged edits neither hide a fault nor get inspected.
 - whitespace errors, through `git diff --cached --check`
 - PHP syntax, on the staged blob of every changed `.php` file
 
-During a merge it skips any file whose staged blob is identical to the incoming
-parent's, since that content was validated on the branch it came from, and
-checks only what was authored here or produced while resolving a conflict.
+The hook also lints PHP copied unchanged from an incoming branch. When you
+commit a merge manually, the whitespace check skips files that match the
+incoming parent. On a clean automatic merge, `pre-merge-commit` runs the PHP
+syntax check alone. A fast-forward creates no merge commit and runs neither
+hook.
+
 `include/vendor/`, `tests/vendor/`, `tests/fixtures/` and `node_modules/` are
 skipped entirely.
 

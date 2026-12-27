@@ -30,11 +30,25 @@ while IFS= read -r -d '' status; do
 			;;
 	esac
 
-	# During a merge, an incoming file whose staged blob exactly matches the
-	# second parent was already validated on that branch. Check only content
-	# authored here or produced while resolving a conflict.
+	# Vendored and generated trees are not this repository's to format.
+	case "$file" in
+		include/vendor/*|tests/vendor/*|tests/fixtures/*|node_modules/*) continue ;;
+	esac
+
+	case "$file" in
+		*.php) php_files+=("$file") ;;
+	esac
+
+	# Git calls pre-merge-commit for a clean automatic merge before writing
+	# MERGE_HEAD. Lint the merged PHP without rechecking inherited formatting.
+	if [ "${1:-}" = "--automatic-merge" ]; then
+		continue
+	fi
+
+	# An incoming branch might never have run the hook. Only whitespace
+	# checks can skip an unchanged incoming blob.
 	if [ -n "$merge_head" ] && git cat-file -e "$merge_head:$file" 2>/dev/null; then
-		staged_oid=$(git rev-parse ":$file")
+		staged_oid=$(git rev-parse ":0:$file")
 		incoming_oid=$(git rev-parse "$merge_head:$file")
 
 		if [ "$staged_oid" = "$incoming_oid" ]; then
@@ -42,21 +56,9 @@ while IFS= read -r -d '' status; do
 		fi
 	fi
 
-	# Vendored and generated trees are not this repository's to format.
-	case "$file" in
-		include/vendor/*|tests/vendor/*|tests/fixtures/*|node_modules/*) continue ;;
-	esac
-
 	checked+=("$file")
-
-	case "$file" in
-		*.php) php_files+=("$file") ;;
-	esac
 done < <(git diff --cached --name-status --diff-filter=ACMR -M -z)
 
-# Whitespace is checked over the same set as everything else, after the merge
-# and vendor filtering rather than before it, so one list decides what this
-# hook looks at.
 if [ "${#checked[@]}" -gt 0 ]; then
 	git diff --cached --check -- "${checked[@]}"
 fi
@@ -84,7 +86,7 @@ trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 for file in "${php_files[@]}"; do
 	target="$tmp/staged/$file"
 	mkdir -p "$(dirname "$target")"
-	git show ":$file" > "$target"
+	git show ":0:$file" > "$target"
 done
 
 failed=0
