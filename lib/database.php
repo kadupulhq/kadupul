@@ -220,7 +220,15 @@ function db_connect_real(
 
             db_execute_prepared('SET SESSION sql_mode = ?', array($sql_mode), false, $cnn_id);
 
-            if (db_fetch_cell("SHOW columns FROM `poller` LIKE 'timezone'", '', false, $cnn_id)) {
+            // A collector can accept settings before its poller table exists.
+            // Query metadata so a missing table is not a database error in the worker.
+            if (db_fetch_cell(
+                "SELECT 1 FROM information_schema.columns
+                WHERE table_schema = DATABASE() AND table_name = 'poller' AND column_name = 'timezone'",
+                '',
+                false,
+                $cnn_id
+            )) {
                 $timezone = db_fetch_cell_prepared(
                     'SELECT timezone
 					FROM poller
