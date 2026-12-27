@@ -5,7 +5,9 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-require_once dirname(__DIR__, 2) . '/lib/CactiValidator.php';
+beforeAll(function (): void {
+	require_once dirname(__DIR__, 2) . '/lib/CactiValidator.php';
+});
 
 test('CactiValidator::isValidHostId validates numeric IDs', function () {
 	expect(\Cacti\Security\CactiValidator::isValidHostId(123))->toBeTrue();
