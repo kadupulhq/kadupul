@@ -32,10 +32,11 @@ if (!defined('POLLER_VERBOSITY_DEBUG')) {
 if (!function_exists(__NAMESPACE__ . '\debounce_run_notification')) {
 	$source = file_get_contents(dirname(__DIR__, 4) . '/lib/functions.php');
 
-	preg_match('/^function debounce_run_notification\(.*?^}\n/ms', $source, $match);
+	require_once dirname(__DIR__, 3) . '/Helpers/PhpSource.php';
 
-	// test-only eval of source read from this repository, not external input
-	eval('namespace ' . __NAMESPACE__ . '; ' . $match[0]);
+	// Load both functions into this fixture's namespace so they share its clock and settings.
+	eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source($source, 'debounce_notification_key')
+		. \test_php_function_source($source, 'debounce_run_notification'));
 
 	$arrays = file_get_contents(dirname(__DIR__, 4) . '/include/global_arrays.php');
 	preg_match('/^\$allowed_proxy_headers\s*=\s*array\(.*?\);/ms', $arrays, $match);

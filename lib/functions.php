@@ -9230,13 +9230,18 @@ function cacti_time_zone_set($gmt_offset) {
 	}
 }
 
-function debounce_run_notification($id, $frequency = 7200) {
-	$full = 'debounce_' . $id;
-	$key   = substr($full, 0, 50);
+// Keep active short keys. A separate prefix prevents a literal short ID
+// from colliding with the digest of a longer one. Old truncated keys
+// cannot be reused because several notifications may share one timestamp.
+function debounce_notification_key($id)
+{
+	$key = 'debounce_' . $id;
 
-	if ($full !== $key) {
-		cacti_debug_backtrace("ERROR: debounce key was truncated from $full to $key");
-	}
+	return strlen($key) <= 50 ? $key : 'debounce:' . substr(hash('sha256', (string) $id), 0, 40);
+}
+
+function debounce_run_notification($id, $frequency = 7200) {
+	$key = debounce_notification_key($id);
 
 	/* debounce admin emails */
 	$last = read_config_option($key);
@@ -9262,12 +9267,7 @@ function debounce_run_notification($id, $frequency = 7200) {
    sets under the row lock, and the connection counts matched rows, so this
    request wins only when it inserted the row or found it outside the window. */
 function debounce_claim_notification($id, $frequency = 7200) {
-	$full = 'debounce_' . $id;
-	$key  = substr($full, 0, 50);
-
-	if ($full !== $key) {
-		cacti_debug_backtrace("ERROR: debounce key was truncated from $full to $key");
-	}
+	$key = debounce_notification_key($id);
 
 	$now = time();
 
