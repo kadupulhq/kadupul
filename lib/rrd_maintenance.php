@@ -232,7 +232,8 @@ function rrd_maintenance_configuration_error() {
 
 
 /** Called under the exclusive maintenance lease, before creating the next restore file. */
-function rrd_maintenance_remove_stale_restores($directory, $cutoff, $xml_file, $rrd_file) {
+function rrd_maintenance_remove_stale_restores($directory, $cutoff, $xml_file, $rrd_file)
+{
     global $config;
     static $swept = array();
 
