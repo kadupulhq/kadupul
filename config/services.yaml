@@ -38,6 +38,8 @@ services:
         autoconfigure: true
         bind:
             string $projectDir: '%kernel.project_dir%'
+            Doctrine\DBAL\Connection $localConnection: '@doctrine.dbal.local_connection'
+            Doctrine\DBAL\Connection $mainConnection: '@doctrine.dbal.main_connection'
 
     # One CSRF token manager for Symfony Forms, the authentication forms and
     # legacy pages; CsrfTokenManagerConfiguration (registered by the Kernel) adds
@@ -1101,6 +1103,9 @@ services:
         alias: Kadupul\Collection\Application\UseCase\InvalidatePollerCache
 
 when@test:
+    # The release image exercises the test firewall without shipping test classes.
+    imports:
+        - { resource: '../tests/Symfony/services.yaml', ignore_errors: not_found }
     parameters:
         kadupul.security.session_firewall: true
     services:
@@ -1126,12 +1131,6 @@ when@test:
         # when the profiler instantiates workflow guards during collection.
         Kadupul\IdentityAccess\Contract\BindingApprovalPermission:
             class: Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyAuthenticatedSession
-        Kadupul\Tests\Fixtures\PresentationProbeCommand: ~
-        # The guard audits every decision; tests must not append to log/.
-        Kadupul\Tests\Monitoring\Fakes\RecordingAuditTrail: ~
-        Kadupul\Monitoring\Infrastructure\Workflow\BindingApprovalGuard:
-            arguments:
-                $audit: '@Kadupul\Tests\Monitoring\Fakes\RecordingAuditTrail'
         test.model_driven.binding_workflow:
             alias: state_machine.metric_binding
             public: true
@@ -1140,9 +1139,6 @@ when@test:
             public: true
         test.model_driven.binding_authorizer:
             alias: Kadupul\Monitoring\Infrastructure\Workflow\WorkflowBindingApprovalAuthorizer
-            public: true
-        test.model_driven.audit_trail:
-            alias: Kadupul\Tests\Monitoring\Fakes\RecordingAuditTrail
             public: true
         # Private services are removed when unused; these public aliases let the
         # wiring test resolve them through test.service_container.

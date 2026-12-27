@@ -16,9 +16,12 @@ use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorPe
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorPendingVoter;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorTrustResolver;
 use Psr\Log\AbstractLogger;
+use Symfony\Component\Clock\MockClock;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
+use Symfony\Component\Security\Core\Authentication\AuthenticationMethod;
 use Symfony\Component\Security\Core\Authentication\AuthenticationTrustResolver;
 use Symfony\Component\Security\Core\Authorization\Voter\AuthenticatedVoter;
+use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\VoterInterface;
 use Symfony\Component\Security\Http\Authenticator\Token\PostAuthenticationToken;
 
@@ -44,6 +47,31 @@ test('a pending token passes no authentication state but is stored in the sessio
         ->and($resolver->isRememberMe($pending))->toBeFalse()
         ->and($resolver->isFullFledged($full))->toBeTrue()
         ->and($resolver->isAuthenticated(null))->toBeFalse();
+});
+
+test('recent proof counts only after the second factor and respects both time windows', function (): void {
+    $clock = new MockClock('@10000');
+    $resolver = new TwoFactorTrustResolver(new AuthenticationTrustResolver(600, 60, $clock));
+    $voter = new TwoFactorPendingVoter(new AuthenticatedVoter($resolver));
+    $pending = new TwoFactorPendingToken(user(), 'main', 10000, false);
+    $full = new PostAuthenticationToken(user(), 'main', ['ROLE_USER']);
+    $pending->setAuthenticationProofs([AuthenticationMethod::PASSWORD => 10000]);
+    $full->setAuthenticationProofs([AuthenticationMethod::MULTIPLE_FACTORS => 10000]);
+
+    expect($resolver->isAuthenticatedRecently($pending))->toBeFalse()
+        ->and($resolver->isAuthenticatedVeryRecently($pending))->toBeFalse();
+    foreach ([AuthenticatedVoter::IS_AUTHENTICATED_RECENTLY, AuthenticatedVoter::IS_AUTHENTICATED_VERY_RECENTLY] as $state) {
+        expect($voter->vote($pending, null, [$state]))->toBe(VoterInterface::ACCESS_DENIED)
+            ->and($voter->vote($full, null, [$state]))->toBe(VoterInterface::ACCESS_GRANTED);
+    }
+
+    $clock->sleep(61);
+    $vote = new Vote();
+    expect($resolver->isAuthenticatedRecently($full))->toBeTrue()
+        ->and($voter->vote($full, null, [AuthenticatedVoter::IS_AUTHENTICATED_VERY_RECENTLY], $vote))->toBe(VoterInterface::ACCESS_DENIED)
+        ->and($vote->reAuthenticationAttribute)->toBe(AuthenticatedVoter::IS_AUTHENTICATED_VERY_RECENTLY);
+    $clock->sleep(540);
+    expect($resolver->isAuthenticatedRecently($full))->toBeFalse();
 });
 
 test('the pending token round trips and expires after five minutes', function (): void {

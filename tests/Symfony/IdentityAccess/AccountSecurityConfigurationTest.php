@@ -18,6 +18,12 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\PasswordHasher\Hasher\PasswordHasherFactoryInterface;
 use Symfony\Component\PasswordHasher\PasswordHasherInterface;
 use Symfony\Component\Security\Http\AccessMapInterface;
+use Symfony\Component\Security\Http\Authenticator\AuthenticatorInterface;
+use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
+use Symfony\Component\Security\Http\Authenticator\Passport\Credentials\PasswordCredentials;
+use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
+use Symfony\Component\Security\Http\Event\CheckPassportEvent;
+use Symfony\Component\Security\Http\EventListener\CheckCredentialsListener;
 
 // Pins the compiled security configuration of stage (a): the account hasher
 // accepts every format the legacy hasher accepts, and /v1 is deny by default.
@@ -128,12 +134,14 @@ test('rest firewall is stateless and uses the account checks', function (): void
 });
 
 test('serialized account carries no password hash', function (): void {
-    $user = new AccountUser(7, 'operator', 0, password_hash('secret', PASSWORD_DEFAULT), true, false, false, CredentialGeneration::fromHex(str_repeat('a', 64)));
+    $hash = password_hash('secret', PASSWORD_DEFAULT);
+    $user = new AccountUser(7, 'operator', 0, $hash, true, false, false, CredentialGeneration::fromHex(str_repeat('a', 64)));
 
     $serialized = serialize($user);
     $restored = unserialize($serialized);
 
-    expect($serialized)->not->toContain('$2y$')
+    expect($user->getPassword())->toBe($hash)
+        ->and($serialized)->not->toContain($hash)
         ->and($restored)->toBeInstanceOf(AccountUser::class)
         ->and($restored->getPassword())->toBeNull()
         ->and($restored->isEqualTo($user))->toBeTrue();
@@ -160,24 +168,19 @@ test('a malformed stored account is refused', function (array $data): void {
     $user->__unserialize($data);
 })->with('malformed sessions');
 
+// Keep the original parity case name. Symfony 8 erases the submitted password
+// on the passport while the live account still needs its hash for upgrades.
 test('erasing credentials is a deprecated no op that keeps the hash', function (): void {
-    $hash = password_hash('secret', PASSWORD_DEFAULT);
+    $hash = accountHasher()->hash('secret');
     $user = new AccountUser(7, 'operator', 0, $hash, true, false, false, CredentialGeneration::fromHex(str_repeat('a', 64)));
-    $deprecations = [];
-    // Symfony skips a #[\Deprecated] eraseCredentials(); the password upgrade after sign-in still needs the hash.
-    set_error_handler(static function (int $level, string $message) use (&$deprecations): bool {
-        $deprecations[] = $message;
+    $credentials = new PasswordCredentials('secret');
+    $passport = new Passport(new UserBadge('operator', static fn(): AccountUser => $user), $credentials);
+    $listener = new CheckCredentialsListener($this->services->get('security.password_hasher_factory'));
+    $listener->checkPassport(new CheckPassportEvent($this->createStub(AuthenticatorInterface::class), $passport));
 
-        return true;
-    }, E_USER_DEPRECATED);
-    try {
-        $user->eraseCredentials();
-    } finally {
-        restore_error_handler();
-    }
-
-    expect($deprecations)->toHaveCount(1)
-        ->and($user->getPassword())->toBe($hash);
+    expect($credentials->isResolved())->toBeTrue()
+        ->and($passport->getUser()->getPassword())->toBe($hash)
+        ->and(fn() => $credentials->getPassword())->toThrow(\Symfony\Component\Security\Core\Exception\LogicException::class);
 });
 
 function accountHasher(): PasswordHasherInterface

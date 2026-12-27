@@ -14,6 +14,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireDecorated;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\AuthenticatedVoter;
 use Symfony\Component\Security\Core\Authorization\Voter\CacheableVoterInterface;
+use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\VoterInterface;
 
 /**
@@ -25,32 +26,23 @@ use Symfony\Component\Security\Core\Authorization\Voter\VoterInterface;
 #[AsDecorator('security.access.authenticated_voter')]
 final readonly class TwoFactorPendingVoter implements CacheableVoterInterface
 {
-    private const array STATES = [
-        AuthenticatedVoter::IS_AUTHENTICATED,
-        AuthenticatedVoter::IS_AUTHENTICATED_FULLY,
-        AuthenticatedVoter::IS_AUTHENTICATED_REMEMBERED,
-        AuthenticatedVoter::IS_REMEMBERED,
-        AuthenticatedVoter::IS_IMPERSONATOR,
-    ];
-
     public function __construct(
         #[AutowireDecorated]
         private CacheableVoterInterface $inner,
     ) {}
 
     #[\Override]
-    public function vote(TokenInterface $token, mixed $subject, array $attributes): int
+    public function vote(TokenInterface $token, mixed $subject, array $attributes, ?Vote $vote = null): int
     {
         if ($token instanceof TwoFactorPendingToken) {
             foreach ($attributes as $attribute) {
-                if (in_array($attribute, self::STATES, true)) {
+                if (is_string($attribute) && $attribute !== AuthenticatedVoter::PUBLIC_ACCESS && $this->inner->supportsAttribute($attribute)) {
                     return VoterInterface::ACCESS_DENIED;
                 }
             }
         }
 
-        // The optional fourth Vote argument only collects reasons for the profiler.
-        return $this->inner->vote($token, $subject, $attributes);
+        return $this->inner->vote($token, $subject, $attributes, $vote);
     }
 
     #[\Override]

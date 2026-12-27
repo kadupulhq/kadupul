@@ -53,12 +53,7 @@ final class InstallerRuntimeComparison
             // exec_background inherits the process environment, not Symfony's
             // $_ENV overlay. In particular, never inject the web secret to make
             // a mismatched/missing worker secret appear consistent.
-            $environment = getenv(null, true);
-            foreach (array_keys($_ENV) as $name) {
-                if (!array_key_exists($name, $environment)) {
-                    $environment[$name] = false;
-                }
-            }
+            $environment = getenv(null, true) + array_fill_keys(array_map('strval', array_keys($_ENV)), false);
             $environment['APP_SECRET'] = getenv('APP_SECRET', true);
             $process = new Process(
                 [$executable, '-d', 'auto_prepend_file=', '-d', 'auto_append_file=',

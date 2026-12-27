@@ -64,7 +64,7 @@ test('console and twig boot without database', function (): void {
         $application->setAutoExit(false);
         $tester = new ApplicationTester($application);
         expect($tester->run(['command' => 'about']))->toBe(0);
-        expect($tester->getDisplay())->toContain('7.4.');
+        expect($tester->getDisplay())->toContain('8.2.');
         $twig = $kernel->getContainer()->get('test.service_container')->get('twig');
         expect($twig->render('base.html.twig'))->toContain('<title>Kadupul</title>');
         expect($twig->createTemplate('{{ value }}')->render(['value' => '<script>']))->toBe('&lt;script&gt;');

@@ -11,7 +11,7 @@ Main requires PHP 8.4.1 or later. `mise.toml` selects PHP 8.4.25 for development
 Node 22.22.2 for asset builds and Python 3.12.12 for the behavioral harness and
 release builder. CI checks the application on PHP 8.4.
 
-Symfony 7.4 owns the migrated application's request lifecycle, service container,
+Symfony 8.2 owns the migrated application's request lifecycle, service container,
 routes, controllers, responses, console and Twig rendering. Both `public/index.php`
 and the compatibility URL `app.php` enter the Symfony kernel directly. Neither
 loads `include/global.php`, `include/auth.php`, nor a legacy page script.
@@ -1081,9 +1081,8 @@ local directory; it is not a distributed lock across separate hosts or volumes.
 The disabled schedule is empty and does not open installation configuration.
 
 The period is five minutes. Persisted checkpoints and
-`processOnlyLastMissedRun(true)` avoid replaying every missed interval. Symfony
-7.4 may defer a restarted schedule to the next tick, so do not rely on an
-immediate catch-up run. Each run deletes at most 1,000 rows per invalidated class;
+`processOnlyLastMissedRun(true)` avoid replaying every missed interval.
+After a restart, allow until the next tick for the schedule to resume. Each run deletes at most 1,000 rows per invalidated class;
 remaining rows are processed on subsequent runs. It preserves rows at/after the
 cutoff, rechecks timestamps before deletion to protect concurrent refreshes, and
 is safe to repeat. Failures remain visible to Messenger. `--failure-limit=1` makes the worker exit
@@ -1098,7 +1097,7 @@ Remove the switch from both the worker and primary maintenance environments,
 then restore/restart primary maintenance. Do not resume legacy cleanup while a
 worker can still run with its original environment. Legacy cleanup resumes on its next maintenance run. LTS is unchanged.
 
-See the [Symfony 7.4 Scheduler documentation](https://symfony.com/doc/7.4/scheduler.html)
+See the [Symfony 8.2 Scheduler documentation](https://symfony.com/doc/8.2/scheduler.html)
 for worker supervision, stateful schedules and locking.
 
 ### Inspect and run row-cache cleanup

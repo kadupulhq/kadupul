@@ -59,6 +59,9 @@ function isolated(\Closure $body): void
     $data = ' with ' . $test->dataName();
     $title = (str_ends_with($title, $data) ? substr($title, 0, -strlen($data)) : $title) . $test->dataSetAsString();
     $file = (new \ReflectionFunction($body))->getFileName();
+    if ($file === false) {
+        throw new \RuntimeException('The isolated test must be declared in a file.');
+    }
     $report = tempnam(sys_get_temp_dir(), 'kadupul-isolated-');
     if ($report === false) {
         throw new \RuntimeException('Unable to allocate isolated test report');

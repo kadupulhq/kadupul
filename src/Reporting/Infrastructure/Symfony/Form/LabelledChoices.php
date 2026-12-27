@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Reporting\Infrastructure\Symfony\Form;
 
-use Symfony\Component\Translation\TranslatableMessage;
+use Symfony\Component\Translation\StaticMessage;
 
 /**
  * ChoiceType options keyed by value, so two records with the same name stay
@@ -20,32 +20,32 @@ final class LabelledChoices
     /**
      * @param mixed $names value => record name, shown as stored; the form option is untyped
      * @param mixed $fixed value => message in the reporting domain
-     * @return array{choices: list<int|string>, choice_value: \Closure(int|string|null): string, choice_label: \Closure(int|string): (string|TranslatableMessage), choice_translation_domain: false}
+     * @return array{choices: list<int|string>, choice_value: \Closure(int|string|null): string, choice_label: \Closure(int|string): (string|StaticMessage), choice_translation_domain: 'reporting'}
      */
     public static function options(mixed $names, mixed $fixed = []): array
     {
         $labels = [];
         foreach (is_array($fixed) ? $fixed : [] as $value => $message) {
             if (is_string($message)) {
-                $labels[$value] = new TranslatableMessage($message, [], 'reporting');
+                $labels[$value] = $message;
             }
         }
         foreach (is_array($names) ? $names : [] as $value => $name) {
             if (is_string($name)) {
-                $labels[$value] ??= $name;
+                $labels[$value] ??= new StaticMessage($name);
             }
         }
         return [
             'choices' => array_keys($labels),
             'choice_value' => static fn(int|string|null $value): string => (string) $value,
-            'choice_label' => static fn(int|string $value): string|TranslatableMessage => $labels[$value] ?? (string) $value,
-            'choice_translation_domain' => false,
+            'choice_label' => static fn(int|string $value): string|StaticMessage => $labels[$value] ?? (string) $value,
+            'choice_translation_domain' => 'reporting',
         ];
     }
 
     /**
      * @param list<int> $values
-     * @return array{choices: list<int|string>, choice_value: \Closure(int|string|null): string, choice_label: \Closure(int|string): (string|TranslatableMessage), choice_translation_domain: false}
+     * @return array{choices: list<int|string>, choice_value: \Closure(int|string|null): string, choice_label: \Closure(int|string): (string|StaticMessage), choice_translation_domain: 'reporting'}
      */
     public static function numbers(array $values): array
     {

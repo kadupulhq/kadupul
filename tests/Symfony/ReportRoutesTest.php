@@ -91,7 +91,7 @@ beforeEach(function (): void {
     $settings = $this->createStub(ReportSettings::class);
     $settings->method('pollerInterval')->willReturn(300);
     $settings->method('defaults')->willReturnCallback(fn(): array => available('defaults', ['from_name' => 'Ops', 'from_email' => 'ops@example.test', 'attachment_type' => 1]));
-    $settings->method('formatFiles')->willReturnCallback(fn(): array => available('formatFiles', ['default.format' => 'Default']));
+    $settings->method('formatFiles')->willReturnCallback(fn(): array => available('formatFiles', ['default.format' => 'Default', 'literal.format' => 'Report Name']));
     $settings->method('attachmentTypes')->willReturn([1 => 'Inline PNG Image', 3 => 'Attached PNG Image']);
     $container->set(ReportSettings::class, $settings);
 
@@ -516,6 +516,8 @@ test('pages follow the users french preference but not stored text', function ()
     $html = (string) $this->kernel->handle(Request::create('/reports/user/1', cookies: ['Cacti' => 'fixture']))->getContent();
     expect($html)->toContain('<html lang="fr">')
         ->toContain('Nom du rapport')
+        ->toContain('>gauche</option>')
+        ->toContain('>Report Name</option>')
         ->toContain('Mine &lt;b&gt;');
     $denied = $this->kernel->handle(Request::create('/reports/user/' . $this->foreign, cookies: ['Cacti' => 'fixture']));
     expect($denied->getContent())->toBe('Accès refusé.');

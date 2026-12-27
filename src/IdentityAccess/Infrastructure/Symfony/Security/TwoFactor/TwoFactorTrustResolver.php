@@ -49,4 +49,14 @@ final readonly class TwoFactorTrustResolver implements AuthenticationTrustResolv
     {
         return !$token instanceof TwoFactorPendingToken && $this->inner->isFullFledged($token);
     }
+
+    public function isAuthenticatedRecently(?TokenInterface $token = null): bool
+    {
+        return !$token instanceof TwoFactorPendingToken && $this->inner->isAuthenticatedRecently($token);
+    }
+
+    public function isAuthenticatedVeryRecently(?TokenInterface $token = null): bool
+    {
+        return !$token instanceof TwoFactorPendingToken && $this->inner->isAuthenticatedVeryRecently($token);
+    }
 }

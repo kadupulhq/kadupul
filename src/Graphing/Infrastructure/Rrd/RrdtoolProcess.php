@@ -60,7 +60,7 @@ final class RrdtoolProcess
         }
         // Keys set to false are removed, so rrdtool's output format and time
         // zone do not depend on the caller's environment.
-        $environment = array_map(static fn(): bool => false, getenv() + $_ENV);
+        $environment = array_fill_keys(array_map('strval', array_keys(getenv() + $_ENV)), false);
         $localeEnvironment = $timeLocale === null
             ? ['LC_ALL' => 'C']
             : RrdLocaleEnvironment::processOverrides($timeLocale, $allowedTimeLocales);

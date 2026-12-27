@@ -102,7 +102,8 @@ test('a replaced catalog is recompiled', function (): void {
     expect(fileinode($compiled))->toBe($inode);
 
     // Replaced after the catalogue was compiled.
-    touch($compiled, time() - 60);
+    // Symfony checks the resources against the metadata timestamp.
+    touch($compiled . '.meta', time() - 60);
     catalog('probe.mo', ['' => "Plural-Forms: nplurals=2; plural=n != 1;\n", 'Devices' => 'Zielsysteme', 'Folder' => 'Ordner']);
     clearstatcache();
     $replaced = new LegacyTranslations('de-DE', ['probe' => $catalog], $cache);
