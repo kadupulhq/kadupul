@@ -1,0 +1,11 @@
+{# SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+   SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+   SPDX-License-Identifier: GPL-2.0-or-later #}
+{% block frame %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- link.php validates the scheme and URL before rendering this sandboxed frame. #}
+    <iframe id="content" src="{{ url }}" title="{{ title }}" sandbox="allow-scripts allow-popups allow-forms" frameborder="0"></iframe>
+{% endblock %}
+{# Installed pages run between these blocks in the native caller's scope. #}
+{% block begin %}<div id="content">{% endblock %}
+{% block missing %}<h1>{{ "The file '%file%' does not exist!!"|trans({'%file%': filename}, 'navigation') }}</h1>{% endblock %}
+{% block end %}</div>{% endblock %}

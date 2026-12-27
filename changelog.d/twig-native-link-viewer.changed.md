@@ -1,0 +1,1 @@
+- Render the external link viewer with Twig and give each sandboxed frame its configured title.

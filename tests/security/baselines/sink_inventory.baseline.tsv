@@ -371,7 +371,7 @@ dynamic_include	./lib/utility.php:189	    include_once($config['library_path'] .
 dynamic_include	./lib/utility.php:190	    include_once($config['library_path'] . '/api_poller.php');
 dynamic_include	./lib/utility.php:34	    include_once($config['library_path'] . '/api_data_source.php');
 dynamic_include	./lib/utility.php:791	    include_once($config['library_path'] . '/api_data_source.php');
-dynamic_include	./link.php:75	                include_once($file);
+dynamic_include	./link.php:79	                include_once($file);
 dynamic_include	./poller.php:1191	    include_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./poller.php:1370	    include_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./poller.php:19	require_once($config['base_path'] . '/lib/poller.php');
@@ -611,7 +611,7 @@ header_redirect	./lib/html_reports.php:571	        header('Location: ' . get_rep
 header_redirect	./lib/index.php:7	header("Location:../index.php");
 header_redirect	./lib/plugins.php:643	        header('Location: plugins.php?header=false');
 header_redirect	./link.php:37	    header('Location: index.php');
-header_redirect	./link.php:86	        header('Location: index.php');
+header_redirect	./link.php:90	        header('Location: index.php');
 header_redirect	./log/index.php:7	header("Location:../index.php");
 header_redirect	./login.php:15	header('Location: ' . $config['url_path'] . 'index.php', true, 303);
 header_redirect	./logout.php:122	    header('Location: index.php', true, 303);
