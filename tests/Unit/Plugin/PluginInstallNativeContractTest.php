@@ -89,20 +89,28 @@ test('native CLI installs compatible callbacks and grants each plugin realm idem
         expect($result['status'])->toBe(0, $result['error'].$result['output']);
         expect($database->query('SELECT * FROM user_auth_realm ORDER BY realm_id')->fetchAll(PDO::FETCH_ASSOC))->toBe($grants);
         expect(file_get_contents($root.'/callbacks'))->toBe("native_fixture\nsecond_fixture\n");
-        foreach (['broken_fixture','later_fixture'] as $plugin) {
+        foreach (['broken_fixture','false_fixture','throw_fixture','later_fixture'] as $plugin) {
             mkdir($root.'/plugins/'.$plugin, 0700, true);
             file_put_contents($root.'/plugins/'.$plugin.'/INFO', "[info]\nname = $plugin\ncompat = 1.2.31\n");
             $setup = '<?php function plugin_'.$plugin.'_version(){return ["longname"=>"Fixture","author"=>"Fixture","version"=>"1.0"];}';
-            if ($plugin === 'later_fixture') {
+            if ($plugin === 'false_fixture') {
+                $setup .= 'function plugin_false_fixture_install(){return false;}';
+            } elseif ($plugin === 'throw_fixture') {
+                $setup .= 'function plugin_throw_fixture_install(){throw new RuntimeException("fixture detail");}';
+            } elseif ($plugin === 'later_fixture') {
                 $setup .= 'function plugin_later_fixture_install(){file_put_contents('.var_export($root.'/callbacks', true).',"later_fixture\n",FILE_APPEND);api_plugin_register_realm("later_fixture","fixture.php","Fixture",false);}';
             }
             file_put_contents($root.'/plugins/'.$plugin.'/setup.php', $setup);
         }
-        $result = native_plugin_contract_run([PHP_BINARY,$root.'/cli.php','--plugin=broken_fixture','--plugin=absent_fixture','--plugin=later_fixture','--install','--allperms'], $environment);
+        $result = native_plugin_contract_run([PHP_BINARY,$root.'/cli.php','--plugin=broken_fixture','--plugin=absent_fixture','--plugin=false_fixture','--plugin=throw_fixture','--plugin=later_fixture','--install','--allperms'], $environment);
         expect($result['status'])->toBe(1, $result['error'].$result['output'])->and($result['error'])->toBe('');
         expect($result['output'])->toContain("ERROR: Plugin 'broken_fixture' installation failed")
             ->toContain("ERROR: Plugin 'absent_fixture' missing plugin directory")
+            ->toContain("ERROR: Plugin 'false_fixture' installation failed")
+            ->toContain("ERROR: Plugin 'throw_fixture' installation failed")
+            ->not->toContain('fixture detail')
             ->toContain('Plugin later_fixture installed successfully');
+        expect($database->query("SELECT status FROM plugin_config WHERE directory IN ('false_fixture','throw_fixture') ORDER BY id")->fetchAll(PDO::FETCH_COLUMN))->toBe([0, 0]);
         expect($database->query("SELECT COUNT(*) FROM plugin_realms WHERE plugin IN ('broken_fixture','absent_fixture')")->fetchColumn())->toBe(0);
         expect($database->query('SELECT * FROM user_auth_realm ORDER BY realm_id')->fetchAll(PDO::FETCH_ASSOC))->toBe([
             ['user_id' => 7,'realm_id' => 101],['user_id' => 7,'realm_id' => 102],['user_id' => 7,'realm_id' => 103],
@@ -160,3 +168,25 @@ test('native web install rejects incompatible metadata with a redirect before se
         native_plugin_contract_cleanup($root);
     }
 });
+
+test('an upgrade can be disabled and only uninstalled when no plugin depends on it', function ($required) {
+    $root = sys_get_temp_dir().'/plugin-native-'.bin2hex(random_bytes(8));
+    mkdir($root.'/plugins/native_fixture', 0700, true);
+    try {
+        file_put_contents($root.'/plugins/native_fixture/INFO', "[info]\nname = native_fixture\n");
+        $result = native_plugin_contract_run([PHP_BINARY,dirname(__DIR__, 2).'/fixtures/plugin_install_native_probe.php'], [
+            'PLUGIN_NATIVE_ROOT' => $root,
+            'PLUGIN_NATIVE_MODE' => 'ui',
+            'PLUGIN_NATIVE_STATUS' => '3',
+            'PLUGIN_NATIVE_REQUIRED' => $required ? 'yes' : 'no',
+        ]);
+        expect($result['status'])->toBe(0, $result['error']);
+        $html = json_decode($result['output'], true, 512, JSON_THROW_ON_ERROR)['html'];
+        expect($html)->toContain('mode=disable&amp;id=native_fixture');
+        expect(str_contains($html, 'mode=uninstall&amp;id=native_fixture'))->toBe(!$required);
+        expect(str_contains($html, 'Consumer'))->toBe($required);
+        expect($html)->not->toContain('mode=enable');
+    } finally {
+        native_plugin_contract_cleanup($root);
+    }
+})->with([[true], [false]]);

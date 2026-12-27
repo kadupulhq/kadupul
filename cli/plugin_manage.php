@@ -139,9 +139,7 @@ if (cacti_sizeof($plugins)) {
 					$message = '';
 
 					if (api_plugin_can_install($plugin, $message)) {
-						api_plugin_install($plugin);
-
-						if (api_plugin_installed($plugin)) {
+						if (api_plugin_install($plugin) !== false && api_plugin_installed($plugin)) {
 							print "NOTE: Plugin $plugin installed successfully." . PHP_EOL;
 
 							$installed = true;

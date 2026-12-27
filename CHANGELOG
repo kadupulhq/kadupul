@@ -18,6 +18,8 @@ Cacti CHANGELOG
 -issue#207: Retain distinct addresses from overlapping discovery ranges and isolate concurrent network queues
 -issue#1032: Validate discovery ranges and scan valid .255 endpoints
 -issue#1499: Fix spaced sprintf specifiers, broken HTML tags, mangled PHP variable names, corrupted Arabic strftime formatting, and translated example.com URLs across shipped gettext catalogs
+-issue#1066: Offer Disable for plugins that await an upgrade
+-issue#1045: Report a failed plugin installation when its install function returns false or throws
 -issue#1499: Repair remaining brand-name mistranslations, shifted placeholders, HTML tag mismatches, mojibake, foreign-script leaks, and stray blank lines across all 23 existing shipped gettext catalogs
 -issue#1499: Repair corrupted, offensive, wrong-language, hallucinated, and inverted-action Russian (ru-RU) and Ukrainian (uk-UA) translations and recompile their catalogs
 -issue#1499: Repair corrupted, wrong-language, hallucinated, broken-format, and inverted-action Hindi (hi-IN) translations and recompile the catalog

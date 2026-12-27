@@ -852,6 +852,7 @@ function plugin_actions($plugin, $table) {
 			$link .= "<img src='" . $config['url_path'] . "images/view_none.gif'>";
 			break;
 		case '1':	// Currently Active
+		case '3':	// Awaiting Upgrade
 			$required = plugin_required_for_others($plugin, $table);
 			if ($required != '') {
 				$link .= "<a class='pierror' href='#' title='" . __esc('Unable to Uninstall.  This Plugin is required by: %s', ucfirst($required)) . "'><img src='" . $config['url_path'] . "images/cog_error.png'></a>";
