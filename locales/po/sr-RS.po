@@ -6065,6 +6065,10 @@ msgstr "Прегледач није вратио Cacti колачић сесиј
 msgid "Return to Cacti: %s"
 msgstr "Повратак у Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Време важења овог захтева је истекло. Поново учитајте ову страницу у прегледачу пре него што покушате поново."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Главни прикупљач података вратио се у стање на мрежи"

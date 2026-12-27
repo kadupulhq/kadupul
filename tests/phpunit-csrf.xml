@@ -2,6 +2,7 @@
 <phpunit bootstrap="bootstrap-unit.php" beStrictAboutOutputDuringTests="false">
 	<testsuites>
 		<testsuite name="CSRF action coverage">
+			<file>Unit/Security/Csrf/CsrfRedirectHardeningTest.php</file>
 			<file>Unit/Security/Csrf/ItemActionPostOnlyTest.php</file>
 			<file>Unit/Security/Csrf/ActionArrayGuardTest.php</file>
 			<file>Unit/Security/Csrf/CrossSiteGetGuardTest.php</file>

@@ -6030,6 +6030,10 @@ msgstr "A böngésző nem küldte vissza a Cacti munkamenet-sütijét. Győződj
 msgid "Return to Cacti: %s"
 msgstr "Vissza a Cactihoz: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Ez a kérés lejárt. Az újabb próbálkozás előtt töltse be újra ezt az oldalt a böngészőben."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "A fő adatgyűjtő ismét online állapotba került"

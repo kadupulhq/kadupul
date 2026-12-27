@@ -237,6 +237,20 @@ function csrf_error_callback(): never {
 		session_regenerate_id();
 	}
 
+	// The installer posts steps with Ajax. Following a redirect would turn
+	// the rejected step into a GET that the wizard treats as a success.
+	if (defined('IN_CACTI_INSTALL') && !empty($GLOBALS['auth_json'])) {
+		while (ob_get_level()) {
+			ob_end_clean();
+		}
+
+		http_response_code(403);
+		header('Content-Type: text/plain; charset=UTF-8');
+		header('Cache-Control: no-store');
+		print __('This request has expired. Reload this page in your browser before trying again.') . PHP_EOL;
+		exit;
+	}
+
 	raise_message('csrf_timeout');
 	ob_end_clean();
 	header('Location: ' . validate_redirect_url($_SERVER['REQUEST_URI']));

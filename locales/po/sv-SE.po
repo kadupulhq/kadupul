@@ -6027,6 +6027,10 @@ msgstr "Webbläsaren returnerade inte Cactis sessionscookie. Kontrollera att coo
 msgid "Return to Cacti: %s"
 msgstr "Återgå till Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Den här begäran har gått ut. Läs in sidan på nytt i webbläsaren innan du försöker igen."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Huvuddatainsamlaren har återgått till online-status"

@@ -5995,6 +5995,10 @@ msgstr "Pelayar tidak mengembalikan kuki sesi Cacti. Pastikan kuki didayakan dan
 msgid "Return to Cacti: %s"
 msgstr "Kembali ke Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Permintaan ini telah tamat tempoh. Muat semula halaman ini dalam pelayar anda sebelum mencuba lagi."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Pengumpul Data Utama telah kembali ke Status Dalam Talian"

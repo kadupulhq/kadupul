@@ -6030,6 +6030,10 @@ msgstr "Die blaaier het nie die Cacti-sessiekoekie teruggegee nie. Maak seker ko
 msgid "Return to Cacti: %s"
 msgstr "Keer terug na Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Hierdie versoek het verval. Herlaai hierdie bladsy in jou blaaier voordat jy weer probeer."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Die Hoof-dataversamelaar het teruggekeer na 'n Aanlyn Status"

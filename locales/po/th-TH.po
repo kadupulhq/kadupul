@@ -5995,6 +5995,10 @@ msgstr "เบราว์เซอร์ไม่ได้ส่งคืนค
 msgid "Return to Cacti: %s"
 msgstr "กลับไปยัง Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "คำขอนี้หมดอายุแล้ว โปรดโหลดหน้านี้ซ้ำในเบราว์เซอร์ก่อนลองอีกครั้ง"
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "ตัวเก็บข้อมูลหลักกลับสู่สถานะออนไลน์แล้ว"

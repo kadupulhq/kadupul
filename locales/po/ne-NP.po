@@ -6030,6 +6030,10 @@ msgstr "ब्राउजरले Cacti सत्र कुकी फर्क
 msgid "Return to Cacti: %s"
 msgstr "Cacti मा फर्कनुहोस्: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "यो अनुरोधको म्याद सकिएको छ। फेरि प्रयास गर्नुअघि आफ्नो ब्राउजरमा यो पृष्ठ पुनः लोड गर्नुहोस्।"
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "मुख्य डेटा सङ्कलक अनलाइन स्थितिमा फर्किएको छ"

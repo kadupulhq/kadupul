@@ -5995,6 +5995,10 @@ msgstr "Ihe nchọgharị eweghachiteghị kuki nnọkọ Cacti. Hụ na agbanwu
 msgid "Return to Cacti: %s"
 msgstr "Laghachi na Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Oge arịrịọ a agwụla. Bugharịa ibe a ọzọ na nchọgharị gị tupu ị nwaa ọzọ."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Onye Nchịkọta Data Isi alọghachila n'Ọnọdụ Online"

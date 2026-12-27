@@ -5997,6 +5997,10 @@ msgstr "瀏覽器未傳回 Cacti 工作階段 Cookie。請確定已啟用 Cookie
 msgid "Return to Cacti: %s"
 msgstr "返回 Cacti：%s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "此請求已過期。請在瀏覽器中重新載入此頁面後再試。"
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "主資料收集器已恢復為線上狀態"

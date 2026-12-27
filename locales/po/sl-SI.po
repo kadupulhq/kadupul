@@ -6100,6 +6100,10 @@ msgstr "Brskalnik ni vrnil piškotka seje Cacti. Preverite, ali so piškotki omo
 msgid "Return to Cacti: %s"
 msgstr "Vrni se v Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Ta zahteva je potekla. Preden poskusite znova, ponovno naložite to stran v brskalniku."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Glavni zbiralnik podatkov se je vrnil v stanje na spletu"

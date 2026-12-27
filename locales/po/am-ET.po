@@ -6030,6 +6030,10 @@ msgstr "አሳሹ የCacti ክፍለ ጊዜ ኩኪውን አልመለሰም። �
 msgid "Return to Cacti: %s"
 msgstr "ወደ Cacti ተመለስ: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "የዚህ ጥያቄ ጊዜ አልፏል። እንደገና ከመሞከርዎ በፊት ይህን ገጽ በአሳሽዎ ውስጥ እንደገና ይጫኑ።"
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "ዋናው የውሂብ ሰብሳቢ ወደ መስመር ላይ ሁኔታ ተመልሷል"

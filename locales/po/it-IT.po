@@ -6032,6 +6032,10 @@ msgstr "Il browser non ha restituito il cookie di sessione Cacti. Assicurati che
 msgid "Return to Cacti: %s"
 msgstr "Torna a Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Questa richiesta è scaduta. Ricaricare questa pagina nel browser prima di riprovare."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Il Data Collector principale è tornato allo stato Online"

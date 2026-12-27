@@ -6030,6 +6030,10 @@ msgstr "مرورگر کوکی نشست Cacti را برنگرداند. اطمین
 msgid "Return to Cacti: %s"
 msgstr "بازگشت به Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "اعتبار این درخواست به پایان رسیده است. پیش از تلاش دوباره، این صفحه را در مرورگر خود دوباره بارگیری کنید."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "جمع‌آورنده داده اصلی به وضعیت آنلاین بازگشته است"

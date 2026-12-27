@@ -5992,6 +5992,10 @@ msgstr "ブラウザーが Cacti セッション Cookie を返しませんでし
 msgid "Return to Cacti: %s"
 msgstr "Cacti に戻る: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "このリクエストの有効期限が切れました。ブラウザーでこのページを再読み込みしてから、もう一度お試しください。"
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "メインデータコレクターがオンライン状態に戻りました"
