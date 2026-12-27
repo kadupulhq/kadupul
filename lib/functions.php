@@ -5658,11 +5658,17 @@ function validate_relative_path_within($path, $base_dir) {
 	/* Block symlink pivots under writable base paths. */
 	$walk = $base_real;
 	foreach ($parts as $part) {
+		$parent = $walk;
 		$walk .= '/' . $part;
 
 		/* file_exists() is false for a dangling link, which a write still follows */
 		if (is_link($walk)) {
 			return false;
+		}
+
+		// A restore can validate the destination before it creates the directories.
+		if (!file_exists($walk)) {
+			break;
 		}
 	}
 
@@ -5673,7 +5679,11 @@ function validate_relative_path_within($path, $base_dir) {
 			return false;
 		}
 	} else {
-		$parent = realpath(dirname($candidate));
+		if (!is_dir($parent) || (DIRECTORY_SEPARATOR === '/' && !is_executable($parent))) {
+			return false;
+		}
+
+		$parent = realpath($parent);
 
 		if ($parent === false || !cacti_path_is_within($parent, $base_real)) {
 			return false;
@@ -9281,11 +9291,13 @@ function debounce_claim_notification($id, $frequency = 7200) {
 
 	/* as in debounce_run_notification(), a value that is not a timestamp does
 	   not hold the key. CASE keeps strict mode from casting such a value. */
-	db_execute_prepared('UPDATE settings
+	db_execute_prepared(
+		'UPDATE settings
 		SET value = ?
 		WHERE name = ?
 		AND CASE WHEN value REGEXP \'^[0-9]+$\' THEN CAST(value AS UNSIGNED) < ? ELSE 1 END',
-		array($now, $key, $now - $frequency));
+		array($now, $key, $now - $frequency)
+	);
 
 	return (db_affected_rows() == 1);
 }

@@ -18,6 +18,7 @@ Cacti CHANGELOG
 -issue#1049: Stop the progress indicator on realtime graph refresh
 -issue#1095: Skip unknown or non-finite samples and missing averages when counting and replacing variance spikes
 -issue#948: Preserve log messages when line cleanup fails
+-issue#1096: Accept a nested plugin restore path when its nearest existing directory is inside the allowed base
 -security: Update the locked phpseclib to 4.0.5 to take upstream security fixes
 -security: Group a caller's filter before the permission terms in the shared get_allowed_* lookups, and keep only the fields the new-graph form offers when saving graphs
 -security: End option parsing before the target in Net-SNMP and SNMP trap commands, and accept an IPv6 zone index in is_ipaddress() only when it names an interface
