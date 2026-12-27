@@ -15,6 +15,7 @@ Cacti CHANGELOG
 -security: Bind the collector addresses in the Data Collector duplicate-hostname check instead of quoting them into the query
 -issue: Keep a graph rule's Device Selection Criteria when a tree rule with the same id changes its leaf type to Device
 -issue: Preserve failed reindex work, atomically replace host caches and local mappings, repair poller publication on retry, and honor configured index types
+-issue#1069: Search the log by device description as well as by device ID
 -issue#207: Retain distinct addresses from overlapping discovery ranges and isolate concurrent network queues
 -issue#1032: Validate discovery ranges and scan valid .255 endpoints
 -issue#1499: Fix spaced sprintf specifiers, broken HTML tags, mangled PHP variable names, corrupted Arabic strftime formatting, and translated example.com URLs across shipped gettext catalogs

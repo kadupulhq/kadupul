@@ -21,6 +21,12 @@ function cacti_debug_backtrace($message) { $GLOBALS['php80_state']['traces'][] =
 function raise_message($message) { $GLOBALS['php80_state']['messages'][] = $message; }
 function __esc($message) { return $message; }
 function cacti_sizeof($value) { return \count($value); }
+function validate_is_regex($pattern) { return preg_match("'" . $pattern . "'", '') !== false; }
+function force_session_data() {}
+function clog_regex_allowed($page, $id) { return $page === 'host.php' && (int) $id !== 8; }
+function db_fetch_assoc($query) {
+    return [['id' => 7, 'description' => 'Rack A & B'], ['id' => 8, 'description' => 'Downstairs']];
+}
 function api_plugin_is_enabled($name) { return false; }
 function rrdtool_clock_now() { return new \DateTimeImmutable('2026-01-02T03:04:05+00:00'); }
 ADAPTERS);
@@ -39,7 +45,7 @@ foreach ([
 $root = dirname(__DIR__, 4);
 foreach ([
     'lib/functions.php' => ['form_input_validate', 'get_message_level', 'get_format_message_instance',
-        'date_time_format', 'determine_display_log_entry', 'is_hex_string', 'is_ipaddress',
+        'date_time_format', 'tail_file', 'determine_display_log_entry', 'is_hex_string', 'is_ipaddress',
         'cacti_is_sensitive_key', 'cacti_format_ipv6_colon'],
     'lib/rrd.php' => ['rrdtool_function_format_graph_date'],
 ] as $file => $names) {
@@ -158,4 +164,47 @@ test('address and sensitive-key checks preserve embedded and initial markers', f
     expect(Php80Modernization\cacti_format_ipv6_colon('[::1]'))->toBe('[::1]');
     expect(Php80Modernization\cacti_is_sensitive_key('prefix_PASSWORD_suffix'))->toBeTrue();
     expect(Php80Modernization\cacti_is_sensitive_key('ordinary'))->toBeFalse();
+});
+
+test('device search uses the same descriptions for counting and paging without changing installer searches', function () {
+    $file = tempnam(sys_get_temp_dir(), 'log-filter');
+    file_put_contents($file, "Device[7] up\nDevice[8] down\nDevice[7] ok\n");
+    $page = 1;
+    $total = 0;
+    try {
+        expect(array_values(Php80Modernization\tail_file($file, 1, -1, 'rack', $page, $total, true, true)))
+            ->toBe(["Device[7] ok\n"])->and($total)->toBe(2);
+        $page = 2;
+        expect(array_values(Php80Modernization\tail_file($file, 1, -1, 'rack', $page, $total, true, true)))
+            ->toBe(["Device[7] up\n"]);
+        $page = 1;
+        expect(Php80Modernization\tail_file($file, 1, -1, 'rack', $page, $total))->toBe([]);
+        expect(Php80Modernization\tail_file($file, 1, -1, 'downstairs', $page, $total, true, true))
+            ->toBe([])->and($total)->toBe(0);
+        expect(Php80Modernization\tail_file($file, 5, -1, 'downstairs', $page, $total, false, true))
+            ->toHaveCount(3)->and($total)->toBe(3);
+    } finally {
+        unlink($file);
+    }
+});
+
+test('log search matches any listed device, honors message types and returns the original line', function () {
+    $devices = [7 => 'Rack A & B', 8 => 'Downstairs', 9 => 'Unrelated'];
+    $line = 'ERROR: Device[8, 7] timed out';
+    expect(Php80Modernization\determine_display_log_entry(4, $line, '^rack a & b$', true, $devices))->toBe($line)
+        ->and(Php80Modernization\determine_display_log_entry(4, $line, 'rack', false, $devices))->toBeFalse()
+        ->and(Php80Modernization\determine_display_log_entry(4, $line, 'unrelated', false, $devices))->toBe($line)
+        ->and(Php80Modernization\determine_display_log_entry(4, $line, 'unrelated', true, $devices))->toBeFalse()
+        ->and(Php80Modernization\determine_display_log_entry(2, $line, 'rack', true, $devices))->toBeFalse()
+        ->and(Php80Modernization\determine_display_log_entry(4, $line, 'timed out', true, $devices))->toBe($line)
+        ->and(Php80Modernization\determine_display_log_entry(4, 'ERROR: Device[17]', 'rack', true, $devices))->toBeFalse();
+});
+
+test('punctuation in a device name matches consistently in both filter modes', function () {
+    $line = 'Device[7] timed out';
+    foreach (['Rack (7)', 'Site [West]', 'Server + Storage', 'Edge/Dist'] as $description) {
+        $devices = [7 => $description];
+        expect(Php80Modernization\determine_display_log_entry(-1, $line, $description, true, $devices))->toBe($line)
+            ->and(Php80Modernization\determine_display_log_entry(-1, $line, $description, false, $devices))->toBeFalse();
+    }
 });
