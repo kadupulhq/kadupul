@@ -37,10 +37,13 @@ save, bulk action or move receives HTTP 409. No caller-owned transaction is
 rolled back by the adapter. Confirmations and edits use Symfony stateless CSRF
 validation and preserve raw data separately from escaped Twig output.
 
-Run focused tests and the isolated HTTP scenario:
+[Build the browser assets](../README.md#build-from-source) and install the
+[test dependencies](../tests/README.md) first. The `Link` filter also selects
+presentation tests that load the compiled JavaScript modules. Run the Pest
+checks and the isolated HTTP scenario from the repository root.
 
 ```sh
-mise exec php@8.4.25 -- php include/vendor/bin/phpunit -c phpunit-symfony.xml --filter Link
+mise exec -- php tests/vendor/bin/pest --test-directory=. -c phpunit-symfony.xml --filter Link --fail-on-empty-test-suite
 mise exec python@3.12.12 -- python tests/Symfony/link_review_http.py
 mise exec python@3.12.12 -- python tests/Symfony/link_review_http.py --database-sessions
 ```

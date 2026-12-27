@@ -1,11 +1,22 @@
 # Test suites on main
 
-See the [Pest migration checkpoint](../docs/testing/pest-migration.md) for the
+[Build the application and browser assets](../README.md#build-from-source)
+and install the test dependencies below. Run a focused test from the
+repository root with a file path or a filter.
+
+```sh
+mise exec -- php tests/vendor/bin/pest --test-directory=. -c phpunit-symfony.xml --filter AboutPresentation --fail-on-empty-test-suite
+```
+
+To verify discovery and case mappings, install the
+[Python XML parser](../CONTRIBUTING.md#pest-profiling-and-isolated-parallel-feedback),
+then run `mise exec -- make test-migration-checks`. The check compares test identities. Run the affected suites to
+verify behavior. See the [Pest migration checkpoint](../docs/testing/pest-migration.md) for the
 case map, live comparison contracts, unresolved goldens, scorecard and replays.
 
 Use `mise` with the versions in `mise.toml`. Install the locked application
-dependencies with `mise exec -- composer install` and the independent test
-dependencies with `mise exec -- composer install --working-dir=tests`.
+dependencies with `mise exec -- php "$(command -v composer)" install` and the independent test
+dependencies with `mise exec -- php "$(command -v composer)" install --working-dir=tests`.
 Both trees use PHPUnit 13. They stay separate because Pest 5 needs
 `symfony/process` 8.2 and the application ships 7.4. `autoload-application.php`
 loads the application's packages first and takes only the runner's own classes

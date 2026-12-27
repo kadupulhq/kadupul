@@ -14,6 +14,12 @@ on-demand reads delete sample rows, and a successful master drops its exact
 archive set after every child reports success. It runs on two DigitalOcean droplets, or on two local
 containers for a smaller dry run.
 
+For a local experiment, use the [Docker procedure](#running-it-locally).
+It creates `kbl-app`, `kbl-db` and `kbl-net`. Check for existing resources
+with those names before starting. The cleanup script removes them by name.
+The [DigitalOcean procedure](#running-it-on-digitalocean) creates billable
+resources.
+
 ## What a run does
 
 For each scale, `remote/seed.sh` builds a fresh installation and snapshots it:

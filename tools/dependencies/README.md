@@ -167,8 +167,9 @@ locked 4.19.1 and updates compatible test dependency patches.
 - Main uses phpseclib 4 with PHP >=8.4.1; LTS also uses phpseclib 4 and keeps PHP >=8.1.
   See [phpseclib.md](phpseclib.md) for migration scope and remaining legacy proxy code.
 - Pest remained on 1.23.1 for this batch. Later changes moved
-  `tests/composer.lock` to Pest 5 and the root `composer.lock`, which
-  `composer test` uses, to PHPUnit 13.
+  `tests/composer.lock` to Pest 5. The root `composer test` script invokes
+  `tests/vendor/bin/pest` with `phpunit-symfony.xml`. Both Composer trees
+  include PHPUnit 13. See the [test guide](../../tests/README.md).
 - PHPMailer, gettext, legacy graph/widget libraries and icon assets still need
   separate upstream/compatibility review. They are not covered by root Composer
   or the E2E npm audit merely because their files live in this repository.

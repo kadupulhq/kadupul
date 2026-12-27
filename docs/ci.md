@@ -1,17 +1,23 @@
 # CI architecture and modernization policy
 
-Audit baseline: `ee000fd3ce5c10a872adb1d7bc7f20b30e7d20f4` on `main`.
-The last eight rows of the workflow table describe workflows the audit did not
-cover; they were added to the table later, most recently at `44e2f7071d`.
-This is a PHP 8.4 application migrating from Cacti to Symfony 7.4. Application
-Composer dependencies live in `include/vendor`; PHPUnit 13 runs through
-`composer test`. Pest 5 has its own locked `tests/composer.json` and vendor tree.
-Node 22 builds compatibility assets and runs native JavaScript tests. Python 3.12
-coordinates Docker, HTTP, database, browser, and coverage harnesses. `mise.toml`
-selects local runtimes. `make test` means ordered behavioral characterization,
-not an aggregate of every CI check. Other languages/frameworks are not assumed.
+## Running the PHP suites
+
+On `main` the application and test packages require PHP 8.4.1 or later.
+[Install both lockfiles](../tests/README.md) before running the tests.
+`composer test` starts Pest 5 from `tests/vendor` with `phpunit-symfony.xml`.
+The application loads Symfony 7.4 from `include/vendor`. `make test` runs
+the ordered behavioral scenarios in containers.
+
+The [Sonar workflow](../.github/workflows/sonarcloud.yml) splits legacy unit
+coverage into six concurrent jobs. The merge job requires all six coverage
+files. The local `parallel` mode of `tests/tools/run_pest.py` runs a smaller
+set of isolated tests with two workers by default. See the
+[profiling guide](../CONTRIBUTING.md#pest-profiling-and-isolated-parallel-feedback).
 
 ## Workflow audit
+
+The audit started at `ee000fd3ce5c10a872adb1d7bc7f20b30e7d20f4`. See the
+[workflow files](../.github/workflows) for the current triggers and job definitions.
 
 All existing third-party Actions have full SHA pins. Checkout credentials are
 disabled for repository-owned source checkouts. The pinned organization release

@@ -1,7 +1,16 @@
 # Kadupul E2E Tests (Playwright)
 
-Browser-level checks for the CSP nonce pilot. Seven tests split across header
-shape, pilot-page nonce match, and browser behavior per mode.
+Choose the Playwright configuration that matches the server under test.
+
+| Suite | Server and command |
+| --- | --- |
+| Theme and browser contracts (`*.spec.js`) | From the repository root, run `make test-themes` after the [test setup](../README.md). `playwright.config.js` starts PHP on `127.0.0.1:9088`. |
+| Installed application (`tests/*.spec.ts`) | Start the Docker Compose stack below. `playwright.config.ts` targets `E2E_BASE_URL` or `http://localhost:8080` and runs one Chromium worker. |
+| CLI and installer integration | Use the [separate Apache and MariaDB harness](docker/README.md). Its installation and asset checks use the browser scripts in this directory. |
+
+Use a disposable checkout. The CSP stack mounts the checkout read-write in
+the PHP container and overwrites `include/config.php` at startup. Keep the
+test server on a trusted local interface.
 
 ## What this directory ships
 
@@ -17,12 +26,14 @@ shape, pilot-page nonce match, and browser behavior per mode.
 
 ## Running locally
 
-Requirements: Docker (with Compose v2) and Node.js 20+, which Playwright requires.
+Use Docker Compose v2 and the Node.js version in [mise.toml](../../mise.toml).
+[Build the application](../../README.md#build-from-source) before starting the stack.
 
 ### Report-only mode (default, realistic rollout posture)
 
 ```bash
 cd tests/e2e
+export HOST_PORT=127.0.0.1:8080
 
 # First run builds the PHP image (~90s).
 docker compose up -d --build
@@ -34,7 +45,7 @@ until curl -fsS http://localhost:8080/ >/dev/null; do sleep 2; done
 # Install Playwright and run the suite from the tracked lockfile.
 npm ci
 npx playwright install --with-deps chromium   # once per machine
-npx playwright test tests/csp.spec.ts tests/csp-plugins.spec.ts
+npx playwright test --config=playwright.config.ts tests/csp.spec.ts tests/csp-plugins.spec.ts
 
 docker compose down -v
 ```
@@ -49,7 +60,7 @@ docker compose down -v
 docker compose -f docker-compose.yml -f docker-compose.enforce.yml up -d --build
 until curl -fsS http://localhost:8080/ >/dev/null; do sleep 2; done
 
-E2E_CSP_ENFORCE=1 npx playwright test tests/csp.spec.ts tests/csp-plugins.spec.ts
+E2E_CSP_ENFORCE=1 npx playwright test --config=playwright.config.ts tests/csp.spec.ts tests/csp-plugins.spec.ts
 ```
 
 The `E2E_CSP_ENFORCE=1` flag tells the spec to look for
@@ -63,8 +74,8 @@ If `8080` is already bound locally (OrbStack pre-binds it on macOS,
 for instance), override the host port:
 
 ```bash
-HOST_PORT=8090 docker compose up -d
-E2E_BASE_URL=http://localhost:8090 npx playwright test tests/csp.spec.ts tests/csp-plugins.spec.ts
+HOST_PORT=127.0.0.1:8090 docker compose up -d
+E2E_BASE_URL=http://localhost:8090 npx playwright test --config=playwright.config.ts tests/csp.spec.ts tests/csp-plugins.spec.ts
 ```
 
 ## Real RRDtool proxy journey
@@ -107,15 +118,15 @@ controls and text over an image are reported but not failed.
 
 ```bash
 cd tests/e2e
-HOST_PORT=8090 docker compose up -d --build
+HOST_PORT=127.0.0.1:8090 docker compose up -d --build
 docker compose exec -T php bash tests/e2e/theme-contrast/seed.sh
-E2E_BASE_URL=http://localhost:8090 npx playwright test tests/theme-contrast.spec.ts
+E2E_BASE_URL=http://localhost:8090 npx playwright test --config=playwright.config.ts tests/theme-contrast.spec.ts
 
 # Measure another revision's theme files on the same stack, then list what
 # the working tree breaks that the other revision did not.
 mkdir -p /tmp/main-themes && git -C ../.. archive origin/main include/themes | tar -x -C /tmp/main-themes
 E2E_BASE_URL=http://localhost:8090 THEME_CONTRAST_LABEL=main \
-    THEME_CONTRAST_ROOT=/tmp/main-themes npx playwright test tests/theme-contrast.spec.ts
+    THEME_CONTRAST_ROOT=/tmp/main-themes npx playwright test --config=playwright.config.ts tests/theme-contrast.spec.ts
 node theme-contrast/compare.js main current
 ```
 
@@ -137,10 +148,10 @@ writes `theme-contrast-results/theme-contrast-<label>-<theme>.json`;
 3. nginx proxies `*.php` to `php:9000` and serves static files directly
    from the repo mount with correct MIME types.
 
-`CACTI_FORCE_CONFIG=1` (default in the shipped compose) overwrites an
-existing `include/config.php` on every container start. Unset it if
-you want the container to keep hand-edited credentials across
-restarts.
+The Compose file sets `CACTI_FORCE_CONFIG=1` on the PHP service. To keep
+an existing test configuration, set that service variable to `"0"` in a
+Compose override before startup. Unsetting it in your shell leaves the
+Compose value in effect. The entry point creates a missing file in either mode.
 
 ## Environment overrides
 
@@ -154,5 +165,6 @@ restarts.
 
 ## CI
 
-Wired into `.github/workflows/csp-e2e.yml` as the `e2e` job. Runs the
-report-only path; enforce-mode is a manual dev check.
+The [CSP workflow](../../.github/workflows/csp-e2e.yml) runs the CSP, plugin
+and classic tab specs against the report-only stack. Use the overlay above
+to check enforcement locally.

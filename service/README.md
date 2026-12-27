@@ -4,30 +4,24 @@ SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 SPDX-License-Identifier: GPL-2.0-or-later
 -->
 
-## cactid.service
+# Poller and Boost services
 
-Run the Kadupul collector as a managed system service.
+[`cactid.service`](cactid.service) starts the PHP poller daemon.
+[`kadupul-boost-worker.service`](kadupul-boost-worker.service) starts a
+Symfony Messenger consumer for the `boost` transport. The consumer and
+the scheduler have different jobs. Enabling a worker alone does not schedule
+a Boost cycle.
 
-### Installing on Linux (systemd based systems)
+## Install the PHP daemon with systemd
 
-Just about all Linux variants that are out there today use systemd.  The
-systemd model makes creating and installing a service very convenient.
-There are only a few steps.  For this service here they are.
-
-1. Copy the cactid.service file to /usr/lib/systemd/system
-2. Modify the file to point to the real path of the cactid.php file located
-   in the application directory by default
-3. Modify the file to use the user and group that your Kadupul installation is installed
-   with, on RedHat variants, it usually: apache:apache, for Debian variants,
-   its generally www-data:www-data
-4. Create the file /etc/sysconfig/cactid. The unit reads it through
-   `EnvironmentFile=`, so it can hold environment settings (see
-   `KADUPUL_BOOST_SCHEDULER` below); it can otherwise be empty
-5. Install the service using 'systemctl enable cactid'
-6. Reload systemd using 'systemctl daemon-reload'
-7. Comment out the cacti crontab file or simply remove the /etc/cron.d/cacti
-   file in place today
-8. Start the service using 'systemctl start cactid'
+1. Copy `cactid.service` to `/etc/systemd/system/`. Set `ExecStart` to the
+   absolute path of `cactid.php` and set `User` and `Group` to the poller account.
+2. Create `/etc/sysconfig/cactid`. The unit requires this environment file
+   even when it is empty. Keep its permissions restricted.
+3. Run `systemctl daemon-reload`. Disable only the cron entry that launches
+   this poller and wait for the current cycle to finish.
+4. Run `systemctl enable --now cactid.service`. Check `systemctl status cactid.service`
+   and the poller log before leaving the daemon in charge of polling.
 
 ### Debugging
 
@@ -38,7 +32,7 @@ place it into debug mode using the following instructions:
 2. Switch directories to the application directory, by default /var/www/html/cacti
 3. Run the cactid service in foreground mode: ./cactid.php --foreground --debug
 
-What it does is pretty simple.
+Stop the foreground process before restarting the service.
 
 ### Windows support
 

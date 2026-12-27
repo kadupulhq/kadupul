@@ -210,7 +210,15 @@ only when its response must not depend on the viewer's language.
 
 ## What CI enforces
 
-`tests/Symfony/TranslationCatalogTest.php`, in the Symfony PHPUnit suite:
+Run the translation checks from the repository root after [installing both
+dependency trees](../tests/README.md).
+
+```sh
+mise exec -- php tests/vendor/bin/pest --test-directory=. -c phpunit-symfony.xml --filter Translation --fail-on-empty-test-suite
+```
+
+The Symfony Pest suite includes `tests/Symfony/TranslationCatalogTest.php`
+and checks the following rules.
 
 - Every `*.en.yaml` domain, including each `+intl-icu` domain, has a `*.fr.yaml`
   file with the same keys.

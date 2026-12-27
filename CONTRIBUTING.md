@@ -32,7 +32,11 @@ repository root with the PHP and Python versions the repository selects through 
 | A translatable string, or adding, removing or renaming a file that has one | `locales/build_gettext.sh` (not `update-pot.sh`, which drops historical identities). Catalogs record file-only references (`#: lib/foo.php`), so moving lines needs no refresh. Catalog order still follows line order within a file, so a move that swaps two messages in one file reorders their blocks on the next rebuild; the verifier compares sets and accepts either order. The build leaves `POT-Creation-Date` out, so a rebuild with no string change leaves the catalogs untouched. | `tests/security/verify_gettext_catalogs.py` |
 | A `set_config_option()` call whose key names a run, a last time or a stamp, with an `exit`, a `die` or a call to a function that never returns still able to follow in the same function or script, including on a later iteration of a loop | Move the call after the work it records. The check is a heuristic, not proof: it does not follow method or dynamic calls, exceptions, `goto` or recursion. If the order is intended, add the row with `php tests/security/check_marker_before_exit.php --write-baseline` and explain it in the pull request. Rows are keyed by file, scope and key, so moving lines does not change them. | `php tests/security/check_marker_before_exit.php` |
 | A function in `lib/functions.php` | `php tools/functions-inventory.php` | `php tools/functions-inventory.php --check` |
-| A new test file | Register it in `tests/phpunit-spikekill.xml`, or `tests/phpunit-database.xml` if it needs a database. Write the path relative to `tests/` with no leading `./`. | CI runs `tests/tools/verify_pest_inventory.php`, which compares the registered files with the recorded runs and fails on a mismatch |
+| A new legacy regression or database test | Register it in `tests/phpunit-spikekill.xml`, or `tests/phpunit-database.xml` if it needs a database. Write the path relative to `tests/` with no leading `./`. | CI checks the legacy JUnit reports with `tests/tools/verify_pest_inventory.php`. The database matrix runs `phpunit-database.xml` directly. |
+
+Pest discovers Symfony tests under `tests/Symfony` through `phpunit-symfony.xml`.
+Use [the test guide](tests/README.md) to choose the right suite and install
+both sets of locked dependencies.
 
 The entry-point classifier can run out of memory under the default `memory_limit`
 when run locally; set `memory_limit=-1` for that command. A reviewed hash records that a
@@ -116,7 +120,7 @@ Infection mutates only added and modified files, so a file moved and edited
 under `src/` is not mutated; the summary lists such files under "Renamed files
 not mutated" so that a refactor's clean result is not read as coverage.
 
-Coverage comes from the PHPUnit suite in `phpunit-symfony.xml`. Legacy files
+Coverage comes from the Symfony Pest suite in `phpunit-symfony.xml`. Legacy files
 are not mutated: the Pest suite evaluates extracted source through
 `tests/Helpers/PhpSource.php`, so its coverage cannot be attributed to them.
 

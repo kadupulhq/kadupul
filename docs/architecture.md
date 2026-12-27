@@ -3,6 +3,21 @@
 Main adopts domain-driven design for module boundaries, hexagonal architecture
 inside each module, and Symfony 7.4 as the application framework. LTS is unchanged.
 
+## Entry points on main
+
+| Start here | Follow the request |
+| --- | --- |
+| [`app.php`](../app.php) or [`public/index.php`](../public/index.php) | Both start the Symfony kernel. Follow the route to its controller under `src/` and the view under `templates/`. |
+| [`host.php`](../host.php), [`plugins.php`](../plugins.php) or [`graphs.php`](../graphs.php) | `LegacyPageForwarder` passes the original request to a Symfony compatibility route. Keeping the URL preserves bookmarks. The old page implementation is gone. |
+| [`graph_view.php`](../graph_view.php), [`link.php`](../link.php) or [`auth_changepassword.php`](../auth_changepassword.php) | PHP still prepares the request and checks access before handing presentation to Symfony. Trace both parts when changing a screen. |
+| [`graph_image.php`](../graph_image.php) | The legacy bootstrap loads [graph media handling](../lib/graph_media.php) separately from the page that embeds the image. |
+| [`bin/console`](../bin/console) | Run `mise exec -- php bin/console list kadupul` to see registered commands. Some [CLI scripts](migrations/cli-symfony-console-roadmap.md) delegate to these commands while keeping their original arguments. |
+
+Keep the repository-root PHP entry points reachable alongside Symfony. See the
+[deployment notes](symfony-migration.md#foundation) before changing the document
+root. The [entry-point inventory](../tests/security/baselines/entry_points.baseline.tsv)
+records which access check applies to each HTTP script.
+
 ## Module boundaries
 
 These are initial boundaries to validate against real use cases during migration,
