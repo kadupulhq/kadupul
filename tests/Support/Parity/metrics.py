@@ -8,7 +8,6 @@ import subprocess
 import argparse
 from pathlib import Path
 import tempfile
-from xml.etree.ElementTree import SubElement
 import defusedxml.ElementTree as ET
 
 from check import ROOT
@@ -108,7 +107,9 @@ def service_configuration(expected):
         raise ValueError("missing domain coverage scope")
     include.clear()
     for path in sorted(expected):
-        SubElement(include, "file").text = path
+        source = include.makeelement("file", {})
+        source.text = path
+        include.append(source)
     return config
 
 
