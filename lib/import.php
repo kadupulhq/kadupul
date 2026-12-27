@@ -24,7 +24,8 @@
  +-------------------------------------------------------------------------+
 */
 
-function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphans = false, $replace_svalues = false, $import_hashes = array(), $class = '', $data_input_allowed = null, &$refused_hashes = array()) {
+/** Pass $info_array to retain completed object results if a later import fails. */
+function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphans = false, $replace_svalues = false, $import_hashes = array(), $class = '', $data_input_allowed = null, &$refused_hashes = array(), bool $strict_xml = false, &$info_array = null) {
 	global $config, $hash_type_codes, $cacti_version_codes, $ignorable_hashes, $preview_only;
 	global $import_debug_info, $import_messages, $legacy_template;
 
@@ -39,7 +40,7 @@ function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphan
 		$data_input_allowed = import_data_input_realm_allowed();
 	}
 
-	$xml_array = xml2array($xml_data);
+	$xml_array = xml2array($xml_data, $strict_xml);
 
 	if (cacti_sizeof($xml_array) == 0) {
 		$import_messages[] = 7; /* xml parse error */
@@ -52,15 +53,15 @@ function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphan
 		/* parse information from the hash */
 		$parsed_hash = parse_xml_hash($hash);
 
+		/* invalid/wrong hash */
+		if ($parsed_hash === false) {
+			return $strict_xml ? false : $info_array;
+		}
+
 		if ($parsed_hash['type'] == 'graph_template') {
 			$host_template_data['graph_template'][$parsed_hash['hash']] = $hash_array['name'];
 		} elseif ($parsed_hash['type'] == 'data_query') {
 			$host_template_data['data_query'][$parsed_hash['hash']] = $hash_array['name'];
-		}
-
-		/* invalid/wrong hash */
-		if ($parsed_hash == false) {
-			return $info_array;
 		}
 
 		if (!cacti_sizeof($import_hashes) || in_array($parsed_hash['hash'], $import_hashes, true)) {
@@ -270,8 +271,8 @@ function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphan
 							return false;
 						}
 
-						if ($transaction_started) {
-							db_commit_transaction();
+						if ($transaction_started && !db_commit_transaction()) {
+							return false;
 						}
 
 						$hash_cache += $cache_add;
@@ -293,15 +294,20 @@ function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphan
 						return false;
 					}
 
-					if ($transaction_started) {
-						db_commit_transaction();
+					if ($transaction_started && !db_commit_transaction()) {
+						return false;
 					}
 
 					$hash_cache += $cache_add;
 					$repair++;
 					break;
 				case 'host_template':
-					$hash_cache += xml_to_host_template($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache, $host_template_data, $class);
+					$cache_add = xml_to_host_template($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache, $host_template_data, $class);
+					if ($cache_add === false) {
+						return false;
+					}
+
+					$hash_cache += $cache_add;
 					break;
 				case 'data_input_method':
 					$transaction_started = $preview_only ? false : db_begin_transaction();
@@ -320,15 +326,20 @@ function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphan
 						return false;
 					}
 
-					if ($transaction_started) {
-						db_commit_transaction();
+					if ($transaction_started && !db_commit_transaction()) {
+						return false;
 					}
 
 					$hash_cache += $cache_add;
 					$repair++;
 					break;
 				case 'data_query':
-					$hash_cache += xml_to_data_query($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache, $files, $replace_svalues);
+					$cache_add = xml_to_data_query($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache, $files, $replace_svalues);
+					if ($cache_add === false) {
+						return false;
+					}
+
+					$hash_cache += $cache_add;
 					break;
 				case 'gprint_preset':
 					$hash_cache += xml_to_gprint_preset($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache);
@@ -340,7 +351,12 @@ function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphan
 					}
 					break;
 				case 'vdef':
-					$hash_cache += xml_to_vdef($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache);
+					$cache_add = xml_to_vdef($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache);
+					if ($cache_add === false) {
+						return false;
+					}
+
+					$hash_cache += $cache_add;
 					break;
 				case 'data_source_profile':
 					$cache_add = xml_to_data_source_profile($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache, $import_as_new, $profile_id);
