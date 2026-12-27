@@ -1701,8 +1701,18 @@ function cacti_log($string, $output = false, $environ = 'CMDPHP', $level = '') {
  * @param $page_nr      - (int) the page we want to show rows for
  * @param $total_rows   - (int) the total number of rows in the logfile
  * @param $matches      - (bool) match or does not match the filter
+ * @param $include_devices - search active device descriptions in the log viewer
  */
-function tail_file($file_name, $number_of_lines, $message_type = -1, $filter = '', &$page_nr = 1, &$total_rows = 0, $matches = true) {
+function tail_file(
+	$file_name,
+	$number_of_lines,
+	$message_type = -1,
+	$filter = '',
+	&$page_nr = 1,
+	&$total_rows = 0,
+	$matches = true,
+	$include_devices = false
+) {
 	if (!file_exists($file_name)) {
 		touch($file_name);
 		return array();
@@ -1714,12 +1724,24 @@ function tail_file($file_name, $number_of_lines, $message_type = -1, $filter = '
 
 	$filter = strtolower($filter);
 
+	// The installer also reads this log and must only match the original text.
+	$descriptions = array();
+	if ($include_devices && $filter !== '') {
+		$hosts = db_fetch_assoc('SELECT id, description
+		FROM host
+		WHERE disabled = ""
+		AND deleted = ""');
+		foreach ($hosts ?: array() as $host) {
+			$descriptions[$host['id']] = (string) $host['description'];
+		}
+	}
+
 	$fp = fopen($file_name, 'r');
 
 	/* Count all lines in the logfile */
 	$total_rows = 0;
 	while (($line = fgets($fp)) !== false) {
-		if (determine_display_log_entry($message_type, $line, $filter, $matches)) {
+		if (determine_display_log_entry($message_type, $line, $filter, $matches, $descriptions)) {
 			++$total_rows;
 		}
 	}
@@ -1746,7 +1768,7 @@ function tail_file($file_name, $number_of_lines, $message_type = -1, $filter = '
 	$file_array = array();
 	$i = 0;
 	while (($line = fgets($fp)) !== false) {
-		$display = determine_display_log_entry($message_type, $line, $filter, $matches);
+		$display = determine_display_log_entry($message_type, $line, $filter, $matches, $descriptions);
 
 		if ($display === false) {
 			continue;
@@ -1775,10 +1797,12 @@ function tail_file($file_name, $number_of_lines, $message_type = -1, $filter = '
  * @param $line
  * @param $filter
  * @param $matches
+ * @param $descriptions - active device names keyed by ID
  *
  * @return - should the entry be displayed
  */
-function determine_display_log_entry($message_type, $line, $filter, $matches = true) {
+function determine_display_log_entry($message_type, $line, $filter, $matches = true, $descriptions = array())
+{
 	static $thold_enabled = null;
 
 	if ($thold_enabled == null) {
@@ -1881,28 +1905,36 @@ function determine_display_log_entry($message_type, $line, $filter, $matches = t
 			}
 	}
 
-	/* match any lines that match the search string */
-	if ($display === true && $filter != '') {
-		if ($matches) {
-			if (validate_is_regex($filter) === true && preg_match('/' . $filter . '/i', $line)) {
-				return $line;
-			} elseif (stripos($line, $filter) !== false) {
-				return $line;
-			}
-		} else {
-			if (validate_is_regex($filter) === true) {
-				if (!preg_match('/' . $filter . '/i', $line)) {
-					return $line;
-				}
-			} elseif (!stripos($line, $filter) !== false) {
-				return $line;
-			}
-		}
-
-		return false;
+	if ($display !== true || $filter == '') {
+		return $display;
 	}
 
-	return $display;
+	// Keep raw matches and anchors intact. Never alter the line used for display or exclusion.
+	$subjects = array('raw' => $line);
+	if ($descriptions && preg_match_all('/\bDevice\[([0-9, ]+)\]/', $line, $groups)) {
+		foreach ($groups[1] as $ids) {
+			foreach (explode(',', $ids) as $id) {
+				$id = trim($id);
+				if (isset($descriptions[$id]) && clog_regex_allowed('host.php', $id)) {
+					$subjects[$id] = $descriptions[$id];
+				}
+			}
+		}
+	}
+
+	// The LTS validator uses apostrophes. Device names can contain unescaped slashes.
+	$regex = validate_is_regex($filter) === true && @preg_match('/' . $filter . '/i', '') !== false;
+	foreach ($subjects as $key => $subject) {
+		$result = $regex ? preg_match('/' . $filter . '/i', $subject) : 0;
+		if ($result === false && !$matches) {
+			return false;
+		}
+		if ($result === 1 || (($key !== 'raw' || $matches || !$regex) && stripos($subject, $filter) !== false)) {
+			return $matches ? $line : false;
+		}
+	}
+
+	return $matches ? false : $line;
 }
 
 /**
@@ -4832,10 +4864,12 @@ function draw_navigation_text($type = 'url') {
 						array($parts[1]));
 				} else {
 					if ($parts[1] > 0) {
-						$leaf_sub = db_fetch_cell_prepared('SELECT name
+						$leaf_sub = db_fetch_cell_prepared(
+							'SELECT name
 							FROM snmp_query
 							WHERE id = ?',
-							array($parts[1]));
+							array($parts[1])
+						);
 					} else {
 						$leaf_sub = __('Non Query Based');
 					}

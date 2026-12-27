@@ -296,7 +296,10 @@ function clog_view_logfile() {
 	$total_rows      = 0;
 	$number_of_lines = get_request_var('tail_lines') < 0 ? read_config_option('max_display_rows') : get_request_var('tail_lines');
 
-	$logcontents = tail_file($logfile, $number_of_lines, get_request_var('message_type'), get_request_var('rfilter'), $page_nr, $total_rows, get_request_var('matches'));
+	$logcontents = tail_file(
+		$logfile, $number_of_lines, get_request_var('message_type'), get_request_var('rfilter'),
+		$page_nr, $total_rows, get_request_var('matches'), true
+	);
 
 	if (get_request_var('reverse') == 1) {
 		$logcontents = array_reverse($logcontents);
@@ -334,16 +337,6 @@ function clog_view_logfile() {
 	html_start_box($start_string, '100%', '', '3', 'center', '');
 
 	$linecolor = false;
-
-	$hosts = db_fetch_assoc('SELECT id, description
-		FROM host
-		WHERE disabled = ""
-		AND deleted = ""');
-
-	$hostDescriptions = array();
-	foreach ($hosts as $host) {
-		$hostDescriptions[$host['id']] = html_escape($host['description']);
-	}
 
 	$regex_array = clog_get_regex_array();
 	foreach ($logcontents as $item) {
