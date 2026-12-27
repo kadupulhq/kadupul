@@ -45,7 +45,7 @@ RRDtool renders a graph when you request it.
 
 | Branch | PHP | phpseclib | Focus |
 |---|---|---|---|
-| `main` | 8.4.1 or later | 4.x | Symfony 7.4 migration |
+| `main` | 8.4.1 or later | 4.x | Symfony 8.2 migration |
 | `lts/1.2` | 8.1 or later | 4.x | Experiments on the 1.2 code base |
 
 Existing links such as `host.php` forward to Symfony routes. Other pages and
