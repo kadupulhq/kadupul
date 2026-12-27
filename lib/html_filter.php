@@ -148,13 +148,12 @@ class CactiTableFilter {
 					switch($field_array['method']) {
 					case 'button':
 					case 'submit':
-						$caption = html_escape_request_var($field_name);
-						if ($caption === '') {
-							$caption = html_escape($field_array['display'] ?? '');
-						}
+						$title = isset($field_array['title']) ? " title='" . html_escape($field_array['title']) . "'" : '';
 
 						print "<div class='formColumnButton'>\n";
-						print "<input type='" . $field_array['method'] . "' class='ui-button ui-corner-all ui-widget' id='" . html_escape($field_name) . "' value='" . $caption . "'" . (isset($field_array['title']) ? " title='" . html_escape($field_array['title']) . "'" : '') . '>';
+						print "<input type='" . $field_array['method'] . "' class='ui-button ui-corner-all ui-widget'";
+						print " id='" . html_escape($field_name) . "'";
+						print " value='" . html_escape($field_array['display'] ?? '') . "'" . $title . '>';
 						print "</div>\n";
 
 						break;
@@ -164,7 +163,9 @@ class CactiTableFilter {
 						break;
 					default:
 						if (isset($field_array['friendly_name'])) {
-							print "<div class='formColumn'><div class='formFieldName'><label for='" . html_escape($field_name) . "'>" . $field_array['friendly_name'] . "</label></div></div>\n";
+							print "<div class='formColumn'><div class='formFieldName'>";
+							print "<label for='" . html_escape($field_name) . "'>" . $field_array['friendly_name'] . '</label>';
+							print "</div></div>\n";
 						}
 
 						print "<div class='formColumn'>\n";
