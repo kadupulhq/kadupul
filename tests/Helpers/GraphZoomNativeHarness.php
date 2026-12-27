@@ -18,9 +18,8 @@ final class GraphZoomNativeHarness
         $process = null;
         try {
             copy($root . '/graph.php', $directory . '/graph.php');
-            copy($root . '/lib/graph_display.php', $directory . '/lib/graph_display.php');
             file_put_contents($directory . '/include/auth.php', '<?php require ' . var_export($root . '/tests/Fixtures/graph-zoom-native.php', true) . ';');
-            foreach (array('rrd', 'graph_zoom', 'html_tree') as $name) {
+            foreach (array('rrd', 'html_tree') as $name) {
                 file_put_contents($directory . '/lib/' . $name . '.php', '<?php');
             }
             file_put_contents($directory . '/include/top_graph_header.php', '<?php echo "NATIVE_PAGE_HEADER" . str_repeat("x", 8192);');
@@ -38,7 +37,7 @@ final class GraphZoomNativeHarness
             $coverage = GraphViewerCoverageRegistration::active();
             if ($coverage !== null) {
                 mkdir($directory . '/coverage', 0700);
-                [$measure, $variables] = GraphViewerCoverageRegistration::child($directory . '/coverage', $encoded, array($directory . '/graph.php' => 'graph.php', $directory . '/lib/graph_display.php' => 'lib/graph_display.php'));
+                [$measure, $variables] = GraphViewerCoverageRegistration::child($directory . '/coverage', $encoded, array($directory . '/graph.php' => 'graph.php'));
                 $environment = array_merge($environment, $variables);
             }
             $command = array_merge(array(PHP_BINARY, '-d', 'opcache.jit=0', '-d', 'opcache.jit_buffer_size=0', '-d', 'error_reporting=24575', '-d', 'output_buffering=0', '-d', 'session.save_path=' . $directory), $measure, array('-S', $address, '-t', $directory));
@@ -91,7 +90,7 @@ final class GraphZoomNativeHarness
                 for ($attempt = 0; $attempt < 1000 && glob($directory . '/coverage/*.coverage.json') === array(); $attempt++) {
                     usleep(10000);
                 }
-                GraphViewerCoverageRegistration::admit($coverage, $directory . '/coverage', $encoded, array('graph.php', 'lib/graph_display.php'), 1);
+                GraphViewerCoverageRegistration::admit($coverage, $directory . '/coverage', $encoded, array('graph.php', 'src/Graphing/Infrastructure/Legacy/NativeGraphDisplay.php'), 1);
             }
             return array_merge($state, array('html' => $html, 'headers' => $responseHeaders, 'before' => $before, 'after' => $after, 'stderr' => file_get_contents($directory . '/stderr.log')));
         } finally {

@@ -32,7 +32,7 @@ interact, or follow a measurement to see how Kadupul draws a graph.
 [Output processing](../../lib/poller.php) reads queued rows from the database.
 RRD updates can run directly or in batches through [Boost](../../lib/boost.php).
 On a separate browser request, [graph_image.php](../../graph_image.php) loads
-the existing authentication bootstrap and calls the [graph media handler](../../lib/graph_media.php).
+the existing authentication bootstrap and calls the [graph media controller](../../src/Graphing/Infrastructure/Symfony/Controller/GraphMediaController.php).
 That handler can ask RRDtool to render the requested time range. This ordinary graph request
 uses stored samples. Real-time graphs have a separate collection path.
 

@@ -33,7 +33,14 @@ $twig->addExtension(new TranslationExtension(new IdentityTranslator()));
 $twig->addFunction(new TwigFunction('installation_path'));
 $twig->addFunction(new TwigFunction('asset'));
 $twig->addFilter(new TwigFilter('console_number'));
-$templates = ['templates/platform/console_home_body.html.twig', 'templates/platform/permission_denied.html.twig'];
+$templates = [
+    'templates/platform/console_home_body.html.twig',
+    'templates/platform/permission_denied.html.twig',
+    'templates/graphing/display/detail.html.twig',
+    'templates/graphing/display/messages.txt.twig',
+    'templates/graphing/display/overview-script.html.twig',
+    'templates/graphing/display/properties.html.twig',
+];
 $catalogue = new MessageCatalogue('en');
 $sources = [];
 foreach ($templates as $template) {

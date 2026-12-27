@@ -1,10 +1,11 @@
 {# SPDX-FileCopyrightText: 2004-2026 The Cacti Group
    SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
    SPDX-License-Identifier: GPL-2.0-or-later #}
+{% trans_default_domain 'console' %}
 {% block open %}<table class="cactiTable" role="presentation">
 {% endblock %}
 {% block heading %}
-    <tr class="tableHeader"><td colspan="3" class="textHeaderDark"><strong>{{ labels.heading }}</strong> '{{ title }}'</td></tr>
+    <tr class="tableHeader"><td colspan="3" class="textHeaderDark"><strong>{{ zoom ? 'Graph Utility View'|trans : 'Viewing Graph'|trans }}</strong> '{{ title }}'</td></tr>
 {% endblock %}
 {% block row_open %}
         <tr class="tableRowGraph"><td class="center">
@@ -16,17 +17,17 @@
                 {% if utilities %}
                     <td id="dd{{ graph_id }}" style="vertical-align:top;" class="graphDrillDown noprint">
                         {% if zoom %}
-                            <a href="#" id="graph_{{ graph_id }}_properties" class="iconLink properties"><img class="drillDown" src="{{ base }}images/graph_properties.gif" alt="" title="{{ labels.properties }}"></a><br>
-                            <a href="#" id="graph_{{ graph_id }}_csv" class="iconLink properties"><img class="drillDown" src="{{ base }}images/table_go.png" alt="" title="{{ labels.data }}"></a><br>
+                            <a href="#" id="graph_{{ graph_id }}_properties" class="iconLink properties"><img class="drillDown" src="{{ base }}images/graph_properties.gif" alt="" title="{{ 'Graph Source/Properties'|trans }}"></a><br>
+                            <a href="#" id="graph_{{ graph_id }}_csv" class="iconLink properties"><img class="drillDown" src="{{ base }}images/table_go.png" alt="" title="{{ 'Graph Data'|trans }}"></a><br>
                         {% else %}
-                            <a class="iconLink utils" href="#" id="graph_{{ graph_id }}_util" graph_start="{{ row.start }}" graph_end="{{ row.end }}" rra_id="{{ row.id }}"><img class="drillDown" src="{{ base }}images/cog.png" alt="" title="{{ labels.utils }}"></a><br>
-                            <a id="graph_{{ row.id }}_csv" class="iconLink csv" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_xport.php')|trim('/', 'left') }}?{{ row.csv_query }}"><img src="{{ base }}images/table_go.png" alt="" title="{{ labels.csv }}"></a><br>
+                            <a class="iconLink utils" href="#" id="graph_{{ graph_id }}_util" graph_start="{{ row.start }}" graph_end="{{ row.end }}" rra_id="{{ row.id }}"><img class="drillDown" src="{{ base }}images/cog.png" alt="" title="{{ 'Graph Details, Zooming and Debugging Utilities'|trans }}"></a><br>
+                            <a id="graph_{{ row.id }}_csv" class="iconLink csv" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_xport.php')|trim('/', 'left') }}?{{ row.csv_query }}"><img src="{{ base }}images/table_go.png" alt="" title="{{ 'CSV Export'|trans }}"></a><br>
                         {% endif %}
                         {% if edit %}
-                            <a class="iconLink" title="{{ labels.edit }}" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_templates.php')|trim('/', 'left') }}?action=template_edit&amp;id={{ graph.graph_template_id }}"><img src="{{ base }}images/template_edit.png" alt=""></a><br>
+                            <a class="iconLink" title="{{ 'Edit Graph Template'|trans }}" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_templates.php')|trim('/', 'left') }}?action=template_edit&amp;id={{ graph.graph_template_id }}"><img src="{{ base }}images/template_edit.png" alt=""></a><br>
                         {% endif %}
                         {% if realtime %}
-                            <a class="iconLink graphRealtime" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_realtime.php')|trim('/', 'left') }}?top=0&amp;left=0&amp;local_graph_id={{ graph_id }}" target="popup_{{ graph_id }}"><img src="{{ base }}images/chart_curve_go.png" alt="" title="{{ labels.realtime }}"></a><br>
+                            <a class="iconLink graphRealtime" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_realtime.php')|trim('/', 'left') }}?top=0&amp;left=0&amp;local_graph_id={{ graph_id }}" target="popup_{{ graph_id }}"><img src="{{ base }}images/chart_curve_go.png" alt="" title="{{ 'Click to view just this Graph in Real-time'|trans }}"></a><br>
                         {% endif %}
 {% endif %}
 {% endblock %}
@@ -55,5 +56,5 @@
 
 {% endblock %}
 
-{% block missing %}<strong class="txtErrorTextBox">{{ message }}</strong>{% endblock %}
+{% block missing %}<strong class="txtErrorTextBox">{{ 'GRAPH DOES NOT EXIST'|trans }}</strong>{% endblock %}
 {% block empty %}<table width='100%' class='cactiTable'></table>{% endblock %}

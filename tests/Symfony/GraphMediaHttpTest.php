@@ -20,7 +20,7 @@ test('physical media urls across collectors', function (int $poller): void {
     $dir = sys_get_temp_dir() . '/graph-media-http-' . bin2hex(random_bytes(8));
     $fs = new Filesystem();
     $fs->mkdir([$dir . '/cacti/include/vendor', $dir . '/cacti/lib']);
-    foreach (['graph_image.php', 'graph_json.php', 'lib/graph_media.php', 'images/kadupul-error.png'] as $file) {
+    foreach (['graph_image.php', 'graph_json.php'] as $file) {
         $fs->copy($root . '/' . $file, $dir . '/cacti/' . $file);
     }
     $fs->dumpFile($dir . '/cacti/include/vendor/autoload.php', '<?php require_once ' . var_export($root . '/include/vendor/autoload.php', true) . ';');
@@ -40,7 +40,7 @@ test('physical media urls across collectors', function (int $poller): void {
     if ($coverage !== null) {
         $fs->mkdir($dir . '/coverage');
         $copies = [];
-        foreach (['graph_image.php', 'graph_json.php', 'lib/graph_media.php'] as $file) {
+        foreach (['graph_image.php', 'graph_json.php'] as $file) {
             $copies[$dir . '/cacti/' . $file] = $file;
         }
         [$measure, $variables] = GraphViewerCoverageRegistration::child($dir . '/coverage', $scenario, $copies, true);
@@ -122,7 +122,7 @@ test('physical media urls across collectors', function (int $poller): void {
             for ($attempt = 0; $attempt < 1000 && count(glob($dir . '/coverage/*.coverage.json')) < $requests; $attempt++) {
                 usleep(10000);
             }
-            GraphViewerCoverageRegistration::admit($coverage, $dir . '/coverage', $scenario, ['graph_image.php', 'graph_json.php', 'lib/graph_media.php',
+            GraphViewerCoverageRegistration::admit($coverage, $dir . '/coverage', $scenario, ['graph_image.php', 'graph_json.php', 'src/Graphing/Infrastructure/Legacy/NativeGraphMedia.php',
                 'src/Graphing/Infrastructure/Legacy/GraphMediaRequest.php', 'src/Graphing/Infrastructure/Symfony/Controller/GraphMediaController.php'], $requests);
         }
     } finally {
