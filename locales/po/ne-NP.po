@@ -886,67 +886,67 @@ msgstr "अनुमति सूची प्रमाणीकरण असफ
 msgid "White List Verification Succeeded."
 msgstr "अनुमति सूची प्रमाणीकरण सफल भयो।"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "CSV Export"
 msgstr "CSV निर्यात"
 
-#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Click to view just this Graph in Real-time"
 msgstr "यो ग्राफ मात्र रियल-टाइममा हेर्न क्लिक गर्नुहोस्"
 
-#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Edit Graph Template"
 msgstr "ग्राफ टेम्प्लेट सम्पादन गर्नुहोस्"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "GRAPH DOES NOT EXIST"
 msgstr "ग्राफ अवस्थित छैन"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Data"
 msgstr "ग्राफ डेटा"
 
-#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Graph Details, Zooming and Debugging Utilities"
 msgstr "ग्राफका विवरण, जुम र डिबगिङ उपयोगिताहरू"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Source/Properties"
 msgstr "ग्राफ स्रोत/गुणहरू"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Utility View"
 msgstr "ग्राफ उपयोगिता दृश्य"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/properties.html.twig
 msgid "Not Checked"
 msgstr "जाँच गरिएको छैन"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Command:"
 msgstr "RRDtool कमाण्ड:"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool ग्राफ सिन्ट्याक्स"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Says:"
 msgstr "RRDtool को जवाफ:"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/messages.txt.twig
 msgid "The Graph you requested does not exist."
 msgstr "तपाईंले अनुरोध गरेको ग्राफ अवस्थित छैन।"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/messages.txt.twig
 msgid "This Graph has no stored data to zoom into."
 msgstr "यो ग्राफमा जुम गर्न कुनै सुरक्षित डेटा छैन।"
 
-#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: lib/html.php templates/graphing/display/overview-script.html.twig
 msgid "Utility View"
 msgstr "उपयोगिता दृश्य"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "Viewing Graph"
 msgstr "ग्राफ हेर्दै"
 
@@ -988,7 +988,7 @@ msgstr "इमेज क्यास डाइरेक्टरी अवस्
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "इमेज क्यास डाइरेक्टरीमा लेख्न मिल्दैन।  कृपया अनुमतिहरू सेट गर्नुहोस् र त्यसपछि अर्को रियल-टाइम ग्राफ खोल्ने प्रयास गर्नुहोस्।"
 
-#: graph_realtime.php lib/rrd.php src/Graphing/Infrastructure/Legacy/NativeGraphMedia.php
+#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul पोलर अझै चलेको छैन।"
 

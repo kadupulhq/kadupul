@@ -30,6 +30,8 @@ final class GraphViewerCoverageRegistration
         'src/Graphing/Domain/GraphZoom.php',
         'src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php',
         'src/Graphing/Infrastructure/Legacy/NativeGraphDisplay.php',
+        'src/Platform/Contract/NativePageRequest.php',
+        'src/Platform/Infrastructure/Legacy/NativePageForwarder.php',
         'lib/api_tree.php', 'lib/auth.php', 'lib/html_tree.php',
         'src/Graphing/Infrastructure/Legacy/GraphDisplayPage.php',
         'src/Graphing/Infrastructure/Legacy/GraphMediaRequest.php',

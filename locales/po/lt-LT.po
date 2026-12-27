@@ -890,67 +890,67 @@ msgstr "Baltojo sąrašo patikra nepavyko.  Vykdykite CLI scenarijų input_white
 msgid "White List Verification Succeeded."
 msgstr "Baltojo sąrašo patikra pavyko."
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "CSV Export"
 msgstr "CSV eksportas"
 
-#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Click to view just this Graph in Real-time"
 msgstr "Spustelėkite, kad peržiūrėtumėte tik šį grafiką realiuoju laiku"
 
-#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Edit Graph Template"
 msgstr "Redaguoti grafiko šabloną"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "GRAPH DOES NOT EXIST"
 msgstr "GRAFIKAS NEEGZISTUOJA"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Data"
 msgstr "Grafiko duomenys"
 
-#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Graph Details, Zooming and Debugging Utilities"
 msgstr "Grafiko informacija, didinimo ir derinimo priemonės"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Source/Properties"
 msgstr "Grafiko šaltinis / savybės"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Utility View"
 msgstr "Grafiko priemonių rodinys"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/properties.html.twig
 msgid "Not Checked"
 msgstr "Nepatikrinta"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Command:"
 msgstr "RRDtool komanda:"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool grafiko sintaksė"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Says:"
 msgstr "RRDtool praneša:"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/messages.txt.twig
 msgid "The Graph you requested does not exist."
 msgstr "Jūsų prašomas grafikas neegzistuoja."
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/messages.txt.twig
 msgid "This Graph has no stored data to zoom into."
 msgstr "Šis grafikas neturi išsaugotų duomenų, kuriuos būtų galima didinti."
 
-#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: lib/html.php templates/graphing/display/overview-script.html.twig
 msgid "Utility View"
 msgstr "Priemonių rodinys"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "Viewing Graph"
 msgstr "Grafiko peržiūra"
 
@@ -992,7 +992,7 @@ msgstr "Vaizdų talpyklos katalogas neegzistuoja.  Pirmiausia sukurkite jį ir n
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Vaizdų talpyklos kataloge negalima rašyti.  Nustatykite leidimus ir bandykite atidaryti kitą realiojo laiko grafiką."
 
-#: graph_realtime.php lib/rrd.php src/Graphing/Infrastructure/Legacy/NativeGraphMedia.php
+#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul apklausiklis dar nebuvo paleistas."
 

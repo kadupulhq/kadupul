@@ -883,67 +883,67 @@ msgstr "白名單驗證失敗。請執行 CLI 指令碼 input_whitelist.php 進�
 msgid "White List Verification Succeeded."
 msgstr "白名單驗證成功。"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "CSV Export"
 msgstr "CSV 匯出"
 
-#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Click to view just this Graph in Real-time"
 msgstr "按一下以僅在即時模式檢視此圖表"
 
-#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Edit Graph Template"
 msgstr "編輯圖表模板"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "GRAPH DOES NOT EXIST"
 msgstr "圖表不存在"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Data"
 msgstr "圖表資料"
 
-#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Graph Details, Zooming and Debugging Utilities"
 msgstr "圖表詳細資訊、縮放與偵錯公用程式"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Source/Properties"
 msgstr "圖表來源/屬性"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Utility View"
 msgstr "圖表工具視圖"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/properties.html.twig
 msgid "Not Checked"
 msgstr "未檢查"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Command:"
 msgstr "RRDtool 命令："
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool圖形語法"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Says:"
 msgstr "RRDtool 回應："
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/messages.txt.twig
 msgid "The Graph you requested does not exist."
 msgstr "您請求的圖表不存在。"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/messages.txt.twig
 msgid "This Graph has no stored data to zoom into."
 msgstr "此圖表沒有可供縮放的已儲存資料。"
 
-#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: lib/html.php templates/graphing/display/overview-script.html.twig
 msgid "Utility View"
 msgstr "公用程式檢視"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "Viewing Graph"
 msgstr "查看圖表"
 
@@ -985,7 +985,7 @@ msgstr "圖片快取目錄不存在。請先建立該目錄並設定權限，然
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "圖片快取目錄無法寫入。請設定權限後再嘗試開啟另一個即時圖表。"
 
-#: graph_realtime.php lib/rrd.php src/Graphing/Infrastructure/Legacy/NativeGraphMedia.php
+#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul 輪詢器尚未執行。"
 

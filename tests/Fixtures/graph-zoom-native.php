@@ -6,6 +6,9 @@
 $root = getenv('GRAPH_ZOOM_NATIVE_ROOT');
 $directory = getenv('GRAPH_ZOOM_NATIVE_DIRECTORY');
 $scenario = json_decode(getenv('GRAPH_ZOOM_NATIVE_SCENARIO'), true, 512, JSON_THROW_ON_ERROR);
+if (isset($scenario['locale'])) {
+    define('CACTI_LOCALE', $scenario['locale']);
+}
 require_once $root . '/include/vendor/autoload.php';
 require $root . '/include/global_constants.php';
 require $root . '/lib/functions.php';

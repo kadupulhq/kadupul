@@ -890,67 +890,67 @@ msgstr "Ověření seznamu povolených selhalo.  Spusťte CLI skript input_white
 msgid "White List Verification Succeeded."
 msgstr "Ověření seznamu povolených bylo úspěšné."
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "CSV Export"
 msgstr "Export do CSV"
 
-#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Click to view just this Graph in Real-time"
 msgstr "Kliknutím zobrazíte pouze tento graf v reálném čase"
 
-#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Edit Graph Template"
 msgstr "Upravit šablonu grafu"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "GRAPH DOES NOT EXIST"
 msgstr "GRAF NEEXISTUJE"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Data"
 msgstr "Data grafu"
 
-#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Graph Details, Zooming and Debugging Utilities"
 msgstr "Podrobnosti grafu, přibližování a nástroje pro ladění"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Source/Properties"
 msgstr "Zdroj/vlastnosti grafu"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Utility View"
 msgstr "Zobrazení nástrojů grafu"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/properties.html.twig
 msgid "Not Checked"
 msgstr "Nezkontrolováno"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Command:"
 msgstr "Příkaz RRDtool:"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Graph Syntax"
 msgstr "Syntaxe grafu RRDtool"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Says:"
 msgstr "RRDtool hlásí:"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/messages.txt.twig
 msgid "The Graph you requested does not exist."
 msgstr "Požadovaný graf neexistuje."
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/messages.txt.twig
 msgid "This Graph has no stored data to zoom into."
 msgstr "Tento graf nemá žádná uložená data, do kterých by bylo možné přiblížit."
 
-#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: lib/html.php templates/graphing/display/overview-script.html.twig
 msgid "Utility View"
 msgstr "Zobrazení nástrojů"
 
-#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
+#: templates/graphing/display/detail.html.twig
 msgid "Viewing Graph"
 msgstr "Zobrazení grafu"
 
@@ -992,7 +992,7 @@ msgstr "Adresář cache obrázků neexistuje.  Nejprve jej vytvořte, nastavte o
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Do adresáře cache obrázků nelze zapisovat.  Nastavte oprávnění a poté se pokuste otevřít další graf v reálném čase."
 
-#: graph_realtime.php lib/rrd.php src/Graphing/Infrastructure/Legacy/NativeGraphMedia.php
+#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Poller Kadupul dosud nebyl spuštěn."
 

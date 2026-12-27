@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
-use SebastianBergmann\Environment\Runtime;
 use Symfony\Component\Process\Process;
 
 require_once __DIR__ . '/NativeCoverageComposition.php';
@@ -274,7 +273,7 @@ test('the actual command publishes clover and refuses missing or stale sidecars 
         self::assertNotContains(0, $composedLines, 'All physical application-only statements were executed.');
         // PCOV omits the fixture's global declaration. Xdebug counts it as executed.
         self::assertSame(array_filter($originalUnion), $composedLines, 'Composition must preserve every executed line and hit count.');
-        if ((new Runtime())->hasPCOV()) {
+        if (extension_loaded('pcov') && ini_get('pcov.enabled') === '1') {
             $structuralMisses = array_diff_key($originalUnion, $composedLines);
             self::assertNotEmpty($structuralMisses, 'Static expansion must include the declaration PCOV omitted.');
         } else {

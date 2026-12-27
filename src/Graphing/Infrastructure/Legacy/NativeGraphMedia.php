@@ -11,12 +11,15 @@ declare(strict_types=1);
 namespace Kadupul\Graphing\Infrastructure\Legacy;
 
 use Kadupul\Graphing\Infrastructure\Symfony\Controller\GraphMediaController;
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
 use Symfony\Component\HttpFoundation\Request;
 
 /** Adapts an authenticated native page without booting a kernel for each image. */
+#[Exclude]
 final readonly class NativeGraphMedia
 {
-    public function __construct(private GraphMediaController $controller = new GraphMediaController()) {}
+    /** @param \Closure(): string $pollerNotRun */
+    public function __construct(private \Closure $pollerNotRun, private GraphMediaController $controller = new GraphMediaController()) {}
 
     public function serve(bool $json, bool $primaryCollector, string $urlPath): void
     {
@@ -160,7 +163,7 @@ final readonly class NativeGraphMedia
             ob_end_clean();
         }
         if (in_array(read_config_option('stats_poller'), ['', null, false], true)) {
-            $error = __('The Kadupul Poller has not run yet.');
+            $error = ($this->pollerNotRun)();
         }
         $image = isset($options['graph_width'], $options['graph_height'])
             ? rrdtool_create_error_image($error, $options['graph_width'], $options['graph_height'])

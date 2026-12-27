@@ -39,7 +39,7 @@ final readonly class NativeGraphDetail
     public function missing(): void
     {
         top_graph_header();
-        print $this->twig->load('graphing/display/detail.html.twig')->renderBlock('missing', ['message' => __('GRAPH DOES NOT EXIST')]);
+        print $this->twig->load('graphing/display/detail.html.twig')->renderBlock('missing');
         bottom_footer();
     }
 
@@ -63,7 +63,7 @@ final readonly class NativeGraphDetail
      */
     public function zoomArchive(array $rras): array
     {
-        $graph_no_data_message = __('This Graph has no stored data to zoom into.');
+        $graph_no_data_message = $this->twig->load('graphing/display/messages.txt.twig')->renderBlock('no_data');
 
         /* fetch information for the current RRA */
         return GraphZoom::resolve(
@@ -110,7 +110,7 @@ final readonly class NativeGraphDetail
         );
 
         if (!is_array($graph) || $graph === []) {
-            raise_message('graph_not_found', __('The Graph you requested does not exist.'), MESSAGE_LEVEL_ERROR);
+            raise_message('graph_not_found', $this->twig->load('graphing/display/messages.txt.twig')->renderBlock('not_found'), MESSAGE_LEVEL_ERROR);
             return [];
         }
 
@@ -185,13 +185,10 @@ final readonly class NativeGraphDetail
             'show_title' => $zoom && read_user_setting('show_graph_title') === 'on', 'thumbnails' => get_request_var('thumbnails'),
             'requested_rra' => $requestedRra, 'numeric_rra' => (int) $requestedRra, 'view_type' => $viewType,
             'refresh_ms' => self::number(read_user_setting('page_refresh')) * 1000, 'timezone_offset' => $this->clock->now()->setTimezone(new \DateTimeZone(date_default_timezone_get()))->getOffset(), 'nonce' => \CactiSecureHeaders::getNonce(),
-            'labels' => ['heading' => $zoom ? __('Graph Utility View') : __('Viewing Graph'), 'utility' => __('Utility View'),
-                'utils' => __('Graph Details, Zooming and Debugging Utilities'), 'csv' => __('CSV Export'), 'edit' => __('Edit Graph Template'),
-                'realtime' => __('Click to view just this Graph in Real-time'), 'properties' => __('Graph Source/Properties'), 'data' => __('Graph Data')],
         ];
     }
 
-    /** @return array{heading: string, command_label: string, result_label: string, command: string, result: string} */
+    /** @return array{command: string, result: ?string} */
     public function properties(int $actorId, bool $primaryCollector): array
     {
         $options = ['output_flag' => RRDTOOL_OUTPUT_STDERR];
@@ -215,8 +212,7 @@ final readonly class NativeGraphDetail
             }
         };
         // RRDtool's print_source mode emits its own escaped <pre> command. Stderr is plain text.
-        return ['heading' => __('RRDtool Graph Syntax'), 'command_label' => __('RRDtool Command:'), 'result_label' => __('RRDtool Says:'),
-            'command' => $run($options + ['print_source' => 1]), 'result' => $primaryCollector ? $run($options) : __('Not Checked')];
+        return ['command' => $run($options + ['print_source' => 1]), 'result' => $primaryCollector ? $run($options) : null];
     }
 
     /** Render native graph hooks in their existing PHP boundary; Twig receives only graph data.
@@ -248,7 +244,7 @@ final readonly class NativeGraphDetail
         print $template->renderBlock('close', $model);
     }
 
-    /** @param array{heading: string, command_label: string, result_label: string, command: string, result: string} $model */
+    /** @param array{command: string, result: ?string} $model */
     public function renderProperties(array $model): void
     {
         $template = $this->twig->load('graphing/display/properties.html.twig');

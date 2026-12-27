@@ -6,6 +6,10 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
+use Kadupul\Graphing\Infrastructure\Legacy\GraphDisplayPage;
+use Kadupul\Graphing\Infrastructure\Legacy\NativeGraphDisplay;
+use Kadupul\Platform\Infrastructure\Legacy\NativePageForwarder;
+
 $guest_account = true;
 include('./include/auth.php');
 include_once('./lib/rrd.php');
@@ -31,4 +35,4 @@ if (!isset_request_var('rra_id')) {
     set_request_var('rra_id', 'all');
 }
 
-\Kadupul\Graphing\Infrastructure\Legacy\NativeGraphDisplay::forward(\Kadupul\Graphing\Infrastructure\Legacy\GraphDisplayPage::Detail, $config['url_path'], $config['poller_id'] == 1);
+NativePageForwarder::forward(NativeGraphDisplay::request(GraphDisplayPage::Detail, $config['url_path'], $config['poller_id'] == 1));

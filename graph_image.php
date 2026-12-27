@@ -15,4 +15,4 @@ include('./include/auth.php');
 include_once('./lib/rrd.php');
 
 require_once __DIR__ . '/include/vendor/autoload.php';
-(new NativeGraphMedia())->serve(false, $config['poller_id'] == 1, $config['url_path']);
+(new NativeGraphMedia(static fn(): string => __('The Kadupul Poller has not run yet.')))->serve(false, $config['poller_id'] == 1, $config['url_path']);
