@@ -8697,19 +8697,14 @@ function cacti_time_zone_set($gmt_offset)
     }
 }
 
-// Keep active short keys. A separate prefix prevents a literal short ID
-// from colliding with the digest of a longer one. Old truncated keys
-// cannot be reused because several notifications may share one timestamp.
-function debounce_notification_key($id)
+function debounce_run_notification($id, $frequency = 7200)
 {
     $key = 'debounce_' . $id;
 
-    return strlen($key) <= 50 ? $key : 'debounce:' . substr(hash('sha256', (string) $id), 0, 40);
-}
-
-function debounce_run_notification($id, $frequency = 7200)
-{
-    $key = debounce_notification_key($id);
+    // Use a distinct prefix so digests cannot collide with literal short IDs.
+    if (strlen($key) > 50) {
+        $key = 'debounce:' . substr(hash('sha256', (string) $id), 0, 40);
+    }
 
     /* debounce admin emails */
     $last = read_config_option($key);
@@ -8729,7 +8724,12 @@ function debounce_run_notification($id, $frequency = 7200)
    request wins only when it inserted the row or found it outside the window. */
 function debounce_claim_notification($id, $frequency = 7200)
 {
-    $key = debounce_notification_key($id);
+    $key = 'debounce_' . $id;
+
+    // Match debounce_run_notification() so both paths share the same window.
+    if (strlen($key) > 50) {
+        $key = 'debounce:' . substr(hash('sha256', (string) $id), 0, 40);
+    }
 
     $now = time();
 
