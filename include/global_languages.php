@@ -53,12 +53,9 @@ if ($user_locale !== false) {
 }
 
 if ($locale_resolution->requested) {
-    /* user requests another language */
+    /* A link or forced language applies to this session. Only the profile saves a preference. */
     unset($_SESSION['sess_current_date1']);
     unset($_SESSION['sess_current_date2']);
-
-    /* save customized language setting (authenticated users only) */
-    set_user_setting('language', $user_locale);
 }
 
 /* allow RRDtool to display i18n */
@@ -522,7 +519,9 @@ function i18n_locale_input($language_support, $auto_detection, $default_language
         },
         $text($config['i18n_force_language'] ?? null),
         static function () {
-            return isempty_request_var('language') ? null : get_request_var('language');
+            $language = isempty_request_var('language') ? null : get_request_var('language');
+
+            return is_string($language) ? $language : null;
         },
         $text($_SESSION['sess_user_language'] ?? null),
         static function () {

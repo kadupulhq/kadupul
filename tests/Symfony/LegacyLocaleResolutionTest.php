@@ -24,8 +24,8 @@ use Symfony\Component\HttpKernel\HttpKernelInterface;
  * Each case runs the shipped file in a child process, as include/global.php
  * includes it, with the shipped catalogs and the handler it selects. The
  * expectations were recorded against origin/main before the shared resolver
- * existed. Every case still holds except the Accept-Language cases marked
- * "weighted", the one intentional change: the header is now an RFC 9110
+ * existed. Language overrides are session-only. Cases marked "weighted"
+ * use the Accept-Language header as an RFC 9110
  * weighted list, and its first range by weight that names a locale with a
  * catalog wins. Each of those cases notes what the first-entry rule chose.
  */
@@ -84,33 +84,41 @@ abstract class LegacyLocaleResolutionFixture extends TestCase
             ['settings' => ['i18n_language_support' => '0'], 'forced' => 'de-DE', 'session' => ['sess_user_language' => 'fr-FR']],
             $english + ['cacti_locale' => 'en-US', 'session_language' => '', 'request_language' => null, 'user_writes' => []],
         ];
-        yield 'forced language beats the request and session and is written as language' => [
+        yield 'forced language beats the request and session without saving a preference' => [
             ['forced' => 'de-DE', 'request' => ['language' => 'fr-FR'], 'session' => ['sess_user_language' => 'fr-FR', 'sess_current_date1' => 'a', 'sess_current_date2' => 'b']],
-            $german + ['session_language' => 'de-DE', 'request_language' => 'de-DE', 'user_writes' => [['language', 'de-DE']], 'session_dates_kept' => false],
+            $german + ['session_language' => 'de-DE', 'request_language' => 'de-DE', 'user_writes' => [], 'session_dates_kept' => false],
         ];
         yield 'forced underscore spelling is repaired' => [
             ['forced' => 'de_DE'],
-            $german + ['request_language' => 'de-DE', 'user_writes' => [['language', 'de-DE']]],
+            $german + ['request_language' => 'de-DE', 'user_writes' => []],
         ];
         yield 'empty forced language is ignored' => [
             ['forced' => '', 'session' => ['sess_user_language' => 'fr-FR']],
             $french + ['request_language' => null, 'user_writes' => []],
         ];
-        yield 'request language beats the session, clears the dates and writes language' => [
-            ['request' => ['language' => 'fr-FR'], 'session' => ['sess_user_language' => 'de-DE', 'sess_current_date1' => 'a', 'sess_current_date2' => 'b']],
-            $french + ['session_language' => 'fr-FR', 'request_language' => 'fr-FR', 'user_writes' => [['language', 'fr-FR']], 'session_dates_kept' => false],
+        yield 'request language beats the session, clears the dates and leaves the profile alone' => [
+            ['request' => ['language' => 'fr-FR'], 'saved' => [7 => ['user_language' => 'ru-RU']], 'session' => $user + ['sess_user_language' => 'de-DE', 'sess_current_date1' => 'a', 'sess_current_date2' => 'b']],
+            $french + ['session_language' => 'fr-FR', 'request_language' => 'fr-FR', 'user_writes' => [], 'session_dates_kept' => false],
         ];
         yield 'bare request language picks the first listed region' => [
             ['request' => ['language' => 'fr']],
-            $french + ['request_language' => 'fr-FR', 'user_writes' => [['language', 'fr-FR']]],
+            $french + ['request_language' => 'fr-FR', 'user_writes' => []],
         ];
         yield 'unknown request language is blanked and the session applies' => [
             ['request' => ['language' => 'xx-YY'], 'session' => ['sess_user_language' => 'de-DE', 'sess_current_date1' => 'a', 'sess_current_date2' => 'b']],
             $german + ['request_language' => '', 'user_writes' => [], 'session_dates_kept' => true],
         ];
-        yield 'request language without a catalog is written and then falls back' => [
+        yield 'request language without a catalog falls back without saving' => [
             ['request' => ['language' => 'zh-HK']],
-            $english + ['cacti_locale' => 'zh-HK', 'cacti_country' => 'hk', 'session_language' => '', 'request_language' => 'zh-HK', 'user_writes' => [['language', 'zh-HK']]],
+            $english + ['cacti_locale' => 'zh-HK', 'cacti_country' => 'hk', 'session_language' => '', 'request_language' => 'zh-HK', 'user_writes' => []],
+        ];
+        yield 'an array request leaves the saved language and dates intact' => [
+            ['request' => ['language' => ['de-DE']], 'session' => $user + ['sess_current_date1' => 'a', 'sess_current_date2' => 'b'], 'saved' => [7 => ['user_language' => 'fr-FR']], 'accept' => 'de-DE'],
+            $french + ['session_language' => 'fr-FR', 'user_writes' => [], 'session_dates_kept' => true],
+        ];
+        yield 'nested language input falls through to the browser language' => [
+            ['request' => ['language' => ['value' => ['fr-FR']]], 'accept' => 'de-DE'],
+            $german + ['session_language' => 'de-DE', 'user_writes' => []],
         ];
         yield 'session language beats the saved language' => [
             ['session' => $user + ['sess_user_language' => 'de-DE', 'sess_current_date1' => 'a', 'sess_current_date2' => 'b'], 'saved' => [7 => ['user_language' => 'ru-RU']]],
