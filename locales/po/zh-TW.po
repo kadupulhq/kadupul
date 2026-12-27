@@ -11949,6 +11949,11 @@ msgid "Plugin cannot be installed."
 msgstr "無法安裝外掛程式。"
 
 #: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
+
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "外掛程式"
 

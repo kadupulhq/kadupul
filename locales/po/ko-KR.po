@@ -11949,6 +11949,11 @@ msgid "Plugin cannot be installed."
 msgstr "플러그인을 설치할 수 없습니다."
 
 #: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
+
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "플러그인"
 
