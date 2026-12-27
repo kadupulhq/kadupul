@@ -2370,10 +2370,6 @@ msgstr "Няма SNMP елементи"
 msgid "Delete SNMP Option Item"
 msgstr "Изтриване на SNMP опция"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "SNMP правила"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "Опции за SNMP опции"
@@ -12643,10 +12639,6 @@ msgstr "Няма съвпадащи устройства"
 msgid "Matching Objects"
 msgstr "Съответстващи обекти"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Обекти"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Синият цвят на шрифта показва, че правилото ще бъде приложено към въпросните обекти. Други обекти няма да бъдат предмет на правилото."
@@ -17175,10 +17167,6 @@ msgstr "Кликнете върху „Напред“, за да изтриет
 msgid "Delete Page(s)"
 msgstr "Изтриване на страница (и)"
 
-#: links.php:339
-msgid "Links"
-msgstr "Връзки"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Прилагане на филтър"
@@ -18075,10 +18063,6 @@ msgstr "Свързване с базата данни за тестове"
 msgid "Invalid Database Hostname or Port"
 msgstr "Невалидно име на хост или порт на базата данни"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "колектори"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Име на колектора"
@@ -18234,10 +18218,6 @@ msgstr "%d ден"
 msgid "%d days"
 msgstr "%d дни"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Съобщения"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18323,10 +18303,6 @@ msgstr "Последно сканиране:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Време от актуализацията"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19569,10 +19545,6 @@ msgstr "Поле, което ще замени имейла, взет от LDAP.
 msgid "Domain Properties"
 msgstr "Свойства на домейна"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Домейни"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Домейн"
@@ -20094,10 +20066,6 @@ msgstr "Успех - Токен"
 msgid "Success - Password Change"
 msgstr "Успех - Pswd"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Опити"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20552,10 +20520,6 @@ msgstr "Размер на кешираните файлове:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "Кеш за SNMPAgent"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OIDs"
 
 #: utilities.php:3202
 msgid "Column Data"

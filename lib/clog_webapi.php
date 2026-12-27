@@ -296,7 +296,10 @@ function clog_view_logfile() {
 	$total_rows      = 0;
 	$number_of_lines = get_request_var('tail_lines') < 0 ? read_config_option('max_display_rows') : get_request_var('tail_lines');
 
-	$logcontents = tail_file($logfile, $number_of_lines, get_request_var('message_type'), get_request_var('rfilter'), $page_nr, $total_rows, get_request_var('matches'));
+	$logcontents = tail_file(
+		$logfile, $number_of_lines, get_request_var('message_type'), get_request_var('rfilter'),
+		$page_nr, $total_rows, get_request_var('matches'), true
+	);
 
 	if (get_request_var('reverse') == 1) {
 		$logcontents = array_reverse($logcontents);
@@ -334,16 +337,6 @@ function clog_view_logfile() {
 	html_start_box($start_string, '100%', '', '3', 'center', '');
 
 	$linecolor = false;
-
-	$hosts = db_fetch_assoc('SELECT id, description
-		FROM host
-		WHERE disabled = ""
-		AND deleted = ""');
-
-	$hostDescriptions = array();
-	foreach ($hosts as $host) {
-		$hostDescriptions[$host['id']] = html_escape($host['description']);
-	}
 
 	$regex_array = clog_get_regex_array();
 	foreach ($logcontents as $item) {
@@ -621,10 +614,10 @@ function filter($clogAdmin, $selectedFile) {
 						</select>
 					</td>
 					<td>
-						<?php print __('Refresh');?>
+						<label for='refresh' id='log-refresh-label'><?php print __('Refresh');?></label>
 					</td>
 					<td>
-						<select id='refresh'>
+						<select id='refresh' aria-labelledby='log-refresh-label'>
 							<?php
 							foreach($page_refresh_interval AS $seconds => $display_text) {
 								print "<option value='" . $seconds . "'";
@@ -659,7 +652,7 @@ function filter($clogAdmin, $selectedFile) {
 		<script type='text/javascript' <?php print CactiSecureHeaders::getNonceAttribute();?>>
 
 		$(function() {
-			$('#rfilter, #reverse, #refresh, #message_type, #filename, #tail_lines, #matches').on('change', function() {
+			$('#reverse, #refresh, #message_type, #filename, #tail_lines, #matches').on('change', function() {
 				applyFilter();
 			});
 

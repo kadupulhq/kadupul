@@ -2373,10 +2373,6 @@ msgstr "No hay items de SNMP"
 msgid "Delete SNMP Option Item"
 msgstr "Eliminar item de opción SNMP"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "Reglas SNMP"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "Conjunto de opciones SNMP"
@@ -12646,10 +12642,6 @@ msgstr "Ningún dispositivo coincidente"
 msgid "Matching Objects"
 msgstr "Objetos coincidentes"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Objetos"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Una fuente de color azul indica que la regla sera aplicada a los objetos en cuestión. Otros objetos no serán sujetos a la regla."
@@ -17178,10 +17170,6 @@ msgstr "Haga click en 'Continuar' para eliminar la(s) siguiente(s) pagina(s)."
 msgid "Delete Page(s)"
 msgstr "Eliminar pagina(s)"
 
-#: links.php:339
-msgid "Links"
-msgstr "Enlaces"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Aplicar filtro"
@@ -18078,10 +18066,6 @@ msgstr "Probar la conexión a la base de datos"
 msgid "Invalid Database Hostname or Port"
 msgstr "Nombre de host o puerto de base de datos no válido"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "Recolectores de datos"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Nombre de la Sonda"
@@ -18237,10 +18221,6 @@ msgstr "%d día"
 msgid "%d days"
 msgstr "%d días"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Mensajes"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "Ultimo escaneo:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Tiempo desde actualización"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "Archivos RRD"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "Campo que reemplazará el correo obtenido de LDAP. (en Windows: correo) 
 msgid "Domain Properties"
 msgstr "Propiedades de Dominio"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Dominios"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Nombre de Dominio"
@@ -20097,10 +20069,6 @@ msgstr "Exito - Token"
 msgid "Success - Password Change"
 msgstr "Exito - contraseña"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Intentos"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "Tamañp de archivos en cache:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "Ver cache de agente SNMP"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OIDs"
 
 #: utilities.php:3202
 msgid "Column Data"

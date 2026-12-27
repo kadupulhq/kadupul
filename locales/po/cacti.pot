@@ -2375,10 +2375,6 @@ msgstr ""
 msgid "Delete SNMP Option Item"
 msgstr ""
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr ""
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr ""
@@ -12648,10 +12644,6 @@ msgstr ""
 msgid "Matching Objects"
 msgstr ""
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr ""
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr ""
@@ -17180,10 +17172,6 @@ msgstr ""
 msgid "Delete Page(s)"
 msgstr ""
 
-#: links.php:339
-msgid "Links"
-msgstr ""
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr ""
@@ -18080,10 +18068,6 @@ msgstr ""
 msgid "Invalid Database Hostname or Port"
 msgstr ""
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr ""
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr ""
@@ -18239,10 +18223,6 @@ msgstr ""
 msgid "%d days"
 msgstr ""
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr ""
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18327,10 +18307,6 @@ msgstr ""
 
 #: rrdcleaner.php:575
 msgid "Time Since Update"
-msgstr ""
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
 msgstr ""
 
 #: rrdcleaner.php:609
@@ -19574,10 +19550,6 @@ msgstr ""
 msgid "Domain Properties"
 msgstr ""
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr ""
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr ""
@@ -20099,10 +20071,6 @@ msgstr ""
 msgid "Success - Password Change"
 msgstr ""
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr ""
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20556,10 +20524,6 @@ msgstr ""
 
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
-msgstr ""
-
-#: utilities.php:3121
-msgid "OIDs"
 msgstr ""
 
 #: utilities.php:3202

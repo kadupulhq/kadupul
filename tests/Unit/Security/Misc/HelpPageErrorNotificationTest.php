@@ -40,8 +40,7 @@ if (!function_exists(__NAMESPACE__ . '\report_page_error')) {
 	$functions = file_get_contents($root . '/lib/functions.php');
 	$debounce  = '';
 
-	// release/1.2.31 and lts/1.2 have no debounce_claim_notification()
-	foreach (array('debounce_run_notification', 'debounce_claim_notification') as $fn) {
+	foreach (array('debounce_notification_key', 'debounce_run_notification', 'debounce_claim_notification') as $fn) {
 		if (preg_match('/^function ' . $fn . '\(.*?^}\n/ms', $functions, $match)) {
 			$debounce .= $match[0];
 		}
@@ -294,4 +293,19 @@ test('a claim takes a key that does not hold a timestamp', function () {
 
 	expect(debounce_claim_notification('page_error_user_3', 300))->toBeTrue();
 	expect($GLOBALS['help_settings']['debounce_page_error_user_3'])->toBe('1000000');
+});
+
+test('long identifiers with a shared prefix use distinct settings for both notification paths', function () {
+	$prefix = str_repeat('a', 41);
+	expect(debounce_run_notification($prefix))->toBeTrue()
+		->and(debounce_run_notification($prefix . 'A'))->toBeTrue()
+		->and(debounce_claim_notification($prefix . 'B'))->toBeTrue()
+		->and(debounce_claim_notification($prefix . 'A'))->toBeFalse()
+		->and(debounce_run_notification($prefix . 'B'))->toBeFalse();
+
+	$keys = array_keys($GLOBALS['help_settings']);
+	expect($keys)->toHaveCount(3)->toContain('debounce_' . $prefix);
+	foreach ($keys as $key) {
+		expect(strlen($key))->toBeLessThanOrEqual(50);
+	}
 });

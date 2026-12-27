@@ -2373,10 +2373,6 @@ msgstr "SNMP ഇനങ്ങളൊന്നുമില്ല"
 msgid "Delete SNMP Option Item"
 msgstr "SNMP ഓപ്ഷൻ ഇനം ഇല്ലാതാക്കുക"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "SNMP നിയമങ്ങൾ"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "SNMP ഓപ്ഷൻ സെറ്റുകൾ"
@@ -12646,10 +12642,6 @@ msgstr "പൊരുത്തപ്പെടുന്ന ഉപകരണങ്�
 msgid "Matching Objects"
 msgstr "പൊരുത്തപ്പെടുന്ന ഒബ്ജക്റ്റുകൾ"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "ഒബ്ജക്റ്റുകൾ"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "നീല ഫോണ്ട് നിറം സൂചിപ്പിക്കുന്നത് ബന്ധപ്പെട്ട ഒബ്ജക്റ്റുകൾക്ക് നിയമം ബാധകമാകും എന്നാണ്.  മറ്റ് ഒബ്ജക്റ്റുകൾ നിയമത്തിന് വിധേയമാകില്ല."
@@ -17178,10 +17170,6 @@ msgstr "താഴെ പറയുന്ന പേജ്(കൾ) ഇല്ലാ�
 msgid "Delete Page(s)"
 msgstr "പേജ്(കൾ) ഇല്ലാതാക്കുക"
 
-#: links.php:339
-msgid "Links"
-msgstr "ലിങ്കുകൾ"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "ഫിൽട്ടർ പ്രയോഗിക്കുക"
@@ -18078,10 +18066,6 @@ msgstr "ഡാറ്റാബേസ് കണക്ഷൻ പരിശോധി�
 msgid "Invalid Database Hostname or Port"
 msgstr "അസാധുവായ ഡാറ്റാബേസ് ഹോസ്റ്റ്നാമം അല്ലെങ്കിൽ പോർട്ട്"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "കളക്ടറുകൾ"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "കളക്ടർ പേര്"
@@ -18237,10 +18221,6 @@ msgstr "%d ദിവസം"
 msgid "%d days"
 msgstr "%d ദിവസങ്ങൾ"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "സന്ദേശങ്ങൾ"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "അവസാന സ്കാൻ:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "അപ്ഡേറ്റിന് ശേഷമുള്ള സമയം"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "LDAP-ൽ നിന്ന് എടുക്കുന്ന ഇമെയ�
 msgid "Domain Properties"
 msgstr "ഡൊമെയ്ൻ ഗുണവിശേഷങ്ങൾ"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "ഡൊമെയ്നുകൾ"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "ഡൊമെയ്ൻ പേര്"
@@ -20097,10 +20069,6 @@ msgstr "വിജയം - ടോക്കൺ"
 msgid "Success - Password Change"
 msgstr "വിജയം - പാസ്‌വേഡ് മാറ്റം"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "ശ്രമങ്ങൾ"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "കാഷെ ചെയ്ത ഫയലുകളുടെ വലുപ്
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "SNMP ഏജന്റ് കാഷെ"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID-കൾ"
 
 #: utilities.php:3202
 msgid "Column Data"

@@ -2375,10 +2375,6 @@ msgstr "لا توجد عناصر SNMP"
 msgid "Delete SNMP Option Item"
 msgstr "حذف عنصر Option SNMP"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "قواعد SNMP"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "مجموعات خيارات SNMP"
@@ -12788,10 +12784,6 @@ msgstr "لا توجد أجهزة مطابقة"
 msgid "Matching Objects"
 msgstr "كائنات مطابقة"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "كائنات"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "يشير لون الخط الأزرق إلى أن القاعدة سيتم تطبيقها على الكائنات المعنية. لا تخضع كائنات أخرى للقاعدة."
@@ -17320,10 +17312,6 @@ msgstr "انقر فوق \"متابعة\" لحذف الصفحة (الصفحات) 
 msgid "Delete Page(s)"
 msgstr "حذف الصفحة (الصفحات)"
 
-#: links.php:339
-msgid "Links"
-msgstr "روابط"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "إبدأ الفرز"
@@ -18268,10 +18256,6 @@ msgstr "اختبار اتصال قاعدة البيانات"
 msgid "Invalid Database Hostname or Port"
 msgstr "اسم مضيف أو منفذ قاعدة البيانات غير صالح"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "جامعي"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "اسم جامع"
@@ -18427,10 +18411,6 @@ msgstr "%d يوم"
 msgid "%d days"
 msgstr "%d أيام"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "رسائل"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18516,10 +18496,6 @@ msgstr "آخر مسحة:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "الوقت منذ التحديث"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19830,10 +19806,6 @@ msgstr "الحقل الذي سيحل محل البريد الإلكتروني ا
 msgid "Domain Properties"
 msgstr "خصائص المجال"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "المواقع"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "إسم الموقع"
@@ -20387,10 +20359,6 @@ msgstr "النجاح - الرمز المميز"
 msgid "Success - Password Change"
 msgstr "النجاح - Pswd"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "المحاولات"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20845,10 +20813,6 @@ msgstr "حجم الملفات المخزنة مؤقتًا:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "ذاكرة التخزين المؤقت لوكيل SNMP"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OIDs"
 
 #: utilities.php:3202
 msgid "Column Data"

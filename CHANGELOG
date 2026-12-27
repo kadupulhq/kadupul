@@ -2,28 +2,50 @@ Cacti CHANGELOG
 -issue: Preserve existing UNIQUE constraints when rebuilding plugin table indexes listed under regular keys; reject duplicate-producing changes without dropping the original index
 
 1.2.33 (unreleased)
+-issue#1359: Check the selected collector binary before recording a run
+-issue#1044: Reuse empty poller mappings and defer unmapped output
+-issue#1059: Skip excluded collector files without repeated log entries
+-issue#1064: Keep repository metadata and test directories out of remote replication
+-issue#1063: Resolve the maintenance plugin in both supported locations
+-issue#1073: Avoid repeated warnings for missing notification receivers
+-issue#1029: Gate missing sensor messages on device debugging
+-issue#1097: Respect suppressed PHP errors in the error handler
+-issue#1087: Remove the extra space in data source validation messages
 -issue#1057: Use each graph wrapper's own time range when loading graphs
 -issue#1055: Read the parsed title once during AJAX navigation
 -issue#1053: Limit collapsible sections to their own form rows
 -issue#1050: Avoid horizontal scroll bars on tables that fit
+-issue#1357: Remove restore files older than a day that an interrupted RRD restore left behind
 -issue#1049: Stop the progress indicator on realtime graph refresh
 -issue#1095: Skip unknown or non-finite samples and missing averages when counting and replacing variance spikes
 -issue#948: Preserve log messages when line cleanup fails
+-issue#1096: Accept a nested plugin restore path when its nearest existing directory is inside the allowed base
 -security: Update the locked phpseclib to 4.0.5 to take upstream security fixes
 -security: Group a caller's filter before the permission terms in the shared get_allowed_* lookups, and keep only the fields the new-graph form offers when saving graphs
 -security: End option parsing before the target in Net-SNMP and SNMP trap commands, and accept an IPv6 zone index in is_ipaddress() only when it names an interface
+-issue#1068: Keep notifications with long identifiers from suppressing each other
 -security: Bind the collector addresses in the Data Collector duplicate-hostname check instead of quoting them into the query
 -issue: Keep a graph rule's Device Selection Criteria when a tree rule with the same id changes its leaf type to Device
 -issue: Preserve failed reindex work, atomically replace host caches and local mappings, repair poller publication on retry, and honor configured index types
+-issue#1069: Search the log by device description as well as by device ID
 -issue#207: Retain distinct addresses from overlapping discovery ranges and isolate concurrent network queues
 -issue#1032: Validate discovery ranges and scan valid .255 endpoints
 -issue#1499: Fix spaced sprintf specifiers, broken HTML tags, mangled PHP variable names, corrupted Arabic strftime formatting, and translated example.com URLs across shipped gettext catalogs
+-issue#1066: Offer Disable for plugins that await an upgrade
+-issue#1045: Report a failed plugin installation when its install function returns false or throws
 -issue#1499: Repair remaining brand-name mistranslations, shifted placeholders, HTML tag mismatches, mojibake, foreign-script leaks, and stray blank lines across all 23 existing shipped gettext catalogs
 -issue#1499: Repair corrupted, offensive, wrong-language, hallucinated, and inverted-action Russian (ru-RU) and Ukrainian (uk-UA) translations and recompile their catalogs
 -issue#1499: Repair corrupted, wrong-language, hallucinated, broken-format, and inverted-action Hindi (hi-IN) translations and recompile the catalog
+-issue#1052: Submit filter forms once from Go or Enter
+-issue#1047: Label the Rows, Search and time controls on filter forms
+-issue#1043: Keep the installer page inside narrow windows in every theme
+-issue#1028: Read the page number with the current request getter on the links and receivers pages
+-issue: Open multi-select fields that have no saved values on PHP 8
 -issue#1499: Repair remaining high-severity semantic, wrong-language, polarity-inversion, and shifted-string defects across 37 shipped gettext catalogs, expand Xhosa (xh-ZA) to nplurals=2 across all 76 plural entries, and recompile all affected catalogs
 -issue#1499: Refresh cacti.pot from live PHP sources (+28 messages, -9 stale, strip 485 obsolete entries), sync sv-SE with main, and repair remaining php_format, end_stop, P0 action/polarity, HTML/CLI flag, brand-leak, id-ID shifted, and deterministic hygiene defects across all 49 shipped gettext catalogs
 -feature#1499: Complete all 23 existing shipped gettext catalogs and add 17 top-25 world and African language catalogs (af-ZA, am-ET, bn-BD, fa-IR, fr-SN, ha-NG, id-ID, ig-NG, mr-IN, sw-KE, ta-IN, te-IN, th-TH, ur-PK, xh-ZA, yo-NG, zu-ZA) for 40 translated locales total
+-issue#1042: Show empty text for blank data query fields in graph titles and legends
+-issue#1036: Read the latest completed poll when choosing the automatic graph end time
 -feature#1499: Add regional gettext catalogs for English (Britain) (en-GB), Spanish (Mexico) (es-MX), and French (Canada) (fr-CA) for 43 translated locales total
 -feature#1499: Add African and regional gettext catalogs for Arabic (Egypt) (ar-EG), Arabic (Morocco) (ar-MA), French (Morocco) (fr-MA), Kinyarwanda (rw-RW), Malagasy (mg-MG), and Somali (so-SO) for 49 translated locales total
 -feature#1499: Add 21 gettext catalogs and locale registrations (ca-ES, cs-CZ, da-DK, et-EE, fi-FI, fil-PH, gu-IN, hr-HR, hu-HU, ka-GE, kn-IN, lt-LT, ml-IN, ms-MY, nb-NO, ne-NP, pa-IN, ro-RO, sk-SK, sl-SI, sr-RS) for 70 translated locales total; the new catalogs are machine-drafted pending fluent review
@@ -38,12 +60,14 @@ Cacti CHANGELOG
 -security: Require POST with the CSRF token for the RRD Cleaner's Rescan, Delete All and Archive All
 -security: On Windows, remove the characters cmd.exe acts on, and percent signs except in SNMP credentials, from device values in data input, data query script, ping and SNMP commands
 -issue: Refuse moving a tree branch under itself or its own descendant, and stop CDEF and VDEF resolution and template export at a CDEF or VDEF that includes itself
+-issue#1054: Fit detailed graphs to printed pages and keep their theme background
 -security: Keep the disk counter scripts' state in temporary directories only the poller user can change (on Windows, only under that account's LOCALAPPDATA, so the Windows disk counter scripts need the poller account to have a LOCALAPPDATA profile), log at most one warning an hour when that is not possible, and append the developer debug logs in the temporary directory only to a regular file that user owns
 -issue: The signed NetSNMP_Device and Synology_NAS packages still carry the previous disk counter scripts, and this branch can not re-sign them; importing either package again, or an installer run that does, writes those copies over scripts/ss_net_snmp_disk_io.php and scripts/ss_net_snmp_disk_bytes.php, so restore the scripts from this release afterwards
 -security: Import a template, package or color file only when PHP reports a complete upload it received in that request
 -security: Mask credential columns in the statement logged when saving a device or other row with credentials fails
 -security: Settings pages no longer render saved passwords, and a password whose confirmation differs is not kept for the redisplay
 -issue: A percent sign in the text of an AVERAGE, LAST, MAX or MIN GPRINT item, or graph item text ending in a backslash, no longer breaks the graph
+-issue#1041: Recognize RRDtool 1.9, 1.10 and 1.11
 -security: Remove quotes, backslashes and control characters from the graph title used as the CSV export filename
 -security: Store a user graph setting only when its field allows the value, including settings an administrator saves for another user, and refuse markup, quotes and control characters in free-text settings. Plugin user settings are checked by their field type: a value outside a drop-down, multiple select, color or tree list, path text with markup or quotes, or textarea text over 4096 characters, is now refused and flagged instead of saved; a custom field never takes a user's value; and a mismatched password is no longer kept for redisplay
 -security: Saving an account as locked in User Management, including one the failed-login lockout locked, ends its open sessions and remembered logins; the lockout itself still leaves them

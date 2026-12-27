@@ -2373,10 +2373,6 @@ msgstr "ไม่มีรายการ SNMP"
 msgid "Delete SNMP Option Item"
 msgstr "ลบรายการตัวเลือก SNMP"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "กฎ SNMP"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "ชุดตัวเลือก SNMP"
@@ -12611,10 +12607,6 @@ msgstr "ไม่มีอุปกรณ์ที่ตรงกัน"
 msgid "Matching Objects"
 msgstr "อ็อบเจกต์ที่ตรงกัน"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "ออบเจ็กต์"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "สีตัวอักษรสีน้ำเงินแสดงว่ากฎจะถูกนำไปใช้กับอ็อบเจกต์ที่เกี่ยวข้อง อ็อบเจกต์อื่นจะไม่อยู่ภายใต้กฎนี้"
@@ -17143,10 +17135,6 @@ msgstr "คลิก 'ดำเนินการต่อ' เพื่อล�
 msgid "Delete Page(s)"
 msgstr "ลบหน้า"
 
-#: links.php:339
-msgid "Links"
-msgstr "ลิงก์"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "ใช้ตัวกรอง"
@@ -18031,10 +18019,6 @@ msgstr "ทดสอบการเชื่อมต่อฐานข้อม
 msgid "Invalid Database Hostname or Port"
 msgstr "ชื่อโฮสต์หรือพอร์ตฐานข้อมูลไม่ถูกต้อง"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "ตัวเก็บข้อมูล (Collectors)"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "ชื่อตัวเก็บข้อมูล (Collector)"
@@ -18190,10 +18174,6 @@ msgstr "%d วัน"
 msgid "%d days"
 msgstr "%d วัน"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "ข้อความ"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18279,10 +18259,6 @@ msgstr "สแกนครั้งล่าสุด:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "เวลาตั้งแต่การอัปเดต"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "ไฟล์ RRD"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19508,10 +19484,6 @@ msgstr "ฟิลด์ที่จะใช้แทนที่อีเมล
 msgid "Domain Properties"
 msgstr "คุณสมบัติโดเมน"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "โดเมน"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "ชื่อโดเมน"
@@ -20025,10 +19997,6 @@ msgstr "สำเร็จ - โทเค็น"
 msgid "Success - Password Change"
 msgstr "สำเร็จ - เปลี่ยนรหัสผ่าน"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "จำนวนครั้งที่ลอง"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20483,10 +20451,6 @@ msgstr "ขนาดไฟล์ที่แคช:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "แคช SNMP Agent"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID"
 
 #: utilities.php:3202
 msgid "Column Data"

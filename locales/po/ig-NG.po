@@ -2373,10 +2373,6 @@ msgstr "Enweghị Ihe SNMP"
 msgid "Delete SNMP Option Item"
 msgstr "Hichapụ Ihe Nhọrọ SNMP"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "Iwu SNMP"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "Otu Nhọrọ SNMP"
@@ -12611,10 +12607,6 @@ msgstr "Enweghị Ngwaọrụ Kwekọrọ"
 msgid "Matching Objects"
 msgstr "Ihe Ndị Kwekọrọ"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Ihe"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Agba mkpụrụedemede anụnụ anụnụ na-egosi na a ga-etinye iwu ahụ n'ihe ndị a na-ekwu maka ha. Ihe ndị ọzọ agaghị adị n'okpuru iwu ahụ."
@@ -17143,10 +17135,6 @@ msgstr "Pịa 'Gaa n'ihu' iji Hichapụ Ibe ndị a."
 msgid "Delete Page(s)"
 msgstr "Hichapụ Ibe"
 
-#: links.php:339
-msgid "Links"
-msgstr "Njikọ"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Tinye Nzacha"
@@ -18031,10 +18019,6 @@ msgstr "Nwalee Njikọ Database"
 msgid "Invalid Database Hostname or Port"
 msgstr "Aha Host ma ọ bụ Port Nchekwa Data Adịghị Mma"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "Ngwa Nchịkọta"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Aha Ngwa Nchịkọta"
@@ -18190,10 +18174,6 @@ msgstr "ụbọchị %d"
 msgid "%d days"
 msgstr "ụbọchị %d"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Ozi"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18279,10 +18259,6 @@ msgstr "Nyocha Ikpeazụ:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Oge Kemgbe Mmelite"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19508,10 +19484,6 @@ msgstr "Ubi ga-anọchi email e wetara site na LDAP. (na windows: mail) "
 msgid "Domain Properties"
 msgstr "Njirimara Dọmenị"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Dọmenị"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Aha Dọmenị"
@@ -20025,10 +19997,6 @@ msgstr "Ihe Ịga Nke Ọma - Token"
 msgid "Success - Password Change"
 msgstr "Ihe Ịga Nke Ọma - Mgbanwe Okwuntụghe"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Mgbalị"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20483,10 +20451,6 @@ msgstr "Nha Faịlụ Echekwara na Kashi:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "Cache SNMP Agent"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OIDs"
 
 #: utilities.php:3202
 msgid "Column Data"

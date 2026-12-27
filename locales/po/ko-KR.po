@@ -2375,10 +2375,6 @@ msgstr "SNMP 항목 없음"
 msgid "Delete SNMP Option Item"
 msgstr "SNMP 옵션 항목 삭제"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "SNMP 규칙"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "SNMP 옵션 세트"
@@ -12613,10 +12609,6 @@ msgstr "일치하는 장치 없음"
 msgid "Matching Objects"
 msgstr "개체 일치"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "객체"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "파란색 글꼴 색은 규칙이 문제의 객체에 적용됨을 나타냅니다. 다른 오브젝트는 규칙의 적용을받지 않습니다."
@@ -17145,10 +17137,6 @@ msgstr "다음 페이지를 삭제하려면 '계속'을 클릭하십시오."
 msgid "Delete Page(s)"
 msgstr "페이지 삭제"
 
-#: links.php:339
-msgid "Links"
-msgstr "링크"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "필터 적용"
@@ -18033,10 +18021,6 @@ msgstr "데이터베이스 연결 테스트"
 msgid "Invalid Database Hostname or Port"
 msgstr "잘못된 데이터베이스 호스트 이름 또는 포트"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "수집가"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "수집기 이름"
@@ -18192,10 +18176,6 @@ msgstr "%d일"
 msgid "%d days"
 msgstr "%d일"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "메시지"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18281,10 +18261,6 @@ msgstr "마지막 검사 :"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "업데이트 이후 시간"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRD 파일"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19510,10 +19486,6 @@ msgstr "LDAP에서 가져온 전자 메일을 대체 할 필드입니다. (창�
 msgid "Domain Properties"
 msgstr "도메인 등록 정보"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "도메인"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "도메인 이름"
@@ -20027,10 +19999,6 @@ msgstr "성공 토큰"
 msgid "Success - Password Change"
 msgstr "성공 - Pswd"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "시도"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20485,10 +20453,6 @@ msgstr "캐시 된 파일 크기 :"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "SNMPAgent 캐시"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID"
 
 #: utilities.php:3202
 msgid "Column Data"

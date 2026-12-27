@@ -966,7 +966,7 @@ function pollers() {
 						?>'>
 					</td>
 					<td>
-						<label for='rows'><?php print __('Collectors');?></label>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows'>

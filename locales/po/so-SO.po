@@ -2373,10 +2373,6 @@ msgstr "Ma Jiraan Shayyo SNMP ah"
 msgid "Delete SNMP Option Item"
 msgstr "Tirtir Shayga Ikhtiyaarka SNMP"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "Xeerarka SNMP"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "Xirmooyinka Ikhtiyaarrada SNMP"
@@ -12646,10 +12642,6 @@ msgstr "Ma jiro Qalab is-waafaqaya"
 msgid "Matching Objects"
 msgstr "Walxaha Is-waafaqaya"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Walxaha"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Midabka farta ee buluugga ah wuxuu muujinayaa in sharciga lagu dabaqi doono walxaha laga hadlayo. Walxaha kale ma hoos iman doonaan sharciga."
@@ -17178,10 +17170,6 @@ msgstr "Guji 'Sii wad' si aad u Tirtirto Bogga/Boggaga soo socda."
 msgid "Delete Page(s)"
 msgstr "Tirtir Bogga/Boggaga"
 
-#: links.php:339
-msgid "Links"
-msgstr "Xiriiriyeyaasha"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Dabaq Shaandhaynta"
@@ -18078,10 +18066,6 @@ msgstr "Tijaabi Xiriirka Kaydka Xogta"
 msgid "Invalid Database Hostname or Port"
 msgstr "Magaca Martigeliyaha ama Port-ga Kaydka Xogta oo Aan Sax ahayn"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "Ururiyayaasha"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Magaca Ururiyaha"
@@ -18237,10 +18221,6 @@ msgstr "%d maalin"
 msgid "%d days"
 msgstr "%d maalmood"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Fariimaha"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "Baaritaankii Ugu Dambeeyay:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Waqtiga Laga Joogo Cusboonaysiinta"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "Faylasha RRD"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "Goobta beddeli doonta iimaylka laga soo qaatay LDAP. (dhanka Windows: ma
 msgid "Domain Properties"
 msgstr "Astaamaha Domain-ka"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Domain-yada"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Magaca Domain-ka"
@@ -20097,10 +20069,6 @@ msgstr "Guul - Calaamadda (Token)"
 msgid "Success - Password Change"
 msgstr "Guul - Beddelka Erayga sirta ah"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Isku-dayo"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "Cabbirka Faylasha Ku Jira Kaydka Ku-meel-gaarka ah:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "Kaydka Ku-meel-gaarka ah ee Wakiilka SNMP"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID-yada"
 
 #: utilities.php:3202
 msgid "Column Data"

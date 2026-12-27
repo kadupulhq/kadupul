@@ -78,7 +78,7 @@ cmd_exec	./lib/rrdcheck.php:806		$process = proc_open($command, $fds, $pipes);
 cmd_exec	./lib/snmp.php:250			exec(snmp_exec_prefix() . $command, $snmp_value);
 cmd_exec	./lib/snmp.php:350			exec(snmp_exec_prefix() . $command, $snmp_value);
 cmd_exec	./lib/snmp.php:445			exec(snmp_exec_prefix() . $command, $snmp_value);
-cmd_exec	./lib/snmpagent.php:660		/* add pollers of a distributed system (future) */
+cmd_exec	./lib/snmpagent.php:666		/* add pollers of a distributed system (future) */
 cmd_exec	./lib/spikekill.php:1318			$process = @proc_open($argv, $descriptors, $pipes);
 cmd_exec	./lib/utility.php:1711						$nproc = system('nproc');
 cmd_exec	./lib/utility.php:1829			exec('wmic os get FreePhysicalMemory', $memInfo['FreePhysicalMemory']);
@@ -433,8 +433,8 @@ dynamic_include	./lib/rrdcheck.php:724			include_once($config['base_path'] . '/l
 dynamic_include	./lib/rrdcheck.php:754			include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/snmp.php:50		include_once($config['include_path'] . '/vendor/phpsnmp/extension.php');
 dynamic_include	./lib/snmp.php:52		include_once($config['include_path'] . '/vendor/phpsnmp/classSNMP.php');
-dynamic_include	./lib/snmpagent.php:334			include_once($config['base_path'] . '/plugins/maint/functions.php');
-dynamic_include	./lib/snmpagent.php:894				include_once($config['library_path'] . '/poller.php');
+dynamic_include	./lib/snmpagent.php:337					include_once($maint_file);
+dynamic_include	./lib/snmpagent.php:904				include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/template.php:1509		include_once($config['library_path'] . '/data_query.php');
 dynamic_include	./lib/timespan_settings.php:32	include_once($config['base_path'] . '/lib/time.php');
 dynamic_include	./lib/utility.php:128		include_once($config['library_path'] . '/api_data_source.php');

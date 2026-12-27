@@ -39,6 +39,9 @@ function dsdebug_poller_output($updates) {}
 function api_plugin_hook_function($name, $updates) {}
 function db_fetch_assoc_prepared($sql, $parameters = array()) {
     if (strpos($sql, 'poller_data_template_field_mappings') !== false) {
+        if (isset($GLOBALS['mappingResponses'])) {
+            return array_shift($GLOBALS['mappingResponses']);
+        }
         return array(array('keyname' => '1_in', 'data_source_name' => 'traffic_in'));
     }
     if (strpos($sql, 'data_template_rrd') !== false) { return strpos($sql, 'dif.data_name') !== false ? $GLOBALS['unmapped_fields'] : array(); }
@@ -82,6 +85,7 @@ beforeEach(function () {
 });
 
 afterEach(function () {
+    unset($GLOBALS['mappingResponses']);
     unlink($this->dependency_dir . '/rrd.php'); rmdir($this->dependency_dir);
 });
 
@@ -146,3 +150,26 @@ test('a bare U for a MULTI sample is still written as unknown for every mapped f
         ))
         ->and($db->query('SELECT output FROM poller_output')->fetchAll(\PDO::FETCH_COLUMN))->toBe(array());
 })->with(array('recent' => false, 'expired' => true));
+
+test('a failed mapping query defers pending samples until the next drain', function () {
+    $db = $GLOBALS['unmapped_db'];
+    $db->exec("INSERT INTO data_local VALUES (1,1)");
+    $db->exec("INSERT INTO poller_item VALUES (1,'',1,'one.rrd')");
+    $db->exec("INSERT INTO poller_output VALUES (1,'','2001-01-01','in:5')");
+    $GLOBALS['mappingResponses'] = [false, [['keyname' => '1_in', 'data_source_name' => 'traffic_in']]];
+    $pipe = true;
+    process_poller_output($pipe, 0, $deferred, $consumed);
+    expect($deferred)->toBeTrue()->and($consumed)->toBe(0)
+        ->and($db->query('SELECT output FROM poller_output')->fetchColumn())->toBe('in:5')
+        ->and($GLOBALS['unmapped_written'])->toBe([]);
+    process_poller_output($pipe, 0, $deferred, $consumed);
+    expect($deferred)->toBeFalse()->and($consumed)->toBe(1)
+        ->and($GLOBALS['unmapped_written'])->toBe([['one.rrd', '2001-01-01', ['traffic_in' => '5']]]);
+});
+
+test('a later page reuses an empty field map from its parent', function () {
+    $GLOBALS['mappingResponses'] = [false];
+    $pipe = true;
+    process_poller_output($pipe, 0, $deferred, $consumed, [1, '2001-01-01'], [], []);
+    expect($deferred)->toBeFalse()->and($GLOBALS['mappingResponses'])->toBe([false]);
+});

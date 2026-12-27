@@ -2373,10 +2373,6 @@ msgstr "Žádné položky SNMP"
 msgid "Delete SNMP Option Item"
 msgstr "Odstranit položku volby SNMP"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "Pravidla SNMP"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "Sady voleb SNMP"
@@ -12681,10 +12677,6 @@ msgstr "Žádná odpovídající zařízení"
 msgid "Matching Objects"
 msgstr "Odpovídající objekty"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Objekty"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Modrá barva písma označuje, že se pravidlo na dotčené objekty použije.  Na ostatní objekty se pravidlo nevztahuje."
@@ -17213,10 +17205,6 @@ msgstr "Kliknutím na 'Pokračovat' odstraníte následující stránky."
 msgid "Delete Page(s)"
 msgstr "Odstranit stránky"
 
-#: links.php:339
-msgid "Links"
-msgstr "Odkazy"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Použít filtr"
@@ -18125,10 +18113,6 @@ msgstr "Otestovat připojení k databázi"
 msgid "Invalid Database Hostname or Port"
 msgstr "Neplatný název hostitele nebo port databáze"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "Sběrače"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Název sběrače"
@@ -18284,10 +18268,6 @@ msgstr "%d den"
 msgid "%d days"
 msgstr "%d dnů"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Zprávy"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18373,10 +18353,6 @@ msgstr "Poslední sken:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Doba od aktualizace"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfile"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19636,10 +19612,6 @@ msgstr "Pole, které nahradí e-mail převzatý z LDAP. (ve Windows: mail) "
 msgid "Domain Properties"
 msgstr "Vlastnosti domény"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Domény"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Název domény"
@@ -20169,10 +20141,6 @@ msgstr "Úspěch - token"
 msgid "Success - Password Change"
 msgstr "Úspěch - změna hesla"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Pokusy"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20627,10 +20595,6 @@ msgstr "Velikost souborů v mezipaměti:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "Mezipaměť agenta SNMP"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID"
 
 #: utilities.php:3202
 msgid "Column Data"

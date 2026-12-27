@@ -31,6 +31,10 @@ function db_fetch_assoc_prepared($sql, $parameters = [])
 {
     return native_plugin_query($sql, $parameters)->fetchAll(PDO::FETCH_ASSOC);
 }
+function db_fetch_cell($sql)
+{
+    return native_plugin_query($sql)->fetchColumn();
+}
 function db_fetch_cell_prepared($sql, $parameters = [])
 {
     return native_plugin_query($sql, $parameters)->fetchColumn();
@@ -93,10 +97,14 @@ if (getenv('PLUGIN_NATIVE_MODE') === 'ui') {
     if ($source === false) {
         throw new RuntimeException('Cannot load plugin UI');
     }
-    foreach (['plugin_required_installed','plugin_actions'] as $function) {
+    foreach (['plugin_required_installed','plugin_required_for_others','plugin_actions'] as $function) {
         eval(test_php_function_source($source, $function));
     }
-    $row = ['directory' => 'native_fixture','infoname' => 'Native_fixture','status' => '0'];
+    $database->exec('CREATE TEMP TABLE plugin_list (directory TEXT, requires TEXT, status INTEGER)');
+    if (getenv('PLUGIN_NATIVE_REQUIRED') === 'yes') {
+        $database->exec("INSERT INTO plugin_list VALUES ('consumer', 'native_fixture', 1)");
+    }
+    $row = ['directory' => 'native_fixture','infoname' => 'Native_fixture','name' => 'Native Fixture','status' => getenv('PLUGIN_NATIVE_STATUS') ?: '0'];
     $info = plugin_load_info_file($config['base_path'].'/plugins/native_fixture/INFO');
-    echo json_encode(['html' => plugin_actions($row,[]),'info' => $info], JSON_THROW_ON_ERROR);
+    echo json_encode(['html' => plugin_actions($row,'plugin_list'),'info' => $info], JSON_THROW_ON_ERROR);
 }

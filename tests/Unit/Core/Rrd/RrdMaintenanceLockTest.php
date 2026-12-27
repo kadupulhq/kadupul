@@ -816,6 +816,8 @@ test('a timed out restore preserves the live RRD and recovery XML', function () 
     $root = dirname(__DIR__, 4);
     file_put_contents($this->dir . '/live.rrd', 'original data');
     file_put_contents($this->dir . '/recovery.xml', 'recovery data');
+    $stale = tempnam($this->dir, '.rrd-restore-');
+    touch($stale, time() - 90000);
     $wrapper = $this->dir . '/slow-restore';
     file_put_contents($wrapper, '#!' . PHP_BINARY . "\n<?php $" . 'line=fgets(STDIN); $args=str_getcsv(trim($line)," ","\'"); file_put_contents(end($args),"partial restore"); sleep(30);');
     chmod($wrapper, 0700);
@@ -838,6 +840,13 @@ test('a timed out restore preserves the live RRD and recovery XML', function () 
     expect(file_get_contents($this->dir.'/live.rrd'))->toBe('original data');
     expect(file_get_contents($this->dir.'/recovery.xml'))->toBe('recovery data');
     expect(file_get_contents($this->dir.'/messages'))->toContain('original preserved')->toContain($this->dir.'/recovery.xml');
+    try {
+        expect(file_exists($stale))->toBeFalse();
+    } finally {
+        if (file_exists($stale)) {
+            unlink($stale);
+        }
+    }
     expect(glob($this->dir.'/.rrd-restore-*'))->toBe(array());
 });
 
@@ -1167,3 +1176,51 @@ PROBE;
         expect($result[9])->toBe(array(false, array(1700000060 => false)));
     }
 })->with(array('unknown', 'bad-name', 'missing', 'multiple', 'bad:name', 'field_name_too_long1234', 'single', 'legacy','legacy-unknown', 'info-error', 'info-empty', 'info-garbage', 'all-invalid', 'empty-fields'));
+
+test('abandoned restore cleanup only removes stale regular temporary files in the selected storage directory', function () {
+    $directory = $this->dir . '/s[t]';
+    $sibling = $this->dir . '/st';
+    $outside = $this->dir . '-outside';
+    $stale = time() - 90000;
+    $cutoff = time() - 86400;
+    $xml = $directory . '/.rrd-restore-Xml123';
+    $live = $directory . '/.rrd-restore-Rrd456';
+    $partial = $directory . '/.rrd-restore-Ab12Cd';
+    $other = $sibling . '/.rrd-restore-Ab12Cd';
+    $foreign = $outside . '/.rrd-restore-Ab12Cd';
+    $recent = $directory . '/.rrd-restore-Fresh1';
+    $link = $directory . '/.rrd-restore-Link12';
+    $unrelated = $directory . '/.rrd-restore-backup.xml';
+    $folders = array($directory, $sibling, $outside);
+    $files = array($xml, $live, $partial, $other, $foreign, $unrelated);
+    try {
+        foreach ($folders as $folder) {
+            mkdir($folder, 0700);
+        }
+        foreach ($files as $file) {
+            touch($file, $stale);
+        }
+        touch($recent);
+        symlink($foreign, $link);
+        rrd_maintenance_remove_stale_restores($directory, $cutoff, $xml, $live);
+        rrd_maintenance_remove_stale_restores($outside, $cutoff, $xml, $live);
+        expect(file_exists($partial))->toBeFalse();
+        foreach (array($xml, $live, $other, $foreign, $unrelated, $recent) as $file) {
+            expect(is_file($file))->toBeTrue();
+        }
+        expect(is_link($link))->toBeTrue();
+
+        touch($partial, $stale);
+        rrd_maintenance_remove_stale_restores($directory, $cutoff, $xml, $live);
+        expect(is_file($partial))->toBeTrue();
+    } finally {
+        foreach (array_merge(array($link, $recent), $files) as $file) {
+            if (is_link($file) || file_exists($file)) {
+                unlink($file);
+            }
+        }
+        foreach ($folders as $folder) {
+            rmdir($folder);
+        }
+    }
+});

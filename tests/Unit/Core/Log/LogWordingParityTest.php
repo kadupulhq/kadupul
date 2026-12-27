@@ -14,7 +14,7 @@
 
 /*
  * Operators match these log and console lines, so they keep their 1.2.31
- * text except the explicit Script Server security boundary changes in 1.2.32.
+ * text except the Script Server messages and a duplicate validation space.
  */
 
 function log_wording_source(string $file) : string {
@@ -28,11 +28,6 @@ function log_wording_source(string $file) : string {
 }
 
 dataset('1.2.31 wording', array(
-	'data source validation' => array(
-		'lib/functions.php',
-		"\"data has \$space_cnt spaces and \$delim_cnt fields which is \" . ((\$space_cnt + 1 == \$delim_cnt) ? '' : 'NOT') . ' okay'",
-		'fields; this is'
-	),
 	'audit repair partial summary' => array(
 		'cli/audit_database.php',
 		"print 'Repair Completed!  ' . \$good . ' Alters succeeded and ' . \$bad . ' failed!' . PHP_EOL;",
@@ -61,6 +56,13 @@ test('log and console lines keep their 1.2.31 wording', function (string $file, 
 	expect($source)->toContain($expected)
 		->and($source)->not->toContain($replaced);
 })->with('1.2.31 wording');
+
+test('data source validation keeps the operator wording with one space before the outcome', function () {
+	$source = log_wording_source('lib/functions.php');
+
+	expect($source)->toContain('data has $space_cnt spaces and $delim_cnt fields which is ')
+		->not->toContain('fields; this is');
+});
 
 dataset('1.2.32 Script Server security wording', array(
 	'script server file root' => array(

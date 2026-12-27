@@ -754,7 +754,7 @@ function domains() {
 						?>'>
 					</td>
 					<td>
-						<label for='rows'><?php print __('Domains');?></label>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -770,7 +770,7 @@ function domains() {
 					</td>
 					<td>
 						<span>
-							<input type='button' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __x('filter: use', 'Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
+							<input type='submit' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __x('filter: use', 'Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
 							<input type='button' class='ui-button ui-corner-all ui-widget' id='clear' value='<?php print __esc('Clear');?>' title='<?php print __esc('Clear Filters');?>'>
 						</span>
 					</td>
@@ -791,10 +791,6 @@ function domains() {
 		}
 
 		$(function() {
-			$('#refresh').on('click', function() {
-				applyFilter();
-			});
-
 			$('#rows').on('change', function() {
 				applyFilter();
 			});

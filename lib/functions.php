@@ -1701,8 +1701,18 @@ function cacti_log($string, $output = false, $environ = 'CMDPHP', $level = '') {
  * @param $page_nr      - (int) the page we want to show rows for
  * @param $total_rows   - (int) the total number of rows in the logfile
  * @param $matches      - (bool) match or does not match the filter
+ * @param $include_devices - search active device descriptions in the log viewer
  */
-function tail_file($file_name, $number_of_lines, $message_type = -1, $filter = '', &$page_nr = 1, &$total_rows = 0, $matches = true) {
+function tail_file(
+	$file_name,
+	$number_of_lines,
+	$message_type = -1,
+	$filter = '',
+	&$page_nr = 1,
+	&$total_rows = 0,
+	$matches = true,
+	$include_devices = false
+) {
 	if (!file_exists($file_name)) {
 		touch($file_name);
 		return array();
@@ -1714,12 +1724,24 @@ function tail_file($file_name, $number_of_lines, $message_type = -1, $filter = '
 
 	$filter = strtolower($filter);
 
+	// The installer also reads this log and must only match the original text.
+	$descriptions = array();
+	if ($include_devices && $filter !== '') {
+		$hosts = db_fetch_assoc('SELECT id, description
+		FROM host
+		WHERE disabled = ""
+		AND deleted = ""');
+		foreach ($hosts ?: array() as $host) {
+			$descriptions[$host['id']] = (string) $host['description'];
+		}
+	}
+
 	$fp = fopen($file_name, 'r');
 
 	/* Count all lines in the logfile */
 	$total_rows = 0;
 	while (($line = fgets($fp)) !== false) {
-		if (determine_display_log_entry($message_type, $line, $filter, $matches)) {
+		if (determine_display_log_entry($message_type, $line, $filter, $matches, $descriptions)) {
 			++$total_rows;
 		}
 	}
@@ -1746,7 +1768,7 @@ function tail_file($file_name, $number_of_lines, $message_type = -1, $filter = '
 	$file_array = array();
 	$i = 0;
 	while (($line = fgets($fp)) !== false) {
-		$display = determine_display_log_entry($message_type, $line, $filter, $matches);
+		$display = determine_display_log_entry($message_type, $line, $filter, $matches, $descriptions);
 
 		if ($display === false) {
 			continue;
@@ -1775,10 +1797,12 @@ function tail_file($file_name, $number_of_lines, $message_type = -1, $filter = '
  * @param $line
  * @param $filter
  * @param $matches
+ * @param $descriptions - active device names keyed by ID
  *
  * @return - should the entry be displayed
  */
-function determine_display_log_entry($message_type, $line, $filter, $matches = true) {
+function determine_display_log_entry($message_type, $line, $filter, $matches = true, $descriptions = array())
+{
 	static $thold_enabled = null;
 
 	if ($thold_enabled == null) {
@@ -1881,28 +1905,36 @@ function determine_display_log_entry($message_type, $line, $filter, $matches = t
 			}
 	}
 
-	/* match any lines that match the search string */
-	if ($display === true && $filter != '') {
-		if ($matches) {
-			if (validate_is_regex($filter) === true && preg_match('/' . $filter . '/i', $line)) {
-				return $line;
-			} elseif (stripos($line, $filter) !== false) {
-				return $line;
-			}
-		} else {
-			if (validate_is_regex($filter) === true) {
-				if (!preg_match('/' . $filter . '/i', $line)) {
-					return $line;
-				}
-			} elseif (!stripos($line, $filter) !== false) {
-				return $line;
-			}
-		}
-
-		return false;
+	if ($display !== true || $filter == '') {
+		return $display;
 	}
 
-	return $display;
+	// Keep raw matches and anchors intact. Never alter the line used for display or exclusion.
+	$subjects = array('raw' => $line);
+	if ($descriptions && preg_match_all('/\bDevice\[([0-9, ]+)\]/', $line, $groups)) {
+		foreach ($groups[1] as $ids) {
+			foreach (explode(',', $ids) as $id) {
+				$id = trim($id);
+				if (isset($descriptions[$id]) && clog_regex_allowed('host.php', $id)) {
+					$subjects[$id] = $descriptions[$id];
+				}
+			}
+		}
+	}
+
+	// The LTS validator uses apostrophes. Device names can contain unescaped slashes.
+	$regex = validate_is_regex($filter) === true && @preg_match('/' . $filter . '/i', '') !== false;
+	foreach ($subjects as $key => $subject) {
+		$result = $regex ? preg_match('/' . $filter . '/i', $subject) : 0;
+		if ($result === false && !$matches) {
+			return false;
+		}
+		if ($result === 1 || (($key !== 'raw' || $matches || !$regex) && stripos($subject, $filter) !== false)) {
+			return $matches ? $line : false;
+		}
+	}
+
+	return $matches ? false : $line;
 }
 
 /**
@@ -2320,9 +2352,12 @@ function prepare_validate_result(&$result) {
 
 			$space_cnt = substr_count(trim($field_result), ' ');
 
-			dsv_log('prepare_validate_result', "data has $space_cnt spaces and $delim_cnt fields which is " . (($space_cnt + 1 == $delim_cnt) ? '' : 'NOT') . ' okay', POLLER_VERBOSITY_MEDIUM);
+			$valid = ($space_cnt + 1 == $delim_cnt);
+			dsv_log('prepare_validate_result',
+				"data has $space_cnt spaces and $delim_cnt fields which is " . ($valid ? 'okay' : 'NOT okay'),
+				POLLER_VERBOSITY_MEDIUM);
 
-			return ($space_cnt+1 == $delim_cnt);
+			return $valid;
 		}
 	} else {
 		$result = strip_alpha($result);
@@ -4829,10 +4864,12 @@ function draw_navigation_text($type = 'url') {
 						array($parts[1]));
 				} else {
 					if ($parts[1] > 0) {
-						$leaf_sub = db_fetch_cell_prepared('SELECT name
+						$leaf_sub = db_fetch_cell_prepared(
+							'SELECT name
 							FROM snmp_query
 							WHERE id = ?',
-							array($parts[1]));
+							array($parts[1])
+						);
 					} else {
 						$leaf_sub = __('Non Query Based');
 					}
@@ -5621,11 +5658,17 @@ function validate_relative_path_within($path, $base_dir) {
 	/* Block symlink pivots under writable base paths. */
 	$walk = $base_real;
 	foreach ($parts as $part) {
+		$parent = $walk;
 		$walk .= '/' . $part;
 
 		/* file_exists() is false for a dangling link, which a write still follows */
 		if (is_link($walk)) {
 			return false;
+		}
+
+		// A restore can validate the destination before it creates the directories.
+		if (!file_exists($walk)) {
+			break;
 		}
 	}
 
@@ -5636,7 +5679,11 @@ function validate_relative_path_within($path, $base_dir) {
 			return false;
 		}
 	} else {
-		$parent = realpath(dirname($candidate));
+		if (!is_dir($parent) || (DIRECTORY_SEPARATOR === '/' && !is_executable($parent))) {
+			return false;
+		}
+
+		$parent = realpath($parent);
 
 		if ($parent === false || !cacti_path_is_within($parent, $base_real)) {
 			return false;
@@ -7129,7 +7176,7 @@ function CactiErrorHandler($level, $message, $file, $line, $context = array()) {
 		return true;
 	}
 
-	if (error_reporting() == 0) {
+	if (error_reporting() == 0 || (($level & E_ALL) && !(error_reporting() & $level))) {
 		return true;
 	}
 
@@ -9193,13 +9240,18 @@ function cacti_time_zone_set($gmt_offset) {
 	}
 }
 
-function debounce_run_notification($id, $frequency = 7200) {
-	$full = 'debounce_' . $id;
-	$key   = substr($full, 0, 50);
+// Keep active short keys. A separate prefix prevents a literal short ID
+// from colliding with the digest of a longer one. Old truncated keys
+// cannot be reused because several notifications may share one timestamp.
+function debounce_notification_key($id)
+{
+	$key = 'debounce_' . $id;
 
-	if ($full !== $key) {
-		cacti_debug_backtrace("ERROR: debounce key was truncated from $full to $key");
-	}
+	return strlen($key) <= 50 ? $key : 'debounce:' . substr(hash('sha256', (string) $id), 0, 40);
+}
+
+function debounce_run_notification($id, $frequency = 7200) {
+	$key = debounce_notification_key($id);
 
 	/* debounce admin emails */
 	$last = read_config_option($key);
@@ -9225,12 +9277,7 @@ function debounce_run_notification($id, $frequency = 7200) {
    sets under the row lock, and the connection counts matched rows, so this
    request wins only when it inserted the row or found it outside the window. */
 function debounce_claim_notification($id, $frequency = 7200) {
-	$full = 'debounce_' . $id;
-	$key  = substr($full, 0, 50);
-
-	if ($full !== $key) {
-		cacti_debug_backtrace("ERROR: debounce key was truncated from $full to $key");
-	}
+	$key = debounce_notification_key($id);
 
 	$now = time();
 
@@ -9244,11 +9291,13 @@ function debounce_claim_notification($id, $frequency = 7200) {
 
 	/* as in debounce_run_notification(), a value that is not a timestamp does
 	   not hold the key. CASE keeps strict mode from casting such a value. */
-	db_execute_prepared('UPDATE settings
+	db_execute_prepared(
+		'UPDATE settings
 		SET value = ?
 		WHERE name = ?
 		AND CASE WHEN value REGEXP \'^[0-9]+$\' THEN CAST(value AS UNSIGNED) < ? ELSE 1 END',
-		array($now, $key, $now - $frequency));
+		array($now, $key, $now - $frequency)
+	);
 
 	return (db_affected_rows() == 1);
 }

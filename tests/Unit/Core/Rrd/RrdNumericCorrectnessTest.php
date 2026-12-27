@@ -221,3 +221,72 @@ it('treats only an empty value or the marker as unbounded', function () {
 	// '0' is a real ceiling and must survive into the correction.
 	expect(chain_result('-5', '0', 3))->toBe('0');
 });
+
+it('renders empty query fields for graph labels but keeps missing fields and suggested value fallbacks', function () {
+	$lib = dirname(__DIR__, 4) . '/lib/';
+	$functions = file_get_contents($lib . 'functions.php');
+	$variables = file_get_contents($lib . 'variables.php');
+	$code = <<<'PHP'
+	namespace GraphLabelFixture;
+	const SQL_NO_CACHE = '';
+	const VALID_HOST_FIELDS = 'description';
+	function db_fetch_row_prepared($sql, $params) { return array(); }
+	function db_fetch_assoc_prepared($sql, $params) {
+		return array(
+			array('field_name' => 'name', 'field_value' => 'Ethernet'),
+			array('field_name' => 'blank', 'field_value' => '   '),
+			array('field_name' => 'alias', 'field_value' => ''),
+			array('field_name' => 'speed', 'field_value' => '0')
+		);
+	}
+	function read_config_option($name, $force = false) { return 4; }
+	function api_plugin_hook_function($name, $data) { return $data; }
+	PHP;
+	foreach (array('cacti_sizeof', 'stri_replace') as $name) {
+		$code .= \test_php_function_source($functions, $name);
+	}
+	foreach (array('substitute_snmp_query_data', 'substitute_host_data', 'null_out_substitutions', 'expand_title') as $name) {
+		$code .= \test_php_function_source($variables, $name);
+	}
+	eval($code . \test_php_function_source(rrd_source(), 'rrd_substitute_host_query_data'));
+
+	$graph = array('host_id' => 7, 'snmp_query_id' => 9, 'snmp_index' => 'eth0');
+	$label = '|query_name|/|QUERY_BLANK|/|query_alias|/|query_speed|/|query_missing|';
+	expect(\GraphLabelFixture\expand_title(7, 9, 'eth0', $label))->toBe('Ethe///0/|query_missing|')
+		->and(\GraphLabelFixture\rrd_substitute_host_query_data($label, $graph, array()))->toBe('Ethernet///0/|query_missing|')
+		->and(\GraphLabelFixture\rrd_substitute_host_query_data('port |QUERY_ALIAS|', array('host_id' => 7), $graph))->toBe('port ')
+		->and(\GraphLabelFixture\substitute_snmp_query_data('|query_alias|', 7, 9, 'eth0'))->toBe('|query_alias|');
+});
+
+test('automatic graph windows follow successive poller runs while explicit ends stay fixed', function () {
+	require_once dirname(__DIR__, 3) . '/Helpers/PhpSource.php';
+	$source = file_get_contents(dirname(__DIR__, 4) . '/lib/rrd.php');
+	$block = \test_php_block_source($source, "if (empty(\$graph_data_array['graph_end']))", 'function rrdtool_function_graph(');
+	$fixture = <<<'PHP'
+	namespace GraphWindowFixture;
+	function time() { return 1700000000; }
+	function read_config_option($key, $force = false) {
+		static $cached = 1699999600;
+		if ($key === 'poller_interval') {
+			return 300;
+		}
+		if ($force) {
+			$cached = $GLOBALS['graph_fixture_last_run'];
+		}
+		return $cached;
+	}
+	function windowEnd($end) {
+		$graph_data_array = array('graph_start' => -86400, 'graph_end' => $end);
+	PHP;
+	eval($fixture . $block . 'return $graph_data_array["graph_end"]; }');
+
+	try {
+		$GLOBALS['graph_fixture_last_run'] = 1699999900;
+		expect(\GraphWindowFixture\windowEnd(0))->toBe(-100);
+		$GLOBALS['graph_fixture_last_run'] = 1699999990;
+		expect(\GraphWindowFixture\windowEnd(0))->toBe(-10)
+			->and(\GraphWindowFixture\windowEnd(1699999400))->toBe(1699999400);
+	} finally {
+		unset($GLOBALS['graph_fixture_last_run']);
+	}
+});

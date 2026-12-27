@@ -296,6 +296,19 @@ function poller_php_binary($configured_binary) {
 }
 
 /**
+ * Return the selected collector setting and path if it cannot be launched.
+ */
+function poller_collector_preflight($poller_type, $spine_path, $php_path) {
+	[$name, $path] = ((string) $poller_type === '2')
+		? array('path_spine', (string) $spine_path)
+		: array('path_php_binary', (string) $php_path);
+
+	clearstatcache(true, $path);
+
+	return ($path !== '' && is_file($path) && is_executable($path)) ? null : array($name, $path);
+}
+
+/**
  * Builds the discrete arguments used to start the main poller from cactid.
  *
  * @param string $base_path Cacti installation path.
@@ -808,7 +821,15 @@ function poller_expire_incomplete_rows($retention, &$failed = null) {
  *
  * @return (int) - The number of rrdfiles processed
  */
-function process_poller_output(&$rrdtool_pipe, $remainder = 0, &$deferred = null, &$consumed = null, $after = null, $blocked_paths = array()) {
+function process_poller_output(
+	&$rrdtool_pipe,
+	$remainder = 0,
+	&$deferred = null,
+	&$consumed = null,
+	$after = null,
+	$blocked_paths = array(),
+	$rrd_field_names = null
+) {
 	global $config, $debug;
 
 	$deferred = false;
@@ -820,8 +841,7 @@ function process_poller_output(&$rrdtool_pipe, $remainder = 0, &$deferred = null
 		return 0;
 	}
 
-	static $rrd_field_names = array();
-	static $checked_bad     = false;
+	static $checked_bad = false;
 
 	include_once($config['library_path'] . '/rrd.php');
 
@@ -870,12 +890,17 @@ function process_poller_output(&$rrdtool_pipe, $remainder = 0, &$deferred = null
 		$results = array_merge($results, $tail);
 	}
 
-	if (!cacti_sizeof($rrd_field_names)) {
-		$rrd_field_names = array_rekey(
-			db_fetch_assoc_prepared('SELECT ' . SQL_NO_CACHE . '
+	// An empty field map is valid for this drain. A failed lookup must leave samples pending.
+	if ($rrd_field_names === null) {
+		$mappings = db_fetch_assoc_prepared('SELECT ' . SQL_NO_CACHE . '
 				CONCAT(data_template_id, "_", data_name) AS keyname, data_source_names AS data_source_name
-				FROM poller_data_template_field_mappings'),
-			'keyname', array('data_source_name'));
+				FROM poller_data_template_field_mappings');
+		if ($mappings === false) {
+			cacti_log('ERROR: Unable to load poller field mappings. Pending samples were retained.', false, 'POLLER');
+			$deferred = true;
+			return 0;
+		}
+		$rrd_field_names = array_rekey($mappings, 'keyname', array('data_source_name'));
 	}
 
 	if (cacti_sizeof($results)) {
@@ -1196,7 +1221,15 @@ function process_poller_output(&$rrdtool_pipe, $remainder = 0, &$deferred = null
 				WHERE end_time = "0000-00-00"');
 
 			if ($full_page) {
-				$rrds_processed += process_poller_output($rrdtool_pipe, $max_rows, $deferred, $child_consumed, $next, $blocked_paths);
+				$rrds_processed += process_poller_output(
+					$rrdtool_pipe,
+					$max_rows,
+					$deferred,
+					$child_consumed,
+					$next,
+					$blocked_paths,
+					$rrd_field_names
+				);
 				$consumed += $child_consumed;
 
 				if ($deferred) {
@@ -1344,6 +1377,9 @@ function update_resource_cache($poller_id = 1) {
 
 		if (cacti_sizeof($files_and_dirs)) {
 			foreach($files_and_dirs as $path) {
+				if (should_ignore_from_replication($path) || ($path === '.github' && is_dir($mpath . '/plugins/' . $path))) {
+					continue;
+				}
 				if (is_dir($mpath . '/plugins/' . $path)) {
 					if (file_exists($mpath . '/plugins/' . $path . '/INFO')) {
 						$info = parse_ini_file($mpath . '/plugins/' . $path . '/INFO', true);
@@ -1403,7 +1439,7 @@ function update_resource_cache($poller_id = 1) {
 		$cache = db_fetch_assoc('SELECT path FROM poller_resource_cache');
 		if (cacti_sizeof($cache)) {
 			foreach($cache as $item) {
-				if (!file_exists($item['path'])) {
+				if (should_ignore_from_replication($item['path']) || !file_exists($mpath . '/' . $item['path'])) {
 					db_execute_prepared('DELETE FROM poller_resource_cache
 						WHERE `path` = ?',
 						array($item['path']));
@@ -1423,6 +1459,9 @@ function update_resource_cache($poller_id = 1) {
 
 		if (cacti_sizeof($plugin_paths)) {
 			foreach ($plugin_paths as $path) {
+				if (should_ignore_from_replication($path['path'])) {
+					continue;
+				}
 				$paths[$path['resource_type']] = array('recursive' => false, 'path' => dirname($mpath . '/' . $path['path']));
 			}
 		}
@@ -1454,6 +1493,15 @@ function update_resource_cache($poller_id = 1) {
  */
 function cache_in_path($path, $type, $recursive = true) {
 	global $config;
+
+	// Configured resource directories can include a trailing slash.
+	$path = rtrim($path, '/') ?: '/';
+
+	// Only compare install-relative paths, not the parents of an external scan root.
+	$prefix = rtrim($config['base_path'], '/') . '/';
+	if (str_starts_with($path, $prefix) && should_ignore_from_replication(substr($path, strlen($prefix)))) {
+		return;
+	}
 
 	if (is_dir($path)) {
 		$curr_md5      = md5sum_path($path, $recursive);
@@ -1536,7 +1584,8 @@ function update_db_from_path($path, $type, $recursive = true) {
 		$pobject = dir($path);
 
 		while (($entry = $pobject->read()) !== false) {
-			if (!should_ignore_from_replication($entry)) {
+			if (!should_ignore_from_replication($entry)
+				&& !($entry === '.github' && is_dir($path . DIRECTORY_SEPARATOR . $entry))) {
 				$spath = ltrim(trim(str_replace($config['base_path'], '', $path), '/ \\') . '/' . $entry, '/ \\');
 
 				if (is_dir($path . DIRECTORY_SEPARATOR . $entry)) {
@@ -1585,7 +1634,9 @@ function update_db_from_path($path, $type, $recursive = true) {
 
 		$pobject->close();
 	} else {
-		if (!should_ignore_from_replication($path)) {
+		$prefix = rtrim($config['base_path'], '/') . '/';
+		$relative = str_starts_with($path, $prefix) ? substr($path, strlen($prefix)) : basename($path);
+		if (!should_ignore_from_replication($relative)) {
 			$pathinfo = pathinfo($path);
 			if (isset($pathinfo['extension'])) {
 				$extension = strtolower($pathinfo['extension']);
@@ -1767,7 +1818,8 @@ function md5sum_path($path, $recursive = true) {
 	$excluded_extensions = array('tar', 'gz', 'zip', 'tgz', 'ttf', 'z', 'exe', 'pack', 'swp', 'swo');
 
     while (($entry = $pobject->read()) !== false) {
-		if (!should_ignore_from_replication($entry)) {
+		if (!should_ignore_from_replication($entry)
+			&& !($entry === '.github' && is_dir($path . DIRECTORY_SEPARATOR . $entry))) {
 			$pathinfo = pathinfo($entry);
 			if (isset($pathinfo['extension'])) {
 				$extension = strtolower($pathinfo['extension']);
@@ -2921,8 +2973,27 @@ function remote_poller_up($poller_id) {
 }
 
 function should_ignore_from_replication($path) {
-	$entry = basename($path);
-	return ($entry == '.' || $entry == '..' || $entry == '.git' || $entry == '');
+	$path = str_replace('\\', '/', $path);
+
+	// A standalone .github is a valid filename. Skip the workflow directory and its contents.
+	if (str_contains('/' . $path, '/.github/')) {
+		return true;
+	}
+
+	foreach (explode('/', $path) as $entry) {
+		if (in_array($entry, array(
+			'', '.', '..', 'tests', '.git', '.gitignore', '.gitattributes', '.gitmodules',
+			'.travis.yml', '.htaccess.dist', '.mdl_style.rb', '.mdlrc', '.githooks', '.editorconfig',
+			'.php-cs-fixer.php', 'phpunit.xml', 'phpunit-symfony.xml', 'phpunit-audit.xml', 'phpunit-csv.xml',
+			'deptrac.yaml', 'infection.json5', 'tsconfig.json', 'mise.toml', '.semgrepignore', '.symfony.insight.yaml',
+			'sonar-project.properties', '.dockerignore', '.node-version', '.snyk',
+			'phpstan.neon', 'phpstan-baseline.neon', 'phpstan-sql-baseline.neon'
+		), true)) {
+			return true;
+		}
+	}
+
+	return false;
 }
 
 function get_remote_poller_ids_from_graphs(&$graphs) {
