@@ -13,6 +13,7 @@ import time
 from cli_parity_scenarios import QUIET, ROOT, clock_free, install_original, normalise, run
 
 PREFIX = 'kadupul_parity_graph_'
+HOST_SELECTOR = 'tests/Fixtures/legacy-cli/reapply_names.php'
 TITLES_ORIGINAL = 'tests/Fixtures/legacy-cli/poller_graphs_reapply_names.php'
 TITLES_SHIM = 'cli/poller_graphs_reapply_names.php'
 TITLES_UTILITY = 'Kadupul Reapply graph Names Utility'
@@ -2317,6 +2318,7 @@ def verify_rs_differences(harness, check):
 def verify_graph_parity(harness, check):
     install_original(harness, POE_ORIGINAL)
     install_original(harness, RS_ORIGINAL)
+    install_original(harness, HOST_SELECTOR)
     install_original(harness, TITLES_ORIGINAL)
     install_original(harness, SOURCES_ORIGINAL)
     install_original(harness, REORDER_ORIGINAL)
