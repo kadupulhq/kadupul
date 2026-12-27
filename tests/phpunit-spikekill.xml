@@ -6,6 +6,7 @@
       <file>Unit/Core/Rrd/RrdOutputTrailerTest.php</file>
       <file>./Unit/Core/Poller/SystemMibRecordTest.php</file>
       <file>Unit/Core/Rrd/RrdWindowsOneShotTest.php</file>
+      <file>Unit/Core/Rrd/RrdToolVersionTest.php</file>
       <file>./Unit/ImportDataSourceItemValidationTest.php</file>
       <file>./Unit/ImportDataSourceItemOverrideTest.php</file>
       <file>Unit/Core/Rrd/RrdCommandFailuresNativeTest.php</file>
