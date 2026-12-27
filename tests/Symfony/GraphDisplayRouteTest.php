@@ -11,8 +11,10 @@ use Kadupul\Graphing\Infrastructure\Legacy\GraphDisplayPage;
 use Kadupul\Kernel;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Infrastructure\Symfony\InstallationContext;
+use Symfony\Bridge\Twig\Extension\TranslationExtension;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\Translation\IdentityTranslator;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\TwigFunction;
@@ -22,6 +24,7 @@ test('graph utility links stay under the installation', function (string $config
     $configuration->method('values')->willReturn(['url_path' => $configuredPath]);
     $installation = new InstallationContext($configuration, new RequestStack());
     $twig = new Environment(new FilesystemLoader(dirname(__DIR__, 2) . '/templates'));
+    $twig->addExtension(new TranslationExtension(new IdentityTranslator()));
     $twig->addFunction(new TwigFunction('installation_path', $installation->path(...)));
 
     $html = $twig->load('graphing/display/detail.html.twig')->renderBlock('row_open', [

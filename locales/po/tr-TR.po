@@ -887,67 +887,67 @@ msgstr "Beyaz Liste Doğrulaması Başarısız Oldu. Düzeltmek için CLI betiğ
 msgid "White List Verification Succeeded."
 msgstr "Beyaz Liste Doğrulaması Başarılı."
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "CSV Export"
 msgstr "CSV Dışa Aktar"
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Click to view just this Graph in Real-time"
 msgstr "Sadece bu Grafiği Gerçek Zamanlı olarak görüntülemek için tıklayın"
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Edit Graph Template"
 msgstr "Grafik Şablonu Düzenle"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "GRAPH DOES NOT EXIST"
 msgstr "GRAFİK YOK"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Data"
 msgstr "Grafik Verileri"
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Graph Details, Zooming and Debugging Utilities"
 msgstr "Grafik Ayrıntıları, Yakınlaştırma ve Hata Ayıklama Araçları"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Source/Properties"
 msgstr "Grafik Kaynağı / Özellikler"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Utility View"
 msgstr "Grafik Yardımcı Programı Görünümü"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "Not Checked"
 msgstr "İşaretlenmemiş"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Command:"
 msgstr "RRDtool Komutu:"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool Graph Sözdizimi"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Says:"
 msgstr "RRDtool Diyor ki:"
 
-#: graph.php
+#: templates/graphing/display/messages.txt.twig
 msgid "The Graph you requested does not exist."
 msgstr "İstediğiniz Grafik mevcut değil."
 
-#: graph.php
+#: templates/graphing/display/messages.txt.twig
 msgid "This Graph has no stored data to zoom into."
 msgstr "Bu Grafiğin yakınlaştırılacak depolanmış verisi yok."
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/overview-script.html.twig
 msgid "Utility View"
 msgstr "Yardımcı Program Görünümü"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Viewing Graph"
 msgstr "Grafiği Görüntüleme"
 
@@ -989,7 +989,7 @@ msgstr "Resim Önbellek Dizini mevcut değil. Lütfen önce onu oluşturun ve iz
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Görüntü Önbelleği Dizini yazılabilir değil. Lütfen izinleri ayarlayın ve sonra başka bir Gerçek Zamanlı grafik açmayı deneyin."
 
-#: graph_realtime.php lib/graph_media.php lib/rrd.php
+#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul Poller henüz çalışmadı."
 

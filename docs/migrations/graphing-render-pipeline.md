@@ -21,7 +21,7 @@ is unrelated to the `GraphRequest` proposed here, and the existing
   `cacti_system_zone_set()` without restoring the caller's zone.
 - R0 to R8 and R10 to R13 are not implemented.
 - #1708 did part of R9 in a different shape: `graph_image.php` and
-  `graph_json.php` call `graph_media_serve()` in `lib/graph_media.php`, which
+  `graph_json.php` call `NativeGraphMedia::serve()`, which
   runs `Graphing/Infrastructure/Symfony/Controller/GraphMediaController` with a
   `Graphing/Infrastructure/Legacy/GraphMediaRequest` in the same process. There
   is no `GraphRequestFromLegacyRequest.php` and no `app.php` image route.

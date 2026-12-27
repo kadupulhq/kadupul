@@ -886,67 +886,67 @@ msgstr "Hubinta Liiska Cad way fashilantay. Fuli iskiriibka CLI ee input_whiteli
 msgid "White List Verification Succeeded."
 msgstr "Hubinta Liiska Cad waa lagu guuleystay."
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "CSV Export"
 msgstr "Dhoofinta CSV"
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Click to view just this Graph in Real-time"
 msgstr "Guji si aad u daawato Jaantuskan oo keliya waqtiga dhabta ah"
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Edit Graph Template"
 msgstr "Wax ka beddel Qaabka Jaantuska"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "GRAPH DOES NOT EXIST"
 msgstr "JAANTUSKU MA JIRO"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Data"
 msgstr "Xogta Jaantuska"
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Graph Details, Zooming and Debugging Utilities"
 msgstr "Faahfaahinta Jaantuska, Soo-dhowaynta iyo Qalabka Cilad-saarista"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Source/Properties"
 msgstr "Isha/Sifooyinka Jaantuska"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Utility View"
 msgstr "Muuqaalka Qalabka Jaantuska"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "Not Checked"
 msgstr "Lama hubin"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Command:"
 msgstr "Amarka RRDtool:"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Graph Syntax"
 msgstr "Qaab-qoraalka Jaantuska RRDtool"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Says:"
 msgstr "RRDtool waxay leedahay:"
 
-#: graph.php
+#: templates/graphing/display/messages.txt.twig
 msgid "The Graph you requested does not exist."
 msgstr "Jaantuska aad codsatay ma jiro."
 
-#: graph.php
+#: templates/graphing/display/messages.txt.twig
 msgid "This Graph has no stored data to zoom into."
 msgstr "Jaantuskan ma laha xog kaydsan oo la soo dhaweeyo."
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/overview-script.html.twig
 msgid "Utility View"
 msgstr "Muuqaalka Qalabka"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Viewing Graph"
 msgstr "Daawashada Jaantuska"
 
@@ -988,7 +988,7 @@ msgstr "Galka Kaydinta Sawirrada ma jiro. Fadlan marka hore abuur oo deji ogolaa
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Galka Kaydinta Sawirrada wax laguma qori karo. Fadlan deji ogolaanshaha ka dibna isku day inaad furto jaantus kale oo waqtiga dhabta ah."
 
-#: graph_realtime.php lib/graph_media.php lib/rrd.php
+#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Poller-ka Kadupul weli ma shaqayn."
 

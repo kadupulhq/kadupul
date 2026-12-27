@@ -886,67 +886,67 @@ msgstr "হোয়াইট লিস্ট যাচাইকরণ ব্যর
 msgid "White List Verification Succeeded."
 msgstr "হোয়াইট লিস্ট যাচাইকরণ সফল হয়েছে।"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "CSV Export"
 msgstr "CSV এক্সপোর্ট"
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Click to view just this Graph in Real-time"
 msgstr "কেবল এই গ্রাফটিকে রিয়েল-টাইমে দেখতে ক্লিক করুন"
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Edit Graph Template"
 msgstr "গ্রাফ টেমপ্লেট সম্পাদনা করুন"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "GRAPH DOES NOT EXIST"
 msgstr "গ্রাফ বিদ্যমান নেই"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Data"
 msgstr "গ্রাফ ডেটা"
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Graph Details, Zooming and Debugging Utilities"
 msgstr "গ্রাফের বিবরণ, জুমিং এবং ডিবাগিং ইউটিলিটিসমূহ"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Source/Properties"
 msgstr "গ্রাফ সোর্স/বৈশিষ্ট্যসমূহ"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Utility View"
 msgstr "গ্রাফ ইউটিলিটি ভিউ"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "Not Checked"
 msgstr "পরীক্ষা করা হয়নি"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Command:"
 msgstr "RRDtool কমান্ড:"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool গ্রাফ সিনট্যাক্স"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Says:"
 msgstr "RRDtool বলে:"
 
-#: graph.php
+#: templates/graphing/display/messages.txt.twig
 msgid "The Graph you requested does not exist."
 msgstr "আপনার অনুরোধকৃত গ্রাফটি বিদ্যমান নেই।"
 
-#: graph.php
+#: templates/graphing/display/messages.txt.twig
 msgid "This Graph has no stored data to zoom into."
 msgstr "এই গ্রাফটিতে জুম করার জন্য কোনো সংরক্ষিত ডেটা নেই।"
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/overview-script.html.twig
 msgid "Utility View"
 msgstr "ইউটিলিটি ভিউ"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Viewing Graph"
 msgstr "গ্রাফ দেখা হচ্ছে"
 
@@ -988,7 +988,7 @@ msgstr "ইমেজ ক্যাশ ডিরেক্টরিটি বিদ
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "ইমেজ ক্যাশ ডিরেক্টরিটি লিখনযোগ্য নয়। অনুগ্রহ করে অনুমতি সেট করুন এবং তারপর আরেকটি রিয়েল-টাইম গ্রাফ খোলার চেষ্টা করুন।"
 
-#: graph_realtime.php lib/graph_media.php lib/rrd.php
+#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul পোলার এখনো চলেনি।"
 
