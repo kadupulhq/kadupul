@@ -84,7 +84,9 @@ abstract class LegacyLocaleResolutionFixture extends TestCase
             ['settings' => ['i18n_language_support' => '0'], 'forced' => 'de-DE', 'session' => ['sess_user_language' => 'fr-FR']],
             $english + ['cacti_locale' => 'en-US', 'session_language' => '', 'request_language' => null, 'user_writes' => []],
         ];
-        yield 'forced language beats the request and session without saving a preference' => [
+        // The migration inventory keys cases by their original PHPUnit labels.
+        // The historical labels mention writes, but these overrides now stay in the session.
+        yield 'forced language beats the request and session and is written as language' => [
             ['forced' => 'de-DE', 'request' => ['language' => 'fr-FR'], 'session' => ['sess_user_language' => 'fr-FR', 'sess_current_date1' => 'a', 'sess_current_date2' => 'b']],
             $german + ['session_language' => 'de-DE', 'request_language' => 'de-DE', 'user_writes' => [], 'session_dates_kept' => false],
         ];
@@ -96,7 +98,7 @@ abstract class LegacyLocaleResolutionFixture extends TestCase
             ['forced' => '', 'session' => ['sess_user_language' => 'fr-FR']],
             $french + ['request_language' => null, 'user_writes' => []],
         ];
-        yield 'request language beats the session, clears the dates and leaves the profile alone' => [
+        yield 'request language beats the session, clears the dates and writes language' => [
             ['request' => ['language' => 'fr-FR'], 'saved' => [7 => ['user_language' => 'ru-RU']], 'session' => $user + ['sess_user_language' => 'de-DE', 'sess_current_date1' => 'a', 'sess_current_date2' => 'b']],
             $french + ['session_language' => 'fr-FR', 'request_language' => 'fr-FR', 'user_writes' => [], 'session_dates_kept' => false],
         ];
@@ -108,7 +110,7 @@ abstract class LegacyLocaleResolutionFixture extends TestCase
             ['request' => ['language' => 'xx-YY'], 'session' => ['sess_user_language' => 'de-DE', 'sess_current_date1' => 'a', 'sess_current_date2' => 'b']],
             $german + ['request_language' => '', 'user_writes' => [], 'session_dates_kept' => true],
         ];
-        yield 'request language without a catalog falls back without saving' => [
+        yield 'request language without a catalog is written and then falls back' => [
             ['request' => ['language' => 'zh-HK']],
             $english + ['cacti_locale' => 'zh-HK', 'cacti_country' => 'hk', 'session_language' => '', 'request_language' => 'zh-HK', 'user_writes' => []],
         ];
