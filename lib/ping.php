@@ -185,7 +185,7 @@ class Net_Ping
                 } else {
                     $result = shell_exec('ping -W ' . ceil($this->timeout / 1000) . ' -c ' . $this->retries . ' -p ' . $pattern . ' ' . cacti_escapeshellarg($this->host['hostname']) . ' 2>&1');
 
-                    if (strpos($result, 'unknown host') !== false || strpos($result, 'Address family') !== false) {
+                    if (strpos((string) $result, 'unknown host') !== false || strpos((string) $result, 'Address family') !== false) {
                         if (file_exists('/usr/bin/ping6')) {
                             $ping_path = '/usr/bin/ping6';
                         } elseif (file_exists('/usr/sbin/ping6')) {
@@ -200,7 +200,7 @@ class Net_Ping
             }
 
             if (strtoupper(substr(PHP_OS, 0, 3)) !== 'WIN') {
-                $position = strpos($result, 'min/avg/max');
+                $position = strpos((string) $result, 'min/avg/max');
 
                 if ($position > 0) {
                     $output  = trim(str_replace(' ms', '', substr($result, $position)));
@@ -218,7 +218,7 @@ class Net_Ping
                     return false;
                 }
             } else {
-                $position = strpos($result, 'Minimum');
+                $position = strpos((string) $result, 'Minimum');
 
                 if ($position > 0) {
                     $output  = trim(substr($result, $position));

@@ -7,10 +7,10 @@ cmd_exec	./cli/batchgapfix.php:305	    $process = proc_open($args, array(0 => ST
 cmd_exec	./cli/batchgapfix.php:394	        exec($command, $output, $return_var);
 cmd_exec	./cli/float_rrdfiles.php:677	    return proc_open($args, array(0 => STDIN, 1 => STDOUT, 2 => STDERR), $pipes);
 cmd_exec	./cli/push_out_hosts.php:51	    passthru($command, $exit_code);
-cmd_exec	./cli/splice_rrd.php:227	$response = shell_exec($rrdtool);
+cmd_exec	./cli/splice_rrd.php:227	$response = (string) shell_exec($rrdtool);
 cmd_exec	./cli/update_heartbeat.php:272	            $result = exec($command, $output, $return_code);
 cmd_exec	./lib/database.php:2826	    $process = proc_open(trim($cmd_string), $descriptors, $pipes, null, $env);
-cmd_exec	./lib/dsstats.php:1111	    $process = proc_open($command, $fds, $pipes);
+cmd_exec	./lib/dsstats.php:1107	    $process = proc_open($command, $fds, $pipes);
 cmd_exec	./lib/functions.php:2601	                $output = shell_exec($script_path);
 cmd_exec	./lib/functions.php:2619	                    $output = shell_exec($php . ' -q ' . $script);
 cmd_exec	./lib/functions.php:2939	                        $output = shell_exec($script_path);
@@ -67,9 +67,6 @@ cmd_exec	./lib/utility.php:1805	        exec('wmic os get SizeStoredInPagingFile
 cmd_exec	./lib/utility.php:1806	        exec('wmic os get TotalVirtualMemorySize', $memInfo['TotalVirtualMemorySize']);
 cmd_exec	./lib/utility.php:1807	        exec('wmic os get TotalVisibleMemorySize', $memInfo['TotalVisibleMemorySize']);
 cmd_exec	./lib/utility.php:1839	            exec('/usr/bin/free', $output, $exit_code);
-cmd_exec	./lib/utility.php:1892	    $json     = shell_exec($php . ' -q ' . $php_file);
-cmd_exec	./lib/utility.php:1962	    $json     = shell_exec($php . ' -q ' . $php_file);
-cmd_exec	./lib/utility.php:2098	    $json     = shell_exec($php . ' -q ' . $php_file);
 cmd_exec	./poller_boost.php:950	        $process = proc_open($arguments, $descriptors, $pipes);
 cmd_exec	./poller_spikekill.php:241	            $response = exec(cacti_escapeshellcmd(read_config_option('path_php_binary')) . ' -q ' .
 cmd_exec	./remote_agent.php:497	                                        $cactiphp = @proc_open(array(
@@ -281,11 +278,11 @@ dynamic_include	./lib/api_device.php:1313	    include_once($config['base_path'] 
 dynamic_include	./lib/api_device.php:1314	    include_once($config['base_path'] . '/lib/variables.php');
 dynamic_include	./lib/api_device.php:1315	    include_once($config['base_path'] . '/lib/data_query.php');
 dynamic_include	./lib/api_device.php:1316	    include_once($config['base_path'] . '/lib/rrd.php');
-dynamic_include	./lib/boost.php:1519	    include($config['include_path'] . '/global_arrays.php');
-dynamic_include	./lib/boost.php:1796	        include_once($config['library_path'] . '/poller.php');
-dynamic_include	./lib/boost.php:375	        include_once($config['library_path'] . '/poller.php');
-dynamic_include	./lib/boost.php:507	    include_once($config['library_path'] . '/poller.php');
-dynamic_include	./lib/boost.php:881	    include_once($config['library_path'] . '/rrd.php');
+dynamic_include	./lib/boost.php:1468	    include($config['include_path'] . '/global_arrays.php');
+dynamic_include	./lib/boost.php:1745	        include_once($config['library_path'] . '/poller.php');
+dynamic_include	./lib/boost.php:367	        include_once($config['library_path'] . '/poller.php');
+dynamic_include	./lib/boost.php:489	    include_once($config['library_path'] . '/poller.php');
+dynamic_include	./lib/boost.php:842	    include_once($config['library_path'] . '/rrd.php');
 dynamic_include	./lib/data_query.php:2209	    include_once($config['library_path'] . '/sort.php');
 dynamic_include	./lib/data_query.php:2663	    include_once($config['library_path'] . '/variables.php');
 dynamic_include	./lib/data_query.php:713	    include_once($config['library_path'] . '/xml.php');
@@ -294,8 +291,8 @@ dynamic_include	./lib/data_query.php:94	    include_once($config['library_path']
 dynamic_include	./lib/data_query.php:95	    include_once($config['library_path'] . '/utility.php');
 dynamic_include	./lib/data_query.php:970	    include_once($config['library_path'] . '/snmp.php');
 dynamic_include	./lib/database.php:289	        include($config['base_path'] . '/include/config.php');
-dynamic_include	./lib/dsstats.php:1014	        include_once($config['base_path'] . '/lib/rrd.php');
-dynamic_include	./lib/dsstats.php:1058	        include_once($config['library_path'] . '/poller.php');
+dynamic_include	./lib/dsstats.php:1010	        include_once($config['base_path'] . '/lib/rrd.php');
+dynamic_include	./lib/dsstats.php:1054	        include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/export.php:447		include_once($config['library_path'] . '/vdef.php');
 dynamic_include	./lib/functions.php:5470	    include_once($config['base_path'] . '/include/global_session.php');
 dynamic_include	./lib/functions.php:5473	        include_once($config['base_path'] . '/include/bottom_footer.php');
@@ -475,8 +472,8 @@ fs_write	./cli/splice_rrd.php:873		return file_put_contents($xmlfile, $output);
 fs_write	./include/global_languages.php:972	        file_put_contents($config['i18n_log'], $text . $eol, $mode);
 fs_write	./include/global_languages.php:981	        file_put_contents($config['i18n_text_log'], $text . $eol, $mode);
 fs_write	./lib/api_device.php:3187	                        file_put_contents($new_xmlfile, $data);
-fs_write	./lib/boost.php:611	                            if ($fileptr = fopen($cache_file, 'rb')) {
-fs_write	./lib/boost.php:741	                        $handle    = @fopen($temp_file, 'xb');
+fs_write	./lib/boost.php:586	                            if ($fileptr = fopen($cache_file, 'rb')) {
+fs_write	./lib/boost.php:702	                        $handle    = @fopen($temp_file, 'xb');
 fs_write	./lib/clog_webapi.php:123	                $log_fh = fopen($logfile, 'w');
 fs_write	./lib/database.php:2637	    @file_put_contents($path, $text, FILE_APPEND | LOCK_EX);
 fs_write	./lib/database.php:2885	    if (!chmod($path, 0600) || file_put_contents($path, $contents) !== strlen($contents)) {

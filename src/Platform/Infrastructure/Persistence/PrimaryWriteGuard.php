@@ -37,7 +37,7 @@ final class PrimaryWriteGuard
         }
         foreach ([...$tables, ...self::AUTHORIZATION_TABLES] as $table) {
             // SHOW CREATE TABLE sees a temporary table that shadows the real one.
-            $definition = $database->fetchNumeric('SHOW CREATE TABLE ' . $database->quoteIdentifier($table));
+            $definition = $database->fetchNumeric('SHOW CREATE TABLE ' . $database->quoteSingleIdentifier($table));
             if ($definition === false || !is_string($definition[1] ?? null) || preg_match('/\n\) ENGINE=InnoDB\b/i', $definition[1]) !== 1) {
                 throw new \RuntimeException($operation . ' requires transactional tables.');
             }
