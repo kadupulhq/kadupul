@@ -3924,3 +3924,55 @@ function poller_collector_preflight($poller_type, $spine_path, $php_path)
 
     return ($path !== '' && is_file($path) && is_executable($path)) ? null : array($name, $path);
 }
+
+/**
+ * Parse the common DSStats and RRD Check command line, excluding the script name.
+ *
+ * @param list<string> $arguments
+ * @return array{bool, bool, string, int|string} Debug, force, process type and child ID.
+ */
+function poller_parse_rrd_options(array $arguments, callable $displayHelp, callable $displayVersion): array
+{
+    $debug = false;
+    $force = false;
+    $type = 'pmaster';
+    $child = 0;
+
+    foreach ($arguments as $parameter) {
+        // Both pollers historically take only the field after the first equals sign.
+        [$arg, $value] = strpos($parameter, '=') ? explode('=', $parameter, 3) : [$parameter, ''];
+
+        switch ($arg) {
+            case '-d':
+            case '--debug':
+                $debug = true;
+                break;
+            case '-f':
+            case '--force':
+                $force = true;
+                break;
+            case '--type':
+                $type = $value;
+                break;
+            case '--child':
+                $child = $value;
+                break;
+            case '--version':
+            case '-v':
+            case '-V':
+                $displayVersion();
+                exit(0);
+            case '--help':
+            case '-h':
+            case '-H':
+                $displayHelp();
+                exit(0);
+            default:
+                print 'ERROR: Invalid Parameter ' . $parameter . PHP_EOL . PHP_EOL;
+                $displayHelp();
+                exit(1);
+        }
+    }
+
+    return [$debug, $force, $type, $child];
+}

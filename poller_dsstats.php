@@ -19,15 +19,6 @@ require_once($config['base_path'] . '/lib/poller.php');
 require_once($config['base_path'] . '/lib/rrd.php');
 require_once($config['base_path'] . '/lib/dsstats.php');
 
-/* process calling arguments */
-$parms = $_SERVER['argv'];
-array_shift($parms);
-
-$debug          = false;
-$forcerun       = false;
-$type           = 'pmaster';
-$thread_id      = 0;
-
 global $rrd_files, $total_system, $total_user, $total_real, $total_dsses;
 global $user_time, $system_time, $real_time;
 
@@ -42,47 +33,11 @@ $real_time    = 0;
 
 $rrd_files    = 0;
 
-if (cacti_sizeof($parms)) {
-	foreach($parms as $parameter) {
-		if (strpos($parameter, '=')) {
-			list($arg, $value) = explode('=', $parameter);
-		} else {
-			$arg = $parameter;
-			$value = '';
-		}
-
-		switch ($arg) {
-		case '-d':
-		case '--debug':
-			$debug = true;
-			break;
-		case '-f':
-		case '--force':
-			$forcerun = true;
-			break;
-		case '--type':
-			$type = $value;
-			break;
-		case '--child':
-			$thread_id = $value;
-			break;
-		case '--version':
-		case '-v':
-		case '-V':
-			display_version();
-			exit(0);
-		case '--help':
-		case '-h':
-		case '-H':
-			display_help();
-			exit(0);
-		default:
-			print 'ERROR: Invalid Parameter ' . $parameter . PHP_EOL . PHP_EOL;
-			display_help();
-			exit(1);
-		}
-	}
-}
+[$debug, $forcerun, $type, $thread_id] = poller_parse_rrd_options(
+	array_slice($_SERVER['argv'], 1),
+	display_help(...),
+	display_version(...),
+);
 
 /**
  * Types include
