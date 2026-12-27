@@ -1,0 +1,1 @@
+- Restore multi-column sorting on legacy tables and drop saved columns that no longer appear in the table.\n
