@@ -621,10 +621,10 @@ function filter($clogAdmin, $selectedFile) {
 						</select>
 					</td>
 					<td>
-						<label for='refresh'><?php print __('Refresh');?></label>
+						<label for='refresh' id='log-refresh-label'><?php print __('Refresh');?></label>
 					</td>
 					<td>
-						<select id='refresh'>
+						<select id='refresh' aria-labelledby='log-refresh-label'>
 							<?php
 							foreach($page_refresh_interval AS $seconds => $display_text) {
 								print "<option value='" . $seconds . "'";

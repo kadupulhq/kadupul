@@ -104,15 +104,12 @@ label {
 	margin: 4px 0px 4px 0px;
 }
 
-.installSubSection {
-}
-
 .cactiInstallSectionTitleError {
 	color: red;
 }
 
 .cactiInstallSectionCode, .cactiInstallSqlResults {
-	font-family: consolas,courier new;
+	font-family: consolas,courier new,monospace;
 	border: 1px dashed #999;
 	margin: 10px;
 	padding: 5px;
@@ -178,9 +175,6 @@ label {
 	margin: 0 auto;
 }
 
-.cactiInstallSqlRow {
-}
-
 .cactiInstallSqlSuccess {
 	color: green !important;
 }
@@ -218,8 +212,6 @@ label {
 }
 
 .cactiInstallSectionNote {
-	font-family: consolas;
-	font-family: courier-new;
 	font-family: monospace;
 	font-style: italic;
 }
@@ -252,15 +244,12 @@ label {
 	left: 50%;
 	top: 45%;
 	z-index: 1;
-	width: 150px;
-	height: 150px;
 	margin: -75px 0 0 -75px;
 	border: 16px solid #f3f3f3;
 	border-radius: 50%;
 	border-top: 16px solid #3498db;
 	width: 120px;
 	height: 120px;
-	-webkit-animation: spin 2s linear infinite;
 	animation: spin 2s linear infinite;
 }
 
@@ -279,11 +268,6 @@ label {
   filter: blur(1px);
 }
 
-@-webkit-keyframes spin {
-  0% { -webkit-transform: rotate(0deg); }
-  100% { -webkit-transform: rotate(360deg); }
-}
-
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
@@ -292,15 +276,8 @@ label {
 /* Add animation to "page content" */
 .animate-bottom {
   position: relative;
-  -webkit-animation-name: animatebottom;
-  -webkit-animation-duration: 1s;
   animation-name: animatebottom;
   animation-duration: 1s
-}
-
-@-webkit-keyframes animatebottom {
-  from { bottom:-100px; opacity:0 }
-  to { bottom:0px; opacity:1 }
 }
 
 @keyframes animatebottom {
@@ -329,4 +306,8 @@ label {
   padding: 10px;
   vertical-align: top;
   display: table-cell;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cactiInstallLoaderSpinner, .animate-bottom { animation: none; }
 }

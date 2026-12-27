@@ -135,7 +135,10 @@ function grow_dhtml_trees() {
 			LIMIT 1');
 	}
 
-	print "<div class='cactiTreeSearch' style='white-space:nowrap'><label for='searcher' style='padding-right:4px;'>" . __('Search') . "</label><input type='text' class='ui-state-default ui-corner-all' id='searcher' style='padding:2px;font-size:12px;max-width:200px;' size='35'><hr></div>\n";
+	print "<div class='cactiTreeSearch' style='white-space:nowrap'>";
+	print "<label for='searcher' style='padding-right:4px;'>" . __('Search') . '</label>';
+	print "<input type='text' class='ui-state-default ui-corner-all' id='searcher'";
+	print " style='padding:2px;font-size:12px;max-width:200px;' size='35'><hr></div>\n";
 
 	$dhtml_tree = create_dhtml_tree();
 	if (cacti_sizeof($dhtml_tree)) {

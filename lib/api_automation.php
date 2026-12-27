@@ -2732,18 +2732,22 @@ function create_dq_graphs($host_id, $snmp_query_id, $rule) {
 	$snmp_query_array['snmp_query_graph_id'] = $rule['graph_type_id'];
 
 	# get all rule items
-	$automation_rule_items = db_fetch_assoc_prepared('SELECT *
+	$automation_rule_items = db_fetch_assoc_prepared(
+		'SELECT *
 		FROM automation_graph_rule_items AS agri
 		WHERE rule_id = ?
 		ORDER BY sequence',
-		array($rule['id']));
+		array($rule['id'])
+	);
 
 	$automation_rule_fields = array_rekey(
-		db_fetch_assoc_prepared('SELECT field
+		db_fetch_assoc_prepared(
+			'SELECT field
 			FROM automation_graph_rule_items AS agri
 			WHERE field != ""
 			AND rule_id = ?',
-			array($rule['id'])),
+			array($rule['id'])
+		),
 		'field', 'field'
 	);
 
