@@ -1,0 +1,1 @@
+- Keep the graph background and fit wide images to the printed page in the detailed graph view.
