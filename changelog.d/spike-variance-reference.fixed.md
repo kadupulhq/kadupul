@@ -1,0 +1,1 @@
+- Leave valid SpikeKill samples unchanged when there is no usable variance average.
