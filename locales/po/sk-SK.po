@@ -1052,7 +1052,7 @@ msgid "Clear Filters"
 msgstr "Vymazať filtre"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "Predvolené"
 
@@ -1882,7 +1882,7 @@ msgstr "Vstup dát pre túto metódu zrejme nie je na zozname povolených."
 msgid "Data Profiles"
 msgstr "Profily dát"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "Dotazy na dáta"
 
@@ -4577,8 +4577,8 @@ msgstr "Popisok pravej osi (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Režim pevných hraníc (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Riadky"
 
@@ -8152,10 +8152,6 @@ msgstr "Žiadne kritériá vytvárania stromu"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Nie je dostupné"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "Objekty"
 
 #: lib/api_automation.php
 msgid "Pattern"
