@@ -1057,7 +1057,7 @@ msgid "Clear Filters"
 msgstr "מחיקת מסננים"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "ברירת מחדל"
 
@@ -1887,7 +1887,7 @@ msgstr "נראה כי שיטת קלט הנתונים אינה מופיעה בר�
 msgid "Data Profiles"
 msgstr "פרופילי נתונים"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "שאילתות נתונים"
 
@@ -4582,8 +4582,8 @@ msgstr "תווית ציר ימני (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "מצב קשיח גבולות (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "שורות"
 
@@ -8157,10 +8157,6 @@ msgstr "אין קריטריונים ליצירת עץ"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "לא למעלה"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "אובייקט"
 
 #: lib/api_automation.php
 msgid "Pattern"
