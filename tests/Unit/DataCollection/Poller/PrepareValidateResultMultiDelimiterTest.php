@@ -19,7 +19,9 @@ require_once dirname(__DIR__, 3).'/Helpers/PhpSource.php';
 $source = file_get_contents(dirname(__DIR__, 4).'/lib/functions.php');
 if ($source === false) { throw new \RuntimeException('Unable to read production result helpers'); }
 if (!defined('POLLER_VERBOSITY_MEDIUM')) { define('POLLER_VERBOSITY_MEDIUM', 2); }
-function dsv_log(...$arguments) {}
+function dsv_log(...$arguments) {
+    $GLOBALS['validationMessage'] = $arguments[1];
+}
 foreach (['cacti_sizeof', 'is_hexadecimal', 'strip_alpha', 'normalize_poller_multi_value_result', 'prepare_validate_result'] as $function) {
     eval('namespace '.__NAMESPACE__.';'.test_php_function_source($source, $function));
 }
@@ -44,4 +46,16 @@ test('real validator normalizes complete field lists and preserves scalar contra
     ['U', 'U', true],
     ['00:00', '00:00', 0],
     ['unknown', 'U', false],
+]);
+
+test('field validation reports the result with single spaces', function (string $input, string $message) {
+    try {
+        prepare_validate_result($input);
+        expect($GLOBALS['validationMessage'])->toBe($message);
+    } finally {
+        unset($GLOBALS['validationMessage']);
+    }
+})->with([
+    ['users:14 load:0.42', 'data has 1 spaces and 2 fields which is okay'],
+    ['users:14 load', 'data has 1 spaces and 1 fields which is NOT okay'],
 ]);
