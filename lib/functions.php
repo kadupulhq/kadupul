@@ -9254,11 +9254,13 @@ function debounce_claim_notification($id, $frequency = 7200) {
 
 	/* as in debounce_run_notification(), a value that is not a timestamp does
 	   not hold the key. CASE keeps strict mode from casting such a value. */
-	db_execute_prepared('UPDATE settings
+	db_execute_prepared(
+		'UPDATE settings
 		SET value = ?
 		WHERE name = ?
 		AND CASE WHEN value REGEXP \'^[0-9]+$\' THEN CAST(value AS UNSIGNED) < ? ELSE 1 END',
-		array($now, $key, $now - $frequency));
+		array($now, $key, $now - $frequency)
+	);
 
 	return (db_affected_rows() == 1);
 }
