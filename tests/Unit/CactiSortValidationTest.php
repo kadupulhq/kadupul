@@ -89,6 +89,13 @@ test('get_order_string() fallback sanitization works', function () {
     set_request_var('sort_direction', 'ASC');
     expect(get_order_string())->toBe('');
 
+    // Without a registered list, a plain column still sorts and an expression does not.
+    set_request_var('sort_column', 'description');
+    set_request_var('sort_direction', 'DESC');
+    expect(get_order_string())->toBe('ORDER BY `description` DESC');
+    set_request_var('sort_column', 'SLEEP(1)');
+    expect(get_order_string())->toBe('');
+
     $page = get_order_string_page(false);
     $_SESSION['sort_data'][$page] = ['retired' => 'DESC'];
     set_request_var('sort_column', ['id']);
