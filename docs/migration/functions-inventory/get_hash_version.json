@@ -3,8 +3,8 @@
     "name": "get_hash_version",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 4951,
-        "end_line": 4956,
+        "start_line": 4972,
+        "end_line": 4977,
         "line_count": 6,
         "signature": {
             "parameters": [

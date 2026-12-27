@@ -3,8 +3,8 @@
     "name": "get_rrdtool_version",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7523,
-        "end_line": 7532,
+        "start_line": 7554,
+        "end_line": 7563,
         "line_count": 10,
         "signature": {
             "parameters": [
@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": false,
-        "fan_out": {"core": 16, "core_outside_functions_php": 16, "tests": 23, "plugins": 0},
+        "fan_out": {"core": 12, "core_outside_functions_php": 12, "tests": 24, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": ["version"],

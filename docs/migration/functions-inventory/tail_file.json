@@ -3,9 +3,9 @@
     "name": "tail_file",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 1726,
-        "end_line": 1791,
-        "line_count": 66,
+        "start_line": 1727,
+        "end_line": 1804,
+        "line_count": 78,
         "signature": {
             "parameters": [
                 {
@@ -70,19 +70,28 @@
                     "variadic": false,
                     "has_default": true,
                     "default": "true"
+                },
+                {
+                    "name": "include_devices",
+                    "type": null,
+                    "nullable": false,
+                    "by_ref": false,
+                    "variadic": false,
+                    "has_default": true,
+                    "default": "false"
                 }
             ],
             "return_type": null,
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 3, "core_outside_functions_php": 2, "tests": 1, "plugins": 0},
+        "fan_out": {"core": 6, "core_outside_functions_php": 5, "tests": 6, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],
             "superglobals": [],
             "session": {"references": 0, "keys": []},
-            "db_calls": {},
+            "db_calls": {"db_fetch_assoc": 1},
             "headers": [],
             "exits": [],
             "output": [],

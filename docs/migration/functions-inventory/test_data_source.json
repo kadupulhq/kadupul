@@ -3,8 +3,8 @@
     "name": "test_data_source",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 2486,
-        "end_line": 2955,
+        "start_line": 2507,
+        "end_line": 2976,
         "line_count": 470,
         "signature": {
             "parameters": [

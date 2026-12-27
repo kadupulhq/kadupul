@@ -3,8 +3,8 @@
     "name": "cacti_gethostinfo",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7470,
-        "end_line": 7473,
+        "start_line": 7501,
+        "end_line": 7504,
         "line_count": 4,
         "signature": {
             "parameters": [
