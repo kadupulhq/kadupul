@@ -910,6 +910,14 @@
       "optional": true,
       "type": null,
       "variadic": false
+    },
+    {
+      "by_ref": false,
+      "default": false,
+      "name": "include_devices",
+      "optional": true,
+      "type": null,
+      "variadic": false
     }
   ]
 }

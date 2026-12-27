@@ -516,6 +516,7 @@ function tail_file(
     mixed &$page_nr = 1,
     mixed &$total_rows = 0,
     mixed $matches = true,
+    mixed $include_devices = false,
 ): mixed {
     throw new LogicException('Static analysis symbols must not be executed.');
 }
