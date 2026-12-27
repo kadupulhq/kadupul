@@ -4,10 +4,12 @@
 
 """Exercise exact native catalog admission and reviewed compatibility boundaries."""
 
+import importlib.util
 import json
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import tempfile
@@ -240,6 +242,53 @@ class GettextCatalogIntegrityTest(unittest.TestCase):
         mise.chmod(0o755)
         environment = os.environ | {"PATH": str(build / "bin") + os.pathsep + os.environ["PATH"]}
         return build, environment
+
+    def test_pinned_build_checks_versions_before_changing_catalogs(self):
+        build, environment = self.catalog_build()
+        tool = build / "bin/xgettext"
+        tool.write_text('#!/bin/sh\necho "xgettext (GNU gettext-tools) 0.21"\n')
+        tool.chmod(0o755)
+        pot = build / "locales/po/cacti.pot"
+        pot.write_text("original")
+        result = subprocess.run(["sh", "locales/build_gettext.sh", "--pinned"], cwd=build,
+                                env=environment, capture_output=True, text=True, timeout=30)
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("requires GNU gettext 1.0 for xgettext", result.stderr)
+        self.assertEqual("original", pot.read_text())
+
+    def test_pinned_build_passes_original_catalog_to_merger(self):
+        build, environment = self.catalog_build()
+        pot = build / "locales/po/cacti.pot"
+        pot.write_text("original")
+        for name in ("xgettext", "msgmerge", "msgattrib", "msgfmt", "msgcat"):
+            tool = build / "bin" / name
+            real = shlex.quote(shutil.which(name))
+            tool.write_text(f'#!/bin/sh\nif [ "$1" = --version ]; then echo "{name} (GNU gettext-tools) 1.0"; '
+                            f'else exec {real} "$@"; fi\n')
+            tool.chmod(0o755)
+        (build / "bin/mise").write_text('#!/bin/sh\nset -eu\ncp "$6/cacti.pot" saved.pot\n')
+        result = subprocess.run(["sh", "locales/build_gettext.sh", "--pinned"], cwd=build,
+                                env=environment, capture_output=True, text=True, timeout=30)
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual("original", (build / "saved.pot").read_text())
+        self.assertEqual({("", "Delete", "")}, set(entries(pot.read_text())))
+
+    def test_pinned_order_keeps_only_current_messages_and_translations(self):
+        spec = importlib.util.spec_from_file_location("historical", ROOT / "locales/merge_historical_compatibility.py")
+        historical = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(historical)
+        header = 'msgid ""\nmsgstr ""'
+        first = 'msgid "Save"\nmsgstr "Enregistrer"'
+        second = 'msgid "Delete"\nmsgstr "Supprimer"'
+        removed = 'msgid "Exit"\nmsgstr "Quitter"'
+        changed = 'msgid "Print"\nmsgstr "Imprimer"'
+        added = 'msgctxt "File"\nmsgid "Save"\nmsgstr "Enregistrer"'
+        previous = "\n\n".join([header, first, removed, second, changed.replace("Imprimer", "")])
+        current = "\n\n".join([header, second, changed, added, first]) + "\n"
+        ordered = historical.preserve_order(previous, current)
+        self.assertEqual("\n\n".join([header, first, second, changed, added]) + "\n", ordered)
+        self.assertEqual(entries(current), entries(ordered))
+        self.assertEqual(ordered, historical.preserve_order(ordered, current))
 
     def test_build_without_po_files_has_no_listing_errors(self):
         build, environment = self.catalog_build()
