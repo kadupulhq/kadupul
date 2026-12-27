@@ -57,7 +57,7 @@ function loadRealtime(controls) {
 
 	const context = vm.createContext({
 		$,
-		Pace: { stop: undefined, ignore: (fn) => fn() },
+		Pace: { stops: 0, stop() { this.stops++; }, ignore: (fn) => fn() },
 		urlPath: '/',
 		navigator: { userAgent: 'Chrome' },
 		window: {},
@@ -77,6 +77,7 @@ test('the first real-time request posts the choices without a token in the body'
 
 	context.imageOptionsChanged('init');
 
+	assert.equal(context.Pace.stops, 1);
 	assert.equal(requests.length, 1);
 	assert.equal(requests[0].type, 'POST');
 	assert.deepEqual({ ...requests[0].data }, {});
