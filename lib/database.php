@@ -198,7 +198,7 @@ function db_connect_real(
             }
 
             // Get rid of bad modes
-            $modes = explode(',', db_fetch_cell('SELECT @@sql_mode', '', false));
+            $modes = explode(',', db_fetch_cell('SELECT @@sql_mode', '', false, $cnn_id));
             $new_modes = array();
 
             foreach ($modes as $mode) {
@@ -218,22 +218,24 @@ function db_connect_real(
 
             $sql_mode = implode(',', $new_modes);
 
-            db_execute_prepared('SET SESSION sql_mode = ?', array($sql_mode), false);
+            db_execute_prepared('SET SESSION sql_mode = ?', array($sql_mode), false, $cnn_id);
 
-            if (db_column_exists('poller', 'timezone')) {
+            if (db_fetch_cell("SHOW columns FROM `poller` LIKE 'timezone'", '', false, $cnn_id)) {
                 $timezone = db_fetch_cell_prepared(
                     'SELECT timezone
 					FROM poller
 					WHERE id = ?',
                     array($config['poller_id']),
-                    false
+                    '',
+                    false,
+                    $cnn_id
                 );
             } else {
                 $timezone = '';
             }
 
             if ($timezone != '') {
-                db_execute_prepared('SET SESSION time_zone = ?', array($timezone), false);
+                db_execute_prepared('SET SESSION time_zone = ?', array($timezone), false, $cnn_id);
             }
 
             if (!empty($config['DEBUG_READ_CONFIG_OPTION'])) {
@@ -283,6 +285,12 @@ function db_connect_real(
  */
 function db_check_reconnect($db_conn = false, $log = true)
 {
+    return db_check_reconnect_handle($db_conn, $log);
+}
+
+/** Replace a caller's retained handle without requiring references from legacy callers. */
+function db_check_reconnect_handle(&$db_conn, $log = true)
+{
     global $config;
 
     if (file_exists($config['base_path'] . '/include/config.php')) {
@@ -293,71 +301,86 @@ function db_check_reconnect($db_conn = false, $log = true)
         global $database_ssl, $database_ssl_key, $database_ssl_cert, $database_ssl_ca;
     }
 
-    // Read after config.php, which runs in this scope and could reuse the name.
-    $connection_settings = \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::settings();
-
-    if (cacti_sizeof($connection_settings) && $db_conn !== false) {
-        foreach ($connection_settings as $det) {
-            if ($det['database_conn'] === $db_conn) {
-                $database_hostname = $det['database_hostname'];
-                $database_username = $det['database_username'];
-                $database_password = $det['database_password'];
-                $database_default  = $det['database_default'];
-                $database_type     = $det['database_type'];
-                $database_port     = $det['database_port'];
-                $database_retries  = $det['database_retries'];
-                $database_ssl      = $det['database_ssl'];
-                $database_ssl_key  = $det['database_ssl_key'];
-                $database_ssl_cert = $det['database_ssl_cert'];
-                $database_ssl_ca   = $det['database_ssl_ca'];
-
-                break;
-            }
-        }
-    } else {
-        if (!isset($database_ssl))      $database_ssl      = false;
-        if (!isset($database_ssl_key))  $database_ssl_key  = '';
-        if (!isset($database_ssl_cert)) $database_ssl_cert = '';
-        if (!isset($database_ssl_ca))   $database_ssl_ca   = '';
-        if (!isset($database_retries))  $database_retries  = 2;
-        if (!isset($database_port))     $database_port     = 3306;
-    }
-
-    if ($db_conn !== false) {
-        $version = db_fetch_cell('SELECT 1', '', false, $db_conn);
-    } else {
-        $version = db_fetch_cell('SELECT 1');
-    }
-
-    if ($version === false) {
+    // Probe without retrying so a failed check cannot recursively reconnect.
+    if (db_fetch_cell('SELECT 1', '', false, $db_conn) === false) {
         if ($log) {
             syslog(LOG_ALERT, 'CACTI: Database Connection went away.  Attempting to reconnect!');
         }
 
-        db_close();
+        $previous = $db_conn;
+        if ($previous === false) {
+            $key = \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::defaultKey();
+            $previous = \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::hasSession($key)
+                ? \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::session($key) : null;
+        }
 
-        // Connect to the database server
-        $cnn_id = db_connect_real(
-            $database_hostname,
-            $database_username,
-            $database_password,
-            $database_default,
-            $database_type,
-            $database_port,
-            $database_retries,
-            $database_ssl,
-            $database_ssl_key,
-            $database_ssl_cert,
-            $database_ssl_ca
-        );
-
-        if ($cnn_id !== false) {
-            return true;
-        } else {
+        // A collector's default key can point at the main poller. Use the
+        // handle's own settings without overwriting the configured default.
+        $settings = \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::settings();
+        $det = $previous instanceof PDO ? ($settings[spl_object_id($previous)] ?? null) : null;
+        if ($previous !== null && ($det['database_conn'] ?? null) !== $previous) {
             return false;
         }
-    } else {
-        return true;
+
+        $host = $det['database_hostname'] ?? $database_hostname;
+        $port = $det['database_port'] ?? $database_port ?? 3306;
+        $name = $det['database_default'] ?? $database_default;
+        $key = "$host:$port:$name";
+        // A redirected default must neither satisfy the local reconnect
+        // from cache nor be replaced when the local connection is registered.
+        $cached = \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::hasSession($key)
+            ? \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::session($key) : null;
+        if ($cached !== null) {
+            \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::setSession($key, null);
+        }
+
+        $cnn_id = false;
+        try {
+            $cnn_id = db_connect_real(
+                $host,
+                $det['database_username'] ?? $database_username,
+                $det['database_password'] ?? $database_password,
+                $name,
+                $det['database_type'] ?? $database_type,
+                $port,
+                $det['database_retries'] ?? $database_retries ?? 2,
+                $det['database_ssl'] ?? $database_ssl ?? false,
+                $det['database_ssl_key'] ?? $database_ssl_key ?? '',
+                $det['database_ssl_cert'] ?? $database_ssl_cert ?? '',
+                $det['database_ssl_ca'] ?? $database_ssl_ca ?? '',
+                $det['database_persist'] ?? false
+            );
+        } finally {
+            if ($cached !== null && ($cached !== $previous || $cnn_id === false)) {
+                \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::setSession($key, $cached);
+            }
+        }
+
+        if ($cnn_id === false) {
+            return false;
+        }
+
+        if ($previous instanceof PDO) {
+            \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::replaceDisconnected($previous, $cnn_id);
+        }
+        $db_conn = $cnn_id;
+    }
+
+    return true;
+}
+
+function db_can_retry_deadlock(PDO $connection): bool
+{
+    if ($connection->inTransaction()) {
+        return false;
+    }
+
+    try {
+        $mode = $connection->query('SELECT @@autocommit');
+
+        return $mode !== false && (int) $mode->fetchColumn() === 1;
+    } catch (PDOException) {
+        return false;
     }
 }
 
@@ -593,8 +616,9 @@ function db_execute_prepared($sql, $params = array(), $log = true, $db_conn = fa
             }
         } catch (Exception $ex) {
             $code = $ex->getCode();
-            $en = $code;
-            $errorinfo = array(1 => $code, 2 => $ex->getMessage());
+            // PDO exceptions report SQLSTATE as the code and the driver number separately.
+            $en = $ex instanceof PDOException ? ($ex->errorInfo[1] ?? $code) : $code;
+            $errorinfo = array(1 => $en, 2 => $ex->getMessage());
         }
         restore_error_handler();
 
@@ -617,6 +641,10 @@ function db_execute_prepared($sql, $params = array(), $log = true, $db_conn = fa
         }
 
         if ($en == '') {
+            // A schema change or database switch can invalidate even unqualified names.
+            if (preg_match('/^\s*(?:ALTER|CREATE|DROP|RENAME|USE)\b|^\s*(?:\/\*|--|#)/i', $sql)) {
+                unset(db_column_type_cache()[$db_conn]);
+            }
             $affected_rows[spl_object_id($db_conn)] = $query->rowCount();
 
             $return_value = $default_value;
@@ -645,11 +673,24 @@ function db_execute_prepared($sql, $params = array(), $log = true, $db_conn = fa
 
             return $return_value;
         } else {
-            $database_last_error = 'DB ' . $execute_name . ' Failed!, Error ' . $en . ': ' . (isset($errorinfo[2]) ? $errorinfo[2] : '<no error>');
             if (isset($query)) {
                 $query->closeCursor();
             }
             unset($query);
+
+            // A transaction may already have been rolled back by the server.
+            // Only retry a standalone deadlock when the session confirms autocommit.
+            if ($en == 1213 && !$transaction_started && $errors < 2
+                && defined('KADUPUL_THROW_DATABASE_ERRORS') && KADUPUL_THROW_DATABASE_ERRORS
+                && !\Kadupul\Platform\Infrastructure\Legacy\LegacyDatabaseFailureScope::active()
+                && db_can_retry_deadlock($db_conn)) {
+                $errors++;
+                usleep(200000);
+
+                continue;
+            }
+
+            $database_last_error = 'DB ' . $execute_name . ' Failed!, Error ' . $en . ': ' . (isset($errorinfo[2]) ? $errorinfo[2] : '<no error>');
 
             // Use Error so legacy catch(Exception) handlers cannot resume after SQL
             // failure. Isolated workers catch Throwable at their outer boundary.
@@ -691,7 +732,7 @@ function db_execute_prepared($sql, $params = array(), $log = true, $db_conn = fa
 
                     sleep(5);
 
-                    if (db_check_reconnect($db_conn)) {
+                    if (db_check_reconnect_handle($db_conn)) {
                         if ($errors < 5) {
                             /* retry the query now */
                             continue;
@@ -1586,6 +1627,14 @@ function db_column_exists($table, $column, $log = true, $db_conn = false)
     return $results[$index][$table][$column];
 }
 
+/** @return \WeakMap<object, array<string, array>> */
+function db_column_type_cache(): \WeakMap
+{
+    static $cache = new \WeakMap();
+
+    return $cache;
+}
+
 /**
  * db_get_table_column_types - returns all the types for each column of a table
  *
@@ -1609,13 +1658,20 @@ function db_get_table_column_types($table, $db_conn = false)
         return false;
     }
 
+    $cache = db_column_type_cache();
+    if (isset($cache[$db_conn][$table_identifier])) {
+        return $cache[$db_conn][$table_identifier];
+    }
+
     $columns = db_fetch_assoc("SHOW COLUMNS FROM $table_identifier", false, $db_conn);
     $cols    = array();
     if (cacti_sizeof($columns)) {
         foreach ($columns as $col) {
             $cols[$col['Field']] = array('type' => $col['Type'], 'null' => $col['Null'], 'default' => $col['Default'], 'extra' => $col['Extra']);
-            ;
         }
+
+        $cache[$db_conn] ??= array();
+        $cache[$db_conn][$table_identifier] = $cols;
     }
 
     return $cols;

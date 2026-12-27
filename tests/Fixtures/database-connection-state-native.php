@@ -282,28 +282,78 @@ $state_out['check_alive'] = [
 ];
 @unlink($state_marker);
 
-// The server drops the default session. The failing call retries on the
-// handle it was given, so it fails, but the default session is replaced
-// from config.php and the next call works.
+// Successful DDL must invalidate only this session's cached metadata.
+db_execute('CREATE TEMPORARY TABLE metadata_probe (id int NOT NULL)');
+$count = db_statement_count();
+$first = db_get_table_column_types('metadata_probe');
+$again = db_get_table_column_types('metadata_probe');
+$state_out['metadata'] = [
+    'same' => $first === $again && isset($first['id']),
+    'queries' => db_statement_count() - $count,
+    'altered' => db_execute('/* metadata change */ ALTER TABLE metadata_probe ADD extra varchar(10)'),
+    'fresh' => isset(db_get_table_column_types('metadata_probe')['extra']),
+];
+
+// The retry must run on the replacement, leaving the other schema connected.
+$state_original = $local_db_cnn_id;
 $state_observer = new PDO('mysql:host=' . $state_host . ';port=' . $state_port, $state_user, $state_password, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 $state_killed = (int) db_fetch_cell('SELECT CONNECTION_ID()');
 $state_observer->exec('KILL ' . $state_killed);
 usleep(200000);
 $logged = [];
+// Simulate one unavailable connection, then let the next attempt recover.
+$state_id = spl_object_id($state_original);
+$state_retries = $database_details[$state_id]['database_retries'];
+$database_details[$state_id]['database_retries'] = -1;
+$state_out['retry'] = !db_check_reconnect(false, false)
+    && $database_sessions["$database_hostname:$database_port:$database_default"] === $state_original;
+$database_details[$state_id]['database_retries'] = $state_retries;
+$state_no_retry = db_fetch_cell('SELECT 40', '', false);
 $state_dropped = db_fetch_cell('SELECT 41');
 $state_replacement = $database_sessions["$database_hostname:$database_port:$database_default"];
 $state_out['reconnect'] = [
+    'no_retry' => $state_no_retry,
     'dropped' => var_export($state_dropped, true),
     'logged' => $logged,
     'error' => db_error(),
     'config_read' => file_exists($state_marker),
-    'replaced' => $state_replacement instanceof PDO && $state_replacement !== $local_db_cnn_id,
+    'replaced' => $state_replacement instanceof PDO && $state_replacement !== $state_original,
+    'local_updated' => $local_db_cnn_id === $state_replacement,
     'next' => db_fetch_cell('SELECT 42'),
     'new_session' => (int) db_fetch_cell('SELECT CONNECTION_ID()') !== $state_killed,
     'remote_kept' => state_database($remote_db_cnn_id) === $state_options['main'],
 ];
 $state_handles['replacement'] = $state_replacement;
 $state_out['reconnect'] += state_sessions($state_handles);
+
+// A caller retaining an explicit connection needs its own reference updated too.
+$state_explicit = $remote_db_cnn_id;
+$state_observer->exec('KILL ' . (int) db_fetch_cell('SELECT CONNECTION_ID()', '', true, $state_explicit));
+usleep(200000);
+$state_out['explicit'] = [
+    'connected' => db_check_reconnect_handle($state_explicit, false),
+    'updated' => $state_explicit !== $state_handles['remote'] && $state_explicit === $remote_db_cnn_id,
+    'remote' => state_database($state_explicit) === $state_options['main'],
+    'local_kept' => state_database() === $state_options['local'] && $local_db_cnn_id === $state_replacement,
+];
+
+// The default key points at main, but an explicit local reconnection
+// still needs the collector database and must not change main's SQL mode.
+$config['poller_id'] = 2;
+db_force_remote_cnn();
+$remote_db_cnn_id->exec("SET SESSION sql_mode = 'STRICT_TRANS_TABLES'");
+$state_explicit = $local_db_cnn_id;
+$state_observer->exec('KILL ' . (int) db_fetch_cell('SELECT CONNECTION_ID()', '', true, $state_explicit));
+usleep(200000);
+$state_out['redirected'] = [
+    'connected' => db_check_reconnect_handle($state_explicit, false),
+    'updated' => $state_explicit !== $state_replacement && $state_explicit === $local_db_cnn_id,
+    'local' => state_database($state_explicit) === $state_options['local'],
+    'main' => state_database() === $state_options['main'],
+    'mode' => db_fetch_cell('SELECT @@SESSION.sql_mode') === 'STRICT_TRANS_TABLES',
+];
+db_switch_main_to_local();
+$config['poller_id'] = 1;
 
 // db_close() on the default leaves the key holding null; a passed handle is
 // released through the reference without touching the sessions.

@@ -1,0 +1,1 @@
+- Reuse column metadata per connection until the schema changes, retry standalone worker deadlocks with confirmed autocommit, and use the replacement connection after reconnecting.

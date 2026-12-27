@@ -36,7 +36,14 @@ try {
 final class DeadlockConnection extends PDO
 {
     public int $attempts = 0;
-    public function __construct(public bool $transaction) {}
+    public function __construct(public bool $transaction, public bool $autocommit = false, public int $failures = 1, public bool $throws = false) {}
+    public function query(string $query, ?int $fetchMode = null, mixed ...$fetchModeArgs): PDOStatement|false
+    {
+        if ($query !== 'SELECT @@autocommit') {
+            throw new LogicException('Unexpected connection probe');
+        }
+        return (new PDO('sqlite::memory:'))->query($this->autocommit ? 'SELECT 1' : 'SELECT 0');
+    }
     public function inTransaction(): bool
     {
         return $this->transaction;
@@ -57,11 +64,16 @@ final class DeadlockStatement extends PDOStatement
     public function execute(?array $params = null): bool
     {
         $this->connection->transaction = false;
-        return $this->connection->attempts > 1;
+        if ($this->connection->throws && $this->connection->attempts <= $this->connection->failures) {
+            $error = new PDOException('Injected deadlock', 40001);
+            $error->errorInfo = $this->errorInfo();
+            throw $error;
+        }
+        return $this->connection->attempts > $this->connection->failures;
     }
     public function errorCode(): ?string
     {
-        return $this->connection->attempts === 1 ? '40001' : '00000';
+        return $this->connection->attempts <= $this->connection->failures ? '40001' : '00000';
     }
     public function errorInfo(): array
     {
@@ -85,8 +97,15 @@ if (db_execute_prepared('UPDATE fixture SET value=1', [], true, $autocommit) !==
     throw new RuntimeException('Standalone retry compatibility changed');
 }
 define('KADUPUL_THROW_DATABASE_ERRORS', true);
-foreach ([true, false] as $transactional) {
-    $strict = new DeadlockConnection($transactional);
+foreach ([true, false] as $throws) {
+    $strict = new DeadlockConnection(false, true, 1, $throws);
+    $database_last_error = '';
+    if (db_execute_prepared('UPDATE fixture SET value=1', [], true, $strict) !== true || $strict->attempts !== 2 || db_error() !== '') {
+        throw new LogicException('An autocommitted worker write was not retried cleanly');
+    }
+}
+foreach ([[true, true, 1], [false, false, 1], [false, true, 3]] as [$transactional, $enabled, $limit]) {
+    $strict = new DeadlockConnection($transactional, $enabled, 3);
     try {
         try {
             db_execute_prepared('UPDATE fixture SET value=1', [], true, $strict);
@@ -95,7 +114,7 @@ foreach ([true, false] as $transactional) {
         }
         throw new LogicException('Strict worker continued after failed SQL');
     } catch (Error $error) {
-        if ($error->getMessage() !== 'Database operation failed.' || $strict->attempts !== 1) {
+        if ($error->getMessage() !== 'Database operation failed.' || $strict->attempts !== $limit) {
             throw new LogicException('Strict worker retried SQL or exposed diagnostics');
         }
     }
