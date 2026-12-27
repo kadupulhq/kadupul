@@ -40,10 +40,6 @@
             <exclude>./handoff/CactiSortRegressionTest.php</exclude>
             <exclude>./HandOff/CactiSortRegressionTest.php</exclude>
 
-            <!-- Requires tests/Helpers/CactiStubs.php, which does not exist. -->
-            <exclude>./Unit/AggregatePtileTypeTest.php</exclude>
-            <exclude>./Unit/DbLayerHardeningTest.php</exclude>
-
             <!-- Requires a lib/ file that does not exist on main. -->
             <exclude>./Unit/CactiFilesystemTest.php</exclude>
             <exclude>./Unit/CactiLoggerTest.php</exclude>
