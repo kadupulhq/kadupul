@@ -821,7 +821,15 @@ function poller_expire_incomplete_rows($retention, &$failed = null) {
  *
  * @return (int) - The number of rrdfiles processed
  */
-function process_poller_output(&$rrdtool_pipe, $remainder = 0, &$deferred = null, &$consumed = null, $after = null, $blocked_paths = array(), $rrd_field_names = null) {
+function process_poller_output(
+	&$rrdtool_pipe,
+	$remainder = 0,
+	&$deferred = null,
+	&$consumed = null,
+	$after = null,
+	$blocked_paths = array(),
+	$rrd_field_names = null
+) {
 	global $config, $debug;
 
 	$deferred = false;
@@ -1213,7 +1221,15 @@ function process_poller_output(&$rrdtool_pipe, $remainder = 0, &$deferred = null
 				WHERE end_time = "0000-00-00"');
 
 			if ($full_page) {
-				$rrds_processed += process_poller_output($rrdtool_pipe, $max_rows, $deferred, $child_consumed, $next, $blocked_paths, $rrd_field_names);
+				$rrds_processed += process_poller_output(
+					$rrdtool_pipe,
+					$max_rows,
+					$deferred,
+					$child_consumed,
+					$next,
+					$blocked_paths,
+					$rrd_field_names
+				);
 				$consumed += $child_consumed;
 
 				if ($deferred) {
@@ -1568,7 +1584,8 @@ function update_db_from_path($path, $type, $recursive = true) {
 		$pobject = dir($path);
 
 		while (($entry = $pobject->read()) !== false) {
-			if (!should_ignore_from_replication($entry) && !($entry === '.github' && is_dir($path . DIRECTORY_SEPARATOR . $entry))) {
+			if (!should_ignore_from_replication($entry)
+				&& !($entry === '.github' && is_dir($path . DIRECTORY_SEPARATOR . $entry))) {
 				$spath = ltrim(trim(str_replace($config['base_path'], '', $path), '/ \\') . '/' . $entry, '/ \\');
 
 				if (is_dir($path . DIRECTORY_SEPARATOR . $entry)) {
@@ -1801,7 +1818,8 @@ function md5sum_path($path, $recursive = true) {
 	$excluded_extensions = array('tar', 'gz', 'zip', 'tgz', 'ttf', 'z', 'exe', 'pack', 'swp', 'swo');
 
     while (($entry = $pobject->read()) !== false) {
-		if (!should_ignore_from_replication($entry) && !($entry === '.github' && is_dir($path . DIRECTORY_SEPARATOR . $entry))) {
+		if (!should_ignore_from_replication($entry)
+			&& !($entry === '.github' && is_dir($path . DIRECTORY_SEPARATOR . $entry))) {
 			$pathinfo = pathinfo($entry);
 			if (isset($pathinfo['extension'])) {
 				$extension = strtolower($pathinfo['extension']);

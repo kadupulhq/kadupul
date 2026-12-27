@@ -848,12 +848,16 @@ function snmpagent_notification($notification, $mib, $varbinds, $severity = SNMP
 		array($notification, $mib));
 
 	if ($notification_managers === false) {
-		cacti_log('ERROR: Failed to query notification receivers for event: ' . $notification . ' (' . $mib . ')', false, 'SNMPAGENT', POLLER_VERBOSITY_NONE);
+		cacti_log('ERROR: Failed to query notification receivers for event: ' . $notification . ' (' . $mib . ')',
+			false, 'SNMPAGENT', POLLER_VERBOSITY_NONE);
 		return false;
 	}
 
 	if (cacti_sizeof($notification_managers) == 0) {
-		cacti_log('INFO: No notification receivers configured for event: ' . $notification . ' (' . $mib . '), severity: ' . $snmpagent_event_severity[$severity] . '. Configure receivers in SNMP Notification Receivers.', false, 'SNMPAGENT', POLLER_VERBOSITY_MEDIUM);
+		cacti_log('INFO: No notification receivers configured for event: ' . $notification
+			. ' (' . $mib . '), severity: ' . $snmpagent_event_severity[$severity]
+			. '. Configure receivers in SNMP Notification Receivers.',
+			false, 'SNMPAGENT', POLLER_VERBOSITY_MEDIUM);
 		if (!in_array($severity, array(SNMPAGENT_EVENT_SEVERITY_HIGH, SNMPAGENT_EVENT_SEVERITY_CRITICAL))) {
 			/* Prevent log spam of messages lower than a high severity */
 			$config['snmpagent']['notifications']['ignore'][$notification] = 1;

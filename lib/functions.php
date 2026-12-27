@@ -2320,9 +2320,12 @@ function prepare_validate_result(&$result) {
 
 			$space_cnt = substr_count(trim($field_result), ' ');
 
-			dsv_log('prepare_validate_result', "data has $space_cnt spaces and $delim_cnt fields which is " . (($space_cnt + 1 == $delim_cnt) ? 'okay' : 'NOT okay'), POLLER_VERBOSITY_MEDIUM);
+			$valid = ($space_cnt + 1 == $delim_cnt);
+			dsv_log('prepare_validate_result',
+				"data has $space_cnt spaces and $delim_cnt fields which is " . ($valid ? 'okay' : 'NOT okay'),
+				POLLER_VERBOSITY_MEDIUM);
 
-			return ($space_cnt+1 == $delim_cnt);
+			return $valid;
 		}
 	} else {
 		$result = strip_alpha($result);
