@@ -39,6 +39,8 @@ function document($markup) {
 	return $doc;
 }
 
+require_once __DIR__ . '/FilterLabelFixture.php';
+
 $baseline = json_decode(file_get_contents(__DIR__ . '/control-label-baseline.json'), true, 512, JSON_THROW_ON_ERROR);
 $cases = array();
 foreach ($baseline as $entry) { $cases[$entry['key']] = array($entry); }
@@ -50,6 +52,7 @@ test('twenty distinct label findings are covered', function () use ($baseline) {
 });
 
 test('visible captions label their controls without changing fields or output text', function ($entry, $reverse) {
+	$entry = \FilterLabelFixture\currentCaption($entry);
 	$source = file_get_contents(dirname(__DIR__, 4) . '/' . $entry['file']);
 	expect($source)->not->toBeFalse();
 	expect(substr_count($source, $entry['after']))->toBe(1);

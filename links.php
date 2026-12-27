@@ -336,7 +336,7 @@ function pages() {
 						?>'>
 					</td>
 					<td>
-						<label for='rows'><?php print __('Links');?></label>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -350,7 +350,7 @@ function pages() {
 					</td>
 					<td>
 						<span>
-							<input type='button' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __('Go');?>' title='<?php print __esc('Apply Filter');?>'>
+							<input type='submit' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __('Go');?>' title='<?php print __esc('Apply Filter');?>'>
 							<input type='button' class='ui-button ui-corner-all ui-widget' id='clear' value='<?php print __('Clear');?>' title='<?php print __esc('Reset filters');?>'>
 						</span>
 					</td>
@@ -392,7 +392,7 @@ function pages() {
 
 	form_start('links.php', 'chk');
 
-	$nav = html_nav_bar('links.php', MAX_DISPLAY_PAGES, get_request_var_request('page'), $rows, $total_rows, 8, __('External Links'), 'page', 'main');
+	$nav = html_nav_bar('links.php', MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 8, __('External Links'), 'page', 'main');
 
 	print $nav;
 

@@ -621,7 +621,7 @@ function filter($clogAdmin, $selectedFile) {
 						</select>
 					</td>
 					<td>
-						<?php print __('Refresh');?>
+						<label for='refresh'><?php print __('Refresh');?></label>
 					</td>
 					<td>
 						<select id='refresh'>
@@ -659,7 +659,7 @@ function filter($clogAdmin, $selectedFile) {
 		<script type='text/javascript' <?php print CactiSecureHeaders::getNonceAttribute();?>>
 
 		$(function() {
-			$('#rfilter, #reverse, #refresh, #message_type, #filename, #tail_lines, #matches').on('change', function() {
+			$('#reverse, #refresh, #message_type, #filename, #tail_lines, #matches').on('change', function() {
 				applyFilter();
 			});
 

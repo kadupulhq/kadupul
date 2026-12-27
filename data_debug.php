@@ -1056,7 +1056,7 @@ function data_debug_filter() {
 					</td>
 					<td>
 						<span>
-							<input type='button' class='ui-button ui-corner-all ui-widget' id='go' value='<?php print __esc('Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
+							<input type='submit' class='ui-button ui-corner-all ui-widget' id='go' value='<?php print __esc('Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
 							<input type='button' class='ui-button ui-corner-all ui-widget' id='clear' value='<?php print __esc('Clear');?>' title='<?php print __esc('Clear Filters');?>'>
 							<input type='button' class='ui-button ui-corner-all ui-widget' id='purge' value='<?php print __esc('Purge');?>' title='<?php print __esc('Delete All Checks');?>'>
 							<input type='button' class='ui-button ui-corner-all ui-widget' id='runall' value='<?php print __esc('Run All');?>' title='<?php print __esc('Run checks on currently filtered Data Sources and preserve other results');?>'>
@@ -1138,7 +1138,7 @@ function data_debug_filter() {
 						?>'>
 					</td>
 					<td>
-						<?php print __('Data Sources');?>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows' name='rows'>
@@ -1187,11 +1187,7 @@ function data_debug_filter() {
 		}
 
 		$(function() {
-			$('#go').on('click', function() {
-				applyFilter()
-			});
-
-			$('#rfilter, #status, #rows, #debug, #refresh, #profile, #site_id, #host_id, #template_id').on('change', function() {
+			$('#status, #rows, #debug, #refresh, #profile, #site_id, #host_id, #template_id').on('change', function() {
 				applyFilter();
 			});
 

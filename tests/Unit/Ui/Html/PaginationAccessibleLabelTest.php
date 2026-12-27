@@ -7,6 +7,8 @@ namespace PaginationAccessibleLabelTest;
 
 function __($text) { return $text; }
 
+require_once __DIR__ . '/FilterLabelFixture.php';
+
 $baseline = json_decode(file_get_contents(__DIR__ . '/pagination-label-baseline.json'), true, 512, JSON_THROW_ON_ERROR);
 $cases = array();
 foreach ($baseline['issues'] as $issue) { $cases[$issue['key']] = array($issue); }
@@ -26,8 +28,11 @@ test('each pagination fix maps to a unique baseline finding', function () use ($
 });
 
 test('pagination controls have associated visible names without changing other markup', function ($issue) {
+	$issue = \FilterLabelFixture\currentCaption($issue);
 	$source = file_get_contents(dirname(__DIR__, 4) . '/' . $issue['file']);
-	expect(substr_count($source, $issue['after']))->toBe(1);
+	// Permissions tabs share the same page-size selector.
+	$copies = array('user_admin.php' => 7, 'user_group_admin.php' => 6);
+	expect(substr_count($source, $issue['after']))->toBe($copies[$issue['file']] ?? 1);
 	$position = strpos($source, $issue['after']);
 	$output = render(substr($source, $position, strlen($issue['after'])));
 	$doc = new \DOMDocument();

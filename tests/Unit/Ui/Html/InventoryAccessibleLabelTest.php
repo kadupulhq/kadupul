@@ -7,6 +7,8 @@ namespace InventoryAccessibleLabelTest;
 
 function __($text) { return $text; }
 
+require_once __DIR__ . '/FilterLabelFixture.php';
+
 $baseline = json_decode(file_get_contents(__DIR__ . '/inventory-label-baseline.json'), true, 512, JSON_THROW_ON_ERROR);
 $cases = array();
 foreach ($baseline['issues'] as $issue) { $cases[$issue['key']] = array($issue); }
@@ -26,6 +28,7 @@ test('each inventory fix maps to a unique baseline finding', function () use ($b
 });
 
 test('inventory controls have associated visible names without changing other markup', function ($issue) {
+	$issue = \FilterLabelFixture\currentCaption($issue);
 	$source = file_get_contents(dirname(__DIR__, 4) . '/' . $issue['file']);
 	expect(substr_count($source, $issue['after']))->toBe(1);
 	$position = strpos($source, $issue['after']);

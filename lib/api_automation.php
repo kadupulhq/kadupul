@@ -136,10 +136,6 @@ function display_matching_hosts($rule, $rule_type, $url) {
 	}
 
 	$(function() {
-		$('#refresh').on('click', function() {
-			applyDeviceFilter();
-		});
-
 		$('#host_template_id, #host_status, #rowsd').on('change', function() {
 			applyDeviceFilter();
 		});
@@ -231,7 +227,7 @@ function display_matching_hosts($rule, $rule_type, $url) {
 							</select>
 						</td>
 						<td>
-							<?php print __('Devices');?>
+							<label for='rowsd'><?php print __('Rows');?></label>
 						</td>
 						<td>
 							<select id='rowsd'>
@@ -247,7 +243,7 @@ function display_matching_hosts($rule, $rule_type, $url) {
 						</td>
 						<td>
 							<span>
-								<input type='button' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>'>
+								<input type='submit' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>'>
 								<input type='button' class='ui-button ui-corner-all ui-widget' id='clear' value='<?php print __esc('Clear');?>'>
 							</span>
 						</td>
@@ -465,11 +461,7 @@ function display_matching_graphs($rule, $rule_type, $url) {
 	}
 
 	$(function() {
-		$('#host_id, #template_id, #rows, #filter').on('change', function() {
-			applyFilter();
-		});
-
-		$('#refresh').on('click', function() {
+		$('#host_id, #template_id, #rows').on('change', function() {
 			applyFilter();
 		});
 
@@ -524,7 +516,7 @@ function display_matching_graphs($rule, $rule_type, $url) {
 							</select>
 						</td>
 						<td>
-							<?php print __('Template');?>
+							<label for='template_id'><?php print __('Template');?></label>
 						</td>
 						<td>
 							<select id='template_id'>
@@ -546,7 +538,7 @@ function display_matching_graphs($rule, $rule_type, $url) {
 						</td>
 						<td>
 							<span>
-								<input type='button' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>'>
+								<input type='submit' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>'>
 								<input type='button' class='ui-button ui-corner-all ui-widget' id='clear' value='<?php print __esc('Clear');?>'>
 							</span>
 						</td>
@@ -574,7 +566,7 @@ function display_matching_graphs($rule, $rule_type, $url) {
 							?>
 						</td>
 						<td>
-							<?php print __('Devices');?>
+							<label for='rows'><?php print __('Rows');?></label>
 						</td>
 						<td>
 							<select id='rows'>
@@ -783,10 +775,6 @@ function display_new_graphs($rule, $url) {
 	}
 
 	$(function() {
-		$('#orefresh').on('click', function() {
-			applyObjectFilter();
-		});
-
 		$('#oclear').on('click', function() {
 			clearObjectFilter();
 		});
@@ -843,7 +831,7 @@ function display_new_graphs($rule, $url) {
 							?>
 						</td>
 						<td>
-							<?php print __('Objects');?>
+							<label for='orows'><?php print __('Rows');?></label>
 						</td>
 						<td>
 							<select id='orows'>
@@ -859,7 +847,7 @@ function display_new_graphs($rule, $url) {
 						</td>
 						<td>
 							<span>
-								<input type='button' class='ui-button ui-corner-all ui-widget' id='orefresh' value='<?php print __esc('Go');?>'>
+								<input type='submit' class='ui-button ui-corner-all ui-widget' id='orefresh' value='<?php print __esc('Go');?>'>
 								<input type='button' class='ui-button ui-corner-all ui-widget' id='oclear' value='<?php print __esc('Clear');?>'>
 							</span>
 						</td>
@@ -1179,10 +1167,6 @@ function display_matching_trees ($rule_id, $rule_type, $item, $url) {
 	}
 
 	$(function() {
-		$('#refresh').on('click', function() {
-			applyFilter();
-		});
-
 		$('#host_template_id, #host_status, #rows').on('change', function() {
 			applyFilter();
 		});
@@ -1270,7 +1254,7 @@ function display_matching_trees ($rule_id, $rule_type, $item, $url) {
 						</select>
 					</td>
 					<td>
-						<?php print __('Data Queries');?>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows'>

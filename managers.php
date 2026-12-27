@@ -126,10 +126,6 @@ function manager() {
 	}
 
 	$(function() {
-		$('#refresh').on('click', function() {
-			applyFilter();
-		});
-
 		$('#rows').on('change', function() {
 			applyFilter();
 		});
@@ -165,7 +161,7 @@ function manager() {
 							?>'>
 						</td>
 						<td>
-							<label for='rows'><?php print __('Receivers');?></label>
+							<label for='rows'><?php print __('Rows');?></label>
 						</td>
 						<td>
 							<select id='rows'>
@@ -181,7 +177,7 @@ function manager() {
 						</td>
 						<td>
 							<span>
-								<input type='button' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
+								<input type='submit' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
 								<input type='button' class='ui-button ui-corner-all ui-widget' id='clear' value='<?php print __esc('Clear');?>' title='<?php print __esc('Clear Filters');?>'>
 							</span>
 						</td>
@@ -471,10 +467,6 @@ function manager_notifications($id, $header_label) {
 	}
 
 	$(function() {
-		$('#refresh').on('click', function() {
-			applyFilter();
-		});
-
 		$('#mib, #rows').on('change', function() {
 			applyFilter();
 		});
@@ -521,7 +513,7 @@ function manager_notifications($id, $header_label) {
 							?>'>
 						</td>
 						<td>
-							<?php print __('Receivers');?>
+							<label for='rows'><?php print __('Rows');?></label>
 						</td>
 						<td>
 							<select id='rows' name='rows'>
@@ -537,7 +529,7 @@ function manager_notifications($id, $header_label) {
 						</td>
 						<td>
 							<span>
-								<input type='button' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
+								<input type='submit' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
 								<input type='button' class='ui-button ui-corner-all ui-widget' id='clear' value='<?php print __esc('Clear');?>' title='<?php print __esc('Clear Filters');?>'>
 							</span>
 						</td>
@@ -754,7 +746,8 @@ function manager_logs($id, $header_label) {
 			applyFilter();
 		});
 
-		$('#form_snmpagent_manager_logs').on('submit', function() {
+		$('#form_snmpagent_manager_logs').on('submit', function(event) {
+			event.preventDefault();
 			applyFilter();
 		});
 
@@ -773,7 +766,7 @@ function manager_logs($id, $header_label) {
 	</script>
 	<tr class='even'>
 		<td>
-			<form name='form_snmpagent_manager_logs' action='managers.php'>
+			<form id='form_snmpagent_manager_logs' name='form_snmpagent_manager_logs' action='managers.php'>
 				<table class='filterTable'>
 					<tr>
 						<td>
@@ -787,7 +780,7 @@ function manager_logs($id, $header_label) {
 							?>'>
 						</td>
 						<td>
-							<?php print __('Severity');?>
+							<label for='severity'><?php print __('Severity');?></label>
 						</td>
 						<td>
 							<select id='severity'>
@@ -950,7 +943,7 @@ function form_save() {
 				$save['snmp_auth_protocol']   = form_input_validate(get_nfilter_request_var('snmp_auth_protocol'), 'snmp_auth_protocol', "^\[None\]|MD5|SHA|SHA224|SHA256|SHA392|SHA512$", true, 3);
 				$save['snmp_priv_passphrase'] = form_input_validate(get_nfilter_request_var('snmp_priv_passphrase'), 'snmp_priv_passphrase', '', true, 3);
 				$save['snmp_priv_protocol']   = form_input_validate(get_nfilter_request_var('snmp_priv_protocol'), 'snmp_priv_protocol', "^\[None\]|DES|AES|AES128|AES192|AES192C|AES256|AES256C$", true, 3);
-				$save['snmp_engine_id']       = form_input_validate(get_request_var_post('snmp_engine_id'), 'snmp_engine_id', '', false, 3);
+				$save['snmp_engine_id']       = form_input_validate(get_nfilter_request_var('snmp_engine_id'), 'snmp_engine_id', '', false, 3);
 			} else {
 				$save['snmp_username']        = '';
 				$save['snmp_password']        = '';

@@ -1417,10 +1417,6 @@ function ds() {
 	}
 
 	$(function() {
-		$('#refresh').on('click', function() {
-			applyFilter()
-		});
-
 		$('#host_id, #site_id, #rows, #status, #profile, #orphans, #template_id').on('change', function() {
 			applyFilter();
 		});
@@ -1501,7 +1497,7 @@ function ds() {
 					</td>
 					<td>
 						<span>
-							<input type='button' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
+							<input type='submit' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
 							<input type='button' class='ui-button ui-corner-all ui-widget' id='clear' value='<?php print __esc('Clear');?>' title='<?php print __esc('Clear Filters');?>'>
 						</span>
 					</td>
@@ -1558,7 +1554,7 @@ function ds() {
 						?>'>
 					</td>
 					<td>
-						<?php print __('Data Sources');?>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows' name='rows'>

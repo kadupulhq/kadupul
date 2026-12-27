@@ -744,7 +744,7 @@ function vdef_filter() {
 						?>'>
 					</td>
 					<td>
-						<label for='rows'><?php print __('VDEFs');?></label>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows'>
