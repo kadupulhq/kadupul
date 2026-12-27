@@ -48,7 +48,7 @@ resubmitting a successful duplicate or save. A gateway timeout during the
 primary transaction still has an unknown outcome and requires reloading before
 retrying; post-commit supervision does not establish whether that commit occurred.
 
-Verification: `mise exec php@8.4.25 -- php include/vendor/bin/phpunit -c phpunit-symfony.xml`
+Verification: `mise exec -- php tests/vendor/bin/pest --test-directory=. -c phpunit-symfony.xml --filter DataInput --fail-on-empty-test-suite`
 and `mise exec python@3.12.12 -- python tests/Symfony/data_input_review_http.py`.
 The same scenarios run inside both session-handler coverage suites, with source
 hashes checked by the coverage merger.

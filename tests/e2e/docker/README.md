@@ -1,8 +1,9 @@
-# Kadupul PR #7054 e2e harness
+# Docker integration tests
 
-Reproducible Docker-based regression checks for the four reported regression cases (`feat/security-architecture-1.2.x`). The repo root is
-bind-mounted into both application containers, so every run exercises whatever code is
-checked out.
+The [runner](run.sh) builds an Apache image from the checkout, starts a
+primary server, a remote poller and MariaDB, then seeds a disposable
+installation. [Dockerfile.cacti](Dockerfile.cacti) copies the application
+into the image. Rebuild after changing the source.
 
 ## Layout
 
@@ -28,9 +29,16 @@ cd tests/e2e/docker
 ./run.sh
 ```
 
-The script brings the stack up, seeds the database, runs every test in
-`tests/` in lexical order, and tears the stack down on exit. The final exit
-code is the worst test exit code.
+By default the runner selects `tests/[0-9][0-9]-*` in lexical order and
+runs the matching shell scripts. It returns the highest exit code and
+tears down the stack and volumes on exit. An empty selection fails.
+
+To reproduce the CLI selection in the [integration workflow](../../../.github/workflows/cli-docker-integration.yml),
+run this from `tests/e2e/docker`.
+
+```sh
+CACTI_E2E_TEST_GLOB=tests/09-cli-maintenance-integration.sh ./run.sh
+```
 
 To install through the actual browser workflow before running the same checks,
 set `CACTI_E2E_INSTALLER_BROWSER=1`. This requires the locked `tests/e2e` npm
@@ -63,6 +71,7 @@ By default the master Kadupul UI binds to `127.0.0.1:8088`. To use a different p
 | `02-self-signed-tls.sh` | `call_remote_data_collector(2, '/index.php')` returns a non-empty body and no TLS verification noise hits `log/cacti.log`. | A future re-introduction of `verify_peer => true` defaults that breaks self-signed remote pollers. |
 | `03-session-persistence.sh` | After login via the same CSRF + index.php curl flow as test 01, `/index.php`, `/host.php`, `/data_sources.php`, `/graphs.php`, `/user_admin.php` all return < 400 and the admin layout marker is present. No Playwright dependency. | `cacti_auth_transition()` bouncing the user via `session_regenerate_id(true)` plus aggressive remember-me cookie rotation. |
 | `04-realm-enforcement.sh` | (a) `grep -RnE 'function (cacti_realm_check\|realm_allowed\|dispatch_realm\|check_user_realm)\b'` matches nothing in `lib/` or `include/`. (b) The seeded `lowpriv` user is denied on `/user_admin.php`, `/settings.php`, `/host.php`. | A parallel realm-check helper being reintroduced (the earlier `lib/cacti_dispatch.php`) or admin pages skipping `is_realm_allowed()`. |
+| `09-cli-maintenance-integration.sh` | Runs maintenance commands against the seeded database and checks their output and database effects. | Unexpected CLI behavior on an installed system. |
 
 ## Debugging a failure
 
@@ -93,7 +102,10 @@ master container so the algorithm matches the running PHP build.
 - Shell checks use curl. The opt-in installer and asset browser checks require
   the locked Node/Playwright dependencies described above.
 
-## Current status (work in progress)
+## Historical results from the initial four probes
+
+These observations predate the current CSRF login flow and the CLI job.
+Use the current run log to assess the checkout under test.
 
 The infrastructure layer is solid: image build, network, DNS, healthchecks,
 self-signed cert generation in the poller, and `cli/install_cacti.php` running
@@ -124,19 +136,7 @@ does not bring in global.php, so calling its set_default_action() at
 line 29 fatal-errors. The canonical entry for the auth flow is
 /index.php. Test 03 uses the same GET-then-POST CSRF flow as test 01.
 
-## Known follow-up work
+## CI scope
 
-1. **Tests 01 + 03 login flow.** Inspect what fields `auth_login.php` POST
-   actually requires on this branch (CSRF token, exact `submit` button name).
-   Update the curl POST to match.
-2. **Test 02 expectation.** Decide whether the harness should treat
-   `get_default_contextoption()`-strict-verify as a permanent FAIL marker
-   (until app fix) or whether to add an `EXPECTED_FAIL` mechanism that lets the
-   suite still exit 0 while the regression is on file.
-3. **Test 04 runtime tightening.** Replace the `status=200 + no admin marker
-   == denied` heuristic with a positive assertion against
-   `permission_denied.php` markup or a 30x+`Location:` header pointing at
-   `auth_login.php`.
-4. **CI integration.** `.github/workflows/cli-docker-integration.yml` runs
-   `run.sh` with `CACTI_E2E_TEST_GLOB=tests/09-cli-maintenance-integration.sh`.
-   Tests 01 to 04 do not run in CI; wiring them in is a follow-up.
+Both CI jobs select test 09. The browser job also enables the installer
+and asset checks. Tests 01 through 04 run with the default local selection.

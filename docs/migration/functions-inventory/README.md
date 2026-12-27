@@ -25,6 +25,14 @@ The generator writes arrays and objects on one line when they fit in 100 columns
 | `seed.json` | people | Initial `target_module` and `wave` for new records. The groupings were assigned by hand, by function name and purpose, when the inventory was introduced; they are a starting point, not an approved design. Read only when a record is first created. |
 | `README.md` | people, plus the counts block | This file. The block between the `inventory-counts` markers is generated. |
 
+## Check the inventory
+
+From the repository root, run `mise exec -- php tools/functions-inventory.php --check`
+to compare the records with the PHP declarations. After [test setup](../../../tests/README.md),
+run `mise exec -- tests/bin/run symfony --filter FunctionsInventory` to check
+the records through Pest. Regenerate the inventory only when a source change
+requires it.
+
 ## Record schema
 
 ```json

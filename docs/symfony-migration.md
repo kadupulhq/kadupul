@@ -16,10 +16,11 @@ routes, controllers, responses, console and Twig rendering. Both `public/index.p
 and the compatibility URL `app.php` enter the Symfony kernel directly. Neither
 loads `include/global.php`, `include/auth.php`, nor a legacy page script.
 
-Existing pages and scheduled commands still use the legacy bootstrap. Keep the
-legacy deployment available during migration: login, logout, advanced device configuration and plugins
-have not yet moved. Do not switch the whole installation's document root to
-`public/` until routing for those remaining features is explicitly configured.
+Keep both sets of [entry points](architecture.md#entry-points-on-main) available.
+Device and plugin administration now forward to Symfony. Login, logout, graph
+media and the poller still use the legacy bootstrap. A Twig view can also rely
+on PHP request handling, as the password change page does. Serving only
+`public/` would leave these scripts unreachable.
 
 For Nginx repository-root deployments, apply the non-public-directory, dotfile,
 metadata and internal-PHP deny locations in `tests/e2e/nginx.conf` **before** the

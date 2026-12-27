@@ -3,6 +3,12 @@
 For the other native test runners and their separate dependencies, see the
 [main test suite guide](../../tests/README.md).
 
+To check the Pest migration without starting the characterization stack, run
+`mise exec -- make test-migration-checks` after installing both Composer trees
+and the [Python XML parser](../../CONTRIBUTING.md#pest-profiling-and-isolated-parallel-feedback).
+[Migration evidence](pest-migration.md) records the original case mapping
+and the limits of that comparison.
+
 Per-function return values, side effects and errors are captured separately;
 see [function behavior](function-behavior.md).
 

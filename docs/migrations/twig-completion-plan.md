@@ -1,6 +1,13 @@
 # Twig completion plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+## Current status
+
+The table and phase checklists below record the original plan. For the current
+request paths see [application entry points](../architecture.md#entry-points-on-main).
+To find the root scripts that delegate directly to Symfony, run
+`git grep -l "LegacyPageForwarder::run" -- ':(top,glob)*.php'`. This search
+excludes pages that keep native request handling and use Twig for rendering.
+Check the controller, template and access tests before retiring a PHP entry point.
 
 **Goal:** Move every remaining legacy web page on `main` to Symfony controllers and Twig templates, move every legacy process entry point to Symfony Console, and retire the global state those paths own, with every changed line covered and every migrated route profiled against its legacy predecessor.
 
@@ -26,12 +33,12 @@ Measured on `origin/main` at `e66f25cf50` on 2026-10-27.
 | Twig templates | 71 | `find templates -name '*.twig'` |
 | Application profiling | none; `pest-profile.yml` profiles the test suite only | `composer.lock` has no `symfony/stopwatch` or `symfony/web-profiler-bundle` |
 
-The native Twig layers already have no `global`, `$GLOBALS` or superglobal access (`twig-global-state-audit.md`). The remaining work is the legacy writers, the 68 unconverted root scripts, and the `lib/` functions they call.
+The native Twig layers already have no `global`, `$GLOBALS` or superglobal access (`twig-global-state-audit.md`). At that revision the remaining work included legacy writers, 68 unconverted root scripts, and the `lib/` functions they call.
 
 ## Global Constraints
 
 - `main` only. `lts/1.2` and `1.2.x` are unchanged by every task in this plan.
-- PHP floor 8.4. Run everything through `mise exec --`; a result from another PHP version is not evidence.
+- PHP floor 8.4.1. Run everything through `mise exec --`; a result from another PHP version is not evidence.
 - Namespace `Kadupul\<Module>\...`, layout `src/<Module>/{Domain,Application/{Command,Query,Port,ReadModel},Contract,Infrastructure/{Symfony/Controller,Symfony/Form,Persistence,Legacy}}`.
 - Controllers are `final readonly class` with `__invoke`, `#[Route]` attributes and action-argument injection of `Environment`, `TranslatorInterface` and ports, matching `AdministrationListController`. Do not extend `AbstractController`.
 - Every controller resolves the actor through `ConsoleAccess` (or the module's access port) before reading protected data, and every response sets `Cache-Control: private, no-store`.
