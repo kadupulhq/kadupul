@@ -1,0 +1,1 @@
+- Restore the aggregate percentile tests to the unit coverage suite without requiring a database.

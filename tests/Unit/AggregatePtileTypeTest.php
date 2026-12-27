@@ -21,8 +21,7 @@
  *   3. HRULE item pparts[3] replacement (aggregate_graphs_insert_graph_items)
  */
 
-require_once dirname(__DIR__) . '/Helpers/CactiStubs.php';
-require_once dirname(__DIR__, 2) . '/include/global.php';
+require_once dirname(__DIR__, 2) . '/include/global_constants.php';
 
 /**
  * Mimics the text_format :current: / :max: replacement logic from

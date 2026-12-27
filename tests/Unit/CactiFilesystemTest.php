@@ -5,7 +5,9 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-require_once dirname(__DIR__, 2) . '/lib/CactiFilesystem.php';
+beforeAll(function (): void {
+	require_once dirname(__DIR__, 2) . '/lib/CactiFilesystem.php';
+});
 
 test('CactiFilesystem operations work correctly', function () {
 	$temp_dir = sys_get_temp_dir() . '/cacti_fs_test_' . mt_rand();

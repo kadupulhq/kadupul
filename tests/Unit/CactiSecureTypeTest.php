@@ -4,7 +4,9 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-require_once dirname(__DIR__, 2) . '/lib/type_secure.php';
+beforeAll(function (): void {
+	require_once dirname(__DIR__, 2) . '/lib/type_secure.php';
+});
 
 test('CactiSecureType::toInt converts numeric strings to integers', function () {
 	expect(CactiSecureType::toInt('123'))->toBe(123);

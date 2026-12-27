@@ -5,7 +5,9 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-require_once dirname(__DIR__, 2) . '/lib/CactiLogger.php';
+beforeAll(function (): void {
+	require_once dirname(__DIR__, 2) . '/lib/CactiLogger.php';
+});
 
 test('CactiLogger falls back to cacti_log when no PSR-3 logger is set', function () {
 	// Since we can't easily capture cacti_log global output here, we ensure it doesn't crash
