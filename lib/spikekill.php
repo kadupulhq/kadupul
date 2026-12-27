@@ -1535,7 +1535,8 @@ class spikekill {
 		@unlink($path);
 	}
 
-	private function exceedsVariance($value, $average) {
+	private function exceedsVariance($value, $average)
+	{
 		return is_numeric($value) && is_finite((float) $value)
 			&& is_numeric($average) && is_finite((float) $average)
 			&& $value > (1 + $this->percent) * $average;
