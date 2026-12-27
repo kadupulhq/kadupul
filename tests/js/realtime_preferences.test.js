@@ -63,7 +63,7 @@ function loadRealtime(controls) {
 
 	const context = vm.createContext({
 		$,
-		Pace: { stop: null, ignore: (callback) => callback() },
+		Pace: { stops: 0, stop() { this.stops++; }, ignore: (callback) => callback() },
 		csrfMagicToken: 'sid:token,1',
 		urlPath: '/',
 		window: { innerHeight: 600, innerWidth: 800 },
@@ -86,6 +86,7 @@ test('the pop-out saves by POST with the token only when a choice changes', () =
 	const { context, requests } = loadRealtime(controls);
 
 	context.imageOptionsChanged('init');
+	assert.equal(context.Pace.stops, 1);
 	context.imageOptionsChanged('countdown');
 	controls['#ds_step'] = '30';
 	context.imageOptionsChanged('interval');

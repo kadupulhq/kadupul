@@ -2,6 +2,11 @@ Cacti CHANGELOG
 -issue: Preserve existing UNIQUE constraints when rebuilding plugin table indexes listed under regular keys; reject duplicate-producing changes without dropping the original index
 
 1.2.33 (unreleased)
+-issue#1057: Use each graph wrapper's own time range when loading graphs
+-issue#1055: Read the parsed title once during AJAX navigation
+-issue#1053: Limit collapsible sections to their own form rows
+-issue#1050: Avoid horizontal scroll bars on tables that fit
+-issue#1049: Stop the progress indicator on realtime graph refresh
 -issue#1095: Skip unknown or non-finite samples and missing averages when counting and replacing variance spikes
 -issue#948: Preserve log messages when line cleanup fails
 -security: Update the locked phpseclib to 4.0.5 to take upstream security fixes
