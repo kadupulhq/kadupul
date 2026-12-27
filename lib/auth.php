@@ -765,6 +765,7 @@ function cacti_auth_revoke_user_credentials($user_id)
     db_execute_prepared('DELETE FROM user_auth_cache WHERE user_id = ?', array($user_id));
     db_execute_prepared('DELETE FROM user_auth_row_cache WHERE user_id = ?', array($user_id));
     db_execute_prepared('DELETE FROM sessions WHERE user_id = ?', array($user_id));
+    db_execute_prepared('UPDATE user_api_token SET revoked = ? WHERE user_id = ? AND revoked IS NULL', array(time(), $user_id));
 }
 
 /** Serialize a realm, permission or preference write with parent removal. */

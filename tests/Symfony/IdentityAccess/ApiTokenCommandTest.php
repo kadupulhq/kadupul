@@ -78,7 +78,7 @@ abstract class ApiTokenCommandFixture extends TestCase
 
         return new CommandTester(new Command(null, match ($class) {
             ApiTokenCreateCommand::class => new ApiTokenCreateCommand($access, new IssueApiToken($accounts, $tokens, $clock, $trail)),
-            ApiTokenListCommand::class => new ApiTokenListCommand($access, new ListApiTokens($tokens)),
+            ApiTokenListCommand::class => new ApiTokenListCommand($access, new ListApiTokens($tokens, $accounts)),
             ApiTokenRevokeCommand::class => new ApiTokenRevokeCommand($access, new RevokeApiToken($tokens, $clock, $trail)),
         }));
     }
@@ -102,6 +102,13 @@ test('create prints only the token on standard output, even when quiet', functio
         ->and($tester->getErrorOutput())->not->toContain(rtrim($token, "\n"))
         ->and($this->auditLog())->toBe([[1, 'authentication.create_api_token', '41', AuditEvent::SUCCEEDED]]);
 })->with(['normal' => [[]], 'quiet' => [['verbosity' => OutputInterface::VERBOSITY_QUIET]]]);
+
+test('a silent creation stores nothing, because the token would be lost', function (): void {
+    $tester = $this->command(ApiTokenCreateCommand::class, 8, 1);
+
+    expect($tester->execute(['user-id' => '5', 'name' => 'backup'], ['verbosity' => OutputInterface::VERBOSITY_SILENT]))->toBe(Command::INVALID)
+        ->and([$this->added, $this->audit])->toBe([[], []]);
+});
 
 dataset('refused creations', function (): iterable {
     yield 'account' => [['user-id' => '0'], 41, Command::INVALID, 'The account ID must be a positive integer.'];

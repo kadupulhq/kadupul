@@ -15,6 +15,8 @@ enum ApiTokenRefusal
     case Name;
     case Lifetime;
     case Account;
+    /** The confirmed password was replaced in the meantime. */
+    case Credentials;
     case NameTaken;
     case Limit;
 }

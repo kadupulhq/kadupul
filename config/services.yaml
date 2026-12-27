@@ -214,6 +214,8 @@ services:
         alias: Kadupul\IdentityAccess\Infrastructure\Crypto\SodiumSecretCipher
     Kadupul\IdentityAccess\Application\Port\RecoveryCodeHasher:
         alias: Kadupul\IdentityAccess\Infrastructure\Crypto\PasswordRecoveryCodeHasher
+    Kadupul\IdentityAccess\Application\Port\PasswordConfirmationLimiter:
+        alias: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\SymfonyPasswordConfirmationLimiter
     Kadupul\IdentityAccess\Application\Port\SecondFactorAttemptLimiter:
         alias: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\SymfonySecondFactorAttemptLimiter
     Kadupul\IdentityAccess\Application\Port\TwoFactorKeyRing:

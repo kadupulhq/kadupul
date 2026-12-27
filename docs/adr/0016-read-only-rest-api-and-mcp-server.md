@@ -45,7 +45,9 @@ the web interface shows it.
    - It stops working when it is revoked or expires, when the account is locked,
      disabled, deleted or must change its password, and when the credential
      generation changes. A password
-     change and Logout Everywhere both change the generation.
+     change and Logout Everywhere both change the generation. An administrator
+     who disables or locks the account revokes its tokens; a lockout after wrong
+     passwords only suspends them.
    - The guest account cannot have tokens.
    - Two active tokens of an account cannot have the same name, so a form that is
      sent twice creates one token.

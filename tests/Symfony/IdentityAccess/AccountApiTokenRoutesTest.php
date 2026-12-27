@@ -46,6 +46,10 @@ beforeEach(function (): void {
     $this->added = [];
     $this->revoked = [];
     $this->failures = 0;
+    $this->generation = str_repeat('c', 64);
+    $this->lockoutLimit = 5;
+    $this->afterRead = null;
+    $this->address = null;
     $this->storeResult = 41;
     $this->storeFailure = null;
     $this->listed = [];
@@ -63,21 +67,29 @@ beforeEach(function (): void {
 
     $accounts = $this->createStub(PasswordCredentialStore::class);
     $accounts->method('findAccountById')->willReturnCallback(function (int $id): LocalPasswordAccount {
-        $generation = CredentialGeneration::fromHex(str_repeat('c', 64));
+        $generation = CredentialGeneration::fromHex($this->generation);
+        $account = new LocalPasswordAccount(new User(id: $id, username: 'viewer_alice', accountRealm: $this->accountRealm, credentialGeneration: $generation), $this->storedHash, false, $generation);
+        if ($this->afterRead !== null) {
+            ($this->afterRead)();
+        }
 
-        return new LocalPasswordAccount(new User(id: $id, username: 'viewer_alice', accountRealm: $this->accountRealm, credentialGeneration: $generation), $this->storedHash, false, $generation);
+        return $account;
     });
     $container->set(PasswordCredentialStore::class, $accounts);
     $status = $this->createStub(AccountLockoutStatus::class);
-    $status->method('failureLimit')->willReturn(5);
+    $status->method('failureLimit')->willReturnCallback(fn(): int => $this->lockoutLimit);
     $container->set(AccountLockoutStatus::class, $status);
     $failure = $this->createStub(AccountLockoutFailure::class);
     $failure->method('find')->willReturn(['id' => USER, 'enabled' => 'on', 'locked' => '']);
     $failure->method('increment')->willReturnCallback(function (): void {
         ++$this->failures;
     });
+    $failure->method('recordAudit')->willReturnCallback(function (string $username, mixed $id, string $address): void {
+        $this->address = $address;
+    });
     $container->set(AccountLockoutFailure::class, $failure);
     $container->set(AuditTrail::class, $this->createStub(AuditTrail::class));
+    $container->get('cache.login_rate_limiter')->clear();
 
     $tokens = $this->createStub(ApiTokenStore::class);
     $tokens->method('add')->willReturnCallback(function (int $userId, string $name, string $hash, CredentialGeneration $generation, int $now, int $expires): int|ApiTokenRefusal {
@@ -110,7 +122,7 @@ beforeEach(function (): void {
     $locale->method('preferredLocale')->willReturnCallback(fn(): ?string => $this->locale);
     $container->set(LocalePreference::class, $locale);
     $configuration = $this->createStub(LegacyConfiguration::class);
-    $configuration->method('values')->willReturn(['collector_id' => 1, 'url_path' => '/']);
+    $configuration->method('values')->willReturn(['collector_id' => 1, 'url_path' => '/', 'proxy_headers' => ['HTTP_X_FORWARDED_FOR'], 'proxy_trusted_addresses' => ['192.0.2.10']]);
     $container->set(LegacyConfiguration::class, $configuration);
 });
 
@@ -194,8 +206,53 @@ test('an account that loses its local password while it answers is refused', fun
     $confirm = $this->kernel->getContainer()->get('test.service_container')->get(ConfirmPassword::class);
     $this->accountRealm = 3;
 
-    expect($confirm(USER, PASSWORD, '192.0.2.1'))->toBeFalse()
+    expect($confirm(USER, PASSWORD, '192.0.2.1'))->toBeNull()
         ->and($this->failures)->toBe(0);
+});
+
+test('a password that is replaced while it is confirmed issues nothing', function (): void {
+    $token = csrf(PAGE);
+    $reads = 0;
+    // The second read is the one the password is checked against.
+    $this->afterRead = function () use (&$reads): void {
+        if (++$reads === 2) {
+            $this->generation = str_repeat('d', 64);
+        }
+    };
+    $response = create([], $token);
+
+    expect($response->getStatusCode())->toBe(422)
+        ->and(texts(page($response), '[role=alert]'))->toBe(['Your current password is not correct. Please try again.'])
+        ->and($reads)->toBeGreaterThan(2)
+        ->and($this->added)->toBe([]);
+});
+
+test('guesses are limited when the lockout is turned off', function (): void {
+    $this->lockoutLimit = 0;
+    for ($guess = 1; $guess <= 5; ++$guess) {
+        expect(create(['current_password' => 'guess'])->getStatusCode())->toBe(422);
+    }
+    $response = create([]);
+
+    expect($response->getStatusCode())->toBe(429)
+        ->and(texts(page($response), '[role=alert]')[0])->toStartWith('Too many login attempts. Wait ')
+        ->and([$this->added, $this->failures])->toBe([[], 0]);
+});
+
+test('the right password starts the count again', function (): void {
+    for ($round = 1; $round <= 2; ++$round) {
+        for ($guess = 1; $guess <= 4; ++$guess) {
+            create(['current_password' => 'guess']);
+        }
+        expect(create([])->getStatusCode())->toBe(200);
+    }
+});
+
+test('a wrong password is recorded with the address behind the proxy', function (): void {
+    $token = csrf(PAGE);
+    send('POST', PAGE, ['_token' => $token, 'name' => 'backup', 'days' => '30', 'current_password' => 'guess'], ['REMOTE_ADDR' => '192.0.2.10', 'HTTP_X_FORWARDED_FOR' => '198.51.100.7']);
+
+    expect($this->address)->toBe('198.51.100.7');
 });
 
 test('revoking is confirmed only for a token that was revoked', function (int $id, string $location): void {

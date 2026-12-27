@@ -35,10 +35,10 @@ final readonly class DbalApiTokenStore implements ApiTokenStore
             if ($database->fetchOne('SELECT id FROM user_auth WHERE id = ? FOR UPDATE', [$userId]) === false) {
                 return ApiTokenRefusal::Account;
             }
-            if ($database->fetchOne('SELECT id FROM user_api_token WHERE user_id = ? AND name = ? AND revoked IS NULL AND expires > ? LIMIT 1', [$userId, $name, $now]) !== false) {
+            if ($database->fetchOne('SELECT id FROM user_api_token WHERE user_id = ? AND name = ? AND credential_generation = ? AND revoked IS NULL AND expires > ? LIMIT 1', [$userId, $name, $generation->toHex(), $now]) !== false) {
                 return ApiTokenRefusal::NameTaken;
             }
-            $usable = $database->fetchOne('SELECT COUNT(*) FROM user_api_token WHERE user_id = ? AND revoked IS NULL AND expires > ?', [$userId, $now]);
+            $usable = $database->fetchOne('SELECT COUNT(*) FROM user_api_token WHERE user_id = ? AND credential_generation = ? AND revoked IS NULL AND expires > ?', [$userId, $generation->toHex(), $now]);
             if (self::integer($usable) >= $limit) {
                 return ApiTokenRefusal::Limit;
             }
@@ -64,11 +64,11 @@ final readonly class DbalApiTokenStore implements ApiTokenStore
     }
 
     #[\Override]
-    public function forUser(int $userId): array
+    public function forUser(int $userId, CredentialGeneration $generation): array
     {
         return array_map(self::token(...), $this->database->fetchAllAssociative(
-            'SELECT ' . self::COLUMNS . ' FROM user_api_token WHERE user_id = ? AND revoked IS NULL ORDER BY created DESC, id DESC',
-            [$userId],
+            'SELECT ' . self::COLUMNS . ' FROM user_api_token WHERE user_id = ? AND credential_generation = ? AND revoked IS NULL ORDER BY created DESC, id DESC',
+            [$userId, $generation->toHex()],
         ));
     }
 

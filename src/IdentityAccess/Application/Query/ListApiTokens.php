@@ -10,15 +10,18 @@ declare(strict_types=1);
 namespace Kadupul\IdentityAccess\Application\Query;
 
 use Kadupul\IdentityAccess\Application\Port\ApiTokenStore;
+use Kadupul\IdentityAccess\Application\Port\PasswordCredentialStore;
 use Kadupul\IdentityAccess\Domain\ApiToken\ApiToken;
 
 final readonly class ListApiTokens
 {
-    public function __construct(private ApiTokenStore $tokens) {}
+    public function __construct(private ApiTokenStore $tokens, private PasswordCredentialStore $accounts) {}
 
-    /** @return list<ApiToken> */
+    /** @return list<ApiToken> without revoked tokens and those a password change or Logout Everywhere ended */
     public function __invoke(int $userId): array
     {
-        return $this->tokens->forUser($userId);
+        $account = $this->accounts->findAccountById($userId);
+
+        return $account === null ? [] : $this->tokens->forUser($userId, $account->generation);
     }
 }

@@ -71,7 +71,7 @@ abstract class ApiFirewallFixture extends NativeFirewallTestCase
     /** @param array<string, string> $server */
     protected function api(?string $token, ?\Closure $controller = null, array $server = [], string $uri = '/v1/probe'): Response
     {
-        $request = Request::create('http://localhost' . $uri, 'GET', [], $this->cookies, [], $server
+        $request = Request::create((isset($server['HTTPS']) ? 'https' : 'http') . '://localhost' . $uri, 'GET', [], $this->cookies, [], $server
             + ($token === null ? [] : ['HTTP_AUTHORIZATION' => 'Bearer ' . $token]) + ['REMOTE_ADDR' => '192.0.2.1']);
         $request->attributes->set('_controller', $controller ?? fn(): Response => new JsonResponse(['actor' => $this->container->get(SecurityActor::class)->current()?->id]));
         $this->response = $this->kernel->handle($request);
@@ -193,6 +193,18 @@ test('voters decide from the realms of the token account', function (): void {
 
     expect((string) $this->api($this->issue(1), $granted)->getContent())->toBe('true')
         ->and((string) $this->api($this->issue(2), $granted)->getContent())->toBe('false');
+});
+
+test('a site that requires HTTPS takes no token over HTTP', function (): void {
+    $token = $this->issue();
+    $this->setting('force_https', 'on');
+
+    $this->api($token);
+    $this->assertRefusal(403, 'PERMISSION_DENIED');
+    $body = (string) $this->response()->getContent();
+    expect((string) $this->api('nonsense')->getContent())->toBe($body)
+        ->and($this->database->fetchOne('SELECT last_used FROM user_api_token'))->toBeNull()
+        ->and($this->api($token, server: ['HTTPS' => 'on'])->getStatusCode())->toBe(200);
 });
 
 test('a denied request is a 403 envelope', function (): void {

@@ -124,6 +124,14 @@ test('an unknown account gets no token', function (): void {
     expect(refusal('backup', 30))->toBe(ApiTokenRefusal::Account);
 });
 
+test('a token is issued only for the generation whose password was confirmed', function (): void {
+    account();
+    $this->tokens->expects($this->once())->method('add')->willReturn(41);
+
+    expect(issue('backup', 30, CredentialGeneration::fromHex(str_repeat('c', 64)))->id)->toBe(41)
+        ->and(refusal('backup', 30, CredentialGeneration::fromHex(str_repeat('d', 64))))->toBe(ApiTokenRefusal::Credentials);
+});
+
 test('what the store refuses is not recorded as issued', function (ApiTokenRefusal $reason): void {
     account();
     $this->tokens->expects($this->once())->method('add')->willReturn($reason);
@@ -142,15 +150,16 @@ test('a token that cannot be recorded does not stay usable', function (): void {
 });
 
 test('revoking and listing are scoped to the account', function (): void {
+    account();
     $this->tokens->expects($this->exactly(2))->method('revoke')->with(USER, 41, NOW)->willReturn(true, false);
-    $this->tokens->expects($this->once())->method('forUser')->with(USER)->willReturn([]);
+    $this->tokens->expects($this->once())->method('forUser')->with(USER, CredentialGeneration::fromHex(str_repeat('c', 64)))->willReturn([]);
 
     $revoke = new RevokeApiToken($this->tokens, $this->clock, $this->audit);
     expect($revoke(USER, 41, ADMINISTRATOR))->toBeTrue()
         ->and($revoke(USER, 41, ADMINISTRATOR))->toBeFalse()
         ->and(array_map(static fn(AuditEvent $event): array => [$event->actorId, $event->action, $event->targetId], $this->events))
         ->toBe([[ADMINISTRATOR, 'authentication.revoke_api_token', '41']])
-        ->and((new ListApiTokens($this->tokens))(USER))->toBe([]);
+        ->and((new ListApiTokens($this->tokens, $this->accounts))(USER))->toBe([]);
 });
 
 /** @param array<string, bool> $state */
@@ -161,15 +170,15 @@ function account(array $state = [], bool $guest = false): void
     test()->accounts->method('findAccountById')->willReturn(new LocalPasswordAccount($user, 'hash', $guest, $generation));
 }
 
-function issue(string $name, int $days): IssuedApiToken
+function issue(string $name, int $days, ?CredentialGeneration $confirmed = null): IssuedApiToken
 {
-    return (new IssueApiToken(test()->accounts, test()->tokens, test()->clock, test()->audit))(USER, $name, $days, ADMINISTRATOR);
+    return (new IssueApiToken(test()->accounts, test()->tokens, test()->clock, test()->audit))(USER, $name, $days, ADMINISTRATOR, $confirmed);
 }
 
-function refusal(string $name, int $days): ?ApiTokenRefusal
+function refusal(string $name, int $days, ?CredentialGeneration $confirmed = null): ?ApiTokenRefusal
 {
     try {
-        issue($name, $days);
+        issue($name, $days, $confirmed);
     } catch (ApiTokenRefused $refused) {
         return $refused->reason;
     }

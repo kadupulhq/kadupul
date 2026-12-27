@@ -7,9 +7,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 An API token lets a program read Kadupul data over HTTP as one account.
 [ADR 0016](adr/0016-read-only-rest-api-and-mcp-server.md) records the design.
-This version accepts tokens on `/v1` but has no resources there yet, so a
-request with a valid token gets 404. The REST resources follow in a later
-change.
+This version can create and revoke tokens, but `/v1` has no resources yet.
+Every `/v1` request gets 404 before its token is checked. The REST resources
+follow in a later change.
 
 ## Create and revoke a token
 
@@ -19,8 +19,10 @@ and is shown once. Kadupul stores only its SHA-256 hash, so a lost token cannot
 be shown again: revoke it and create another.
 
 The page needs the Update Profile realm (20) and is not available to the guest
-account. A wrong password counts toward the account lockout. An account can
-have 20 active tokens, and two active tokens cannot have the same name.
+account. An account can confirm its password five times in 15 minutes on each
+web server, and a wrong password also counts toward the account lockout when
+one is configured. An account can have 20 active tokens, and two active tokens
+cannot have the same name.
 
 An account without a local password, such as a directory account, cannot
 confirm one. An administrator creates its tokens from the command line:
@@ -58,7 +60,7 @@ session. Errors are JSON:
 | --- | --- | --- |
 | 400 and other 4xx | `INVALID_ARGUMENT` | The request is not valid. |
 | 401 | `UNAUTHENTICATED` | The token is missing or does not work. The response does not say why. |
-| 403 | `PERMISSION_DENIED` | The account may not do this. |
+| 403 | `PERMISSION_DENIED` | The account may not do this, or **Force Connections over HTTPS** is on and the request used HTTP. |
 | 404 | `NOT_FOUND` | There is no such resource. |
 | 429 | `RESOURCE_EXHAUSTED` | Too many requests. Wait for `Retry-After` seconds. |
 | 500 | `INTERNAL` | The request failed. The Kadupul log has the error. |
@@ -67,12 +69,18 @@ session. Errors are JSON:
 ## What a token can do
 
 A token has the permissions its account has at the time of each request. It
-stops working when:
+ends for good when:
 
 - it expires or is revoked;
-- its account is locked, disabled, deleted, made the guest account, or must
-  change its password;
 - its account's password changes, or its owner uses **Logout Everywhere**;
+- an administrator disables or locks its account, or requires a password
+  change;
+- its account is deleted.
+
+It is refused, but works again afterwards, while:
+
+- its account is locked after too many wrong passwords;
+- its account is the guest account;
 - web authentication is turned off.
 
 Kadupul does not ask the directory about a directory account when its token is
@@ -88,6 +96,10 @@ servers each apply the limits separately. Behind a proxy, configure
 `$proxy_headers` and `$proxy_trusted_addresses`, or all clients share the
 proxy's address.
 
+When **Force Connections over HTTPS** is on, tokens are accepted only over
+HTTPS. Behind a proxy that ends TLS, set `SYMFONY_TRUSTED_PROXIES` and
+`SYMFONY_TRUSTED_HEADERS` so that Kadupul sees the original scheme.
+
 ## Web server
 
 Apache hides the `Authorization` header from PHP-FPM and CGI by default. Turn
@@ -98,9 +110,8 @@ configuration or in a `.htaccess` file where `AllowOverride AuthConfig` is set:
 CGIPassAuth On
 ```
 
-Nginx passes the header with the FastCGI settings in `tests/e2e/nginx.conf`. If
-every token gets 401 and the token list shows it was never used, check this
-first.
+Nginx passes the header with the FastCGI settings in `tests/e2e/nginx.conf`.
+Without a rewrite, the path is `/app.php/v1`.
 
 ## Upgrade and rollback
 

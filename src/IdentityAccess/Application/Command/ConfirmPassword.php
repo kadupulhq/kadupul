@@ -11,13 +11,16 @@ namespace Kadupul\IdentityAccess\Application\Command;
 
 use Kadupul\IdentityAccess\Application\Port\Clock;
 use Kadupul\IdentityAccess\Application\Port\LocalPasswordAccount;
+use Kadupul\IdentityAccess\Application\Port\PasswordConfirmationLimiter;
 use Kadupul\IdentityAccess\Application\Port\PasswordCredentialStore;
 use Kadupul\IdentityAccess\Application\Port\PasswordVerifier;
+use Kadupul\IdentityAccess\Domain\CredentialGeneration;
 
 /**
  * Asks a signed-in account for its password before a sensitive change. A wrong
- * password counts toward the lockout, as it does in ChangePassword. Only local
- * accounts with a stored password can answer.
+ * password counts toward the lockout, as it does in ChangePassword, and attempts
+ * are limited when the lockout is turned off. Only local accounts with a stored
+ * password can answer.
  */
 final readonly class ConfirmPassword
 {
@@ -26,6 +29,7 @@ final readonly class ConfirmPassword
         private PasswordVerifier $verifier,
         private RecordLocalLoginFailure $recordFailure,
         private Clock $clock,
+        private PasswordConfirmationLimiter $limiter,
     ) {}
 
     public function available(int $userId): bool
@@ -33,21 +37,32 @@ final readonly class ConfirmPassword
         return $this->account($userId) !== null;
     }
 
-    public function __invoke(int $userId, #[\SensitiveParameter] string $password, string $address): bool
+    /**
+     * The credential generation the password belongs to, or null when it is
+     * wrong. A change that needs the password must hold only for that generation.
+     *
+     * @throws PasswordConfirmationLimited
+     */
+    public function __invoke(int $userId, #[\SensitiveParameter] string $password, string $address): ?CredentialGeneration
     {
         $account = $this->account($userId);
-        if ($account === null) {
-            return false;
+        // An unfilled field is not a guess.
+        if ($account === null || $password === '') {
+            return null;
+        }
+        // Counted before the password is checked, so concurrent guesses cannot pass together.
+        $wait = $this->limiter->consume($userId);
+        if ($wait !== null) {
+            throw new PasswordConfirmationLimited($wait);
         }
         if ($this->verifier->verify($account->storedPasswordHash(), $password)) {
-            return true;
-        }
-        // An unfilled field is not a guess.
-        if ($password !== '') {
-            ($this->recordFailure)($account->user->username, 0, $this->clock->now()->getTimestamp(), $address);
-        }
+            $this->limiter->reset($userId);
 
-        return false;
+            return $account->generation;
+        }
+        ($this->recordFailure)($account->user->username, 0, $this->clock->now()->getTimestamp(), $address);
+
+        return null;
     }
 
     private function account(int $userId): ?LocalPasswordAccount

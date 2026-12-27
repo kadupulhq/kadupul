@@ -15,6 +15,7 @@ use Kadupul\IdentityAccess\Application\Port\PasswordCredentialStore;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Domain\ApiToken\ApiTokenSecret;
+use Kadupul\IdentityAccess\Domain\CredentialGeneration;
 
 /**
  * Issues an API token (ADR 0016, decision 2). Callers authorize the actor
@@ -36,8 +37,12 @@ final readonly class IssueApiToken
         private AuditTrail $audit,
     ) {}
 
-    /** @throws ApiTokenRefused */
-    public function __invoke(int $userId, string $name, int $days, int $actorId): IssuedApiToken
+    /**
+     * @param ?CredentialGeneration $confirmed the generation ConfirmPassword returned, or null when an operator issues the token
+     *
+     * @throws ApiTokenRefused
+     */
+    public function __invoke(int $userId, string $name, int $days, int $actorId, ?CredentialGeneration $confirmed = null): IssuedApiToken
     {
         $name = trim($name);
         // \P{C} excludes control, format (bidirectional overrides) and unassigned characters.
@@ -50,6 +55,9 @@ final readonly class IssueApiToken
         $account = $this->accounts->findAccountById($userId);
         if ($account === null || !$account->user->isEligibleForLogin($account->isGuestAccount) || $account->user->mustChangePassword) {
             throw new ApiTokenRefused(ApiTokenRefusal::Account);
+        }
+        if ($confirmed !== null && !$confirmed->matches($account->generation)) {
+            throw new ApiTokenRefused(ApiTokenRefusal::Credentials);
         }
 
         $secret = ApiTokenSecret::generate();

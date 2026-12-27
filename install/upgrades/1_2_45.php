@@ -10,8 +10,8 @@ declare(strict_types=1);
  *
  * The table is new; no existing table is read or changed. It is confirmed
  * after it is created, including the unique token hash that authentication
- * relies on. Any other shape stops the upgrade before the version is recorded,
- * so a rerun starts from the same place.
+ * relies on. Another engine, collation, column list or index stops the upgrade
+ * before the version is recorded, so a rerun starts from the same place.
  */
 function upgrade_to_1_2_45(): void
 {

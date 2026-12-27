@@ -18,14 +18,15 @@ interface ApiTokenStore
 {
     /**
      * The new token's id, or why there is none: the account is gone, or at $now
-     * it has a usable token of this name or $limit usable tokens.
+     * it has a usable token of this name or $limit usable tokens. Tokens of
+     * another generation are not usable.
      */
     public function add(int $userId, string $name, string $hash, CredentialGeneration $generation, int $now, int $expires, int $limit): int|ApiTokenRefusal;
 
     public function findByHash(string $hash): ?ApiToken;
 
-    /** @return list<ApiToken> the account's tokens that are not revoked, newest first */
-    public function forUser(int $userId): array;
+    /** @return list<ApiToken> the account's tokens of this generation that are not revoked, newest first */
+    public function forUser(int $userId, CredentialGeneration $generation): array;
 
     /** False when the account has no such token or it is already revoked. */
     public function revoke(int $userId, int $tokenId, int $now): bool;

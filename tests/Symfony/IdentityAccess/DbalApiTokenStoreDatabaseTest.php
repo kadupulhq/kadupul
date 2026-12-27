@@ -82,7 +82,7 @@ test('the list has the unrevoked tokens of the account, newest first', function 
     add(8, 'e');
     $this->store->revoke(7, $revoked, NOW);
 
-    expect(array_map(static fn(ApiToken $token): int => $token->id, $this->store->forUser(7)))->toBe([$last, $first]);
+    expect(array_map(static fn(ApiToken $token): int => $token->id, $this->store->forUser(7, CredentialGeneration::fromHex(str_repeat('c', 64)))))->toBe([$last, $first]);
 });
 
 test('the limit counts only usable tokens of the same account', function (): void {
@@ -105,6 +105,15 @@ test('a name is free again once its token is revoked or expired', function (): v
         ->and(add(7, 'f', name: 'export'))->toBeInt();
     $this->store->revoke(7, $first, NOW);
     expect(add(7, 'b', name: 'backup'))->toBeInt();
+});
+
+test('tokens of a replaced generation are not listed and do not block new ones', function (): void {
+    add(7, 'a', name: 'backup');
+    $this->database->executeStatement("UPDATE user_api_token SET credential_generation = REPEAT('d', 64)");
+    $new = add(7, 'b', limit: 1, name: 'backup');
+
+    expect($new)->toBeInt()
+        ->and(array_map(static fn(ApiToken $token): int => $token->id, $this->store->forUser(7, CredentialGeneration::fromHex(str_repeat('c', 64)))))->toBe([$new]);
 });
 
 test('a missing account gets no token', function (): void {

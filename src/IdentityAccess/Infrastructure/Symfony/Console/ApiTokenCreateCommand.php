@@ -48,6 +48,10 @@ final readonly class ApiTokenCreateCommand
 
             return Command::INVALID;
         }
+        if ($io->isSilent()) {
+            // Without output the token would be stored and lost.
+            return Command::INVALID;
+        }
         try {
             $actor = $this->access->select('user.api-token.create', false, $as, true)->actor;
             $issued = ($this->issue)($userId, $name, $days, $actor->id);
@@ -59,7 +63,7 @@ final readonly class ApiTokenCreateCommand
             $errors->error(match ($refused->reason) {
                 ApiTokenRefusal::Name => sprintf('The name must have 1 to %d printable characters.', IssueApiToken::NAME_LENGTH),
                 ApiTokenRefusal::Lifetime => sprintf('--days must be from 1 to %d.', IssueApiToken::MAX_DAYS),
-                ApiTokenRefusal::Account => 'The account does not exist or may not sign in.',
+                ApiTokenRefusal::Account, ApiTokenRefusal::Credentials => 'The account does not exist or may not sign in.',
                 ApiTokenRefusal::NameTaken => 'The account already has an active token with this name.',
                 ApiTokenRefusal::Limit => sprintf('The account already has %d active tokens. Revoke one first.', IssueApiToken::PER_ACCOUNT),
             });

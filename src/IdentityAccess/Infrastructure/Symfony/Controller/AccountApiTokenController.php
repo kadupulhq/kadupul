@@ -13,9 +13,12 @@ use Kadupul\IdentityAccess\Application\Command\ApiTokenRefusal;
 use Kadupul\IdentityAccess\Application\Command\ApiTokenRefused;
 use Kadupul\IdentityAccess\Application\Command\ConfirmPassword;
 use Kadupul\IdentityAccess\Application\Command\IssueApiToken;
+use Kadupul\IdentityAccess\Application\Command\PasswordConfirmationLimited;
 use Kadupul\IdentityAccess\Application\Command\RevokeApiToken;
 use Kadupul\IdentityAccess\Application\Query\ListApiTokens;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\SessionIdentity;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\ClientAddress;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\LoginPage;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -44,6 +47,7 @@ final readonly class AccountApiTokenController
         private Environment $twig,
         private TranslatorInterface $translator,
         private LoggerInterface $logger,
+        private ClientAddress $clientAddress,
     ) {}
 
     #[Route('/account/api-tokens', name: 'account_api_tokens', methods: ['GET', 'HEAD', 'POST'])]
@@ -53,6 +57,7 @@ final readonly class AccountApiTokenController
         $userId = $user->actor->id;
         $fields = ['name' => '', 'days' => (string) self::DEFAULT_DAYS];
         $error = null;
+        $status = 422;
         try {
             if ($request->isMethod('POST')) {
                 $post = $request->request->all();
@@ -65,17 +70,23 @@ final readonly class AccountApiTokenController
                     $error = $this->translator->trans('The form token is invalid. Reload the page and try again.', [], 'account_profile');
                 } elseif (!$this->confirm->available($userId)) {
                     $error = $this->refusal(ApiTokenRefusal::Account);
-                } elseif (!($this->confirm)($userId, $password, (string) $request->getClientIp())) {
-                    $error = $this->translator->trans('Your current password is not correct. Please try again.', [], self::DOMAIN);
                 } else {
                     try {
+                        $confirmed = ($this->confirm)($userId, $password, $this->clientAddress->of($request) ?? '');
+                        if ($confirmed === null) {
+                            throw new ApiTokenRefused(ApiTokenRefusal::Credentials);
+                        }
                         $days = preg_match('/\A[0-9]{1,4}\z/', $fields['days']) === 1 ? (int) $fields['days'] : 0;
-                        $issued = $issue($userId, $fields['name'], $days, $userId);
+                        $issued = $issue($userId, $fields['name'], $days, $userId, $confirmed);
 
                         // The value is in this response only. If the page fails, the token is listed and can be revoked.
                         return $this->page($request, ['issued' => $issued]);
                     } catch (ApiTokenRefused $refused) {
                         $error = $this->refusal($refused->reason);
+                    } catch (PasswordConfirmationLimited $limited) {
+                        $minutes = (int) ceil($limited->retryAfter / 60);
+                        $error = $this->translator->trans(LoginPage::THROTTLED, ['count' => $minutes, 'number' => $minutes], 'authentication+intl-icu');
+                        $status = 429;
                     }
                 }
             }
@@ -89,7 +100,7 @@ final readonly class AccountApiTokenController
                 'max_days' => IssueApiToken::MAX_DAYS,
                 'error' => $error,
                 'revoked' => $request->isMethod('GET') && ($request->query->all()['revoked'] ?? null) === '1',
-            ], $error === null ? 200 : 422);
+            ], $error === null ? 200 : $status);
         } catch (\Throwable $failure) {
             return $this->unavailable($failure);
         }
@@ -125,6 +136,7 @@ final readonly class AccountApiTokenController
             ApiTokenRefusal::Name => ['Enter a name of up to %max% characters.', IssueApiToken::NAME_LENGTH],
             ApiTokenRefusal::Lifetime => ['Enter a number of days from 1 to %max%.', IssueApiToken::MAX_DAYS],
             ApiTokenRefusal::Account => ['Ask your administrator to create a token for this account.', null],
+            ApiTokenRefusal::Credentials => ['Your current password is not correct. Please try again.', null],
             ApiTokenRefusal::NameTaken => ['You already have a token with this name.', null],
             ApiTokenRefusal::Limit => ['You already have %max% active tokens. Revoke one first.', IssueApiToken::PER_ACCOUNT],
         };
