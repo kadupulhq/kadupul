@@ -9,11 +9,11 @@ require_once __DIR__ . '/../../../Helpers/PhpSource.php';
 
 $baseline = json_decode(file_get_contents(__DIR__ . '/call-contract-baseline.json'), true, 512, JSON_THROW_ON_ERROR);
 $cases = array();
-foreach ($baseline as $entry) { $cases[$entry['key']] = array($entry); }
+foreach ($baseline as $entry) { $cases[$entry['findingId']] = array($entry); }
 dataset('call contracts', $cases);
 
 test('all sixteen call-signature findings have distinct traceability', function () use ($baseline) {
-	expect(count(array_unique(array_column($baseline, 'key'))))->toBe(16);
+	expect(count(array_unique(array_column($baseline, 'findingId'))))->toBe(16);
 });
 
 test('production callers match declared signatures and surplus removal preserves consumed arguments', function ($entry) use ($baseline) {

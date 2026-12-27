@@ -1,6 +1,6 @@
 [
   {
-    "key": "AaCs2PTPIug_wyaLilsK",
+    "findingId": "AaCs2PTPIug_wyaLilsK",
     "rule": "php:S930",
     "component": "kadupulhq_kadupul-lts:graph_view.php",
     "line": 1093,
@@ -16,7 +16,7 @@
     "kind": "remove unused surplus"
   },
   {
-    "key": "AaCs2NkYIug_wyaLilnF",
+    "findingId": "AaCs2NkYIug_wyaLilnF",
     "rule": "php:S930",
     "component": "kadupulhq_kadupul-lts:lib/installer.php",
     "line": 1166,
@@ -32,7 +32,7 @@
     "kind": "remove unused surplus"
   },
   {
-    "key": "AaCs2POtIug_wyaLilrf",
+    "findingId": "AaCs2POtIug_wyaLilrf",
     "rule": "php:S930",
     "component": "kadupulhq_kadupul-lts:poller_dsstats.php",
     "line": 230,
@@ -48,7 +48,7 @@
     "kind": "remove unused surplus"
   },
   {
-    "key": "AaCs2POtIug_wyaLilrg",
+    "findingId": "AaCs2POtIug_wyaLilrg",
     "rule": "php:S930",
     "component": "kadupulhq_kadupul-lts:poller_dsstats.php",
     "line": 269,
@@ -64,7 +64,7 @@
     "kind": "remove unused surplus"
   },
   {
-    "key": "AaCs2PH_Iug_wyaLilp5",
+    "findingId": "AaCs2PH_Iug_wyaLilp5",
     "rule": "php:S930",
     "component": "kadupulhq_kadupul-lts:package_import.php",
     "line": 988,
@@ -80,7 +80,7 @@
     "kind": "correct input"
   },
   {
-    "key": "AaCs2N41Iug_wyaLiln0",
+    "findingId": "AaCs2N41Iug_wyaLiln0",
     "rule": "php:S930",
     "component": "kadupulhq_kadupul-lts:cli/splice_rrd.php",
     "line": 352,
@@ -96,7 +96,7 @@
     "kind": "remove unused surplus"
   },
   {
-    "key": "AaCs2PWRIug_wyaLiltF",
+    "findingId": "AaCs2PWRIug_wyaLiltF",
     "rule": "php:S930",
     "component": "kadupulhq_kadupul-lts:cdef.php",
     "line": 103,
@@ -112,7 +112,7 @@
     "kind": "remove unused surplus"
   },
   {
-    "key": "AaCs2NTgIug_wyaLilmZ",
+    "findingId": "AaCs2NTgIug_wyaLilmZ",
     "rule": "php:S930",
     "component": "kadupulhq_kadupul-lts:lib/html_filter.php",
     "line": 167,
@@ -128,7 +128,7 @@
     "kind": "remove unused surplus"
   },
   {
-    "key": "AaCs2OWkIug_wyaLiln7",
+    "findingId": "AaCs2OWkIug_wyaLiln7",
     "rule": "php:S930",
     "component": "kadupulhq_kadupul-lts:include/global_session.php",
     "line": 149,
@@ -144,7 +144,7 @@
     "kind": "remove unused surplus"
   },
   {
-    "key": "AaCs2OBZIug_wyaLiln2",
+    "findingId": "AaCs2OBZIug_wyaLiln2",
     "rule": "php:S930",
     "component": "kadupulhq_kadupul-lts:cli/add_perms.php",
     "line": 138,
@@ -160,7 +160,7 @@
     "kind": "remove unused surplus"
   },
   {
-    "key": "AaCs2OB8Iug_wyaLiln3",
+    "findingId": "AaCs2OB8Iug_wyaLiln3",
     "rule": "php:S930",
     "component": "kadupulhq_kadupul-lts:cli/add_graphs.php",
     "line": 298,
@@ -176,7 +176,7 @@
     "kind": "remove unused surplus"
   },
   {
-    "key": "AaCs2OB8Iug_wyaLiln4",
+    "findingId": "AaCs2OB8Iug_wyaLiln4",
     "rule": "php:S930",
     "component": "kadupulhq_kadupul-lts:cli/add_graphs.php",
     "line": 519,
@@ -192,14 +192,14 @@
     "kind": "remove unused surplus"
   },
   {
-    "key": "AaCs2O92Iug_wyaLilo7",
+    "findingId": "AaCs2O92Iug_wyaLilo7",
     "rule": "php:S930",
     "component": "kadupulhq_kadupul-lts:poller_reports.php",
     "line": 160,
     "message": "\"generate_report\" expects 2 arguments, but 3 were provided. Reduce provided arguments or add more parameters.",
     "file": "poller_reports.php",
     "before": "\t\t\tgenerate_report($report, false, 'poller');",
-    "after": "\t\t\tgenerate_report($report, false);",
+    "after": "\t\t\tif (generate_report($report, false) === true) {",
     "oldCall": "generate_report($report, false, 'poller')",
     "newCall": "generate_report($report, false)",
     "definitionFile": "lib/reports.php",
@@ -208,7 +208,7 @@
     "kind": "remove unused surplus"
   },
   {
-    "key": "AaCs2NNNIug_wyaLill2",
+    "findingId": "AaCs2NNNIug_wyaLill2",
     "rule": "php:S930",
     "component": "kadupulhq_kadupul-lts:lib/rrd.php",
     "line": 4399,
@@ -224,7 +224,7 @@
     "kind": "remove unused surplus"
   },
   {
-    "key": "AaCs2NNNIug_wyaLill3",
+    "findingId": "AaCs2NNNIug_wyaLill3",
     "rule": "php:S930",
     "component": "kadupulhq_kadupul-lts:lib/rrd.php",
     "line": 4467,
@@ -240,7 +240,7 @@
     "kind": "remove unused surplus"
   },
   {
-    "key": "AaCs2PPOIug_wyaLilri",
+    "findingId": "AaCs2PPOIug_wyaLilri",
     "rule": "php:S930",
     "component": "kadupulhq_kadupul-lts:data_queries.php",
     "line": 112,
