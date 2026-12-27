@@ -55,6 +55,7 @@ final readonly class DiscoveredDeviceResultsController
             return new Response($translator->trans(self::UNAVAILABLE, [], 'automation'), 502, self::HEADERS);
         }
         try {
+            // Export every row matching the list's text and OS filters, independent of pagination.
             $query = $request->query->all();
             if (array_diff(array_keys($query), ['filter', 'os']) !== []) {
                 throw new \InvalidArgumentException(self::INVALID);
