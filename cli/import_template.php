@@ -128,7 +128,7 @@ if (cacti_sizeof($parms)) {
 	}
 
 	if ($filename != '') {
-		if(file_exists($filename) && is_readable($filename)) {
+		if (is_file($filename) && is_readable($filename)) {
 			$xml_data = file_get_contents($filename);
 			if ($xml_data === false) {
 				fwrite(STDERR, "ERROR: Could not read template file '$filename'.\n");
@@ -137,9 +137,39 @@ if (cacti_sizeof($parms)) {
 
 			print 'Read ' . strlen($xml_data) . ' bytes of XML data' . PHP_EOL;
 
-			$debug_data = import_xml_data($xml_data, false, $id, $remove_orphans, $replace_svalues);
+			$import_messages = array();
+			$completed = array();
+			$debug_data = import_xml_data(
+				$xml_data, false, $id, $remove_orphans, $replace_svalues, strict_xml: true, info_array: $completed
+			);
+			$failed = $debug_data === false || cacti_sizeof($import_messages) > 0;
+
+			if (!$failed) {
+				foreach ($debug_data as $type => $rows) {
+					if ($type !== 'files' && in_array('fail', array_column($rows, 'result'), true)) {
+						$failed = true;
+						break;
+					}
+				}
+			}
+
+			if ($debug_data === false) {
+				$debug_data = $completed;
+			}
 
 			import_display_results($debug_data, array(), false, $preview_only);
+
+			if ($failed) {
+				fwrite(STDERR, 'ERROR: Template import or preview failed. Check the XML file and cacti.log for details.' . PHP_EOL);
+
+				foreach (array_unique($import_messages) as $message) {
+					if (isset($messages[$message]['message'])) {
+						fwrite(STDERR, strip_tags($messages[$message]['message']) . PHP_EOL);
+					}
+				}
+
+				exit(1);
+			}
 		} else {
 			print "ERROR: file $filename is not readable, or does not exist" . PHP_EOL . PHP_EOL;
 			exit(1);

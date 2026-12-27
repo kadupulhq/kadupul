@@ -50,12 +50,11 @@ $report  = false;
 $remove  = false;
 $columns = 80;
 
-if (empty($github_actions) && $config['cacti_server_os'] == 'unix') {
+if ($config['cacti_server_os'] == 'unix' && stream_isatty(STDIN)) {
 	$stty = shell_exec('stty size');
-	$sizes = explode(' ', $stty);
 
-	if (!empty($sizes[1])) {
-		$columns = $sizes[1];
+	if (is_string($stty) && preg_match('/^\d+\s+(\d+)$/', trim($stty), $sizes) && (int) $sizes[1] > 5) {
+		$columns = (int) $sizes[1];
 	}
 }
 

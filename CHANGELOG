@@ -52,6 +52,8 @@ Cacti CHANGELOG
 -feature#1499: Add Bosnian (bs-BA) gettext catalog and locale registration for 71 translated locales total
 -issue: Preserve automation discovery work across failures, isolate concurrent network runs, enforce deadlines, and acknowledge schedules only after completed discovery
 -issue: Retry the automation recovery regression tests with the run limit their work needs, so a slow runner no longer fails the deadline and later-batch retries intermittently
+-issue#1070: Read the terminal width only when remove_broken_graphs.php runs in a terminal
+-issue: Exit with an error when a template import or a scheduled report fails, and show the results completed before the failure
 -issue: Retry an automation discovery queue statement that InnoDB rolls back as a deadlock victim, so concurrent discovery workers no longer fail the whole run
 -issue: Retry discovery workers' direct device, hostname and discovered-device writes when InnoDB rolls them back as deadlock victims
 -security: Check the realm of a page that allows the guest account, for the guest and for a signed-in user, instead of opening it to any session
