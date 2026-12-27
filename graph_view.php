@@ -726,7 +726,7 @@ case 'list':
 						</select>
 					</td>
 					<td>
-						<?php print __('Graphs');?>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -876,7 +876,7 @@ case 'list':
 		print $nav;
 	}
 
-	form_end();
+	form_end(false);
 
 	$report_text = '';
 
@@ -1074,6 +1074,11 @@ case 'list':
 		pageAction = 'list';
 
 		initializeChecks();
+
+		$('#chk').on('submit', function(event) {
+			event.preventDefault();
+			applyFilter();
+		});
 
 		$('#site_id, #rows, #location, #host_id').on('change', function() {
 			applyFilter();

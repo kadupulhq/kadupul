@@ -7,6 +7,8 @@ namespace FilterAccessibleLabelTest;
 
 function __($text) { return $text; }
 
+require_once __DIR__ . '/FilterLabelFixture.php';
+
 $baseline = json_decode(file_get_contents(__DIR__ . '/filter-label-baseline.json'), true, 512, JSON_THROW_ON_ERROR);
 $cases = array();
 foreach ($baseline['issues'] as $issue) { $cases[$issue['key']] = array($issue); }
@@ -26,8 +28,11 @@ test('each filter fix maps to a unique baseline finding', function () use ($base
 });
 
 test('filter controls have associated visible names without changing other markup', function ($issue) {
+	$issue = \FilterLabelFixture\currentCaption($issue);
 	$source = file_get_contents(dirname(__DIR__, 4) . '/' . $issue['file']);
-	expect(substr_count($source, $issue['after']))->toBe(1);
+	// The aggregate graph list and its member list share the same row selector.
+	$copies = $issue['file'] === 'aggregate_graphs.php' && $issue['id'] === 'rows' ? 2 : 1;
+	expect(substr_count($source, $issue['after']))->toBe($copies);
 	$position = strpos($source, $issue['after']);
 	$output = render(substr($source, $position, strlen($issue['after'])));
 	$doc = new \DOMDocument();

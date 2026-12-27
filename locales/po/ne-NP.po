@@ -2373,10 +2373,6 @@ msgstr "कुनै SNMP वस्तु छैन"
 msgid "Delete SNMP Option Item"
 msgstr "SNMP विकल्प वस्तु मेटाउनुहोस्"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "SNMP नियमहरू"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "SNMP विकल्प सेटहरू"
@@ -12646,10 +12642,6 @@ msgstr "मेल खाने उपकरण छैन"
 msgid "Matching Objects"
 msgstr "मेल खाने वस्तुहरू"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "वस्तुहरू"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "नीलो फन्ट रङले नियम सम्बन्धित वस्तुहरूमा लागू हुनेछ भनी जनाउँछ।  अन्य वस्तुहरू नियमको अधीनमा हुनेछैनन्।"
@@ -17178,10 +17170,6 @@ msgstr "निम्न पृष्ठ(हरू) मेट्न 'जारी
 msgid "Delete Page(s)"
 msgstr "पृष्ठ(हरू) मेट्नुहोस्"
 
-#: links.php:339
-msgid "Links"
-msgstr "लिङ्कहरू"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "फिल्टर लागू गर्नुहोस्"
@@ -18078,10 +18066,6 @@ msgstr "डेटाबेस जडान परीक्षण गर्नु
 msgid "Invalid Database Hostname or Port"
 msgstr "अमान्य डेटाबेस होस्टनाम वा पोर्ट"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "सङ्कलकहरू"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "सङ्कलकको नाम"
@@ -18237,10 +18221,6 @@ msgstr "%d दिन"
 msgid "%d days"
 msgstr "%d दिन"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "सन्देशहरू"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "अन्तिम स्क्यान:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "अद्यावधिकपछि बितेको समय"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfile हरू"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "LDAP बाट लिइएको इमेललाई प्रति�
 msgid "Domain Properties"
 msgstr "डोमेन गुणहरू"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "डोमेनहरू"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "डोमेनको नाम"
@@ -20097,10 +20069,6 @@ msgstr "सफल - टोकन"
 msgid "Success - Password Change"
 msgstr "सफल - पासवर्ड परिवर्तन"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "प्रयासहरू"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "क्यास गरिएका फाइलहरूको आका
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "SNMP एजेन्ट क्यास"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID हरू"
 
 #: utilities.php:3202
 msgid "Column Data"

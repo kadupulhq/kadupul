@@ -551,7 +551,7 @@ function aggregate_color_template() {
 							<input type="text" class="ui-state-default ui-corner-all" id="filter" size="25" value="' . $search_html . '">
 						</td>
 						<td>
-							' . __('Color Templates') . '
+							<label for="rows">' . __('Rows') . '</label>
 						</td>
 						<td>
 							<select id="rows">

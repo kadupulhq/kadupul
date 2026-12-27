@@ -870,7 +870,7 @@ function automation_graph_rules() {
 							</select>
 						</td>
 						<td>
-							<label for='rows'><?php print __('Graph Rules');?></label>
+							<label for='rows'><?php print __('Rows');?></label>
 						</td>
 						<td>
 							<select id='rows'>

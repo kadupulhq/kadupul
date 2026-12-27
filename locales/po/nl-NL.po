@@ -2375,10 +2375,6 @@ msgstr "Geen SNMP items"
 msgid "Delete SNMP Option Item"
 msgstr "Verwijder SNMP optie item"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "SNMP regels"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "SNMP optie reeks"
@@ -12648,10 +12644,6 @@ msgstr "Geen overeenkomende apparaten"
 msgid "Matching Objects"
 msgstr "Overeenkomende objecten"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Objecten"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Het blauwe lettertype geeft aan dat de regel toegepast zal worden op de objecten in kwestie. De andere objecten worden niet aangeraakt."
@@ -17180,10 +17172,6 @@ msgstr "Klik op 'Volgende' om de volgende pagina('s) te verwijderen."
 msgid "Delete Page(s)"
 msgstr "Verwijder pagina('s)"
 
-#: links.php:339
-msgid "Links"
-msgstr "Links"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Filter toepassen"
@@ -18080,10 +18068,6 @@ msgstr "Database verbinding testen"
 msgid "Invalid Database Hostname or Port"
 msgstr "Ongeldige databasehostnaam of -poort"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "Data verzamelaars"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Naam van de verzamelaar"
@@ -18239,10 +18223,6 @@ msgstr "%d dag"
 msgid "%d days"
 msgstr "%d dagen"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Berichten"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18328,10 +18308,6 @@ msgstr "Laatste scan:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Tijd sinds update"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRD bestanden"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19574,10 +19550,6 @@ msgstr "Veld dat de e-mail van LDAP vervangt. (op ramen: post) "
 msgid "Domain Properties"
 msgstr "Domein eigenschappen"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Domeinen"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Domeinnaam"
@@ -20099,10 +20071,6 @@ msgstr "Succes - Token"
 msgid "Success - Password Change"
 msgstr "Succes - Pswd"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Pogingen"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20557,10 +20525,6 @@ msgstr "Omvang gecachete bestanden:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "Toon SNMP agent cache"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID's"
 
 #: utilities.php:3202
 msgid "Column Data"

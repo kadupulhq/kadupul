@@ -1216,16 +1216,12 @@ function aggregate_items() {
 			$('#agg_preview').show();
 		}
 
-		$('#rfilter, #rows, #matching').on('change', function() {
+		$('#rows, #matching').on('change', function() {
 			applyFilter();
 		});
 
 		$('#clear').on('click', function() {
 			clearFilter();
-		});
-
-		$('#rfilter').on('change', function() {
-			applyFilter();
 		});
 
 		$('#forms').on('submit', function(event) {
@@ -1255,7 +1251,7 @@ function aggregate_items() {
 						?>'>
 					</td>
 					<td>
-						<label for='rows'><?php print __('Graphs');?></label>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -1559,7 +1555,7 @@ function aggregate_graph() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Graphs');?>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows'>

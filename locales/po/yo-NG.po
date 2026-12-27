@@ -2373,10 +2373,6 @@ msgstr "Kò Sí Àwọn Ohun Èlò SNMP"
 msgid "Delete SNMP Option Item"
 msgstr "Pa Ohun Àṣàyàn SNMP Rẹ́"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "Àwọn Òfin SNMP"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "Àwọn Àkójọ Àṣàyàn SNMP"
@@ -12611,10 +12607,6 @@ msgstr "Kò Sí Àwọn Ẹ̀rọ Tí Ó Báramu"
 msgid "Matching Objects"
 msgstr "Àwọn Ohun Tí Ó Báramu"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Àwọn Ohun"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Àwọ̀ lẹ́tà búlúù fi hàn pé a óò lo òfin náà fún àwọn ohun tí a ń sọ̀rọ̀ rẹ̀. Àwọn ohun mìíràn kò ní wà lábẹ́ òfin náà."
@@ -17143,10 +17135,6 @@ msgstr "Tẹ 'Tẹ̀síwájú' láti Pa (Àwọn) Ojú-ewé tó tẹ̀lé e rẹ
 msgid "Delete Page(s)"
 msgstr "Pa (Àwọn) Ojú-ewé Rẹ́"
 
-#: links.php:339
-msgid "Links"
-msgstr "Àwọn Ìjápọ̀"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Lo Àlẹ̀mọ́"
@@ -18031,10 +18019,6 @@ msgstr "Ṣàyẹ̀wò Ìsopọ̀ Dátàbéèsì"
 msgid "Invalid Database Hostname or Port"
 msgstr "Orúkọ Olùgbàlejò Ibi-Ìpamọ́ Dátà tàbí Pọ́ọ̀tì Tí Kò Tọ́"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "Àwọn olùkó"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Orúkọ Olùkó"
@@ -18190,10 +18174,6 @@ msgstr "ọjọ́ %d"
 msgid "%d days"
 msgstr "ọjọ́ %d"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Àwọn Ìránṣẹ́"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18279,10 +18259,6 @@ msgstr "Àyẹ̀wò Ìkẹyìn:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Àkókò Láti Ìgbà Ìmúdọ̀tun"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "Àwọn RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19508,10 +19484,6 @@ msgstr "Ààyè tí yóò rọ́pò ímeèlì tí a mú láti inú LDAP. (lórí
 msgid "Domain Properties"
 msgstr "Àwọn Ànímọ́ Agbègbè"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Àwọn Agbègbè"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Orúkọ Agbègbè"
@@ -20025,10 +19997,6 @@ msgstr "Àṣeyọrí - Àmì"
 msgid "Success - Password Change"
 msgstr "Àṣeyọrí - Ìyípadà Ọ̀rọ̀ Aṣínà"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Àwọn Ìgbìyànjú"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20483,10 +20451,6 @@ msgstr "Ìwọ̀n Àwọn Fáìlì Tí A Pamọ́:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "Àkójọpọ̀ Ìrántí SNMP Agent"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "Àwọn OID"
 
 #: utilities.php:3202
 msgid "Column Data"

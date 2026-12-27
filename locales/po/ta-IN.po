@@ -2373,10 +2373,6 @@ msgstr "SNMP உருப்படிகள் இல்லை"
 msgid "Delete SNMP Option Item"
 msgstr "SNMP விருப்ப உருப்படியை நீக்கு"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "SNMP விதிகள்"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "SNMP விருப்பத் தொகுப்புகள்"
@@ -12646,10 +12642,6 @@ msgstr "பொருந்தும் சாதனங்கள் எதுவ�
 msgid "Matching Objects"
 msgstr "பொருந்தும் பொருட்கள்"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "பொருள்கள்"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "சம்பந்தப்பட்ட பொருட்களுக்கு விதி பயன்படுத்தப்படும் என்பதை நீல எழுத்துரு வண்ணம் குறிக்கிறது. மற்ற பொருட்கள் விதிக்கு உட்படாது."
@@ -17178,10 +17170,6 @@ msgstr "பின்வரும் பக்க(ங்கள்) ஐ நீக�
 msgid "Delete Page(s)"
 msgstr "பக்க(ங்கள்) ஐ நீக்கு"
 
-#: links.php:339
-msgid "Links"
-msgstr "இணைப்புகள்"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "வடிகட்டியைப் பயன்படுத்து"
@@ -18078,10 +18066,6 @@ msgstr "தரவுத்தள இணைப்பைச் சோதி"
 msgid "Invalid Database Hostname or Port"
 msgstr "தவறான தரவுத்தளப் புரவலன் பெயர் அல்லது போர்ட்"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "சேகரிப்பாளர்கள்"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "சேகரிப்பாளர் பெயர்"
@@ -18237,10 +18221,6 @@ msgstr "%d நாள்"
 msgid "%d days"
 msgstr "%d நாட்கள்"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "செய்திகள்"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "கடைசி ஸ்கேன்:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "புதுப்பித்தலுக்குப் பின்னான நேரம்"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "LDAP இலிருந்து எடுக்கப்பட்ட �
 msgid "Domain Properties"
 msgstr "டொமைன் பண்புகள்"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "டொமைன்கள்"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "டொமைன் பெயர்"
@@ -20097,10 +20069,6 @@ msgstr "வெற்றி - டோக்கன்"
 msgid "Success - Password Change"
 msgstr "வெற்றி - கடவுச்சொல் மாற்றம்"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "முயற்சிகள்"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "தேக்ககப்படுத்தப்பட்ட கோப�
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "SNMP முகவர் தற்காலிக சேமிப்பு"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OIDs"
 
 #: utilities.php:3202
 msgid "Column Data"

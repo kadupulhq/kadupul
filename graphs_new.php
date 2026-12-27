@@ -470,7 +470,7 @@ function graphs() {
 							?>'>
 						</td>
 						<td>
-							<?php print __('Rows');?>
+							<label for='rows'><?php print __('Rows');?></label>
 						</td>
 						<td>
 							<select id='rows' name='rows'>

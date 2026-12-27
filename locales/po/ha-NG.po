@@ -2373,10 +2373,6 @@ msgstr "Babu Abubuwan SNMP"
 msgid "Delete SNMP Option Item"
 msgstr "Goge Abun Zaɓin SNMP"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "Ƙa'idojin SNMP"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "Rukunonin Zaɓuɓɓukan SNMP"
@@ -12646,10 +12642,6 @@ msgstr "Babu Na'urori Masu Dacewa"
 msgid "Matching Objects"
 msgstr "Abubuwa Masu Dacewa"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Abubuwa"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Launin rubutu shuɗi yana nuna cewa za a yi amfani da dokar ga abubuwan da ake magana a kai. Sauran abubuwa ba za su kasance ƙarƙashin dokar ba."
@@ -17178,10 +17170,6 @@ msgstr "Danna 'Ci gaba' don Goge Shafi(Shafuka) masu zuwa."
 msgid "Delete Page(s)"
 msgstr "Goge Shafi(Shafuka)"
 
-#: links.php:339
-msgid "Links"
-msgstr "Haɗuwar Shafuka (Links)"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Aiwatar da Tacewa"
@@ -18078,10 +18066,6 @@ msgstr "Gwada Haɗin Rumbun Bayanai"
 msgid "Invalid Database Hostname or Port"
 msgstr "Sunan Mai Masauki ko Tashar Rumbun Bayanai Mara Inganci"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "Masu Tattara Bayanai"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Sunan Mai Tattara Bayanai"
@@ -18237,10 +18221,6 @@ msgstr "rana %d"
 msgid "%d days"
 msgstr "kwanaki %d"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Saƙonni"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "Bincike na Ƙarshe:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Lokaci Tun Sabuntawa"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "Fagen da zai maye gurbin imel ɗin da aka ɗauko daga LDAP. (a kan windo
 msgid "Domain Properties"
 msgstr "Abubuwan Yanki"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Yankuna"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Sunan Yanki"
@@ -20097,10 +20069,6 @@ msgstr "Nasara - Alamar Tsaro (Token)"
 msgid "Success - Password Change"
 msgstr "Nasara - Sauya Kalmar Sirri"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Yunƙuri"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "Girman Fayilolin da Aka Adana:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "Taskar SNMP Agent"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OIDs"
 
 #: utilities.php:3202
 msgid "Column Data"

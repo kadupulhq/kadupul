@@ -614,10 +614,10 @@ function filter($clogAdmin, $selectedFile) {
 						</select>
 					</td>
 					<td>
-						<?php print __('Refresh');?>
+						<label for='refresh' id='log-refresh-label'><?php print __('Refresh');?></label>
 					</td>
 					<td>
-						<select id='refresh'>
+						<select id='refresh' aria-labelledby='log-refresh-label'>
 							<?php
 							foreach($page_refresh_interval AS $seconds => $display_text) {
 								print "<option value='" . $seconds . "'";
@@ -652,7 +652,7 @@ function filter($clogAdmin, $selectedFile) {
 		<script type='text/javascript' <?php print CactiSecureHeaders::getNonceAttribute();?>>
 
 		$(function() {
-			$('#rfilter, #reverse, #refresh, #message_type, #filename, #tail_lines, #matches').on('change', function() {
+			$('#reverse, #refresh, #message_type, #filename, #tail_lines, #matches').on('change', function() {
 				applyFilter();
 			});
 

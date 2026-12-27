@@ -75,3 +75,21 @@ test('filter JavaScript preserves hostile form IDs and encodes query values', fu
         ->and($result['bindings'][0])->toBe(array($filter->form_id, 'submit'));
     if ($with_fields) { expect($result['bindings'])->toContain(array('choice', 'change'))->toContain(array('enabled', 'change'))->not->toContain(array('name', 'change')); }
 })->with(array(false, true));
+
+test('a filter button takes its caption from the filter and never from the request', function () {
+    $_REQUEST['go'] = $_GET['go'] = 'from the request';
+    $filter = (new ReflectionClass(CactiTableFilter::class))->newInstanceWithoutConstructor();
+    $filter->default_filter = array('rows' => array(array(
+        'go' => array('method' => 'submit', 'display' => 'Go <now>', 'title' => "Apply 'all'"),
+    )));
+    $method = new ReflectionMethod($filter, 'create_filter');
+    $method->setAccessible(true);
+    ob_start();
+    try { $method->invoke($filter); $html = ob_get_contents(); } finally { ob_end_clean(); unset($_REQUEST['go'], $_GET['go']); }
+    $document = new DOMDocument();
+    $document->loadHTML('<?xml encoding="UTF-8">' . $html);
+    $button = $document->getElementsByTagName('input')->item(0);
+    expect($button->getAttribute('value'))->toBe('Go <now>')
+        ->and($button->getAttribute('title'))->toBe("Apply 'all'")
+        ->and($button->getAttribute('id'))->toBe('go');
+});

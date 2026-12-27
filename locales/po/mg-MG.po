@@ -2373,10 +2373,6 @@ msgstr "Tsy misy singa SNMP"
 msgid "Delete SNMP Option Item"
 msgstr "Fafao ny singan-tsafidy SNMP"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "Fitsipika SNMP"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "Andian-tsafidy SNMP"
@@ -12646,10 +12642,6 @@ msgstr "Tsy misy fitaovana mifanaraka"
 msgid "Matching Objects"
 msgstr "Zavatra mifanaraka"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Zavatra"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Ny soratra miloko manga dia manondro fa hampiharina amin'ireo zavatra voakasika ilay fitsipika. Tsy ho voakasik'ilay fitsipika ny zavatra hafa."
@@ -17178,10 +17170,6 @@ msgstr "Tsindrio ny 'Tohizo' mba hamafana ireto Pejy manaraka ireto."
 msgid "Delete Page(s)"
 msgstr "Fafao ny Pejy"
 
-#: links.php:339
-msgid "Links"
-msgstr "Rohy"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Ampiharo ny Sivana"
@@ -18078,10 +18066,6 @@ msgstr "Andramo ny fifandraisana amin'ny angon-drakitra"
 msgid "Invalid Database Hostname or Port"
 msgstr "Tsy manankery ny anarana mpampiantrano na seranan'ny angon-drakitra"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "Mpanangona"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Anaran'ny mpanangona"
@@ -18237,10 +18221,6 @@ msgstr "%d andro"
 msgid "%d days"
 msgstr "%d andro"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Hafatra"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "Fitiliana farany:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Fotoana hatramin'ny fanavaozana"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "Rakitra RRD"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "Saha hanolo ny mailaka nalaina avy amin'ny LDAP. (ao amin'ny Windows: ma
 msgid "Domain Properties"
 msgstr "Toetran'ny sehatra"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Sehatra"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Anaran'ny sehatra"
@@ -20097,10 +20069,6 @@ msgstr "Fahombiazana - Token"
 msgid "Success - Password Change"
 msgstr "Fahombiazana - Fanovana tenimiafina"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Fanandramana"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "Haben'ny rakitra ao anaty cache:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "Cache an'ny SNMP Agent"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "Ireo OID"
 
 #: utilities.php:3202
 msgid "Column Data"

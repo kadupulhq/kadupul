@@ -204,3 +204,23 @@ test('invalid UTF-8 IDs agree between controls and callback literals', function 
 	expect(json_decode($match[1], true, 512, JSON_THROW_ON_ERROR))->toBe($id);
 	expect($doc->getElementsByTagName('form')->length)->toBe(0);
 });
+
+test('an empty multiselect value uses the saved selections and explicit values take priority', function ($value, $expected) {
+	list($doc) = capture(function () use ($value) {
+		form_multi_dropdown('saved', array('one' => 'First', 'two' => 'Second', 'three' => 'Third'), $value, 'id');
+	});
+
+	$selected = array();
+	foreach ($doc->getElementsByTagName('option') as $option) {
+		if ($option->hasAttribute('selected')) {
+			$selected[] = $option->getAttribute('value');
+		}
+	}
+
+	expect($selected)->toBe($expected);
+})->with(array(
+	'empty field' => array('', array('one', 'two')),
+	'explicit string' => array('three', array('three')),
+	'explicit rows' => array(array(array('id' => 'two')), array('two')),
+	'empty selection' => array(array(), array()),
+));

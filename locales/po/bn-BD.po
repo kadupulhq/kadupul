@@ -2373,10 +2373,6 @@ msgstr "কোনো SNMP আইটেম নেই"
 msgid "Delete SNMP Option Item"
 msgstr "SNMP বিকল্প আইটেম মুছুন"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "SNMP নিয়মসমূহ"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "SNMP অপশন সেটসমূহ"
@@ -12646,10 +12642,6 @@ msgstr "কোনো মিলে যাওয়া ডিভাইস নে�
 msgid "Matching Objects"
 msgstr "মিলে যাওয়া অবজেক্টসমূহ"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "অবজেক্টসমূহ"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "নীল ফন্টের রঙ নির্দেশ করে যে নিয়মটি সংশ্লিষ্ট অবজেক্টগুলোতে প্রয়োগ করা হবে। অন্যান্য অবজেক্ট এই নিয়মের আওতাভুক্ত হবে না।"
@@ -17178,10 +17170,6 @@ msgstr "নিম্নলিখিত পৃষ্ঠা(সমূহ) মু�
 msgid "Delete Page(s)"
 msgstr "পৃষ্ঠা(সমূহ) মুছুন"
 
-#: links.php:339
-msgid "Links"
-msgstr "লিঙ্কসমূহ"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "ফিল্টার প্রয়োগ করুন"
@@ -18078,10 +18066,6 @@ msgstr "ডাটাবেস সংযোগ পরীক্ষা করুন
 msgid "Invalid Database Hostname or Port"
 msgstr "অবৈধ ডাটাবেস হোস্টনাম বা পোর্ট"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "কালেক্টরসমূহ"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "কালেক্টরের নাম"
@@ -18237,10 +18221,6 @@ msgstr "%d দিন"
 msgid "%d days"
 msgstr "%d দিন"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "বার্তাসমূহ"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "সর্বশেষ স্ক্যান:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "আপডেটের পর অতিক্রান্ত সময়"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "LDAP থেকে নেওয়া ইমেইল প্রতিস�
 msgid "Domain Properties"
 msgstr "ডোমেইনের বৈশিষ্ট্যসমূহ"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "ডোমেইনসমূহ"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "ডোমেইনের নাম"
@@ -20097,10 +20069,6 @@ msgstr "সফল - টোকেন"
 msgid "Success - Password Change"
 msgstr "সফল - পাসওয়ার্ড পরিবর্তন"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "চেষ্টার সংখ্যা"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "ক্যাশকৃত ফাইলের আকার:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "SNMP এজেন্ট ক্যাশ"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID সমূহ"
 
 #: utilities.php:3202
 msgid "Column Data"

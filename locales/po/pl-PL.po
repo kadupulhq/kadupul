@@ -2375,10 +2375,6 @@ msgstr "Brak pozycji SNMP"
 msgid "Delete SNMP Option Item"
 msgstr "Usuń pozycję opcji SNMP"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "Przepisy SNMP"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "Zestawy opcji SNMP"
@@ -12683,10 +12679,6 @@ msgstr "Brak pasujących urządzeń"
 msgid "Matching Objects"
 msgstr "Dopasowywanie obiektów"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Obiekty"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Niebieski kolor czcionki oznacza, że reguła zostanie zastosowana do obiektów, o których mowa.  Inne obiekty nie będą podlegały regule."
@@ -17215,10 +17207,6 @@ msgstr "Kliknij 'Kontynuuj', aby usunąć następną(-e) stronę(-y)."
 msgid "Delete Page(s)"
 msgstr "Usuń stronę (strony)"
 
-#: links.php:339
-msgid "Links"
-msgstr "Linki"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Zastosuj filtr"
@@ -18127,10 +18115,6 @@ msgstr "Testowe połączenie bazy danych"
 msgid "Invalid Database Hostname or Port"
 msgstr "Nieprawidłowa nazwa hosta lub port bazy danych"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "Kolektory"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Nazwa kolektora"
@@ -18286,10 +18270,6 @@ msgstr "%d dzień"
 msgid "%d days"
 msgstr "%d dni"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Wiadomości"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18375,10 +18355,6 @@ msgstr "Ostatnie skanowanie:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Czas od momentu aktualizacji"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "Pliki RRD"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19638,10 +19614,6 @@ msgstr "Pole, które zastąpi wiadomość e-mail pobraną z LDAP. (w oknach: poc
 msgid "Domain Properties"
 msgstr "Domena Właściwości"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Domeny"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Nazwa domeny"
@@ -20171,10 +20143,6 @@ msgstr "Sukces - Żeton"
 msgid "Success - Password Change"
 msgstr "Sukces - zmiana hasła"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Próby"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20629,10 +20597,6 @@ msgstr "Rozmiar plików z buforowanymi plikami:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "SNMPAgent Cache"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID-y"
 
 #: utilities.php:3202
 msgid "Column Data"

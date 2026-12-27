@@ -597,7 +597,7 @@ function color() {
 						?>'>
 					</td>
 					<td>
-						<label for='rows'><?php print __('Colors');?></label>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -625,7 +625,7 @@ function color() {
 					</td>
 					<td>
 						<span>
-							<input type='button' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
+							<input type='submit' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
 							<input type='button' class='ui-button ui-corner-all ui-widget' id='clear' value='<?php print __esc('Clear');?>' title='<?php print __esc('Clear Filters');?>'>
 						</span>
 					</td>
@@ -654,7 +654,7 @@ function color() {
 			}
 
 			$(function() {
-				$('#refresh, #has_graphs, #named').on('click', function() {
+				$('#has_graphs, #named').on('click', function() {
 					applyFilter();
 				});
 

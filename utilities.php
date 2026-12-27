@@ -1027,10 +1027,6 @@ function utilities_view_user_log() {
 	}
 
 	$(function() {
-		$('#refresh').on('click', function() {
-			applyFilter();
-		});
-
 		$('#username, #result, #rows').on('change', function() {
 			applyFilter();
 		});
@@ -1100,7 +1096,7 @@ function utilities_view_user_log() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Attempts');?>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -1846,7 +1842,7 @@ function utilities_view_snmp_cache() {
 						?>'>
 					</td>
 					<td>
-						<?php print __('Rows');?>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -2158,7 +2154,7 @@ function utilities_view_poller_cache() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Entries');?>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -3123,7 +3119,7 @@ function snmpagent_utilities_run_cache() {
 							</select>
 						</td>
 						<td>
-							<?php print __('OIDs');?>
+							<label for='rows'><?php print __('Rows');?></label>
 						</td>
 						<td>
 							<select id='rows'>
@@ -3139,7 +3135,9 @@ function snmpagent_utilities_run_cache() {
 						</td>
 						<td>
 							<span>
-								<input type='submit' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc_x('Button: use filter settings', 'Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
+								<input type='submit' class='ui-button ui-corner-all ui-widget' id='refresh'
+									value='<?php print __esc_x('Button: use filter settings', 'Go');?>'
+									title='<?php print __esc('Set/Refresh Filters');?>'>
 								<input type='button' class='ui-button ui-corner-all ui-widget' id='clear' value='<?php print __esc_x('Button: reset filter settings', 'Clear');?>' title='<?php print __esc('Clear Filters');?>'>
 							</span>
 						</td>
@@ -3334,10 +3332,6 @@ function snmpagent_utilities_run_eventlog(){
 	}
 
 	$(function() {
-		$('#refresh').on('click', function() {
-			applyFilter();
-		});
-
 		$('#severity, #receiver, #rows').on('change', function() {
 			applyFilter();
 		});
@@ -3403,7 +3397,7 @@ function snmpagent_utilities_run_eventlog(){
 							</select>
 						</td>
 						<td>
-							<?php print __('Entries');?>
+							<label for='rows'><?php print __('Rows');?></label>
 						</td>
 						<td>
 							<select id='rows'>
@@ -3419,7 +3413,9 @@ function snmpagent_utilities_run_eventlog(){
 						</td>
 						<td>
 							<span>
-								<input type='button' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc_x('Button: use filter settings', 'Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
+								<input type='submit' class='ui-button ui-corner-all ui-widget' id='refresh'
+									value='<?php print __esc_x('Button: use filter settings', 'Go');?>'
+									title='<?php print __esc('Set/Refresh Filters');?>'>
 								<input type='button' class='ui-button ui-corner-all ui-widget' id='clear' value='<?php print __esc_x('Button: reset filter settings', 'Clear');?>' title='<?php print __esc('Clear Filters');?>'>
 								<input type='button' class='ui-button ui-corner-all ui-widget' id='purge' value='<?php print __esc_x('Button: delete all table entries', 'Purge');?>' title='<?php print __esc('Purge Notification Log');?>'>
 							</span>

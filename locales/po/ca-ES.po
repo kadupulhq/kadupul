@@ -2373,10 +2373,6 @@ msgstr "Cap element SNMP"
 msgid "Delete SNMP Option Item"
 msgstr "Suprimeix l'element d'opció SNMP"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "Regles SNMP"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "Conjunts d'opcions SNMP"
@@ -12646,10 +12642,6 @@ msgstr "Cap dispositiu coincident"
 msgid "Matching Objects"
 msgstr "Objectes coincidents"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Objectes"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Un color de lletra blau indica que la regla s'aplicarà als objectes en qüestió.  Els altres objectes no estaran subjectes a la regla."
@@ -17178,10 +17170,6 @@ msgstr "Feu clic a «Continua» per suprimir les pàgines següents."
 msgid "Delete Page(s)"
 msgstr "Suprimeix les pàgines"
 
-#: links.php:339
-msgid "Links"
-msgstr "Enllaços"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Aplica el filtre"
@@ -18078,10 +18066,6 @@ msgstr "Prova la connexió a la base de dades"
 msgid "Invalid Database Hostname or Port"
 msgstr "Nom d'amfitrió o port de la base de dades no vàlid"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "Recol·lectors"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Nom del recol·lector"
@@ -18237,10 +18221,6 @@ msgstr "%d dia"
 msgid "%d days"
 msgstr "%d dies"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Missatges"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "Última exploració:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Temps des de l'actualització"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "Camp que substituirà el correu electrònic obtingut d'LDAP. (a Windows:
 msgid "Domain Properties"
 msgstr "Propietats del domini"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Dominis"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Nom del domini"
@@ -20097,10 +20069,6 @@ msgstr "Correcte - testimoni"
 msgid "Success - Password Change"
 msgstr "Correcte - canvi de contrasenya"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Intents"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "Mida dels fitxers a la memòria cau:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "Memòria cau de l'agent SNMP"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID"
 
 #: utilities.php:3202
 msgid "Column Data"

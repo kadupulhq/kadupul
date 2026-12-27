@@ -2375,10 +2375,6 @@ msgstr "没有SNMP 项目"
 msgid "Delete SNMP Option Item"
 msgstr "删除SNMP 选项"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "SNMP 规则"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "SNMP 选项集"
@@ -12613,10 +12609,6 @@ msgstr "没有匹配的设备"
 msgid "Matching Objects"
 msgstr "匹配对象"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "对象"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "蓝色的字体颜色表示该规则将应用于所讨论的对象. 其他物体将不受制于规则."
@@ -17145,10 +17137,6 @@ msgstr "点击 '继续' 删除下面的页面."
 msgid "Delete Page(s)"
 msgstr "删除页面"
 
-#: links.php:339
-msgid "Links"
-msgstr "链接"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "应用过滤器"
@@ -18033,10 +18021,6 @@ msgstr "测试数据库连接"
 msgid "Invalid Database Hostname or Port"
 msgstr "无效的数据库主机名或端口"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "采集器"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "采集器名称"
@@ -18192,10 +18176,6 @@ msgstr "%d 天"
 msgid "%d days"
 msgstr "%d 天"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "消息"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18281,10 +18261,6 @@ msgstr "上次扫描:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "自更新以来的时间"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRD 文件"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19510,10 +19486,6 @@ msgstr "将替换从LDAP获取的电子邮件的字段。（在windows上：邮�
 msgid "Domain Properties"
 msgstr "域属性"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "域"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "域的名称"
@@ -20027,10 +19999,6 @@ msgstr "成功 - 令牌"
 msgid "Success - Password Change"
 msgstr "成功 - Pswd"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "尝试"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20485,10 +20453,6 @@ msgstr "缓存文件大小:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "查看SNMP Agent缓存"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID"
 
 #: utilities.php:3202
 msgid "Column Data"

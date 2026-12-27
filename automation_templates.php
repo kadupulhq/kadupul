@@ -413,7 +413,7 @@ function template() {
 						?>'>
 					</td>
 					<td>
-						<label for='rows'><?php print __('Templates');?></label>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -429,7 +429,7 @@ function template() {
 					</td>
 					<td>
 						<span>
-							<input type='button' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
+							<input type='submit' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>' title='<?php print __esc('Set/Refresh Filters');?>'>
 							<input type='button' class='ui-button ui-corner-all ui-widget' id='clear' value='<?php print __esc('Clear');?>' title='<?php print __esc('Clear Filters');?>'>
 						</span>
 					</td>
@@ -452,10 +452,6 @@ function template() {
 			}
 
 			$(function() {
-				$('#refresh').on('click', function() {
-					applyFilter();
-				});
-
 				$('#rows').on('change', function() {
 					applyFilter();
 				});

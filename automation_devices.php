@@ -579,7 +579,7 @@ function draw_filter() {
 						</select>
 					</td>
 					<td>
-						<?php print __('Devices');?>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -599,10 +599,6 @@ function draw_filter() {
 		<script type='text/javascript' <?php print CactiSecureHeaders::getNonceAttribute();?>>
 
 		$(function() {
-			$('#refresh').on('click', function() {
-				applyFilter();
-			});
-
 			$('#network, #status, #os, #snmp, #rows').on('change', function() {
 				applyFilter();
 			});
