@@ -2373,10 +2373,6 @@ msgstr "SNMP-ის ელემენტები არ არის"
 msgid "Delete SNMP Option Item"
 msgstr "SNMP-ის პარამეტრის ელემენტის წაშლა"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "SNMP-ის წესები"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "SNMP-ის პარამეტრების ნაკრებები"
@@ -12646,10 +12642,6 @@ msgstr "შესაბამისი მოწყობილობები �
 msgid "Matching Objects"
 msgstr "შესაბამისი ობიექტები"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "ობიექტები"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "ლურჯი შრიფტის ფერი მიუთითებს, რომ წესი გამოყენებული იქნება შესაბამის ობიექტებზე.  სხვა ობიექტები წესს არ დაექვემდებარება."
@@ -17178,10 +17170,6 @@ msgstr "დააჭირეთ 'გაგრძელებას' შემ�
 msgid "Delete Page(s)"
 msgstr "გვერდ(ებ)ის წაშლა"
 
-#: links.php:339
-msgid "Links"
-msgstr "ბმულები"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "ფილტრის გამოყენება"
@@ -18078,10 +18066,6 @@ msgstr "მონაცემთა ბაზის კავშირის შ
 msgid "Invalid Database Hostname or Port"
 msgstr "მონაცემთა ბაზის ჰოსტის სახელი ან პორტი არასწორია"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "შემგროვებლები"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "შემგროვებლის სახელი"
@@ -18237,10 +18221,6 @@ msgstr "%d დღე"
 msgid "%d days"
 msgstr "%d დღე"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "შეტყობინებები"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "ბოლო სკანირება:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "განახლებიდან გასული დრო"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfile-ები"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "ველი, რომელიც LDAP-იდან აღებულ
 msgid "Domain Properties"
 msgstr "დომენის თვისებები"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "დომენები"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "დომენის სახელი"
@@ -20097,10 +20069,6 @@ msgstr "წარმატება - ტოკენი"
 msgid "Success - Password Change"
 msgstr "წარმატება - პაროლის შეცვლა"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "მცდელობები"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "ქეშირებული ფაილების ზომა:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "SNMP-ის აგენტის ქეში"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID-ები"
 
 #: utilities.php:3202
 msgid "Column Data"

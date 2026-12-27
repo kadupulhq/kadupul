@@ -2373,10 +2373,6 @@ msgstr "SNMP kirjeid pole"
 msgid "Delete SNMP Option Item"
 msgstr "Kustuta SNMP suvandi kirje"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "SNMP reeglid"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "SNMP suvandite komplektid"
@@ -12646,10 +12642,6 @@ msgstr "Sobivaid seadmeid pole"
 msgid "Matching Objects"
 msgstr "Sobivad objektid"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Objektid"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Sinine fondivärv näitab, et reeglit rakendatakse vastavatele objektidele.  Teisi objekte reegel ei puuduta."
@@ -17178,10 +17170,6 @@ msgstr "Klõpsa 'Jätka', et kustutada järgmised lehed."
 msgid "Delete Page(s)"
 msgstr "Kustuta lehed"
 
-#: links.php:339
-msgid "Links"
-msgstr "Lingid"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Rakenda filter"
@@ -18078,10 +18066,6 @@ msgstr "Testi andmebaasiühendust"
 msgid "Invalid Database Hostname or Port"
 msgstr "Kehtetu andmebaasi hostinimi või port"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "Kogujad"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Koguja nimi"
@@ -18237,10 +18221,6 @@ msgstr "%d päev"
 msgid "%d days"
 msgstr "%d päeva"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Teated"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "Viimane skannimine:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Aeg alates uuendusest"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfile'id"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "Väli, mis asendab LDAP-ist võetud e-posti aadressi. (Windowsis: mail) 
 msgid "Domain Properties"
 msgstr "Domeeni omadused"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Domeenid"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Domeeni nimi"
@@ -20097,10 +20069,6 @@ msgstr "Õnnestus - token"
 msgid "Success - Password Change"
 msgstr "Õnnestus - parooli muutmine"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Katseid"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "Vahemällu salvestatud failide suurus:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "SNMP agendi vahemälu"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID-d"
 
 #: utilities.php:3202
 msgid "Column Data"

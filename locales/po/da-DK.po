@@ -2373,10 +2373,6 @@ msgstr "Ingen SNMP-elementer"
 msgid "Delete SNMP Option Item"
 msgstr "Slet SNMP-indstillingselement"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "SNMP-regler"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "SNMP-indstillingssæt"
@@ -12646,10 +12642,6 @@ msgstr "Ingen matchende enheder"
 msgid "Matching Objects"
 msgstr "Matchende objekter"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Objekter"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "En blå skriftfarve angiver, at reglen anvendes på de pågældende objekter.  Andre objekter er ikke omfattet af reglen."
@@ -17178,10 +17170,6 @@ msgstr "Klik på 'Fortsæt' for at slette følgende side(r)."
 msgid "Delete Page(s)"
 msgstr "Slet side(r)"
 
-#: links.php:339
-msgid "Links"
-msgstr "Links"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Anvend filter"
@@ -18078,10 +18066,6 @@ msgstr "Test databaseforbindelse"
 msgid "Invalid Database Hostname or Port"
 msgstr "Ugyldigt databaseværtsnavn eller ugyldig port"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "Indsamlere"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Indsamlernavn"
@@ -18237,10 +18221,6 @@ msgstr "%d dag"
 msgid "%d days"
 msgstr "%d dage"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Meddelelser"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "Seneste scanning:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Tid siden opdatering"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "Felt, der erstatter den e-mailadresse, der hentes fra LDAP. (på Windows
 msgid "Domain Properties"
 msgstr "Domæneegenskaber"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Domæner"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Domænenavn"
@@ -20097,10 +20069,6 @@ msgstr "Lykkedes - token"
 msgid "Success - Password Change"
 msgstr "Lykkedes - adgangskodeændring"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Forsøg"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "Størrelse på cachede filer:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "SNMP-agentcache"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID'er"
 
 #: utilities.php:3202
 msgid "Column Data"

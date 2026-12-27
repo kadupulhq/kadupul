@@ -2373,10 +2373,6 @@ msgstr "کوئی SNMP آئٹمز نہیں"
 msgid "Delete SNMP Option Item"
 msgstr "SNMP آپشن آئٹم حذف کریں"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "SNMP قواعد"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "SNMP آپشن سیٹس"
@@ -12646,10 +12642,6 @@ msgstr "کوئی مطابقت پذیر ڈیوائسز نہیں"
 msgid "Matching Objects"
 msgstr "مطابقت پذیر اشیاء"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "آبجیکٹس"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "نیلے رنگ کا فونٹ اس بات کی نشاندہی کرتا ہے کہ اصول متعلقہ اشیاء پر لاگو ہوگا۔ دیگر اشیاء اس اصول کے تابع نہیں ہوں گی۔"
@@ -17178,10 +17170,6 @@ msgstr "درج ذیل صفحہ(صفحات) کو حذف کرنے کے لیے 'ج�
 msgid "Delete Page(s)"
 msgstr "صفحہ(صفحات) حذف کریں"
 
-#: links.php:339
-msgid "Links"
-msgstr "لنکس"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "فلٹر لاگو کریں"
@@ -18078,10 +18066,6 @@ msgstr "ڈیٹابیس کنکشن ٹیسٹ کریں"
 msgid "Invalid Database Hostname or Port"
 msgstr "غلط ڈیٹا بیس میزبان نام یا پورٹ"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "کلیکٹرز"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "کلیکٹر کا نام"
@@ -18237,10 +18221,6 @@ msgstr "%d دن"
 msgid "%d days"
 msgstr "%d دن"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "پیغامات"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "آخری اسکین:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "اپ ڈیٹ کے بعد کا وقت"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "وہ فیلڈ جو LDAP سے لیے گئے ای میل کی جگہ لے 
 msgid "Domain Properties"
 msgstr "ڈومین کی خصوصیات"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "ڈومینز"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "ڈومین کا نام"
@@ -20097,10 +20069,6 @@ msgstr "کامیابی - ٹوکن"
 msgid "Success - Password Change"
 msgstr "کامیابی - پاس ورڈ تبدیلی"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "کوششیں"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "کیشے شدہ فائلوں کا سائز:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "SNMP ایجنٹ کیشے"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OIDs"
 
 #: utilities.php:3202
 msgid "Column Data"

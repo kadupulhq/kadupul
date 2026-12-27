@@ -2373,10 +2373,6 @@ msgstr "SNMP ಐಟಂಗಳಿಲ್ಲ"
 msgid "Delete SNMP Option Item"
 msgstr "SNMP ಆಯ್ಕೆ ಐಟಂ ಅಳಿಸಿ"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "SNMP ನಿಯಮಗಳು"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "SNMP ಆಯ್ಕೆ ಸೆಟ್‌ಗಳು"
@@ -12646,10 +12642,6 @@ msgstr "ಹೊಂದುವ ಸಾಧನಗಳಿಲ್ಲ"
 msgid "Matching Objects"
 msgstr "ಹೊಂದುವ ವಸ್ತುಗಳು"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "ವಸ್ತುಗಳು"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "ನೀಲಿ ಫಾಂಟ್ ಬಣ್ಣವು ನಿಯಮವನ್ನು ಸಂಬಂಧಿತ ವಸ್ತುಗಳಿಗೆ ಅನ್ವಯಿಸಲಾಗುತ್ತದೆ ಎಂದು ಸೂಚಿಸುತ್ತದೆ.  ಇತರ ವಸ್ತುಗಳು ನಿಯಮಕ್ಕೆ ಒಳಪಡುವುದಿಲ್ಲ."
@@ -17178,10 +17170,6 @@ msgstr "ಕೆಳಗಿನ ಪುಟ(ಗಳನ್ನು) ಅಳಿಸಲು 'ಮ
 msgid "Delete Page(s)"
 msgstr "ಪುಟ(ಗಳನ್ನು) ಅಳಿಸಿ"
 
-#: links.php:339
-msgid "Links"
-msgstr "ಲಿಂಕ್‌ಗಳು"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "ಫಿಲ್ಟರ್ ಅನ್ವಯಿಸಿ"
@@ -18078,10 +18066,6 @@ msgstr "ಡೇಟಾಬೇಸ್ ಸಂಪರ್ಕ ಪರೀಕ್ಷಿಸಿ"
 msgid "Invalid Database Hostname or Port"
 msgstr "ಅಮಾನ್ಯ ಡೇಟಾಬೇಸ್ ಹೋಸ್ಟ್‌ಹೆಸರು ಅಥವಾ ಪೋರ್ಟ್"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "ಸಂಗ್ರಾಹಕಗಳು"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "ಸಂಗ್ರಾಹಕ ಹೆಸರು"
@@ -18237,10 +18221,6 @@ msgstr "%d ದಿನ"
 msgid "%d days"
 msgstr "%d ದಿನಗಳು"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "ಸಂದೇಶಗಳು"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "ಕೊನೆಯ ಸ್ಕ್ಯಾನ್:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "ನವೀಕರಣದ ನಂತರದ ಸಮಯ"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "LDAP ನಿಂದ ತೆಗೆದುಕೊಂಡ ಇಮೇಲ್ ಅನ�
 msgid "Domain Properties"
 msgstr "ಡೊಮೇನ್ ಗುಣಲಕ್ಷಣಗಳು"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "ಡೊಮೇನ್‌ಗಳು"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "ಡೊಮೇನ್ ಹೆಸರು"
@@ -20097,10 +20069,6 @@ msgstr "ಯಶಸ್ವಿ - ಟೋಕನ್"
 msgid "Success - Password Change"
 msgstr "ಯಶಸ್ವಿ - ಗುಪ್ತಪದ ಬದಲಾವಣೆ"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "ಪ್ರಯತ್ನಗಳು"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "ಕ್ಯಾಶ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳ ಗಾತ್ರ
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "SNMP ಏಜೆಂಟ್ ಕ್ಯಾಶ್"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID ಗಳು"
 
 #: utilities.php:3202
 msgid "Column Data"

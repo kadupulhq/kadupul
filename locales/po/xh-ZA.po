@@ -2373,10 +2373,6 @@ msgstr "Akukho zinto ze-SNMP"
 msgid "Delete SNMP Option Item"
 msgstr "Cima iNto yoKhetho lwe-SNMP"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "Imithetho ye-SNMP"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "IiSeti zoKhetho lwe-SNMP"
@@ -12646,10 +12642,6 @@ msgstr "Akukho ziXhobo ziHambelanayo"
 msgid "Matching Objects"
 msgstr "Izinto eziHambelanayo"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Izinto"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Umbala wefonti eluhlaza okwesibhakabhaka ubonisa ukuba umgaqo uya kusetyenziswa kwizinto ezichaphazelekayo. Ezinye izinto azisayi kuba phantsi komgaqo."
@@ -17178,10 +17170,6 @@ msgstr "Cofa u-'Qhubeka' ukucima la Maphepha alandelayo."
 msgid "Delete Page(s)"
 msgstr "Cima amaPhepha"
 
-#: links.php:339
-msgid "Links"
-msgstr "Amakhonkco"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Sebenzisa iSihluzo"
@@ -18078,10 +18066,6 @@ msgstr "Vavanya uqhagamshelwano lwesiseko sedatha"
 msgid "Invalid Database Hostname or Port"
 msgstr "Igama lomsingathi okanye iPort yeSiseko seDatha ayisebenzi"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "Abaqokeleli"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Igama loMqokeleli"
@@ -18237,10 +18221,6 @@ msgstr "%d usuku"
 msgid "%d days"
 msgstr "%d iintsuku"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Imiyalezo"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "Ukuskena kokugqibela:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Ixesha ukusukela kuhlaziyo"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "Ii-RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "Umhlaba oza kutshintsha i-imeyile ethathwe kwi-LDAP. (kwi-windows: mail)
 msgid "Domain Properties"
 msgstr "Iinkcukacha zeDomeyini"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Iidomeyini"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Igama leDomeyini"
@@ -20097,10 +20069,6 @@ msgstr "Impumelelo - I-Token"
 msgid "Success - Password Change"
 msgstr "Impumelelo - Utshintsho lwegama lokugqitha"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Imizamo"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "Ubungakanani beeFayili eziGciniweyo:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "I-Cache ye-SNMP Agent"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "Ii-OID"
 
 #: utilities.php:3202
 msgid "Column Data"

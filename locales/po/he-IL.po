@@ -2375,10 +2375,6 @@ msgstr "אין פריטים SNMP"
 msgid "Delete SNMP Option Item"
 msgstr "מחק פריט אפשרות SNMP"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "כללי SNMP"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "ערכות אופציות SNMP"
@@ -12718,10 +12714,6 @@ msgstr "אין מכשירים תואמים"
 msgid "Matching Objects"
 msgstr "אובייקטים תואמים"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "אובייקט"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "צבע גופן כחול מציין שהכלל יחול על האובייקטים הנדונים. אובייקטים אחרים לא יהיו כפופים לכלל."
@@ -17250,10 +17242,6 @@ msgstr "לחץ על 'המשך' כדי למחוק את הדפים הבאים."
 msgid "Delete Page(s)"
 msgstr "מחק דפים"
 
-#: links.php:339
-msgid "Links"
-msgstr "קישורים"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "הצג תוצאות"
@@ -18174,10 +18162,6 @@ msgstr "בדוק חיבור מסד נתונים"
 msgid "Invalid Database Hostname or Port"
 msgstr "שם מארח או יציאה לא חוקיים של מסד הנתונים"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "אספנים"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "שם אספן"
@@ -18333,10 +18317,6 @@ msgstr "יום %d"
 msgid "%d days"
 msgstr "%d ימים"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "הודעות"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18422,10 +18402,6 @@ msgstr "סריקה אחרונה:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "זמן מאז עדכון"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19702,10 +19678,6 @@ msgstr "שדה שיחליף את האימייל שנלקח מ- LDAP. (בחלונ
 msgid "Domain Properties"
 msgstr "מאפייני דומיין"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "שמות מתחם"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "שם דומיין"
@@ -20243,10 +20215,6 @@ msgstr "הצלחה - אסימון"
 msgid "Success - Password Change"
 msgstr "הצלחה - Pswd"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "ניסיונות"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20701,10 +20669,6 @@ msgstr "קבצים במטמון גודל:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "מטמון SNMPAgent"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OIDs"
 
 #: utilities.php:3202
 msgid "Column Data"

@@ -2373,10 +2373,6 @@ msgstr "Nincsenek SNMP-elemek"
 msgid "Delete SNMP Option Item"
 msgstr "SNMP-beállításelem törlése"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "SNMP-szabályok"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "SNMP-beállításkészletek"
@@ -12646,10 +12642,6 @@ msgstr "Nincsenek egyező eszközök"
 msgid "Matching Objects"
 msgstr "Egyező objektumok"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Objektumok"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "A kék betűszín azt jelzi, hogy a szabály alkalmazva lesz az adott objektumokra.  A többi objektumra a szabály nem vonatkozik."
@@ -17178,10 +17170,6 @@ msgstr "Kattintson a 'Folytatás' gombra a következő oldalak törléséhez."
 msgid "Delete Page(s)"
 msgstr "Oldalak törlése"
 
-#: links.php:339
-msgid "Links"
-msgstr "Hivatkozások"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Szűrő alkalmazása"
@@ -18078,10 +18066,6 @@ msgstr "Adatbázis-kapcsolat tesztelése"
 msgid "Invalid Database Hostname or Port"
 msgstr "Érvénytelen adatbázis-állomásnév vagy port"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "Gyűjtők"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Gyűjtő neve"
@@ -18237,10 +18221,6 @@ msgstr "%d nap"
 msgid "%d days"
 msgstr "%d nap"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Üzenetek"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "Utolsó vizsgálat:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Frissítés óta eltelt idő"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfile-ok"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "Az LDAP-ból átvett e-mail-címet helyettesítő mező. (Windowson: mai
 msgid "Domain Properties"
 msgstr "Tartomány tulajdonságai"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Tartományok"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Tartomány neve"
@@ -20097,10 +20069,6 @@ msgstr "Sikeres - token"
 msgid "Success - Password Change"
 msgstr "Sikeres - jelszómódosítás"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Kísérletek"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "Gyorsítótárazott fájlok mérete:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "SNMP-ügynök gyorsítótára"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID-k"
 
 #: utilities.php:3202
 msgid "Column Data"

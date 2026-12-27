@@ -2375,10 +2375,6 @@ msgstr "沒有 SNMP 項目"
 msgid "Delete SNMP Option Item"
 msgstr "刪除 SNMP 選項項目"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "SNMP 規則"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "SNMP 選項集"
@@ -12613,10 +12609,6 @@ msgstr "沒有符合的裝置"
 msgid "Matching Objects"
 msgstr "符合的物件"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "物件"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "藍色字體表示該規則將會套用至相關物件。其他物件將不受該規則影響。"
@@ -17145,10 +17137,6 @@ msgstr "單擊“繼續”以刪除以下頁面。"
 msgid "Delete Page(s)"
 msgstr "刪除頁面"
 
-#: links.php:339
-msgid "Links"
-msgstr "連結"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "套用篩選"
@@ -18033,10 +18021,6 @@ msgstr "測試資料庫連線"
 msgid "Invalid Database Hostname or Port"
 msgstr "無效的資料庫主機名稱或連接埠"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "收集器"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "收集器名稱"
@@ -18192,10 +18176,6 @@ msgstr "%d 天"
 msgid "%d days"
 msgstr "%d 天"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "訊息"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18281,10 +18261,6 @@ msgstr "上次掃描："
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "距離上次更新時間"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19510,10 +19486,6 @@ msgstr "將取代取自 LDAP 的電子郵件欄位。（在 Windows 上為：mai
 msgid "Domain Properties"
 msgstr "網域屬性"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "網域"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "網域名稱"
@@ -20027,10 +19999,6 @@ msgstr "成功 - 權杖"
 msgid "Success - Password Change"
 msgstr "成功 - 變更密碼"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "嘗試次數"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20485,10 +20453,6 @@ msgstr "已快取檔案大小："
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "SNMP 代理程式快取"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OID"
 
 #: utilities.php:3202
 msgid "Column Data"

@@ -2373,10 +2373,6 @@ msgstr "SNMP అంశాలు లేవు"
 msgid "Delete SNMP Option Item"
 msgstr "SNMP ఎంపిక అంశాన్ని తొలగించు"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "SNMP నియమాలు"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "SNMP ఎంపిక సెట్‌లు"
@@ -12646,10 +12642,6 @@ msgstr "సరిపోలే పరికరాలు లేవు"
 msgid "Matching Objects"
 msgstr "సరిపోలే ఆబ్జెక్ట్‌లు"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "ఆబ్జెక్టులు"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "నీలిరంగు ఫాంట్ రంగు ఆ నియమం సంబంధిత ఆబ్జెక్ట్‌లకు వర్తిస్తుందని సూచిస్తుంది. ఇతర ఆబ్జెక్ట్‌లు ఆ నియమానికి లోబడి ఉండవు."
@@ -17178,10 +17170,6 @@ msgstr "కింది పేజీ(ల) ను తొలగించడాన�
 msgid "Delete Page(s)"
 msgstr "పేజీ(ల) ను తొలగించు"
 
-#: links.php:339
-msgid "Links"
-msgstr "లింక్‌లు"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "ఫిల్టర్ వర్తింపజేయి"
@@ -18078,10 +18066,6 @@ msgstr "డేటాబేస్ కనెక్షన్ పరీక్షి�
 msgid "Invalid Database Hostname or Port"
 msgstr "చెల్లని డేటాబేస్ హోస్ట్‌నేమ్ లేదా పోర్ట్"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "కలెక్టర్లు"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "కలెక్టర్ పేరు"
@@ -18237,10 +18221,6 @@ msgstr "%d రోజు"
 msgid "%d days"
 msgstr "%d రోజులు"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "సందేశాలు"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "చివరి స్కాన్:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "నవీకరణ తర్వాత సమయం"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "LDAP నుండి తీసుకున్న ఇమెయిల్�
 msgid "Domain Properties"
 msgstr "డొమైన్ లక్షణాలు"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "డొమైన్లు"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "డొమైన్ పేరు"
@@ -20097,10 +20069,6 @@ msgstr "విజయం - టోకెన్"
 msgid "Success - Password Change"
 msgstr "విజయం - పాస్‌వర్డ్ మార్పు"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "ప్రయత్నాలు"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "క్యాష్ చేయబడిన ఫైళ్ల పరిమా
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "SNMP ఏజెంట్ క్యాష్"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OIDలు"
 
 #: utilities.php:3202
 msgid "Column Data"

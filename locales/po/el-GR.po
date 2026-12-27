@@ -2375,10 +2375,6 @@ msgstr "Δεν υπάρχουν στοιχεία SNMP"
 msgid "Delete SNMP Option Item"
 msgstr "Διαγραφή στοιχείου επιλογής SNMP"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "Κανόνες SNMP"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "Επιλογές SNMP"
@@ -12648,10 +12644,6 @@ msgstr "Δεν υπάρχουν συσκευές που ταιριάζουν"
 msgid "Matching Objects"
 msgstr "Αντιστοιχία αντικειμένων"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Αντικείμενα"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Ένα μπλε χρώμα γραμματοσειράς υποδεικνύει ότι ο κανόνας θα εφαρμοστεί στα σχετικά αντικείμενα. Άλλα αντικείμενα δεν υπόκεινται στον κανόνα."
@@ -17180,10 +17172,6 @@ msgstr "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να
 msgid "Delete Page(s)"
 msgstr "Διαγραφή σελίδας (ων)"
 
-#: links.php:339
-msgid "Links"
-msgstr "Σύνδεσμοι"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Εφαρμογή φίλτρου"
@@ -18080,10 +18068,6 @@ msgstr "Δοκιμή σύνδεσης βάσης δεδομένων"
 msgid "Invalid Database Hostname or Port"
 msgstr "Μη έγκυρο όνομα κεντρικού υπολογιστή ή θύρα βάσης δεδομένων"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "Συλλέκτες"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Όνομα συλλέκτη"
@@ -18239,10 +18223,6 @@ msgstr "%d ημέρα"
 msgid "%d days"
 msgstr "%d ημέρες"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Μηνύματα"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18328,10 +18308,6 @@ msgstr "Τελευταία σάρωση:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Χρόνος από την ενημέρωση"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "RRDfiles"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19574,10 +19550,6 @@ msgstr "Πεδίο που θα αντικαταστήσει το μήνυμα η
 msgid "Domain Properties"
 msgstr "Ιδιότητες τομέα"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Domains"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Όνομα του Domain"
@@ -20099,10 +20071,6 @@ msgstr "Επιτυχία - Token"
 msgid "Success - Password Change"
 msgstr "Επιτυχία - Αλλαγή κωδικού πρόσβασης"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Προσπάθειες"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20557,10 +20525,6 @@ msgstr "Cached αρχεία Μέγεθος:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "Κρυφή μνήμη πράκτορα SNMP"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "OIDs"
 
 #: utilities.php:3202
 msgid "Column Data"

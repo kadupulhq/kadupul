@@ -2373,10 +2373,6 @@ msgstr "Walang SNMP Item"
 msgid "Delete SNMP Option Item"
 msgstr "Burahin ang SNMP Option Item"
 
-#: automation_snmp.php:724
-msgid "SNMP Rules"
-msgstr "Mga SNMP Rule"
-
 #: automation_snmp.php:820
 msgid "SNMP Option Sets"
 msgstr "Mga SNMP Option Set"
@@ -12646,10 +12642,6 @@ msgstr "Walang Tumutugmang Device"
 msgid "Matching Objects"
 msgstr "Mga Tumutugmang Object"
 
-#: lib/api_automation.php:846
-msgid "Objects"
-msgstr "Mga Object"
-
 #: lib/api_automation.php:1009
 msgid "A blue font color indicates that the rule will be applied to the objects in question.  Other objects will not be subject to the rule."
 msgstr "Ang kulay asul na font ay nagpapahiwatig na ia-apply ang panuntunan sa mga object na pinag-uusapan.  Ang ibang mga object ay hindi sasailalim sa panuntunan."
@@ -17178,10 +17170,6 @@ msgstr "I-click ang 'Magpatuloy' upang Burahin ang sumusunod na Pahina."
 msgid "Delete Page(s)"
 msgstr "Burahin ang Pahina"
 
-#: links.php:339
-msgid "Links"
-msgstr "Mga Link"
-
 #: links.php:353
 msgid "Apply Filter"
 msgstr "Ilapat ang Filter"
@@ -18078,10 +18066,6 @@ msgstr "Subukan ang Koneksyon sa Database"
 msgid "Invalid Database Hostname or Port"
 msgstr "Di-wastong Hostname o Port ng Database"
 
-#: pollers.php:969
-msgid "Collectors"
-msgstr "Mga Collector"
-
 #: pollers.php:1083
 msgid "Collector Name"
 msgstr "Pangalan ng Collector"
@@ -18237,10 +18221,6 @@ msgstr "%d araw"
 msgid "%d days"
 msgstr "%d araw"
 
-#: rrdcheck.php:252
-msgid "Messages"
-msgstr "Mga Mensahe"
-
 #: rrdcheck.php:268 rrdcleaner.php:607 user_domains.php:773
 #: user_group_admin.php:2122 user_group_admin.php:2484
 #: user_group_admin.php:2603 user_group_admin.php:2704
@@ -18326,10 +18306,6 @@ msgstr "Huling Scan:"
 #: rrdcleaner.php:575
 msgid "Time Since Update"
 msgstr "Oras Mula sa Huling Update"
-
-#: rrdcleaner.php:591
-msgid "RRDfiles"
-msgstr "Mga RRDfile"
 
 #: rrdcleaner.php:609
 msgid "Rescan"
@@ -19572,10 +19548,6 @@ msgstr "Field na papalit sa email na kinuha mula sa LDAP. (sa windows: mail) "
 msgid "Domain Properties"
 msgstr "Mga Katangian ng Domain"
 
-#: user_domains.php:757
-msgid "Domains"
-msgstr "Mga Domain"
-
 #: user_domains.php:846
 msgid "Domain Name"
 msgstr "Pangalan ng Domain"
@@ -20097,10 +20069,6 @@ msgstr "Tagumpay - Token"
 msgid "Success - Password Change"
 msgstr "Tagumpay - Pagpalit ng Password"
 
-#: utilities.php:1103
-msgid "Attempts"
-msgstr "Mga Pagtatangka"
-
 #: utilities.php:1119 utilities.php:1487 utilities.php:1825 utilities.php:2116
 #: utilities.php:3137 utilities.php:3417 vdef.php:769
 msgctxt "Button: use filter settings"
@@ -20555,10 +20523,6 @@ msgstr "Laki ng mga Naka-cache na File:"
 #: utilities.php:3087
 msgid "SNMP Agent Cache"
 msgstr "Cache ng SNMP Agent"
-
-#: utilities.php:3121
-msgid "OIDs"
-msgstr "Mga OID"
 
 #: utilities.php:3202
 msgid "Column Data"
