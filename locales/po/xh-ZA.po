@@ -886,67 +886,67 @@ msgstr "Ukuqinisekiswa kwe-White List akuphumelelanga.  Qhuba iskripthi se-CLI e
 msgid "White List Verification Succeeded."
 msgstr "Ukuqinisekiswa kwe-White List kuphumelele."
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "CSV Export"
 msgstr "Ukuthumela ngaphandle kwe-CSV"
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Click to view just this Graph in Real-time"
 msgstr "Cofa ukuze ujonge le Grafu kuphela kwi-Real-time"
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Edit Graph Template"
 msgstr "Hlela iSakhelo seGrafu"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "GRAPH DOES NOT EXIST"
 msgstr "IGRAFU AYIKHO"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Data"
 msgstr "Idatha yeGrafu"
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Details, Zooming and Debugging Utilities"
 msgstr "Iinkcukacha zeGrafu, ukuSondeza neziXhobo zokuLungisa iZiphoso"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Source/Properties"
 msgstr "Umthombo weGrafu/Ii-Properties"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Utility View"
 msgstr "UMbono wezixhobo zeGrafu"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Not Checked"
 msgstr "AyiJongwanga"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "RRDtool Command:"
 msgstr "Umyalelo we-RRDtool:"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "RRDtool Graph Syntax"
 msgstr "I-Syntax yeGrafu ye-RRDtool"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "RRDtool Says:"
 msgstr "I-RRDtool Ithi:"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "The Graph you requested does not exist."
 msgstr "Igrafu oyicelileyo ayikho."
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "This Graph has no stored data to zoom into."
 msgstr "Le Grafu ayinadatha igciniweyo yokusondeza kuyo."
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Utility View"
 msgstr "Imboniselo yezixhobo"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Viewing Graph"
 msgstr "Ijonga iGrafu"
 
@@ -988,7 +988,7 @@ msgstr "Uvimba we-Cache yeMifanekiso awukho.  Nceda uwadale kuqala uze usete iim
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Uvimba we-Cache yeMifanekiso awubhaleki.  Nceda usete iimvume uze emva koko uzame ukuvula enye igrafu yexesha lokwenyani."
 
-#: graph_realtime.php lib/graph_media.php lib/rrd.php
+#: graph_realtime.php lib/rrd.php src/Graphing/Infrastructure/Legacy/NativeGraphMedia.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "I-Poller ye-Kadupul ayikaqhutywa okwangoku."
 

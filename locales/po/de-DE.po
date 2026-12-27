@@ -894,68 +894,68 @@ msgstr "Whitelist-Verifizierung fehlgeschlagen.  Führen Sie das CLI-Skript inpu
 msgid "White List Verification Succeeded."
 msgstr "Whitelist-Verifizierung erfolgreich abgeschlossen."
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "CSV Export"
 msgstr "CSV Export"
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Click to view just this Graph in Real-time"
 msgstr "Klicken Sie hier, um nur dieses Diagramm in Echtzeit anzuzeigen"
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Edit Graph Template"
 msgstr "Grafikvorlage bearbeiten"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "GRAPH DOES NOT EXIST"
 msgstr "GRAFIK EXISTIERT NICHT"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Data"
 msgstr "Grafikdaten"
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Details, Zooming and Debugging Utilities"
 msgstr "Diagrammdetails, Zoom- und Debugging-Utilities"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Source/Properties"
 msgstr "Quelle/Diagrammeigenschaften"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Utility View"
 msgstr "Diagramm Werkzeuge"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Not Checked"
 msgstr "Nicht geprüft"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "RRDtool Command:"
 msgstr "RRDtool Befehl:"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool Graph Syntax"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "RRDtool Says:"
 msgstr "RRDtool sagt:"
 
 # should not be splitted into two string
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "The Graph you requested does not exist."
 msgstr "Das angeforderte Diagramm existiert nicht."
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "This Graph has no stored data to zoom into."
 msgstr "Dieses Diagramm enthält keine gespeicherten Daten zum Hineinzoomen."
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Utility View"
 msgstr "Werkzeuge"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Viewing Graph"
 msgstr "Diagramm anzeigen"
 
@@ -997,7 +997,7 @@ msgstr "Das Image-Cache-Verzeichnis existiert nicht.  Bitte erstellen Sie es zue
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Das Image Cache Directory ist nicht beschreibbar.  Bitte setzen Sie Berechtigungen und versuchen Sie dann, ein anderes Echtzeit-Diagramm zu öffnen."
 
-#: graph_realtime.php lib/graph_media.php lib/rrd.php
+#: graph_realtime.php lib/rrd.php src/Graphing/Infrastructure/Legacy/NativeGraphMedia.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Der Kadupul-Poller wurde noch nicht ausgeführt."
 

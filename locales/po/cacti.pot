@@ -593,67 +593,67 @@ msgstr ""
 msgid "Notice: Kadupul Daemon PID["
 msgstr ""
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "GRAPH DOES NOT EXIST"
 msgstr ""
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "This Graph has no stored data to zoom into."
 msgstr ""
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "The Graph you requested does not exist."
 msgstr ""
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Utility View"
 msgstr ""
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Utility View"
 msgstr ""
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Viewing Graph"
 msgstr ""
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "CSV Export"
 msgstr ""
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Edit Graph Template"
 msgstr ""
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Details, Zooming and Debugging Utilities"
 msgstr ""
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Click to view just this Graph in Real-time"
 msgstr ""
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Data"
 msgstr ""
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Source/Properties"
 msgstr ""
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "RRDtool Command:"
 msgstr ""
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "RRDtool Graph Syntax"
 msgstr ""
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "RRDtool Says:"
 msgstr ""
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Not Checked"
 msgstr ""
 
@@ -666,7 +666,7 @@ msgstr ""
 msgid "Real-time has been disabled by your administrator."
 msgstr ""
 
-#: graph_realtime.php lib/graph_media.php lib/rrd.php
+#: graph_realtime.php lib/rrd.php src/Graphing/Infrastructure/Legacy/NativeGraphMedia.php
 msgid "The Kadupul Poller has not run yet."
 msgstr ""
 

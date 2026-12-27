@@ -122,7 +122,7 @@ test('malformed graph request identifiers stop before collector handoff', functi
 ]);
 
 test('remote graph identifier appends explicitly encode their query components', function (): void {
-    $source = file_get_contents(dirname(__DIR__, 4) . '/lib/graph_media.php');
+    $source = file_get_contents(dirname(__DIR__, 4) . '/src/Graphing/Infrastructure/Legacy/NativeGraphMedia.php');
     expect($source)->toBeString();
     $nodes = (new ParserFactory())->createForNewestSupportedVersion()->parse($source);
     $finder = new NodeFinder();

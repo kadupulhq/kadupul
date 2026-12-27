@@ -21,3 +21,16 @@ function read_config_option(mixed $name, mixed $force = false): mixed {}
 function is_graph_allowed(mixed $graphId, mixed $userId = 0): bool {}
 function get_graph_title(mixed $graphId): string {}
 function get_allowed_ajax_hosts(mixed $includeAny = true, mixed $includeNone = true, mixed $where = ''): mixed {}
+const FILTER_VALIDATE_MAX_DATE_AS_INT = 2088385563;
+function isempty_request_var(string $variable): bool {}
+function cacti_validate_theme(mixed $requested): string {}
+function get_selected_theme(): mixed {}
+function call_remote_data_collector(mixed $pollerId, mixed $url, mixed $logType = 'WEBUI'): mixed {}
+function rrdtool_function_graph(mixed $graphId, mixed $archive, mixed $options, mixed $pipe = false, mixed &$metadata = [], mixed $user = 0, ?\Kadupul\Platform\Application\Port\Clock $clock = null): mixed {}
+function rrdtool_create_error_image(mixed $error, mixed $width = '', mixed $height = ''): string|false {}
+const MESSAGE_LEVEL_ERROR = 3;
+const RRDTOOL_OUTPUT_STDERR = 2;
+function read_user_setting(mixed $name, mixed $default = false, mixed $force = false, mixed $user = 0): mixed {}
+/** @return list<array{id: int|string, step: numeric-string|int, steps: numeric-string|int, rows: numeric-string|int, rrd_step?: numeric-string|int|null, timespan?: numeric-string|int|null, name: string}> */
+function get_associated_rras(mixed $graphId, mixed $where = '', mixed $archive = null): array {}
+function aggregate_build_children_url(mixed $id, mixed $start = -1, mixed $end = -1, mixed $archive = -1): ?string {}

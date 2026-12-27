@@ -25,7 +25,6 @@ if (($scenario['request']['action'] ?? '') === 'properties') {
 } else {
     require $root . '/lib/rrd.php';
 }
-require $root . '/lib/graph_zoom.php';
 session_start();
 $_SESSION = array('sess_user_id' => $scenario['actor'] ?? 1, 'sess_user_config_array' => array('custom_fonts' => '', 'show_graph_title' => '', 'page_refresh' => $scenario['page_refresh'] ?? 30));
 $_REQUEST = $_GET = $_POST = array_merge(array('action' => 'zoom', 'local_graph_id' => 4, 'rra_id' => 'all'), $scenario['request'] ?? array());

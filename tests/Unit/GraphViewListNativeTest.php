@@ -301,7 +301,7 @@ function runController(array $scenario): array
             ->and($stderr)->toBe('');
         $result = json_decode($stdout, true, 512, JSON_THROW_ON_ERROR);
         if ($coverage !== null) {
-            GraphViewerCoverageRegistration::admit($coverage, $directory . '/coverage', $encoded, array('graph_view.php', 'lib/graph_display.php'), 1);
+            GraphViewerCoverageRegistration::admit($coverage, $directory . '/coverage', $encoded, array('graph_view.php', 'src/Graphing/Infrastructure/Legacy/NativeGraphDisplay.php'), 1);
         }
         return $result;
     } finally {

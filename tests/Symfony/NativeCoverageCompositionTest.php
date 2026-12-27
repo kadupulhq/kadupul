@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+use SebastianBergmann\Environment\Runtime;
 use Symfony\Component\Process\Process;
 
 require_once __DIR__ . '/NativeCoverageComposition.php';
@@ -271,8 +272,14 @@ test('the actual command publishes clover and refuses missing or stale sidecars 
         foreach ($xml->xpath('//file[@name="' . $applicationFile . '"]/line[@type="stmt"]') as $line) $composedLines[(int) $line['num']] = (int) $line['count'];
         self::assertNotEmpty($composedLines);
         self::assertNotContains(0, $composedLines, 'All physical application-only statements were executed.');
-        $structuralMisses = array_filter(array_diff_key($originalUnion, $composedLines), static fn(int $count): bool => $count === 0);
-        self::assertNotEmpty($structuralMisses, 'Separate static expansion must reproduce the discrepancy between static analysis and the driver.');
+        // PCOV omits the fixture's global declaration. Xdebug counts it as executed.
+        self::assertSame(array_filter($originalUnion), $composedLines, 'Composition must preserve every executed line and hit count.');
+        if ((new Runtime())->hasPCOV()) {
+            $structuralMisses = array_diff_key($originalUnion, $composedLines);
+            self::assertNotEmpty($structuralMisses, 'Static expansion must include the declaration PCOV omitted.');
+        } else {
+            self::assertSame($originalUnion, $composedLines, 'Xdebug must cover every statement from static expansion.');
+        }
         self::assertArrayNotHasKey('tests/Fixtures/native-coverage-composition-application.php', $parts['legacy']['lines'], 'The legacy producer must not invent execution of this file.');
         $original = file_get_contents($directory . '/coverage.xml');
         expect($original)->toBeString();

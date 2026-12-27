@@ -5,12 +5,14 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-require_once __DIR__ . '/../../lib/graph_zoom.php';
+use Kadupul\Graphing\Domain\GraphZoom;
+
+require_once __DIR__ . '/../../include/vendor/autoload.php';
 
 test('graph zoom reports missing associated RRA data', function () {
     $missing = false;
 
-    $result = graph_zoom_resolve_rra([], 'all', function () {
+    $result = GraphZoom::resolve([], 'all', function () {
         throw new RuntimeException('No RRA lookup should happen.');
     }, function () use (&$missing) {
         $missing = true;
@@ -24,7 +26,7 @@ test('graph zoom reports a requested RRA row that no longer exists', function ()
     $missing = false;
     $fetched = null;
 
-    $result = graph_zoom_resolve_rra(
+    $result = GraphZoom::resolve(
         [['id' => 7]],
         '12',
         function ($id) use (&$fetched) {
@@ -46,7 +48,7 @@ test('graph zoom reports when the default RRA row was removed', function () {
     $missing = false;
     $fetched = null;
 
-    graph_zoom_resolve_rra(
+    GraphZoom::resolve(
         [['id' => 7]],
         'all',
         function ($id) use (&$fetched) {
@@ -66,7 +68,7 @@ test('graph zoom reports when the default RRA row was removed', function () {
 test('graph zoom returns the selected RRA with its timespan', function () {
     $missing = false;
 
-    $result = graph_zoom_resolve_rra(
+    $result = GraphZoom::resolve(
         [['id' => 7]],
         'all',
         function ($id) {
@@ -83,7 +85,7 @@ test('graph zoom returns the selected RRA with its timespan', function () {
 
 test('graph zoom resolves boundary IDs to the stored default or explicit numeric ID', function ($requested) {
     $fetched = null;
-    $result = graph_zoom_resolve_rra(
+    $result = GraphZoom::resolve(
         [['id' => 7]],
         $requested,
         function ($id) use (&$fetched) {

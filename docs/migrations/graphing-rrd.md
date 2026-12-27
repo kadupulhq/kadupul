@@ -96,7 +96,7 @@ second implementation or a module boundary needs one.
 | R6: `GraphCommandBuilder` for `DEF`, `CDEF`, `VDEF`, legend, items and export columns, preserving options/definitions/items in `GraphCommandSections` until after the hook | Planned |
 | R7: `RenderGraph`, explicit user/trusted-legacy authorization subject, IdentityAccess `GraphAccess` and its legacy adapter, `RrdTransport`, the mode-guarded plugin hook adapter, and initial image-cache/pending-samples ports and legacy Boost adapters | Planned; PR #661 is on main |
 | R8: unify cache naming, eligibility, reading and writing in R7's adapters, keeping PR #705; refine failure handling and performance | Planned |
-| R9: `graph_image.php` and `graph_json.php` as thin adapters | Partly done in #1708 through `lib/graph_media.php` and `GraphMediaController`; R7 adapters are not written |
+| R9: `graph_image.php` and `graph_json.php` as thin adapters | Partly done in #1708 through `NativeGraphMedia` and `GraphMediaController`; R7 adapters are not written |
 | R10a: isolated CLI legacy bridge wiring the same R7 use case and R4 reader; R10b: Symfony graph routes/voter after real bridge gates | Planned; bridge before route enablement |
 | R11: template propagation services | Planned; after characterization |
 | R12: aggregate services | Planned; after characterization |

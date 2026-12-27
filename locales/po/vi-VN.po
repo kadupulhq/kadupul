@@ -883,67 +883,67 @@ msgstr "Xác minh danh sách trắng không thành công. Chạy tập lệnh CL
 msgid "White List Verification Succeeded."
 msgstr "Xác minh danh sách trắng thành công."
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "CSV Export"
 msgstr "Xuất CSV"
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Click to view just this Graph in Real-time"
 msgstr "Nhấp để xem Biểu đồ này trong thời gian thực"
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Edit Graph Template"
 msgstr "Chỉnh sửa mẫu biểu đồ"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "GRAPH DOES NOT EXIST"
 msgstr "HÌNH ẢNH KHÔNG TỒN TẠI"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Data"
 msgstr "Dữ liệu đồ thị"
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Details, Zooming and Debugging Utilities"
 msgstr "Chi tiết đồ thị, thu phóng và gỡ lỗi tiện ích"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Source/Properties"
 msgstr "Nguồn / Thuộc tính đồ thị"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Utility View"
 msgstr "Chế độ xem tiện ích"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Not Checked"
 msgstr "Không kiểm tra"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "RRDtool Command:"
 msgstr "Lệnh RRDtool:"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "RRDtool Graph Syntax"
 msgstr "Cú pháp đồ thị RRDtool"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "RRDtool Says:"
 msgstr "RRDtool nói:"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "The Graph you requested does not exist."
 msgstr "Đồ thị bạn yêu cầu không tồn tại."
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "This Graph has no stored data to zoom into."
 msgstr "Đồ thị này không có dữ liệu lưu trữ để thu phóng."
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Utility View"
 msgstr "Chế độ xem tiện ích"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Viewing Graph"
 msgstr "Xem biểu đồ"
 
@@ -985,7 +985,7 @@ msgstr "Thư mục bộ nhớ cache hình ảnh không tồn tại. Trước ti�
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Thư mục bộ nhớ cache hình ảnh là không thể ghi. Vui lòng đặt quyền và sau đó thử mở một biểu đồ thời gian thực khác."
 
-#: graph_realtime.php lib/graph_media.php lib/rrd.php
+#: graph_realtime.php lib/rrd.php src/Graphing/Infrastructure/Legacy/NativeGraphMedia.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul Poller chưa chạy."
 

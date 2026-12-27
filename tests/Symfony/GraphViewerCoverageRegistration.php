@@ -26,10 +26,14 @@ final class GraphViewerCoverageRegistration
     /** Measured sources; temporary page copies are attributed to these only when byte-identical. */
     public const MEASURED = [
         'graph.php', 'graph_view.php', 'graph_xport.php', 'graph_image.php', 'graph_json.php',
-        'lib/graph_display.php', 'lib/graph_media.php', 'lib/graph_zoom.php', 'lib/functions.php',
+        'lib/functions.php',
+        'src/Graphing/Domain/GraphZoom.php',
+        'src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php',
+        'src/Graphing/Infrastructure/Legacy/NativeGraphDisplay.php',
         'lib/api_tree.php', 'lib/auth.php', 'lib/html_tree.php',
         'src/Graphing/Infrastructure/Legacy/GraphDisplayPage.php',
         'src/Graphing/Infrastructure/Legacy/GraphMediaRequest.php',
+        'src/Graphing/Infrastructure/Legacy/NativeGraphMedia.php',
         'src/Graphing/Infrastructure/Legacy/GraphViewRequest.php',
         'src/Graphing/Infrastructure/Legacy/NativeGraphPageResponse.php',
         'src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php',
@@ -148,7 +152,7 @@ final class GraphViewerCoverageRegistration
         foreach ($reports as $report) {
             $measured = \NativeChildCoverageEvidence::load($report, $root, self::PRODUCER, $scenario, self::SOURCES, self::MARKERS, []);
             if (!self::$rejectionsVerified) {
-                $count = \NativeChildCoverageEvidence::verifyRejections($report, $root, self::PRODUCER, $scenario, self::SOURCES, self::MARKERS, [], 'lib/graph_display.php');
+                $count = \NativeChildCoverageEvidence::verifyRejections($report, $root, self::PRODUCER, $scenario, self::SOURCES, self::MARKERS, [], 'src/Graphing/Infrastructure/Legacy/NativeGraphDisplay.php');
                 if ($count !== count(self::SOURCES) + count(self::MARKERS) + 10) {
                     throw new \RuntimeException('Graph viewer coverage rejection controls were incomplete.');
                 }

@@ -19,9 +19,9 @@ include_once('./lib/timespan_settings.php');
 /* set the default graph action */
 set_default_graph_action();
 
-require_once __DIR__ . '/lib/graph_display.php';
 $action = get_nfilter_request_var('action');
-graph_display_forward(new \Kadupul\Graphing\Infrastructure\Legacy\GraphViewRequest(
+
+\Kadupul\Graphing\Infrastructure\Legacy\NativeGraphDisplay::forward(new \Kadupul\Graphing\Infrastructure\Legacy\GraphViewRequest(
     is_string($action) ? $action : '',
     (int) ($_SESSION['sess_user_id'] ?? 0),
     $item_rows ?? [],

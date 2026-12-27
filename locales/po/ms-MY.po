@@ -882,67 +882,67 @@ msgstr "Pengesahan Senarai Putih Gagal.  Jalankan skrip CLI input_whitelist.php 
 msgid "White List Verification Succeeded."
 msgstr "Pengesahan Senarai Putih Berjaya."
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "CSV Export"
 msgstr "Eksport CSV"
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Click to view just this Graph in Real-time"
 msgstr "Klik untuk melihat Graf ini sahaja dalam Masa Nyata"
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Edit Graph Template"
 msgstr "Sunting Templat Graf"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "GRAPH DOES NOT EXIST"
 msgstr "GRAF TIDAK WUJUD"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Data"
 msgstr "Data Graf"
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Details, Zooming and Debugging Utilities"
 msgstr "Butiran Graf, Pengezuman dan Utiliti Penyahpepijatan"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Source/Properties"
 msgstr "Sumber/Sifat Graf"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Graph Utility View"
 msgstr "Paparan Utiliti Graf"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Not Checked"
 msgstr "Tidak Disemak"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "RRDtool Command:"
 msgstr "Arahan RRDtool:"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "RRDtool Graph Syntax"
 msgstr "Sintaks Graf RRDtool"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "RRDtool Says:"
 msgstr "RRDtool Menyatakan:"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "The Graph you requested does not exist."
 msgstr "Graf yang anda minta tidak wujud."
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "This Graph has no stored data to zoom into."
 msgstr "Graf ini tidak mempunyai data tersimpan untuk dizum."
 
-#: graph.php lib/html.php
+#: lib/html.php src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Utility View"
 msgstr "Paparan Utiliti"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php
 msgid "Viewing Graph"
 msgstr "Melihat Graf"
 
@@ -984,7 +984,7 @@ msgstr "Direktori Cache Imej tidak wujud.  Sila cipta terlebih dahulu dan tetapk
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Direktori Cache Imej tidak boleh ditulis.  Sila tetapkan kebenaran dan kemudian cuba buka graf Masa Nyata yang lain."
 
-#: graph_realtime.php lib/graph_media.php lib/rrd.php
+#: graph_realtime.php lib/rrd.php src/Graphing/Infrastructure/Legacy/NativeGraphMedia.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Poller Kadupul belum dijalankan."
 

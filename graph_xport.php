@@ -26,8 +26,7 @@ get_filter_request_var('stdout');
 ob_end_clean();
 
 cacti_session_close();
-require_once __DIR__ . '/lib/graph_display.php';
-graph_display_forward(\Kadupul\Graphing\Infrastructure\Legacy\GraphDisplayPage::Export);
+\Kadupul\Graphing\Infrastructure\Legacy\NativeGraphDisplay::forward(\Kadupul\Graphing\Infrastructure\Legacy\GraphDisplayPage::Export);
 
 /**
  * Neutralize CSV/DDE formula injection and apply RFC 4180 quoting for a single
