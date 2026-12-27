@@ -44,7 +44,7 @@ function runExportResponse(mixed $result, array $query = [], string $method = 'P
         define('FILTER_VALIDATE_MAX_DATE_AS_INT', 2147483647);
         function html_escape($value) { return htmlspecialchars((string) $value, ENT_QUOTES); }
         function number_format_i18n($value, $precision, $base = 1000) { return number_format($value, $precision); }
-        final class CactiSecureHeaders { public static function getNonceAttribute() { return 'nonce=fixture'; } }
+        final class CactiSecureHeaders { public static function getNonce() { return 'fixture'; } }
         function db_fetch_row_prepared($sql, $params = array()) { return array('base_value' => 1000); }
         function __($text, ...$args) { return vsprintf($text, $args); }
         PHP);

@@ -409,7 +409,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    name: CDEF references (${{ matrix.database }})
+    name: CDEF references (${{ matrix.database }}, ${{ matrix.suite }})
     needs: scope
     if: ${{ needs.scope.outputs.code == 'true' }}
     runs-on: ubuntu-22.04
@@ -417,6 +417,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Installer probes modify schema and users. Each suite needs its own database service.
+        database: [mariadb:10.11, mysql:8.4]
+        suite: [native, repair]
         include:
           - database: mariadb:10.11
             image: ghcr.io/kadupulhq/kadupul-mirrors/mariadb:10.11@sha256:7db29378d4fdab73f8123bbc2b48905c90d1a4b00cf848b028f1e81e623257f2
@@ -479,6 +482,7 @@ jobs:
           mise exec node@22.22.2 -- npm run build
           mise exec "php@$KADUPUL_CI_PHP_VERSION" -- php bin/console asset-map:compile
       - name: Asset pilot native transaction and upgrade contracts
+        if: matrix.suite == 'native'
         env:
           KADUPUL_ASSET_TEST_DSN: mysql://root@127.0.0.1:${{ job.services.database.ports['3306'] }}/kadupul_assets_test
           KADUPUL_ASSET_TEST_PASSWORD: cactiroot
@@ -490,8 +494,9 @@ jobs:
           $db->exec('CREATE DATABASE kadupul_assets_test');
           PHP
           php -d memory_limit=1G tests/vendor/bin/pest --test-directory=. -c phpunit-symfony.xml --fail-on-empty-test-suite --filter 'AssetRegistryDatabaseTest|AssetUpgradeTest'
-      - name: Native API coverage and actual installer caller proofs
+      - name: Run ${{ matrix.suite }} contracts
         env:
+          CONTRACT_SUITE: ${{ matrix.suite }}
           KADUPUL_TEST_MYSQL_DSN: mysql:host=127.0.0.1;port=${{ job.services.database.ports['3306'] }};dbname=kadupul_cdef_reference_test;charset=utf8mb4
           KADUPUL_TEST_MYSQL_USER: root
           KADUPUL_TEST_MYSQL_PASSWORD: cactiroot
@@ -502,26 +507,33 @@ jobs:
           # fixture may create/drop only its own database account here.
           KADUPUL_REFERENCE_OWNED_BACKEND: '1'
         run: |
-          mkdir -p "$RUNNER_TEMP/cdef-api-coverage"
-          mise exec python@3.12.12 -- python tests/security/test_graph_data_removal_runner.py
-          mise exec python@3.12.12 -- python tests/security/test_cdef_reference_runner.py
-          mise exec python@3.12.12 -- python tests/security/test_cdef_reference_gettext.py
-          mise exec "php@$KADUPUL_CI_PHP_VERSION" -- php -d pcov.directory="$GITHUB_WORKSPACE" \
-            -d pcov.exclude='~/(include/vendor|tests)/~' tests/vendor/bin/pest --test-directory=. \
-            -c phpunit-symfony.xml --filter 'NativeCollectorRecoveryProbeTest|CdefReferenceNativeTest|InstallerVersionConfirmationTest|InstallerNativeStateTest|InstallerFailedPollTest|InstallerOperationalNativeEvidenceTest|LegacyAggregateSaveRefusalTest|AggregateItemTransactionTest|CdefNativeProbeCoverageTest|CdefCliNativeCoverageTest|AggregateGraphStatementTest|AggregateGraphItemsBoundaryTest|AggregateCacheCursorTest|HostDataSubstitutionTest|ForwardSchemaRepairTest|PackageScriptUpgradeTest|ModelDrivenSchemaDatabaseTest|BoostSchemaUpgradeTest|AccountIdColumnWidthUpgradeTest|TreeItemIdColumnWidthUpgradeTest|TwoFactorSchemaUpgradeTest|AlertingSchemaUpgradeTest|DbalMonitoringStoreDatabaseTest' \
-            --coverage-php "$RUNNER_TEMP/cdef-api-coverage/native.php" \
-            --coverage-clover "$RUNNER_TEMP/cdef-api-coverage/native.xml"
-          mise exec "php@$KADUPUL_CI_PHP_VERSION" python@3.12.12 -- python tests/security/run_cdef_reference_contracts.py \
-            --output "$RUNNER_TEMP/cdef-reference-proof"
-          mise exec "php@$KADUPUL_CI_PHP_VERSION" python@3.12.12 -- python tests/security/run_schema_repair_contracts.py \
-            --output "$RUNNER_TEMP/schema-repair-proof"
-          mise exec "php@$KADUPUL_CI_PHP_VERSION" python@3.12.12 -- python tests/security/run_graph_data_removal_contracts.py --php-version "$KADUPUL_CI_PHP_VERSION" \
-            --output "$RUNNER_TEMP/graph-data-removal-proof"
+          case "$CONTRACT_SUITE" in
+            native)
+              mkdir -p "$RUNNER_TEMP/cdef-api-coverage"
+              mise exec python@3.12.12 -- python tests/security/test_cdef_reference_runner.py
+              mise exec python@3.12.12 -- python tests/security/test_cdef_reference_gettext.py
+              mise exec "php@$KADUPUL_CI_PHP_VERSION" -- php -d pcov.directory="$GITHUB_WORKSPACE" \
+                -d pcov.exclude='~/(include/vendor|tests)/~' tests/vendor/bin/pest --test-directory=. \
+                -c phpunit-symfony.xml --filter 'NativeCollectorRecoveryProbeTest|CdefReferenceNativeTest|InstallerVersionConfirmationTest|InstallerNativeStateTest|InstallerFailedPollTest|InstallerOperationalNativeEvidenceTest|LegacyAggregateSaveRefusalTest|AggregateItemTransactionTest|CdefNativeProbeCoverageTest|CdefCliNativeCoverageTest|AggregateGraphStatementTest|AggregateGraphItemsBoundaryTest|AggregateCacheCursorTest|HostDataSubstitutionTest|ForwardSchemaRepairTest|PackageScriptUpgradeTest|ModelDrivenSchemaDatabaseTest|BoostSchemaUpgradeTest|AccountIdColumnWidthUpgradeTest|TreeItemIdColumnWidthUpgradeTest|TwoFactorSchemaUpgradeTest|AlertingSchemaUpgradeTest|DbalMonitoringStoreDatabaseTest' \
+                --coverage-php "$RUNNER_TEMP/cdef-api-coverage/native.php" \
+                --coverage-clover "$RUNNER_TEMP/cdef-api-coverage/native.xml"
+              mise exec "php@$KADUPUL_CI_PHP_VERSION" python@3.12.12 -- python tests/security/run_cdef_reference_contracts.py \
+                --output "$RUNNER_TEMP/cdef-reference-proof"
+              ;;
+            repair)
+              mise exec python@3.12.12 -- python tests/security/test_graph_data_removal_runner.py
+              mise exec "php@$KADUPUL_CI_PHP_VERSION" python@3.12.12 -- python tests/security/run_schema_repair_contracts.py \
+                --output "$RUNNER_TEMP/schema-repair-proof"
+              mise exec "php@$KADUPUL_CI_PHP_VERSION" python@3.12.12 -- python tests/security/run_graph_data_removal_contracts.py --php-version "$KADUPUL_CI_PHP_VERSION" \
+                --output "$RUNNER_TEMP/graph-data-removal-proof"
+              ;;
+            *) echo "Unknown contract suite" >&2; exit 1 ;;
+          esac
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           retention-days: 14
-          name: cdef-reference-${{ strategy.job-index }}
+          name: cdef-reference-${{ matrix.suite }}-${{ strategy.job-index }}
           path: |
             ${{ runner.temp }}/cdef-api-coverage
             ${{ runner.temp }}/cdef-reference-proof

@@ -80,8 +80,8 @@ test('controllers refuse a request without the physical page context', function 
     $responses = [
         $display->detail(new Request(), $twig),
         $display->detail($mismatched, $twig),
-        $display->export(new Request()),
-        $display->export(new Request(attributes: [GraphDisplayPage::class => GraphDisplayPage::Export, 'graph_display_actor' => '3'])),
+        $display->export(new Request(), $twig),
+        $display->export(new Request(attributes: [GraphDisplayPage::class => GraphDisplayPage::Export, 'graph_display_actor' => '3']), $twig),
         (new GraphViewController())(new Request(attributes: [GraphViewRequest::class => new GraphViewRequest('list', 0, [], [], [], [])]), $twig),
         (new RealtimeGraphController())(new Request(attributes: [RealtimeGraphRequest::class => new \stdClass()]), $twig),
     ];

@@ -30,7 +30,7 @@ final class GraphDisplayController
         }
         $action = get_request_var('action');
         if (!graph_detail_exists()) {
-            return $this->render(static fn() => graph_detail_missing());
+            return $this->render(static fn() => graph_detail_missing($twig));
         }
         if (!is_graph_allowed(get_request_var('local_graph_id'), $actorId)) {
             return new Response('', 302, self::PRIVATE_HEADERS + ['Location' => 'permission_denied.php']);
@@ -64,7 +64,7 @@ final class GraphDisplayController
             if ($action === 'view' || $action === 'zoom') {
                 graph_detail_render($twig, graph_detail_model($graph, $archives, $archive, $title, $baseUrl));
             } else {
-                print "<table width='100%' class='cactiTable'></table>";
+                print $twig->load('graphing/display/detail.html.twig')->renderBlock('empty');
             }
             bottom_footer();
         });
@@ -72,7 +72,7 @@ final class GraphDisplayController
 
     #[IsGranted('KADUPUL_NATIVE_GRAPH_PAGE', subject: 'request')]
     #[Route('/graphing/display/export', name: 'graphing_display_export', methods: ['GET', 'HEAD', 'POST'])]
-    public function export(Request $request): Response
+    public function export(Request $request, Environment $twig): Response
     {
         $actorId = $request->attributes->get('graph_display_actor');
         if ($request->attributes->get(GraphDisplayPage::class) !== GraphDisplayPage::Export || !is_int($actorId) || $actorId < 1) {
@@ -89,7 +89,7 @@ final class GraphDisplayController
             $headers['Content-Disposition'] = 'attachment; filename="' . graph_export_filename($result) . '"';
         }
         $table = isset_request_var('format') && get_nfilter_request_var('format') === 'table';
-        return $this->render(static fn() => graph_export_render($result, $metadata, $graph, $table), $headers);
+        return $this->render(static fn() => graph_export_render($result, $metadata, $graph, $table, $twig), $headers);
     }
 
     private function backToGraphs(Request $request): Response

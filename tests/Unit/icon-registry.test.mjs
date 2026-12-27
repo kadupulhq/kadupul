@@ -76,7 +76,6 @@ for (const nativeApi of [true, false]) {
 const notMigrated = 'legacy page, not yet drawn from config/icons.json';
 const hardCoded = new Map([
   ['auth_changepassword.php', notMigrated],
-  ['graph_xport.php', notMigrated],
   ['install/install.js', notMigrated],
   ['lib/api_automation.php', notMigrated],
   ['lib/html_form.php', notMigrated],

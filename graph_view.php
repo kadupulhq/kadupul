@@ -1,4 +1,5 @@
 <?php
+
 /*
  * SPDX-FileCopyrightText: 2004-2026 The Cacti Group
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
@@ -798,187 +799,19 @@ function graph_view_list(\Twig\Environment $twig, \Kadupul\Graphing\Infrastructu
             'prompt' => __('Select the Report to add the selected Graphs to.'), 'report' => __('Report Name'),
             'timespan' => __('Timespan'), 'align' => __('Align')],
     ]);
-    ?>
-	<script type='text/javascript' <?php print CactiSecureHeaders::getNonceAttribute();?>>
-	var refreshMSeconds=999999999;
-	var graph_list_array = <?php print json_encode(array_values(array_filter(array_map('intval', explode(',', get_request_var('graph_list'))))));?>;
 
-	function clearFilter() {
-		strURL = 'graph_view.php?action=list&header=false&clear=1';
-		loadPageNoHeader(strURL);
-	}
-
-	function applyFilter() {
-		strURL = 'graph_view.php?action=list&header=false&page=1';
-		strURL += '&site_id=' + $('#site_id').val();
-		strURL += '&host_id=' + $('#host_id').val();
-		strURL += '&location=' + $('#location').val();
-		strURL += '&rows=' + $('#rows').val();
-		strURL += '&graph_template_id=' + $('#graph_template_id').val();
-		strURL += '&rfilter=' + base64_encode($('#rfilter').val());
-		strURL += url_graph('');
-		loadPageNoHeader(strURL);
-	}
-
-	function initializeChecks() {
-		for (var i = 0; i < graph_list_array.length; i++) {
-			$('#line'+graph_list_array[i]).addClass('selected');
-			$('#chk_'+graph_list_array[i]).prop('checked', true);
-			$('#chk_'+graph_list_array[i]).parent().addClass('selected');
-		}
-	}
-
-	function viewGraphs() {
-		graphList = $('#graph_list').val();
-		$('input[id^=chk_]').each(function(data) {
-			graphID = $(this).attr('id').replace('chk_','');
-			if ($(this).is(':checked')) {
-				graphList += (graphList.length > 0 ? ',':'') + graphID;
-			}
-		});
-		$('#graph_list').val(graphList);
-
-		strURL = urlPath+'graph_view.php?action=preview';
-		$('#chk').find('select, input').each(function() {
-			switch($(this).attr('id')) {
-				case 'rfilter':
-					strURL += '&' + $(this).attr('id') + '=' + base64_encode($(this).val());
-					break;
-				case 'graph_template_id':
-				case 'host_id':
-				case 'graph_add':
-				case 'graph_remove':
-				case 'graph_list':
-				case 'style':
-				case 'csrf_magic':
-					strURL += '&' + $(this).attr('id') + '=' + $(this).val();
-					break;
-				default:
-					break;
-			}
-		});
-
-		strURL += '&reset=true&header=false';
-
-		loadPageNoHeader(strURL);
-
-		$('#breadcrumbs').empty().html('<li><a href="graph_view.php?action=preview"><?php print __('Preview Mode');?></a></li>');
-		$('#listview').removeClass('selected');
-		$('#preview').addClass('selected');
-	}
-
-	function url_graph(strNavURL) {
-		if ($('#action').val() == 'list') {
-			var strURL = '';
-			var strAdd = '';
-			var strDel = '';
-			$('input[id^=chk_]').each(function(data) {
-				graphID = $(this).attr('id').replace('chk_','');
-				if ($(this).is(':checked')) {
-					strAdd += (strAdd.length > 0 ? ',':'') + graphID;
-				} else if (graphChecked(graphID)) {
-					strDel += (strDel.length > 0 ? ',':'') + graphID;
-				}
-			});
-
-			var graphList = <?php print json_encode(get_request_var('graph_list'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;
-			strURL = '&demon=1&graph_list=' + encodeURIComponent(graphList) + '&graph_add=' + strAdd + '&graph_remove=' + strDel;
-
-			return strNavURL + strURL;
-		} else {
-			return strNavURL;
-		}
-	}
-
-	function graphChecked(graph_id) {
-		for(var i = 0; i < graph_list_array.length; i++) {
-			if (graph_list_array[i] == graph_id) {
-				return true;
-			}
-		}
-
-		return false;
-	}
-
-	function addReport() {
-		$('#addGraphs').dialog({
-			title: '<?php print __('Add Selected Graphs to Report');?>',
-			minHeight: 80,
-			minWidth: 400,
-			modal: true,
-			resizable: false,
-			draggable: false,
-			buttons: [
-				{
-					text: '<?php print __('Cancel');?>',
-					click: function() {
-						$(this).dialog('close');
-					}
-				},
-				{
-					text: '<?php print __('Ok');?>',
-					click: function() {
-						graphList = $('#graph_list').val();
-						$('input[id^=chk_]').each(function(data) {
-							graphID = $(this).attr('id').replace('chk_','');
-							if ($(this).is(':checked')) {
-								graphList += (graphList.length > 0 ? ',':'') + graphID;
-							}
-						});
-						$('#graph_list').val(graphList);
-
-						$(this).dialog('close');
-
-						strURL = 'graph_view.php?action=ajax_reports' +
-							'&header=false' +
-							'&report_id='   + $('#report_id').val()   +
-							'&timespan='    + $('#timespan').val()    +
-							'&align='       + $('#align').val()       +
-							'&graph_list='  + $('#graph_list').val();
-
-						loadPageUsingPost(strURL);
-					}
-				}
-			],
-			open: function() {
-				$('.ui-dialog').css('z-index', 99);
-				$('.ui-widget-overlay').css('z-index', 98);
-			},
-			close: function() {
-				$('[title]').each(function() {
-					if ($(this).tooltip('instance')) {
-						$(this).tooltip('close');
-					}
-				});
-			}
-		});
-	}
-
-	$(function() {
-		pageAction = 'list';
-
-		initializeChecks();
-
-		$('#site_id, #rows, #location, #host_id').on('change', function() {
-			applyFilter();
-		});
-
-		$('#addreport').on('click', function() {
-			addReport();
-		});
-
-		$('#clear').on('click', function() {
-			clearFilter();
-		});
-
-		$('#view, #viewgr').on('click', function() {
-			viewGraphs();
-		});
-
-		<?php html_graph_template_multiselect();?>
-	});
-	</script>
-	<?php
+    $script = $twig->load('graphing/display/list-script.html.twig');
+    // Both JavaScript representations come from the same list of integer IDs.
+    print $script->renderBlock('start', [
+        'nonce' => CactiSecureHeaders::getNonce(),
+        'ids' => array_keys($graph_list),
+        'preview' => __('Preview Mode'),
+        'title' => __('Add Selected Graphs to Report'),
+        'cancel' => __('Cancel'),
+        'ok' => __('Ok'),
+    ]);
+    html_graph_template_multiselect();
+    print $script->renderBlock('end');
 
     bottom_footer();
 }

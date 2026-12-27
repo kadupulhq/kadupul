@@ -61,7 +61,11 @@ test('export passes the display overrides to RRDtool and renders summaries and e
         ->and($rows)->toContain(['Nth Percentile', '95 <b>', '95th <i>'], ['Nth Percentile', '99', '99th'], ['Summation', '1 GB', 'Total'], ['Summation', '2 GB', 'Peak'], ['Date', 'In', 'Out'])
         ->and($rows[count($rows) - 1])->toBe(['1970-01-01 00:01:00', '0.123456', '12.3456']);
 
+    $result['meta']['legend']['col1'] = 'In <img src=x>';
+    $result['meta']['title_cache'] = 'Traffic <script>wrong()</script>';
     [$html] = runExportResponse($result, ['format' => 'table', 'stdout' => 1]);
+    expect($html)->toContain('nonce="fixture"', 'In &lt;img src=x&gt;', 'Traffic &lt;script&gt;wrong()&lt;/script&gt;')
+        ->not->toContain('<img src=x>', '<script>wrong()');
     $document = new DOMDocument();
     $previous = libxml_use_internal_errors(true);
     try {
