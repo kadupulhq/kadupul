@@ -657,7 +657,21 @@ function api_plugin_install($plugin) {
 
 	$function = 'plugin_' . $plugin . '_install';
 	if (function_exists($function)){
-		$function();
+		try {
+			// Older plugins finish successfully without returning a value.
+			$installed = $function() !== false;
+		} catch (Throwable) {
+			$installed = false;
+		}
+
+		if (!$installed) {
+			raise_message(
+				'install_error', html_escape($plugin) . ': ' . __esc('Plugin cannot be installed.'), MESSAGE_LEVEL_ERROR
+			);
+
+			return false;
+		}
+
 		$ready = api_plugin_check_config ($plugin);
 		if ($ready) {
 			// Set the plugin as "disabled" so it can go live
