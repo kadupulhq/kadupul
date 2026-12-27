@@ -1021,7 +1021,12 @@ function get_order_string(?array $allowed_columns = null)
  */
 function validate_sort_column($column, $page)
 {
-    $allowed = $_SESSION['valid_sort_columns'][$page] ?? array();
+    // A plugin table can sort before its header registers a list. Accept only a plain column name then.
+    if (!isset($_SESSION['valid_sort_columns'][$page])) {
+        return cacti_normalize_sort_column($column);
+    }
+
+    $allowed = $_SESSION['valid_sort_columns'][$page];
 
     return is_string($column) && is_array($allowed) && in_array($column, $allowed, true) ? $column : '';
 }
