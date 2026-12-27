@@ -1266,6 +1266,10 @@ msgstr "Nincs engedélye a Kadupul ezen szakaszának elérésére."
 msgid "You must be logged in to access this area of Kadupul."
 msgstr "A Kadupul ezen területének eléréséhez be kell jelentkeznie."
 
+#: include/csrf.php
+msgid "The browser did not return the session cookie. Enable cookies and check the configured URL path and cookie domain."
+msgstr ""
+
 #: include/global.php
 msgid "The Main Data Collector has gone to an Offline or Recovering Status"
 msgstr "A fő adatgyűjtő offline vagy helyreállítási állapotba került"

@@ -1266,6 +1266,10 @@ msgstr "Huruhusiwi kufikia sehemu hii ya Kadupul."
 msgid "You must be logged in to access this area of Kadupul."
 msgstr "Lazima uwe umeingia ili kufikia eneo hili la Kadupul."
 
+#: include/csrf.php
+msgid "The browser did not return the session cookie. Enable cookies and check the configured URL path and cookie domain."
+msgstr ""
+
 #: include/global.php
 msgid "The Main Data Collector has gone to an Offline or Recovering Status"
 msgstr "Kikusanyaji Data Kikuu kimeenda katika Hali ya Nje ya Mtandao au Urejeshaji"

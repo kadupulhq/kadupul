@@ -1266,6 +1266,10 @@ msgstr "Ntabwo wemerewe kugera muri iki gice cya Kadupul."
 msgid "You must be logged in to access this area of Kadupul."
 msgstr "Ugomba kuba winjiye kugira ngo ugere muri iki gice cya Kadupul."
 
+#: include/csrf.php
+msgid "The browser did not return the session cookie. Enable cookies and check the configured URL path and cookie domain."
+msgstr ""
+
 #: include/global.php
 msgid "The Main Data Collector has gone to an Offline or Recovering Status"
 msgstr "Ikusanyamakuru rikuru ryavuye ku murongo cyangwa ririmo gusubira ku murongo"
