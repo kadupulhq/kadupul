@@ -1,0 +1,1 @@
+- Signed-out form submissions now explain a missing session cookie when the browser returns other cookies. Web startup skips obsolete PHP compatibility checks.
