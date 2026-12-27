@@ -1,0 +1,1 @@
+- Report a failed plugin installation when its install function returns false or throws. Skip configuration, activation and permission grants for that attempt.

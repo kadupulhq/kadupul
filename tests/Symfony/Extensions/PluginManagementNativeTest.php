@@ -406,13 +406,23 @@ test('load order moves through lib plugins', function (): void {
     expect($this->loadOrder())->toBe(['fixtureplug', 'secondplug']);
 });
 
+test('an install returning false leaves the plugin uninstalled and skips configuration', function (): void {
+    $this->plugin('falseplug', '', true, install: 'return false;');
+    $failed = $this->act('install', 'falseplug');
+    expect($failed['outcome'])->toBe('failed')
+        ->and($failed['plugin_status'])->toBe(0)
+        ->and($failed['messages'])->toHaveCount(1)
+        ->and($failed['messages'][0]['level'])->toBe(3)
+        ->and($failed['messages'][0]['text'])->toContain('falseplug')
+        ->and($this->calls())->toBe(['falseplug:version', 'falseplug:install']);
+});
+
 test('install that throws or exits is never reported as done', function (): void {
-    $thrown = $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => 'throwplug']);
-    expect($thrown->getExitCode())->toBe(1);
-    expect($thrown->getOutput())->toBe('{"status":"failed"}');
-    expect($this->calls())->toBe(['throwplug:version', 'throwplug:install']);
-    // api_plugin_install() recorded the plugin before its install function
-    // threw, so the parent can only report the outcome as unknown.
+    $thrown = $this->act('install', 'throwplug');
+    expect($thrown['outcome'])->toBe('failed')
+        ->and($thrown['plugin_status'])->toBe(0)
+        ->and($thrown['messages'][0]['text'])->toContain('throwplug')->not->toContain('fixture install failed')
+        ->and($this->calls())->toBe(['throwplug:version', 'throwplug:install']);
     expect($this->loadOrder())->toBe(['throwplug']);
 
     $exited = $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => 'exitplug']);
