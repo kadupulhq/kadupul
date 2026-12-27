@@ -231,6 +231,51 @@ function rrd_maintenance_configuration_error() {
 }
 
 
+/** Called under the exclusive maintenance lease, before creating the next restore file. */
+function rrd_maintenance_remove_stale_restores($directory, $cutoff, $xml_file, $rrd_file) {
+    global $config;
+    static $swept = array();
+
+    $directory = realpath($directory);
+    if ($directory === false) {
+        return;
+    }
+
+    // Bulk repairs visit many RRDs in one directory. Scan it at most once per hour.
+    $now = time();
+    if (($swept[$directory] ?? 0) > $now - 3600) {
+        return;
+    }
+
+    $root = realpath($config['rra_path'] ?? (($config['base_path'] ?? '') . '/rra'));
+    if ($root === false || ($directory !== $root && !str_starts_with($directory, $root . '/'))
+        || !rrd_maintenance_directory_is_trusted($directory)) {
+        return;
+    }
+
+    $handle = @opendir($directory);
+    if ($handle === false) {
+        return;
+    }
+
+    $swept[$directory] = $now;
+    $protected = array(realpath($xml_file), realpath($rrd_file));
+    while (($name = readdir($handle)) !== false) {
+        // tempnam() suffixes differ across platforms and PHP versions.
+        if (!preg_match('/^\.rrd-restore-(?:[A-Za-z0-9]{6}|[A-Za-z0-9]{19})\z/', $name)) {
+            continue;
+        }
+
+        $candidate = $directory . '/' . $name;
+        $entry = @lstat($candidate);
+        if ($entry !== false && ($entry['mode'] & 0170000) === 0100000 && $entry['mtime'] < $cutoff
+            && !in_array($candidate, $protected, true)) {
+            @unlink($candidate);
+        }
+    }
+    closedir($handle);
+}
+
 /** Restore beside the original so a timeout cannot truncate the live RRD. */
 function rrd_maintenance_restore($xml_file, $rrd_file, $pipe) {
     if (!rrd_maintenance_pipe_is_exclusive($pipe) || is_link($rrd_file) || strpbrk($xml_file . $rrd_file, "\r\n\0") !== false) {
@@ -243,6 +288,9 @@ function rrd_maintenance_restore($xml_file, $rrd_file, $pipe) {
         return false;
     }
     $metadata = @stat($rrd_file);
+    if ($metadata !== false) {
+        rrd_maintenance_remove_stale_restores($directory, time() - 86400, $xml_file, $rrd_file);
+    }
     $temporary = $metadata === false ? false : @tempnam($directory, '.rrd-restore-');
     if ($temporary === false) {
         cacti_log('ERROR: RRD restore could not create a temporary file; recovery XML retained at ' . $xml_file, false, 'UTIL');

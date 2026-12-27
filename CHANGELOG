@@ -6,6 +6,7 @@ Cacti CHANGELOG
 -issue#1055: Read the parsed title once during AJAX navigation
 -issue#1053: Limit collapsible sections to their own form rows
 -issue#1050: Avoid horizontal scroll bars on tables that fit
+-issue#1357: Remove restore files older than a day that an interrupted RRD restore left behind
 -issue#1049: Stop the progress indicator on realtime graph refresh
 -issue#1095: Skip unknown or non-finite samples and missing averages when counting and replacing variance spikes
 -issue#948: Preserve log messages when line cleanup fails
