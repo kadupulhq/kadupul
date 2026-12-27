@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="642" viewBox="0 0 1000 642"
+     role="img" aria-labelledby="title description" lang="en">
+  <title id="title">Kadupul on main. A site edit and a measurement take different paths.</title>
+  <desc id="description">Symfony Routing sends an HttpFoundation request to SiteEditController.
+    A valid form submission calls EditSite. The command checks access through
+    IdentityAccess, loads and saves a site through the SiteEditor port, and applies the domain's
+    revision rules. The PDO adapter writes to MySQL or MariaDB. Separately, cmd.php or Spine
+    polls devices. Samples pass through the output queue to RRD files, directly or via Boost.
+    A later request to graph_image.php uses RRDtool to render a graph.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; fill: #132f42; }
+      .section { font-size: 27px; font-weight: 700; }
+      .label { font-size: 15px; font-weight: 700; letter-spacing: 1.7px; fill: #08655f; }
+      .name { font-size: 22px; font-weight: 700; }
+      .note { font-size: 18px; fill: #39596a; }
+      .light { fill: #ffffff; }
+      .muted { fill: #c7dee7; }
+      .outline { fill: #ffffff; stroke: #bad5d6; stroke-width: 1.5; }
+      .icon { fill: none; stroke: #08776f; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .flow { fill: none; stroke: #08776f; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#08776f"/>
+    </marker>
+  </defs>
+
+  <!-- Inventory. The command calls the domain and both interfaces. -->
+  <rect width="1000" height="642" rx="20" fill="#f0f7f7"/>
+  <text x="34" y="49" class="section">Editing a site</text>
+  <text x="966" y="47" class="label" text-anchor="end">INVENTORY  /  SYMFONY 7.4</text>
+
+  <path class="flow" d="M312 143H358"/>
+  <path class="flow" d="M640 143H686"/>
+  <path class="flow" d="M463 212V233H248V257"/>
+  <path class="flow" d="M537 212V233H752V257"/>
+
+  <rect class="outline" x="34" y="76" width="278" height="136" rx="12"/>
+  <g class="icon" transform="translate(58 96)">
+    <rect width="26" height="22" rx="3"/>
+    <path d="M0 7H26M6 12H20M6 17H14"/>
+  </g>
+  <text x="96" y="113" class="label">HTTP ADAPTER</text>
+  <text x="58" y="146" class="name">SiteEditController</text>
+  <text x="58" y="172" class="note">Routing and HttpFoundation</text>
+  <text x="58" y="195" class="note">Form, CSRF and Twig</text>
+
+  <rect x="361" y="76" width="278" height="136" rx="12" fill="#08655f"/>
+  <g class="icon" transform="translate(385 96)" style="stroke:#aaf4db">
+    <path d="M1 6 13 0 25 6 13 12ZM1 12 13 18 25 12M1 18 13 24 25 18"/>
+  </g>
+  <text x="423" y="113" class="label" style="fill:#c3fcef">APPLICATION</text>
+  <text x="385" y="146" class="name light">EditSite</text>
+  <text x="385" y="172" class="note light">Checks permissions,</text>
+  <text x="385" y="195" class="note light">loads and saves the site</text>
+
+  <rect class="outline" x="688" y="76" width="278" height="136" rx="12"/>
+  <g class="icon" transform="translate(712 96)">
+    <circle cx="12" cy="11" r="11"/>
+    <path d="m7 11 4 4 7-8"/>
+  </g>
+  <text x="750" y="113" class="label">DOMAIN</text>
+  <text x="712" y="146" class="name">Site</text>
+  <text x="712" y="172" class="note">Checks field values and</text>
+  <text x="712" y="195" class="note">rejects stale revisions</text>
+
+  <rect class="outline" x="34" y="260" width="428" height="117" rx="12"/>
+  <text x="58" y="290" class="label">IDENTITYACCESS CONTRACT</text>
+  <text x="58" y="324" class="name">ConsoleAccess</text>
+  <text x="58" y="352" class="note">Checks who can manage devices</text>
+  <rect class="outline" x="538" y="260" width="428" height="117" rx="12"/>
+  <text x="562" y="290" class="label">INVENTORY PORT</text>
+  <text x="562" y="324" class="name">SiteEditor</text>
+  <text x="562" y="352" class="note">LegacySiteEditor writes via PDO</text>
+
+  <!-- The graph is requested separately from collection. -->
+  <path fill="#102f43" d="M0 406H1000V622Q1000 642 980 642H20Q0 642 0 622Z"/>
+  <text x="34" y="454" class="section light">From sample to graph</text>
+  <text x="966" y="452" class="label" text-anchor="end" style="fill:#8ce3d1">PHP POLLER  /  RRDTOOL</text>
+  <g stroke="#8ce3d1" stroke-width="2" fill="none">
+    <path d="M168 523H331m-9-6 9 6-9 6M418 523H581m-9-6 9 6-9 6M668 523H831m-9-6 9 6-9 6"/>
+    <g fill="#18495b" stroke="none">
+      <circle cx="125" cy="523" r="33"/><circle cx="375" cy="523" r="33"/>
+      <circle cx="625" cy="523" r="33"/><circle cx="875" cy="523" r="33"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+      <path d="M107 522H115L120 510 127 536 133 518 137 522H143"/>
+      <path d="M361 513H389M361 523H389M361 533H389M361 513V533M389 513V533"/>
+      <ellipse cx="625" cy="513" rx="14" ry="5"/>
+      <path d="M611 513V533C611 540 639 540 639 533V513M611 523C611 530 639 530 639 523"/>
+      <path d="M860 508V537H892M866 528 873 520 880 524 890 511"/>
+    </g>
+  </g>
+  <g text-anchor="middle">
+    <text x="125" y="588" class="name light">cmd.php or Spine</text>
+    <text x="125" y="616" class="note muted">SNMP and scripts</text>
+    <text x="375" y="588" class="name light">Output queue</text>
+    <text x="375" y="616" class="note muted">Database rows</text>
+    <text x="625" y="588" class="name light">RRD files</text>
+    <text x="625" y="616" class="note muted">Direct or Boost writes</text>
+    <text x="875" y="588" class="name light">graph_image.php</text>
+    <text x="875" y="616" class="note muted">Renders on request</text>
+  </g>
+</svg>

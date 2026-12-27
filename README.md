@@ -29,6 +29,18 @@ from `main` uses simulated devices and measurements.
 
 ![Graph preview showing seven ping latency graphs](docs/images/graph-preview.png)
 
+## Architecture
+
+Symfony handles site edits on `main`. The Inventory module checks your
+permissions and rejects stale changes before saving to MySQL or MariaDB.
+Polling runs separately. Collectors queue samples for RRD updates, and
+RRDtool renders a graph when you request it.
+
+![A Symfony site edit checks access and revision. A separate poller feeds RRD files for graph requests.](docs/images/architecture.svg)
+
+[Trace both paths in the code](docs/architecture/symfony-and-polling.md) or
+[explore the module boundaries](docs/architecture.md).
+
 ## Branches and compatibility
 
 | Branch | PHP | phpseclib | Focus |
@@ -36,11 +48,9 @@ from `main` uses simulated devices and measurements.
 | `main` | 8.4.1 or later | 4.x | Symfony 7.4 migration |
 | `lts/1.2` | 8.1 or later | 4.x | Experiments on the 1.2 code base |
 
-On `main`, Symfony handles routing and authorization for migrated pages, and
-Twig renders them. Existing PHP entry points forward requests to those pages
-so old URLs still work. Other pages and pollers still use the legacy bootstrap.
-See the [architecture](docs/architecture.md) and [migration notes](docs/symfony-migration.md)
-for the boundaries between them.
+Existing links such as `host.php` forward to Symfony routes. Other pages and
+pollers still use the legacy bootstrap. The [migration notes](docs/symfony-migration.md)
+explain which entry points to keep available.
 
 The `v1.3.0-alpha.1` pre-release predates the switch to 0.x numbering.
 See [versioning](VERSIONING.md) before comparing releases.
