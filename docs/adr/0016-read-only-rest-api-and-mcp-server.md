@@ -47,6 +47,8 @@ the web interface shows it.
      generation changes. A password
      change and Logout Everywhere both change the generation.
    - The guest account cannot have tokens.
+   - Two active tokens of an account cannot have the same name, so a form that is
+     sent twice creates one token.
    - An account creates and revokes its tokens on its account page. Creating one
      requires the current password, so an unattended session cannot issue a
      lasting credential. Accounts without a local password get tokens from an
