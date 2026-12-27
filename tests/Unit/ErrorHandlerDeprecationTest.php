@@ -23,7 +23,9 @@ function errorHandlerDeprecationRun(int $level): array
         $phperrors = array(E_DEPRECATED => 'DEPRECATED', E_USER_DEPRECATED => 'USER_DEPRECATED');
         $returned = null;
         set_error_handler(function (...$args) use (&$returned) { return $returned = CactiErrorHandler(...$args); });
-        if ($level === E_USER_DEPRECATED) {
+        if ($level === E_USER_WARNING) {
+            @trigger_error('suppressed warning', E_USER_WARNING);
+        } elseif ($level === E_USER_DEPRECATED) {
             trigger_error('library is deprecated', E_USER_DEPRECATED);
         } else {
             // A real engine E_DEPRECATED: passing null to a non-nullable internal parameter.
@@ -54,3 +56,11 @@ test('deprecations are logged below ERROR without a backtrace', function (int $l
     'E_USER_DEPRECATED' => array(E_USER_DEPRECATED, 'PHP USER_DEPRECATED: library is deprecated'),
     'E_DEPRECATED' => array(E_DEPRECATED, 'PHP DEPRECATED: '),
 ));
+
+test('a suppressed PHP warning produces neither a log entry nor a backtrace', function () {
+    $result = errorHandlerDeprecationRun(E_USER_WARNING);
+
+    expect($result['logs'])->toBe([])
+        ->and($result['backtraces'])->toBe(0)
+        ->and($result['returned'])->toBeTrue();
+});

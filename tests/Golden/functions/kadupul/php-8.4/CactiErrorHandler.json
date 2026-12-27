@@ -255,7 +255,7 @@
     {
       "args": [2, "m", "/var/www/html/lib/example.php", 1],
       "id": "error_reporting_silenced_php8",
-      "note": "PHP 8 reports 4437 inside @, so this check never matches; the real @ case is below",
+      "note": "The PHP 8 suppression mask excludes warnings while retaining fatal errors",
       "prelude": [
         {
           "diagnostics": [],
@@ -265,13 +265,7 @@
           "returned": {"type": "int", "value": 30719}
         }
       ],
-      "result": {
-        "log": [
-          "<TIMESTAMP> - ERROR PHP WARNING: m in file: <APP>/lib/example.php  on line: 1",
-          "<TIMESTAMP> - CMDPHP PHP ERROR WARNING Backtrace:  (<harness frames: 3>, <HARNESS>/function_capture.php[<LINE>]:CactiErrorHandler())"
-        ],
-        "returned": {"type": "bool", "value": false}
-      }
+      "result": {"returned": {"type": "bool", "value": true}}
     },
     {
       "ambient": {"settings": {"log_verbosity": "1"}},
@@ -315,17 +309,14 @@
     {
       "args": [2, "Timeout", "/var/www/html/lib/example.php", 1],
       "id": "engine_silenced_warning",
-      "note": "SECURITY-RELEVANT: under @ PHP 8 still calls the handler with error_reporting() = 4437, so the \"== 0\" test does not suppress it and the line is logged",
+      "note": "A warning raised under @ reaches the handler without producing a log entry or backtrace",
       "prelude": [
         {
           "diagnostics": [],
           "fn": "behavior_fixture_trigger",
-          "log": [
-            "<TIMESTAMP> - ERROR PHP USER_WARNING: raised under @ in file: <HARNESS>/function_capture.php  on line: <LINE>",
-            "<TIMESTAMP> - CMDPHP PHP ERROR WARNING Backtrace:  (<harness frames: 6>, <HARNESS>/function_capture.php[<LINE>]:trigger_error(), CactiErrorHandler())"
-          ],
+          "log": [],
           "output": "",
-          "returned": {"type": "string", "value": "raised under @"}
+          "returned": {"type": "null", "value": null}
         }
       ],
       "result": {"returned": {"type": "bool", "value": true}}
