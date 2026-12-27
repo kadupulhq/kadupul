@@ -75,7 +75,6 @@ for (const nativeApi of [true, false]) {
 // or iconClass() in its own change, so this list may only shrink.
 const notMigrated = 'legacy page, not yet drawn from config/icons.json';
 const hardCoded = new Map([
-  ['auth_changepassword.php', notMigrated],
   ['install/install.js', notMigrated],
   ['lib/api_automation.php', notMigrated],
   ['lib/html_form.php', notMigrated],

@@ -4251,3 +4251,18 @@ points (`graph_view.php`, `graph.php`, `graph_realtime.php`, `graph_image.php`,
 `graph_json.php`, `graph_xport.php`), external link content rendering
 (`link.php`), collector RPC (`remote_agent.php`) and the schema probe
 (`service_check.php`).
+
+### Rendering behind the native entry points
+
+The number of entry points counts scripts that still own request handling.
+Login, logout and the password change form use Twig. The native code checks
+the session, processes credential changes and runs plugin hooks. The password
+template receives labels, policy requirements and the username. It never
+receives the account record or a password.
+
+The graph viewer uses Twig for detail and list views, realtime controls and
+the HTML export table. CSV downloads, graph images and JSON remain data
+responses. The native link viewer renders its iframe and notices through
+Twig after its dynamic realm check. Installed content still executes in the
+caller's scope after the path check. Collector RPC and the schema probe have
+no HTML screen to migrate.
