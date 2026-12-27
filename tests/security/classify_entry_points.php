@@ -139,7 +139,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php' => '0d7782b359b446f8c03ec2b7c02d07d482c3fdccf49428c10b460380815bb60d',
     'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php' => '682f08fe072fb22a422919a8805f54618574506d7e18e3dff396b44562e2e91f',
     'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenManagerConfiguration.php' => '494cc5926eff7d2a0ce2da8af7e1f3082be1f58bfe1e4e65108e9ce8490f4cac',
-    'config/services.yaml' => '575e5202ccd8b9e25d30bcb3aaa56e29464afd5cca6eefa6bf16c48057271fd5',
+    'config/services.yaml' => '51a90ad606b6bc32c59e56e0ea25b88117a788ad3f14299e81c514a09b262cc5',
     'bin/legacy-installer.php' => '2dd7e716d0034718c1cc8bb351605125e2820101279929ed8bdfb4764d411a19',
     'src/Platform/Application/Installer/InstallerWorkflow.php' => '4a64c61932ea89558b0c7fa21b069f78cbbf27e0a1f9a5ab4888db4f2f29ad39',
     'src/Platform/Application/Installer/InstallerBackend.php' => 'a970bf951de3274bb1953d55aa177c9793990f0a1b7baa35a539187aa0f0133b',
@@ -173,7 +173,7 @@ const ASSET_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => 'c7f54cadf0b5b792f6495a557d8ac6d9e0038c3f4e8d54fc8cdf8d59cdfebd76', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Cli/CliConsoleAccess.php' => 'edfe9da71e4f5d68ed466ad87f67af03f16e50d652b01df0bca28ea3d7200106', // gitleaks:allow
     'src/Platform/Infrastructure/Legacy/CollectorIdentity.php' => 'd79950f41ab9b026bc5f18204d00af252b53c19205a7db4f029c86f5513bf7e8',
-    'config/services.yaml' => '575e5202ccd8b9e25d30bcb3aaa56e29464afd5cca6eefa6bf16c48057271fd5',
+    'config/services.yaml' => '51a90ad606b6bc32c59e56e0ea25b88117a788ad3f14299e81c514a09b262cc5',
 ];
 
 function asset_authentication_review(string $root): ?string
@@ -322,7 +322,7 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => 'f49399fdaba341da56ca6727655662b626f1e0e40aa398ca17f44a776d7523c7',
     'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '68d087bfe3d29423b4c9bfb529d545fe3375d21fdc986d4b7e35f8ab762a1aa9',
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
-    'config/services.yaml' => '575e5202ccd8b9e25d30bcb3aaa56e29464afd5cca6eefa6bf16c48057271fd5',
+    'config/services.yaml' => '51a90ad606b6bc32c59e56e0ea25b88117a788ad3f14299e81c514a09b262cc5',
 ];
 
 // The IdentityAccess types whose check methods count as a gate. The adapter
@@ -2547,7 +2547,7 @@ const NATIVE_SESSION_FIREWALL_GRANTS = [
 // stage e); the pins cover the authenticator, its gate and the controllers.
 const SIGN_IN_FIREWALL_SOURCES = [
     'config/routes/identity_access_security.yaml' => '682fb2f6780c6a41c4aaa3eb9f5a20548f52ce67a1e95f939ed020b5294de3a7', // gitleaks:allow
-    'config/services.yaml' => '575e5202ccd8b9e25d30bcb3aaa56e29464afd5cca6eefa6bf16c48057271fd5',
+    'config/services.yaml' => '51a90ad606b6bc32c59e56e0ea25b88117a788ad3f14299e81c514a09b262cc5',
     'config/packages/security.yaml' => 'de92d826d9c515742de74a90b58975dacfba2e05e310709f2517470671c4057a',
     'src/IdentityAccess/Infrastructure/Symfony/Security/AuthenticationGate.php' => '06b8e13b3d0ed844f179d05e2e221b34dac169ecbbed55ccf9ed0de5d74f0674', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Symfony/Security/ClientAddress.php' => '7b8f6268253544dfeb1b6dbec0524d8b5fa958ce61345fa623af3e07d1f86921',

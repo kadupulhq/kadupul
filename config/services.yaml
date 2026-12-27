@@ -198,6 +198,12 @@ services:
     Kadupul\IdentityAccess\Application\Command\SetSecondFactorPolicy: ~
     Kadupul\IdentityAccess\Application\Command\RotateSecondFactorKey: ~
     Kadupul\IdentityAccess\Application\Query\SecondFactorStatus: ~
+    # ADR 0016, decision 2: API tokens.
+    Kadupul\IdentityAccess\Application\Command\IssueApiToken: ~
+    Kadupul\IdentityAccess\Application\Command\RevokeApiToken: ~
+    Kadupul\IdentityAccess\Application\Query\ListApiTokens: ~
+    Kadupul\IdentityAccess\Application\Port\ApiTokenStore:
+        alias: Kadupul\IdentityAccess\Infrastructure\Persistence\DbalApiTokenStore
     Kadupul\IdentityAccess\Application\Port\TwoFactorCredentials:
         alias: Kadupul\IdentityAccess\Infrastructure\Persistence\DbalTwoFactorCredentials
     Kadupul\IdentityAccess\Application\Port\TwoFactorPolicies:
