@@ -124,3 +124,21 @@ test('snmp substitution uses host scoped cache and zero host fallback', function
             ->and($GLOBALS['variable_title_hooks'])->toBe([]);
     });
 });
+
+test('graph titles and item labels render known blank query fields without hiding missing fields', function (): void {
+    isolated(function (): void {
+        require dirname(__DIR__, 2) . '/lib/rrd.php';
+        define('VALID_HOST_FIELDS', 'description');
+        $GLOBALS['config'] = ['is_web' => false, 'config_options_array' => ['max_data_query_field_length' => '4']];
+        $this->database->exec('CREATE TABLE host (id INTEGER, site_id INTEGER); CREATE TABLE sites (id INTEGER, name TEXT)');
+        $this->database->exec("INSERT INTO host_snmp_cache VALUES
+            (7,9,'eth0','name','Ethernet'), (7,9,'eth0','blank','   '),
+            (7,9,'eth0','alias',''), (7,9,'eth0','speed','0')");
+        $graph = ['host_id' => 7, 'snmp_query_id' => 9, 'snmp_index' => 'eth0'];
+        $label = '|query_name|/|QUERY_BLANK|/|query_alias|/|query_speed|/|query_missing|';
+        expect(\expand_title(7, 9, 'eth0', $label))->toBe('Ethe///0/|query_missing|')
+            ->and(\rrd_substitute_host_query_data($label, $graph, []))->toBe('Ethernet///0/|query_missing|')
+            ->and(\rrd_substitute_host_query_data('port |QUERY_ALIAS|', ['host_id' => 7], $graph))->toBe('port ')
+            ->and(\substitute_snmp_query_data('|query_alias|', 7, 9, 'eth0'))->toBe('|query_alias|');
+    });
+});
