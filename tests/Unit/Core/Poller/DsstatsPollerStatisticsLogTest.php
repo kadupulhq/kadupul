@@ -23,7 +23,7 @@ test('forced master run logs each rollup with only its name', function (): void 
     }
     copy($root . '/poller_dsstats.php', $dir . '/poller_dsstats.php');
     file_put_contents($dir . '/lib/rrd.php', '<?php ');
-    file_put_contents($dir . '/lib/poller.php', '<?php ');
+    file_put_contents($dir . '/lib/poller.php', '<?php require ' . var_export($root . '/lib/poller.php', true) . ';');
     file_put_contents($dir . '/lib/dsstats.php', '<?php '
         . 'function dsstats_memory_limit() {} function dsstats_debug($message) {}'
         . 'function dsstats_launch_children($type) { $GLOBALS["events"][] = "launch:" . $type; }'
@@ -41,7 +41,6 @@ test('forced master run logs each rollup with only its name', function (): void 
         . 'function read_config_option($name) { return array("dsstats_hourly_duration" => 60, "dsstats_major_update_time" => "00:00:00", "dsstats_daily_interval" => 60, "boost_rrd_update_enable" => "")[$name] ?? ""; }'
         . 'function set_config_option($name, $value) {}'
         . 'function db_fetch_cell_prepared($sql, $params = array()) { return 0; } function db_execute_prepared($sql, $params = array()) { return true; } function db_execute($sql) { return true; }'
-        . 'function register_process_start(...$arguments) { return true; } function unregister_process(...$arguments) {}'
         . 'register_shutdown_function(function () { echo "EVENTS:" . json_encode($GLOBALS["events"]); });');
 
     try {
