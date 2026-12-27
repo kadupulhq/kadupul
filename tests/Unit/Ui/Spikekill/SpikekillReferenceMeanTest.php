@@ -80,3 +80,50 @@ test('an unknown sample inside the window is not replaced as a deviation', funct
 		->and($statistics[0][0]['stddev_killed'])->toBe(1)
 		->and($statistics[0][0]['outwind_killed'])->toBe(1);
 });
+
+test('unknown variance samples leave the replacement budget for the next spike', function ($unknown) {
+	$repair = (new ReflectionClass(spikekill::class))->newInstanceWithoutConstructor();
+	$repair->method = SPIKE_METHOD_VARIANCE;
+	$repair->avgnan = 'avg';
+	$repair->percent = 0.25;
+	$repair->numspike = 1;
+	$repair->stddev = 2;
+	$repair->out_start = 150;
+	$repair->out_end = 250;
+	foreach (['ds_min', 'ds_max'] as $name) {
+		(new ReflectionProperty(spikekill::class, $name))->setValue($repair, ['NaN']);
+	}
+
+	$statistics = [[['variance_avg' => 10, 'sumofsamples' => 1020, 'numsamples' => 3]]];
+	$samples = [[[100 => '10', 200 => $unknown, 225 => '1000', 300 => '10']]];
+	(new ReflectionMethod(spikekill::class, 'calculateOverallStatistics'))->invokeArgs($repair, [&$statistics, &$samples]);
+	expect($statistics[0][0]['variance_killed'])->toBe(1)
+		->and($statistics[0][0]['outwind_killed'])->toBe(1);
+
+	$output = [
+		"<row><timestamp>200</timestamp><v> $unknown </v></row>\n",
+		"<row><timestamp>225</timestamp><v> 1000 </v></row>\n",
+	];
+	$updated = (new ReflectionMethod(spikekill::class, 'updateXML'))->invokeArgs($repair, [&$output, &$statistics]);
+	expect($updated[0])->toContain("<v> $unknown</v>")
+		->and($updated[1])->toContain('<v> 1.0000000000e+1</v>')
+		->and($statistics[0][0]['variance_killed'])->toBe(1);
+})->with(['NaN', '1e999']);
+
+test('a missing variance reference never replaces a finite sample', function () {
+	$repair = (new ReflectionClass(spikekill::class))->newInstanceWithoutConstructor();
+	$repair->method = SPIKE_METHOD_VARIANCE;
+	$repair->avgnan = 'avg';
+	$repair->outliers = 1;
+	$repair->percent = 0.25;
+	$repair->out_start = 0;
+	$repair->numspike = 1;
+	$statistics = [[[]]];
+	$samples = [[[100 => '10', 200 => 'NaN', 300 => '1e999', 400 => '20']]];
+	(new ReflectionMethod(spikekill::class, 'calculateVarianceAverages'))->invokeArgs($repair, [&$statistics, &$samples]);
+	expect($statistics[0][0]['variance_avg'])->toBe('NAN');
+
+	$output = ["<row><timestamp>100</timestamp><v> 10 </v></row>\n"];
+	$updated = (new ReflectionMethod(spikekill::class, 'updateXML'))->invokeArgs($repair, [&$output, &$statistics]);
+	expect($updated[0])->toContain('<v> 10</v>');
+});

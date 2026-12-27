@@ -1535,6 +1535,13 @@ class spikekill {
 		@unlink($path);
 	}
 
+	private function exceedsVariance($value, $average)
+	{
+		return is_numeric($value) && is_finite((float) $value)
+			&& is_numeric($average) && is_finite((float) $average)
+			&& $value > (1 + $this->percent) * $average;
+	}
+
 	private function calculateVarianceAverages(&$rra, &$samples) {
 		if (cacti_sizeof($samples)) {
 			foreach($samples as $rra_num => $dses) {
@@ -1548,7 +1555,7 @@ class spikekill {
 							/* remove NaN entries from the data set */
 							if (cacti_sizeof($myds)) {
 								foreach($myds as $timestamp => $value) {
-									if (!is_numeric($value)) {
+									if (!is_numeric($value) || !is_finite((float) $value)) {
 										unset($myds[$timestamp]);
 									}
 								}
@@ -1690,7 +1697,7 @@ class spikekill {
 												$rra[$rra_num][$ds_num]['outwind_samples']++;
 											}
 
-											if ($sample > ($rra[$rra_num][$ds_num]['variance_avg'] * (1+$this->percent))) {
+											if ($this->exceedsVariance($sample, $rra[$rra_num][$ds_num]['variance_avg'])) {
 												$this->debug(sprintf("Variance Found, Date:%s, Value:%.2e, VarianceDev:%.2e, VarianceLimit:%.2e", date('Y-m-d H:i', $timestamp), $sample, $rra[$rra_num][$ds_num]['variance_avg'], ($rra[$rra_num][$ds_num]['variance_avg'] * (1 + $this->percent))));
 
 												$rra[$rra_num][$ds_num]['variance_killed']++;
@@ -1700,11 +1707,11 @@ class spikekill {
 												}
 
 												$this->var_kills = true;
-											} elseif (is_numeric($sample)) {
+											} elseif (is_numeric($sample) && is_finite((float) $sample)) {
 												$rra[$rra_num][$ds_num]['numnksamples']++;
 												$rra[$rra_num][$ds_num]['sumnksamples'] += $sample;
 											}
-										} elseif (is_numeric($sample)) {
+										} elseif (is_numeric($sample) && is_finite((float) $sample)) {
 											$rra[$rra_num][$ds_num]['numnksamples']++;
 											$rra[$rra_num][$ds_num]['sumnksamples'] += $sample;
 										}
@@ -1992,7 +1999,7 @@ class spikekill {
 								break;
 							case SPIKE_METHOD_VARIANCE:
 								if ($this->out_start == 0 || ($timestamp >= $this->out_start && $timestamp <= $this->out_end)) {
-									if ($dsvalue > (1 + $this->percent) * (float) $rra[$rra_num][$ds_num]['variance_avg']) {
+									if ($this->exceedsVariance($dsvalue, $rra[$rra_num][$ds_num]['variance_avg'])) {
 										if ($kills < $this->numspike) {
 											if ($this->avgnan == 'avg') {
 												if ($this->debug) {
@@ -2021,7 +2028,7 @@ class spikekill {
 											}
 										}
 									}
-								} elseif (is_numeric($dsvalue) && $dsvalue != 0) {
+								} elseif (is_numeric($dsvalue) && is_finite((float) $dsvalue) && $dsvalue != 0) {
 									$last_num[$ds_num] = $dsvalue;
 								}
 
