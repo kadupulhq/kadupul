@@ -42,8 +42,8 @@ cmd_exec	./lib/poller.php:118	                $fp = popen($command, 'rb');
 cmd_exec	./lib/poller.php:131	            $output = shell_exec($command);
 cmd_exec	./lib/poller.php:173	                pclose(popen('start "Cactiplus" /I ' . $filename . ' ' . $args, 'r'));
 cmd_exec	./lib/poller.php:175	                pclose(popen('start "Cactiplus" /I ' . $filename . ' ' . $args . ' ' . $redirect_args, 'r'));
-cmd_exec	./lib/poller.php:1773	                                        $process = proc_open(array($php_path, '-l', $tmpfile), $descriptors, $pipes);
 cmd_exec	./lib/poller.php:178	            exec(cacti_escapeshellarg($filename) . ' ' . $args . ' > /dev/null 2>&1 &');
+cmd_exec	./lib/poller.php:1788	                                        $process = proc_open(array($php_path, '-l', $tmpfile), $descriptors, $pipes);
 cmd_exec	./lib/poller.php:180	            exec(cacti_escapeshellarg($filename) . ' ' . $args . ' ' . $redirect_args . ' &');
 cmd_exec	./lib/poller.php:184	            exec(cacti_escapeshellarg($filename) . ' ' . $args . ' > /dev/null 2>&1 &');
 cmd_exec	./lib/poller.php:186	            exec(cacti_escapeshellarg($filename) . ' ' . $args . ' ' . $redirect_args . ' &');
@@ -58,7 +58,7 @@ cmd_exec	./lib/poller.php:80	 * @param  (resource) $proc_fd - the file descripto
 cmd_exec	./lib/rrd.php:257	    return proc_open(array(read_config_option('path_rrdtool'), '-'), $descriptors, $streams);
 cmd_exec	./lib/rrd_maintenance.php:287	                    // RRD pipes may come from proc_open(), which pclose() does not wait for.
 cmd_exec	./lib/rrdcheck.php:856	    $process = proc_open($command, $fds, $pipes);
-cmd_exec	./lib/snmpagent.php:642		/* add pollers of a distributed system (future) */
+cmd_exec	./lib/snmpagent.php:648		/* add pollers of a distributed system (future) */
 cmd_exec	./lib/utility.php:1679	                        $nproc = system('nproc');
 cmd_exec	./lib/utility.php:1802	        exec('wmic os get FreePhysicalMemory', $memInfo['FreePhysicalMemory']);
 cmd_exec	./lib/utility.php:1803	        exec('wmic os get FreeSpaceInPagingFiles', $memInfo['FreeSpaceInPagingFiles']);
@@ -331,7 +331,7 @@ dynamic_include	./lib/plugins.php:897	    include_once($config['base_path'] . '/
 dynamic_include	./lib/plugins.php:925	    include_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./lib/poller.php:334	    include_once($config['library_path'] . '/data_query.php');
 dynamic_include	./lib/poller.php:335	    include_once($config['library_path'] . '/snmp.php');
-dynamic_include	./lib/poller.php:915	    include_once($config['library_path'] . '/rrd.php');
+dynamic_include	./lib/poller.php:913	    include_once($config['library_path'] . '/rrd.php');
 dynamic_include	./lib/reports.php:1090	    include($config['include_path'] . '/global_arrays.php');
 dynamic_include	./lib/reports.php:1091	    include_once($config['library_path'] . '/data_query.php');
 dynamic_include	./lib/reports.php:1092	    include_once($config['library_path'] . '/html_tree.php');
@@ -363,7 +363,8 @@ dynamic_include	./lib/rrdcheck.php:771	        include_once($config['base_path']
 dynamic_include	./lib/rrdcheck.php:802	        include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/snmp.php:33	    include_once($config['include_path'] . '/vendor/phpsnmp/extension.php');
 dynamic_include	./lib/snmp.php:35	    include_once($config['include_path'] . '/vendor/phpsnmp/classSNMP.php');
-dynamic_include	./lib/snmpagent.php:876				include_once($config['library_path'] . '/poller.php');
+dynamic_include	./lib/snmpagent.php:319					include_once($maint_file);
+dynamic_include	./lib/snmpagent.php:886				include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/template.php:1705	    include_once($config['library_path'] . '/data_query.php');
 dynamic_include	./lib/timespan_settings.php:15	include_once($config['base_path'] . '/lib/time.php');
 dynamic_include	./lib/utility.php:118	    include_once($config['library_path'] . '/api_data_source.php');
@@ -490,9 +491,9 @@ fs_write	./lib/input_whitelist.php:115	        $stream = @fopen($temporary, 'x+b
 fs_write	./lib/input_whitelist.php:41	            $lock = @fopen($lockPath, 'x+b');
 fs_write	./lib/input_whitelist.php:49	            $lock = @fopen($lockPath, 'r+b');
 fs_write	./lib/installer.php:3116	            $file = fopen($cacheFile, "r");
-fs_write	./lib/poller.php:1764	                                if (file_put_contents($tmpfile, $contents) !== false) {
-fs_write	./lib/poller.php:1792	                                            file_put_contents($mypath, $contents);
-fs_write	./lib/poller.php:1821	                            file_put_contents($mypath, $contents);
+fs_write	./lib/poller.php:1779	                                if (file_put_contents($tmpfile, $contents) !== false) {
+fs_write	./lib/poller.php:1807	                                            file_put_contents($mypath, $contents);
+fs_write	./lib/poller.php:1836	                            file_put_contents($mypath, $contents);
 fs_write	./lib/reports.php:1827	        $f = fopen($fn, 'wb');
 fs_write	./lib/reports.php:1885	        $f = fopen($fn, 'wb');
 fs_write	./lib/rrd.php:2532	    $from = @fopen($source, 'rb');
