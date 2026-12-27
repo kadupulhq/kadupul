@@ -192,16 +192,14 @@ test('invalid UTF-8 is written unchanged and does not drop the line', function (
 test('a regex failure still turns CR and LF in environ into spaces', function () {
     $result = cactiLogControlRun('ERROR: msg', "CMD\x1b\r\nPHP", array('backtrack_limit' => '1'));
 
-    expect($result['file'])->toBe('DATE - CMD\x1b  PHP ' . PHP_EOL);
+    expectCactiLogSinks($result, 'CMD\x1b  PHP', 'ERROR: msg');
 });
 
 test('a regex failure still writes controls as visible escapes', function (string $raw, string $escaped) {
-    $result = cactiLogControlRun('ERROR: msg', 'ENV' . $raw . 'X', array('backtrack_limit' => '1'));
+    $result = cactiLogControlRun('ERROR: a' . $raw . 'b', 'ENV' . $raw . 'X', array('backtrack_limit' => '1'));
 
-    // clean_up_lines() also fails under this limit, so the message is empty.
-    expect($result['file'])->toBe('DATE - ENV' . $escaped . 'X ' . PHP_EOL)
-        ->and($result['stdout'])->toBe('DATE - ENV' . $escaped . 'X ' . PHP_EOL)
-        ->and($result['syslog'])->toBe(array('ENV' . $escaped . 'X: ERROR: msg'));
+    expectCactiLogSinks($result, 'ENV' . $escaped . 'X', 'ERROR: a' . $escaped . 'b');
+    expect($result['warnings'])->toBe(array());
 })->with(array(
     'ESC'    => array("\x1b", '\x1b'),
     'NUL'    => array("\x00", '\x00'),
@@ -219,8 +217,17 @@ test('a regex failure still writes controls as visible escapes', function (strin
 test('a null from clean_up_lines raises no diagnostic', function () {
     $result = cactiLogControlRun('ERROR: msg', 'CMDPHP', array('backtrack_limit' => '1'));
 
-    expect($result['warnings'])->toBe(array())
-        ->and($result['file'])->toBe('DATE - CMDPHP ' . PHP_EOL);
+    expectCactiLogSinks($result, 'CMDPHP', 'ERROR: msg');
+    expect($result['warnings'])->toBe(array());
+});
+
+test('failed cleanup keeps multiline messages in one record', function () {
+    $result = cactiLogControlRun("ERROR: first\r\nsecond\nthird\rfourth", 'CMDPHP', array('backtrack_limit' => '1'));
+
+    expectCactiLogSinks($result, 'CMDPHP', 'ERROR: first  second third fourth');
+    expect(substr_count($result['file'], "\n"))->toBe(1)
+        ->and(substr_count($result['stdout'], "\n"))->toBe(1)
+        ->and($result['warnings'])->toBe(array());
 });
 
 test('an array or null environ is converted as before', function () {
