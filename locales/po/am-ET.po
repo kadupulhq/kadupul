@@ -1048,7 +1048,7 @@ msgid "Clear Filters"
 msgstr "ማጣሪያዎችን አጽዳ"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "ነባሪ"
 
@@ -1878,7 +1878,7 @@ msgstr "ለዘዴው የውሂብ ግቤት በተፈቀደው ዝርዝር ው�
 msgid "Data Profiles"
 msgstr "የውሂብ መገለጫዎች"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "የውሂብ መጠይቆች"
 
@@ -4573,8 +4573,8 @@ msgstr "የቀኝ ዘንግ መሰየሚያ (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "ጠንካራ የድንበሮች ሁነታ (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "ረድፎች"
 
@@ -8148,10 +8148,6 @@ msgstr "ምንም የዛፍ መፍጠሪያ መስፈርቶች የሉም"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "አልተነሳም"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "ነገሮች"
 
 #: lib/api_automation.php
 msgid "Pattern"
