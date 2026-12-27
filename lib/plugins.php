@@ -665,7 +665,9 @@ function api_plugin_install($plugin) {
 		}
 
 		if (!$installed) {
-			raise_message('install_error', html_escape($plugin) . ': ' . __esc('Plugin cannot be installed.'), MESSAGE_LEVEL_ERROR);
+			raise_message(
+				'install_error', html_escape($plugin) . ': ' . __esc('Plugin cannot be installed.'), MESSAGE_LEVEL_ERROR
+			);
 
 			return false;
 		}
