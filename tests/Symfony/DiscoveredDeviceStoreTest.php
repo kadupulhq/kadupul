@@ -12,9 +12,12 @@ namespace Kadupul\Tests\DiscoveredDeviceStore;
 use Doctrine\DBAL\DriverManager;
 use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
+use Kadupul\Automation\Infrastructure\Persistence\DbalAutomationAdministrationCatalog;
 use Kadupul\Automation\Infrastructure\Persistence\DbalDiscoveredDeviceStore;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
+use Kadupul\Navigation\Contract\Administration\ListFilters;
+use Kadupul\Navigation\Contract\Administration\ListScreen;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 
 // automation_devices as automation_devices.php changed and exported it.
@@ -136,4 +139,21 @@ test('export searches the legacy columns literally in address order', function (
         ->and(array_column(iterator_to_array($this->store->export('core_'), false), 'ip'))->toBe(['10.0.1.1'])
         ->and(iterator_to_array($this->store->export('ore_1x'), false))->toBe([])
         ->and(iterator_to_array($this->store->export('!'), false))->toBe([]);
+});
+
+test('discovered devices match the stored OS before display formatting and pagination', function (): void {
+    $screen = ListScreen::DiscoveredDevices;
+    $this->database->executeStatement('DELETE FROM automation_devices');
+    foreach (['Linux', 'Router:OS', 'Router OS', 'Router:OS', ''] as $i => $os) {
+        $this->database->insert('automation_devices', ['id' => $i + 1, 'ip' => '192.0.2.' . ($i + 1), 'os' => $os, 'hostname' => $i === 3 ? 'branch' : 'edge']);
+    }
+    $catalog = new DbalAutomationAdministrationCatalog($this->database);
+    $devices = static fn(array $query): array => array_map('intval', array_column($catalog->read($screen, ListFilters::fromQuery($screen, $query + ['sort_column' => 'id'])), 'id'));
+    expect($devices(['os' => 'Router:OS']))->toBe([2, 4])
+        ->and($devices(['filter' => 'edge', 'os' => 'Router:OS']))->toBe([2])
+        ->and($devices(['os' => 'Router:OS', 'rows' => '1', 'page' => '2']))->toBe([4])
+        ->and($devices(['os' => 'Router%']))->toBe([])
+        ->and($devices(['os' => '-1']))->toBe([1, 2, 3, 4, 5]);
+    $choices = $catalog->choices($screen, ListFilters::fromQuery($screen, []));
+    expect($choices['os'])->toHaveCount(3)->toHaveKey('Router:OS')->toHaveKey('Router OS');
 });

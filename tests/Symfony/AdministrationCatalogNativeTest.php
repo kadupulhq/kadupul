@@ -85,22 +85,6 @@ afterEach(function (): void {
     }
 });
 
-test('discovered devices match the stored OS before display formatting and pagination', function (): void {
-    $screen = ListScreen::DiscoveredDevices;
-    foreach (['Linux', 'Router:OS', 'Router OS', 'Router:OS', ''] as $i => $os) {
-        insert('automation_devices', ['id' => $i + 1, 'ip' => '192.0.2.' . ($i + 1), 'os' => $os, 'hostname' => $i === 3 ? 'branch' : 'edge']);
-    }
-    $catalog = new DbalAutomationAdministrationCatalog($this->database);
-    $devices = static fn(array $query): array => array_map('intval', array_column($catalog->read($screen, ListFilters::fromQuery($screen, $query + ['sort_column' => 'id'])), 'id'));
-    expect($devices(['os' => 'Router:OS']))->toBe([2, 4])
-        ->and($devices(['filter' => 'edge', 'os' => 'Router:OS']))->toBe([2])
-        ->and($devices(['os' => 'Router:OS', 'rows' => '1', 'page' => '2']))->toBe([4])
-        ->and($devices(['os' => 'Router%']))->toBe([])
-        ->and($devices(['os' => '-1']))->toBe([1, 2, 3, 4, 5]);
-    $choices = $catalog->choices($screen, ListFilters::fromQuery($screen, []));
-    expect($choices['os'])->toHaveCount(3)->toHaveKey('Router:OS')->toHaveKey('Router OS');
-});
-
 test('all queries read actual schema and every supported sort', function (): void {
     foreach (ListScreen::cases() as $screen) {
         expect(catalog($screen)->read($screen, ListFilters::fromQuery($screen, [])))->toBe([]);
