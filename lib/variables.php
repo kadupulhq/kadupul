@@ -233,7 +233,10 @@ function null_out_substitutions($string) {
 function expand_title($host_id, $snmp_query_id, $snmp_index, $title) {
 	if ((strstr($title, '|')) && (!empty($host_id))) {
 		if (($snmp_query_id != '0') && ($snmp_index != '')) {
-			$title = substitute_snmp_query_data(null_out_substitutions(substitute_host_data($title, '|', '|', $host_id)), $host_id, $snmp_query_id, $snmp_index, read_config_option('max_data_query_field_length'), true);
+			$title = substitute_snmp_query_data(
+				null_out_substitutions(substitute_host_data($title, '|', '|', $host_id)), $host_id,
+				$snmp_query_id, $snmp_index, read_config_option('max_data_query_field_length'), true
+			);
 		} else {
 			$title = null_out_substitutions(substitute_host_data($title, '|', '|', $host_id));
 		}
@@ -384,7 +387,14 @@ function substitute_host_data($string, $l_escape_string, $r_escape_string, $host
    @arg $max_chars - the maximum number of characters to substitute
    @arg $allow_empty - replace known blank fields when rendering, preserving suggested-value fallbacks otherwise
    @returns - the original string with all of the variable substitutions made */
-function substitute_snmp_query_data($string, $host_id, $snmp_query_id, $snmp_index, $max_chars = 0, $allow_empty = false) {
+function substitute_snmp_query_data(
+	$string,
+	$host_id,
+	$snmp_query_id,
+	$snmp_index,
+	$max_chars = 0,
+	$allow_empty = false
+) {
 	if ($host_id > 0) {
 		$snmp_cache_data = db_fetch_assoc_prepared('SELECT ' . SQL_NO_CACHE . ' field_name, field_value
 			FROM host_snmp_cache
