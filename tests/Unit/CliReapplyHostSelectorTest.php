@@ -5,18 +5,21 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-require_once dirname(__DIR__, 2) . '/lib/reapply_names.php';
+use Kadupul\Graphing\Domain\GraphSelection;
+
+require_once dirname(__DIR__, 2) . '/src/Graphing/Domain/GraphSelection.php';
+require_once __DIR__ . '/../Fixtures/legacy-cli/reapply_names.php';
 
 test('reapply-name host selectors accept the deviceless selector, all and valid positive IDs', function () {
-    expect(validate_reapply_host_selector('all'))->toBeTrue();
-    expect(validate_reapply_host_selector('ALL'))->toBeTrue();
-    expect(validate_reapply_host_selector('1'))->toBeTrue();
-    expect(validate_reapply_host_selector('0'))->toBeTrue();
-    expect(validate_reapply_host_selector('1,42,4294967295'))->toBeTrue();
+    foreach (['all', 'ALL', '1', '0', '1,42,4294967295'] as $selector) {
+        expect(validate_reapply_host_selector($selector))->toBeTrue()
+            ->and(GraphSelection::parse($selector))->not->toBeNull();
+    }
 });
 
 test('reapply-name host selectors reject mixed zero, malformed, empty, and out-of-range IDs', function () {
     foreach (['', '00', '0,1', '1,0', '1,invalid', ' 1', '1,', '4294967296'] as $selector) {
-        expect(validate_reapply_host_selector($selector))->toBeFalse();
+        expect(validate_reapply_host_selector($selector))->toBeFalse()
+            ->and(GraphSelection::parse($selector))->toBeNull();
     }
 });

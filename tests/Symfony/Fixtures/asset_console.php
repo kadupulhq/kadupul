@@ -21,5 +21,5 @@ $access = new Kadupul\AssetManagement\Infrastructure\Console\CliAssetAccess(true
 $store = new Kadupul\AssetManagement\Infrastructure\Persistence\DoctrineAssetStore($db);
 $registry = new Kadupul\AssetManagement\Application\AssetRegistry($access, $store, new Kadupul\AssetManagement\Infrastructure\Persistence\MonitoringSnapshot($db), new Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyAuditTrail(getcwd()));
 $application = new Symfony\Component\Console\Application();
-$application->add(new Kadupul\AssetManagement\Infrastructure\Console\AssetCommand($registry, new Kadupul\AssetManagement\Application\ViewAssets($access, $store), $operator, $access));
+$application->addCommand(new Kadupul\AssetManagement\Infrastructure\Console\AssetCommand($registry, new Kadupul\AssetManagement\Application\ViewAssets($access, $store), $operator, $access));
 $application->run();

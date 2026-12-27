@@ -140,8 +140,8 @@ Commands, their adapters and the Inventory read path reach the database through
 Doctrine DBAL connections that DoctrineBundle configures, not through PDO
 objects built by hand.
 
-- `doctrine/doctrine-bundle` (3.3, which supports PHP 8.4, DBAL 4 and
-  Symfony 7.4) is added. It brings `doctrine/persistence` and
+- The locked `doctrine/doctrine-bundle` 3.4 release uses DBAL 4 with Symfony 8.2.
+  It brings `doctrine/persistence` and
   `symfony/doctrine-bridge`. There is no ORM and there are no migrations; the
   schema ownership rule in `docs/architecture.md` is unchanged.
 - `config/packages/doctrine.yaml` declares three connections:
@@ -175,7 +175,7 @@ objects built by hand.
 
 ## Symfony and PHP conventions
 
-The command-line tools are written as idiomatic Symfony 7.4 applications for
+The command-line tools are written as idiomatic Symfony 8.2 applications for
 PHP 8.4.1, the floor on `main`, and use a Symfony component wherever one does
 the job.
 

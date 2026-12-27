@@ -13,11 +13,10 @@ test('maintenance CLI entrypoints validate arguments and return status for suppo
     }
 
     copy($root . '/cli/' . $script, $dir . '/cli/' . $script);
-    foreach (array('utility.php', 'api_data_source.php', 'api_graph.php', 'api_automation_tools.php', 'poller.php', 'snmp.php', 'data_query.php', 'reapply_names.php') as $library) {
+    foreach (array('utility.php', 'api_data_source.php', 'api_graph.php', 'api_automation_tools.php', 'poller.php', 'snmp.php', 'data_query.php') as $library) {
         $libraryStub = '<?php ';
         file_put_contents($dir . '/lib/' . $library, $libraryStub);
     }
-    copy($root . '/lib/reapply_names.php', $dir . '/lib/reapply_names.php');
     if (in_array($scenario, array('audit-report', 'audit-column-drift', 'audit-column-order', 'audit-drift', 'audit-index-missing', 'audit-index-key-mismatch'), true)) {
         copy($root . '/docs/audit_schema.sql', $dir . '/docs/audit_schema.sql');
         file_put_contents($dir . '/bin/mysql', "#!/bin/sh\nif [ \"\$1\" = \"--version\" ]; then echo 'mysql Ver 8.0.36'; exit 0; fi\ncat >/dev/null\nexit 0\n");

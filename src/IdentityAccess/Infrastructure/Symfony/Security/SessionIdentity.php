@@ -20,16 +20,15 @@ final readonly class SessionIdentity implements ActorIdentity, UserInterface
 {
     public function __construct(public Actor $actor) {}
 
+    #[\Override]
     public function getUserIdentifier(): string
     {
         return (string) $this->actor->id;
     }
 
+    #[\Override]
     public function getRoles(): array
     {
         return [];
     }
-
-    #[\Deprecated]
-    public function eraseCredentials(): void {}
 }

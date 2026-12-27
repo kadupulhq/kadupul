@@ -136,8 +136,4 @@ final class AccountUser implements UserInterface, PasswordAuthenticatedUserInter
         $this->guest = ($data['guest'] ?? false) === true;
         $this->credentialGeneration = CredentialGeneration::fromHex($generation);
     }
-
-    #[\Deprecated]
-    #[\Override]
-    public function eraseCredentials(): void {}
 }

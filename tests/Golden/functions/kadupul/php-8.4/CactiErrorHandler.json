@@ -285,15 +285,6 @@
       "id": "fatal_with_plugin",
       "note": "fatal in a plugin: disables the plugin (rolled back with the case) and tries to mail the administrator",
       "result": {
-        "diagnostics": [
-          {
-            "count": 2,
-            "file": "include/vendor/symfony/deprecation-contracts/function.php",
-            "message": "Since symfony/framework-bundle 7.3: Not setting the \"framework.property_info.with_constructor_extractor\" option explicitly is deprecated because its default value will change in version 8.0.",
-            "severity": "E_USER_DEPRECATED",
-            "suppressed": true
-          }
-        ],
         "log": [
           "<TIMESTAMP> - ERROR PHP ERROR in  Plugin 'myplug': m in file: <APP>/plugins/myplug/setup.php  on line: 7",
           "<TIMESTAMP> - CMDPHP PHP ERROR PARSE Backtrace:  (<harness frames: 3>, <HARNESS>/function_capture.php[<LINE>]:CactiErrorHandler())",
@@ -301,20 +292,6 @@
           "<TIMESTAMP> - SYSTEM WARNING: Primary Admin account notifications disabled!  Unable to send administrative Email."
         ],
         "returned": {"type": "bool", "value": false}
-      },
-      "warm": {
-        "result": {
-          "diagnostics": [],
-          "log": [
-            "<TIMESTAMP> - ERROR PHP ERROR in  Plugin 'myplug': m in file: <APP>/plugins/myplug/setup.php  on line: 7",
-            "<TIMESTAMP> - CMDPHP PHP ERROR PARSE Backtrace:  (<harness frames: 3>, <HARNESS>/function_capture.php[<LINE>]:CactiErrorHandler())",
-            "<TIMESTAMP> - CMDPHP ERRORS DETECTED - DISABLING PLUGIN 'myplug'",
-            "<TIMESTAMP> - SYSTEM WARNING: Primary Admin account notifications disabled!  Unable to send administrative Email."
-          ],
-          "output": "",
-          "returned": {"type": "bool", "value": false}
-        },
-        "same": false
       }
     },
     {

@@ -1,0 +1,1 @@
+- Upgrade the application and test runner to Symfony 8.2. The minimum PHP version remains 8.4.1.

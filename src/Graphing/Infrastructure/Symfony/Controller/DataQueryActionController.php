@@ -96,9 +96,9 @@ final readonly class DataQueryActionController
                     $form->addError(new FormError($translator->trans($error->getMessage(), [], self::DOMAIN)));
                 } catch (\Throwable) {
                     $status = 502;
-                    $form->addError(new FormError($translator->trans($duplicate
-                        ? 'Duplicate outcome is uncertain. Check the Data Query list before retrying.'
-                        : 'Delete outcome is uncertain. Check the Data Query list before retrying.', [], self::DOMAIN)));
+                    $form->addError(new FormError($duplicate
+                        ? $translator->trans('Duplicate outcome is uncertain. Check the Data Query list before retrying.', [], self::DOMAIN)
+                        : $translator->trans('Delete outcome is uncertain. Check the Data Query list before retrying.', [], self::DOMAIN)));
                 }
             }
         }

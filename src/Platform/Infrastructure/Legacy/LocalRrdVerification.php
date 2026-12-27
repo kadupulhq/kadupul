@@ -45,7 +45,7 @@ final class LocalRrdVerification
         if ($executable === false || $timeout <= 0.0) {
             return ['status' => 'not_assessed', 'reason' => 'local_read_budget_exhausted'];
         }
-        $environment = array_fill_keys(array_keys(getenv() + $_ENV), false);
+        $environment = array_fill_keys(array_map('strval', array_keys(getenv() + $_ENV)), false);
         $process = new Process(
             [$executable, 'last', $resolved],
             null,
