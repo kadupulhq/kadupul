@@ -2,6 +2,15 @@ Cacti CHANGELOG
 -issue: Preserve existing UNIQUE constraints when rebuilding plugin table indexes listed under regular keys; reject duplicate-producing changes without dropping the original index
 
 1.2.33 (unreleased)
+-issue#1359: Check the selected collector binary before recording a run
+-issue#1044: Reuse empty poller mappings and defer unmapped output
+-issue#1059: Skip excluded collector files without repeated log entries
+-issue#1064: Keep repository metadata and test directories out of remote replication
+-issue#1063: Resolve the maintenance plugin in both supported locations
+-issue#1073: Avoid repeated warnings for missing notification receivers
+-issue#1029: Gate missing sensor messages on device debugging
+-issue#1097: Respect suppressed PHP errors in the error handler
+-issue#1087: Remove the extra space in data source validation messages
 -issue#1057: Use each graph wrapper's own time range when loading graphs
 -issue#1055: Read the parsed title once during AJAX navigation
 -issue#1053: Limit collapsible sections to their own form rows

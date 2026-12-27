@@ -18,6 +18,13 @@
       <file>./Unit/Core/Poller/PollerCacheRebuildFailureTest.php</file>
       <file>./Unit/Core/Poller/OfflinePollerRetentionTest.php</file>
       <file>./Unit/Core/Poller/PollerUnmappedMultiOutputTest.php</file>
+      <file>./Unit/Core/ErrorHandlerMaskTest.php</file>
+      <file>./Unit/Scripts/LmSensorsLoggingTest.php</file>
+      <file>./Unit/DataCollection/Poller/PrepareValidateResultMultiDelimiterTest.php</file>
+      <file>./Unit/DataCollection/Snmp/SnmpAgentNotificationReceiverTest.php</file>
+      <file>./Unit/DataCollection/Snmp/SnmpAgentMaintenanceTest.php</file>
+      <file>./Unit/Core/Poller/PollerResourceSelectionTest.php</file>
+      <file>./Unit/Core/Poller/CollectorPreflightTest.php</file>
       <file>./Unit/Installer/InstallerRrdStoragePreflightTest.php</file>
       <file>./Unit/Import/ImportPreviewRepairTest.php</file>
       <file>./Unit/DataCollection/SortFieldReadFailureTest.php</file>
