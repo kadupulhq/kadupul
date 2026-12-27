@@ -296,7 +296,10 @@ function clog_view_logfile() {
 	$total_rows      = 0;
 	$number_of_lines = get_request_var('tail_lines') < 0 ? read_config_option('max_display_rows') : get_request_var('tail_lines');
 
-	$logcontents = tail_file($logfile, $number_of_lines, get_request_var('message_type'), get_request_var('rfilter'), $page_nr, $total_rows, get_request_var('matches'), true);
+	$logcontents = tail_file(
+		$logfile, $number_of_lines, get_request_var('message_type'), get_request_var('rfilter'),
+		$page_nr, $total_rows, get_request_var('matches'), true
+	);
 
 	if (get_request_var('reverse') == 1) {
 		$logcontents = array_reverse($logcontents);

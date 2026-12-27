@@ -1703,7 +1703,16 @@ function cacti_log($string, $output = false, $environ = 'CMDPHP', $level = '') {
  * @param $matches      - (bool) match or does not match the filter
  * @param $include_devices - search active device descriptions in the log viewer
  */
-function tail_file($file_name, $number_of_lines, $message_type = -1, $filter = '', &$page_nr = 1, &$total_rows = 0, $matches = true, $include_devices = false) {
+function tail_file(
+	$file_name,
+	$number_of_lines,
+	$message_type = -1,
+	$filter = '',
+	&$page_nr = 1,
+	&$total_rows = 0,
+	$matches = true,
+	$include_devices = false
+) {
 	if (!file_exists($file_name)) {
 		touch($file_name);
 		return array();
@@ -1792,7 +1801,8 @@ function tail_file($file_name, $number_of_lines, $message_type = -1, $filter = '
  *
  * @return - should the entry be displayed
  */
-function determine_display_log_entry($message_type, $line, $filter, $matches = true, $descriptions = array()) {
+function determine_display_log_entry($message_type, $line, $filter, $matches = true, $descriptions = array())
+{
 	static $thold_enabled = null;
 
 	if ($thold_enabled == null) {
@@ -4851,10 +4861,12 @@ function draw_navigation_text($type = 'url') {
 						array($parts[1]));
 				} else {
 					if ($parts[1] > 0) {
-						$leaf_sub = db_fetch_cell_prepared('SELECT name
+						$leaf_sub = db_fetch_cell_prepared(
+							'SELECT name
 							FROM snmp_query
 							WHERE id = ?',
-							array($parts[1]));
+							array($parts[1])
+						);
 					} else {
 						$leaf_sub = __('Non Query Based');
 					}
