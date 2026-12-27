@@ -17,13 +17,13 @@ cmd_exec	./lib/functions.php:2640	                    $output = shell_exec($php 
 cmd_exec	./lib/functions.php:2960	                        $output = shell_exec($script_path);
 cmd_exec	./lib/functions.php:3519	        return exec('whoami');
 cmd_exec	./lib/functions.php:4247	        exec($command_line, $out, $err);
-cmd_exec	./lib/functions.php:7562	            $shell = shell_exec(cacti_escapeshellcmd(read_config_option('path_rrdtool')) . ' -v');
-cmd_exec	./lib/functions.php:7564	            $shell = shell_exec(cacti_escapeshellcmd(read_config_option('path_rrdtool')) . ' -v 2>&1');
-cmd_exec	./lib/functions.php:7821	            exec('id -nu', $o, $r);
-cmd_exec	./lib/functions.php:7831	            exec(sprintf('grep :%s: /etc/passwd | cut -d: -f1', (int) $uid), $o, $r);
-cmd_exec	./lib/functions.php:8173	 * shell_exec() callers that already assemble the command string.
-cmd_exec	./lib/functions.php:8215	    $process = proc_open($argv, $descriptors, $pipes);
-cmd_exec	./lib/functions.php:8284	 * shell_exec() and expect a string return value.
+cmd_exec	./lib/functions.php:7572	            $shell = shell_exec(cacti_escapeshellcmd(read_config_option('path_rrdtool')) . ' -v');
+cmd_exec	./lib/functions.php:7574	            $shell = shell_exec(cacti_escapeshellcmd(read_config_option('path_rrdtool')) . ' -v 2>&1');
+cmd_exec	./lib/functions.php:7831	            exec('id -nu', $o, $r);
+cmd_exec	./lib/functions.php:7841	            exec(sprintf('grep :%s: /etc/passwd | cut -d: -f1', (int) $uid), $o, $r);
+cmd_exec	./lib/functions.php:8183	 * shell_exec() callers that already assemble the command string.
+cmd_exec	./lib/functions.php:8225	    $process = proc_open($argv, $descriptors, $pipes);
+cmd_exec	./lib/functions.php:8294	 * shell_exec() and expect a string return value.
 cmd_exec	./lib/installer.php:3780	            $results = shell_exec(cacti_escapeshellcmd(read_config_option('path_php_binary')) . ' -q ' .
 cmd_exec	./lib/installer.php:841	            $process = @proc_open(
 cmd_exec	./lib/ping.php:159	                $result = shell_exec('ping ' . cacti_escapeshellarg($this->host['hostname']));
@@ -297,17 +297,17 @@ dynamic_include	./lib/database.php:289	        include($config['base_path'] . '/
 dynamic_include	./lib/dsstats.php:1014	        include_once($config['base_path'] . '/lib/rrd.php');
 dynamic_include	./lib/dsstats.php:1058	        include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/export.php:447		include_once($config['library_path'] . '/vdef.php');
-dynamic_include	./lib/functions.php:5491	    include_once($config['base_path'] . '/include/global_session.php');
-dynamic_include	./lib/functions.php:5494	        include_once($config['base_path'] . '/include/bottom_footer.php');
-dynamic_include	./lib/functions.php:5520	        include_once($config['base_path'] . '/include/top_header.php');
-dynamic_include	./lib/functions.php:5528	        include_once($config['base_path'] . '/include/top_graph_header.php');
-dynamic_include	./lib/functions.php:5536	        include_once($config['base_path'] . '/include/top_general_header.php');
-dynamic_include	./lib/functions.php:5669	    require_once($config['include_path'] . '/vendor/phpmailer/src/Exception.php');
-dynamic_include	./lib/functions.php:5670	    require_once($config['include_path'] . '/vendor/phpmailer/src/PHPMailer.php');
-dynamic_include	./lib/functions.php:5671	    require_once($config['include_path'] . '/vendor/phpmailer/src/SMTP.php');
-dynamic_include	./lib/functions.php:6184	    require_once($config['include_path'] . '/vendor/phpmailer/src/Exception.php');
-dynamic_include	./lib/functions.php:6185	    require_once($config['include_path'] . '/vendor/phpmailer/src/PHPMailer.php');
-dynamic_include	./lib/functions.php:6186	    require_once($config['include_path'] . '/vendor/phpmailer/src/SMTP.php');
+dynamic_include	./lib/functions.php:5501	    include_once($config['base_path'] . '/include/global_session.php');
+dynamic_include	./lib/functions.php:5504	        include_once($config['base_path'] . '/include/bottom_footer.php');
+dynamic_include	./lib/functions.php:5530	        include_once($config['base_path'] . '/include/top_header.php');
+dynamic_include	./lib/functions.php:5538	        include_once($config['base_path'] . '/include/top_graph_header.php');
+dynamic_include	./lib/functions.php:5546	        include_once($config['base_path'] . '/include/top_general_header.php');
+dynamic_include	./lib/functions.php:5679	    require_once($config['include_path'] . '/vendor/phpmailer/src/Exception.php');
+dynamic_include	./lib/functions.php:5680	    require_once($config['include_path'] . '/vendor/phpmailer/src/PHPMailer.php');
+dynamic_include	./lib/functions.php:5681	    require_once($config['include_path'] . '/vendor/phpmailer/src/SMTP.php');
+dynamic_include	./lib/functions.php:6194	    require_once($config['include_path'] . '/vendor/phpmailer/src/Exception.php');
+dynamic_include	./lib/functions.php:6195	    require_once($config['include_path'] . '/vendor/phpmailer/src/PHPMailer.php');
+dynamic_include	./lib/functions.php:6196	    require_once($config['include_path'] . '/vendor/phpmailer/src/SMTP.php');
 dynamic_include	./lib/functions.php:663	    include_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./lib/graph_variables.php:50	    include_once($config['library_path'] . '/rrd.php');
 dynamic_include	./lib/html.php:1359	    include($config['include_path'] . '/global_arrays.php');
