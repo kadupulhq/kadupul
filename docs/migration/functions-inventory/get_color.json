@@ -3,8 +3,8 @@
     "name": "get_color",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 3348,
-        "end_line": 3351,
+        "start_line": 3369,
+        "end_line": 3372,
         "line_count": 4,
         "signature": {
             "parameters": [
