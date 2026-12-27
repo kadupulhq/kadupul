@@ -12,7 +12,7 @@ namespace Kadupul\Graphing\Domain;
 /**
  * Which graphs a bulk tool acts on: every device, device 0 (graphs that belong
  * to no device), or a list of device ids, optionally narrowed by a title or
- * template-name fragment. The grammar is what lib/reapply_names.php accepted:
+ * template-name fragment. The original rename commands accepted
  * "all", "0" or comma-separated ids from 1 to 4294967295.
  */
 final readonly class GraphSelection
