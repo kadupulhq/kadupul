@@ -29,7 +29,8 @@ beforeEach(function (): void {
     require_once $this->root . '/tests/Helpers/PhpSource.php';
 
     $functions = (string) file_get_contents($this->root . '/lib/functions.php');
-    $claim = test_php_function_source($functions, 'debounce_claim_notification');
+    $claim = test_php_function_source($functions, 'debounce_notification_key')
+        . test_php_function_source($functions, 'debounce_claim_notification');
     expect($claim)->not->toBe('');
 
     // The claim runs in a namespace whose time() is the test clock; the
