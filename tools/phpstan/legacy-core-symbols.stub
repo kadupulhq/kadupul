@@ -160,11 +160,6 @@ function automation_update_device(mixed $host_id): bool
     throw new LogicException('Static analysis symbols must not be executed.');
 }
 
-function cacti_documentation_url(string $page): string
-{
-    throw new LogicException('Static analysis symbols must not be executed.');
-}
-
 /**
  * @param array<array-key, mixed> $allowlist
  */

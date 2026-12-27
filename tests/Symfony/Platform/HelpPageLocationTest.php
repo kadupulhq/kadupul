@@ -14,6 +14,7 @@ use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\PlatformConfiguration;
 use Kadupul\Platform\Infrastructure\Legacy\InstallationConfiguration;
 use Kadupul\Platform\Infrastructure\Legacy\LegacyHelpTopics;
+use Kadupul\Platform\Infrastructure\Legacy\OnlineHelp;
 
 // help.php's page-help lookup, carried from the Pest cases that ran help.php:
 // Local Page Help Only serves HTML under docs/ by base name, and online help
@@ -44,7 +45,12 @@ function locate(string $requested, string $localDocumentation = 'on'): array
     $pdo->prepare("INSERT INTO settings VALUES ('local_documentation', ?)")->execute([$localDocumentation]);
     $database = test()->createMock(DatabaseConnection::class);
     $database->method('get')->willReturn($pdo);
-    $topics = new LegacyHelpTopics(PlatformConfiguration::fromBootstrap(test()->root . '/include', 1, '/kadupul/', 'Linux'), $database, new InstallationConfiguration(test()->root));
+    $topics = new LegacyHelpTopics(
+        PlatformConfiguration::fromBootstrap(test()->root . '/include', 1, '/kadupul/', 'Linux'),
+        $database,
+        new InstallationConfiguration(test()->root),
+        new OnlineHelp(),
+    );
     $location = (new LocateHelpPage($topics))($requested);
 
     return [$location->page, $location->location];
