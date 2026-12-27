@@ -164,32 +164,15 @@
 			);
 		}
 
-		function zoomGetElement(zoom) {
-			var id = '#' + zoom.image.reference;
-			if (zoom.image.rra_id > 0) {
-				id += '[rra_id=\'' + zoom.image.rra_id + '\']';
-			}
-			return id;
-		}
-
 		function zoomGetImageId(image) {
-			var id = image.attr('id');
-			if (image.attr('rra_id') > 0) {
-				id += '_rra' + image.attr('rra_id');
-			}
-			return id;
-		}
-
-		function zoomGetId(zoom) {
-			var id = zoom.image.reference;
-			if (zoom.image.rra_id > 0) {
-				id += '_rra' + zoom.image.rra_id;
-			}
-			return id;
+			var archive = image.attr('rra_id');
+			return image.attr('id') + (/^\d+$/.test(archive) ? '_rra' + archive : '');
 		}
 
 		function zoomFunction_init(image) {
 			var $this = image;
+			// Several archives can share a graph ID. Use the hovered image throughout.
+			zoom.initiator = image;
 
 			/* load global settings cached in a cookie if available */
 			if (storage.isSet(zoom.options.cookieName)) {
@@ -401,7 +384,7 @@
 		 * reposition all elements of Zoom
 		 **/
 		function zoomElements_reposition() {
-			$('#zoom-container').insertBefore(zoomGetElement(zoom));
+			$('#zoom-container').insertBefore(zoom.initiator);
 		}
 
 		/**
@@ -1111,7 +1094,7 @@
 					break;
 				case 'newTab':
 					var url = zoom.attr.urlPath + 'graph_image.php?local_graph_id=' + zoom.image.id;
-					if (zoom.image.rra_id > 0) {
+					if (/^\d+$/.test(zoom.image.rra_id)) {
 						url += '&rra_id='+zoom.image.rra_id;
 					}
 					url += '&graph_start=' + zoom.graph.start + '&graph_end=' + zoom.graph.end + '&graph_width=' + zoom.graph.width + '&graph_height=' + zoom.graph.height + ( (zoom.image.legend === true) ? '' : '&graph_nolegend=true' ) + '&disable_cache=true';
@@ -1119,7 +1102,7 @@
 
 					break;
 				case 'link':
-					var url = zoom.attr.origin + ((zoom.attr.urlPath == '') ? '/' : zoom.attr.urlPath) + 'graph_image.php?local_graph_id=' + zoom.image.id + '&graph_start=' + zoom.graph.start + '&graph_end=' + zoom.graph.end + '&graph_width=' + zoom.graph.width + '&graph_height=' + zoom.graph.height + ( (zoom.image.legend === true) ? '' : '&graph_nolegend=true' ) + '&disable_cache=true';
+					var url = zoom.attr.origin + ((zoom.attr.urlPath == '') ? '/' : zoom.attr.urlPath) + 'graph_image.php?local_graph_id=' + zoom.image.id + (/^\d+$/.test(zoom.image.rra_id) ? '&rra_id=' + zoom.image.rra_id : '') + '&graph_start=' + zoom.graph.start + '&graph_end=' + zoom.graph.end + '&graph_width=' + zoom.graph.width + '&graph_height=' + zoom.graph.height + ( (zoom.image.legend === true) ? '' : '&graph_nolegend=true' ) + '&disable_cache=true';
 					$('#zoom-textarea').html(url).select();
 					try {
 						var successful = document.execCommand('copy');

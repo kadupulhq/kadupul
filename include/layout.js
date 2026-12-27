@@ -1585,7 +1585,7 @@ function responsiveResizeGraphs(initialize) {
 		var rra_id = $(this).attr('rra_id');
 		var type   = $(this).attr('graph_type');
 
-		var original_cwidth  = $('#wrapper_'+graph_id).attr('graph_width');
+		var original_cwidth  = $(this).closest('.graphWrapper').attr('graph_width') || $('#wrapper_'+graph_id).attr('graph_width');
 		var original_cheight = $('#wrapper_'+graph_id).attr('graph_height');
 
 		/* original image attributes */
@@ -1626,10 +1626,9 @@ function responsiveResizeGraphs(initialize) {
 			$(this).css('width', new_image_width);
 			$(this).css('height', new_image_height);
 		} else {
+			// Keep the intrinsic dimensions while the replacement image decodes.
 			$(this).css('width', '');
 			$(this).css('height', '');
-			$(this).removeAttr('width');
-			$(this).removeAttr('height');
 		}
 	});
 
@@ -3974,7 +3973,62 @@ function redrawGraph(graph_id) {
 	);
 }
 
+function treeReturnTarget(value) {
+	if (typeof value !== 'string') {
+		return null;
+	}
+
+	try {
+		const viewer = new URL(urlPath + 'graph_view.php', window.location.href);
+		const target = new URL(value, window.location.href);
+		if (target.origin === window.location.origin && target.pathname === viewer.pathname &&
+			['tree', 'tree_content'].includes(target.searchParams.get('action'))) {
+			return target;
+		}
+	} catch {
+		// An invalid URL cannot identify a tree selection.
+	}
+	return null;
+}
+
+function restoreTreeBreadcrumb() {
+	if (pageAction !== 'tree' || typeof refreshPage === 'undefined') {
+		return;
+	}
+
+	let target = treeReturnTarget(refreshPage);
+	// Timespan and filter requests can leave the selected node in the server session.
+	if (target && !target.searchParams.get('node') && typeof origHref !== 'undefined') {
+		target = treeReturnTarget(origHref);
+	}
+	if (!target || !target.searchParams.get('node')) {
+		return;
+	}
+
+	const params = target.searchParams;
+	params.set('action', 'tree');
+	params.delete('header');
+	params.delete('headercontent');
+	params.set('hyper', 'true');
+
+	let title = $('#breadcrumbs #nav_title');
+	if (!title.length) {
+		title = $('<a id="nav_title">').text(treeView);
+		$('#breadcrumbs').append($('<li>').append(title));
+	}
+	title.attr('href', target.pathname + '?' + params.toString());
+}
+
 function initializeGraphs(disable_cache) {
+	// A theme change must use the detail page's per-archive ranges and controls.
+	if (pageAction === 'graph' && typeof initializeGraph === 'function' && $('.graphWrapper[rra_id]').length) {
+		if (typeof graphTimeout !== 'undefined') {
+			clearTimeout(graphTimeout);
+		}
+		initializeGraph();
+		return;
+	}
+
 	disable_cache = (typeof disable_cache == 'undefined') ? false : true;
 
 	$.ajaxQ.abortAll();
@@ -4000,7 +4054,8 @@ function initializeGraphs(disable_cache) {
 					checkForRedirects(data);
 
 					$('#main').empty().hide();
-					$('#breadcrumbs').append('<li><a id="nav_mrgt" href="#">'+timeGraphView+'</a></li>');
+					restoreTreeBreadcrumb();
+					$('#breadcrumbs').append($('<li>').append($('<a id="nav_mrgt" href="#">').text(timeGraphView)));
 					$('div[class^="ui-"]').remove();
 					$('#main').html(data);
 					applySkin();
