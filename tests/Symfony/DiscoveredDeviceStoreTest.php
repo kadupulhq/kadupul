@@ -128,6 +128,9 @@ test('export searches the legacy columns literally in address order', function (
         ->and($all[0])->toBe(['hostname' => 'edge-gw', 'ip' => '10.0.0.10', 'sysName' => 'edge:seven', 'sysLocation' => 'Hall 7', 'sysContact' => 'noc',
             'sysDescr' => '=cmd|calc', 'os' => 'Linux', 'sysUptime' => 9000000, 'snmp' => true, 'up' => true])
         ->and(array_column(iterator_to_array($this->store->export('Hall'), false), 'ip'))->toBe(['10.0.0.10']);
+    expect(array_column(iterator_to_array($this->store->export('', 'Linux'), false), 'ip'))->toBe(['10.0.0.10'])
+        ->and(iterator_to_array($this->store->export('edge', 'IOS'), false))->toBe([])
+        ->and(iterator_to_array($this->store->export('', 'Lin%'), false))->toBe([]);
     // % and _ are searched as text, not as LIKE wildcards.
     expect(array_column(iterator_to_array($this->store->export('100%'), false), 'ip'))->toBe(['10.0.1.1'])
         ->and(array_column(iterator_to_array($this->store->export('core_'), false), 'ip'))->toBe(['10.0.1.1'])

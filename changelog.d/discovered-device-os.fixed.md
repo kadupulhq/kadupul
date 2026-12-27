@@ -1,0 +1,1 @@
+- The Discovered Devices list keeps the selected operating system when searching, sorting, changing pages or exporting results.

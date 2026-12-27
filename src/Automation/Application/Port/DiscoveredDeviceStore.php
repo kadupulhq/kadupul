@@ -41,9 +41,9 @@ interface DiscoveredDeviceStore
     public function purge(int $actorId, ?int $networkId): void;
 
     /**
-     * The results whose host name, IP or SNMP system fields contain $filter, in IP order.
+     * The results whose host name, IP or SNMP system fields contain $filter, in IP order. OS '-1' includes every system.
      *
      * @return iterable<array{hostname: string, ip: string, sysName: string, sysLocation: string, sysContact: string, sysDescr: string, os: string, sysUptime: int, snmp: bool, up: bool}>
      */
-    public function export(string $filter): iterable;
+    public function export(string $filter, string $os = '-1'): iterable;
 }

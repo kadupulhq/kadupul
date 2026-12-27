@@ -84,7 +84,7 @@ final readonly class LegacyAutomationPageController
         $invalid = 'Invalid Discovered Device request.';
         return $this->forward($request, 'This Discovered Device form has expired. Open the list again and use its current form.', $invalid, 'Unable to load Discovered Devices. Reload before retrying.', fn(string $action, array $query): string => match ($action) {
             // Export and Purge now open their own pages; Purge asks before deleting. The list's Purge button sent network_id.
-            'export' => $this->urls->generate('automation_discovered_device_export', is_string($query['filter'] ?? null) && $query['filter'] !== '' ? ['filter' => $query['filter']] : []),
+            'export' => $this->urls->generate('automation_discovered_device_export', self::filters(ListScreen::DiscoveredDevices, array_intersect_key($query, ['filter' => true, 'os' => true]), $invalid)),
             'purge' => $this->urls->generate('automation_discovered_device_purge', ($network = self::network($query['network'] ?? $query['network_id'] ?? '', $invalid)) > 0 ? ['network' => $network] : []),
             'actions' => $this->urls->generate('admin_discovered_devices'),
             '' => $this->urls->generate('admin_discovered_devices', self::filters(ListScreen::DiscoveredDevices, self::deviceSort($query, $invalid), $invalid)),
@@ -158,6 +158,9 @@ final readonly class LegacyAutomationPageController
             throw new \InvalidArgumentException($invalid);
         }
         $context = array_key_exists('clear', $query) ? [] : array_intersect_key($query, array_flip(['filter', 'rows', 'page', 'sort_column', 'sort_direction']));
+        if ($screen === ListScreen::DiscoveredDevices && !array_key_exists('clear', $query) && ($query['os'] ?? '-1') !== '-1') {
+            $context['os'] = $query['os'];
+        }
         return $context === [] ? [] : array_intersect_key(ListFilters::fromQuery($screen, $context)->query(), $context);
     }
 }
