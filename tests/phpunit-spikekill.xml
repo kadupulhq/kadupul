@@ -18,6 +18,7 @@
       <file>Unit/Security/PackageExpandedSizeTest.php</file>
       <file>Unit/Core/Poller/ReportPollerOutcomeTest.php</file>
       <file>Unit/Core/Poller/AlertingPollerBottomTest.php</file>
+      <file>Unit/SnmpUptimeSelectionTest.php</file>
       <file>Unit/SnmpValueAndWalkGuardsTest.php</file>
       <file>Unit/Core/Poller/PingOrSnmpAvailabilityTest.php</file>
       <file>Unit/Security/Shell/SpikekillReferenceMeanTest.php</file>
