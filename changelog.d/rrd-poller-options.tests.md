@@ -1,0 +1,1 @@
+- Check that the DSStats and RRD Check pollers preserve their command-line options, help text and error handling.
