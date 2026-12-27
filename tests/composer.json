@@ -12,6 +12,9 @@
         "symfony/string": "8.2.*"
     },
     "autoload": {
+        "psr-4": {
+            "Kadupul\\Tests\\": "Symfony/"
+        },
         "files": [
             "autoload-application.php"
         ]

@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+    Kadupul\Tests\Fixtures\PresentationProbeCommand: ~
+    # The guard audits every decision; tests must not append to log/.
+    Kadupul\Tests\Monitoring\Fakes\RecordingAuditTrail: ~
+    Kadupul\Monitoring\Infrastructure\Workflow\BindingApprovalGuard:
+        arguments:
+            $audit: '@Kadupul\Tests\Monitoring\Fakes\RecordingAuditTrail'
+    test.model_driven.audit_trail:
+        alias: Kadupul\Tests\Monitoring\Fakes\RecordingAuditTrail
+        public: true

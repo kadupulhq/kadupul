@@ -12,7 +12,7 @@ namespace Kadupul\Extensions\Infrastructure\Symfony;
 use Kadupul\Extensions\Application\Port\HookBus;
 use Kadupul\Extensions\Contract\HookDispatcher;
 use Kadupul\Extensions\Contract\HookEvent;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 final readonly class SymfonyEventHookDispatcher implements HookBus, HookDispatcher
 {
