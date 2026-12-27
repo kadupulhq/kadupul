@@ -9196,7 +9196,8 @@ function cacti_time_zone_set($gmt_offset) {
 // Keep active short keys. A separate prefix prevents a literal short ID
 // from colliding with the digest of a longer one. Old truncated keys
 // cannot be reused because several notifications may share one timestamp.
-function debounce_notification_key($id) {
+function debounce_notification_key($id)
+{
 	$key = 'debounce_' . $id;
 
 	return strlen($key) <= 50 ? $key : 'debounce:' . substr(hash('sha256', (string) $id), 0, 40);
