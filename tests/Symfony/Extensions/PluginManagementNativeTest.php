@@ -355,6 +355,16 @@ test('refused and failed installs report without hook calls', function (): void 
     $unknown = $this->act('enable', 'fixtureplug');
     expect([$unknown['outcome'], $unknown['plugin_status'], $unknown['messages']])->toBe(['unknown', null, []]);
     expect($this->calls())->toBe(['noinstall:version'], 'An action on an unrecorded plugin runs nothing.');
+
+    // An install function that returns false leaves the plugin uninstalled.
+    $this->plugin('falseplug', '', true, install: 'return false;');
+    $failed = $this->act('install', 'falseplug');
+    expect($failed['outcome'])->toBe('failed')
+        ->and($failed['plugin_status'])->toBe(0)
+        ->and($failed['messages'])->toHaveCount(1)
+        ->and($failed['messages'][0]['level'])->toBe(3)
+        ->and($failed['messages'][0]['text'])->toContain('falseplug')
+        ->and($this->calls())->toBe(['noinstall:version', 'falseplug:version', 'falseplug:install'], 'Configuration never runs.');
 });
 
 test('revoked realm stops both workers before any plugin code', function (): void {
@@ -404,17 +414,6 @@ test('load order moves through lib plugins', function (): void {
     expect($this->loadOrder())->toBe(['fixtureplug', 'secondplug']);
     expect($this->act('moveup', 'throwplug')['outcome'])->toBe('unknown', 'An unrecorded plugin is not moved.');
     expect($this->loadOrder())->toBe(['fixtureplug', 'secondplug']);
-});
-
-test('an install returning false leaves the plugin uninstalled and skips configuration', function (): void {
-    $this->plugin('falseplug', '', true, install: 'return false;');
-    $failed = $this->act('install', 'falseplug');
-    expect($failed['outcome'])->toBe('failed')
-        ->and($failed['plugin_status'])->toBe(0)
-        ->and($failed['messages'])->toHaveCount(1)
-        ->and($failed['messages'][0]['level'])->toBe(3)
-        ->and($failed['messages'][0]['text'])->toContain('falseplug')
-        ->and($this->calls())->toBe(['falseplug:version', 'falseplug:install']);
 });
 
 test('install that throws or exits is never reported as done', function (): void {
