@@ -110,12 +110,12 @@ final readonly class GraphTemplateActionController
                     $form->addError(new FormError($translator->trans(self::INVALID, [], self::DOMAIN)));
                 } catch (\Throwable) {
                     $status = 502;
-                    $form->addError(new FormError($translator->trans(match ($operation) {
-                        'duplicate' => 'Duplicate outcome is uncertain. Check the Graph Template list before retrying.',
-                        'resize' => 'Change Settings outcome is uncertain. Check the Graph Template list before retrying.',
-                        'sync', 'quick-sync' => 'Sync outcome is uncertain. Check the Graphs before retrying.',
-                        default => 'Delete outcome is uncertain. Check the Graph Template list before retrying.',
-                    }, [], self::DOMAIN)));
+                    $form->addError(new FormError(match ($operation) {
+                        'duplicate' => $translator->trans('Duplicate outcome is uncertain. Check the Graph Template list before retrying.', [], self::DOMAIN),
+                        'resize' => $translator->trans('Change Settings outcome is uncertain. Check the Graph Template list before retrying.', [], self::DOMAIN),
+                        'sync', 'quick-sync' => $translator->trans('Sync outcome is uncertain. Check the Graphs before retrying.', [], self::DOMAIN),
+                        default => $translator->trans('Delete outcome is uncertain. Check the Graph Template list before retrying.', [], self::DOMAIN),
+                    }));
                 }
             }
         }

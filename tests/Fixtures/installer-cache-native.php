@@ -59,13 +59,15 @@ try {
     $filesystem->dumpFile($directory . '/config/packages/framework.yaml', "framework:\n    secret: 'owned-cache-fixture'\n    translator: { fallbacks: ['en'] }\n");
     $filesystem->symlink($root . '/locales', $directory . '/locales');
     $filesystem->dumpFile($directory . '/var/cache/dev/owned-sentinel', 'keep');
+    // Let Symfony discover the fixture's composer.json from the kernel file.
+    $filesystem->copy($root . '/src/Kernel.php', $directory . '/src/Kernel.php');
     $bootstrap = '<?php require ' . var_export($root . '/include/vendor/autoload.php', true) . ';'
-        . '$kernel=new \\Kadupul\\Kernel("prod",false);'
-        . '(new \\ReflectionProperty(\\Symfony\\Component\\HttpKernel\\Kernel::class,"projectDir"))->setValue($kernel,__DIR__);';
+        . 'require ' . var_export($directory . '/src/Kernel.php', true) . ';'
+        . '$kernel=new \\Kadupul\\Kernel("prod",false);';
     $filesystem->dumpFile($directory . '/probe.php', $bootstrap . '$kernel->boot();$container=$kernel->getContainer();$value=$container->get("cache_probe.service")->value;if($value==="new"&&!$container->has("cache_probe.added")){throw new \\RuntimeException("New service was not compiled");}echo $value;$kernel->shutdown();');
     $console = $bootstrap . 'file_put_contents(dirname(__DIR__)."/console-env.json",json_encode([getenv("APP_ENV"),getenv("APP_DEBUG")]));'
         . '$application=new \\Symfony\\Bundle\\FrameworkBundle\\Console\\Application($kernel);exit($application->run());';
-    $filesystem->dumpFile($directory . '/bin/console', str_replace('setValue($kernel,__DIR__)', 'setValue($kernel,dirname(__DIR__))', $console));
+    $filesystem->dumpFile($directory . '/bin/console', $console);
     $services = static fn(string $value): string => "parameters:\n    cache_probe: '$value'\nservices:\n    cache_probe.service:\n        class: stdClass\n        public: true\n        properties: { value: '%cache_probe%' }\n" . ($value === 'new' ? "    cache_probe.added:\n        class: stdClass\n        public: true\n" : '');
     $value = $scenario === 'fresh' ? 'new' : 'old';
     $filesystem->dumpFile($directory . '/config/services.yaml', $services($value));

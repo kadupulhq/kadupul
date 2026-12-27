@@ -17,8 +17,8 @@ case map, live comparison contracts, unresolved goldens, scorecard and replays.
 Use `mise` with the versions in `mise.toml`. Install the locked application
 dependencies with `mise exec -- php "$(command -v composer)" install` and the independent test
 dependencies with `mise exec -- php "$(command -v composer)" install --working-dir=tests`.
-Both trees use PHPUnit 13. They stay separate because Pest 5 needs
-`symfony/process` 8.2 and the application ships 7.4. `autoload-application.php`
+Both trees use PHPUnit 13 and Symfony Process 8.2. The separate test tree
+keeps Pest tooling out of the application dependencies. `autoload-application.php`
 loads the application's packages first and takes only the runner's own classes
 from `tests/vendor`, so tests exercise the versions that ship. Do not run a generic `phpunit` command: the
 default configurations have different bootstrap and database requirements.

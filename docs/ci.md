@@ -5,7 +5,7 @@
 On `main` the application and test packages require PHP 8.4.1 or later.
 [Install both lockfiles](../tests/README.md) before running the tests.
 `composer test` starts Pest 5 from `tests/vendor` with `phpunit-symfony.xml`.
-The application loads Symfony 7.4 from `include/vendor`. `make test` runs
+The application loads Symfony 8.2 from `include/vendor`. `make test` runs
 the ordered behavioral scenarios in containers.
 
 The [Sonar workflow](../.github/workflows/sonarcloud.yml) splits legacy unit

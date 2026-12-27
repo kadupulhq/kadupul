@@ -149,8 +149,9 @@ notepad.md
 /include/js/billboard.js
 /include/js/app/
 
-# Generated Symfony IDE reference.
+# Generated Symfony IDE references.
 /config/reference.php
+/config/schema.json
 
 # Local assistant sessions and isolated worktrees
 .omc/
