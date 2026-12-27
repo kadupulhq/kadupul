@@ -1052,7 +1052,7 @@ msgid "Clear Filters"
 msgstr "Išvalyti filtrus"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "Numatytasis"
 
@@ -1882,7 +1882,7 @@ msgstr "Atrodo, kad šio metodo duomenų įvestis nėra įtraukta į baltąjį s
 msgid "Data Profiles"
 msgstr "Duomenų profiliai"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "Duomenų užklausos"
 
@@ -4577,8 +4577,8 @@ msgstr "Dešiniosios ašies žymė (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Griežtų ribų režimas (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Eilutės"
 
@@ -8152,10 +8152,6 @@ msgstr "Nėra medžio kūrimo kriterijų"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Neveikia"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "Objektai"
 
 #: lib/api_automation.php
 msgid "Pattern"
