@@ -45,7 +45,7 @@ enum ApiError: string
         [$default, $message] = match ($this) {
             self::InvalidArgument => [400, 'The request is not valid.'],
             self::Unauthenticated => [401, 'The request needs a valid API token.'],
-            self::PermissionDenied => [403, 'The account of this API token may not do this.'],
+            self::PermissionDenied => [403, 'This request is not allowed.'],
             self::NotFound => [404, 'The resource was not found.'],
             self::ResourceExhausted => [429, 'Too many requests. Try again later.'],
             self::Internal => [500, 'The request failed.'],

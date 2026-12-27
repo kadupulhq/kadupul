@@ -31,8 +31,10 @@ final readonly class DbalApiTokenStore implements ApiTokenStore
     public function add(int $userId, string $name, string $hash, CredentialGeneration $generation, int $now, int $expires, int $limit): int|ApiTokenRefusal
     {
         return $this->database->transactional(static function (Connection $database) use ($userId, $name, $hash, $generation, $now, $expires, $limit): int|ApiTokenRefusal {
-            // The account row orders concurrent requests, so two cannot both pass the checks.
-            if ($database->fetchOne('SELECT id FROM user_auth WHERE id = ? FOR UPDATE', [$userId]) === false) {
+            // The account row orders concurrent requests, so two cannot both pass the checks,
+            // and an account that is disabled meanwhile gets no token after its others are revoked.
+            $eligible = "SELECT id FROM user_auth WHERE id = ? AND enabled = 'on' AND COALESCE(locked, '') <> 'on' AND COALESCE(must_change_password, '') <> 'on' FOR UPDATE";
+            if ($database->fetchOne($eligible, [$userId]) === false) {
                 return ApiTokenRefusal::Account;
             }
             if ($database->fetchOne('SELECT id FROM user_api_token WHERE user_id = ? AND name = ? AND credential_generation = ? AND revoked IS NULL AND expires > ? LIMIT 1', [$userId, $name, $generation->toHex(), $now]) !== false) {

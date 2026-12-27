@@ -19,8 +19,8 @@ and is shown once. Kadupul stores only its SHA-256 hash, so a lost token cannot
 be shown again: revoke it and create another.
 
 The page needs the Update Profile realm (20) and is not available to the guest
-account. An account can confirm its password five times in 15 minutes on each
-web server, and a wrong password also counts toward the account lockout when
+account. After five wrong passwords, the account must wait up to 15 minutes on
+that web server. A wrong password also counts toward the account lockout when
 one is configured. An account can have 20 active tokens, and two active tokens
 cannot have the same name.
 
@@ -80,6 +80,8 @@ ends for good when:
 It is refused, but works again afterwards, while:
 
 - its account is locked after too many wrong passwords;
+- its account was disabled for inactivity, until it is enabled again. Using a
+  token does not count as a sign-in;
 - its account is the guest account;
 - web authentication is turned off.
 

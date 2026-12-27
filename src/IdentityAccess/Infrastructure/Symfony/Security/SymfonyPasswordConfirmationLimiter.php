@@ -14,7 +14,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\RateLimiter\LimiterInterface;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 
-/** The identity_password_confirmation limiter. A storage failure refuses the attempt. */
+/** The identity_password_confirmation limiter. Like the login limiters, it needs a writable cache to count. */
 final readonly class SymfonyPasswordConfirmationLimiter implements PasswordConfirmationLimiter
 {
     public function __construct(

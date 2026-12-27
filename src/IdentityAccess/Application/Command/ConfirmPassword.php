@@ -58,7 +58,9 @@ final readonly class ConfirmPassword
         if ($this->verifier->verify($account->storedPasswordHash(), $password)) {
             $this->limiter->reset($userId);
 
-            return $account->generation;
+            // The hash is read before the generation. Only an unchanged hash
+            // shows that no password change came between the two.
+            return $this->account($userId)?->storedPasswordHash() === $account->storedPasswordHash() ? $account->generation : null;
         }
         ($this->recordFailure)($account->user->username, 0, $this->clock->now()->getTimestamp(), $address);
 

@@ -227,6 +227,23 @@ test('a password that is replaced while it is confirmed issues nothing', functio
         ->and($this->added)->toBe([]);
 });
 
+test('an old password read together with a new generation issues nothing', function (): void {
+    $token = csrf(PAGE);
+    $reads = 0;
+    $this->afterRead = function () use (&$reads): void {
+        // The confirming read finds the old hash and the new generation; every later read finds both new.
+        match (++$reads) {
+            1 => $this->generation = str_repeat('d', 64),
+            2 => $this->storedHash = 'replaced',
+            default => null,
+        };
+    };
+    $response = create([], $token);
+
+    expect($response->getStatusCode())->toBe(422)
+        ->and([$this->added, $this->failures])->toBe([[], 0]);
+});
+
 test('guesses are limited when the lockout is turned off', function (): void {
     $this->lockoutLimit = 0;
     for ($guess = 1; $guess <= 5; ++$guess) {

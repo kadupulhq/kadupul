@@ -17,7 +17,8 @@ use Kadupul\IdentityAccess\Domain\CredentialGeneration;
 interface ApiTokenStore
 {
     /**
-     * The new token's id, or why there is none: the account is gone, or at $now
+     * The new token's id, or why there is none: the account is gone
+     * or may no longer sign in, or at $now
      * it has a usable token of this name or $limit usable tokens. Tokens of
      * another generation are not usable.
      */

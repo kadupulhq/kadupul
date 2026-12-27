@@ -120,6 +120,13 @@ test('a missing account gets no token', function (): void {
     expect(add(99, 'a'))->toBe(ApiTokenRefusal::Account);
 });
 
+test('an account that may no longer sign in gets no token', function (string $change): void {
+    $this->database->executeStatement('UPDATE user_auth SET ' . $change . ' WHERE id = 7');
+
+    expect(add(7, 'a'))->toBe(ApiTokenRefusal::Account)
+        ->and(add(8, 'b'))->toBeInt();
+})->with(["enabled = ''", "locked = 'on'", "must_change_password = 'on'"]);
+
 test('issuing waits for a concurrent request of the same account', function (): void {
     $other = ($this->connect)();
     $other->beginTransaction();
