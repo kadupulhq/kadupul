@@ -15,5 +15,6 @@ enum ApiTokenRefusal
     case Name;
     case Lifetime;
     case Account;
+    case NameTaken;
     case Limit;
 }

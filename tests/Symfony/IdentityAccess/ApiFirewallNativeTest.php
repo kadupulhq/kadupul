@@ -13,6 +13,7 @@ use Kadupul\IdentityAccess\Application\Command\IssueApiToken;
 use Kadupul\IdentityAccess\Application\Port\ApiTokenStore;
 use Kadupul\IdentityAccess\Application\Port\Clock;
 use Kadupul\IdentityAccess\Application\Port\PasswordCredentialStore;
+use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Contract\SecurityActor;
 use Kadupul\IdentityAccess\Domain\ApiToken\ApiTokenSecret;
@@ -36,6 +37,7 @@ abstract class ApiFirewallFixture extends NativeFirewallTestCase
     protected const array TABLES = [...parent::TABLES, 'user_api_token'];
     protected const int NOW = 1_800_000_000;
     protected int $time = self::NOW;
+    private int $issued = 0;
 
     protected function setUp(): void
     {
@@ -60,9 +62,9 @@ abstract class ApiFirewallFixture extends NativeFirewallTestCase
     protected function issue(int $userId = 1, int $days = 30): string
     {
         // Built from the container's own ports: no route issues tokens here.
-        $issue = new IssueApiToken($this->container->get(PasswordCredentialStore::class), $this->container->get(ApiTokenStore::class), $this->container->get(Clock::class));
+        $issue = new IssueApiToken($this->container->get(PasswordCredentialStore::class), $this->container->get(ApiTokenStore::class), $this->container->get(Clock::class), $this->createStub(AuditTrail::class));
 
-        return $issue($userId, 'test', $days)->secret->reveal();
+        return $issue($userId, 'test ' . ++$this->issued, $days, $userId)->secret->reveal();
     }
 
     /** @param array<string, string> $server */

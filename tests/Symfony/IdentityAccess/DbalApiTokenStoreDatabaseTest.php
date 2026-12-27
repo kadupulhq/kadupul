@@ -12,6 +12,7 @@ namespace Kadupul\Tests\IdentityAccess\DbalApiTokenStoreDatabase;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Exception\LockWaitTimeoutException;
+use Kadupul\IdentityAccess\Application\Command\ApiTokenRefusal;
 use Kadupul\IdentityAccess\Domain\ApiToken\ApiToken;
 use Kadupul\IdentityAccess\Domain\CredentialGeneration;
 use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalApiTokenStore;
@@ -91,12 +92,23 @@ test('the limit counts only usable tokens of the same account', function (): voi
     $this->store->revoke(7, $revoked, NOW);
 
     expect(add(7, 'a', limit: 1))->toBeInt()
-        ->and(add(7, 'd', limit: 1))->toBeNull()
+        ->and(add(7, 'd', limit: 1))->toBe(ApiTokenRefusal::Limit)
         ->and($this->store->findByHash(str_repeat('d', 64)))->toBeNull();
 });
 
+test('a name is free again once its token is revoked or expired', function (): void {
+    $first = add(7, 'a', name: 'backup');
+
+    expect(add(7, 'b', name: 'backup'))->toBe(ApiTokenRefusal::NameTaken)
+        ->and(add(8, 'd', name: 'backup'))->toBeInt()
+        ->and(add(7, 'e', expires: NOW, name: 'export'))->toBeInt()
+        ->and(add(7, 'f', name: 'export'))->toBeInt();
+    $this->store->revoke(7, $first, NOW);
+    expect(add(7, 'b', name: 'backup'))->toBeInt();
+});
+
 test('a missing account gets no token', function (): void {
-    expect(add(99, 'a'))->toBeNull();
+    expect(add(99, 'a'))->toBe(ApiTokenRefusal::Account);
 });
 
 test('issuing waits for a concurrent request of the same account', function (): void {
@@ -127,7 +139,7 @@ test('a use is recorded at most once a minute', function (): void {
     expect($lastUsed())->toBe(NOW + 60);
 });
 
-function add(int $userId, string $digit, int $expires = NOW + 100, int $limit = 20): ?int
+function add(int $userId, string $digit, int $expires = NOW + 100, int $limit = 20, ?string $name = null): int|ApiTokenRefusal
 {
-    return test()->store->add($userId, 'token ' . $digit, str_repeat($digit, 64), CredentialGeneration::fromHex(str_repeat('c', 64)), NOW, $expires, $limit);
+    return test()->store->add($userId, $name ?? 'token ' . $digit, str_repeat($digit, 64), CredentialGeneration::fromHex(str_repeat('c', 64)), NOW, $expires, $limit);
 }

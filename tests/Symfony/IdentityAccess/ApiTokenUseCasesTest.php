@@ -19,6 +19,8 @@ use Kadupul\IdentityAccess\Application\Port\Clock;
 use Kadupul\IdentityAccess\Application\Port\LocalPasswordAccount;
 use Kadupul\IdentityAccess\Application\Port\PasswordCredentialStore;
 use Kadupul\IdentityAccess\Application\Query\ListApiTokens;
+use Kadupul\IdentityAccess\Contract\AuditEvent;
+use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Domain\CredentialGeneration;
 use Kadupul\IdentityAccess\Domain\User;
 
@@ -27,10 +29,20 @@ use Kadupul\IdentityAccess\Domain\User;
 
 const NOW = 1_800_000_000;
 const USER = 7;
+const ADMINISTRATOR = 1;
 
 beforeEach(function (): void {
     $this->tokens = $this->createMock(ApiTokenStore::class);
     $this->accounts = $this->createStub(PasswordCredentialStore::class);
+    $this->audit = $this->createStub(AuditTrail::class);
+    $this->audit->method('record')->willReturnCallback(function (AuditEvent $event): void {
+        $this->events[] = $event;
+        if ($this->auditFailure !== null) {
+            throw $this->auditFailure;
+        }
+    });
+    $this->events = [];
+    $this->auditFailure = null;
     $this->clock = $this->createStub(Clock::class);
     $this->clock->method('now')->willReturn(new \DateTimeImmutable('@' . NOW));
 });
@@ -52,7 +64,11 @@ test('an issued token stores its hash, generation and expiry', function (): void
         ->and($stored[2])->toBe($issued->secret->hash())
         ->and($stored[3]->toHex())->toBe(str_repeat('c', 64))
         ->and([$stored[4], $stored[5], $stored[6]])->toBe([NOW, NOW + 90 * 86400, 20])
-        ->and(in_array($issued->secret->reveal(), $stored, true))->toBeFalse();
+        ->and(in_array($issued->secret->reveal(), $stored, true))->toBeFalse()
+        ->and($this->events)->toHaveCount(1)
+        ->and($this->events[0]->json())->not->toContain($issued->secret->reveal())
+        ->and([$this->events[0]->actorId, $this->events[0]->action, $this->events[0]->targetId, $this->events[0]->recordedAt])
+        ->toBe([ADMINISTRATOR, 'authentication.create_api_token', '41', '2027-01-15T08:00:00Z']);
 });
 
 dataset('accepted input', function (): iterable {
@@ -108,18 +124,32 @@ test('an unknown account gets no token', function (): void {
     expect(refusal('backup', 30))->toBe(ApiTokenRefusal::Account);
 });
 
-test('a full account is refused', function (): void {
+test('what the store refuses is not recorded as issued', function (ApiTokenRefusal $reason): void {
     account();
-    $this->tokens->expects($this->once())->method('add')->willReturn(null);
+    $this->tokens->expects($this->once())->method('add')->willReturn($reason);
 
-    expect(refusal('backup', 30))->toBe(ApiTokenRefusal::Limit);
+    expect(refusal('backup', 30))->toBe($reason)
+        ->and($this->events)->toBe([]);
+})->with([ApiTokenRefusal::Account, ApiTokenRefusal::NameTaken, ApiTokenRefusal::Limit]);
+
+test('a token that cannot be recorded does not stay usable', function (): void {
+    account();
+    $this->auditFailure = new \RuntimeException('Audit sink is unavailable.');
+    $this->tokens->method('add')->willReturn(41);
+    $this->tokens->expects($this->once())->method('revoke')->with(USER, 41, NOW)->willReturn(true);
+
+    expect(fn() => issue('backup', 30))->toThrow(\RuntimeException::class, 'Audit sink is unavailable.');
 });
 
 test('revoking and listing are scoped to the account', function (): void {
-    $this->tokens->expects($this->once())->method('revoke')->with(USER, 41, NOW)->willReturn(true);
+    $this->tokens->expects($this->exactly(2))->method('revoke')->with(USER, 41, NOW)->willReturn(true, false);
     $this->tokens->expects($this->once())->method('forUser')->with(USER)->willReturn([]);
 
-    expect((new RevokeApiToken($this->tokens, $this->clock))(USER, 41))->toBeTrue()
+    $revoke = new RevokeApiToken($this->tokens, $this->clock, $this->audit);
+    expect($revoke(USER, 41, ADMINISTRATOR))->toBeTrue()
+        ->and($revoke(USER, 41, ADMINISTRATOR))->toBeFalse()
+        ->and(array_map(static fn(AuditEvent $event): array => [$event->actorId, $event->action, $event->targetId], $this->events))
+        ->toBe([[ADMINISTRATOR, 'authentication.revoke_api_token', '41']])
         ->and((new ListApiTokens($this->tokens))(USER))->toBe([]);
 });
 
@@ -133,7 +163,7 @@ function account(array $state = [], bool $guest = false): void
 
 function issue(string $name, int $days): IssuedApiToken
 {
-    return (new IssueApiToken(test()->accounts, test()->tokens, test()->clock))(USER, $name, $days);
+    return (new IssueApiToken(test()->accounts, test()->tokens, test()->clock, test()->audit))(USER, $name, $days, ADMINISTRATOR);
 }
 
 function refusal(string $name, int $days): ?ApiTokenRefusal

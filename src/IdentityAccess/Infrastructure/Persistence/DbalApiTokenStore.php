@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\IdentityAccess\Infrastructure\Persistence;
 
 use Doctrine\DBAL\Connection;
+use Kadupul\IdentityAccess\Application\Command\ApiTokenRefusal;
 use Kadupul\IdentityAccess\Application\Port\ApiTokenStore;
 use Kadupul\IdentityAccess\Domain\ApiToken\ApiToken;
 use Kadupul\IdentityAccess\Domain\CredentialGeneration;
@@ -27,16 +28,19 @@ final readonly class DbalApiTokenStore implements ApiTokenStore
     ) {}
 
     #[\Override]
-    public function add(int $userId, string $name, string $hash, CredentialGeneration $generation, int $now, int $expires, int $limit): ?int
+    public function add(int $userId, string $name, string $hash, CredentialGeneration $generation, int $now, int $expires, int $limit): int|ApiTokenRefusal
     {
-        return $this->database->transactional(static function (Connection $database) use ($userId, $name, $hash, $generation, $now, $expires, $limit): ?int {
-            // The account row orders concurrent requests, so two cannot both pass the count.
+        return $this->database->transactional(static function (Connection $database) use ($userId, $name, $hash, $generation, $now, $expires, $limit): int|ApiTokenRefusal {
+            // The account row orders concurrent requests, so two cannot both pass the checks.
             if ($database->fetchOne('SELECT id FROM user_auth WHERE id = ? FOR UPDATE', [$userId]) === false) {
-                return null;
+                return ApiTokenRefusal::Account;
+            }
+            if ($database->fetchOne('SELECT id FROM user_api_token WHERE user_id = ? AND name = ? AND revoked IS NULL AND expires > ? LIMIT 1', [$userId, $name, $now]) !== false) {
+                return ApiTokenRefusal::NameTaken;
             }
             $usable = $database->fetchOne('SELECT COUNT(*) FROM user_api_token WHERE user_id = ? AND revoked IS NULL AND expires > ?', [$userId, $now]);
             if (self::integer($usable) >= $limit) {
-                return null;
+                return ApiTokenRefusal::Limit;
             }
             $database->insert('user_api_token', [
                 'user_id' => $userId,

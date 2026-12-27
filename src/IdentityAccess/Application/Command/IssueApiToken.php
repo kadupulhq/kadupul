@@ -12,13 +12,16 @@ namespace Kadupul\IdentityAccess\Application\Command;
 use Kadupul\IdentityAccess\Application\Port\ApiTokenStore;
 use Kadupul\IdentityAccess\Application\Port\Clock;
 use Kadupul\IdentityAccess\Application\Port\PasswordCredentialStore;
+use Kadupul\IdentityAccess\Contract\AuditEvent;
+use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Domain\ApiToken\ApiTokenSecret;
 
 /**
  * Issues an API token (ADR 0016, decision 2). Callers authorize the actor
  * first and show the value once. A password change that commits after the
  * account is read leaves the token with the replaced generation, so it is
- * already unusable.
+ * already unusable. A usable token's name cannot be used again, so a form sent
+ * twice issues one token.
  */
 final readonly class IssueApiToken
 {
@@ -30,10 +33,11 @@ final readonly class IssueApiToken
         private PasswordCredentialStore $accounts,
         private ApiTokenStore $tokens,
         private Clock $clock,
+        private AuditTrail $audit,
     ) {}
 
     /** @throws ApiTokenRefused */
-    public function __invoke(int $userId, string $name, int $days): IssuedApiToken
+    public function __invoke(int $userId, string $name, int $days, int $actorId): IssuedApiToken
     {
         $name = trim($name);
         // \P{C} excludes control, format (bidirectional overrides) and unassigned characters.
@@ -49,11 +53,29 @@ final readonly class IssueApiToken
         }
 
         $secret = ApiTokenSecret::generate();
-        $now = $this->clock->now()->getTimestamp();
+        $issued = $this->clock->now();
+        $now = $issued->getTimestamp();
         $expires = $now + $days * 86400;
         $id = $this->tokens->add($userId, $name, $secret->hash(), $account->generation, $now, $expires, self::PER_ACCOUNT);
-        if ($id === null) {
-            throw new ApiTokenRefused(ApiTokenRefusal::Limit);
+        if ($id instanceof ApiTokenRefusal) {
+            throw new ApiTokenRefused($id);
+        }
+        try {
+            $this->audit->record(new AuditEvent(
+                bin2hex(random_bytes(16)),
+                $actorId,
+                'authentication.create_api_token',
+                'api_token',
+                (string) $id,
+                AuditEvent::ALLOWED,
+                AuditEvent::SUCCEEDED,
+                $issued->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\\TH:i:s\\Z'),
+            ));
+        } catch (\Throwable $error) {
+            // Nobody has seen the value yet, so an unrecorded token need not survive.
+            $this->tokens->revoke($userId, $id, $now);
+
+            throw $error;
         }
 
         return new IssuedApiToken($id, $secret, $expires);

@@ -9,14 +9,18 @@ declare(strict_types=1);
 
 namespace Kadupul\IdentityAccess\Application\Port;
 
+use Kadupul\IdentityAccess\Application\Command\ApiTokenRefusal;
 use Kadupul\IdentityAccess\Domain\ApiToken\ApiToken;
 use Kadupul\IdentityAccess\Domain\CredentialGeneration;
 
 /** The stored API tokens. Only hashes of token values cross this port. */
 interface ApiTokenStore
 {
-    /** The new token's id, or null when the account is gone or already has $limit usable tokens at $now. */
-    public function add(int $userId, string $name, string $hash, CredentialGeneration $generation, int $now, int $expires, int $limit): ?int;
+    /**
+     * The new token's id, or why there is none: the account is gone, or at $now
+     * it has a usable token of this name or $limit usable tokens.
+     */
+    public function add(int $userId, string $name, string $hash, CredentialGeneration $generation, int $now, int $expires, int $limit): int|ApiTokenRefusal;
 
     public function findByHash(string $hash): ?ApiToken;
 
