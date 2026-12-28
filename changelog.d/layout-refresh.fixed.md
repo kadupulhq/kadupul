@@ -1,0 +1,1 @@
+- Resize the graph tree to its visible labels, respect each graph’s date range, and keep titles, form sections, table handles and realtime progress in sync after navigation.
