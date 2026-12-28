@@ -138,13 +138,14 @@ enum ListScreen: string
     /**
      * The page-specific filters beyond the shared ones. The device template list keeps the old page's Class, Graph Template
      * and Devices-in-use filters under their old parameter names, the graph and aggregate template lists their Has Graphs
-     * switch, and the user list its Group, Last Login and Realm filters; every other list has none.
+     * switch, the user list its Group, Last Login and Realm filters and discovery its OS filter.
      *
      * @return array<string, array{pattern: string, default: string}> name => pattern of the valid values and the value used when absent
      */
     public function extraFilters(bool $defaultHasItems = false): array
     {
         return match ($this) {
+            self::DiscoveredDevices => ['os' => ['pattern' => '/\A[^\x00-\x1f\x7f]{1,64}\z/uD', 'default' => '-1']],
             self::DeviceTemplates => [
                 'class' => ['pattern' => '/\A(?:-1|[a-z]{1,32})\z/D', 'default' => '-1'],
                 'graph_template' => ['pattern' => '/\A(?:-1|[1-9][0-9]{0,9})\z/D', 'default' => '-1'],
