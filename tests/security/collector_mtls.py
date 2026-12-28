@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 import time
 from contextlib import contextmanager
-from http.client import HTTPSConnection, RemoteDisconnected
+from http.client import HTTPResponse, RemoteDisconnected
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -209,22 +209,42 @@ Define CollectorSocket {root}/private.sock
 
 
 def exercise(root, port, allow):
-    def request(client="valid", path=ROUTE, method="POST", body=b"{}"):
-        tls = ssl.create_default_context(cafile=str(root / "servers.crt"))
+    def request(
+        client="valid",
+        path=ROUTE,
+        method="POST",
+        body=b"{}",
+        *,
+        chunked=False,
+        ca="servers",
+    ):
+        tls = ssl.create_default_context(cafile=str(root / (ca + ".crt")))
         if client:
             tls.load_cert_chain(root / (client + ".crt"), root / (client + ".key"))
-        connection = HTTPSConnection(HOST, port, context=tls, timeout=5)
-        try:
-            connection.request(
-                method,
-                path,
-                body=body,
-                headers={**SPOOFED, "Content-Type": "application/json"},
-            )
-            with connection.getresponse() as response:
+
+        # Send exact HTTP/1.1 framing so the client cannot normalize a chunked
+        # probe into a fixed-length request or follow a redirect.
+        headers = {
+            "Host": f"{HOST}:{port}",
+            "Content-Type": "application/json",
+            **SPOOFED,
+        }
+        if chunked:
+            headers["Transfer-Encoding"] = "chunked"
+            body = f"{len(body):x}\r\n".encode("ascii") + body + b"\r\n0\r\n\r\n"
+        else:
+            headers["Content-Length"] = str(len(body))
+        lines = [f"{method} {path} HTTP/1.1"]
+        lines.extend(f"{key}: {value}" for key, value in headers.items())
+        request_bytes = ("\r\n".join(lines) + "\r\n\r\n").encode("ascii") + body
+        with (
+            socket.create_connection((HOST, port), timeout=5) as sock,
+            tls.wrap_socket(sock, server_hostname=HOST) as stream,
+        ):
+            stream.sendall(request_bytes)
+            with HTTPResponse(stream) as response:
+                response.begin()
                 return response.status, response.read()
-        finally:
-            connection.close()
 
     if not allow:
         if request()[0] != 403:
@@ -246,9 +266,15 @@ def exercise(root, port, allow):
     status, _ = request(body=b" " * 65537)
     if status != 413:
         raise AssertionError(f"Expected HTTP 413 above 65536 bytes, got {status}")
-    status, _ = request(body=iter([b"{}"]))
+    status, _ = request(chunked=True)
     if status != 411:
         raise AssertionError(f"Expected HTTP 411 for chunked input, got {status}")
+    try:
+        request(ca="collectors")
+    except ssl.SSLCertVerificationError:
+        pass
+    else:
+        raise AssertionError("Client trusted a server outside its configured CA")
     for client in (None, "wrong-ca"):
         try:
             request(client)
