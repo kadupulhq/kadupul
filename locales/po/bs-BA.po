@@ -1052,7 +1052,7 @@ msgid "Clear Filters"
 msgstr "Očisti filtere"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "Podrazumijevano"
 
@@ -1882,7 +1882,7 @@ msgstr "Izgleda da unos podataka za metodu nije na spisku dozvoljenih."
 msgid "Data Profiles"
 msgstr "Profili podataka"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "Upiti podataka"
 
@@ -4577,8 +4577,8 @@ msgstr "Oznaka desne osi (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Način krutih granica (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Redovi"
 
@@ -8152,10 +8152,6 @@ msgstr "Nema kriterija stvaranja stabla"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Nije dostupan"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "Objekti"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11954,6 +11950,11 @@ msgstr "INFO dodatka mora deklarisati ispravnu verziju kompatibilnosti"
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "Dodatak nije moguće instalirati."
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

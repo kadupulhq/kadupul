@@ -11,7 +11,6 @@ namespace Kadupul\Automation\Infrastructure\Persistence;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Schema\Column;
-use Doctrine\DBAL\Types\Type;
 use Kadupul\Automation\Application\Port\RuleFieldChoices;
 use Kadupul\Automation\Application\Port\RuleQueryFields;
 use Kadupul\Automation\Domain\RuleCriteriaKind;
@@ -56,7 +55,7 @@ final readonly class DbalRuleFieldChoices implements RuleFieldChoices
     {
         $choices = [];
         foreach ($this->database->createSchemaManager()->introspectTableColumnsByUnquotedName($table) as $column) {
-            $name = $column->getName();
+            $name = $column->getObjectName()->getIdentifier()->getValue();
             if (!in_array($name, $excluded, true)) {
                 $choices[$prefix . '.' . $name] = strtoupper($prefix) . ': ' . $name . ' - ' . self::type($column);
             }
@@ -67,7 +66,7 @@ final readonly class DbalRuleFieldChoices implements RuleFieldChoices
     /** The column's type as a hint to the operator, for example string(100). */
     private static function type(Column $column): string
     {
-        $name = Type::lookupName($column->getType());
+        $name = $column->getTypeName();
         $length = $column->getLength();
         return $length === null ? $name : $name . '(' . $length . ')';
     }

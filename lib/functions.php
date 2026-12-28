@@ -8720,11 +8720,11 @@ function cacti_time_zone_set($gmt_offset)
 
 function debounce_run_notification($id, $frequency = 7200)
 {
-    $full = 'debounce_' . $id;
-    $key   = substr($full, 0, 50);
+    $key = 'debounce_' . $id;
 
-    if ($full !== $key) {
-        cacti_debug_backtrace("ERROR: debounce key was truncated from $full to $key");
+    // Use a distinct prefix so digests cannot collide with literal short IDs.
+    if (strlen($key) > 50) {
+        $key = 'debounce:' . substr(hash('sha256', (string) $id), 0, 40);
     }
 
     /* debounce admin emails */
@@ -8745,11 +8745,11 @@ function debounce_run_notification($id, $frequency = 7200)
    request wins only when it inserted the row or found it outside the window. */
 function debounce_claim_notification($id, $frequency = 7200)
 {
-    $full = 'debounce_' . $id;
-    $key  = substr($full, 0, 50);
+    $key = 'debounce_' . $id;
 
-    if ($full !== $key) {
-        cacti_debug_backtrace("ERROR: debounce key was truncated from $full to $key");
+    // Match debounce_run_notification() so both paths share the same window.
+    if (strlen($key) > 50) {
+        $key = 'debounce:' . substr(hash('sha256', (string) $id), 0, 40);
     }
 
     $now = time();

@@ -1048,7 +1048,7 @@ msgid "Clear Filters"
 msgstr "ফিল্টার পরিষ্কার করুন"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "ডিফল্ট"
 
@@ -1878,7 +1878,7 @@ msgstr "মেথডের জন্য ডেটা ইনপুট হোয�
 msgid "Data Profiles"
 msgstr "ডেটা প্রোফাইলসমূহ"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "ডেটা কোয়েরিসমূহ"
 
@@ -4573,8 +4573,8 @@ msgstr "ডান অক্ষ লেবেল (--right-axis-label &lt;string&gt
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "দৃঢ় সীমা মোড (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "সারি"
 
@@ -8148,10 +8148,6 @@ msgstr "কোনো ট্রি তৈরির মানদণ্ড নে�
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "সচল নয়"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "অবজেক্টসমূহ"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11950,6 +11946,11 @@ msgstr "প্লাগইন INFO-তে অবশ্যই একটি বৈ
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "প্লাগইনটি ইনস্টল করা যাবে না।"
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

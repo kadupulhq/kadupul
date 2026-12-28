@@ -13,4 +13,17 @@ namespace Kadupul\Graphing\Application\Port;
 final readonly class SnmpFilter
 {
     public function __construct(public string $field, public ?string $value, public ?string $expression) {}
+
+    /** Keep the raw expression for the database. Interface names often contain slashes. */
+    public static function pattern(string $expression): ?string
+    {
+        if ($expression === '' || strlen($expression) > 50 || str_contains($expression, ';')) {
+            return null;
+        }
+
+        // The legacy input rules exclude semicolons, so this delimiter cannot occur in the pattern.
+        $pattern = ';' . $expression . ';i';
+
+        return @preg_match($pattern, '') === false ? null : $pattern;
+    }
 }

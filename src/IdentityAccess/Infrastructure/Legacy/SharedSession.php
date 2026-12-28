@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\IdentityAccess\Infrastructure\Legacy;
 
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\Api\ApiRequests;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\RequiredValue;
@@ -23,12 +24,19 @@ final class SharedSession
         private readonly RequestStack $requests,
         private readonly LegacyConfiguration $configuration,
         private readonly ReadOnlyDatabaseSessionHandler $databaseHandler,
-        private readonly DatabaseConnection $database
+        private readonly DatabaseConnection $database,
+        private readonly ?ApiRequests $api = null,
     ) {}
 
     /** @return array<string, mixed> */
     public function read(): array
     {
+        // An API request runs as its token's account. It must never open the
+        // native session, whatever cookies the client sends.
+        $api = $this->api?->sessionValues();
+        if ($api !== null) {
+            return $api;
+        }
         if ($this->pendingRevocation !== null) {
             // A rejected identity cannot be resumed while its writer rolls back.
             // Complete durable cleanup once the caller's transaction is finished.

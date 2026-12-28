@@ -312,8 +312,8 @@ test('a table outside the baseline is unknown or a plugin', function (): void {
 test('the shipped dump parses', function (): void {
     $baseline = AuditSchemaDump::parse((string) file_get_contents(dirname(__DIR__, 2) . '/docs/audit_schema.sql'));
 
-    expect($baseline->columnRows)->toHaveCount(1125)
-        ->and($baseline->indexRows)->toHaveCount(419)
+    expect($baseline->columnRows)->toHaveCount(1134)
+        ->and($baseline->indexRows)->toHaveCount(422)
         ->and(array_map(static fn(BaselineIndex $index): string => $index->columnName, $baseline->index('data_template_data', 'data_source_profile_id')))->toBe(['data_source_profile_id'])
         ->and(array_map(static fn(BaselineIndex $index): string => $index->columnName, $baseline->index('data_template_rrd', 'data_input_field_id')))->toBe(['data_input_field_id'])
         ->and(array_map(static fn(BaselineIndex $index): string => $index->columnName, $baseline->index('user_auth_row_cache', 'class_time')))->toBe(['class', 'time'])

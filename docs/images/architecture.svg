@@ -28,7 +28,7 @@
   <!-- Inventory. The command calls the domain and both interfaces. -->
   <rect width="1000" height="642" rx="20" fill="#f0f7f7"/>
   <text x="34" y="49" class="section">Editing a site</text>
-  <text x="966" y="47" class="label" text-anchor="end">INVENTORY  /  SYMFONY 7.4</text>
+  <text x="966" y="47" class="label" text-anchor="end">INVENTORY  /  SYMFONY 8.2</text>
 
   <path class="flow" d="M312 143H358"/>
   <path class="flow" d="M640 143H686"/>

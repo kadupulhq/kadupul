@@ -43,7 +43,7 @@ including feedback from people, Copilot, Sonar, and other automated checks.
 
 ## Current main architecture and verification
 
-Main combines Symfony 7.4 services in `src/`, routes/configuration in `config/`,
+Main combines Symfony 8.2 services in `src/`, routes/configuration in `config/`,
 and browser entry points in `public/` with legacy PHP web, poller and CLI
 contracts. Preserve adapter/compatibility boundaries during migration; a modern
 service's presence does not authorize deleting its legacy counterpart.

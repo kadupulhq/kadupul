@@ -355,6 +355,16 @@ test('refused and failed installs report without hook calls', function (): void 
     $unknown = $this->act('enable', 'fixtureplug');
     expect([$unknown['outcome'], $unknown['plugin_status'], $unknown['messages']])->toBe(['unknown', null, []]);
     expect($this->calls())->toBe(['noinstall:version'], 'An action on an unrecorded plugin runs nothing.');
+
+    // An install function that returns false leaves the plugin uninstalled.
+    $this->plugin('falseplug', '', true, install: 'return false;');
+    $failed = $this->act('install', 'falseplug');
+    expect($failed['outcome'])->toBe('failed')
+        ->and($failed['plugin_status'])->toBe(0)
+        ->and($failed['messages'])->toHaveCount(1)
+        ->and($failed['messages'][0]['level'])->toBe(3)
+        ->and($failed['messages'][0]['text'])->toContain('falseplug')
+        ->and($this->calls())->toBe(['noinstall:version', 'falseplug:version', 'falseplug:install'], 'Configuration never runs.');
 });
 
 test('revoked realm stops both workers before any plugin code', function (): void {
@@ -407,12 +417,11 @@ test('load order moves through lib plugins', function (): void {
 });
 
 test('install that throws or exits is never reported as done', function (): void {
-    $thrown = $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => 'throwplug']);
-    expect($thrown->getExitCode())->toBe(1);
-    expect($thrown->getOutput())->toBe('{"status":"failed"}');
-    expect($this->calls())->toBe(['throwplug:version', 'throwplug:install']);
-    // api_plugin_install() recorded the plugin before its install function
-    // threw, so the parent can only report the outcome as unknown.
+    $thrown = $this->act('install', 'throwplug');
+    expect($thrown['outcome'])->toBe('failed')
+        ->and($thrown['plugin_status'])->toBe(0)
+        ->and($thrown['messages'][0]['text'])->toContain('throwplug')->not->toContain('fixture install failed')
+        ->and($this->calls())->toBe(['throwplug:version', 'throwplug:install']);
     expect($this->loadOrder())->toBe(['throwplug']);
 
     $exited = $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => 'exitplug']);

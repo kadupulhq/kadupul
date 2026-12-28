@@ -141,6 +141,7 @@ $cacti_version_codes = array(
     '1.2.42'  => '0103',
     '1.2.43'  => '0103',
     '1.2.44'  => '0103',
+    '1.2.45'  => '0103',
 );
 
 $messages = array(
@@ -922,7 +923,10 @@ $rrdtool_versions = array(
     '1.7.0' => 'RRDtool 1.7+',
     '1.7.1' => 'RRDtool 1.7.1+',
     '1.7.2' => 'RRDtool 1.7.2+',
-    '1.8.0' => 'RRDtool 1.8+'
+    '1.8.0' => 'RRDtool 1.8+',
+    '1.9.0' => 'RRDtool 1.9+',
+    '1.10.0' => 'RRDtool 1.10+',
+    '1.11.0' => 'RRDtool 1.11+'
 );
 
 $i18n_modes = array(

@@ -90,9 +90,9 @@ class RouteSamples(unittest.TestCase):
                 with self.subTest(entry=entry):
                     self.assertNotIn('{', sample(entry, detail, ids))
 
-    def test_account_profile_is_probed_without_its_realm(self):
-        rows = [row for row in entries() if row[0].startswith('app.php/account/profile')]
-        self.assertEqual(4, len(rows))
+    def test_account_pages_are_probed_without_their_realm(self):
+        rows = [row for row in entries() if row[0].startswith(('app.php/account/profile', 'app.php/account/api-tokens'))]
+        self.assertEqual(6, len(rows))
         for entry, gate, detail in rows:
             with self.subTest(entry=entry):
                 self.assertFalse(authentication_only(entry, gate, detail))

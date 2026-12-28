@@ -49,9 +49,9 @@ final readonly class DbalIncidentHistory implements IncidentHistory
             if ($mysql) {
                 foreach (['alert_incident', 'alert_notification'] as $table) {
                     // Keep metadata locks until commit so DDL cannot change an engine after this check.
-                    $this->database->fetchFirstColumn('SELECT id FROM ' . $this->database->quoteIdentifier($table) . ' LIMIT 0');
+                    $this->database->fetchFirstColumn('SELECT id FROM ' . $this->database->quoteSingleIdentifier($table) . ' LIMIT 0');
                     // SHOW CREATE sees temporary shadows on the actual mutation session.
-                    $ddl = $this->database->fetchNumeric('SHOW CREATE TABLE ' . $this->database->quoteIdentifier($table));
+                    $ddl = $this->database->fetchNumeric('SHOW CREATE TABLE ' . $this->database->quoteSingleIdentifier($table));
                     if ($ddl === false || !is_string($ddl[1] ?? null) || preg_match('/^CREATE TEMPORARY TABLE\b/i', $ddl[1]) === 1
                         || preg_match('/\n\) ENGINE=InnoDB\b/i', $ddl[1]) !== 1) {
                         throw new \RuntimeException('Alert history maintenance requires transactional tables.');

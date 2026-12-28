@@ -1,0 +1,1 @@
+- Recognize RRDtool 1.9, 1.10 and 1.11 during installation and in the version selector.

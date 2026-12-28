@@ -173,8 +173,8 @@ function run_child($base, $block, $prologue, array $files, $mode = '', $target =
 
     $stdout = stream_get_contents($pipes[1]);
     $stderr = stream_get_contents($pipes[2]);
-    fclose($pipes[1]);
-    fclose($pipes[2]);
+    \fclose($pipes[1]);
+    \fclose($pipes[2]);
 
     return array('status' => proc_close($process), 'stdout' => $stdout, 'stderr' => $stderr, 'dir' => $dir);
 }
@@ -213,6 +213,7 @@ beforeEach(function () {
 afterEach(function () {
     exec('chmod -R u+w ' . escapeshellarg($this->tmp) . ' && rm -rf ' . escapeshellarg($this->tmp));
 
+    unset($GLOBALS['write_failure']);
     $GLOBALS['config'] = $this->saved_config;
 });
 

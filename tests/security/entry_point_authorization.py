@@ -78,7 +78,7 @@ DENIED_EXTRA = ('docs/kadupul-entry-canary.html', 'include/Config.php', 'include
                 'include/vendor/entry-canary/kadupul-entry-canary.txt', 'include/vendor/entry-canary/kadupul-entry-canary.php.css')
 
 # Lists and create forms the administrator must reach.
-ADMITTED_PAGES = ('app.php/account/profile',
+ADMITTED_PAGES = ('app.php/account/profile', 'app.php/account/api-tokens',
                   'app.php/administration/users/new', 'app.php/administration/user-groups/new', 'app.php/administration/domains/new',
                   'app.php/graphing/aggregates', 'app.php/graphing/create', 'app.php/graphing/data-sources', 'app.php/graphing/data-sources/new',
                   'app.php/graphing/graphs', 'app.php/graphing/graphs/new', 'app.php/graphing/graphs/items/data-sources',
@@ -222,7 +222,7 @@ def has_feature_realm(entry):
               'color.php', 'links.php', 'data_input.php', 'rrdcheck.php', 'data_source_profiles.php', 'graph_templates_inputs.php',
               'templates_export.php', 'templates_import.php', 'package_import.php',
               'data_queries.php', 'data_debug.php', 'rrdcleaner.php', 'spikekill.php', 'auth_profile.php'}
-    prefixes = ('account/profile', 'queue-inspection', 'graph-presentation', 'collection-references', 'function-references',
+    prefixes = ('account/profile', 'account/api-tokens', 'queue-inspection', 'graph-presentation', 'collection-references', 'function-references',
                 'template-dependencies', 'references', 'operations', 'report-plugin', 'usage',
                 'configuration', 'template-details', 'relationships', 'graphing/gprint-presets',
                 'graph-definitions/vdefs',
@@ -285,6 +285,9 @@ def route_fixtures(rig, rows, ids):
     def present(prefix):
         return any(entry.startswith('app.php/' + prefix) for entry, _, _ in rows)
 
+    if present('account/api-tokens/'):
+        # Every probe is refused by the realm or its form token before the token is looked up.
+        ids['account/api-tokens'] = {'id': 1}
     if present('utilities/maintenance/'):
         # Hyphenated operations escape the requirements sampler; every probe here must be refused.
         ids['utilities/maintenance'] = {'operation': 'resource-cache'}

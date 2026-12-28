@@ -267,7 +267,7 @@ final readonly class LegacyVdefEditor implements VdefEditor
             foreach (['vdef', 'vdef_items', 'graph_templates_item', 'user_auth', 'user_auth_realm', 'user_auth_group', 'user_auth_group_realm', 'user_auth_group_members', 'settings'] as $table) {
                 // Inspect the table this connection uses, including temporary
                 // tables that shadow otherwise transactional persistent tables.
-                $definition = $this->database->fetchNumeric('SHOW CREATE TABLE ' . $this->database->quoteIdentifier($table));
+                $definition = $this->database->fetchNumeric('SHOW CREATE TABLE ' . $this->database->quoteSingleIdentifier($table));
                 if ($definition === false || !is_string($definition[1] ?? null)
                     || preg_match('/\ACREATE TABLE /i', $definition[1]) !== 1
                     || preg_match('/\n\) ENGINE=InnoDB\b/i', $definition[1]) !== 1) {
