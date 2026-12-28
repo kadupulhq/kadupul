@@ -361,3 +361,15 @@ test('cache revalidation binds hotkeys once and preserves one shortcut action', 
 	press(harness, 67, 84);
 	assert.deepEqual(harness.calls.pages, ['/cacti/graph_view.php?action=tree']);
 });
+
+test('only a forced reload restarts a ready Midwinter theme', () => {
+	const { context, attributes } = loadMidwinter();
+
+	assert.equal(attributes.get('data-theme-state'), 'loading');
+	context.themeLoader('off');
+	context.themeLoader('on');
+	assert.equal(attributes.get('data-theme-state'), 'ready');
+
+	context.themeLoader('on', true);
+	assert.equal(attributes.get('data-theme-state'), 'loading');
+});

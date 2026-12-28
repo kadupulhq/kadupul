@@ -10,10 +10,12 @@
  * session debug log, which host.php renders in the Data Query debug panel
  * and a remote agent returns as JSON. Communities and v3 passphrases must
  * not reach that log. The production functions are loaded into this
- * namespace so exec() and the debug log can be observed without a device.
+ * namespace so exec_into_array() and the debug log can be observed without a device.
  */
 
 namespace SnmpCommandSecretRedactionTest;
+
+require_once dirname(__DIR__, 3) . '/Helpers/PhpSource.php';
 
 const SNMP_METHOD_PHP = 1;
 const SNMP_METHOD_BINARY = 2;
@@ -74,59 +76,22 @@ function debug_log_insert($type, $text)
     $GLOBALS['snmp_redaction_debug_log'][] = $text;
 }
 
-function exec($command, &$output = null, &$result_code = null)
-{
-    $GLOBALS['snmp_redaction_exec'][] = $command;
-    $output = array();
-    $result_code = 0;
-
-    return '';
-}
-
 function file_exists($path)
 {
     return $GLOBALS['snmp_redaction_bulkwalk'];
 }
 
-function exec_into_array($command)
+function exec_into_array($command, &$return_code = 0)
 {
+    $return_code = 0;
     $GLOBALS['snmp_redaction_exec'][] = $command;
 
     return array();
 }
 
-/**
- * Returns the source of one top-level function, found by brace matching.
- */
-function snmp_redaction_function_source(string $source, string $name): string
-{
-    $start = strpos($source, "\nfunction " . $name . '(');
-
-    if ($start === false) {
-        throw new \RuntimeException($name . '() not found');
-    }
-
-    $brace = strpos($source, ') {', $start) + 2;
-    $depth = 1;
-    $i = $brace + 1;
-    $length = strlen($source);
-
-    while ($depth > 0 && $i < $length) {
-        if ($source[$i] === '{') {
-            $depth++;
-        } elseif ($source[$i] === '}') {
-            $depth--;
-        }
-
-        $i++;
-    }
-
-    return substr($source, $start, $i - $start);
-}
-
 $snmpRedactionSources = [
     'lib/functions.php' => ['cacti_redact_snmp_command'],
-    'lib/snmp.php'      => ['cacti_snmp_get', 'cacti_snmp_get_raw', 'cacti_snmp_getnext', 'cacti_snmp_walk', 'cacti_get_snmpv3_auth', 'snmp_format_target', 'snmp_escape_string', 'snmp_exec_prefix'],
+    'lib/snmp.php'      => ['cacti_snmp_get', 'cacti_snmp_get_raw', 'cacti_snmp_getnext', 'cacti_snmp_walk', 'cacti_get_snmpv3_auth', 'snmp_format_target', 'snmp_escape_string', 'snmp_exec_prefix', 'snmp_binary_command', 'snmp_binary_read'],
 ];
 
 /* eval() runs only function source read from this repository, never
@@ -137,7 +102,7 @@ foreach ($snmpRedactionSources as $file => $functions) {
 
     foreach ($functions as $function) {
         if (!function_exists(__NAMESPACE__ . '\\' . $function) && strpos($source, "\nfunction " . $function . '(') !== false) {
-            eval('namespace ' . __NAMESPACE__ . '; ' . snmp_redaction_function_source($source, $function)); // nosemgrep: php.lang.security.eval-use.eval-use
+            eval('namespace ' . __NAMESPACE__ . '; ' . test_php_function_source($source, $function)); // nosemgrep: php.lang.security.eval-use.eval-use
         }
     }
 }
@@ -182,7 +147,7 @@ test('the shell execs net-snmp so no sh -c parent keeps the secrets in argv', fu
     call_user_func_array(__NAMESPACE__ . '\\' . $function, $args);
 
     foreach ($GLOBALS['snmp_redaction_exec'] as $command) {
-        expect($command)->toStartWith('exec /usr/bin/snmp');
+        expect($command)->toStartWith('exec /usr/bin/snmp')->toEndWith(' 2>/dev/null');
     }
 })->with('snmp binary calls');
 
@@ -191,7 +156,7 @@ test('cmd.exe commands carry no exec prefix', function () {
 
     cacti_snmp_get('192.0.2.1', 'Comm-S3cret', '.1.3.6.1.2.1.1.1.0', 2);
 
-    expect($GLOBALS['snmp_redaction_exec'][0])->toStartWith('/usr/bin/snmpget ');
+    expect($GLOBALS['snmp_redaction_exec'][0])->toStartWith('/usr/bin/snmpget ')->toEndWith(' 2>NUL');
 });
 
 test('the snmpwalk fallback debug log is redacted when snmpbulkwalk is absent', function () {
