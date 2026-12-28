@@ -32,7 +32,7 @@ function run(array $command): array
 }
 
 /** Run the production walk in a child process against an owned fake snmpwalk. */
-function walk(string $output, int $exit, string $version = '2', string $authProtocol = 'SHA'): array
+function walk(string $output, int $exit, string $version = '2', string $authProtocol = 'SHA', string $reader = ''): array
 {
     $root = dirname(__DIR__, 2);
     $program = <<<'CHILD'
@@ -44,10 +44,13 @@ function walk(string $output, int $exit, string $version = '2', string $authProt
         foreach (array('cacti_format_ipv6_colon', 'cacti_escapeshellarg', 'cacti_escapeshellcmd', 'cacti_sizeof', 'exec_into_array', 'is_hex_string', 'is_ipaddress', 'is_mac_address') as $function) {
             eval(test_php_function_source($source, $function)); // nosemgrep: php.lang.security.eval-use.eval-use
         }
-        function read_config_option($name) { return $name === 'path_snmpwalk' ? $GLOBALS['fakeWalk'] : ''; }
+        function read_config_option($name) { return in_array($name, ['path_snmpwalk', 'path_snmpget', 'path_snmpgetnext'], true) ? $GLOBALS['fakeWalk'] : ''; }
         function debug_log_insert($channel, $message) {}
         function __esc($message, ...$arguments) { return sprintf($message, ...$arguments); }
-        function cacti_log($message, ...$arguments) { $GLOBALS['warnings'][] = $message; }
+        function cacti_log($message, ...$arguments) {
+            $GLOBALS['warnings'][] = $message;
+            $GLOBALS['levels'][] = $arguments[2];
+        }
         $config = array('php_snmp_support' => false, 'include_path' => $root . '/include', 'cacti_server_os' => 'unix');
         $banned_snmp_strings = array('End of MIB', 'No Such');
         require $root . '/lib/snmp.php';
@@ -55,10 +58,15 @@ function walk(string $output, int $exit, string $version = '2', string $authProt
         if (!mkdir($owned, 0700)) { throw new RuntimeException('Unable to create the owned directory'); }
         $GLOBALS['fakeWalk'] = $owned . '/snmpwalk';
         $GLOBALS['warnings'] = array();
-        $fake = '#!' . PHP_BINARY . "\n<?php\n" . 'echo ' . var_export($scenario['output'], true) . '; exit(' . (int) $scenario['exit'] . ');';
+        $fake = '#!' . PHP_BINARY . "\n<?php\n" . 'fwrite(STDERR, "private diagnostic"); echo ' . var_export($scenario['output'], true) . '; exit(' . (int) $scenario['exit'] . ');';
         try {
             if (file_put_contents($GLOBALS['fakeWalk'], $fake) !== strlen($fake) || !chmod($GLOBALS['fakeWalk'], 0700)) {
                 throw new RuntimeException('Unable to prepare the fake snmpwalk');
+            }
+            if ($scenario['reader'] !== '') {
+                $scenario['reader']('192.0.2.1', 'private community', '.1.3.6.1', 2);
+                print json_encode([$GLOBALS['warnings'], $GLOBALS['levels'] ?? []], JSON_THROW_ON_ERROR);
+                return;
             }
             $rows = cacti_snmp_walk('192.0.2.1', 'public', '.1.3.6.1.2.1.31.1.1.1.18', $scenario['version'], 'user', 'secret', $scenario['auth'], 'secret', 'AES', '', 161, 500, 0, 1);
             print json_encode(array('rows' => $rows, 'warnings' => $GLOBALS['warnings']), JSON_THROW_ON_ERROR);
@@ -67,8 +75,8 @@ function walk(string $output, int $exit, string $version = '2', string $authProt
             rmdir($owned);
         }
         CHILD;
-    $run = run([PHP_BINARY, '-d', 'display_errors=stderr', '-r', $program, $root, json_encode(['output' => $output, 'exit' => $exit, 'version' => $version, 'auth' => $authProtocol], JSON_THROW_ON_ERROR)]);
-    expect($run['status'])->toBe(0, $run['err']);
+    $run = run([PHP_BINARY, '-d', 'display_errors=stderr', '-r', $program, $root, json_encode(['output' => $output, 'exit' => $exit, 'version' => $version, 'auth' => $authProtocol, 'reader' => $reader], JSON_THROW_ON_ERROR)]);
+    expect($run['status'])->toBe(0, $run['err'])->and($run['err'])->toBe('');
 
     return json_decode($run['out'], true, 512, JSON_THROW_ON_ERROR);
 }
@@ -88,9 +96,23 @@ test('a walk that exits non-zero returns no rows, even after partial output', fu
     $result = walk($output, $exit);
 
     expect($result['rows'])->toBe([])
-        ->and($result['warnings'])->toBe(["WARNING: SNMP Error:'Exit Code $exit', Device:'192.0.2.1', OID:'.1.3.6.1.2.1.31.1.1.1.18'"]);
+        ->and($result['warnings'])->toBe(["WARNING: SNMP Error:'Exit Code $exit', Device:'192.0.2.1', OID:'.1.3.6.1.2.1.31.1.1.1.18', Command:'snmpwalk'"]);
 })->with([
     'no output' => ['', 1],
     'partial output before a timeout' => [ROWS, 1],
     'another failure code' => [ROWS, 2],
+]);
+
+test('failed binary reads only report the command and target at debug level', function ($reader, $command) {
+    [$messages, $levels] = walk('', 2, '2', 'SHA', $reader);
+    expect($messages)->toBe(["DEBUG: $command exited with code 2, Device:'192.0.2.1', OID:'.1.3.6.1'"])
+        ->and($levels)->toBe([5]);
+
+    [$messages, $levels] = walk('Timeout', 1, '2', 'SHA', $reader);
+    expect($messages)->toBe(["WARNING: SNMP Error:'Timeout', Device:'192.0.2.1', OID:'.1.3.6.1', Command:'$command'"])
+        ->and($levels)->toBe([4]);
+})->with([
+    ['cacti_snmp_get', 'snmpget'],
+    ['cacti_snmp_get_raw', 'snmpget'],
+    ['cacti_snmp_getnext', 'snmpgetnext'],
 ]);

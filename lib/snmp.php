@@ -274,15 +274,9 @@ function cacti_snmp_get($hostname, $community, $oid, $version, $auth_user = '', 
 			debug_log_insert('data_query', __esc('SNMP Command is: %s', cacti_redact_snmp_command($command)));
 		}
 
-		exec(snmp_exec_prefix() . $command, $snmp_value);
-
-		/* fix for multi-line snmp output */
-		if (is_array($snmp_value)) {
-			$snmp_value = implode(' ', $snmp_value);
-		}
+		$snmp_value = snmp_binary_read($command, 'snmpget', $hostname, $oid);
 
 		if (strpos($snmp_value, 'Timeout') !== false) {
-			cacti_log("WARNING: SNMP Error:'Timeout', Device:'$hostname', OID:'$oid'", false, 'SNMP', POLLER_VERBOSITY_HIGH);
 			$snmp_value = 'U';
 		} else {
 			$snmp_value = format_snmp_string($snmp_value, false, $value_output_format);
@@ -374,15 +368,9 @@ function cacti_snmp_get_raw($hostname, $community, $oid, $version, $auth_user = 
 			debug_log_insert('data_query', __esc('SNMP Command is: %s', cacti_redact_snmp_command($command)));
 		}
 
-		exec(snmp_exec_prefix() . $command, $snmp_value);
-
-		/* fix for multi-line snmp output */
-		if (is_array($snmp_value)) {
-			$snmp_value = implode(' ', $snmp_value);
-		}
+		$snmp_value = snmp_binary_read($command, 'snmpget', $hostname, $oid);
 
 		if (strpos($snmp_value, 'Timeout') !== false) {
-			cacti_log("WARNING: SNMP Error:'Timeout', Device:'$hostname', OID:'$oid'", false, 'SNMP', POLLER_VERBOSITY_HIGH);
 			$snmp_value = 'U';
 		}
 	}
@@ -469,16 +457,7 @@ function cacti_snmp_getnext($hostname, $community, $oid, $version, $auth_user = 
 			debug_log_insert('data_query', __esc('SNMP Command is: %s', cacti_redact_snmp_command($command)));
 		}
 
-		exec(snmp_exec_prefix() . $command, $snmp_value);
-
-		/* fix for multi-line snmp output */
-		if (is_array($snmp_value)) {
-			$snmp_value = implode(' ', $snmp_value);
-		}
-
-		if (strpos($snmp_value, 'Timeout') !== false) {
-			cacti_log("WARNING: SNMP Error:'Timeout', Device:'$hostname', OID:'$oid'", false, 'SNMP', POLLER_VERBOSITY_HIGH);
-		}
+		$snmp_value = snmp_binary_read($command, 'snmpgetnext', $hostname, $oid);
 
 		/* strip out non-snmp data */
 		$snmp_value = format_snmp_string($snmp_value, false, $value_output_format);
@@ -900,7 +879,8 @@ function cacti_snmp_walk($hostname, $community, $oid, $version, $auth_user = '',
 
 		$return_code = 0;
 
-		if (file_exists($path_snmpbulkwalk) && ($version > 1) && ($bulk_walk_size > 1)) {
+		$bulk = file_exists($path_snmpbulkwalk) && ($version > 1) && ($bulk_walk_size > 1);
+		if ($bulk) {
 			$command = cacti_escapeshellcmd($path_snmpbulkwalk) .
 				' -O QnU'  . ($value_output_format == SNMP_STRING_OUTPUT_HEX ? 'x ':' ') . $snmp_auth .
 				' -v '     . $version .
@@ -915,7 +895,7 @@ function cacti_snmp_walk($hostname, $community, $oid, $version, $auth_user = '',
 				debug_log_insert('data_query', __esc('SNMP Command is: %s', cacti_redact_snmp_command($command)));
 			}
 
-			$temp_array = exec_into_array(snmp_exec_prefix() . $command, $return_code);
+			$temp_array = exec_into_array(snmp_binary_command($command), $return_code);
 		} else {
 			$command = cacti_escapeshellcmd(read_config_option('path_snmpwalk')) .
 				' -O QnU' . ($value_output_format == SNMP_STRING_OUTPUT_HEX ? 'x ':' ') . $snmp_auth .
@@ -930,7 +910,7 @@ function cacti_snmp_walk($hostname, $community, $oid, $version, $auth_user = '',
 				debug_log_insert('data_query', __esc('SNMP Command is: %s', cacti_redact_snmp_command($command)));
 			}
 
-			$temp_array = exec_into_array(snmp_exec_prefix() . $command, $return_code);
+			$temp_array = exec_into_array(snmp_binary_command($command), $return_code);
 		}
 
 		/**
@@ -940,7 +920,9 @@ function cacti_snmp_walk($hostname, $community, $oid, $version, $auth_user = '',
 		 * cut short after some rows, is known from its exit code (#1099).
 		 */
 		if ($return_code != 0) {
-			cacti_log("WARNING: SNMP Error:'Exit Code $return_code', Device:'$hostname', OID:'$oid'", false, 'SNMP', POLLER_VERBOSITY_HIGH);
+			$binary = $bulk ? 'snmpbulkwalk' : 'snmpwalk';
+			$message = "WARNING: SNMP Error:'Exit Code $return_code', Device:'$hostname', OID:'$oid', Command:'$binary'";
+			cacti_log(str_replace(array("\r", "\n"), ' ', $message), false, 'SNMP', POLLER_VERBOSITY_HIGH);
 
 			return array();
 		}
@@ -1244,6 +1226,26 @@ function snmp_exec_prefix() {
 	}
 
 	return 'exec ';
+}
+
+// A parent poller would log raw net-snmp stderr as an unfiltered worker warning.
+function snmp_binary_command($command) {
+	global $config;
+
+	return snmp_exec_prefix() . $command . ($config['cacti_server_os'] == 'win32' ? ' 2>NUL' : ' 2>/dev/null');
+}
+
+function snmp_binary_read($command, $binary, $hostname, $oid) {
+	$value = implode(' ', exec_into_array(snmp_binary_command($command), $code));
+
+	$target = str_replace(array("\r", "\n"), ' ', "Device:'$hostname', OID:'$oid'");
+	if (strpos($value, 'Timeout') !== false) {
+		cacti_log("WARNING: SNMP Error:'Timeout', $target, Command:'$binary'", false, 'SNMP', POLLER_VERBOSITY_HIGH);
+	} elseif ($code != 0) {
+		cacti_log("DEBUG: $binary exited with code $code, $target", false, 'SNMP', POLLER_VERBOSITY_DEBUG);
+	}
+
+	return $value;
 }
 
 function snmp_get_method($type = 'walk', $version = 1, $context = '', $engineid = '',
