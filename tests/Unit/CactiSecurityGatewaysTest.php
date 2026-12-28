@@ -97,7 +97,7 @@ test('cacti_plugin_path routes the relative path through validate_relative_path_
 });
 
 test('the help lookup uses a fixed documentation destination without an outbound fetch', function () use ($helpSource) {
-    expect($helpSource)->toContain('\\cacti_documentation_url($page)');
+    expect($helpSource)->toContain('$this->online->url($page)');
     expect($helpSource)->not->toContain('cacti_http(');
     expect($helpSource)->toContain('$page === basename($page)');
 });

@@ -26,9 +26,9 @@ test('the page name is reduced with basename', function () use ($helpPath, $page
 });
 
 test('online help uses a fixed destination without fetching a URL', function () use ($helpPath) {
-    $contents = file_get_contents($helpPath);
+    $contents = file_get_contents($helpPath) . file_get_contents(dirname($helpPath) . '/OnlineHelp.php');
 
-    expect($contents)->toContain('\\cacti_documentation_url($page)');
+    expect($contents)->toContain('$this->online->url($page)');
     expect($contents)->not->toContain('cacti_http(');
     expect($contents)->not->toContain('file_get_contents(');
 });

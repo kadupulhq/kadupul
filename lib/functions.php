@@ -2353,7 +2353,7 @@ function prepare_validate_result(&$result)
 
             $space_cnt = substr_count(trim($field_result), ' ');
 
-            dsv_log('prepare_validate_result', "data has $space_cnt spaces and $delim_cnt fields which is " . (($space_cnt + 1 == $delim_cnt) ? '' : 'NOT') . ' okay', POLLER_VERBOSITY_MEDIUM);
+            dsv_log('prepare_validate_result', "data has $space_cnt spaces and $delim_cnt fields which is " . (($space_cnt + 1 == $delim_cnt) ? 'okay' : 'NOT okay'), POLLER_VERBOSITY_MEDIUM);
 
             return ($space_cnt + 1 == $delim_cnt);
         }
@@ -6717,7 +6717,7 @@ function CactiErrorHandler($level, $message, $file, $line, $context = array())
         return true;
     }
 
-    if (error_reporting() == 0) {
+    if (error_reporting() == 0 || (($level & E_ALL) && !(error_reporting() & $level))) {
         return true;
     }
 
@@ -8699,11 +8699,11 @@ function cacti_time_zone_set($gmt_offset)
 
 function debounce_run_notification($id, $frequency = 7200)
 {
-    $full = 'debounce_' . $id;
-    $key   = substr($full, 0, 50);
+    $key = 'debounce_' . $id;
 
-    if ($full !== $key) {
-        cacti_debug_backtrace("ERROR: debounce key was truncated from $full to $key");
+    // Use a distinct prefix so digests cannot collide with literal short IDs.
+    if (strlen($key) > 50) {
+        $key = 'debounce:' . substr(hash('sha256', (string) $id), 0, 40);
     }
 
     /* debounce admin emails */
@@ -8724,11 +8724,11 @@ function debounce_run_notification($id, $frequency = 7200)
    request wins only when it inserted the row or found it outside the window. */
 function debounce_claim_notification($id, $frequency = 7200)
 {
-    $full = 'debounce_' . $id;
-    $key  = substr($full, 0, 50);
+    $key = 'debounce_' . $id;
 
-    if ($full !== $key) {
-        cacti_debug_backtrace("ERROR: debounce key was truncated from $full to $key");
+    // Match debounce_run_notification() so both paths share the same window.
+    if (strlen($key) > 50) {
+        $key = 'debounce:' . substr(hash('sha256', (string) $id), 0, 40);
     }
 
     $now = time();

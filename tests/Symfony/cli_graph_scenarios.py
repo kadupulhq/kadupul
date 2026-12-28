@@ -10,7 +10,7 @@ the differences.
 import re
 import time
 
-from cli_parity_scenarios import QUIET, ROOT, clock_free, install_original, normalise, run
+from cli_parity_scenarios import QUIET, ROOT, clock_free, install_original, normalise, run, restore_settings, save_settings
 
 PREFIX = 'kadupul_parity_graph_'
 HOST_SELECTOR = 'tests/Fixtures/legacy-cli/reapply_names.php'
@@ -165,8 +165,11 @@ def verify_titles_cases(harness, check):
         titles_seed_rows(harness, ids)
         native = run(harness, TITLES_SHIM, arguments)
         native_rows = titles_rows(harness)
-        # Only an argument error loses the version line; the rest must match byte for byte.
+        # Argument errors lose the version line. The shim also corrects the selector syntax and lists both aliases.
         expected = without_version(normalise(original['stdout'])) if label in ('rename unknown flag', 'rename unknown flag after a valid one') else normalise(original['stdout'])
+        expected = expected.replace('--host-id=[id|all][N1,N2,...] [--filter=[string]', '--host-id=<id|all|N1,N2,...> [--filter=<string>]')
+        expected = expected.replace("The devices id, 'all' or a comma delimited list of id's",
+                                    "The device ID, 'all' or a comma-separated list of IDs\n    --id and -id               - Aliases for --host-id")
         check(original['exit'] == native['exit'], f'{label} keeps its exit code')
         check(expected == normalise(native['stdout']), f'{label} prints the same lines')
         check(normalise(original['stderr']) == normalise(native['stderr']), f'{label} prints the same errors')
@@ -185,6 +188,10 @@ def verify_titles_differences(harness, check):
     rows = titles_rows(harness).splitlines()
     check(renamed['exit'] == 0 and rows[0] == f'{PREFIX}core {PREFIX}core-traffic', 'a rename expands the device name into the cached title')
     check(rows[2].startswith(STALE), 'a rename leaves the other device untouched')
+
+    titles_seed_rows(harness, ids)
+    alias = run(harness, TITLES_SHIM, [f"--id={ids['core']}", f'--filter={PREFIX}'])
+    check(alias == renamed and titles_rows(harness).splitlines() == rows, '--id selects the same graphs as --host-id')
 
     # The original put the filter inside the SQL text, so a quote ended the string.
     titles_seed_rows(harness, ids)
@@ -1309,7 +1316,7 @@ def rebuild_setup(harness):
         added = run(harness, ADD_DS_SHIM, [f'--host-id={device}', f"--data-template-id={ids['data_template']}"])
         if added['exit'] != 0:
             raise RuntimeError('rebuild_poller_cache seed failed: ' + added['stdout'] + added['stderr'])
-    saved = harness.sql("SELECT name, value FROM settings WHERE name IN ('path_php_binary', 'commands_processes')")
+    saved = save_settings(harness, "name IN ('path_php_binary', 'commands_processes')")
     php = harness.command('sh', '-c', 'command -v php')['stdout'].strip()
     # The master starts its children through this binary; the setting is put back afterwards.
     harness.sql(f"REPLACE INTO settings (name, value) VALUES ('path_php_binary', '{php}'); DELETE FROM settings WHERE name = 'commands_processes'")
@@ -1331,10 +1338,7 @@ def rebuild_teardown(harness, saved=None):
         f'DELETE FROM host WHERE id BETWEEN {first} AND {last}; '
         f"DELETE FROM data_template WHERE id = {ids['data_template']}")
     if saved is not None:
-        harness.sql("DELETE FROM settings WHERE name IN ('path_php_binary', 'commands_processes')")
-        for line in saved.splitlines():
-            name, _, value = line.partition('\t')
-            harness.sql(f"INSERT INTO settings (name, value) VALUES ('{name}', CONVERT(UNHEX('{value.encode().hex()}') USING utf8mb4))")
+        restore_settings(harness, saved)
 
 
 def rebuild_stale(harness):
@@ -1967,6 +1971,10 @@ def verify_add_graphs_differences(harness, check):
     cg = [f'--host-id={a}', '--graph-type=cg', '--graph-template-id=3']
     add_graphs_seed(harness)
     seeded = add_graphs_rows(harness)
+    for expression in ('', '[', 'a;b', 'a' * 51):
+        rejected = run(harness, ADD_GRAPHS_SHIM, [*cg, f'--snmp-value-regex={expression}'])
+        check(rejected['exit'] == 1 and 'ERROR: --snmp-value-regex' in rejected['stdout'], 'a bad expression stops graph creation')
+        check(add_graphs_rows(harness) == seeded, 'a rejected expression leaves the graph state unchanged')
     # getopt() skipped an option it did not know and the script went on to the next check.
     original = run(harness, QUIET_PHP + ADD_GRAPHS_ORIGINAL, ['--bogus'])
     check(original['exit'] == 1 and original['stdout'].startswith('ERROR: Unknown Host ID (0)'), 'the original ignored an unknown option')
@@ -2104,7 +2112,7 @@ def verify_poe_cases(harness, check):
 
 def verify_poe_differences(harness, check):
     rrdtool = poe_rrdtool(harness)
-    saved = harness.sql("SELECT value FROM settings WHERE name = 'path_rrdtool'")
+    saved = save_settings(harness, "name = 'path_rrdtool'")
     try:
         # Without an rrdtool path the original died with an uncaught ValueError (exit 255) and printed nothing useful; the worker reports it.
         harness.sql("REPLACE INTO settings (name, value) VALUES ('path_rrdtool', '')")
@@ -2126,9 +2134,7 @@ def verify_poe_differences(harness, check):
         # The worker does not inherit this run's display_errors=0, so PHP's own warning about the missing binary reaches stdout, as it does for the original on a default ini.
         check(original['exit'] == native['exit'] == 1 and original['stderr'] == native['stderr'] and PHP_WARNING.sub('', native['stdout']) == original['stdout'], 'an rrdtool that cannot start fails the same way')
     finally:
-        harness.sql("DELETE FROM settings WHERE name = 'path_rrdtool'")
-        for value in saved.splitlines():
-            harness.sql(f"INSERT INTO settings (name, value) VALUES ('path_rrdtool', CONVERT(UNHEX('{value.encode().hex()}') USING utf8mb4))")
+        restore_settings(harness, saved)
     # The web has no page for this; data_sources.php, realm 3, is the nearest, and graph management alone is not enough.
     poe_seed(harness, queued=(2,), orphan=True)
     seeded = poe_rows(harness)
@@ -2332,7 +2338,7 @@ def verify_graph_parity(harness, check):
     install_original(harness, TREE_ORIGINAL)
     install_original(harness, ADD_GRAPHS_ORIGINAL)
     admin = harness.sql("SELECT id FROM user_auth WHERE username='admin'").strip()
-    saved = harness.sql("SELECT value FROM settings WHERE name='admin_user'")
+    saved = save_settings(harness)
     rebuild_saved = None
     try:
         # With no --as the shim acts as settings.admin_user, which needs
@@ -2385,6 +2391,4 @@ def verify_graph_parity(harness, check):
         add_graphs_reset(harness)
         add_query_reset(harness)
         remove_reset(harness)
-        harness.sql("DELETE FROM settings WHERE name='admin_user'")
-        for value in saved.splitlines():
-            harness.sql(f"INSERT INTO settings (name,value) VALUES ('admin_user',CONVERT(UNHEX('{value.encode().hex()}') USING utf8mb4))")
+        restore_settings(harness, saved)

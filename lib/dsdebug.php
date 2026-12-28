@@ -6,6 +6,8 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
+require_once __DIR__ . '/../src/Platform/Infrastructure/Legacy/ErrorHandlerScope.php';
+
 /* dsstats_debug - this simple routine print's a standard message to the console
      when running in debug mode.
    @returns - NULL */
@@ -61,7 +63,9 @@ function dsdebug_error_handler($errno, $errmsg, $filename, $linenum, $vars = [])
             E_COMPILE_WARNING   => 'Compile Warning',
             E_USER_ERROR        => 'User Error',
             E_USER_WARNING      => 'User Warning',
-            E_USER_NOTICE       => 'User Notice'
+            E_USER_NOTICE       => 'User Notice',
+            E_DEPRECATED        => 'Deprecated Warning',
+            E_USER_DEPRECATED   => 'User Deprecated Warning'
         );
 
         if (defined('E_RECOVERABLE_ERROR')) {
@@ -88,15 +92,8 @@ function dsdebug_poller_output(&$rrd_update_array)
 {
     global $config;
 
-    /* suppress warnings */
-    if (defined('E_DEPRECATED')) {
-        error_reporting(E_ALL ^ E_DEPRECATED);
-    } else {
-        error_reporting(E_ALL);
-    }
-
-    /* install the dsstats error handler */
-    set_error_handler('dsdebug_error_handler');
+    /* install the dsdebug error handler and hide deprecations until it is restored */
+    $errors = new \Kadupul\Platform\Infrastructure\Legacy\ErrorHandlerScope('dsdebug_error_handler');
 
     /* do not make any calculations unless enabled */
     $checks = db_fetch_assoc('SELECT * FROM data_debug WHERE `done` = 0');
@@ -118,15 +115,15 @@ function dsdebug_poller_output(&$rrd_update_array)
     }
 
     /* restore original error handler */
-    restore_error_handler();
+    $errors->restore();
 }
 
 function dsdebug_poller_bottom()
 {
     global $config, $start;
 
-    /* install the dsstats error handler */
-    set_error_handler('dsdebug_error_handler');
+    /* install the dsdebug error handler and hide deprecations until it is restored */
+    $errors = new \Kadupul\Platform\Infrastructure\Legacy\ErrorHandlerScope('dsdebug_error_handler');
 
     /* take time and log performance data */
     $start = microtime(true);
@@ -321,7 +318,7 @@ function dsdebug_poller_bottom()
         log_dsdebug_statistics('poller', cacti_sizeof($checks), $total_issues);
     }
 
-    restore_error_handler();
+    $errors->restore();
 }
 
 /**

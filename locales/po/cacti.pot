@@ -11612,6 +11612,11 @@ msgstr ""
 
 #: lib/plugins.php
 #, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
+
+#: lib/plugins.php
+#, php-format
 msgid "The Plugin directory '%s' needs to be renamed to remove 'plugin_' from the name before it can be installed."
 msgstr ""
 

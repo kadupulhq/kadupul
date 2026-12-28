@@ -41,7 +41,7 @@ test('maintenance CLI entrypoints validate arguments and return status for suppo
         . 'function cacti_sizeof($value) { return is_countable($value) ? count($value) : 0; }'
         . 'function get_cacti_cli_version() { return "fixture"; }'
         . 'function read_config_option($name) { return 5; }'
-        . 'function db_fetch_assoc($sql) { if (getenv("MAINTENANCE_CLI_SCENARIO") === "reapply-zero") { print "SELECTED_QUERY:" . $sql; return array(); } if (strpos($sql, "SHOW TABLES") === 0) return array(array("Tables_in_fixture" => "fixture_table")); if (strpos($sql, "SHOW COLUMNS") === 0) { $rows = array(array("Field" => "id", "Type" => "int", "Null" => "NO", "Key" => "PRI", "Default" => null, "Extra" => "")); if (in_array(getenv("MAINTENANCE_CLI_SCENARIO"), array("audit-column-drift", "audit-index-missing", "audit-index-key-mismatch"), true)) $rows[] = array("Field" => "name", "Type" => getenv("MAINTENANCE_CLI_SCENARIO") === "audit-column-drift" ? "varchar(10)" : "varchar(20)", "Null" => "YES", "Key" => "", "Default" => null, "Extra" => ""); if (getenv("MAINTENANCE_CLI_SCENARIO") === "audit-column-order") $rows[] = array("Field" => "label", "Type" => "varchar(50)", "Null" => "YES", "Key" => "", "Default" => null, "Extra" => ""); return $rows; } if (strpos($sql, "SHOW INDEXES") === 0 && getenv("MAINTENANCE_CLI_SCENARIO") === "audit-index-key-mismatch") return array(array("Table" => "fixture_table", "Non_unique" => 0, "Key_name" => "idx_name", "Seq_in_index" => 1, "Column_name" => "name", "Packed" => null, "Comment" => "", "Index_type" => "BTREE")); if (strpos($sql, "SHOW INDEXES") === 0) return array(); throw new LogicException("Unexpected database access: " . $sql); }'
+        . 'function db_fetch_assoc($sql) { if (str_starts_with(getenv("MAINTENANCE_CLI_SCENARIO") ?: "", "template-")) return []; if (getenv("MAINTENANCE_CLI_SCENARIO") === "reapply-zero") { print "SELECTED_QUERY:" . $sql; return array(); } if (strpos($sql, "SHOW TABLES") === 0) return array(array("Tables_in_fixture" => "fixture_table")); if (strpos($sql, "SHOW COLUMNS") === 0) { $rows = array(array("Field" => "id", "Type" => "int", "Null" => "NO", "Key" => "PRI", "Default" => null, "Extra" => "")); if (in_array(getenv("MAINTENANCE_CLI_SCENARIO"), array("audit-column-drift", "audit-index-missing", "audit-index-key-mismatch"), true)) $rows[] = array("Field" => "name", "Type" => getenv("MAINTENANCE_CLI_SCENARIO") === "audit-column-drift" ? "varchar(10)" : "varchar(20)", "Null" => "YES", "Key" => "", "Default" => null, "Extra" => ""); if (getenv("MAINTENANCE_CLI_SCENARIO") === "audit-column-order") $rows[] = array("Field" => "label", "Type" => "varchar(50)", "Null" => "YES", "Key" => "", "Default" => null, "Extra" => ""); return $rows; } if (strpos($sql, "SHOW INDEXES") === 0 && getenv("MAINTENANCE_CLI_SCENARIO") === "audit-index-key-mismatch") return array(array("Table" => "fixture_table", "Non_unique" => 0, "Key_name" => "idx_name", "Seq_in_index" => 1, "Column_name" => "name", "Packed" => null, "Comment" => "", "Index_type" => "BTREE")); if (strpos($sql, "SHOW INDEXES") === 0) return array(); throw new LogicException("Unexpected database access: " . $sql); }'
         . 'function db_fetch_row($sql) { if (strpos($sql, "SHOW TABLE STATUS") === 0) return array("Collation" => "utf8mb4_unicode_ci"); throw new LogicException("Unexpected database access: " . $sql); }'
         . 'function db_fetch_cell($sql) { return strpos($sql, "COUNT(*)") !== false ? 1 : "fixture"; }'
         . 'function db_table_exists($name) { if (preg_match("/^audit_(complete|columns|indexes|old_columns|old_indexes)_/", $name)) return true; return in_array("--load", $_SERVER["argv"], true) || (in_array(getenv("MAINTENANCE_CLI_SCENARIO"), array("audit-report", "audit-column-drift", "audit-column-order", "audit-drift", "audit-index-missing", "audit-index-key-mismatch", "audit-client-discovery"), true) && in_array($name, array("table_columns", "table_indexes"), true)); }'
@@ -60,11 +60,14 @@ test('maintenance CLI entrypoints validate arguments and return status for suppo
         expect($source)->toBeString();
         $renderer = test_php_function_source($source, 'import_display_results');
         $producer = '';
-        if (in_array($scenario, array('template-malformed', 'template-empty', 'template-invalid-hash', 'template-trailing-data'), true)) {
+        if (in_array($scenario, array('template-malformed', 'template-empty', 'template-invalid-hash', 'template-trailing-data', 'template-conversion', 'template-rollback', 'template-commit-failure'), true)) {
             $producer = test_php_function_source($source, 'import_xml_data')
                 . ($scenario === 'template-trailing-data'
                     ? 'function parse_xml_hash($hash) { throw new RuntimeException("Malformed XML reached hash processing"); }'
                     : test_php_function_source($source, 'parse_xml_hash'));
+            foreach (['check_hash_type', 'check_hash_version', 'xml_to_graph_template'] as $function) {
+                $producer .= test_php_function_source($source, $function);
+            }
             copy($root . '/lib/xml.php', $dir . '/lib/xml.php');
         }
         $ports = <<<'PHP'
@@ -94,9 +97,34 @@ $ignorable_hashes = array();
 $messages = array(7 => array('message' => 'XML parse error.'));
 $config['library_path'] = __DIR__;
 define('POLLER_VERBOSITY_LOW', 2);
+define('POLLER_VERBOSITY_HIGH', 4);
+$hash_type_codes = ['data_input_method' => '03', 'graph_template' => '00'];
+$cacti_version_codes = [CACTI_VERSION => '0101'];
+function cacti_version_compare($a, $b, $operator) { return version_compare($a, $b, $operator); }
+function db_begin_transaction() { return true; }
+function db_commit_transaction() {
+    static $commits = 0;
+    if (++$commits === 2 && getenv('MAINTENANCE_CLI_SCENARIO') === 'template-commit-failure') {
+        return false;
+    }
+    echo "COMMIT\n";
+    return true;
+}
+function db_rollback_transaction() { echo "ROLLBACK\n"; return true; }
+function xml_detect_ignorable_hash_cache($hash, $row) { return false; }
+function xml_to_data_input_method($hash, &$row, &$cache) {
+    if ($row['name'] === 'Rolled back' && getenv('MAINTENANCE_CLI_SCENARIO') === 'template-rollback') {
+        return false;
+    }
+    $GLOBALS['import_debug_info'] = ['title' => $row['name'], 'type' => 'new', 'result' => 'success'];
+    return [];
+}
 PHP;
         file_put_contents($dir . '/lib/import.php', '<?php ' . $renderer . $producer . $ports);
         $xml = match ($scenario) {
+            'template-commit-failure', 'template-rollback' => '<cacti><hash_03aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa><name>Saved</name></hash_03aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa>'
+                . '<hash_03bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb><name>Rolled back</name></hash_03bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb></cacti>',
+            'template-conversion' => '<cacti><hash_00aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa><name>Fixture</name><inputs>invalid</inputs></hash_00aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa></cacti>',
             'template-malformed' => '<cacti>',
             'template-empty' => '',
             'template-invalid-hash' => '<cacti><invalid_hash><name>Invalid</name></invalid_hash></cacti>',
@@ -136,6 +164,12 @@ PHP;
         }
         if (str_starts_with($scenario, 'template-')) {
             expect($output)->not->toContain('Warning:', 'Fatal error:', '<table', '<span');
+            if ($scenario === 'template-commit-failure') {
+                expect($output)->toContain('[success] Saved')->not->toContain('[success] Rolled back');
+            }
+            if ($scenario === 'template-rollback') {
+                expect($output)->toContain("COMMIT\nROLLBACK", '[success] Saved')->not->toContain('[success] Rolled back');
+            }
             if ($scenario === 'template-partial') {
                 expect($output)->toContain('[success]', 'Fixture device', '[fail]', 'Rejected template');
             }
@@ -164,6 +198,9 @@ PHP;
     'false import outcome reports failure' => array('import_template.php', array(), 1, 'ERROR: Template import or preview failed', 'template-false'),
     'false preview outcome reports failure' => array('import_template.php', array('--preview'), 1, 'ERROR: Template import or preview failed', 'template-preview-false'),
     'message-only import failure reports diagnostics' => array('import_template.php', array(), 1, 'XML parse error.', 'template-message'),
+    'failed graph conversion returns a diagnostic' => array('import_template.php', array(), 1, 'ERROR: Template import or preview failed', 'template-conversion'),
+    'failed commit keeps only earlier results' => array('import_template.php', array(), 1, 'ERROR: Template import or preview failed', 'template-commit-failure'),
+    'later rollback preserves committed results' => array('import_template.php', array(), 1, 'ERROR: Template import or preview failed', 'template-rollback'),
     'partial import failure preserves per-object results' => array('import_template.php', array(), 1, 'ERROR: Template import or preview failed', 'template-partial'),
     'unchanged template import remains successful' => array('import_template.php', array(), 0, '[unchanged]', 'template-unchanged'),
     'benign empty import result remains successful' => array('import_template.php', array(), 0, 'Read 8 bytes of XML data', 'template-noop'),

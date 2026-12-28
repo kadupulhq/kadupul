@@ -17,6 +17,9 @@ interface LoginActivity
     /** auth_method; 0 when unset or not a number, which no login form accepts. */
     public function authMethod(): int;
 
+    /** force_https: credentials are accepted only over HTTPS. */
+    public function requiresHttps(): bool;
+
     /** secpass_forceold: existing passwords must meet the complexity rules at login. */
     public function forcesComplexityOnLogin(): bool;
 

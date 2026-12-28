@@ -49,10 +49,17 @@ test('popup polling and cached image use the admitted physical entry', function 
             ->toContain("var urlPath='/';")
             ->toMatch('/var csrfToken="[^"\\s]+";/')
             ->toContain('var csrfMagicToken=csrfToken;')
-            ->toContain('<option value="60" selected>1 minute</option>');
+            ->toContain('<option value="60" selected>1 minute</option>')
+            ->toContain('<option value="60" selected>60%</option>');
         [$json, $headers] = $get($url . '&action=init');
         expect($headers)->toContain('Content-Type: application/json')
             ->and(json_decode($json, true, 512, JSON_THROW_ON_ERROR)['data'])->toBe(base64_encode("image\0data"));
+        foreach (['' => 60, '&size=40' => 40, '&size=55' => 100, '&size=-1' => 100, '&size=110' => 100] as $query => $size) {
+            $files->remove($dir . '/cache/dimensions.json');
+            [$reply] = $get($url . '&action=countdown' . $query);
+            expect(json_decode($reply, true, 512, JSON_THROW_ON_ERROR)['size'])->toBe((string) $size)
+                ->and(json_decode(file_get_contents($dir . '/cache/dimensions.json'), true, 512, JSON_THROW_ON_ERROR))->toBe([8 * $size, 2 * $size]);
+        }
         [$image, $headers] = $get($url . '&action=view');
         expect($image)->toBe(base64_encode("image\0data"))
             ->and($headers)->toContain('Cache-Control: private, no-store')

@@ -1,33 +1,28 @@
 <?php
+
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2004-2026 The Cacti Group
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-require_once dirname(__DIR__, 2) . '/lib/type_secure.php';
+use Kadupul\Automation\Domain\RulePreviewFilters;
 
-/**
- * Mirror of logic in api_automation.php
- */
-function simulate_automation_sql_handoff($sort_direction, $page, $rows = 30) {
-	$direction = ($sort_direction == 'ASC' ? 'ASC' : 'DESC');
-	$offset = ($rows * (CactiSecureType::toInt($page) - 1));
-	
-	return " ORDER BY hostname $direction LIMIT $offset,$rows";
-}
-
-test('Data Handoff: automation sort direction is allow-listed', function () {
-	$malicious_dir = "ASC; DROP TABLE users;";
-	$sql = simulate_automation_sql_handoff($malicious_dir, 1);
-	
-	expect($sql)->toContain('DESC'); // If not 'ASC', defaults to 'DESC'
-	expect($sql)->not->toContain('DROP TABLE');
+test('automation hands normalized pagination and ordering to the preview worker', function (): void {
+    $query = RulePreviewFilters::from(['sort_column' => 'hostname', 'sort_direction' => 'DESC', 'page' => '2', 'rows' => '30'])->query();
+    expect($query['sort_column'])->toBe('hostname')
+        ->and($query['sort_direction'])->toBe('DESC')
+        ->and($query['page'])->toBe(2)
+        ->and($query['rows'])->toBe(30);
 });
 
-test('Data Handoff: automation page is cast to integer', function () {
-	$malicious_page = "2' OR 1=1 --";
-	$sql = simulate_automation_sql_handoff('ASC', $malicious_page);
-	
-	expect($sql)->toContain('LIMIT 0,30'); // CactiSecureType::toInt("2'...") should be 0 or 2 depending on is_numeric
-	expect($sql)->not->toContain('OR 1=1');
-});
+test('automation refuses invalid ordering or pagination before handoff', function (array $input): void {
+    expect(fn() => RulePreviewFilters::from($input))->toThrow(InvalidArgumentException::class);
+})->with([
+    'extra direction text' => [['sort_direction' => 'ASC extra']],
+    'unknown column' => [['sort_column' => 'missing']],
+    'partial page number' => [['page' => '2abc']],
+    'nested page' => [['page' => ['2']]],
+    'zero page' => [['page' => 0]],
+]);

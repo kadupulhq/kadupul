@@ -387,3 +387,11 @@ PHP;
         $this->removeCoverageProbe($directory);
     }
 });
+
+test('a command killed by a signal keeps its output and reports a failure', function (): void {
+    $output = new \Kadupul\Platform\Infrastructure\Legacy\LegacyCommandOutput();
+    $command = ['/bin/sh', '-c', 'echo printed; kill -9 $$'];
+    expect($output->linesFromArguments($command, $exitCode))->toBe(['printed'])
+        ->and($exitCode)->toBe(128 + 9)
+        ->and($output->lines("exec /bin/sh -c 'echo printed; kill -9 $$'"))->toBe(['printed']);
+})->skip(PHP_OS_FAMILY === 'Windows', 'needs POSIX signals');

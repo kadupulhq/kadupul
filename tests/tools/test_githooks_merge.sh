@@ -309,4 +309,34 @@ git config core.hooksPath "$PWD/hooks"
 refuse_php_commit two.php
 printf 'OK: malformed PHP from the second octopus parent rejected\n'
 
+
+new_php_fixture php-automatic
+git checkout -qb incoming
+printf '<?php function broken(\n' > 'incoming file.php'
+git add -- 'incoming file.php'
+git commit -qsm 'test: add invalid PHP'
+git checkout -qb local "$php_base"
+git commit --allow-empty -qsm 'test: diverge locally'
+# A clean automatic merge calls pre-merge-commit, without a separate git commit.
+cp -R "$root/.githooks" .githooks
+git config core.hooksPath .githooks
+before=$(git rev-parse HEAD)
+if git merge --signoff --no-ff -m 'test: merge incoming PHP' incoming > auto.log 2>&1; then
+	echo 'Automatic merge accepted malformed incoming PHP' >&2
+	exit 1
+fi
+grep -Fq 'PHP syntax failed: incoming file.php' auto.log || { cat auto.log; exit 1; }
+test "$(git rev-parse HEAD)" = "$before"
+git merge --abort
+git config core.hooksPath "$PWD/setup-hooks"
+git checkout -q incoming
+printf '<?php echo 3; \n' > 'incoming file.php'
+git add -- 'incoming file.php'
+git commit -qsm 'test: repair the incoming PHP'
+git checkout -q local
+git config core.hooksPath .githooks
+git merge --signoff --no-ff -m 'test: merge valid PHP' incoming > auto.log 2>&1 || { cat auto.log; exit 1; }
+test "$(git rev-parse HEAD^2)" = "$(git rev-parse incoming)"
+echo 'Automatic merges reject invalid syntax and accept valid inherited PHP.'
+
 exit "$edge_failed"

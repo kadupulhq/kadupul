@@ -87,7 +87,7 @@ test('Basic authentication cannot bypass first-request authorization or account 
     'locked legacy cookie' => array('locked', 'cookie_legacy', array('REJECT'), null, 200),
     'valid remember cookie still restores' => array('enabled', 'cookie', array('COOKIE_CHECK', 'CLEAR_REMEMBER', 'SET_REMEMBER', 'LOGIN_LOG', 'RESTORED'), null, 200),
     'valid legacy cookie still restores' => array('enabled', 'cookie_legacy', array('COOKIE_CHECK', 'CLEAR_REMEMBER', 'SET_REMEMBER', 'LOGIN_LOG', 'RESTORED'), null, 200),
-    'bulk disable retains revocation behavior' => array('disabled_save', 'bulk_disable', array('42:0,0,0', '43:1,1,1'), 1, 200),
+    'bulk disable retains revocation behavior' => array('disabled_save', 'bulk_disable', array('42:0,0,0,0,1', '43:1,1,1,1,0'), 1, 200),
 ));
 
 

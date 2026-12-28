@@ -27,6 +27,10 @@ test('graph utility links stay under the installation', function (string $config
     $twig->addExtension(new TranslationExtension(new IdentityTranslator()));
     $twig->addFunction(new TwigFunction('installation_path', $installation->path(...)));
 
+    $open = $twig->load('graphing/display/detail.html.twig')->renderBlock('open', ['base' => $configuredPath]);
+    expect($open)->toContain('media="print" href="' . $expectedPrefix . 'include/graph-print.css"')
+        ->toContain('class="cactiTable graphDetailView"');
+
     $html = $twig->load('graphing/display/detail.html.twig')->renderBlock('row_open', [
         'base' => $configuredPath,
         'graph' => ['graph_template_id' => 9],

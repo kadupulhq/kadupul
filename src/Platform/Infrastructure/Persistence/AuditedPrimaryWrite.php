@@ -98,7 +98,7 @@ final readonly class AuditedPrimaryWrite
         }
         foreach ($this->tables as $table) {
             // SHOW CREATE TABLE sees a temporary table that shadows the real one.
-            $definition = $this->database->fetchNumeric('SHOW CREATE TABLE ' . $this->database->quoteIdentifier($table));
+            $definition = $this->database->fetchNumeric('SHOW CREATE TABLE ' . $this->database->quoteSingleIdentifier($table));
             if ($definition === false || !is_string($definition[1] ?? null) || preg_match('/\n\) ENGINE=InnoDB\b/i', $definition[1]) !== 1) {
                 throw new \RuntimeException($this->subject . ' writes require transactional tables.');
             }

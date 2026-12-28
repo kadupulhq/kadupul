@@ -1,29 +1,28 @@
 <?php
+
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2004-2026 The Cacti Group
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-require_once dirname(__DIR__, 2) . '/lib/database.php';
-require_once dirname(__DIR__, 2) . '/lib/type_secure.php';
+require_once dirname(__DIR__) . '/Helpers/PhpSource.php';
 
-test('db_qstr_rlike strips dangerous metacharacters (Mutation Protection)', function () {
-	// If a developer "mutates" the code and removes the str_replace for '|', this test fails.
-	$input = "abc|def";
-	$output = db_qstr_rlike($input);
-	expect($output)->not->toContain('|');
-	expect($output)->toContain('abcdef');
-});
-
-test('db_qstr_rlike caps length at 255 (Mutation Protection)', function () {
-	$long_input = str_repeat('a', 500);
-	$output = db_qstr_rlike($long_input);
-	// Result is 'RLIKE ' + ' (1) + 255 + ' (1) = 263
-	expect(strlen($output))->toBeLessThanOrEqual(263);
-});
-
-test('db_qstr_rlike handles NUL bytes', function () {
-	$input = "abc\0def";
-	$output = db_qstr_rlike($input);
-	expect($output)->not->toContain("\0");
-});
+test('RLIKE filters normalize the pattern before the database quotes it', function (string $pattern, string $expected): void {
+    // Load the database helpers in isolation from suites that provide database doubles.
+    $probe = <<<'CHILD'
+        require $argv[1];
+        $db = new PDO('sqlite::memory:');
+        echo db_qstr_rlike(json_decode($argv[2], true, 512, JSON_THROW_ON_ERROR), $db);
+        CHILD;
+    $result = test_php_run([PHP_BINARY, '-r', $probe, dirname(__DIR__, 2) . '/lib/database.php', json_encode($pattern, JSON_THROW_ON_ERROR)]);
+    expect($result['status'])->toBe(0, $result['err'])
+        ->and($result['err'])->toBe('')
+        ->and($result['out'])->toBe("RLIKE '" . $expected . "'");
+})->with([
+    'alternation and braces' => ['ab|c{3}', 'abc3'],
+    'embedded NUL' => ["abc\0def", 'abcdef'],
+    'quote and anchors' => ["^O'Brien$", "^O''Brien$"],
+    'byte limit' => [str_repeat('a', 255) . 'b', str_repeat('a', 255)],
+]);

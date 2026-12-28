@@ -28,7 +28,12 @@ final readonly class LegacyHelpTopics implements HelpTopics
         'Troubleshoot missing data' => 'Data-Debug.html',
     ];
 
-    public function __construct(private PlatformConfiguration $platform, private DatabaseConnection $database, private InstallationConfiguration $configuration) {}
+    public function __construct(
+        private PlatformConfiguration $platform,
+        private DatabaseConnection $database,
+        private InstallationConfiguration $configuration,
+        private OnlineHelp $online,
+    ) {}
 
     public function all(): array
     {
@@ -60,8 +65,7 @@ final readonly class LegacyHelpTopics implements HelpTopics
             return $page !== '' && $page === basename($page) && is_file($this->platform->basePath . '/docs/' . $page)
                 ? $this->configuration->urlPath() . '/docs/' . $page : null;
         }
-        require_once __DIR__ . '/../../../../lib/documentation.php';
 
-        return \cacti_documentation_url($page);
+        return $this->online->url($page);
     }
 }

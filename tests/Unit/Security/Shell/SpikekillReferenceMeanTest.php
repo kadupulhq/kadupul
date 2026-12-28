@@ -61,3 +61,30 @@ test('fewer than two reference samples leave every sample in place', function (i
     'window covers every sample' => [1, 400, [100 => '10', 200 => '1000', 300 => '10']],
     'one sample and no window' => [0, 0, [100 => '10']],
 ]);
+
+test('a missing variance reference never replaces a finite sample', function () {
+    $repair = (new ReflectionClass(spikekill::class))->newInstanceWithoutConstructor();
+    $repair->method = SPIKE_METHOD_VARIANCE;
+    $repair->avgnan = 'avg';
+    $repair->outliers = 1;
+    $repair->percent = 0.25;
+    $repair->out_start = 0;
+    $repair->numspike = 1;
+    $repair->stddev = 2;
+    foreach (['ds_min' => [0], 'ds_max' => [10000]] as $name => $value) {
+        (new ReflectionProperty(spikekill::class, $name))->setValue($repair, $value);
+    }
+    $statistics = [[['sumofsamples' => 30, 'numsamples' => 2]]];
+    $samples = [[[100 => '10', 200 => 'NaN', 300 => '1e999', 400 => '20']]];
+    (new ReflectionMethod(spikekill::class, 'calculateVarianceAverages'))->invokeArgs($repair, [&$statistics, &$samples]);
+    expect($statistics[0][0]['variance_avg'])->toBe('NAN');
+
+    (new ReflectionMethod(spikekill::class, 'calculateOverallStatistics'))->invokeArgs($repair, [&$statistics, &$samples]);
+    expect($statistics[0][0]['variance_killed'])->toBe(0)
+        ->and($statistics[0][0]['numnksamples'])->toBe(2)
+        ->and($statistics[0][0]['sumnksamples'])->toBe(30);
+
+    $output = ["<row><timestamp>100</timestamp><v> 10 </v></row>\n"];
+    $updated = (new ReflectionMethod(spikekill::class, 'updateXML'))->invokeArgs($repair, [&$output, &$statistics]);
+    expect($updated[0])->toContain('<v> 10</v>');
+});
