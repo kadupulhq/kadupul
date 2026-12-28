@@ -95,6 +95,28 @@ final class LegacyConnectionRegistry
         $sessions[$key] = $connection;
     }
 
+    /** Update collector aliases too, including a default redirected to the main poller. */
+    public static function replaceDisconnected(\PDO $previous, \PDO $replacement): void
+    {
+        $sessions = &self::sessions();
+        if (\is_array($sessions)) {
+            foreach ($sessions as $key => $session) {
+                if ($session === $previous) {
+                    $sessions[$key] = $replacement;
+                }
+            }
+        }
+        foreach (['local_db_cnn_id', 'remote_db_cnn_id'] as $name) {
+            if (($GLOBALS[$name] ?? null) === $previous) {
+                $GLOBALS[$name] = $replacement;
+            }
+        }
+        $details = &self::details();
+        if (\is_array($details)) {
+            unset($details[spl_object_id($previous)]);
+        }
+    }
+
     /** Points the default key at a handle, as the collector switches do. */
     public static function setDefaultSession(mixed $connection): void
     {

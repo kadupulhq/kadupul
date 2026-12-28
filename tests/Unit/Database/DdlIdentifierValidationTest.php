@@ -130,7 +130,7 @@ foreach (array(
 
 foreach (array(
     'db_qstr', 'db_add_column', 'db_remove_column', 'db_add_index', 'db_index_exists',
-    'db_index_matches', 'db_column_exists', 'db_get_table_column_types', 'db_update_table',
+    'db_index_matches', 'db_column_exists', 'db_column_type_cache', 'db_get_table_column_types', 'db_update_table',
     'db_format_index_create', 'db_table_create',
 ) as $function) {
     eval('namespace ' . __NAMESPACE__ . ';' . \test_php_function_source($database, $function)); // nosemgrep: php.lang.security.eval-use.eval-use
@@ -552,4 +552,18 @@ test('plugin DDL wrappers create, add and drop well-formed plugin objects', func
         array('fixture', 'plugin_fixture'),
         array('fixture', 'plugin_config', 'extra'),
     ));
+});
+
+test('column metadata is reused per handle and table, and failed lookups are retried', function () {
+    ddl_reset();
+    $other = new \PDO('sqlite::memory:');
+    $GLOBALS['ddl_validation']['columns'] = false;
+    expect(db_get_table_column_types('plugin_config'))->toBe([]);
+    $GLOBALS['ddl_validation']['columns'] = [['Field' => 'id', 'Type' => 'int', 'Null' => 'NO', 'Default' => null, 'Extra' => '']];
+    expect(db_get_table_column_types('plugin_config')['id']['type'])->toBe('int');
+    $GLOBALS['ddl_validation']['columns'][0]['Type'] = 'bigint';
+    expect(db_get_table_column_types('`plugin_config`')['id']['type'])->toBe('int')
+        ->and(db_get_table_column_types('plugin_config', $other)['id']['type'])->toBe('bigint')
+        ->and(db_get_table_column_types('other.plugin_config')['id']['type'])->toBe('bigint')
+        ->and(ddl_state()['read'])->toHaveCount(4);
 });
