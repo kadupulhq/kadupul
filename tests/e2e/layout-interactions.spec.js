@@ -608,7 +608,14 @@ test('zoom stays on the selected archive when a graph ID repeats', async ({ page
 
 test('archive refresh keeps the newest range and isolates zoom details', async ({ page }) => {
   await loadLayout(page);
-  await page.addScriptTag({ path: path.resolve(__dirname, '../../templates/graphing/display/_archive.js.twig') });
+  const { execFileSync } = require('node:child_process');
+  const script = execFileSync('php', ['-r', `
+    require 'include/vendor/autoload.php';
+    $twig = new Twig\\Environment(new Twig\\Loader\\FilesystemLoader('templates'));
+    echo $twig->render('graphing/display/_archive-script.html.twig', ['nonce' => 'archive-test']);`],
+  { cwd: path.resolve(__dirname, '../..'), encoding: 'utf8' });
+  await page.setContent(script);
+  expect(await page.locator('script').evaluate(node => node.nonce)).toBe('archive-test');
   const results = await page.evaluate(() => {
     document.body.replaceChildren();
     $('body').append('<input id="graph_start" value="50"><input id="graph_end" value="80"><input id="thumbnails" value="true">');

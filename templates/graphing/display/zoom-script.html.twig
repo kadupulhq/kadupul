@@ -1,4 +1,5 @@
 {# SPDX-License-Identifier: GPL-2.0-or-later #}
+{% include 'graphing/display/_archive-script.html.twig' %}
 <script type='text/javascript' nonce="{{ nonce }}">
 	var graph_id      = {{ graph_id }};
 	var rra_id        = {{ numeric_rra }};
@@ -43,8 +44,6 @@
 		props_on = false;
 		graph_data_on = true;
 	}
-
-	{% include 'graphing/display/_archive.js.twig' %}
 
 	function refreshGraphDetails() {
 		if (graph_data_on) {

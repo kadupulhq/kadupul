@@ -1,13 +1,12 @@
 {# SPDX-License-Identifier: GPL-2.0-or-later #}
 {% trans_default_domain 'console' %}
+{% include 'graphing/display/_archive-script.html.twig' %}
 <script type='text/javascript' nonce="{{ nonce }}">
 
 	var originalWidth = null;
 	var refreshTime   = {{ refresh_ms }};
 	var graphTimeout;
 	clearTimeout(graphTimeout);
-
-	{% include 'graphing/display/_archive.js.twig' %}
 
 	function initializeGraph() {
 		$('a.iconLink').tooltip();

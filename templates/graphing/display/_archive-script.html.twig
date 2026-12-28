@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
-
+{# SPDX-License-Identifier: GPL-2.0-or-later #}
+<script type='text/javascript' nonce="{{ nonce }}">
 // Archive rows can share a graph ID. Keep each request bound to its own row.
 function refreshGraphArchive(wrapper, offset, afterZoom) {
 	const image = wrapper.find('.graphimage');
@@ -46,3 +46,4 @@ function refreshGraphArchive(wrapper, offset, afterZoom) {
 		}
 	});
 }
+</script>
