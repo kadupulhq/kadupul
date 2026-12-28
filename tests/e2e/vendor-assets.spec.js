@@ -916,7 +916,8 @@ for (const tree of ["shadow", "template"]) {
       DOMPurify.addHook("afterSanitizeElements", (node) => {
         // Stands in for the engine copying an option the walk has not reached.
         if (node === last)
-          mirror.innerHTML = '<b>copy</b><img onerror="unsafe()">';
+          mirror.innerHTML =
+            '<b>copy</b><img onerror="unsafe()"><iframe></iframe>';
       });
       DOMPurify.sanitize(root, {
         IN_PLACE: true,
@@ -926,11 +927,26 @@ for (const tree of ["shadow", "template"]) {
       return {
         text: mirror.textContent,
         handlers: mirror.querySelectorAll("[onerror]").length,
+        frames: mirror.querySelectorAll("iframe").length,
       };
     }, tree);
-    expect(result).toEqual({ text: "copy", handlers: 0 });
+    expect(result).toEqual({ text: "copy", handlers: 0, frames: 0 });
   });
 }
+
+test("DOMPurify scrubs an in-place text node", async ({ page }) => {
+  await load(page, "purify.js");
+  const result = await page.evaluate(() => {
+    const text = document.createTextNode("a{{unsafe}}b");
+    const returned = DOMPurify.sanitize(text, {
+      IN_PLACE: true,
+      SAFE_FOR_TEMPLATES: true,
+    });
+    return { same: returned === text, data: text.data };
+  });
+  // Upstream drops everything before a closing marker as well.
+  expect(result).toEqual({ same: true, data: " b" });
+});
 
 for (const fragment of ["%", "%E0%A4%A", "panel%20two"]) {
   test(`tabs tolerate encoded or malformed fragments: ${fragment}`, async ({

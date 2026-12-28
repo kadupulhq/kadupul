@@ -151,7 +151,7 @@ now patch that module: its tree walk can enter template content, and the
 allowed-attribute callback applies `FORBID_ATTR`. Upstream now sanitizes each
 shadow root once and gives `<selectedcontent>` copies a pass after the walk; the
 iterative traversal does both. `_queryAll()` replaces the separate cached
-selectors and also covers two lookups that are new in 3.5.2: the table reorder
+selectors, accepts text node roots, and also covers two lookups new in 3.5.2: the table reorder
 check and the `<selectedcontent>` pass. A per-call Trusted Types policy still
 resets on the next call, which differs from the behavior upstream now documents.
 Run against unpatched 3.5.2, 24 of the browser regressions fail; all pass with

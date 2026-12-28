@@ -52,7 +52,7 @@
       },
       {
         "before": "const getNextSibling = lookupGetter(ElementPrototype, \"nextSibling\");",
-        "after": "const getNextSibling = lookupGetter(ElementPrototype, \"nextSibling\");\n\t\t// Kadupul: cached accessors; a named form control cannot shadow them.\n\t\tconst normalizeNode = lookupGetter(Node.prototype, \"normalize\");\n\t\tconst queryElement = lookupGetter(ElementPrototype, \"querySelectorAll\");\n\t\tconst queryFragment = lookupGetter(window.DocumentFragment.prototype, \"querySelectorAll\");\n\t\tconst _queryAll = function _queryAll(root, selector) {\n\t\t\treturn (_isDocumentFragment(root) ? queryFragment : queryElement)(root, selector);\n\t\t};"
+        "after": "const getNextSibling = lookupGetter(ElementPrototype, \"nextSibling\");\n\t\t// Kadupul: cached accessors; a named form control cannot shadow them.\n\t\tconst normalizeNode = lookupGetter(Node.prototype, \"normalize\");\n\t\tconst queryElement = lookupGetter(ElementPrototype, \"querySelectorAll\");\n\t\tconst queryFragment = lookupGetter(window.DocumentFragment.prototype, \"querySelectorAll\");\n\t\tconst _queryAll = function _queryAll(root, selector) {\n\t\t\tif (_isDocumentFragment(root)) return queryFragment(root, selector);\n\t\t\treturn _readNodeType(root) === NODE_TYPE.element ? queryElement(root, selector) : null;\n\t\t};"
       },
       {
         "before": "const getShadowRoot = lookupGetter(ElementPrototype, \"shadowRoot\");",
