@@ -76,6 +76,35 @@ Direct central database access would grant each collector unnecessary reach.
 Using sample labels as identity would allow each producer to choose its own
 authority. A mandatory remote service would prevent standalone installations.
 
+## Verify the pilot locally
+
+After [building Kadupul](../../README.md#build-from-source) and
+[installing the test dependencies](../../README.md#run-tests), run these
+checks from the repository root in a disposable checkout.
+
+```sh
+mise exec -- tests/vendor/bin/pest --test-directory=. -c phpunit-symfony.xml \
+  tests/Symfony/ModelDrivenWiringTest.php \
+  tests/Symfony/Monitoring/ActivateCollectionPlanTest.php \
+  tests/Symfony/Monitoring/IdentityPlanActivationAuthorizerTest.php \
+  tests/Symfony/Telemetry/CollectorIntakeTest.php \
+  tests/Symfony/Telemetry/IngestSamplesTest.php \
+  tests/Symfony/Graphing/RecordSamplesTest.php \
+  tests/Symfony/IdentityAccess/UnixSocketAuditTrailTest.php
+```
+
+Check the test summary for failures and skips. The tests cover loss of
+permission between approval and activation, batches outside the assigned
+device or series, failed audit receipts and the default ban on pilot writes.
+A skipped check leaves that behavior unverified on your platform.
+
+Run the [isolated transport check](../../deployment/collector/README.md#isolated-transport-check)
+separately. It sends requests to a temporary Apache listener on loopback.
+A valid client must reach the PHP probe. Each peer must reject a certificate
+from an untrusted issuer. This probe has no connection to the assignment
+store or RRD files. A passing result leaves durable replay protection and
+audit retention to be verified before rollout.
+
 ## Pilot contract
 
 The [listener](../../deployment/collector/README.md) supplies verified

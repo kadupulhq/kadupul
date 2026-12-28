@@ -12,17 +12,21 @@ registry, active assignments, durable replay protection and a storage policy.
 
 ## Isolated transport check
 
-As an unprivileged user with OpenSSL, Apache and PHP-FPM installed, run
+From the repository root, run the check as an unprivileged user. It requires
+Python 3.10 or later, OpenSSL, Apache 2.4 and PHP-FPM. Set `PHP_FPM` to the
+installed executable. For a PHP installation managed by mise, run
 
 ```sh
-PHP_FPM=/path/to/php-fpm python3 -B tests/security/collector_mtls.py
+PHP_FPM="$(mise which php-fpm)" python3 -B tests/security/collector_mtls.py
 ```
 
 The test uses standard Python modules, temporary certificate authorities and
 a disposable PHP probe. It starts Apache on loopback and PHP-FPM on a private
 Unix socket, then removes the fixture. Set `HTTPD` and `APACHE_MODULES` for
-nonstandard installations. The test checks the transport boundary only.
-It neither authorizes device assignments nor writes monitoring data.
+nonstandard installations. A successful run prints
+`Collector mTLS, identity isolation, peer network and route checks passed.`
+Check the [application tests](../../docs/architecture/collector-assurance.md#verify-the-pilot-locally)
+separately for device permissions and storage behavior.
 
 On macOS with Apache 2.4.67 and LibreSSL 3.3.6, the Python 3.14.11
 client passed with OpenSSL 3.5.10. A build linked against OpenSSL 4.1.1

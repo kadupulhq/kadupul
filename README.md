@@ -120,6 +120,16 @@ legacy PHP, database and browser suites. Each covers a different part of CI.
   graph propagation. Other settings saved earlier in the request can still
   change. Review the error before retrying.
 
+## Collector security pilot
+
+Keep using the installed poller. The model-driven collector pilot has no
+route in the web application and cannot write to RRD files by default.
+Single-server installations need no extra service.
+
+The pilot checks who can activate a collection plan and which device and
+series a collector may report. See the [collector evaluation guide](docs/README.md#evaluate-the-collector-pilot)
+for the seven Zero Trust pillars, local checks and remaining deployment work.
+
 ## Contributing
 
 Read the [contribution guide](CONTRIBUTING.md) before opening a pull request.
