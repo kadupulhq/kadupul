@@ -1,0 +1,71 @@
+{# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors #}
+{# SPDX-License-Identifier: GPL-3.0-or-later #}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'api_tokens' %}
+{% macro time(timestamp) %}<time datetime="{{ timestamp|date('c') }}">{{ timestamp|date('Y-m-d H:i:s') }}</time>{% endmacro %}
+{% block title %}{{ 'API Tokens'|trans }}{% endblock %}
+{% block body %}
+<h1>{{ 'API Tokens'|trans }}</h1>
+{% if issued %}
+<div class="messageBox" role="status">
+    <p>{{ 'Copy this token now. It is not shown again.'|trans }}</p>
+    <p><code id="api-token">{{ issued.secret.reveal }}</code></p>
+    <p>{{ 'Expires'|trans }}: {{ _self.time(issued.expires) }}</p>
+</div>
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+<p><a href="{{ path('account_api_tokens') }}">{{ 'API Tokens'|trans }}</a></p>
+{% else %}
+<p>{{ 'An API token lets a program read what your account can read.'|trans }}</p>
+{% if revoked %}
+{{ include('identity_access/_status.html.twig', {message: 'The token was revoked.'|trans}, with_context = false) }}
+{% endif %}
+{% if error is not null %}
+<div class="messageBox error" role="alert">{{ error }}</div>
+{% endif %}
+{% if tokens is not empty %}
+<table class="cactiTable">
+    <caption>{{ 'API Tokens'|trans }}</caption>
+    <thead><tr class="tableHeader"><th scope="col">{{ 'Name'|trans }}</th><th scope="col">{{ 'Created'|trans }}</th><th scope="col">{{ 'Expires'|trans }}</th><th scope="col">{{ 'Last used'|trans }}</th><th scope="col">{{ 'Revoke'|trans }}</th></tr></thead>
+    <tbody>
+    {% for token in tokens %}
+        <tr>
+            <th scope="row" id="api-token-{{ token.id }}">{{ token.name }}</th>
+            <td>{{ _self.time(token.created) }}</td>
+            <td>{{ _self.time(token.expires) }}</td>
+            <td>{% if token.lastUsed is null %}{{ 'Never'|trans }}{% else %}{{ _self.time(token.lastUsed) }}{% endif %}</td>
+            <td>
+                <form method="post" action="{{ path('account_api_token_revoke', {id: token.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('account_api_token_revoke') }}">
+                    <button type="submit" aria-describedby="api-token-{{ token.id }}">{{ 'Revoke'|trans }}</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+<h2>{{ 'Create an API token'|trans }}</h2>
+{% if can_create %}
+<form method="post" action="{{ path('account_api_tokens') }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('account_api_token_create') }}">
+    <div class="formRow">
+        <label for="api-token-name">{{ 'Name'|trans }}</label>
+        <input type="text" id="api-token-name" name="name" value="{{ fields.name }}" maxlength="{{ name_length }}" aria-describedby="api-token-name-hint" required>
+        <p class="formFieldDescription" id="api-token-name-hint">{{ 'Enter a name of up to %max% characters.'|trans({'%max%': name_length}) }}</p>
+    </div>
+    <div class="formRow">
+        <label for="api-token-days">{{ 'Valid for (days)'|trans }}</label>
+        <input type="number" id="api-token-days" name="days" value="{{ fields.days }}" min="1" max="{{ max_days }}" aria-describedby="api-token-days-hint" required>
+        <p class="formFieldDescription" id="api-token-days-hint">{{ 'Enter a number of days from 1 to %max%.'|trans({'%max%': max_days}) }}</p>
+    </div>
+    <div class="formRow">
+        <label for="api-token-password">{{ 'Current password'|trans }}</label>
+        <input type="password" id="api-token-password" name="current_password" autocomplete="current-password" required>
+    </div>
+    <button type="submit">{{ 'Create'|trans }}</button>
+</form>
+{% else %}
+<p>{{ 'Ask your administrator to create a token for this account.'|trans }}</p>
+{% endif %}
+{% endif %}
+{% endblock %}

@@ -19,12 +19,17 @@ security:
         kadupul_accounts:
             id: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\AccountUserProvider
     firewalls:
-        # REST routes are denied unless a later change opens them explicitly.
+        # ADR 0016: API tokens, from the Authorization header only.
         api:
             pattern: ^/v1(?:/|$)
             stateless: true
             provider: kadupul_accounts
             user_checker: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\AccountUserChecker
+            access_token:
+                token_handler: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\Api\ApiAccessTokenHandler
+                failure_handler: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\Api\ApiRefusals
+            entry_point: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\Api\ApiRefusals
+            access_denied_handler: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\Api\ApiRefusals
         native_session:
             request_matcher: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\NativeSessionRoutes
             stateless: true

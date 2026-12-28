@@ -23,6 +23,7 @@ installation. The [versioning policy](../VERSIONING.md) distinguishes the
 - [Upgrading RRD storage and the poller queue](upgrading-rrd-storage.md)
 - [Installer workflow](installer-1.3.md) and [unattended configuration](installer-unattended.md)
 - [Security headers](security-headers.md)
+- [API tokens](api-tokens.md)
 - [Asset management pilot](asset-management.md)
 
 ## Trace a request or command

@@ -2714,6 +2714,25 @@ CREATE TABLE snmp_query_graph_sv (
 --
 
 --
+-- Table structure for table `user_api_token`
+--
+
+CREATE TABLE user_api_token (
+  id int(10) unsigned NOT NULL AUTO_INCREMENT,
+  user_id mediumint(8) unsigned NOT NULL,
+  name varchar(100) NOT NULL,
+  token_hash char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  credential_generation char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  created int(10) unsigned NOT NULL,
+  expires int(10) unsigned NOT NULL,
+  last_used int(10) unsigned DEFAULT NULL,
+  revoked int(10) unsigned DEFAULT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY token_hash (token_hash),
+  KEY user_id (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=Dynamic;
+
+--
 -- Table structure for table `user_auth`
 --
 

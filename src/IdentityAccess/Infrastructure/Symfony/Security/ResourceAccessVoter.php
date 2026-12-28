@@ -45,15 +45,15 @@ final class ResourceAccessVoter extends Voter
     #[\Override]
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
     {
-        $user = $token->getUser();
-        if (!$user instanceof SessionIdentity) {
+        $actor = AuthenticatedActor::from($token);
+        if ($actor === null) {
             return false;
         }
 
         return match ($attribute) {
-            self::MANAGE_TREE => $this->resourceAccess->canManageTree($user->actor->id, $subject),
-            self::MANAGE_REPORT => $this->resourceAccess->canManageReport($user->actor->id, $subject),
-            self::VIEW_GRAPH => $this->resourceAccess->canViewGraph($user->actor->id, $subject),
+            self::MANAGE_TREE => $this->resourceAccess->canManageTree($actor->id, $subject),
+            self::MANAGE_REPORT => $this->resourceAccess->canManageReport($actor->id, $subject),
+            self::VIEW_GRAPH => $this->resourceAccess->canViewGraph($actor->id, $subject),
             default => false,
         };
     }
