@@ -64,6 +64,10 @@ SPDX-License-Identifier: GPL-2.0-or-later
         </div>
         {% endif %}
         <div class="formRow">
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+            <a href="{{ path('account_api_tokens') }}">{{ 'API Tokens'|trans({}, 'api_tokens') }}</a>
+        </div>
+        <div class="formRow">
             <button type="button" id="clear-private-data">{{ 'Clear Private Data'|trans }}</button>
             <span class="formFieldDescription">{{ 'Clear browser local and session storage including column sizing.'|trans }}</span>
         </div>

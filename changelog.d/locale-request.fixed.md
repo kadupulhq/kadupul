@@ -1,0 +1,1 @@
+- Ignore malformed language parameters and keep language links session-only without writing an unused user setting.

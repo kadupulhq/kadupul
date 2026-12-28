@@ -1045,7 +1045,7 @@ msgid "Clear Filters"
 msgstr "Xóa bộ lọc"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "Mặc định"
 
@@ -1879,7 +1879,7 @@ msgstr "Dữ liệu đầu vào cho phương thức dường như không đượ
 msgid "Data Profiles"
 msgstr "Hồ sơ dữ liệu"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "Truy vấn dữ liệu"
 
@@ -4574,8 +4574,8 @@ msgstr "Nhãn trục phải (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Chế độ ranh giới cứng nhắc (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Hàng"
 
@@ -8149,10 +8149,6 @@ msgstr "Không có tiêu chí tạo cây"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Không lên"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "Đối tượng"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11951,6 +11947,11 @@ msgstr "Plugin INFO phải khai báo phiên bản compat hợp lệ"
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "Plugin không thể được cài đặt."
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

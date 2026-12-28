@@ -115,7 +115,7 @@ function grow_dhtml_trees()
 
     html_validate_tree_vars();
 
-    print "<div class='cactiTreeSearch' style='white-space:nowrap'><span style='padding-right:4px;'>" . __('Search') . "</span><input type='text' class='ui-state-default ui-corner-all' id='searcher' style='padding:2px;font-size:12px;max-width:200px;' size='35'><hr></div>\n";
+    print "<div class='cactiTreeSearch' style='white-space:nowrap'><label for='searcher' style='padding-right:4px;'>" . __('Search') . "</label><input type='text' class='ui-state-default ui-corner-all' id='searcher' style='padding:2px;font-size:12px;max-width:200px;' size='35'><hr></div>\n";
 
     $dhtml_tree = create_dhtml_tree();
     if (cacti_sizeof($dhtml_tree)) {
@@ -1017,13 +1017,13 @@ function grow_right_pane_tree($tree_id, $leaf_id, $host_group_data)
 			<table class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Search');?>
+						<label for='rfilter'><?php print __('Search');?></label>
 					</td>
 					<td>
 						<input type='text' class='ui-state-default ui-corner-all' id='rfilter' size='55' value='<?php print html_escape_request_var('rfilter');?>'>
 					</td>
 					<td>
-						<?php print __('Template');?>
+						<label for='graph_template_id'><?php print __('Template');?></label>
 					</td>
 					<td>
 						<select id='graph_template_id' multiple style='opacity:0.1;overflow-y:auto;overflow-x:hide;height:0px;'>
@@ -1074,7 +1074,7 @@ function grow_right_pane_tree($tree_id, $leaf_id, $host_group_data)
 			<table class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Graphs');?>
+						<label for='graphs'><?php print __('Graphs');?></label>
 					</td>
 					<td>
 						<select id='graphs'>
@@ -1091,7 +1091,7 @@ function grow_right_pane_tree($tree_id, $leaf_id, $host_group_data)
 						</select>
 					</td>
 					<td>
-						<?php print __('Columns');?>
+						<label for='columns'><?php print __('Columns');?></label>
 					</td>
 					<td>
 						<select id='columns'>
@@ -1120,7 +1120,7 @@ function grow_right_pane_tree($tree_id, $leaf_id, $host_group_data)
 			<table class='filterTable'>
 				<tr id='timespan'>
 					<td>
-						<?php print __('Presets');?>
+						<label for='predefined_timespan'><?php print __('Presets');?></label>
 					</td>
 					<td>
 						<select id='predefined_timespan'>
@@ -1142,7 +1142,7 @@ function grow_right_pane_tree($tree_id, $leaf_id, $host_group_data)
 						</select>
 					</td>
 					<td>
-						<?php print __('From');?>
+						<label for='date1'><?php print __('From');?></label>
 					</td>
 					<td>
 						<span>
@@ -1151,7 +1151,7 @@ function grow_right_pane_tree($tree_id, $leaf_id, $host_group_data)
 						</span>
 					</td>
 					<td>
-						<?php print __('To');?>
+						<label for='date2'><?php print __('To');?></label>
 					</td>
 					<td>
 						<span>
@@ -1190,7 +1190,7 @@ function grow_right_pane_tree($tree_id, $leaf_id, $host_group_data)
 			<table class='filterTable'>
 				<tr id='realtime' style='display:none;'>
 					<td>
-						<?php print __('Window');?>
+						<label for='graph_start'><?php print __('Window');?></label>
 					</td>
 					<td>
 						<select id='graph_start'>
@@ -1202,7 +1202,7 @@ function grow_right_pane_tree($tree_id, $leaf_id, $host_group_data)
 						</select>
 					</td>
 					<td>
-						<?php print __('Refresh');?>
+						<label for='ds_step'><?php print __('Refresh');?></label>
 					</td>
 					<td>
 						<select id='ds_step'>

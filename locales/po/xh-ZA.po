@@ -1048,7 +1048,7 @@ msgid "Clear Filters"
 msgstr "Coca iZihluzo"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "Okusisiseko"
 
@@ -1882,7 +1882,7 @@ msgstr "IGalelo leDatha lendlela alibonakali luluhlu oluvumelekileyo (whiteliste
 msgid "Data Profiles"
 msgstr "Iiprofayili zeDatha"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "Imibuzo yeDatha"
 
@@ -4577,8 +4577,8 @@ msgstr "Ileyibhile ye-Axis yaseKunene (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Imo yeMida eQatha (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Imiqolo"
 
@@ -8152,10 +8152,6 @@ msgstr "Akukho Miqathango yokuDala uMthi"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Ayisebenzi (Not Up)"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "Izinto"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11954,6 +11950,11 @@ msgstr "I-Plugin INFO kufuneka ibhengeze uguqulelo oluhambelanayo olusebenzayo"
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "I-Plugin ayinakufakwa."
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

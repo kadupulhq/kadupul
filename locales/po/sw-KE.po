@@ -1048,7 +1048,7 @@ msgid "Clear Filters"
 msgstr "Safisha Vichujio"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "Chaguomsingi"
 
@@ -1882,7 +1882,7 @@ msgstr "Ingizo la Data kwa mbinu halionekani kuwa kwenye orodha iliyoidhinishwa.
 msgid "Data Profiles"
 msgstr "Wasifu wa Data"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "Hoja za Data"
 
@@ -4577,8 +4577,8 @@ msgstr "Lebo ya Mhimili wa Kulia (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Hali ya Mipaka Migumu (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Safu"
 
@@ -8152,10 +8152,6 @@ msgstr "Hakuna Vigezo vya Kuunda Mti"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Haiko Hewani"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "Vipengee"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11954,6 +11950,11 @@ msgstr "INFO ya Programu-jalizi ni lazima itangaze toleo halali linalooana"
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "Programu-jalizi haiwezi kusakinishwa."
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

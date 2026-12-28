@@ -1,0 +1,1 @@
+- Offer Disable and Uninstall for plugins awaiting an upgrade. Keep Uninstall hidden when another plugin requires them.

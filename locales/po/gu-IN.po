@@ -1048,7 +1048,7 @@ msgid "Clear Filters"
 msgstr "ફિલ્ટર સાફ કરો"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "મૂળભૂત"
 
@@ -1882,7 +1882,7 @@ msgstr "પદ્ધતિ માટેનું ડેટા ઇનપુટ �
 msgid "Data Profiles"
 msgstr "ડેટા પ્રોફાઇલ"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "ડેટા ક્વેરી"
 
@@ -4577,8 +4577,8 @@ msgstr "જમણી અક્ષનું લેબલ (--right-axis-label &lt;
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "કડક સીમા મોડ (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "પંક્તિઓ"
 
@@ -8152,10 +8152,6 @@ msgstr "કોઈ ટ્રી રચના માપદંડ નથી"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "અપ નથી"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "ઑબ્જેક્ટ્સ"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11954,6 +11950,11 @@ msgstr "પ્લગઇન INFO એ માન્ય compat સંસ્કરણ
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "પ્લગઇન ઇન્સ્ટોલ કરી શકાતું નથી."
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

@@ -1056,7 +1056,7 @@ msgid "Clear Filters"
 msgstr "Počisti filtre"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "Privzeto"
 
@@ -1890,7 +1890,7 @@ msgstr "Videti je, da vnos podatkov za metodo ni na seznamu dovoljenih."
 msgid "Data Profiles"
 msgstr "Profili podatkov"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "Podatkovne poizvedbe"
 
@@ -4585,8 +4585,8 @@ msgstr "Oznaka desne osi (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Način togih mej (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Vrstice"
 
@@ -8160,10 +8160,6 @@ msgstr "Ni meril za ustvarjanje drevesa"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Ne deluje"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "Objekti"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11962,6 +11958,11 @@ msgstr "INFO vtičnika mora deklarirati veljavno različico združljivosti"
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "Vtičnika ni mogoče namestiti."
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

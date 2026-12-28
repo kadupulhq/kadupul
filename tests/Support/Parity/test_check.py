@@ -181,6 +181,46 @@ class MetricTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     observations(events, report, 1)
 
+    def test_only_a_fresh_matching_pcov_pass_can_supply_a_driver_skip(self):
+        import tempfile
+        import time
+        from pathlib import Path
+        from unittest.mock import patch
+        from skips import MINIMUM, checked_run
+
+        with tempfile.TemporaryDirectory() as directory, patch.dict(MINIMUM, symfony=1):
+            events, junit, pcov, report = [Path(directory) / name for name in ("events", "xml", "pcov", "report")]
+            case = 'P\\Symfony\\WorkerIoCoverageTest::__pest_evaluable_sample#first'
+            end = 'PHPUnit Finished (Shell Exit Code: 0)\n'
+            skip = f'Test Skipped ({case})\nThe actual copied-worker collector requires PCOV.\n{end}'
+            passed = f'Test Passed ({case})\n{end}'
+            xml = """<testsuites><testsuite tests="1" skipped="1">
+                <testcase class="Symfony\\WorkerIoCoverageTest" name='sample with data set "first"'><skipped/></testcase>
+                </testsuite></testsuites>"""
+            success = xml.replace('skipped="1"', 'skipped="0"').replace('<skipped/>', '')
+            events.write_text(skip)
+            junit.write_text(xml)
+            pcov.write_text(passed)
+            report.write_text(success)
+            args = ('symfony', events, junit, 0, pcov, report)
+            self.assertEqual(checked_run(*args), 0)
+            with self.assertRaisesRegex(ValueError, "stale"):
+                checked_run('symfony', events, junit, time.time() + 60, pcov, report)
+            with self.assertRaisesRegex(ValueError, "both"):
+                checked_run('symfony', events, junit, 0, pcov)
+            for main, other, evidence in [
+                    (skip.replace("PCOV", "another driver"), passed, success),
+                    (skip.replace("PCOV.", "PCOV and an extra service."), passed, success),
+                    (skip, skip, xml),
+                    (skip, passed, success.replace("first", "second")),
+                    (skip, passed.replace("first", "second"), success.replace("first", "second")),
+                    (skip, passed.replace(end, ""), success)]:
+                events.write_text(main)
+                pcov.write_text(other)
+                report.write_text(evidence)
+                with self.assertRaises(ValueError):
+                    checked_run(*args)
+
     def test_unreviewed_skip_is_rejected(self):
         from skips import prerequisites, verify
         known = prerequisites()

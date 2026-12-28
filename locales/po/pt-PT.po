@@ -1049,7 +1049,7 @@ msgid "Clear Filters"
 msgstr "Limpar Filtros"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "Padrão"
 
@@ -1883,7 +1883,7 @@ msgstr "A entrada de dados para o método não parece estar na lista branca."
 msgid "Data Profiles"
 msgstr "Perfis de Dados"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "Consultas de dados"
 
@@ -4578,8 +4578,8 @@ msgstr "Etiqueta do eixo direito (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Modo de limites rígidos (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Linhas"
 
@@ -8153,10 +8153,6 @@ msgstr "Nenhum critério de criação de árvore"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Não Up"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "Objetivos"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11955,6 +11951,11 @@ msgstr "O INFO do plugin deve declarar uma versão compat válida"
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "O plugin não pode ser instalado."
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

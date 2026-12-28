@@ -1045,7 +1045,7 @@ msgid "Clear Filters"
 msgstr "清除篩選器"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "預設"
 
@@ -1879,7 +1879,7 @@ msgstr "此方式的資料輸入似乎不在白名單中。"
 msgid "Data Profiles"
 msgstr "資料設定檔"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "資料查詢"
 
@@ -4574,8 +4574,8 @@ msgstr "右側座標軸標籤 (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "固定邊界模式 (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "資料列數"
 
@@ -8149,10 +8149,6 @@ msgstr "無樹狀目錄建立準則"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "未上線"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "物件"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11951,6 +11947,11 @@ msgstr "外掛程式 INFO 必須宣告有效的相容版本 (compat version)"
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "無法安裝外掛程式。"
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

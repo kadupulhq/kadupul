@@ -654,7 +654,7 @@ function graph_view_list(\Twig\Environment $twig, GraphViewRequest $context): vo
             'clear' => __('Clear'), 'clearFilters' => __('Clear Filters'), 'view' => __('View'),
             'viewGraphs' => __('View Graphs'), 'report' => __('Report'), 'addReport' => __('Add to a Report'),
             'template' => __('Template'), 'all' => __('All Graphs & Templates'), 'none' => __('Not Templated'),
-            'graphs' => __('Graphs'), 'default' => __('Default')],
+            'graphs' => __('Rows'), 'default' => __('Default')],
     ];
     $filterTemplate = $twig->load('graphing/view_list_filters.html.twig');
     print $filterTemplate->renderBlock('search', $filterModel);
@@ -789,7 +789,7 @@ function graph_view_list(\Twig\Environment $twig, GraphViewRequest $context): vo
         print $nav;
     }
 
-    form_end();
+    form_end(false);
 
     print $twig->render('graphing/view_report_selection.html.twig', [
         'reports' => $reports, 'timespans' => $context->timespans, 'alignments' => $context->alignments,

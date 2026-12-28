@@ -1874,23 +1874,39 @@ function utility_php_sort_extensions($a, $b)
 }
 
 
-function utility_php_extensions()
+/**
+ * utility_php_cli_check - reads what the command-line PHP reports about itself
+ *
+ * @param string $section - extensions, recommends or optionals
+ *
+ * @return (array|null|false) The report, null when the command gave none, or
+ *   false when the configured path is not a PHP executable.
+ */
+function utility_php_cli_check($section)
 {
     global $config;
 
-    $php_binary = read_config_option('path_php_binary', true);
+    require_once __DIR__ . '/../src/Platform/Infrastructure/Legacy/LegacyComponentAutoloader.php';
+    \Kadupul\Platform\Infrastructure\Legacy\LegacyComponentAutoloader::register(dirname(__DIR__));
 
-    /* SECURITY: Validate the binary path prevents RCE if the database is compromised */
-    if (empty($php_binary) || !is_executable($php_binary) || !preg_match('/^php[0-9.]*(?:-cgi|-fpm)?(?:\.exe)?$/i', basename($php_binary))) {
+    $php_binary = (string) read_config_option('path_php_binary', true);
+
+    if (!\Kadupul\Platform\Infrastructure\Legacy\PhpCliCheck::accepts($php_binary)) {
         cacti_log('ERROR: Invalid or non-executable PHP binary path configured: ' . $php_binary, false, 'SYSTEM');
 
-        return array();
+        return false;
     }
 
-    $php      = cacti_escapeshellcmd($php_binary);
-    $php_file = cacti_escapeshellarg($config['base_path'] . '/install/cli_check.php') . ' extensions';
-    $json     = shell_exec($php . ' -q ' . $php_file);
-    $ext = @json_decode($json, true);
+    return (new \Kadupul\Platform\Infrastructure\Legacy\PhpCliCheck($config['base_path']))->report($php_binary, $section);
+}
+
+function utility_php_extensions()
+{
+    $ext = utility_php_cli_check('extensions');
+
+    if ($ext === false) {
+        return array();
+    }
 
     utility_php_verify_extensions($ext, 'web');
     utility_php_set_installed($ext);
@@ -1946,22 +1962,13 @@ function utility_php_verify_extensions(&$extensions, $source)
 
 function utility_php_recommends()
 {
-    global $config;
+    $cli = utility_php_cli_check('recommends');
 
-    $php_binary = read_config_option('path_php_binary', true);
-
-    /* SECURITY: Validate the binary path prevents RCE if the database is compromised */
-    if (empty($php_binary) || !is_executable($php_binary) || !preg_match('/^php[0-9.]*(?:-cgi|-fpm)?(?:\.exe)?$/i', basename($php_binary))) {
-        cacti_log('ERROR: Invalid or non-executable PHP binary path configured: ' . $php_binary, false, 'SYSTEM');
-
+    if ($cli === false) {
         return array();
     }
 
-    $php      = cacti_escapeshellcmd($php_binary);
-    $php_file = cacti_escapeshellarg($config['base_path'] . '/install/cli_check.php') . ' recommends';
-    $json     = shell_exec($php . ' -q ' . $php_file);
-    $ext = array('web' => '', 'cli' => '');
-    $ext['cli'] = @json_decode($json, true);
+    $ext = array('web' => '', 'cli' => $cli);
 
     utility_php_verify_recommends($ext['web'], 'web');
     utility_php_set_recommends_text($ext);
@@ -2020,7 +2027,9 @@ function utility_php_verify_recommends(&$recommends, $source)
     $execute_time   = ini_get('max_execution_time');
     $timezone       = ini_get('date.timezone');
 
-    $cfg_values     = parse_ini_file(get_cfg_var('cfg_file_path'));
+    // PHP can run without a php.ini, and parse_ini_file() throws on an empty name.
+    $cfg_file       = get_cfg_var('cfg_file_path');
+    $cfg_values     = $cfg_file === false ? array() : parse_ini_file($cfg_file);
     $cfg_mem_limit  = empty($cfg_values['memory_limit']) ? '' : $cfg_values['memory_limit'];
     $cfg_timezone   = empty($cfg_values['date.timezone']) ? '' : $cfg_values['date.timezone'];
     $cfg_max_exec   = empty($cfg_values['max_execution_time']) ? '' : $cfg_values['max_execution_time'];
@@ -2082,21 +2091,11 @@ function utility_php_set_recommends_text(&$recs)
 
 function utility_php_optionals()
 {
-    global $config;
+    $opt = utility_php_cli_check('optionals');
 
-    $php_binary = read_config_option('path_php_binary', true);
-
-    /* SECURITY: Validate the binary path prevents RCE if the database is compromised */
-    if (empty($php_binary) || !is_executable($php_binary) || !preg_match('/^php[0-9.]*(?:-cgi|-fpm)?(?:\.exe)?$/i', basename($php_binary))) {
-        cacti_log('ERROR: Invalid or non-executable PHP binary path configured: ' . $php_binary, false, 'SYSTEM');
-
+    if ($opt === false) {
         return array();
     }
-
-    $php      = cacti_escapeshellcmd($php_binary);
-    $php_file = cacti_escapeshellarg($config['base_path'] . '/install/cli_check.php') . ' optionals';
-    $json     = shell_exec($php . ' -q ' . $php_file);
-    $opt = @json_decode($json, true);
 
     utility_php_verify_optionals($opt, 'web');
     utility_php_set_installed($opt);

@@ -69,3 +69,45 @@ function legacyCounts(array $ranges): array
         ->toHaveCount(count($ranges));
     return array_combine($ranges, $counts);
 }
+
+test('a queued host ending in 255 is valid inside a wider subnet', function (): void {
+    $root = dirname(__DIR__, 2);
+    $network = (string) file_get_contents($root . '/lib/api_automation.php');
+    $poller = (string) file_get_contents($root . '/poller_automation.php');
+    $code = <<<'PHP'
+namespace DiscoveryQueueFixture;
+const POLLER_VERBOSITY_MEDIUM = 3;
+function db_fetch_row_prepared($sql, $params) {
+    if (str_contains($sql, 'FROM automation_networks')) {
+        return ['name' => 'fixture', 'dns_servers' => '', 'enable_netbios' => ''];
+    }
+    if (str_contains($sql, 'FROM automation_ips')) {
+        return array_shift($GLOBALS['queue']) ?? [];
+    }
+    return [];
+}
+function db_fetch_cell_prepared($sql, $params) { return 'run'; }
+function db_fetch_assoc($sql) { return []; }
+function db_execute_prepared($sql, $params) {}
+function cacti_sizeof($items) { return count($items); }
+function cacti_log(...$args) {}
+function automation_get_pid() { return 'fixture'; }
+function automation_debug($message) {}
+function gethostbyaddr($ip) { return $ip; }
+// Stop at the queue transition before the worker creates a network client.
+function markIPRunning($ip, $network) { echo $ip; exit(0); }
+function markIPDone($ip, $network) {}
+PHP;
+    $code .= test_php_function_source($network, 'automation_get_next_host')
+        . test_php_function_source($poller, 'discoverDevices') . <<<'PHP'
+$ip = automation_get_next_host('192.0.2.1', 510, 254, '192.0.2.0/23');
+$GLOBALS['queue'] = [['ip_address' => '255.255.255.255'], ['ip_address' => $ip]];
+discoverDevices(1, 1);
+PHP;
+    expect(DiscoveryRange::addresses('192.0.2.0/23'))->toBe(510)
+        ->and(DiscoveryRange::addresses('192.0.2.0-2001:db8::1'))->toBeNull()
+        ->and(DiscoveryRange::addresses('192.0.2.1-'))->toBeNull();
+    $result = test_php_run([PHP_BINARY, '-d', 'display_errors=stderr', '-r', $code]);
+    expect($result['status'])->toBe(0, $result['err'])
+        ->and($result['out'])->toBe('192.0.2.255');
+});

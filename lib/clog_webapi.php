@@ -506,7 +506,7 @@ function filter($clogAdmin, $selectedFile)
 			<table class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('File');?>
+						<label for='filename'><?php print __('File');?></label>
 					</td>
 					<td>
 						<select id='filename'>
@@ -533,7 +533,7 @@ function filter($clogAdmin, $selectedFile)
 						</select>
 					</td>
 					<td>
-						<?php print(get_request_var('reverse') == 1 ? __('Tail Lines') : __('Head Lines'));?>
+						<label for='tail_lines'><?php print(get_request_var('reverse') == 1 ? __('Tail Lines') : __('Head Lines'));?></label>
 					</td>
 					<td>
 						<select id='tail_lines'>
@@ -560,7 +560,7 @@ function filter($clogAdmin, $selectedFile)
 			<table class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Type');?>
+						<label for='message_type'><?php print __('Type');?></label>
 					</td>
 					<td>
 						<select id='message_type'>
@@ -596,7 +596,7 @@ function filter($clogAdmin, $selectedFile)
 						</select>
 					</td>
 					<td>
-						<?php print __('Display');?>
+						<label for='reverse'><?php print __('Display');?></label>
 					</td>
 					<td>
 						<select id='reverse'>
@@ -605,7 +605,7 @@ function filter($clogAdmin, $selectedFile)
 						</select>
 					</td>
 					<td>
-						<?php print __('Refresh');?>
+						<label for='refresh'><?php print __('Refresh');?></label>
 					</td>
 					<td>
 						<select id='refresh'>
@@ -625,7 +625,7 @@ function filter($clogAdmin, $selectedFile)
 			<table class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Search');?>
+						<label for='matches' id='log-search-label'><?php print __('Search');?></label>
 					</td>
 					<td>
 						<select id='matches'>
@@ -634,7 +634,7 @@ function filter($clogAdmin, $selectedFile)
 						</select>
 					</td>
 					<td>
-						<input type='text' class='ui-state-default ui-corner-all' id='rfilter' size='75' value='<?php print html_escape_request_var('rfilter');?>'>
+						<input type='text' class='ui-state-default ui-corner-all' id='rfilter' aria-labelledby='log-search-label' size='75' value='<?php print html_escape_request_var('rfilter');?>'>
 					</td>
 				</tr>
 			</table>
@@ -642,7 +642,7 @@ function filter($clogAdmin, $selectedFile)
 		<script type='text/javascript' <?php print CactiSecureHeaders::getNonceAttribute();?>>
 
 		$(function() {
-			$('#rfilter, #reverse, #refresh, #message_type, #filename, #tail_lines, #matches').on('change', function() {
+			$('#reverse, #refresh, #message_type, #filename, #tail_lines, #matches').on('change', function() {
 				applyFilter();
 			});
 

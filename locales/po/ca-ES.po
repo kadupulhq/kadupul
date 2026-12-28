@@ -1048,7 +1048,7 @@ msgid "Clear Filters"
 msgstr "Neteja els filtres"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "Per defecte"
 
@@ -1882,7 +1882,7 @@ msgstr "L'entrada de dades del mètode no sembla estar a la llista d'admesos."
 msgid "Data Profiles"
 msgstr "Perfils de dades"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "Consultes de dades"
 
@@ -4577,8 +4577,8 @@ msgstr "Etiqueta de l'eix dret (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Mode de límits rígids (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Files"
 
@@ -8152,10 +8152,6 @@ msgstr "Cap criteri de creació d'arbres"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "No actiu"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "Objectes"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11954,6 +11950,11 @@ msgstr "L'INFO del connector ha de declarar una versió de compatibilitat vàlid
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "No es pot instal·lar el connector."
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

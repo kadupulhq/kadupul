@@ -1048,7 +1048,7 @@ msgid "Clear Filters"
 msgstr "फिल्टर्स साफ करा"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "डीफॉल्ट"
 
@@ -1882,7 +1882,7 @@ msgstr "या पद्धतीसाठी डेटा इनपुट व�
 msgid "Data Profiles"
 msgstr "डेटा प्रोफाइल्स"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "डेटा क्वेरीज"
 
@@ -4577,8 +4577,8 @@ msgstr "उजवा अक्ष लेबल (--right-axis-label &lt;string&gt
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "कठोर सीमा मोड (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "पंक्ती"
 
@@ -8152,10 +8152,6 @@ msgstr "ट्री निर्मितीचे कोणतेही नि
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "सक्रिय नाही"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "ऑब्जेक्ट्स"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11954,6 +11950,11 @@ msgstr "प्लगइन INFO ने वैध compat आवृत्ती �
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "प्लगइन इन्स्टॉल केले जाऊ शकत नाही."
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

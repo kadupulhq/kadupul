@@ -65,7 +65,7 @@ final class AddGraphsLegacyArguments extends LegacyArguments
             if ($option === null) {
                 return [[], $this->special($flag)];
             }
-            if ($takesValue && str_contains($argument, '=') && $value === '') {
+            if ($takesValue && $flag !== '--snmp-value-regex' && str_contains($argument, '=') && $value === '') {
                 continue;
             }
             $seen[$flag] = ($seen[$flag] ?? 0) + 1;

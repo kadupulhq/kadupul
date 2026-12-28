@@ -1048,7 +1048,7 @@ msgid "Clear Filters"
 msgstr "Hanagura imiyunguruzo"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "Mburabuzi"
 
@@ -1882,7 +1882,7 @@ msgstr "Iyinjiza ry'amakuru ry'ubu buryo ntirigaragara ku rutonde rwemewe."
 msgid "Data Profiles"
 msgstr "Imiterere y'amakuru"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "Amabaza y'amakuru"
 
@@ -4577,8 +4577,8 @@ msgstr "Inyandiko y'umurongo fatizo w'iburyo (--right-axis-label &lt;string&gt;)
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Uburyo bw'imipaka idahinduka (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Imirongo"
 
@@ -8152,10 +8152,6 @@ msgstr "Nta bisabwa byo kurema igiti"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Ntikikora"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "Ibintu"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11954,6 +11950,11 @@ msgstr "INFO y'umugereka igomba kugaragaza verisiyo ihuye yemewe"
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "Umugereka ntushobora gushyirwamo."
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

@@ -877,13 +877,11 @@ now applies.
 
 #### Decisions recorded for step 1
 
-- **`?language=` (decision 1).** Kept exactly. A requested or forced language
-  that names a known locale clears `sess_current_date1`/`sess_current_date2`,
-  calls `set_user_setting('language', …)` and, through the normal session write,
-  sets `sess_user_language`. Nothing reads a user setting named `language`; the
-  profile reads and writes `user_language`. So the parameter lasts only for the
-  session, and the write that nothing reads stays until it is decided
-  separately.
+- **`?language=` (decision 1).** A valid request or forced language clears
+  `sess_current_date1` and `sess_current_date2` and changes the session
+  language. The profile owns the saved `user_language` preference. Language
+  links leave it unchanged and no longer write an unused `language` setting.
+  Non-string request values follow the same fallback order as an absent value.
 - **Accept-Language (decision 2), the one intentional behaviour change.** Legacy
   pages used only the header's first comma-separated entry, untrimmed and with
   its parameters, through `repair_locale()`. Both paths now read the header as an

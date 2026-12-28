@@ -1,0 +1,49 @@
+/* SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@media print {
+	/* The screen layout scrolls inside a fixed-height pane. Print the entire archive list. */
+	:is(html, body, #cactiContent, #navigation_right, #main):has(.graphDetailView) {
+		height: auto !important;
+		max-height: none !important;
+		overflow: visible !important;
+	}
+
+	body:has(.graphDetailView) :is(#cactiPageHead, #breadCrumbBar, .cactiShadow, #navigation, .pace) {
+		display: none !important;
+	}
+
+	#cactiContent:has(.graphDetailView) {
+		padding-top: 0;
+	}
+
+	.graphDetailView,
+	.graphDetailView .graphWrapperOuter {
+		table-layout: fixed;
+		width: 100%;
+	}
+
+	.graphDetailView .tableHeader {
+		break-after: avoid;
+	}
+
+	.graphDetailView .tableRowGraph {
+		break-inside: avoid;
+	}
+
+	.graphDetailView .graphWrapper {
+		max-width: 100%;
+		height: auto !important;
+		margin-inline: auto;
+	}
+
+	/* Keep transparent graph legends readable when the theme uses light text. */
+	.graphDetailView .graphimage {
+		background-color: var(--graph-print-background, var(--background-content, #f3f3f3));
+		print-color-adjust: exact;
+		-webkit-print-color-adjust: exact;
+		max-width: 100%;
+		height: auto !important;
+	}
+}

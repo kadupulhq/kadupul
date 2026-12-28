@@ -1044,7 +1044,7 @@ msgid "Clear Filters"
 msgstr "Kpochaa Nzacha"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "Ndabere"
 
@@ -1878,7 +1878,7 @@ msgstr "Ntinye Data maka ụzọ ahụ adịghị ka ọ dị na ndepụta nkwad
 msgid "Data Profiles"
 msgstr "Profaịlụ Data"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "Ajụjụ Data"
 
@@ -4573,8 +4573,8 @@ msgstr "Akara Axis Aka Nri (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Ọnọdụ Oke Siri Ike (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Ahịrị"
 
@@ -8148,10 +8148,6 @@ msgstr "Enweghị Ụkpụrụ Mmepụta Osisi"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Adịghị Elu"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "Ihe"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11950,6 +11946,11 @@ msgstr "Plugin INFO ga-ekwupụtarịrị ụdị compat ziri ezi"
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "Enweghị ike ịwụnye Plugin."
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

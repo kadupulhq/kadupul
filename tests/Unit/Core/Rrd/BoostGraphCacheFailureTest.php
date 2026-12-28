@@ -7,8 +7,10 @@ namespace BoostGraphCacheFailureTest;
 
 require_once dirname(__DIR__, 3) . '/Helpers/PhpSource.php';
 eval('namespace ' . __NAMESPACE__ . ';' . \test_php_function_source(file_get_contents(dirname(__DIR__, 4) . '/lib/boost.php'), 'boost_graph_cache_check'));
-function set_error_handler(...$args) {}
-function restore_error_handler() {}
+// The handler is installed by its global name.
+if (!\function_exists('boost_error_handler')) {
+    eval('function boost_error_handler(...$arguments) { return false; }');
+}
 function boost_poller_id_check()
 {
     return true;
@@ -48,9 +50,9 @@ test('a failed Boost source cannot cancel a successful source and serve stale ca
     $GLOBALS['cache_results'] = $results;
     $graph = array();
     try {
-        expect(boost_graph_cache_check(1, 1, false, $graph))->toBeFalse();
+        expect(boost_graph_cache_check(1, 1, false, $graph))->toBeFalse()
+            ->and(error_reporting())->toBe($reporting);
     } finally {
-        error_reporting($reporting);
         $GLOBALS['config'] = $saved;
         unset($GLOBALS['cache_results']);
         unlink($directory . '/poller.php');
