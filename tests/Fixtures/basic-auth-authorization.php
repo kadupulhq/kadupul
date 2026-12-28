@@ -248,6 +248,10 @@ if (str_starts_with($mode, 'realtime')) {
         {
             return !isset($_REQUEST[$name]) || $_REQUEST[$name] === '';
         }
+        function set_request_var($name, $value)
+        {
+            $_REQUEST[$name] = $value;
+        }
         function load_current_session_value($name, $session, $default)
         {
             $_REQUEST[$name] = $_REQUEST[$name] ?? $_SESSION[$session] ?? $default;
