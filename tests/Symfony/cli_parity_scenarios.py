@@ -71,21 +71,98 @@ def clock_free(lines, marker):
     return [CLOCK.sub(r'\1 HH:MM:SS - ', line) for line in lines if marker in line]
 
 
+def save_settings(harness, predicate="name='admin_user'"):
+    # Batch mode escapes tabs, newlines and backslashes. Read both columns as hex
+    # so absent rows, empty strings and escaped characters all round-trip.
+    rows = harness.sql(f"SELECT HEX(name), HEX(value) FROM settings WHERE {predicate}")
+    return predicate, [tuple(row.split('\t')) for row in rows.splitlines()]
+
+
+def restore_settings(harness, snapshot):
+    predicate, rows = snapshot
+    inserts = []
+    for name, value in rows:
+        if not all(re.fullmatch(r'(?:[0-9A-F]{2})*', part) for part in (name, value)):
+            raise ValueError('Invalid saved setting bytes')
+        inserts.append(f"INSERT INTO settings (name,value) VALUES (UNHEX('{name}'),UNHEX('{value}'));")
+    harness.sql(f"DELETE FROM settings WHERE {predicate};" + ''.join(inserts))
+
+
+def verify_collector(harness, check):
+    """Exercise both routes using a separate primary schema on the disposable database."""
+    config = f'{ROOT}/include/config.php'
+    primary = 'kadupulanalyzemain'
+    harness.sql(f'CREATE DATABASE {primary} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci')
+    try:
+        harness.sql(f"GRANT SELECT, INSERT ON {primary}.* TO 'cactiuser'@'%'")
+        try:
+            harness.compose('exec', '-T', 'db', 'bash', '-ec',
+                            'set -o pipefail; export MYSQL_PWD="$MARIADB_ROOT_PASSWORD"; '
+                            f'mariadb-dump -uroot cacti | mariadb -uroot {primary}')
+            harness.sql(f'CREATE TABLE {primary}.analyze_primary_only (id INT PRIMARY KEY)')
+            backup = harness.command('mktemp', check=True)['stdout'].strip()
+            try:
+                harness.command('cp', config, backup, check=True)
+            except Exception:
+                harness.command('unlink', backup, check=True)
+                raise
+            try:
+                # Reuse the fixture connection settings without copying credentials into the test.
+                override = f"""
+$poller_id = 2;
+$rdatabase_default = '{primary}';
+$rdatabase_type = $database_type;
+$rdatabase_hostname = $database_hostname;
+$rdatabase_port = $database_port;
+$rdatabase_username = $database_username;
+$rdatabase_password = $database_password;
+"""
+                harness.command('php', '-r', 'exit(file_put_contents($argv[1], $argv[2], FILE_APPEND) === false ? 1 : 0);',
+                                config, override, check=True)
+                for target, args in [('Main', []), ('Local', ['--local'])]:
+                    original = run(harness, ORIGINAL, args)
+                    shim = run(harness, SHIM, args)
+                    # The frozen script names the local schema in SHOW TABLES even after switching.
+                    # The shim enumerates the selected schema, so only its primary run sees the extra table.
+                    marker = "NOTE: Analyzing Table -> 'analyze_primary_only' Successful\n"
+                    expected = 1 if target == 'Main' else 0
+                    check(shim['exit'] == original['exit'] == 0 and shim['stderr'] == original['stderr'] == ''
+                          and f'NOTE: Repairing Tables for {target} Database\n' in shim['stdout']
+                          and "NOTE: Analyzing Table -> 'settings' Successful\n" in shim['stdout']
+                          and shim['stdout'].count(marker) == expected
+                          and shim['stdout'].replace(marker, '') == original['stdout'],
+                          f'analyze collector selects the {target} database')
+            finally:
+                harness.command('cp', backup, config, check=True)
+                harness.command('unlink', backup, check=True)
+        finally:
+            harness.sql(f"REVOKE SELECT, INSERT ON {primary}.* FROM 'cactiuser'@'%'")
+    finally:
+        harness.sql(f'DROP DATABASE {primary}')
+
+
 def verify_cli_parity(harness, check):
     install_original(harness)
     admin = harness.sql("SELECT id FROM user_auth WHERE username='admin'").strip()
-    saved = harness.sql("SELECT value FROM settings WHERE name='admin_user'")
+    saved = save_settings(harness)
     try:
+        sample = '615C6209630A640D65'
+        harness.sql(f"REPLACE INTO settings (name,value) VALUES ('admin_user',UNHEX('{sample}'))")
+        probe = save_settings(harness)
+        harness.sql("DELETE FROM settings WHERE name='admin_user'")
+        restore_settings(harness, probe)
+        check(harness.sql("SELECT HEX(value) FROM settings WHERE name='admin_user'").strip() == sample,
+              'CLI settings restore backslashes and control characters byte for byte')
+
         # With no --as the command acts as settings.admin_user, as the web
         # installer records it, so every shim case needs that row.
         harness.sql(f"REPLACE INTO settings (name,value) VALUES ('admin_user','{admin}')")
         verify_cases(harness, check)
+        verify_collector(harness, check)
         verify_shim_only(harness, check)
         verify_absent_admin_user(harness, check, admin)
     finally:
-        harness.sql("DELETE FROM settings WHERE name='admin_user'")
-        for value in saved.splitlines():
-            harness.sql(f"INSERT INTO settings (name,value) VALUES ('admin_user',CONVERT(UNHEX('{value.encode().hex()}') USING utf8mb4))")
+        restore_settings(harness, saved)
 
 
 def verify_tree_cli(harness, check):

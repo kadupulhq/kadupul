@@ -99,6 +99,20 @@ def measurements(index, expected):
     return results
 
 
+def service_configuration(expected):
+    """Run the full Symfony suite, instrumenting exactly the files measured by this gate."""
+    config = ET.parse(ROOT / "phpunit-symfony.xml")
+    include = config.find("source/include")
+    if include is None or not expected:
+        raise ValueError("missing domain coverage scope")
+    include.clear()
+    for path in sorted(expected):
+        source = include.makeelement("file", {})
+        source.text = path
+        include.append(source)
+    return config
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--list", action="store_true")
@@ -113,8 +127,13 @@ def main():
         print("No new domain files in this migration. Line and branch gates are not applicable.")
         return
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    with tempfile.TemporaryDirectory(prefix="kadupul-service-") as folder:
-        subprocess.run(["php", "tests/vendor/bin/pest", "--test-directory=.", "--configuration", "phpunit-symfony.xml",
+    # Keep bootstrap and test paths relative to the original configuration.
+    with (tempfile.TemporaryDirectory(prefix="kadupul-service-") as folder,
+          tempfile.NamedTemporaryFile(dir=ROOT, suffix=".xml") as config):
+        service_configuration(expected).write(config, encoding="utf-8")
+        config.flush()
+        subprocess.run(["php", "-d", "auto_prepend_file=tests/Support/Parity/domain_coverage.php",
+                        "tests/vendor/bin/pest", "--test-directory=.", "--configuration", config.name,
                         "--fail-on-empty-test-suite", "--branch-coverage", "--coverage-xml", folder,
                         "--fail-on-warning", "--fail-on-risky", "--fail-on-incomplete"], cwd=ROOT, check=True)
         files = measurements(Path(folder) / "index.xml", expected)

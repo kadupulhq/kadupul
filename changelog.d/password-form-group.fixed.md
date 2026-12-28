@@ -1,0 +1,1 @@
+- Group the change-password fields under a named legend and mark the layout table as presentational.

@@ -7,7 +7,9 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests\GraphViewerAdmission;
 
+use Kadupul\Graphing\Infrastructure\Clock\SymfonyClock;
 use Kadupul\Graphing\Infrastructure\Legacy\GraphDisplayPage;
+use Kadupul\Graphing\Infrastructure\Legacy\NativeGraphDetail;
 use Kadupul\Graphing\Infrastructure\Legacy\GraphViewRequest;
 use Kadupul\Graphing\Infrastructure\Legacy\RealtimeGraphRequest;
 use Kadupul\Graphing\Infrastructure\Symfony\Controller\GraphDisplayController;
@@ -76,10 +78,11 @@ test('admission is bound to the physical pages context and actor', function (): 
 test('controllers refuse a request without the physical page context', function (): void {
     $twig = new Environment(new ArrayLoader());
     $display = new GraphDisplayController();
+    $detail = new NativeGraphDetail(new SymfonyClock(new \Symfony\Component\Clock\MockClock()), $twig);
     $mismatched = new Request(attributes: [GraphDisplayPage::class => GraphDisplayPage::Export, 'graph_display_actor' => 3]);
     $responses = [
-        $display->detail(new Request(), $twig),
-        $display->detail($mismatched, $twig),
+        $display->detail(new Request(), $detail, $twig),
+        $display->detail($mismatched, $detail, $twig),
         $display->export(new Request(), $twig),
         $display->export(new Request(attributes: [GraphDisplayPage::class => GraphDisplayPage::Export, 'graph_display_actor' => '3']), $twig),
         (new GraphViewController())(new Request(attributes: [GraphViewRequest::class => new GraphViewRequest('list', 0, [], [], [], [])]), $twig),

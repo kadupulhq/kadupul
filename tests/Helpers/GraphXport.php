@@ -97,7 +97,7 @@ function runExportResponse(mixed $result, array $query = [], string $method = 'P
             for ($attempt = 0; $attempt < 1000 && glob($work . '/coverage/*.coverage.json') === []; $attempt++) {
                 usleep(10000);
             }
-            \Kadupul\Tests\GraphViewerCoverageRegistration::admit($coverage, $work . '/coverage', $scenario, ['graph_xport.php', 'lib/graph_display.php'], 1);
+            \Kadupul\Tests\GraphViewerCoverageRegistration::admit($coverage, $work . '/coverage', $scenario, ['graph_xport.php', 'src/Graphing/Infrastructure/Legacy/NativeGraphDisplay.php'], 1);
         }
         return [$body, $headers, $producer];
     } finally {

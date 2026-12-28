@@ -5,6 +5,10 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
+use Kadupul\Graphing\Infrastructure\Legacy\GraphDisplayPage;
+use Kadupul\Graphing\Infrastructure\Legacy\NativeGraphDisplay;
+use Kadupul\Platform\Infrastructure\Legacy\NativePageForwarder;
+
 /* since we'll have additional headers, tell php when to flush them */
 ob_start();
 
@@ -26,8 +30,7 @@ get_filter_request_var('stdout');
 ob_end_clean();
 
 cacti_session_close();
-require_once __DIR__ . '/lib/graph_display.php';
-graph_display_forward(\Kadupul\Graphing\Infrastructure\Legacy\GraphDisplayPage::Export);
+NativePageForwarder::forward(NativeGraphDisplay::request(GraphDisplayPage::Export));
 
 /**
  * Neutralize CSV/DDE formula injection and apply RFC 4180 quoting for a single

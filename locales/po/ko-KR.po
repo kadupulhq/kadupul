@@ -883,67 +883,67 @@ msgstr "화이트리스트 확인에 실패했습니다. CLI 스크립트 input_
 msgid "White List Verification Succeeded."
 msgstr "화이트리스트 확인이 성공했습니다."
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "CSV Export"
 msgstr "CSV"
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Click to view just this Graph in Real-time"
 msgstr "실시간으로 이 그래프만 보려면 클릭하십시오"
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Edit Graph Template"
 msgstr "그래프 템플릿 편집"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "GRAPH DOES NOT EXIST"
 msgstr "그래프가 존재하지 않습니다"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Data"
 msgstr "그래프 데이터"
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Graph Details, Zooming and Debugging Utilities"
 msgstr "그래프 세부 정보, 확대 / 축소 및 디버깅 유틸리티"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Source/Properties"
 msgstr "그래프 소스 / 속성"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Utility View"
 msgstr "그래프 유틸리티보기"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "Not Checked"
 msgstr "체크되지 않음"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Command:"
 msgstr "RRDtool 명령 :"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool 그래프 구문"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Says:"
 msgstr "RRDtool 말한다 :"
 
-#: graph.php
+#: templates/graphing/display/messages.txt.twig
 msgid "The Graph you requested does not exist."
 msgstr "요청한 그래프가 존재하지 않습니다."
 
-#: graph.php
+#: templates/graphing/display/messages.txt.twig
 msgid "This Graph has no stored data to zoom into."
 msgstr "이 그래프에는 확대할 저장된 데이터가 없습니다."
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/overview-script.html.twig
 msgid "Utility View"
 msgstr "유틸리티보기"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Viewing Graph"
 msgstr "그래프보기"
 
@@ -985,7 +985,7 @@ msgstr "이미지 캐시 디렉토리가 존재하지 않습니다. 먼저 그�
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "이미지 캐시 디렉토리에 쓸 수 없습니다. 권한을 설정하고 다른 실시간 그래프를 열어보십시오."
 
-#: graph_realtime.php lib/graph_media.php lib/rrd.php
+#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul Poller는 아직 운영되지 않았습니다."
 

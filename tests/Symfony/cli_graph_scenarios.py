@@ -10,7 +10,7 @@ the differences.
 import re
 import time
 
-from cli_parity_scenarios import QUIET, ROOT, clock_free, install_original, normalise, run
+from cli_parity_scenarios import QUIET, ROOT, clock_free, install_original, normalise, run, restore_settings, save_settings
 
 PREFIX = 'kadupul_parity_graph_'
 HOST_SELECTOR = 'tests/Fixtures/legacy-cli/reapply_names.php'
@@ -1309,7 +1309,7 @@ def rebuild_setup(harness):
         added = run(harness, ADD_DS_SHIM, [f'--host-id={device}', f"--data-template-id={ids['data_template']}"])
         if added['exit'] != 0:
             raise RuntimeError('rebuild_poller_cache seed failed: ' + added['stdout'] + added['stderr'])
-    saved = harness.sql("SELECT name, value FROM settings WHERE name IN ('path_php_binary', 'commands_processes')")
+    saved = save_settings(harness, "name IN ('path_php_binary', 'commands_processes')")
     php = harness.command('sh', '-c', 'command -v php')['stdout'].strip()
     # The master starts its children through this binary; the setting is put back afterwards.
     harness.sql(f"REPLACE INTO settings (name, value) VALUES ('path_php_binary', '{php}'); DELETE FROM settings WHERE name = 'commands_processes'")
@@ -1331,10 +1331,7 @@ def rebuild_teardown(harness, saved=None):
         f'DELETE FROM host WHERE id BETWEEN {first} AND {last}; '
         f"DELETE FROM data_template WHERE id = {ids['data_template']}")
     if saved is not None:
-        harness.sql("DELETE FROM settings WHERE name IN ('path_php_binary', 'commands_processes')")
-        for line in saved.splitlines():
-            name, _, value = line.partition('\t')
-            harness.sql(f"INSERT INTO settings (name, value) VALUES ('{name}', CONVERT(UNHEX('{value.encode().hex()}') USING utf8mb4))")
+        restore_settings(harness, saved)
 
 
 def rebuild_stale(harness):
@@ -2104,7 +2101,7 @@ def verify_poe_cases(harness, check):
 
 def verify_poe_differences(harness, check):
     rrdtool = poe_rrdtool(harness)
-    saved = harness.sql("SELECT value FROM settings WHERE name = 'path_rrdtool'")
+    saved = save_settings(harness, "name = 'path_rrdtool'")
     try:
         # Without an rrdtool path the original died with an uncaught ValueError (exit 255) and printed nothing useful; the worker reports it.
         harness.sql("REPLACE INTO settings (name, value) VALUES ('path_rrdtool', '')")
@@ -2126,9 +2123,7 @@ def verify_poe_differences(harness, check):
         # The worker does not inherit this run's display_errors=0, so PHP's own warning about the missing binary reaches stdout, as it does for the original on a default ini.
         check(original['exit'] == native['exit'] == 1 and original['stderr'] == native['stderr'] and PHP_WARNING.sub('', native['stdout']) == original['stdout'], 'an rrdtool that cannot start fails the same way')
     finally:
-        harness.sql("DELETE FROM settings WHERE name = 'path_rrdtool'")
-        for value in saved.splitlines():
-            harness.sql(f"INSERT INTO settings (name, value) VALUES ('path_rrdtool', CONVERT(UNHEX('{value.encode().hex()}') USING utf8mb4))")
+        restore_settings(harness, saved)
     # The web has no page for this; data_sources.php, realm 3, is the nearest, and graph management alone is not enough.
     poe_seed(harness, queued=(2,), orphan=True)
     seeded = poe_rows(harness)
@@ -2332,7 +2327,7 @@ def verify_graph_parity(harness, check):
     install_original(harness, TREE_ORIGINAL)
     install_original(harness, ADD_GRAPHS_ORIGINAL)
     admin = harness.sql("SELECT id FROM user_auth WHERE username='admin'").strip()
-    saved = harness.sql("SELECT value FROM settings WHERE name='admin_user'")
+    saved = save_settings(harness)
     rebuild_saved = None
     try:
         # With no --as the shim acts as settings.admin_user, which needs
@@ -2385,6 +2380,4 @@ def verify_graph_parity(harness, check):
         add_graphs_reset(harness)
         add_query_reset(harness)
         remove_reset(harness)
-        harness.sql("DELETE FROM settings WHERE name='admin_user'")
-        for value in saved.splitlines():
-            harness.sql(f"INSERT INTO settings (name,value) VALUES ('admin_user',CONVERT(UNHEX('{value.encode().hex()}') USING utf8mb4))")
+        restore_settings(harness, saved)

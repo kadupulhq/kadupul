@@ -1,4 +1,5 @@
 {# SPDX-License-Identifier: GPL-2.0-or-later #}
+{% trans_default_domain 'console' %}
 <script type='text/javascript' nonce="{{ nonce }}">
 
 	var originalWidth = null;
@@ -72,7 +73,7 @@
 				'&graph_end='+graph_end)
 				.done(function(data) {
 					$('#main').html(data);
-					$('#breadcrumbs').append($('<li>').append($('<a>', {id: 'nav_util', href: '#'}).text('{{ labels.utility|e('js') }}')));
+					$('#breadcrumbs').append($('<li>').append($('<a>', {id: 'nav_util', href: '#'}).text('{{ 'Utility View'|trans|e('js') }}')));
 					applySkin();
 				})
 				.fail(function(data) {

@@ -12,7 +12,6 @@ test('production remote agent preserves authorized handoffs and rejects other co
     copy($root . '/remote_agent.php', $dir . '/remote_agent.php');
     mkdir($dir . '/include/vendor', 0700);
     file_put_contents($dir . '/include/vendor/autoload.php', '<?php require_once ' . var_export($root . '/include/vendor/autoload.php', true) . ';');
-    copy($root . '/lib/graph_media.php', $dir . '/lib/graph_media.php');
     copy($root . '/graph_image.php', $dir . '/graph_image.php');
     foreach (array('api_device', 'api_data_source', 'data_query', 'api_graph', 'api_tree', 'html_form_template', 'ping', 'poller', 'rrd', 'snmp', 'sort', 'template', 'utility') as $library) {
         file_put_contents($dir . '/lib/' . $library . '.php', '<?php');

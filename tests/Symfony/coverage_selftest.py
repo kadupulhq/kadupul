@@ -712,6 +712,9 @@ def main():
         'missing-script-server-check': 'Incomplete Symfony integration checks',
         'cli-parity-test-hash': 'Integration test source differs',
         'cli-original-test-hash': 'Integration test source differs',
+        'missing-cli-collector-main': 'Incomplete Symfony integration checks',
+        'missing-cli-collector-local': 'Incomplete Symfony integration checks',
+        'missing-cli-settings-restore': 'Incomplete Symfony integration checks',
         'missing-cli-parity-check': 'Incomplete Symfony integration checks',
         'cli-schema-test-hash': 'Integration test source differs',
         'cli-convert-original-test-hash': 'Integration test source differs',
@@ -939,6 +942,12 @@ def main():
                 evidence['source_sha256']['tests/Symfony/cli_parity_scenarios.py'] = '0' * 64
             elif case == 'cli-original-test-hash':
                 evidence['source_sha256']['tests/Fixtures/legacy-cli/analyze_database.php'] = '0' * 64
+            elif case == 'missing-cli-collector-main':
+                evidence['checks'].remove('analyze collector selects the Main database')
+            elif case == 'missing-cli-collector-local':
+                evidence['checks'].remove('analyze collector selects the Local database')
+            elif case == 'missing-cli-settings-restore':
+                evidence['checks'].remove('CLI settings restore backslashes and control characters byte for byte')
             elif case == 'missing-cli-parity-check':
                 evidence['checks'].remove('analyze: shim analyzes every table through the kernel container')
             elif case == 'cli-schema-test-hash':

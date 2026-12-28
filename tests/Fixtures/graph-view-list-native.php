@@ -25,7 +25,6 @@ foreach (array('include/auth.php', 'include/global_session.php', 'lib/html_tree.
 // The test copies the exact controller, so a measured run can attribute the copy to graph_view.php.
 $controller = $directory . '/graph_view.php';
 require_once $root . '/include/vendor/autoload.php';
-file_put_contents($directory . '/lib/graph_display.php', '<?php require ' . var_export($root . '/lib/graph_display.php', true) . ';');
 // The forwarder hands the native session locale to the Symfony page.
 define('CACTI_LOCALE', 'en-US');
 require $root . '/include/global_constants.php';

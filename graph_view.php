@@ -6,8 +6,11 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-$guest_account = true;
+use Kadupul\Graphing\Infrastructure\Legacy\GraphViewRequest;
+use Kadupul\Graphing\Infrastructure\Legacy\NativeGraphDisplay;
+use Kadupul\Platform\Infrastructure\Legacy\NativePageForwarder;
 
+$guest_account = true;
 include('./include/auth.php');
 include_once('./lib/html_tree.php');
 include_once('./lib/html_graph.php');
@@ -16,19 +19,16 @@ include_once('./lib/graphs.php');
 include_once('./lib/reports.php');
 include_once('./lib/timespan_settings.php');
 
-/* set the default graph action */
 set_default_graph_action();
-
-require_once __DIR__ . '/lib/graph_display.php';
 $action = get_nfilter_request_var('action');
-graph_display_forward(new \Kadupul\Graphing\Infrastructure\Legacy\GraphViewRequest(
+NativePageForwarder::forward(NativeGraphDisplay::request(new GraphViewRequest(
     is_string($action) ? $action : '',
     (int) ($_SESSION['sess_user_id'] ?? 0),
     $item_rows ?? [],
     $graph_timespans ?? [],
     $alignment ?? [],
     $graph_sources ?? []
-));
+)));
 
 function get_matching_nodes()
 {
@@ -488,7 +488,7 @@ function graph_view_preview(): void
     }
 }
 
-function graph_view_list(\Twig\Environment $twig, \Kadupul\Graphing\Infrastructure\Legacy\GraphViewRequest $context): void
+function graph_view_list(\Twig\Environment $twig, GraphViewRequest $context): void
 {
     if (!is_view_allowed('show_list')) {
         print "<font class='txtErrorTextBox'>" . __('YOU DO NOT HAVE RIGHTS FOR LIST VIEW') . '</font>';

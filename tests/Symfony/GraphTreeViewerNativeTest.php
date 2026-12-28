@@ -72,7 +72,7 @@ abstract class GraphTreeViewerNativeFixture extends TestCase
         if ($coverage !== null) {
             (new Filesystem())->mkdir($reports);
             $copies = [];
-            foreach (['graph_view.php', 'lib/api_tree.php', 'lib/auth.php', 'lib/functions.php', 'lib/graph_display.php', 'lib/html_tree.php'] as $file) {
+            foreach (['graph_view.php', 'lib/api_tree.php', 'lib/auth.php', 'lib/functions.php', 'lib/html_tree.php'] as $file) {
                 $copies[self::$candidate . '/' . $file] = $file;
             }
             [$options, $variables] = GraphViewerCoverageRegistration::child($reports, $scenario, $copies, true);
