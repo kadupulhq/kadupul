@@ -274,9 +274,9 @@ dynamic_include	./lib/aggregate.php:981	    include_once($config['base_path'] . 
 dynamic_include	./lib/api_aggregate.php:1142	        include_once($config['base_path'] . '/lib/api_aggregate.php');
 dynamic_include	./lib/api_aggregate.php:2296	    include($config['include_path'] . '/global_arrays.php');
 dynamic_include	./lib/api_aggregate.php:485	        include_once($config['base_path'] . '/lib/api_aggregate.php');
-dynamic_include	./lib/api_automation.php:2602	    include_once($config['base_path'] . '/lib/template.php');
-dynamic_include	./lib/api_automation.php:2603	    include_once($config['base_path'] . '/lib/api_automation_tools.php');
-dynamic_include	./lib/api_automation.php:2604	    include_once($config['base_path'] . '/lib/utility.php');
+dynamic_include	./lib/api_automation.php:2586	    include_once($config['base_path'] . '/lib/template.php');
+dynamic_include	./lib/api_automation.php:2587	    include_once($config['base_path'] . '/lib/api_automation_tools.php');
+dynamic_include	./lib/api_automation.php:2588	    include_once($config['base_path'] . '/lib/utility.php');
 dynamic_include	./lib/api_device.php:1313	    include_once($config['base_path'] . '/lib/utility.php');
 dynamic_include	./lib/api_device.php:1314	    include_once($config['base_path'] . '/lib/variables.php');
 dynamic_include	./lib/api_device.php:1315	    include_once($config['base_path'] . '/lib/data_query.php');

@@ -2022,13 +2022,13 @@ function reports()
 			<table class='filterTable'>
 				<tr>
 					<td>
-						" . __('Search') . "
+						<label for='filter'>" . __('Search') . "</label>
 					</td>
 					<td>
 						<input type='text' class='ui-state-default ui-corner-all' id='filter' size='25' value='" . html_escape_request_var('filter') . "'>
 					</td>
 					<td>
-						" . __('Status') . "
+						<label for='status'>" . __('Status') . "</label>
 					</td>
 					<td>
 						<select id='status'>
@@ -2038,7 +2038,7 @@ function reports()
 						</select>
 					</td>
 					<td>
-						" . __('Reports') . "
+						<label for='rows'>" . __('Rows') . "</label>
 					</td>
 					<td>
 						<select id='rows'>
@@ -2053,7 +2053,7 @@ function reports()
 					</td>
 					<td>
 						<span>
-							<input id='refresh' type='button' class='ui-button ui-corner-all ui-widget' value='" . __esc('Go') . "' name='go'>
+							<input id='refresh' type='submit' class='ui-button ui-corner-all ui-widget' value='" . __esc('Go') . "' name='go'>
 							<input id='clear' type='button' class='ui-button ui-corner-all ui-widget' value='" . __esc('Clear') . "' name='clear'>
 						</span>
 					</td>
@@ -2064,7 +2064,7 @@ function reports()
 
     html_end_box(true);
 
-    form_end();
+    form_end(false);
 
     $params = array();
 
@@ -2220,10 +2220,6 @@ function reports()
 	}
 
 	$(function() {
-		$('#refresh').on('click', function() {
-			applyFilter();
-		});
-
 		$('#rows, #status').on('change', function() {
 			applyFilter();
 		});

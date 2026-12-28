@@ -1048,7 +1048,7 @@ msgid "Clear Filters"
 msgstr "Share Tacewa"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "Na Asali"
 
@@ -1878,7 +1878,7 @@ msgstr "Shigar da Bayanai don hanya bai yi kama da yana cikin jerin da aka aminc
 msgid "Data Profiles"
 msgstr "Bayanan Tsarin Bayanai"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "Tambayoyin Bayanai"
 
@@ -4573,8 +4573,8 @@ msgstr "Alamar Axis na Dama (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Yanayin Tsayayyun Iyakoki (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Layuka"
 
@@ -8148,10 +8148,6 @@ msgstr "Babu Sharuddan Ƙirƙirar Bishiya"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Ba Ya Aiki"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "Abubuwa"
 
 #: lib/api_automation.php
 msgid "Pattern"

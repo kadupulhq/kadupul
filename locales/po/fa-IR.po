@@ -1048,7 +1048,7 @@ msgid "Clear Filters"
 msgstr "پاک کردن فیلترها"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "پیش‌فرض"
 
@@ -1878,7 +1878,7 @@ msgstr "به نظر نمی‌رسد ورودی داده برای این روش �
 msgid "Data Profiles"
 msgstr "نمایه‌های داده"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "پرس‌وجوهای داده"
 
@@ -4573,8 +4573,8 @@ msgstr "برچسب محور راست (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "حالت کران‌های ثابت (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "سطرها"
 
@@ -8148,10 +8148,6 @@ msgstr "بدون معیار ایجاد درخت"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "در دسترس نیست"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "اشیا"
 
 #: lib/api_automation.php
 msgid "Pattern"

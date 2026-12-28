@@ -1048,7 +1048,7 @@ msgid "Clear Filters"
 msgstr "வடிகட்டிகளை அழி"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "இயல்புநிலை"
 
@@ -1878,7 +1878,7 @@ msgstr "முறைக்கான தரவு உள்ளீடு அனு
 msgid "Data Profiles"
 msgstr "தரவு சுயவிவரங்கள்"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "தரவு வினவல்கள்"
 
@@ -4573,8 +4573,8 @@ msgstr "வலது அச்சு லேபிள் (--right-axis-label &lt;
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "கடின எல்லைகள் பயன்முறை (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "வரிசைகள்"
 
@@ -8148,10 +8148,6 @@ msgstr "மரம் உருவாக்க நிபந்தனைகள் 
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "இயங்கவில்லை"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "பொருள்கள்"
 
 #: lib/api_automation.php
 msgid "Pattern"

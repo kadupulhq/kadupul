@@ -1049,7 +1049,7 @@ msgid "Clear Filters"
 msgstr "Stel filters opnieuw in"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "Standaard"
 
@@ -1879,7 +1879,7 @@ msgstr "De gegevensinvoer voor de methode lijkt niet in een witte lijst te staan
 msgid "Data Profiles"
 msgstr "Data profielen"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "Data queries"
 
@@ -4574,8 +4574,8 @@ msgstr "Label rechter as (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Strikte grenzenmodus (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Rijen"
 
@@ -8149,10 +8149,6 @@ msgstr "Geen criteria voor het maken van boomstructuren"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Niet online"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "Objecten"
 
 #: lib/api_automation.php
 msgid "Pattern"

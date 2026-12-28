@@ -1045,7 +1045,7 @@ msgid "Clear Filters"
 msgstr "清除过滤器"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "默认"
 
@@ -1875,7 +1875,7 @@ msgstr "数据输入的方法似乎未列入白名单."
 msgid "Data Profiles"
 msgstr "数据配置文件"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "数据查询"
 
@@ -4570,8 +4570,8 @@ msgstr "右轴标签 (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "刚性边界模式(--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "行数"
 
@@ -8145,10 +8145,6 @@ msgstr "无树创建标准"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "不在线"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "对象"
 
 #: lib/api_automation.php
 msgid "Pattern"

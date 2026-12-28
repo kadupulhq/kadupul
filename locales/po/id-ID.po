@@ -1044,7 +1044,7 @@ msgid "Clear Filters"
 msgstr "Bersihkan Filter"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "Bawaan"
 
@@ -1874,7 +1874,7 @@ msgstr "Input Data untuk metode ini tampaknya tidak berada dalam daftar putih."
 msgid "Data Profiles"
 msgstr "Profil Data"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "Kueri Data"
 
@@ -4569,8 +4569,8 @@ msgstr "Label Sumbu Kanan (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Mode Batas Kaku (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Baris"
 
@@ -8144,10 +8144,6 @@ msgstr "Tidak Ada Kriteria Pembuatan Pohon"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Tidak Aktif"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "Objek"
 
 #: lib/api_automation.php
 msgid "Pattern"

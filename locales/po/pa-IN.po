@@ -1048,7 +1048,7 @@ msgid "Clear Filters"
 msgstr "ਫਿਲਟਰ ਸਾਫ਼ ਕਰੋ"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "ਮੂਲ"
 
@@ -1878,7 +1878,7 @@ msgstr "ਵਿਧੀ ਲਈ ਡਾਟਾ ਇਨਪੁਟ ਵ੍ਹਾਈਟਲ�
 msgid "Data Profiles"
 msgstr "ਡਾਟਾ ਪ੍ਰੋਫਾਈਲਾਂ"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "ਡਾਟਾ ਕੁਏਰੀਆਂ"
 
@@ -4573,8 +4573,8 @@ msgstr "ਸੱਜੇ ਧੁਰੇ ਦਾ ਲੇਬਲ (--right-axis-label &lt;st
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "ਸਖ਼ਤ ਹੱਦਾਂ ਮੋਡ (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "ਕਤਾਰਾਂ"
 
@@ -8148,10 +8148,6 @@ msgstr "ਕੋਈ ਟ੍ਰੀ ਸਿਰਜਣਾ ਮਾਪਦੰਡ ਨਹੀ�
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "ਅੱਪ ਨਹੀਂ"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "ਔਬਜੈਕਟ"
 
 #: lib/api_automation.php
 msgid "Pattern"
