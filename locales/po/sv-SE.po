@@ -11950,6 +11950,11 @@ msgid "Plugin cannot be installed."
 msgstr "Insticksmodul kan inte installeras."
 
 #: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
+
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Tillägg"
 
