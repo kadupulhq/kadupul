@@ -23,7 +23,7 @@ use Symfony\Component\Filesystem\Filesystem;
 
 function plan(): array
 {
-    return ['mode' => 'install', 'schema' => 'new_install', 'target' => '1.2.44',
+    return ['mode' => 'install', 'schema' => 'new_install', 'target' => '1.2.45',
         'ready' => true, 'discovery' => false, 'job' => ['state' => 'not_started'],
         'checks' => [['name' => 'PHP', 'ok' => true, 'observed' => '8.4.25', 'remedy' => 'Enable the required runtime.']]];
 }
@@ -31,7 +31,7 @@ function plan(): array
 function statusReceipt(string $state): array
 {
     $complete = in_array($state, ['succeeded', 'partial'], true);
-    return ['state' => $state, 'schema' => $complete ? '1.2.44' : 'new_install', 'phase' => 'Waiting for the installation worker',
+    return ['state' => $state, 'schema' => $complete ? '1.2.45' : 'new_install', 'phase' => 'Waiting for the installation worker',
         'progress' => $complete ? 100 : 0, 'attempt' => 1, 'pending_collectors' => $state === 'partial' ? 1 : 0,
         'error' => in_array($state, ['failed', 'partial'], true) ? 'Installation stopped.' : null];
 }
@@ -125,7 +125,7 @@ test('start does not claim completion for a waiting receipt', function (): void 
 });
 
 test('start requires a complete receipt for the expected schema', function (): void {
-    foreach (['1.2.44' => 0, '1.2.43' => 1, '1.2.33' => 1] as $schema => $expectedExit) {
+    foreach (['1.2.45' => 0, '1.2.44' => 1, '1.2.33' => 1] as $schema => $expectedExit) {
         $receipt = statusReceipt('succeeded');
         $receipt['schema'] = $schema;
         $worker = $this->createMock(LegacyWorkerRunner::class);

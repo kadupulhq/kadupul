@@ -106,6 +106,16 @@ function runPreferences(string $mode): array
             $malformed = debounce_claim_notification('page_error_user_42', 300);
             $result = array('claims' => array($first, $repeated, $expired, $malformed),
                 'rows' => $db->query('SELECT name, value FROM settings')->fetchAll(PDO::FETCH_ASSOC), 'now' => time());
+            $prefix = str_repeat('a', 41);
+            $result['long'] = [
+                debounce_claim_notification($prefix, 300),
+                debounce_claim_notification($prefix . 'A', 300),
+                debounce_claim_notification($prefix . 'B', 300),
+                debounce_claim_notification($prefix . 'A', 300),
+            ];
+            $result['names'] = $db->query('SELECT name FROM settings')->fetchAll(PDO::FETCH_COLUMN);
+            $config['config_options_array'] = $db->query('SELECT name, value FROM settings')->fetchAll(PDO::FETCH_KEY_PAIR);
+            $result['repeat'] = debounce_run_notification($prefix . 'B', 300);
             $GLOBALS['nativeChildCoverageMarkers'] = array('native-debounce-persistence-readback');
         }
         print json_encode($result, JSON_THROW_ON_ERROR);
@@ -174,4 +184,10 @@ test('native debounce claims persist one row and recover expired or malformed ti
         ->and($state['rows'])->toHaveCount(1)
         ->and($state['rows'][0]['name'])->toBe('debounce_page_error_user_42')
         ->and((int) $state['rows'][0]['value'])->toBeGreaterThanOrEqual($state['now'] - 1);
+    expect($state['long'])->toBe([true, true, true, false])
+        ->and($state['repeat'])->toBeFalse()
+        ->and($state['names'])->toHaveCount(4)->toContain('debounce_' . str_repeat('a', 41));
+    foreach ($state['names'] as $name) {
+        expect(strlen($name))->toBeLessThanOrEqual(50);
+    }
 });

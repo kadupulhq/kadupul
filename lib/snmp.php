@@ -630,6 +630,55 @@ function cacti_snmp_timeout_ms($session, $info)
     return round($info['timeout'], 0);
 }
 
+// Some SNMP implementations only report a transport failure through a PHP warning.
+function cacti_snmp_session_read(callable $read, &$warning)
+{
+    $warning = '';
+    $previous = set_error_handler(static function ($level, $message, $file, $line) use (&$warning, &$previous) {
+        if ($level === E_WARNING || $level === E_USER_WARNING) {
+            if ($warning === '') {
+                $warning = $message;
+            }
+            return true;
+        }
+
+        return $previous !== null ? $previous($level, $message, $file, $line) : false;
+    });
+
+    try {
+        return @$read();
+    } catch (\Exception $error) {
+        if ($warning === '') {
+            $warning = $error->getMessage();
+        }
+        return false;
+    } finally {
+        restore_error_handler();
+    }
+}
+
+function cacti_snmp_log_session_error($session, $info, $oid, $warning)
+{
+    $number = $session->getErrno();
+    if ($number == SNMP::ERRNO_TIMEOUT) {
+        $reason = 'Timeout (' . cacti_snmp_timeout_ms($session, $info) . ' ms)';
+        $level = POLLER_VERBOSITY_HIGH;
+    } else {
+        $reason = trim((string) $session->getError());
+        if ($reason === '') {
+            $reason = trim($warning);
+        }
+        if ($reason === '') {
+            $reason = 'Error Number ' . $number;
+        }
+        $level = POLLER_VERBOSITY_DEBUG;
+    }
+
+    $oid = is_array($oid) ? implode(',', $oid) : $oid;
+    $message = "WARNING: SNMP Error:'$reason', Device:'" . $info['hostname'] . "', OID:'$oid'";
+    cacti_log(str_replace(array("\r", "\n"), ' ', $message), false, 'SNMP', $level);
+}
+
 function cacti_snmp_session_walk(
     $session,
     $oid,
@@ -667,11 +716,7 @@ function cacti_snmp_session_walk(
         $max_repetitions = 10;
     }
 
-    try {
-        $out = @$session->walk($oid, false, $max_repetitions, $non_repeaters);
-    } catch (Exception $e) {
-        $out = false;
-    }
+    $out = cacti_snmp_session_read(static fn() => $session->walk($oid, false, $max_repetitions, $non_repeaters), $warning);
 
     if ($out === false) {
         if ($oid == '.1.3.6.1.2.1.47.1.1.1.1.2' ||
@@ -680,8 +725,8 @@ function cacti_snmp_session_walk(
             $oid == '.1.3.6.1.4.1.9.9.46.1.6.1.1.14' ||
             $oid == '.1.3.6.1.4.1.9.9.23.1.2.1.1.6') {
             /* do nothing */
-        } elseif ($session->getErrno() == SNMP::ERRNO_TIMEOUT) {
-            cacti_log('WARNING: SNMP Error:\'Timeout (' . cacti_snmp_timeout_ms($session, $info) . " ms)', Device:'" . $info['hostname'] . "', OID:'$oid'", false, 'SNMP', POLLER_VERBOSITY_HIGH);
+        } else {
+            cacti_snmp_log_session_error($session, $info, $oid, $warning);
         }
 
         return array();
@@ -719,21 +764,10 @@ function cacti_snmp_session_get($session, $oid, $strip_alpha = false)
         $oid = trim($oid);
     }
 
-    try {
-        $out = @$session->get($oid);
-    } catch (Exception $e) {
-        $out = false;
-    }
-
-    if (is_array($oid)) {
-        $oid = implode(',', $oid);
-    }
+    $out = cacti_snmp_session_read(static fn() => $session->get($oid), $warning);
 
     if ($out === false) {
-        if ($session->getErrno() == SNMP::ERRNO_TIMEOUT) {
-            cacti_log('WARNING: SNMP Error:\'Timeout (' . cacti_snmp_timeout_ms($session, $info) . " ms)', Device:'" . $info['hostname'] . "', OID:'$oid'", false, 'SNMP', POLLER_VERBOSITY_HIGH);
-        }
-
+        cacti_snmp_log_session_error($session, $info, $oid, $warning);
         return false;
     }
 
@@ -764,19 +798,10 @@ function cacti_snmp_session_getnext($session, $oid)
         $oid = trim($oid);
     }
 
-    try {
-        $out = @$session->getnext($oid);
-    } catch (Exception $e) {
-        $out = false;
-    }
+    $out = cacti_snmp_session_read(static fn() => $session->getnext($oid), $warning);
 
-    if (is_array($oid)) {
-        $oid = implode(',', $oid);
-    } elseif ($out === false) {
-        if ($session->getErrno() == SNMP::ERRNO_TIMEOUT) {
-            cacti_log('WARNING: SNMP Error:\'Timeout (' . cacti_snmp_timeout_ms($session, $info) . " ms)', Device:'" . $info['hostname'] . "', OID:'$oid'", false, 'SNMP', POLLER_VERBOSITY_HIGH);
-        }
-
+    if ($out === false) {
+        cacti_snmp_log_session_error($session, $info, $oid, $warning);
         return false;
     }
 

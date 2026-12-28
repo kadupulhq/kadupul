@@ -2,7 +2,9 @@
    SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
    SPDX-License-Identifier: GPL-2.0-or-later #}
 {% trans_default_domain 'console' %}
-{% block open %}<table class="cactiTable" role="presentation">
+{% block open %}
+<link rel="stylesheet" media="print" href="{% if base is empty %}.{% endif %}{{ installation_path('include/graph-print.css') }}">
+<table class="cactiTable graphDetailView" role="presentation">
 {% endblock %}
 {% block heading %}
     <tr class="tableHeader"><td colspan="3" class="textHeaderDark"><strong>{{ zoom ? 'Graph Utility View'|trans : 'Viewing Graph'|trans }}</strong> '{{ title }}'</td></tr>

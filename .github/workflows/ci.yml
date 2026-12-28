@@ -544,18 +544,20 @@ jobs:
   php:
     timeout-minutes: 60
     name: PHP ${{ matrix.php }}
-    runs-on: ${{ vars.DO_RUNNERS_ENABLED == 'true' && github.actor != 'dependabot[bot]' && (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')) && fromJSON('["self-hosted","Linux","X64","kadupul-do"]') || 'ubuntu-latest' }}
-    strategy:
+    runs-on: &php-runner ${{ vars.DO_RUNNERS_ENABLED == 'true' && github.actor != 'dependabot[bot]' && (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')) && fromJSON('["self-hosted","Linux","X64","kadupul-do"]') || 'ubuntu-latest' }}
+    strategy: &php-strategy
       fail-fast: false
       matrix:
         php: ['8.4']
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - &php-checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: ./.github/actions/setup-php # zizmor: ignore[self-repository]
+      - &php-runtime
+        uses: ./.github/actions/setup-php # zizmor: ignore[self-repository]
         with:
           php-version: ${{ matrix.php }}
           extensions: gd, gmp, ldap, mbstring, mysqli, pdo_mysql, snmp, sockets, xml, zip
@@ -582,60 +584,53 @@ jobs:
         if: hashFiles('composer.json') != ''
         run: composer validate --strict
 
-      - name: Cache Composer downloads
+      - &php-composer-cache
+        name: Cache Composer downloads
         uses: ./.github/actions/composer-cache # zizmor: ignore[self-repository]
 
-      - name: Install dependencies
+      - &php-dependencies
+        name: Install dependencies
         if: hashFiles('composer.lock') != ''
         run: composer install --prefer-dist --no-progress --no-interaction
 
       # Native composition tests execute the coverage library of both locked trees.
-      - name: Install isolated test dependencies
+      - &php-test-dependencies
+        name: Install isolated test dependencies
         run: composer install --working-dir=tests --prefer-dist --no-progress --no-interaction
 
-      - name: Detect Composer test script
-        id: composer-test
-        if: hashFiles('composer.json') != ''
-        run: |
-          # PHP variables must remain literal until PHP parses the expression.
-          # shellcheck disable=SC2016
-          php -r '$manifest = json_decode(file_get_contents("composer.json"), true, 512, JSON_THROW_ON_ERROR); echo "available=" . (isset($manifest["scripts"]["test"]) ? "true" : "false") . PHP_EOL;' >> "$GITHUB_OUTPUT"
-
-      - uses: ./.github/actions/setup-node # zizmor: ignore[self-repository]
+      - &php-node
+        uses: ./.github/actions/setup-node # zizmor: ignore[self-repository]
         with:
           node-version: '22.22.2'
           cache: npm
 
-      - name: Build installed browser assets for compatibility tests
+      - &php-build
+        name: Build installed browser assets for compatibility tests
         run: npm ci --ignore-scripts && npm run build
 
       # The production command, strict about unresolved url() and @import.
       # CompiledLegacyAssetsTest compiles again into a scratch directory.
-      - name: Compile browser assets
+      - &php-compile
+        name: Compile browser assets
         run: php bin/console asset-map:compile
 
-      - name: Install RRDtool for the Symfony suite and differential graph checks
+      - &php-rrdtool
+        name: Install RRDtool for the Symfony suite and differential graph checks
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rrdtool
 
       # Use the same interpreter as the catalog job, whose binary wheels are pinned by hash.
-      - uses: ./.github/actions/setup-mise # zizmor: ignore[self-repository]
+      - &php-mise
+        uses: ./.github/actions/setup-mise # zizmor: ignore[self-repository]
         with:
           install_args: python@3.12.12
           add_shims_to_path: false
 
-      - name: Prepare the pinned schema validator and XML reader for Pest
+      - &php-validator
+        name: Prepare the pinned schema validator and XML reader for Pest
         run: |
           mise exec python@3.12.12 -- python -m venv "$RUNNER_TEMP/pest-reports"
           "$RUNNER_TEMP/pest-reports/bin/python" -m pip install --only-binary=:all: --require-hashes -r .github/scripts/catalog/requirements.txt
           echo "$RUNNER_TEMP/pest-reports/bin" >> "$GITHUB_PATH"
-
-      - name: Tests
-        if: steps.composer-test.outputs.available == 'true'
-        run: |
-          start=$(date +%s)
-          composer test -- --log-events-text "$RUNNER_TEMP/symfony.events" --log-junit "$RUNNER_TEMP/symfony.xml"
-          python3 tests/Support/Parity/skips.py --suite symfony --since "$start" \
-            --events "$RUNNER_TEMP/symfony.events" --junit "$RUNNER_TEMP/symfony.xml"
 
       - name: Compare RRD updates and graph tokens
         run: make test-parity
@@ -695,9 +690,48 @@ jobs:
         working-directory: tests
         run: php -d error_reporting=24575 vendor/bin/pest --test-directory=. --fail-on-empty-test-suite --bootstrap=bootstrap-unit.php Unit/Forms/LegacyFormGoldenTest.php --colors=never
 
-      - name: Check for new domain services
+      - name: Preserve legacy suite execution evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: legacy-suite-evidence-${{ matrix.php }}
+          retention-days: 14
+          path: ${{ runner.temp }}/authentication-native.xml
+          if-no-files-found: error
+
+  # Run the complete Symfony suite once. Only the coverage fixtures also
+  # run under PCOV when domain measurements require Xdebug.
+  migration:
+    name: Migration checks (PHP ${{ matrix.php }})
+    runs-on: *php-runner
+    timeout-minutes: 60
+    strategy: *php-strategy
+    steps:
+      - *php-checkout
+      - *php-runtime
+      - *php-composer-cache
+      - *php-dependencies
+      - *php-test-dependencies
+      - *php-node
+      - *php-build
+      - *php-compile
+      - *php-rrdtool
+      - *php-mise
+      - *php-validator
+
+      - name: Select the coverage driver and collect PCOV evidence
         id: services
-        run: echo "count=$(python3 tests/Support/Parity/metrics.py --list)" >> "$GITHUB_OUTPUT"
+        run: |
+          set -euo pipefail
+          echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+          count=$(python3 tests/Support/Parity/metrics.py --list)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" = 0 ]; then
+            composer test -- --log-events-text "$RUNNER_TEMP/symfony.events" --log-junit "$RUNNER_TEMP/symfony.xml"
+          else
+            composer test -- --log-events-text "$RUNNER_TEMP/pcov.events" --log-junit "$RUNNER_TEMP/pcov.xml" \
+              tests/Symfony/{WorkerIoCoverage,FunctionsInventoryCoverage,CdefNativeProbeCoverage,CdefCliNativeCoverage,NativeCoverageStack,SerializedCoverage,NativeCoverageComposition}Test.php
+          fi
 
       - uses: ./.github/actions/setup-php # zizmor: ignore[self-repository]
         if: steps.services.outputs.count != '0'
@@ -708,20 +742,20 @@ jobs:
           coverage: xdebug
           tools: composer
 
-      - name: Verify Pest discovery and new domain service coverage
-        run: make test-migration-checks
+      - name: Verify Pest discovery, domain coverage and Symfony skips
+        env:
+          SYMFONY_REPORT_DIR: ${{ runner.temp }}
+          SINCE: ${{ steps.services.outputs.start }}
+          SERVICE_COUNT: ${{ steps.services.outputs.count }}
+        run: |
+          make test-migration-checks
+          extra=()
+          if [ "$SERVICE_COUNT" != 0 ]; then
+            extra+=(--pcov-events "$RUNNER_TEMP/pcov.events" --pcov-junit "$RUNNER_TEMP/pcov.xml")
+          fi
+          python3 tests/Support/Parity/skips.py --suite symfony --since "$SINCE" \
+            --events "$RUNNER_TEMP/symfony.events" --junit "$RUNNER_TEMP/symfony.xml" "${extra[@]}"
 
-      - name: Preserve legacy suite execution evidence
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: legacy-suite-evidence-${{ matrix.php }}
-          retention-days: 14
-          path: ${{ runner.temp }}/authentication-native.xml
-          if-no-files-found: error
-
-  # The two spike-removal runs took 13 of the 18 minutes of PHP 8.4. They run
-  # here, in parallel, with the same PHP, dependencies and built assets.
   static-analysis:
     timeout-minutes: 30
     name: Static analysis
@@ -765,6 +799,8 @@ jobs:
       - name: Run markers recorded before an exit
         run: php tests/security/check_marker_before_exit.php
 
+  # The two spike-removal runs took 13 of the 18 minutes of PHP 8.4. They run
+  # here, in parallel, with the same PHP, dependencies and built assets.
   spike-removal:
     timeout-minutes: 45
     name: Spike-removal contracts
@@ -1125,6 +1161,7 @@ jobs:
       - database-contracts
       - cdef-reference-contracts
       - php
+      - migration
       - static-analysis
       - spike-removal
       - application-smoke

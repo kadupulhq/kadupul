@@ -1,14 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-function cacti_documentation_url(string $page): string
+namespace Kadupul\Platform\Infrastructure\Legacy;
+
+final readonly class OnlineHelp
 {
-    // Only trusted routes are used; the requested name is never part of a URL.
-    $routes = array(
+    private const array ROUTES = [
         'Graphs.html' => 'concepts/how-graphs-are-drawn/',
         'Graph-Overview.html' => 'concepts/how-graphs-are-drawn/',
         'Graph-a-Single-SNMP-OID.html' => 'concepts/how-graphs-are-drawn/',
@@ -50,8 +53,13 @@ function cacti_documentation_url(string $page): string
         'Reports-User.html' => 'guides/send-email-notifications/',
         'External-Links.html' => 'reference/realms-and-permissions/',
         'Cacti-Log.html' => 'reference/logging/',
-    );
-    $route = $routes[$page] ?? (str_starts_with($page, 'Settings-') ? 'reference/settings/' : 'map/');
+    ];
 
-    return 'https://kadupul.org/' . $route;
+    public function url(string $page): string
+    {
+        // Only fixed destinations may be returned, including for plugin-supplied names.
+        $route = self::ROUTES[$page] ?? (str_starts_with($page, 'Settings-') ? 'reference/settings/' : 'map/');
+
+        return 'https://kadupul.org/' . $route;
+    }
 }

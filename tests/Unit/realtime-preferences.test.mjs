@@ -57,11 +57,15 @@ function loadRealtime(controls) {
 
 	const context = vm.createContext({
 		$,
-		Pace: { stop: undefined, ignore: (fn) => fn() },
+		Pace: { stops: 0, stop() { this.stops++; }, ignore: (fn) => fn() },
 		urlPath: '/',
 		navigator: { userAgent: 'Chrome' },
 		window: {},
 		document: {},
+		setTimeout: () => 0,
+		clearTimeout: () => {},
+		refreshMSeconds: 0,
+		myRefresh: 0,
 		console,
 	});
 
@@ -77,6 +81,7 @@ test('the first real-time request posts the choices without a token in the body'
 
 	context.imageOptionsChanged('init');
 
+	assert.equal(context.Pace.stops, 1);
 	assert.equal(requests.length, 1);
 	assert.equal(requests[0].type, 'POST');
 	assert.deepEqual({ ...requests[0].data }, {});
@@ -117,4 +122,18 @@ test('a rejected save is posted again on the next refresh', () => {
 
 	assert.deepEqual(requests.map((request) => request.type), ['POST', 'POST', 'GET']);
 	assert.deepEqual({ ...requests[1].data }, {});
+});
+
+test('inline refresh leaves size to the server when no selector is present', () => {
+	const inline = { ...controls };
+	delete inline['#size'];
+	const { context, requests } = loadRealtime(inline);
+	context.realtimeArray[5] = true;
+	context.realtimeGrapher();
+	assert.equal(new URL(requests[0].url, 'http://localhost').searchParams.has('size'), false);
+
+	inline['#size'] = '60';
+	context.graphsRendered = null;
+	context.realtimeGrapher();
+	assert.equal(new URL(requests[1].url, 'http://localhost').searchParams.get('size'), '60');
 });

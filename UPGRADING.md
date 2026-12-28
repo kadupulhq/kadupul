@@ -43,6 +43,9 @@ The installer needs the same `APP_SECRET` for web and CLI
   only. The `kadupul:user:two-factor-policy` command stores a policy and reports
   that enrolment is required, but nothing enforces it in this version.
 
+- **API tokens:** Apache with PHP-FPM or CGI needs `CGIPassAuth On` before
+  programs can use them ([details](docs/api-tokens.md#web-server)).
+
 ### Storage
 
 - RRD files outside the RRA directory stop updating unless their directory is

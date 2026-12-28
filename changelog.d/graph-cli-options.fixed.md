@@ -1,0 +1,1 @@
+- Accept --id when reapplying graph names, show the supported aliases in help and reject invalid SNMP value expressions before adding graphs.

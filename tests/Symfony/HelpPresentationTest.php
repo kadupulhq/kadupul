@@ -19,6 +19,7 @@ use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Infrastructure\Legacy\InstallationConfiguration;
 use Kadupul\Platform\Infrastructure\Legacy\LegacyHelpTopics;
+use Kadupul\Platform\Infrastructure\Legacy\OnlineHelp;
 use Symfony\Component\HttpFoundation\Request;
 
 test('anonymous cannot read documentation settings or topics', function (): void {
@@ -31,11 +32,10 @@ test('anonymous cannot read documentation settings or topics', function (): void
 
 test('topic adapter uses the existing map and honors local only without network requests', function (): void {
     $root = sys_get_temp_dir() . '/help-topics-' . bin2hex(random_bytes(8));
-    foreach (['include', 'lib', 'docs'] as $directory) {
+    foreach (['include', 'docs'] as $directory) {
         mkdir($root . '/' . $directory, 0700, true);
     }
     file_put_contents($root . '/include/config.php', '<?php $url_path = "/kadupul/";');
-    symlink(dirname(__DIR__, 2) . '/lib/documentation.php', $root . '/lib/documentation.php');
     file_put_contents($root . '/docs/Devices.html', '<h1>Devices</h1>');
     try {
         $pdo = new \PDO('sqlite::memory:');
@@ -43,7 +43,7 @@ test('topic adapter uses the existing map and honors local only without network 
         $database = $this->createStub(DatabaseConnection::class);
         $database->method('get')->willReturn($pdo);
         $configuration = new InstallationConfiguration($root);
-        $topics = new LegacyHelpTopics($configuration->platform(), $database, $configuration);
+        $topics = new LegacyHelpTopics($configuration->platform(), $database, $configuration, new OnlineHelp());
         expect($topics->all()[0]->url)->toBe('https://kadupul.org/guides/worked-example/')
             ->and($topics->all())->toHaveCount(8);
         foreach ($topics->all() as $topic) {
@@ -53,10 +53,10 @@ test('topic adapter uses the existing map and honors local only without network 
         expect($topics->all()[0]->url)->toBe('/kadupul/docs/Devices.html')
             ->and($topics->all()[1]->url)->toBeNull();
     } finally {
-        foreach (['include/config.php', 'lib/documentation.php', 'docs/Devices.html'] as $file) {
+        foreach (['include/config.php', 'docs/Devices.html'] as $file) {
             unlink($root . '/' . $file);
         }
-        foreach (['include', 'lib', 'docs', ''] as $directory) {
+        foreach (['include', 'docs', ''] as $directory) {
             rmdir($root . '/' . $directory);
         }
     }

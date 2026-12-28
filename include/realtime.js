@@ -95,7 +95,7 @@ function imageOptionsChanged(action) {
 		url = 'graph_realtime.php?action='+action+'&top=0&left=0&local_graph_id='+local_graph_id+'&graph_start=-'+(parseInt(graph_start) > 0 ? graph_start:'60')+'&ds_step='+ds_step+'&count='+count+'&size='+size+'&graph_nolegend='+isThumb;
 	}
 
-	Pace.stop;
+	Pace.stop();
 
 	realtimeRequest(url, [graph_start, ds_step, size, isThumb].join(':'), 'json')
 		.done(function(data) {
@@ -252,9 +252,7 @@ function realtimeGrapher() {
 	var totalGraphs = countRealtimeGraphs();
 	var key;
 
-	if (size == null) {
-		size = 100;
-	}
+	var sizeOption  = size == null ? '' : '&size='+size;
 
 	if (graphsRendered == null || graphsRendered >= totalGraphs || prevTotalGraphs != totalGraphs) {
 		//console.log('Rendering: Total Graphs:' + totalGraphs + ', Rendered Graphs:' + graphsRendered);
@@ -282,7 +280,7 @@ function realtimeGrapher() {
 						position = $('body').position();
 					}
 
-					realtimeRequest(urlPath+'graph_realtime.php?action=countdown&top='+parseInt(position.top)+'&left='+parseInt(position.left)+(isThumb ? '&graph_nolegend=true':'&graph_nolegend=false')+'&graph_end=0&graph_start=-'+(parseInt(graph_start) > 0 ? graph_start:'60')+'&local_graph_id='+local_graph_id+'&ds_step='+ds_step+'&count='+count+'&size='+size, [graph_start, ds_step, size, isThumb].join(':'), 'text')
+					realtimeRequest(urlPath+'graph_realtime.php?action=countdown&top='+parseInt(position.top)+'&left='+parseInt(position.left)+(isThumb ? '&graph_nolegend=true':'&graph_nolegend=false')+'&graph_end=0&graph_start=-'+(parseInt(graph_start) > 0 ? graph_start:'60')+'&local_graph_id='+local_graph_id+'&ds_step='+ds_step+'&count='+count+sizeOption, [graph_start, ds_step, size, isThumb].join(':'), 'text')
 						.done(function(data) {
 							var results = JSON.parse(data);
 

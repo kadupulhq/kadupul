@@ -1,6 +1,6 @@
 # How Kadupul saves a site and draws a graph
 
-On `main`, Kadupul uses Symfony 7.4 for migrated features alongside the PHP
+On `main`, Kadupul uses Symfony 8.2 for migrated features alongside the PHP
 poller and existing web entry points. Follow a site edit to see how modules
 interact, or follow a measurement to see how Kadupul draws a graph.
 

@@ -1,0 +1,1 @@
+- Log missing lm-sensors responses only when debugging the device or running at a debug log level.

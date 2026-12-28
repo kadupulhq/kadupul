@@ -224,7 +224,7 @@ if (!file_exists($rrdtool)) {
 	}
 }
 
-$response = shell_exec($rrdtool);
+$response = (string) shell_exec($rrdtool);
 
 if (strlen($response)) {
 	$response_array = explode(' ', $response);

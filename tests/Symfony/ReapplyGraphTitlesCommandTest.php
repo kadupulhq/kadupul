@@ -68,10 +68,11 @@ abstract class ReapplyGraphTitlesCommandFixture extends TestCase
     protected function help(): string
     {
         return $this->versionLine() . "\n\n"
-            . "usage: poller_graphs_reapply_names.php --host-id=[id|all][N1,N2,...] [--filter=[string] [--debug]\n\n"
+            . "usage: poller_graphs_reapply_names.php --host-id=<id|all|N1,N2,...> [--filter=<string>] [--debug]\n\n"
             . "A utility to reapply Kadupul Graph naming rules to existing Graphs in bulk.\n\n"
             . "Required:\n"
-            . "    --host-id=id|all|N1,N2,... - The devices id, 'all' or a comma delimited list of id's\n\n"
+            . "    --host-id=id|all|N1,N2,... - The device ID, 'all' or a comma-separated list of IDs\n"
+            . "    --id and -id               - Aliases for --host-id\n\n"
             . "Optional:\n"
             . "    --filter=string            - A Graph Template name or Graph Title to search for\n"
             . "    --debug                    - Display verbose output during execution\n\n";
@@ -186,6 +187,7 @@ test('an operator without realm5 is denied', function (): void {
 test('the legacy map keeps every flag and empty value the original accepted', function (): void {
     $map = new ReapplyGraphTitlesLegacyArguments();
 
+    expect($map->translate(['--id=4,9']))->toBe([['--host-id' => '4,9'], null]);
     expect($map->translate(['-id=4', '-s=x=y', '-d']))->toBe([['--host-id' => '4', '--filter' => 'x=y', '--debug' => true], null]);
     expect($map->translate(['--host-id', '--filter=']))->toBe([['--host-id' => '', '--filter' => ''], null]);
     expect($map->translate(['--debug', '-h']))->toBe([[], LegacyRequest::Help]);

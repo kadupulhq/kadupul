@@ -199,10 +199,27 @@ test('the old arguments are read as the script did', function (): void {
     expect($arguments->translate(['--host-id', '--force', '--quiet', '--snmp-field=a', '--snmp-field=b']))->toBe([['--host-id' => '', '--force' => true, '--no-headers' => true, '--snmp-field' => ['a', 'b']], null]);
     expect($arguments->translate(['--graph-title=b=c']))->toBe([['--graph-title' => 'b=c'], null]);
     expect($arguments->translate(['--host-id=1', '--force', '--host-id=2', '--force']))->toBe([['--host-id' => '1', '--force' => true, '--repeated' => ['host-id', 'force']], null], 'repeated options, in the order they first appeared');
+    expect($arguments->translate(['--snmp-value-regex=']))->toBe([['--snmp-value-regex' => ['']], null]);
     expect($arguments->translate(['--host-id=']))->toBe([[], null], 'an option written with nothing after the equals sign was not seen');
     expect($arguments->translate([])[1])->toBe(LegacyRequest::Usage);
     expect($arguments->translate(['--host-id=1', '-V', '--bogus'])[1])->toBe(LegacyRequest::Version, 'the run ended at the version flag');
     expect($arguments->invalid('--bogus=1'))->toBe(['ERROR: Invalid Argument: (bogus)', '']);
     $this->expectException(InvalidLegacyArgument::class);
     $arguments->translate(['--bogus']);
+});
+
+test('invalid SNMP value expressions stop graph creation before any writes', function (): void {
+    $graphs = new InMemoryGraphs();
+    $tester = $this->tester($graphs);
+    foreach (['', '[', 'a;b', str_repeat('a', 51)] as $invalid) {
+        expect($tester->execute(['--snmp-value-regex' => ['eth0|eth1', $invalid]]))->toBe(Command::FAILURE);
+        expect($tester->getDisplay())->toContain('ERROR: --snmp-value-regex');
+    }
+    expect($graphs->associations)->toBe([]);
+    expect($tester->execute([
+        '--list-snmp-values' => true, '--host-id' => '7',
+        '--snmp-field' => ['ifName'], '--snmp-value-regex' => ['^(Gi0/1|eth[0-9]{1,2})$'],
+    ]))->toBe(Command::SUCCESS);
+    $this->presentation = new CliPresentation();
+    expect($this->tester($graphs)->execute(['--snmp-value-regex' => ['[']]))->toBe(Command::INVALID);
 });

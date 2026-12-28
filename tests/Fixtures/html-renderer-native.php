@@ -163,7 +163,9 @@ switch ($case['kind']) {
         foreach ($includes as $include) {
             $asset = $include[1] . (isset($include[2]) ? $_SESSION['selected_theme'] . $include[2] : '');
             if (!file_exists($root . '/' . $asset)) {
-                $config['config_options_array'][substr('debounce_missing:' . $asset, 0, 50)] = time();
+                $key = 'debounce_missing:' . $asset;
+                $key = strlen($key) > 50 ? 'debounce:' . substr(hash('sha256', 'missing:' . $asset), 0, 40) : $key;
+                $config['config_options_array'][$key] = time();
             }
         }
         html_common_header($case['title'] ?? 'Native & Title', $case['theme'] ?? '', $case['print_title'] ?? true);

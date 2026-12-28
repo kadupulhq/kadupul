@@ -41,5 +41,6 @@ Files are named `NNNN-short-title.md`. Add a row to the index when adding a reco
 | [0013](0013-boost-run-owned-archives.md) | Boost runs own their archive tables | Accepted |
 | [0014](0014-security-architecture-guardrails.md) | Security architecture guardrails | Proposed |
 | [0015](0015-replace-legacy-authentication-with-symfony-security.md) | Replace legacy authentication with Symfony Security | Accepted |
+| [0016](0016-read-only-rest-api-and-mcp-server.md) | Read-only REST API and MCP server | Accepted |
 
 The design these records support is in [model-driven monitoring](../model-driven-monitoring.md).
