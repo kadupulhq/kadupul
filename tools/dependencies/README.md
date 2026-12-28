@@ -145,6 +145,18 @@ browser regressions fail; all pass with the recipes. An in-place raw-text root
 selected for removal now fails at upstream's earlier detach check: the refusal
 message changed, and the refused root is now emptied as well as detached.
 
+DOMPurify 3.5.2 (2026-12-28) keeps every protection above. Upstream moved the
+in-place code into its own `createInPlaceSanitizer()` module, so those recipes
+now patch that module: its tree walk can enter template content, and the
+allowed-attribute callback applies `FORBID_ATTR`. Upstream now sanitizes each
+shadow root once and gives `<selectedcontent>` copies a pass after the walk; the
+iterative traversal does both. `_queryAll()` replaces the separate cached
+selectors and also covers two lookups that are new in 3.5.2: the table reorder
+check and the `<selectedcontent>` pass. A per-call Trusted Types policy still
+resets on the next call, which differs from the behavior upstream now documents.
+Run against unpatched 3.5.2, 24 of the browser regressions fail; all pass with
+the recipes.
+
 ## Remaining upgrade work (2026-09-19)
 
 DOMPurify is pinned in the root `package.json` and Playwright in
