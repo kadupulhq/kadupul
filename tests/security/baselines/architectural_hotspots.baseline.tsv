@@ -82,7 +82,6 @@ cmd_exec	./src/Graphing/Infrastructure/Rrd/LocalRrdtool.php:29	        $process 
 cmd_exec	./src/Graphing/Infrastructure/Rrd/WindowsOneShotRrdtool.php:51	            $process = proc_open($command, [0 => $stdin, 1 => $stdout], $pipes);
 cmd_exec	./src/Platform/Infrastructure/Legacy/Dbal/SharedPdoConnection.php:72	    public function exec(string $sql): int
 cmd_exec	./src/Platform/Infrastructure/Legacy/LegacyCommandOutput.php:35	            exec($commandLine, $lines, $status);
-cmd_exec	./src/Platform/Infrastructure/Legacy/LegacyCommandOutput.php:92	            // Like exec(): keep what was printed; the exit code is 128 plus the signal.
 cmd_exec	./tools/functions-inventory.php:627	    $process     = proc_open(['git', '-C', $root, 'ls-files', '-z', '--', '*.php'], $descriptors, $pipes);
 dynamic_include	./bin/legacy-audit-upgrade.php:129	                        include_once($plugin . '/setup.php');
 dynamic_include	./bin/legacy-audit-upgrade.php:131	                            include_once($plugin . '/includes/database.php');
