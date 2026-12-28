@@ -6067,6 +6067,10 @@ msgstr "Браузер не повернув файл cookie сесії Cacti. �
 msgid "Return to Cacti: %s"
 msgstr "Повернутися до Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Термін дії цього запиту минув. Перезавантажте цю сторінку в браузері, перш ніж повторити спробу."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Головний збирач даних повернувся до стану «У мережі»"

@@ -2,6 +2,9 @@ Cacti CHANGELOG
 -issue: Preserve existing UNIQUE constraints when rebuilding plugin table indexes listed under regular keys; reject duplicate-producing changes without dropping the original index
 
 1.2.33 (unreleased)
+-issue#1035: Keep graph zoom on the selected archive and reserve space during refresh
+-issue#1037: Return from Time Graph View to the selected tree node
+-issue#1116: Ask the operator to reload an expired installer step without replaying it
 -issue#1359: Check the selected collector binary before recording a run
 -issue#1044: Reuse empty poller mappings and defer unmapped output
 -issue#1059: Skip excluded collector files without repeated log entries

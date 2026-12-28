@@ -6030,6 +6030,10 @@ msgstr "Mucukumbuzi ntiyagaruye cookie y'igihe cyo gukora ya Cacti. Emeza ko coo
 msgid "Return to Cacti: %s"
 msgstr "Subira kuri Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Igihe cy’ubu busabe cyarangiye. Ongera ufungure iyi paji muri mushakisha yawe mbere yo kongera kugerageza."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Ikusanyamakuru rikuru ryasubiye ku murongo"

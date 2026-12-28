@@ -6030,6 +6030,10 @@ msgstr "El navegador no ha retornat la galeta de sessió de Cacti. Assegureu-vos
 msgid "Return to Cacti: %s"
 msgstr "Torna a Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Aquesta sol·licitud ha caducat. Torneu a carregar aquesta pàgina al navegador abans de tornar-ho a provar."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "El recol·lector de dades principal ha tornat a l'estat en línia"

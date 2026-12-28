@@ -99,3 +99,106 @@ test('table scroll containers only scroll horizontally when the content overflow
   });
   expect(dimensions).toEqual(['auto', 'auto', true, 25]);
 });
+
+test('zoom stays on the selected archive when a graph ID repeats', async ({ page }) => {
+  await loadLayout(page);
+  await page.addScriptTag({ url: '/include/js/js.storage.js' });
+  await page.addScriptTag({ url: '/include/js/jquery.zoom.js' });
+  await page.evaluate(async () => {
+    const source = await (await fetch('/include/js/jquery.zoom.js')).text();
+    for (const key of source.match(/zoom_i18n_\w+/g)) window[key] = key;
+    document.body.replaceChildren();
+    for (const archive of [5, 0]) {
+      const wrapper = $('<div class="graphWrapper" id="wrapper_7" graph_width="400">').appendTo('body');
+      const image = buildGraphImage({
+        local_graph_id: 7, rra_id: archive, graph_start: 100, graph_end: 500,
+        image_width: 460, image_height: 200, graph_top: 10, graph_left: 20,
+        graph_width: archive === 5 ? 320 : 400, graph_height: 150,
+        type: 'png', image: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a6r0AAAAASUVORK5CYII='
+      });
+      wrapper.append(image);
+      image.zoom({ inputfieldStartTime: 'date1', inputfieldEndTime: 'date2' });
+    }
+    $('.graphimage').last().trigger('mouseover');
+  });
+  await expect(page.locator('.graphWrapper').last().locator('#zoom-container')).toHaveCount(1);
+  await expect(page.locator('.graphWrapper').first().locator('#zoom-container')).toHaveCount(0);
+  await page.evaluate(() => $('.graphimage').first().trigger('mouseover').length);
+  await expect(page.locator('.graphWrapper').first().locator('#zoom-container')).toHaveCount(1);
+});
+
+test('graph refresh reserves the image size before the replacement loads', async ({ page }) => {
+  await loadLayout(page);
+  await page.setContent('<div class="graphWrapper" id="wrapper_7" graph_width="400">'
+    + '<img class="graphimage" id="graph_7" graph_id="7" graph_type="png" width="460" height="200"'
+    + ' image_width="460" image_height="200" canvas_width="400" canvas_height="150" canvas_top="10" canvas_left="20"></div>'
+    + '<div id="next">Later graph</div>');
+  const top = () => page.locator('#next').evaluate(node => node.getBoundingClientRect().top);
+  const before = await top();
+  await page.evaluate(() => responsiveResizeGraphs(true));
+  expect(await top()).toBe(before);
+  await expect(page.locator('.graphimage')).toHaveAttribute('width', '460');
+  await expect(page.locator('.graphimage')).toHaveAttribute('height', '200');
+});
+
+test('theme refresh keeps the archive loader and its timer', async ({ page }) => {
+  await loadLayout(page);
+  await page.setContent('<div class="graphWrapper" graph_id="7" rra_id="0"></div>');
+  const calls = await page.evaluate(() => {
+    const events = [];
+    $.ajaxQ = { abortAll() {} };
+    Object.assign(window, {
+      urlPath: '/', pageAction: 'graph', graph_start: 10, graph_end: 20, closeDateFilters() {},
+      initializeGraph() { events.push('archive'); },
+      graphTimeout: setTimeout(() => {}, 10000)
+    });
+    const cancel = window.clearTimeout;
+    window.clearTimeout = timer => {
+      if (timer === graphTimeout) events.push('cancel');
+      cancel(timer);
+    };
+    $.getJSON = () => { events.push('tree'); return $.Deferred(); };
+    initializeGraphs(true);
+    window.clearTimeout = cancel;
+    return events;
+  });
+  expect(calls).toEqual(['cancel', 'archive']);
+});
+
+test('time graph breadcrumb returns to the same tree node and rejects unrelated destinations', async ({ page }) => {
+  await loadLayout(page);
+  const links = await page.evaluate(() => {
+    $.ajaxQ = { abortAll() {} };
+    $.get = () => $.Deferred().resolve('<div>Graph</div>');
+    Object.assign(window, {
+      urlPath: '/monitor/', pageAction: 'tree', timeGraphView: 'Time Graph View', treeView: 'Tree View',
+      closeDateFilters() {}, checkForRedirects() {}, applySkin() {}, myRefresh: null
+    });
+    return [
+      '/monitor/graph_view.php?action=tree&node=tbranch-5-host-8&host_id=8&header=false',
+      'https://invalid.example/monitor/graph_view.php?action=tree&node=tbranch-5',
+      '/monitor/graph_view.php?action=list&node=tbranch-5',
+      '/monitor/graph_view.php?action=tree_content&node=tree_anchor-2&header=false',
+      '/monitor/graph_view.php?action=tree_content&predefined_timespan=2',
+      '/monitor/graph_view.php?action=tree&predefined_timespan=3'
+    ].map((target, index) => {
+      document.body.innerHTML = '<ul id="breadcrumbs"><li><a id="nav_title" href="#">Router</a></li></ul>'
+        + '<main id="main"><a id="graph_7_mrtg">Open</a></main>';
+      if (index === 3) $('#breadcrumbs').empty();
+      window.origHref = index === 5 ? 'https://invalid.example/monitor/graph_view.php?action=tree&node=x'
+        : '/monitor/graph_view.php?action=tree&node=tbranch-5-host-8&host_id=8';
+      window.refreshPage = target;
+      initializeGraphs();
+      $('#graph_7_mrtg').trigger('click');
+      return Array.from(document.querySelectorAll('#breadcrumbs a')).map(a => a.getAttribute('href'));
+    });
+  });
+  expect(links).toEqual([
+    ['/monitor/graph_view.php?action=tree&node=tbranch-5-host-8&host_id=8&hyper=true', '#'],
+    ['#', '#'],
+    ['#', '#'],
+    ['/monitor/graph_view.php?action=tree&node=tree_anchor-2&hyper=true', '#'],
+    ['/monitor/graph_view.php?action=tree&node=tbranch-5-host-8&host_id=8&hyper=true', '#'],
+    ['#', '#']
+  ]);
+});

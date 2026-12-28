@@ -6030,6 +6030,10 @@ msgstr "Burauzar ba ta dawo da kuki na zaman Cacti ba. Tabbatar an kunna kukis k
 msgid "Return to Cacti: %s"
 msgstr "Koma zuwa Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Wa'adin wannan buƙata ya ƙare. Sake loda wannan shafin a burauzarka kafin ka sake gwadawa."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Babban Mai Tara Bayanai ya dawo Matsayin Aiki (Online)"

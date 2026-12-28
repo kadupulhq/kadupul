@@ -6030,6 +6030,10 @@ msgstr "Hindi ibinalik ng browser ang Cacti session cookie. Tiyaking naka-enable
 msgid "Return to Cacti: %s"
 msgstr "Bumalik sa Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Nag-expire na ang kahilingang ito. I-reload ang pahinang ito sa iyong browser bago subukang muli."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Bumalik sa Online Status ang Main Data Collector"

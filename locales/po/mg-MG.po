@@ -6030,6 +6030,10 @@ msgstr "Tsy namerina ny cookie-n'ny fivoriana Cacti ny mpitety tranonkala. Hamar
 msgid "Return to Cacti: %s"
 msgstr "Hiverina any amin'ny Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Tapitra ny fe-potoan’ity fangatahana ity. Avereno ampidirina ao amin’ny mpitety tranonkala ity pejy ity alohan’ny hanandramana indray."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Niverina ho Mifandray indray ny Mpanangona angon-drakitra fototra"

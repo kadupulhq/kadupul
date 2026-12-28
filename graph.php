@@ -439,18 +439,13 @@ case 'view':
 				'&disable_cache=true'+
 				($('#thumbnails').val() == 'true' ? '&graph_nolegend=true':''))
 				.done(function(data) {
-					wrapper=$('#wrapper_'+data.local_graph_id+'[rra_id=\''+data.rra_id+'\']');
-					wrapper.empty().append(buildGraphImage(data));
+					var image = buildGraphImage(data);
+					itemWrapper.empty().append(image);
 
 					$('#graph_start').val(data.graph_start);
 					$('#graph_end').val(data.graph_end);
 
-					var gr_location = '#graph_'+data.local_graph_id;
-					if (data.rra_id > 0) {
-						gr_location += '[rra_id=\'' + data.rra_id + '\']';
-					}
-
-					$(gr_location).zoom({
+					image.zoom({
 						inputfieldStartTime : 'date1',
 						inputfieldEndTime : 'date2',
 						serverTimeOffset : <?php print date('Z');?>
@@ -859,7 +854,8 @@ var rra_id        = <?php
 
 	function initializeGraph() {
 		$('.graphWrapper').each(function() {
-			graph_id     = $(this).attr('id').replace('wrapper_','');
+			var itemWrapper = $(this);
+			graph_id     = itemWrapper.attr('id').replace('wrapper_','');
 			rra_id       = $(this).attr('rra_id');
 			graph_height = $(this).attr('graph_height');
 			graph_width  = $(this).attr('graph_width');
@@ -877,17 +873,13 @@ var rra_id        = <?php
 				'&disable_cache=true'+
 				($('#thumbnails').val() == 'true' ? '&graph_nolegend=true':''))
 				.done(function(data) {
-					$('#wrapper_'+data.local_graph_id).empty().append(buildGraphImage(data));
+					var image = buildGraphImage(data);
+					itemWrapper.empty().append(image);
 
 					$('#graph_start').val(data.graph_start);
 					$('#graph_end').val(data.graph_end);
 
-					var gr_location = '#graph_'+data.local_graph_id;
-					if (data.rra_id > 0) {
-						gr_location += '[rra_id=\'' + data.rra_id + '\']';
-					}
-
-					$(gr_location).zoom({
+					image.zoom({
 						inputfieldStartTime : 'date1',
 						inputfieldEndTime : 'date2',
 						serverTimeOffset : <?php print date('Z');?>

@@ -6030,6 +6030,10 @@ msgstr "ბრაუზერმა Cacti-ის სესიის ქუქი
 msgid "Return to Cacti: %s"
 msgstr "Cacti-ში დაბრუნება: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "ამ მოთხოვნის ვადა ამოიწურა. ხელახლა ცდამდე ბრაუზერში თავიდან ჩატვირთეთ ეს გვერდი."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "მთავარი მონაცემთა შემგროვებელი დაბრუნდა ონლაინ სტატუსზე"

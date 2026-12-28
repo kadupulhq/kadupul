@@ -6030,6 +6030,10 @@ msgstr "Isiphequluli asibuyisanga ikhukhi leseshini ye-Cacti. Qinisekisa ukuthi 
 msgid "Return to Cacti: %s"
 msgstr "Buyela ku-Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Isikhathi salesi sicelo siphelile. Phinda ulayishe leli khasi esipheqululini sakho ngaphambi kokuzama futhi."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Umqoqi Wedatha Omkhulu ubuyele Esimweni Esixhunyiwe ku-inthanethi"

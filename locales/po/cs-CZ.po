@@ -6065,6 +6065,10 @@ msgstr "Prohlížeč nevrátil cookie relace Cacti. Ujistěte se, že jsou cooki
 msgid "Return to Cacti: %s"
 msgstr "Zpět do Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Platnost tohoto požadavku vypršela. Než to zkusíte znovu, načtěte tuto stránku v prohlížeči znovu."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Hlavní sběrač dat se vrátil do stavu online"

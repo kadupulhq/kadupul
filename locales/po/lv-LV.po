@@ -6067,6 +6067,10 @@ msgstr "Pārlūkprogramma neatgrieza Cacti sesijas sīkfailu. Pārliecinieties, 
 msgid "Return to Cacti: %s"
 msgstr "Atgriezties uz Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Šī pieprasījuma derīguma termiņš ir beidzies. Pirms mēģināt vēlreiz, pārlādējiet šo lapu pārlūkprogrammā."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Galvenais datu apkopotājs atkal ir tiešsaistē"

@@ -5997,6 +5997,10 @@ msgstr "Trình duyệt không trả về cookie phiên Cacti. Hãy đảm bảo 
 msgid "Return to Cacti: %s"
 msgstr "Quay lại Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Yêu cầu này đã hết hạn. Hãy tải lại trang này trong trình duyệt trước khi thử lại."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Trình thu thập dữ liệu chính đã quay lại trạng thái Trực tuyến"

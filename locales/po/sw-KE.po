@@ -6030,6 +6030,10 @@ msgstr "Kivinjari hakikurudisha kidakuzi cha kipindi cha Cacti. Hakikisha vidaku
 msgid "Return to Cacti: %s"
 msgstr "Rudi kwenye Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Muda wa ombi hili umeisha. Pakia ukurasa huu upya katika kivinjari chako kabla ya kujaribu tena."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Kikusanyaji Data Kikuu kimerudi katika Hali ya Mtandaoni"

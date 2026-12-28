@@ -5995,6 +5995,10 @@ msgstr "Peramban tidak mengembalikan cookie sesi Cacti. Pastikan cookie diaktifk
 msgid "Return to Cacti: %s"
 msgstr "Kembali ke Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Permintaan ini telah kedaluwarsa. Muat ulang halaman ini di peramban Anda sebelum mencoba lagi."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Pengumpul Data Utama telah kembali ke Status Online"

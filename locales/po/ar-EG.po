@@ -6170,6 +6170,10 @@ msgstr "لم يُرجع المتصفح ملف تعريف ارتباط جلسة C
 msgid "Return to Cacti: %s"
 msgstr "العودة إلى Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "انتهت صلاحية هذا الطلب. أعد تحميل هذه الصفحة في المتصفح قبل المحاولة مرة أخرى."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "عاد جامع البيانات الرئيسي إلى حالة الاتصال"

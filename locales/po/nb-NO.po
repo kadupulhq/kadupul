@@ -6030,6 +6030,10 @@ msgstr "Nettleseren returnerte ikke Cacti-øktinformasjonskapselen. Kontroller a
 msgid "Return to Cacti: %s"
 msgstr "Tilbake til Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Denne forespørselen er utløpt. Last inn siden på nytt i nettleseren før du prøver igjen."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Hoveddatainnsamleren er tilbake i tilkoblet status"

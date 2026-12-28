@@ -5995,6 +5995,10 @@ msgstr "Aṣàwárí kò dá kúkì ìgbà ìṣiṣẹ́ Cacti padà. Rí i dá
 msgid "Return to Cacti: %s"
 msgstr "Padà sí Cacti: %s"
 
+#: include/csrf.php:250
+msgid "This request has expired. Reload this page in your browser before trying again."
+msgstr "Àkókò ìbéèrè yìí ti parí. Tún ojú ìwé yìí ṣí nínú aṣàwákiri rẹ kí o tó tún gbìyànjú."
+
 #: include/global.php:567
 msgid "The Main Data Collector has returned to an Online Status"
 msgstr "Olùkójọ Dátà Àkọ́kọ́ ti padà sí Ipò Wà lórí íńtánẹ́ẹ̀tì"
