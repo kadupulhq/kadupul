@@ -30,10 +30,10 @@ final readonly class ActivationPolicy
      *
      * @throws PlanActivationDenied when the policy does not allow plan activation
      */
-    public function assertPermits(CollectionPlan $plan, PlanStatus $target): void
+    public function assertPermits(PlanStatus $target): void
     {
         if (!$this->allowApproved) {
-            throw new PlanActivationDenied(sprintf('The activation policy denies moving plan %s to %s; plan activation is disabled.', $plan->planId, $target->value));
+            throw new PlanActivationDenied(sprintf('The activation policy denies moving plans to %s.', $target->value));
         }
     }
 }

@@ -22,9 +22,9 @@ use Kadupul\Monitoring\Domain\PlanTransitionRejected;
 /**
  * The only way a plan becomes approved or active: proposed to approved, then
  * approved to active, each by an authorized actor and only when the policy
- * permits activation. Authorization is checked before anything is read from
- * or written to the store. Recording an audit event for each step is not
- * implemented yet.
+ * permits activation. Check the prerequisites before loading a stored plan,
+ * then authorize the actor for that plan before any state change. Recording
+ * an audit event for each step is not implemented yet.
  */
 final class ActivateCollectionPlan
 {
@@ -44,8 +44,8 @@ final class ActivateCollectionPlan
      */
     public function approve(CollectionPlan $proposed, string $actorId): CollectionPlan
     {
-        $this->authorize($proposed, $actorId, PlanStatus::Approved);
-        $approved = $proposed->withStatus(PlanStatus::Approved);
+        $approved = $this->authorize($proposed, $actorId, PlanStatus::Approved)
+            ->withStatus(PlanStatus::Approved);
         $this->plans->save($approved);
 
         return $approved;
@@ -60,9 +60,7 @@ final class ActivateCollectionPlan
      */
     public function activate(string $planId, string $actorId): CollectionPlan
     {
-        $plan = $this->plans->find($planId)
-            ?? throw new PlanTransitionRejected(sprintf('Plan %s is not stored; only approved plans can be activated.', $planId));
-        $this->authorize($plan, $actorId, PlanStatus::Active);
+        $plan = $this->authorize($planId, $actorId, PlanStatus::Active);
         $active = $plan->withStatus(PlanStatus::Active);
         foreach ($this->plans->forDevice($plan->deviceId) as $other) {
             if ($other->planId !== $plan->planId && $other->packName === $plan->packName && $other->status === PlanStatus::Active) {
@@ -79,21 +77,29 @@ final class ActivateCollectionPlan
     }
 
     /**
-     * Checks the policy first, then that an authorizer is configured and accepts the actor.
+     * Approval takes a proposal. Activation must use the stored plan for both
+     * the authorization decision and the transition.
      *
-     * @throws PlanActivationDenied when any of those checks fails
+     * @throws PlanActivationDenied when the policy or actor check fails
+     * @throws PlanTransitionRejected when the requested plan is missing
      */
-    private function authorize(CollectionPlan $plan, string $actorId, PlanStatus $target): void
+    private function authorize(CollectionPlan|string $plan, string $actorId, PlanStatus $target): CollectionPlan
     {
-        $this->policy->assertPermits($plan, $target);
+        $this->policy->assertPermits($target);
         if ($this->authorizer === null) {
-            throw new PlanActivationDenied(sprintf('No plan activation authorizer is configured, so plan %s cannot be moved to %s.', $plan->planId, $target->value));
+            throw new PlanActivationDenied('No plan activation authorizer is configured.');
         }
         if (trim($actorId) === '') {
             throw new PlanActivationDenied('An actor id is required to approve or activate a plan.');
         }
+        if (is_string($plan)) {
+            $plan = $this->plans->find($plan)
+                ?? throw new PlanTransitionRejected(sprintf('Plan %s is not stored; only approved plans can be activated.', $plan));
+        }
         if (!$this->authorizer->isAuthorized($actorId, $plan, $target)) {
             throw new PlanActivationDenied(sprintf('%s is not authorized to move plan %s to %s.', $actorId, $plan->planId, $target->value));
         }
+
+        return $plan;
     }
 }
