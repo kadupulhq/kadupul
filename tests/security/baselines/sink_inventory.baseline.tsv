@@ -316,19 +316,19 @@ dynamic_include	./lib/html_tree.php:475	    include_once($config['base_path'] . 
 dynamic_include	./lib/html_tree.php:831	    include($config['include_path'] . '/global_arrays.php');
 dynamic_include	./lib/html_tree.php:832	    include_once($config['library_path'] . '/data_query.php');
 dynamic_include	./lib/html_tree.php:833	    include_once($config['library_path'] . '/html_utility.php');
-dynamic_include	./lib/import.php:16	    include_once($config['library_path'] . '/xml.php');
-dynamic_include	./lib/import.php:2304	    include_once($config['library_path'] . '/vdef.php');
+dynamic_include	./lib/import.php:17	    include_once($config['library_path'] . '/xml.php');
+dynamic_include	./lib/import.php:2325	    include_once($config['library_path'] . '/vdef.php');
 dynamic_include	./lib/installer.php:3926	                include_once($upgrade_file);
 dynamic_include	./lib/mib_cache.php:42	        include_once($config['include_path'] . '/vendor/phpsnmp/mib_parser.php');
 dynamic_include	./lib/plugins.php:145	                        include_once($plugin_include);
 dynamic_include	./lib/plugins.php:469	    include_once($config['library_path'] . '/database.php');
 dynamic_include	./lib/plugins.php:577	    include_once($config['library_path'] . '/database.php');
 dynamic_include	./lib/plugins.php:657	            include_once($plugin_setup);
-dynamic_include	./lib/plugins.php:767	            include_once($plugin_setup);
+dynamic_include	./lib/plugins.php:779	            include_once($plugin_setup);
 dynamic_include	./lib/plugins.php:81	                        include_once($full_path);
-dynamic_include	./lib/plugins.php:819	            include_once($plugin_setup);
-dynamic_include	./lib/plugins.php:897	    include_once($config['base_path'] . '/lib/poller.php');
-dynamic_include	./lib/plugins.php:925	    include_once($config['base_path'] . '/lib/poller.php');
+dynamic_include	./lib/plugins.php:831	            include_once($plugin_setup);
+dynamic_include	./lib/plugins.php:909	    include_once($config['base_path'] . '/lib/poller.php');
+dynamic_include	./lib/plugins.php:937	    include_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./lib/poller.php:334	    include_once($config['library_path'] . '/data_query.php');
 dynamic_include	./lib/poller.php:335	    include_once($config['library_path'] . '/snmp.php');
 dynamic_include	./lib/poller.php:926	    include_once($config['library_path'] . '/rrd.php');
@@ -485,7 +485,7 @@ fs_write	./lib/functions.php:1739	    $fp = fopen($file_name, 'r');
 fs_write	./lib/functions.php:7689	        if (($f = @fopen($path, 'a'))) {
 fs_write	./lib/functions.php:7698	    if (($f = @fopen($path, 'w'))) {
 fs_write	./lib/functions.php:7777	            file_put_contents($tmp_file, 'cacti');
-fs_write	./lib/import.php:689	                        $file = fopen($filename, 'wb');
+fs_write	./lib/import.php:710	                        $file = fopen($filename, 'wb');
 fs_write	./lib/input_whitelist.php:115	        $stream = @fopen($temporary, 'x+b');
 fs_write	./lib/input_whitelist.php:41	            $lock = @fopen($lockPath, 'x+b');
 fs_write	./lib/input_whitelist.php:49	            $lock = @fopen($lockPath, 'r+b');

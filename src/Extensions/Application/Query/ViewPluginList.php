@@ -151,7 +151,7 @@ final readonly class ViewPluginList
     /** @return list<PluginAction> */
     private static function actions(PluginRecord $record, PluginCatalog $catalog): array
     {
-        $required = in_array($record->status, [1, 4], true) ? $record->requiredBy(...$catalog->records) : null;
+        $required = in_array($record->status, [1, 3, 4], true) ? $record->requiredBy(...$catalog->records) : null;
         // A collector offers to enable locally a remote plugin that is active on the main but installed and inactive here.
         $remoteEnable = $catalog->collector && $record->collectsRemotely() && $record->remoteStatus === 4 ? [PluginAction::RemoteEnable] : [];
 
@@ -159,6 +159,7 @@ final readonly class ViewPluginList
             0 => $record->installBlocker === null ? [PluginAction::Install] : [],
             1 => [...($required === null ? [PluginAction::Uninstall] : []), PluginAction::Disable, ...$remoteEnable],
             2 => [PluginAction::Uninstall],
+            3 => $required === null ? [PluginAction::Uninstall, PluginAction::Disable] : [PluginAction::Disable],
             4 => [...($required === null ? [PluginAction::Uninstall] : []), PluginAction::Enable],
             default => [],
         };
@@ -167,23 +168,27 @@ final readonly class ViewPluginList
     /** @return list<array{key: string, parameters: array<string, string>}> */
     private static function notices(PluginRecord $record, PluginCatalog $catalog): array
     {
-        $required = in_array($record->status, [1, 4], true) ? $record->requiredBy(...$catalog->records) : null;
+        $required = in_array($record->status, [1, 3, 4], true) ? $record->requiredBy(...$catalog->records) : null;
+
+        if ($required !== null) {
+            return [self::text('Unable to Uninstall.  This Plugin is required by: %plugins%', ['%plugins%' => $required])];
+        }
 
         return match ($record->status) {
             0 => $record->installBlocker === null ? [] : [self::text('Unable to Install Plugin: %reason%', ['%reason%' => ucfirst(trim($record->installBlocker))])],
-            1, 4 => $required === null ? [] : [self::text('Unable to Uninstall.  This Plugin is required by: %plugins%', ['%plugins%' => $required])],
-            2 => [],
+            1, 2, 4 => [],
             -5 => [self::text('Plugin directory is missing!')],
             -4 => [self::text('Plugin is not compatible (Pre-1.x)')],
             -3 => [self::text('Plugin directories cannot include spaces')],
             -2 => [self::text("Plugin directory is not correct.  Should be '%expected%' but is '%actual%'", ['%expected%' => strtolower($record->infoName), '%actual%' => $record->directory])],
-            default => [match (true) {
-                !$record->hasSetup => self::text("Plugin directory '%directory%' is missing setup.php", ['%directory%' => $record->directory]),
-                !$record->hasInfo => self::text('Plugin is lacking an INFO file'),
+            default => match (true) {
+                !$record->hasSetup => [self::text("Plugin directory '%directory%' is missing setup.php", ['%directory%' => $record->directory])],
+                !$record->hasInfo => [self::text('Plugin is lacking an INFO file')],
                 // plugins.php compared the description, not the directory, here.
-                in_array($record->description, $catalog->integrated, true) => self::text('Plugin is integrated into Kadupul core'),
-                default => self::text('Plugin is not compatible'),
-            }],
+                in_array($record->description, $catalog->integrated, true) => [self::text('Plugin is integrated into Kadupul core')],
+                $record->status === 3 => [],
+                default => [self::text('Plugin is not compatible')],
+            },
         };
     }
 

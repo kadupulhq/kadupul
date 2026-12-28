@@ -1,0 +1,1 @@
+- Add `locales/build_gettext.sh --pinned` to rebuild catalogs with GNU gettext 1.0 while preserving the order of unchanged messages.

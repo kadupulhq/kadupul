@@ -11946,6 +11946,11 @@ msgid "Plugin cannot be installed."
 msgstr "Le plugin ne peut pas être installé."
 
 #: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
+
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Extensions"
 

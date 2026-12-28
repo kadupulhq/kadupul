@@ -1,0 +1,1 @@
+- Show completed template imports when a later object fails and report rejected conversions without a PHP error.

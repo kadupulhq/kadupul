@@ -4,14 +4,29 @@
 
 """Complete normal GNU extraction with explicitly reviewed historical catalogs."""
 
+from collections import Counter
 import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 
-def merge(root: Path) -> None:
+def preserve_order(previous: str, generated: str) -> str:
+    """Reuse the positions of unchanged blocks, taking all content from the new catalog."""
+    header, *blocks = generated.rstrip("\n").split("\n\n")
+    remaining = Counter(blocks)
+    ordered = [header]
+    for block in previous.rstrip("\n").split("\n\n")[1:]:
+        if remaining[block]:
+            ordered.append(block)
+            remaining[block] -= 1
+    ordered.extend(remaining.elements())
+    return "\n\n".join(ordered) + "\n"
+
+
+def merge(root: Path, previous: Path | None = None) -> None:
     specification = importlib.util.spec_from_file_location("catalog_integrity", root / "tests/security/verify_gettext_catalogs.py")
     verifier = importlib.util.module_from_spec(specification)
     specification.loader.exec_module(verifier)
@@ -44,9 +59,11 @@ def merge(root: Path) -> None:
             if locale is not None:
                 subprocess.run(["msgmerge", "--backup=off", "--no-wrap", "--add-location=file", "--no-fuzzy-matching", "--update", "-F", str(merged), str(root / "locales/po/cacti.pot")], check=True, timeout=30)
             subprocess.run(["msgattrib", "--no-obsolete", "--no-wrap", "--add-location=file", str(merged), "-o", str(target)], check=True, timeout=30)
+            if previous is not None and (previous / target.name).is_file():
+                target.write_text(preserve_order((previous / target.name).read_text(), target.read_text()))
             if locale is not None:
                 subprocess.run(["msgfmt", "--check-format", str(target), "-o", str(root / "locales/LC_MESSAGES" / (locale + ".mo"))], check=True, timeout=30)
 
 
 if __name__ == "__main__":
-    merge(Path(__file__).resolve().parents[1])
+    merge(Path(__file__).resolve().parents[1], Path(sys.argv[1]) if len(sys.argv) > 1 else None)
