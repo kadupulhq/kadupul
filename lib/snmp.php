@@ -1229,13 +1229,15 @@ function snmp_exec_prefix() {
 }
 
 // A parent poller would log raw net-snmp stderr as an unfiltered worker warning.
-function snmp_binary_command($command) {
+function snmp_binary_command($command)
+{
 	global $config;
 
 	return snmp_exec_prefix() . $command . ($config['cacti_server_os'] == 'win32' ? ' 2>NUL' : ' 2>/dev/null');
 }
 
-function snmp_binary_read($command, $binary, $hostname, $oid) {
+function snmp_binary_read($command, $binary, $hostname, $oid)
+{
 	$value = implode(' ', exec_into_array(snmp_binary_command($command), $code));
 
 	$target = str_replace(array("\r", "\n"), ' ', "Device:'$hostname', OID:'$oid'");

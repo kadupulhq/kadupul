@@ -15,6 +15,8 @@
 
 namespace SnmpCommandSecretRedactionTest;
 
+require_once dirname(__DIR__, 3) . '/Helpers/PhpSource.php';
+
 const SNMP_METHOD_PHP = 1;
 const SNMP_METHOD_BINARY = 2;
 const SNMP_STRING_OUTPUT_GUESS = 1;
@@ -87,35 +89,6 @@ function exec_into_array($command, &$return_code = 0)
     return array();
 }
 
-/**
- * Returns the source of one top-level function, found by brace matching.
- */
-function snmp_redaction_function_source(string $source, string $name): string
-{
-    $start = strpos($source, "\nfunction " . $name . '(');
-
-    if ($start === false) {
-        throw new \RuntimeException($name . '() not found');
-    }
-
-    $brace = strpos($source, ') {', $start) + 2;
-    $depth = 1;
-    $i = $brace + 1;
-    $length = strlen($source);
-
-    while ($depth > 0 && $i < $length) {
-        if ($source[$i] === '{') {
-            $depth++;
-        } elseif ($source[$i] === '}') {
-            $depth--;
-        }
-
-        $i++;
-    }
-
-    return substr($source, $start, $i - $start);
-}
-
 $snmpRedactionSources = [
     'lib/functions.php' => ['cacti_redact_snmp_command'],
     'lib/snmp.php'      => ['cacti_snmp_get', 'cacti_snmp_get_raw', 'cacti_snmp_getnext', 'cacti_snmp_walk', 'cacti_get_snmpv3_auth', 'snmp_format_target', 'snmp_escape_string', 'snmp_exec_prefix', 'snmp_binary_command', 'snmp_binary_read'],
@@ -129,7 +102,7 @@ foreach ($snmpRedactionSources as $file => $functions) {
 
     foreach ($functions as $function) {
         if (!function_exists(__NAMESPACE__ . '\\' . $function) && strpos($source, "\nfunction " . $function . '(') !== false) {
-            eval('namespace ' . __NAMESPACE__ . '; ' . snmp_redaction_function_source($source, $function)); // nosemgrep: php.lang.security.eval-use.eval-use
+            eval('namespace ' . __NAMESPACE__ . '; ' . test_php_function_source($source, $function)); // nosemgrep: php.lang.security.eval-use.eval-use
         }
     }
 }
