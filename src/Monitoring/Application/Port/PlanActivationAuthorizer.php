@@ -12,11 +12,7 @@ namespace Kadupul\Monitoring\Application\Port;
 use Kadupul\Monitoring\Domain\CollectionPlan;
 use Kadupul\Monitoring\Domain\PlanStatus;
 
-/**
- * Decides whether an actor may move a plan to approved or active. The
- * intended adapter asks IdentityAccess through its Contract; it is not
- * written yet, and ActivateCollectionPlan denies everything without one.
- */
+/** Authorizes one actor and transition on the supplied plan revision. */
 interface PlanActivationAuthorizer
 {
     /** True when the actor may move the plan to the target status. */

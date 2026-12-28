@@ -119,6 +119,39 @@ test('a plan can only move forward one step at a time', function (): void {
     $activation->approve($approved, 'admin');
 });
 
+test('replaying a proposal cannot overwrite the active revision', function (): void {
+    $activation = new ActivateCollectionPlan($this->plans, $this->packs, ActivationPolicy::allowApproved(), new FakePlanActivationAuthorizer(['admin']));
+    $active = $activation->activate($activation->approve($this->proposed, 'admin')->planId, 'admin');
+
+    expect(fn() => $activation->approve($this->proposed, 'admin'))->toThrow(PlanTransitionRejected::class)
+        ->and($this->plans->find($active->planId))->toBe($active);
+});
+
+test('the store cannot substitute another plan for the requested revision', function (): void {
+    $store = $this->createMock(CollectionPlanStore::class);
+    $store->expects($this->once())->method('find')->willReturn($this->proposed->withStatus(PlanStatus::Approved));
+    $store->expects($this->never())->method('forDevice');
+    $store->expects($this->never())->method('save');
+    $authorizer = new FakePlanActivationAuthorizer(['admin']);
+    $activation = new ActivateCollectionPlan($store, $this->packs, ActivationPolicy::allowApproved(), $authorizer);
+
+    expect(fn() => $activation->activate('00000000-0000-4000-8000-000000000001', 'admin'))->toThrow(PlanTransitionRejected::class)
+        ->and($authorizer->asked)->toBe([]);
+});
+
+test('supersession cannot reach a different device returned by the store', function (): void {
+    $approved = $this->proposed->withStatus(PlanStatus::Approved);
+    $other = (new MonitoringPlanner(new RecordingExistingMonitoring()))->plan(PlanningFixture::request([PlanningFixture::openConfig()], deviceId: 43))->plans[0]
+        ->withStatus(PlanStatus::Approved)->withStatus(PlanStatus::Active);
+    $store = $this->createMock(CollectionPlanStore::class);
+    $store->expects($this->once())->method('find')->willReturn($approved);
+    $store->expects($this->once())->method('forDevice')->with(42)->willReturn([$other]);
+    $store->expects($this->once())->method('save')->with($approved->withStatus(PlanStatus::Active));
+    $activation = new ActivateCollectionPlan($store, $this->packs, ActivationPolicy::allowApproved(), new FakePlanActivationAuthorizer(['admin']));
+
+    expect($activation->activate($approved->planId, 'admin')->status)->toBe(PlanStatus::Active);
+});
+
 test('status transitions outside the lifecycle are rejected', function (): void {
     $this->expectException(PlanTransitionRejected::class);
     $this->expectExceptionMessage('proposed to active');

@@ -33,6 +33,8 @@ use Kadupul\Telemetry\Contract\ResourceId;
 use Kadupul\Telemetry\Contract\SampleSink;
 use Kadupul\Telemetry\Infrastructure\Clock\SymfonyClock as TelemetrySymfonyClock;
 use Kadupul\Tests\Graphing\GraphingSamples;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Exception\ResourceNotFoundException;
 
 // Boots the real container because a service that compiles can still be wired
 // to the wrong implementation, and the sink must never write by default.
@@ -83,6 +85,13 @@ test('the default activation policy denies a request even for an unknown plan', 
 
     expect(fn() => $activation->activate('00000000-0000-4000-8000-000000000001', '1'))
         ->toThrow(PlanActivationDenied::class, 'activation policy');
+});
+
+test('the ordinary application router exposes no remote collector intake', function (): void {
+    $request = Request::create('/collector/v1/samples', 'POST');
+    $router = $this->services->get('router');
+
+    expect(fn() => $router->matchRequest($request))->toThrow(ResourceNotFoundException::class);
 });
 
 test('rrd writes are disabled by default', function (): void {

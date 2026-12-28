@@ -18,8 +18,10 @@ makes no claim of DoD certification or authorization to operate.
 
 ## What crosses each boundary
 
-The diagram shows the target flow. The collector, authenticated intake and
-external audit export are future work. The boxes describe responsibilities
+The diagram shows the target flow. The [traceability matrix and threat
+model](collector-assurance.md) identify tested adapters, deployment assumptions
+and unresolved controls. No remote intake or external audit export is enabled.
+The boxes describe responsibilities
 and can share a host. Small installations can keep a single application and
 local polling.
 
@@ -57,7 +59,7 @@ workload credentials, network isolation, secret storage and log retention.
 | --- | --- | --- |
 | User | [BindingApprovalGuard](../../src/Monitoring/Infrastructure/Workflow/BindingApprovalGuard.php) compares the signed-in actor with the requested actor and requires an audited decision. | Derive identity from the authenticated context. Check device access and action permission separately, including on exports. |
 | Device | Inventory owns device IDs and sites. [CollectorIdentity](../../src/Platform/Infrastructure/Legacy/CollectorIdentity.php) reports local topology. | Track the monitored device separately from the collecting workload. Bind each workload identity to its permitted site and devices. Hostnames can change. |
-| Applications and workloads | [ActivateCollectionPlan](../../src/Monitoring/Application/ActivateCollectionPlan.php) gates approval and activation. The production authorizer is absent. | Deny by default. Check the exact plan and transition. Recheck permission and revision inside the transaction that changes state. |
+| Applications and workloads | [ActivateCollectionPlan](../../src/Monitoring/Application/ActivateCollectionPlan.php) gates approval and activation. The [authorization adapter](../../src/Monitoring/Infrastructure/Security/IdentityPlanActivationAuthorizer.php) is tested in isolation. Production grants are absent. | Deny by default. Check the exact plan and transition. Recheck permission and revision inside the transaction that changes state. |
 | Data | [Sample](../../src/Telemetry/Contract/Sample.php) carries device, metric, resource, protocol, UTC time, unit and quality. [RecordSamples](../../src/Graphing/Application/Command/RecordSamples.php) checks bindings and field ownership. | Join samples to an authenticated producer and active plan. Treat source text as metadata. Preserve unknown values through storage and display. |
 | Network and environment | [ADR 0005](../adr/0005-php-control-plane-independent-collectors.md) proposes versioned plans with credential references. | Use mutually authenticated TLS for remote intake and plan retrieval. Resolve credentials at the site. Give new remote collectors no central database credentials or writable RRD mounts. |
 | Automation and orchestration | Plans progress from proposed to approved to active. [Native alerting](../alerting.md) optionally evaluates data source rates and queues email. | Keep collection and remediation permissions separate. An incident grants no authority to change a device. |
@@ -100,8 +102,8 @@ Keep each capability disabled until its checks pass. Change the
 | Stage | Evidence required before enabling it |
 | --- | --- |
 | Internal policy checks, implemented | [Activation tests](../../tests/Symfony/Monitoring/ActivateCollectionPlanTest.php) cover denied reads and denied transitions. [Container tests](../../tests/Symfony/ModelDrivenWiringTest.php) verify the default activation and write gates stay closed. |
-| Operator activation, pending | Exercise signed-in, revoked and wrong-device actors with a durable store. Race two approvals and two activations. Inject audit and commit failures. Verify one active plan per device and pack, no partial changes and accurate outcomes. |
-| Collector pilot, pending | Test one isolated site without writes. Reject cross-site, expired and replayed batches. Disconnect, fill the queue, reconnect and verify loss counters and deduplication. Measure throughput and storage against the site's sample rate and outage budget. |
+| Operator activation, partial | Exercise signed-in, revoked and wrong-device actors with a durable store. Race two approvals and two activations. Inject audit and commit failures. Verify one active plan per device and pack, no partial changes and accurate outcomes. |
+| Collector pilot, partial | Test one isolated site without writes. Reject cross-site, expired and replayed batches. Disconnect, fill the queue, reconnect and verify loss counters and deduplication. Measure throughput and storage against the site's sample rate and outage budget. |
 | Storage and visibility, pending | Compare readings and gaps with the existing poller. Test writer handoff, incident visibility, restricted audit export and [rollback](../testing/release-rehearsal.md). To roll back, close intake, stop the new writer and verify ownership before resuming the old writer. |
 
 ## Design sources
@@ -116,3 +118,5 @@ specific Kadupul choices above.
 - [Department of the Air Force API Reference Architecture v2.0](https://www.dafcio.af.mil/Portals/64/Documents/Strategy/DAF%20API%20Reference%20Architecture%202.0.pdf#page=4), principle 5.3, informs the split between gateway checks and resource decisions.
 - [Zero Trust for Operational Technology Activities and Outcomes (2025)](https://dowcio.war.gov/Portals/0/Documents/Library/ZT-OperationalTechnologyActivitiesOutcomes_v2.pdf#page=27), activities 7.1.1.OT and 7.1.3.OT, informs site capacity and log analysis.
 - [NSA's 2026 implementation guidance](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4393480/nsa-releases-phase-one-and-phase-two-of-the-zero-trust-implementation-guidelines/) includes [Visibility and Analytics](https://www.nsa.gov/Cybersecurity/ZIG/Capabilities/Visibility-and-Analytics/). Activities 7.1.1, 7.1.2 and 7.2.4 guide sizing, parsing and asset correlation.
+- [DoD Enterprise DevSecOps Fundamentals v2](https://dl.dod.cyber.mil/wp-content/uploads/devsecops/pdf/DoDEnterpriseDevSecOpsFundamentals.pdf#page=31) informs pipeline controls and release evidence.
+- [NSA operational technology guidance, October 2026](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4621936/nsa-releases-zero-trust-guidance-for-protecting-operational-technology-systems/) informs repeated workload checks and site isolation.

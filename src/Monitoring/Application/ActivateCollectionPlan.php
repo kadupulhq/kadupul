@@ -23,8 +23,7 @@ use Kadupul\Monitoring\Domain\PlanTransitionRejected;
  * The only way a plan becomes approved or active: proposed to approved, then
  * approved to active, each by an authorized actor and only when the policy
  * permits activation. Check the prerequisites before loading a stored plan,
- * then authorize the actor for that plan before any state change. Recording
- * an audit event for each step is not implemented yet.
+ * then authorize the actor for that plan before any state change.
  */
 final class ActivateCollectionPlan
 {
@@ -40,12 +39,16 @@ final class ActivateCollectionPlan
      * Stores a proposed plan as approved.
      *
      * @throws PlanActivationDenied when the policy or the authorizer refuses the actor
-     * @throws PlanTransitionRejected when the plan is not proposed
+     * @throws PlanTransitionRejected when the plan is not proposed or its id is already stored
      */
     public function approve(CollectionPlan $proposed, string $actorId): CollectionPlan
     {
         $approved = $this->authorize($proposed, $actorId, PlanStatus::Approved)
             ->withStatus(PlanStatus::Approved);
+        // A proposal must never replace a stored revision, even on another device.
+        if ($this->plans->find($approved->planId) !== null) {
+            throw new PlanTransitionRejected('This plan id is already stored.');
+        }
         $this->plans->save($approved);
 
         return $approved;
@@ -63,7 +66,7 @@ final class ActivateCollectionPlan
         $plan = $this->authorize($planId, $actorId, PlanStatus::Active);
         $active = $plan->withStatus(PlanStatus::Active);
         foreach ($this->plans->forDevice($plan->deviceId) as $other) {
-            if ($other->planId !== $plan->planId && $other->packName === $plan->packName && $other->status === PlanStatus::Active) {
+            if ($other->deviceId === $plan->deviceId && $other->planId !== $plan->planId && $other->packName === $plan->packName && $other->status === PlanStatus::Active) {
                 $this->plans->save($other->withStatus(PlanStatus::Superseded));
             }
         }
@@ -93,8 +96,12 @@ final class ActivateCollectionPlan
             throw new PlanActivationDenied('An actor id is required to approve or activate a plan.');
         }
         if (is_string($plan)) {
-            $plan = $this->plans->find($plan)
+            $stored = $this->plans->find($plan)
                 ?? throw new PlanTransitionRejected(sprintf('Plan %s is not stored; only approved plans can be activated.', $plan));
+            if ($stored->planId !== $plan) {
+                throw new PlanTransitionRejected('The stored plan does not match the requested id.');
+            }
+            $plan = $stored;
         }
         if (!$this->authorizer->isAuthorized($actorId, $plan, $target)) {
             throw new PlanActivationDenied(sprintf('%s is not authorized to move plan %s to %s.', $actorId, $plan->planId, $target->value));
