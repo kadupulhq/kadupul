@@ -704,11 +704,17 @@ function getDocumentAttribute(name) {
 }
 
 function setCookieValue(name, value) {
-	$.cookie(name, value.toString(), { expires: 365, path: urlPath + ';SameSite=Lax', secure: (window.location.protocol === 'https:') });
+	const expires = new Date();
+	expires.setDate(expires.getDate() + 365);
+	document.cookie = encodeURIComponent(name) + '=' + encodeURIComponent(value)
+		+ '; expires=' + expires.toUTCString() + '; path=' + urlPath + '; SameSite=Lax'
+		+ (window.location.protocol === 'https:' ? '; secure' : '');
 }
 
 function getCookieValue(name) {
-	return $.cookie(name);
+	const prefix = encodeURIComponent(name) + '=';
+	const entry = document.cookie.split('; ').find(cookie => cookie.startsWith(prefix));
+	return entry === undefined ? null : decodeURIComponent(entry.slice(prefix.length));
 }
 
 function toggleGuiMode() {
