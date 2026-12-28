@@ -272,9 +272,9 @@
   {
     "file": "billboard.js",
     "package": "billboard.js",
-    "version": "4.1.5",
-    "url": "https://cdn.jsdelivr.net/npm/billboard.js@4.1.5/dist/billboard.js",
-    "sha256": "119f531e9239ea1efe58cb17fc569843a6a964a3ce5ac3d0571b01dbf1141bda"
+    "version": "4.2.1",
+    "url": "https://cdn.jsdelivr.net/npm/billboard.js@4.2.1/dist/billboard.js",
+    "sha256": "e4e9aa9d746511c32e5fc9807c4ddbdd60c1d66b7a6b90918662408919c3bb84"
   },
   {
     "file": "dygraph-combined.js",
