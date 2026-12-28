@@ -458,6 +458,6 @@ dynamic_include	./src/IdentityAccess/Infrastructure/Legacy/TwoFactorKeyProvision
 dynamic_include	./src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php:130	                        include_once $resolved;
 dynamic_include	./src/Platform/Infrastructure/Legacy/InstallationConfiguration.php:176	        require $path;
 dynamic_include	./tools/verify-offline.php:17	$kernel = require $root . '/config/bootstrap.php';
-host_header	./lib/html_utility.php:1126	    } elseif (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] != '') {
-host_header	./lib/html_utility.php:1127	        $srv_host = preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']);
+host_header	./lib/html_utility.php:1148	    } elseif (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] != '') {
+host_header	./lib/html_utility.php:1149	        $srv_host = preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']);
 sort_order_input	./lib/api_automation.php:49	            <?php automation_template_options(db_fetch_assoc('SELECT id,name FROM host_template ORDER BY name'), get_request_var('host_template_id'));?>

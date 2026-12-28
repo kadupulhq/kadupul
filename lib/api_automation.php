@@ -533,6 +533,16 @@ function display_matching_graphs($rule, $rule_type, $url)
 		ON h.host_template_id=ht.id
 		$sql_where", '', false);
 
+    $display_text = array(
+        'description'        => array(__('Device Description'), 'ASC'),
+        'hostname'           => array(__('Hostname'), 'ASC'),
+        'host_template_name' => array(__('Device Template Name'), 'ASC'),
+        'status'             => array(__('Status'), 'ASC'),
+        'title_cache'        => array(__('Graph Title'), 'ASC'),
+        'local_graph_id'     => array(__('Graph ID'), 'ASC'),
+        'name'               => array(__('Graph Template Name'), 'ASC'),
+    );
+
     $sql = "SELECT h.id AS host_id, h.hostname, h.description,
 		h.disabled, h.status, ht.name AS host_template_name,
 		gtg.id, gtg.local_graph_id, gtg.height, gtg.width,
@@ -547,7 +557,7 @@ function display_matching_graphs($rule, $rule_type, $url)
 		LEFT JOIN host_template AS ht
 		ON h.host_template_id=ht.id
 		$sql_where
-		" . get_order_string() . "
+		" . get_order_string(array_keys($display_text)) . "
 		LIMIT " . ($rows * (get_request_var('page') - 1)) . ',' . $rows;
 
     $graph_list = db_fetch_assoc($sql, false);
@@ -557,16 +567,6 @@ function display_matching_graphs($rule, $rule_type, $url)
     print $nav;
 
     html_start_box('', '100%', '', '3', 'center', '');
-
-    $display_text = array(
-        'description'        => array(__('Device Description'), 'ASC'),
-        'hostname'           => array(__('Hostname'), 'ASC'),
-        'host_template_name' => array(__('Device Template Name'), 'ASC'),
-        'status'             => array(__('Status'), 'ASC'),
-        'title_cache'        => array(__('Graph Title'), 'ASC'),
-        'local_graph_id'     => array(__('Graph ID'), 'ASC'),
-        'name'               => array(__('Graph Template Name'), 'ASC'),
-    );
 
     html_header_sort(
         $display_text,
