@@ -1,0 +1,1 @@
+- Run migration checks alongside the PHP test job so branch coverage has its own time limit.
