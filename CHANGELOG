@@ -2,6 +2,9 @@ Cacti CHANGELOG
 -issue: Preserve existing UNIQUE constraints when rebuilding plugin table indexes listed under regular keys; reject duplicate-producing changes without dropping the original index
 
 1.2.33 (unreleased)
+-issue#1033: Report failed SNMP reads at debug level without logging command arguments
+-issue#1058: Identify the SNMP command, device and OID in failure messages
+-issue#1049: Keep Midwinter ready when an unforced page load repeats
 -issue#1035: Keep graph zoom on the selected archive and reserve space during refresh
 -issue#1037: Return from Time Graph View to the selected tree node
 -issue#1116: Ask the operator to reload an expired installer step without replaying it
