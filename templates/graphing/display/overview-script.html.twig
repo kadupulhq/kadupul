@@ -4,65 +4,23 @@
 
 	var originalWidth = null;
 	var refreshTime   = {{ refresh_ms }};
-	var graphTimeout  = null;
+	var graphTimeout;
+	clearTimeout(graphTimeout);
+
+	{% include 'graphing/display/_archive.js.twig' %}
 
 	function initializeGraph() {
 		$('a.iconLink').tooltip();
 
 		$('.graphWrapper').each(function() {
-			var itemWrapper = $(this);
-			var itemGraph   = $(this).find('.graphimage');
-
-			if (itemGraph.length != 1) {
-				itemGraph = itemWrapper;
-			}
-
-			graph_id     = itemGraph.attr('graph_id');
-			rra_id       = itemGraph.attr('rra_id');
-			graph_height = itemGraph.attr('graph_height');
-			graph_width  = itemGraph.attr('graph_width');
-			graph_start  = itemGraph.attr('graph_start');
-			graph_end    = itemGraph.attr('graph_end');
-
-			$.getJSON(urlPath+'graph_json.php?'+
-				'local_graph_id='+graph_id+
-				'&graph_height='+graph_height+
-				'&graph_start='+graph_start+
-				'&graph_end='+graph_end+
-				'&rra_id='+rra_id+
-				'&graph_width='+graph_width+
-				'&disable_cache=true'+
-				($('#thumbnails').val() == 'true' ? '&graph_nolegend=true':''))
-				.done(function(data) {
-					wrapper=$('#wrapper_'+data.local_graph_id+'[rra_id=\''+data.rra_id+'\']');
-					wrapper.empty().append(buildGraphImage(data));
-
-					$('#graph_start').val(data.graph_start);
-					$('#graph_end').val(data.graph_end);
-
-					var gr_location = '#graph_'+data.local_graph_id;
-					if (data.rra_id > 0) {
-						gr_location += '[rra_id=\'' + data.rra_id + '\']';
-					}
-
-					$(gr_location).zoom({
-						inputfieldStartTime : 'date1',
-						inputfieldEndTime : 'date2',
-						serverTimeOffset : {{ timezone_offset }}
-					});
-
-					responsiveResizeGraphs(true);
-				})
-				.fail(function(data) {
-					getPresentHTTPError(data);
-				});
+			refreshGraphArchive($(this), {{ timezone_offset }});
 		});
 
 		$('a[id$="_util"]').off('click').on('click', function() {
-			graph_id    = $(this).attr('id').replace('graph_','').replace('_util','');
-			rra_id      = $(this).attr('rra_id');
-			graph_start = $(this).attr('graph_start');
-			graph_end   = $(this).attr('graph_end');
+			const graph_id    = $(this).attr('id').replace('graph_','').replace('_util','');
+			const rra_id      = $(this).attr('rra_id');
+			const graph_start = $(this).attr('graph_start');
+			const graph_end   = $(this).attr('graph_end');
 
 			$.get(urlPath+'graph.php?' +
 				'action=zoom' +
@@ -72,6 +30,7 @@
 				'&graph_start='+graph_start+
 				'&graph_end='+graph_end)
 				.done(function(data) {
+					clearTimeout(graphTimeout);
 					$('#main').html(data);
 					$('#breadcrumbs').append($('<li>').append($('<a>', {id: 'nav_util', href: '#'}).text('{{ 'Utility View'|trans|e('js') }}')));
 					applySkin();
@@ -88,7 +47,15 @@
 				Pace.stop();
 			});
 		});
-		graphTimeout = setTimeout(initializeGraph, refreshTime);
+		clearTimeout(graphTimeout);
+		const row = $('.graphWrapper').get(0);
+		if (row && refreshTime > 0) {
+			graphTimeout = setTimeout(function() {
+				if (row.isConnected && pageAction === 'graph') {
+					initializeGraph();
+				}
+			}, refreshTime);
+		}
 	}
 
 	$(function() {
@@ -97,10 +64,6 @@
             event.preventDefault();
             window.open(this.href, this.target, 'directories=no,toolbar=no,menubar=no,resizable=yes,location=no,scrollbars=no,status=no,titlebar=no,width=650,height=300');
         });
-
-		if (graphTimeout !== null) {
-			clearTimeout(graphTimeout);
-		}
 
 		initializeGraph();
 		$('#navigation').show();

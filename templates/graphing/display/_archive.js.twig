@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+// Archive rows can share a graph ID. Keep each request bound to its own row.
+function refreshGraphArchive(wrapper, offset, afterZoom) {
+	const image = wrapper.find('.graphimage');
+	const source = !afterZoom && image.length === 1 ? image : wrapper;
+	const params = {
+		local_graph_id: wrapper.attr('graph_id'),
+		rra_id: wrapper.attr('rra_id') || 0,
+		graph_start: afterZoom ? $('#graph_start').val() : source.attr('graph_start'),
+		graph_end: afterZoom ? $('#graph_end').val() : source.attr('graph_end'),
+		graph_height: source.attr('graph_height'),
+		graph_width: source.attr('graph_width'),
+		disable_cache: true
+	};
+	if ($('#thumbnails').val() === 'true') {
+		params.graph_nolegend = true;
+	}
+
+	const request = $.getJSON(urlPath + 'graph_json.php', params);
+	wrapper.data('archiveRequest', request);
+	request.done(function(data) {
+		if (wrapper.data('archiveRequest') !== request) {
+			return;
+		}
+		const replacement = buildGraphImage(data);
+		wrapper.empty().append(replacement);
+		replacement.zoom({
+			inputfieldStartTime: 'date1',
+			inputfieldEndTime: 'date2',
+			serverTimeOffset: offset
+		});
+		if (afterZoom) {
+			$('#graph_start').val(data.graph_start);
+			$('#graph_end').val(data.graph_end);
+			afterZoom();
+		}
+		responsiveResizeGraphs(true);
+	}).fail(function(error) {
+		if (wrapper.data('archiveRequest') === request) {
+			getPresentHTTPError(error);
+		}
+	}).always(function() {
+		if (wrapper.data('archiveRequest') === request) {
+			wrapper.removeData('archiveRequest');
+		}
+	});
+}
