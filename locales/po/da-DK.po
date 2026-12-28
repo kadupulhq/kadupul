@@ -1266,6 +1266,10 @@ msgstr "Du har ikke tilladelse til at tilgå dette afsnit af Kadupul."
 msgid "You must be logged in to access this area of Kadupul."
 msgstr "Du skal være logget ind for at få adgang til dette område af Kadupul."
 
+#: include/csrf.php
+msgid "The browser did not return the session cookie. Enable cookies and check the configured URL path and cookie domain."
+msgstr ""
+
 #: include/global.php
 msgid "The Main Data Collector has gone to an Offline or Recovering Status"
 msgstr "Den primære dataindsamler er gået til status Offline eller Genopretter"

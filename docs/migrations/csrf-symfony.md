@@ -80,19 +80,22 @@ Rules:
 `include/global.php` calls `kadupul_csrf_enforce()` after the session starts
 and before any page code runs. Every request whose method is not GET, HEAD,
 OPTIONS or TRACE needs a valid token. A token in the query string is ignored.
-On a failure the session ID is regenerated and a `csrf_timeout` message is
-raised. The response then depends on the caller:
+When validation fails, Kadupul rotates the active session ID and checks the
+following conditions in order.
 
 - The installer's JSON requests get a 403 with a fresh token.
-- A signed-in session, or any `XMLHttpRequest`, is redirected (302) to the
-  same URL, after `validate_redirect_url()` has kept it on the same host.
-- A browser request with nobody signed in is redirected (303) to
-  `login.php` under the configured `url_path`, where the page's own login
-  gate would have shown the login form. The target is fixed: no return URL
-  and none of the posted data is carried. With guest access enabled, a
-  visitor on a guest page lands on the login form instead of the guest page;
-  a visitor with only a remembered login is signed back in and lands on
-  `index.php`.
+- A signed-out client that sends other cookies but omits the session cookie
+  gets a plain-text 403. Check the browser's cookie settings, the installation
+  URL path and the configured cookie domain.
+- A signed-in session or a remaining `XMLHttpRequest` gets a 302 redirect
+  to the same URL after `validate_redirect_url()` checks the host.
+- Other signed-out browser requests get a 303 redirect to `login.php` under
+  the configured `url_path`. The redirect carries no return URL or posted
+  data. A guest sees the login form. A visitor with a valid remembered
+  login signs back in and lands on `index.php`.
+
+Only the redirects raise the `csrf_timeout` message. On LTS, a browser
+that sends no cookies at all also gets the missing-cookie 403.
 
 ## Plugin compatibility
 
