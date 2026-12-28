@@ -1,0 +1,1 @@
+- Submit automation and report filters once from Go or Enter and associate Search and row labels with their controls.

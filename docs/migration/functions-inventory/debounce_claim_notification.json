@@ -45,7 +45,7 @@
             "process_functions": [],
             "plugin_hooks": []
         },
-        "calls": {"functions": ["cacti_debug_backtrace"], "recursive": false},
+        "calls": {"functions": [], "recursive": false},
         "called_by": []
     },
     "human": {

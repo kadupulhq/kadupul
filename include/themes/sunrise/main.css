@@ -2228,6 +2228,10 @@ ul#nav {
 }
 
 @media print {
+	.graphDetailView {
+		--graph-print-background: #04335b;
+	}
+
 	.noprint {
 		display: none;
 	}

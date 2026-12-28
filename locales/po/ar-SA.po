@@ -1065,7 +1065,7 @@ msgid "Clear Filters"
 msgstr "مسح الفلتر"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "الافتراضي"
 
@@ -1895,7 +1895,7 @@ msgstr "يبدو أن إدخال البيانات للأسلوب غير مدرج
 msgid "Data Profiles"
 msgstr "ملفات تعريف البيانات"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "استعلامات البيانات"
 
@@ -4590,8 +4590,8 @@ msgstr "تسمية المحور الأيمن (--right-axis-label &lt;string&gt;)
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "وضع الحدود الثابتة (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "الصفوف"
 
@@ -8165,10 +8165,6 @@ msgstr "لا توجد معايير إنشاء الشجرة"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "لا يصل"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "كائنات"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11967,6 +11963,11 @@ msgstr "يجب أن يعلن INFO الخاص بالإضافة عن إصدار co
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "لا يمكن تثبيت المكون الإضافي."
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

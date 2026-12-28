@@ -136,7 +136,7 @@ function html_graph_preview_filter($page, $action, $devices_where = '', $templat
 				<tr>
 					<?php print html_host_filter(get_request_var('host_id'), 'applyGraphFilter', $devices_where);?>
 					<td>
-						<?php print __('Template');?>
+						<label for='graph_template_id'><?php print __('Template');?></label>
 					</td>
 					<td>
 						<select id='graph_template_id' multiple style='opacity:0.1;overflow-y:auto;overflow-x:hide;height:0px;'>
@@ -188,13 +188,13 @@ function html_graph_preview_filter($page, $action, $devices_where = '', $templat
 			<table id='search' class='filterTable'>
 				<tr>
 					<td>
-						<?php print __('Search');?>
+						<label for='rfilter'><?php print __('Search');?></label>
 					</td>
 					<td>
 						<input type='text' class='ui-state-default ui-corner-all' id='rfilter' size='55' value='<?php print html_escape_request_var('rfilter');?>'>
 					</td>
 					<td>
-						<?php print __('Graphs');?>
+						<label for='graphs'><?php print __('Graphs');?></label>
 					</td>
 					<td>
 						<select id='graphs'>
@@ -211,7 +211,7 @@ function html_graph_preview_filter($page, $action, $devices_where = '', $templat
 						</select>
 					</td>
 					<td>
-						<?php print __('Columns');?>
+						<label for='columns'><?php print __('Columns');?></label>
 					</td>
 					<td>
 						<select id='columns'>
@@ -240,7 +240,7 @@ function html_graph_preview_filter($page, $action, $devices_where = '', $templat
 			<table class='filterTable'>
 				<tr id='timespan'>
 					<td>
-						<?php print __('Presets');?>
+						<label for='predefined_timespan'><?php print __('Presets');?></label>
 					</td>
 					<td>
 						<select id='predefined_timespan'>
@@ -262,7 +262,7 @@ function html_graph_preview_filter($page, $action, $devices_where = '', $templat
 						</select>
 					</td>
 					<td>
-						<?php print __('From');?>
+						<label for='date1'><?php print __('From');?></label>
 					</td>
 					<td>
 						<span>
@@ -271,7 +271,7 @@ function html_graph_preview_filter($page, $action, $devices_where = '', $templat
 						</span>
 					</td>
 					<td>
-						<?php print __('To');?>
+						<label for='date2'><?php print __('To');?></label>
 					</td>
 					<td>
 						<span>
@@ -310,7 +310,7 @@ function html_graph_preview_filter($page, $action, $devices_where = '', $templat
 			<table class='filterTable'>
 				<tr id='realtime' style='display:none;'>
 					<td>
-						<?php print __('Window');?>
+						<label for='graph_start'><?php print __('Window');?></label>
 					</td>
 					<td>
 						<select name='graph_start' id='graph_start'>
@@ -322,7 +322,7 @@ function html_graph_preview_filter($page, $action, $devices_where = '', $templat
 						</select>
 					</td>
 					<td>
-						<?php print __('Interval');?>
+						<label for='ds_step'><?php print __('Interval');?></label>
 					</td>
 					<td>
 						<select name='ds_step' id='ds_step'>

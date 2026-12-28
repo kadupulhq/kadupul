@@ -4,7 +4,7 @@
 
 **Goal:** every PHP test is an idiomatic Pest 5 test that passes in random order and with `--parallel`.
 
-**Architecture:** Pest stays in its own dependency tree, `tests/vendor`, because it needs `symfony/process` 8.2 and the application ships 7.4. The test autoloader registers the application's packages first and takes only runner classes from `tests/vendor`, so tests exercise the versions that ship. Files are converted by a syntax-tree converter, then reviewed by hand, in pull requests grouped by module.
+**Architecture:** Pest keeps its own dependencies in `tests/vendor`. Both the application and the test runner now use `symfony/process` 8.2. The test autoloader registers the application's packages first and takes only runner classes from `tests/vendor`, so tests exercise the versions that ship. Files are converted by a syntax-tree converter, then reviewed by hand, in pull requests grouped by module.
 
 **Tech stack:** PHP 8.4.1+, Pest 5.5, PHPUnit 13.4 (through Pest), pest-plugin-arch, pest-plugin-phpstan, paratest.
 

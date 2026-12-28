@@ -77,8 +77,6 @@
             "CactiErrorHandler",
             "CactiShutdownHandler",
             "cacti_session_start",
-            "debounce_claim_notification",
-            "debounce_run_notification",
             "form_input_validate",
             "mailer",
             "read_config_option",

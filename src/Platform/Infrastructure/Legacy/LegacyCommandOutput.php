@@ -88,6 +88,8 @@ final readonly class LegacyCommandOutput
                     $data = substr($data, $written);
                 }
             });
+        } catch (\Symfony\Component\Process\Exception\ProcessSignaledException) {
+            // Keep what was printed, as the shell functions do; the exit code is 128 plus the signal.
         } finally {
             if (is_resource($stderr)) {
                 fclose($stderr);

@@ -1045,7 +1045,7 @@ msgid "Clear Filters"
 msgstr "필터 지우기"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "기본값"
 
@@ -1875,7 +1875,7 @@ msgstr "메소드의 데이터 입력이 허용 목록에없는 것으로 보입
 msgid "Data Profiles"
 msgstr "데이터 프로파일"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "데이터 쿼리"
 
@@ -4570,8 +4570,8 @@ msgstr "오른쪽 축 레이블 (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "경직된 경계 모드 (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "행"
 
@@ -8145,10 +8145,6 @@ msgstr "트리 생성 기준 없음"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "작동 중이 아님"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "객체"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11947,6 +11943,11 @@ msgstr "플러그인 INFO는 유효한 compat 버전을 선언해야 합니다"
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "플러그인을 설치할 수 없습니다."
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

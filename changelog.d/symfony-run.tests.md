@@ -1,0 +1,1 @@
+- Run the full Symfony suite once per CI revision and verify driver-specific tests separately under PCOV.

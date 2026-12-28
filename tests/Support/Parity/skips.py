@@ -14,7 +14,7 @@ import defusedxml.ElementTree as ET
 from check import ROOT, unique
 
 LEDGER = ROOT / "docs/testing/pest-skips.json"
-COUNTS = {"legacy": 15, "unit-coverage": 71, "symfony": 1454}
+COUNTS = {"legacy": 15, "unit-coverage": 71, "symfony": 1502}
 
 
 MINIMUM = {"symfony": 12932, "unit-coverage": 7381, "legacy": 3422}
@@ -27,7 +27,7 @@ def skipped_id(case):
     return "P\\" + case.attrib["class"] + "::__pest_evaluable_" + name + ("#" + label[:-1] if sep else "")
 
 
-def observations(events, junit, minimum):
+def observations(events, junit, minimum, passed_ids=None):
     # Some unrelated warnings contain arbitrary bytes from negative fixtures.
     # Decode only the skip events. Reject duplicate or missing identities.
     records = {}
@@ -37,6 +37,11 @@ def observations(events, junit, minimum):
         for line in stream:
             if line.startswith(b"Test Passed ("):
                 passed += 1
+                if passed_ids is not None:
+                    match = re.fullmatch(r"Test Passed \((P\\.+::.+)\)", line.decode().rstrip())
+                    if not match or match[1] in passed_ids:
+                        raise ValueError("invalid or duplicate PCOV pass")
+                    passed_ids.add(match[1])
             if line.strip() == b"PHPUnit Finished (Shell Exit Code: 0)":
                 finished = True
             if not line.startswith(b"Test Skipped "):
@@ -60,12 +65,15 @@ def observations(events, junit, minimum):
     expected = Counter(skipped_id(case) for case in cases if case.find("skipped") is not None)
     if expected != Counter(records.keys()):
         raise ValueError("JUnit and skip events disagree")
+    if passed_ids is not None and Counter(passed_ids) != Counter(
+            skipped_id(case) for case in cases if case.find("skipped") is None):
+        raise ValueError("JUnit and PCOV passes disagree")
     return records
 
 
 def prerequisites():
     raw = LEDGER.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != "c65233bc0a49984787d2e5b330b3c88c2403974594bb192aa5f5c2b7ae3b2153":
+    if hashlib.sha256(raw).hexdigest() != "0180145ee9d404d9af111c60ef059c2fc36435b7537a4c85f5058df34b9c2a6e":
         raise ValueError("review prerequisite changes before updating the inventory")
     ledger = json.loads(raw, object_pairs_hook=unique)
     output = {}
@@ -91,16 +99,48 @@ def verify(suite, actual):
             raise ValueError(f"new or changed skip in {suite}: {key}")
 
 
+# Only these fixtures explicitly require PCOV in the parent process.
+PCOV_PREREQUISITES = {
+    r"P\Symfony\WorkerIoCoverageTest": "The actual copied-worker collector requires PCOV.",
+    r"P\Symfony\FunctionsInventoryCoverageTest": "The native inventory command requires the coverage job PCOV extension.",
+    r"P\Symfony\NativeCoverageStackTest": "The collector round-trip requires the coverage job's PCOV extension.",
+    r"P\Symfony\SerializedCoverageTest": "A loaded report needs the coverage job's PCOV extension.",
+    r"P\Symfony\CdefNativeProbeCoverageTest": "Actual PCOV is required for the producer refusal test.",
+}
+
+
+def checked_run(suite, events, junit, since, pcov_events=None, pcov_junit=None):
+    paths = [events, junit]
+    if pcov_events or pcov_junit:
+        if suite != "symfony" or not (pcov_events and pcov_junit):
+            raise ValueError("expected both Symfony PCOV reports")
+        paths.extend([pcov_events, pcov_junit])
+    if not all(since <= path.stat().st_mtime <= time.time() and path.stat().st_size for path in paths):
+        raise ValueError("missing or stale skip evidence")
+
+    actual = observations(events, junit, MINIMUM[suite])
+    if pcov_events:
+        passed = set()
+        supplemental = observations(pcov_events, pcov_junit, 1, passed)
+        if passed.intersection(supplemental):
+            raise ValueError("conflicting PCOV outcomes")
+        verify(suite, supplemental)
+        # A driver-specific skip is covered only by a pass of the same Pest
+        # case and data set. All other prerequisites still require ledger entries.
+        actual = {key: reason for key, reason in actual.items()
+                  if key not in passed or PCOV_PREREQUISITES.get(key.partition("::")[0]) != reason}
+    verify(suite, actual)
+    return len(actual)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--suite", choices=COUNTS, required=True)
     parser.add_argument("--events", type=Path, required=True)
     parser.add_argument("--junit", type=Path, required=True)
     parser.add_argument("--since", type=int, required=True)
+    parser.add_argument("--pcov-events", type=Path)
+    parser.add_argument("--pcov-junit", type=Path)
     args = parser.parse_args()
-    if not all(args.since <= path.stat().st_mtime <= time.time() and path.stat().st_size
-               for path in (args.events, args.junit)):
-        raise ValueError("missing or stale skip evidence")
-    actual = observations(args.events, args.junit, MINIMUM[args.suite])
-    verify(args.suite, actual)
-    print(f"{len(actual)} {args.suite} skip prerequisites verified")
+    count = checked_run(**vars(args))
+    print(f"{count} {args.suite} skip prerequisites verified")

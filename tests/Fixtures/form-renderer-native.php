@@ -50,6 +50,15 @@ if (isset($scenario['actions'])) {
     ob_start();
     draw_edit_form(array('config' => array('no_form_tag' => true), 'fields' => array('next_choice' => array('method' => 'checkbox', 'friendly_name' => 'Next choice', 'value' => 'on'))));
     $secondHtml = ob_get_clean();
+} elseif (isset($scenario['tableFilter'])) {
+    require $root . '/lib/html_filter.php';
+    require $root . '/lib/variables.php';
+    define('VALID_HOST_FIELDS', 'description');
+    $config = array('is_web' => false, 'poller_id' => 1, 'config_options_array' => array());
+    $item_rows = [10 => '10', 25 => '25'];
+    $filter = new CactiTableFilter('', 'devices.php?site=7', $scenario['tableFilter']);
+    (new ReflectionMethod($filter, 'create_filter'))->invoke($filter);
+    (new ReflectionMethod($filter, 'create_javascript'))->invoke($filter);
 } elseif (!empty($scenario['controls'])) {
     $db = new PDO('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
     $db->exec("CREATE TABLE colors(id INTEGER PRIMARY KEY, hex TEXT, name TEXT); INSERT INTO colors VALUES(5,'FFFFFF','White')");

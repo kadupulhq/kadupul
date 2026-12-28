@@ -34,6 +34,8 @@ $db->createFunction('FLOOR', 'floor');
 $db->exec('CREATE TABLE user_auth_cache (user_id INTEGER, hostname TEXT, last_update TEXT, token TEXT)');
 $db->exec('CREATE TABLE user_auth_row_cache (user_id INTEGER)');
 $db->exec('CREATE TABLE sessions (user_id INTEGER)');
+$db->exec('CREATE TABLE user_api_token (user_id INTEGER, revoked INTEGER)');
+$db->exec('INSERT INTO user_api_token VALUES (42, NULL), (42, 5), (43, NULL)');
 $db->exec('CREATE TABLE settings_user (user_id INTEGER, name TEXT, value TEXT, PRIMARY KEY(user_id,name))');
 $db->exec('CREATE TABLE user_domains (user_id INTEGER)');
 foreach (array(42, 43) as $id) {
@@ -248,6 +250,10 @@ if (str_starts_with($mode, 'realtime')) {
         {
             return !isset($_REQUEST[$name]) || $_REQUEST[$name] === '';
         }
+        function set_request_var($name, $value)
+        {
+            $_REQUEST[$name] = $value;
+        }
         function load_current_session_value($name, $session, $default)
         {
             $_REQUEST[$name] = $_REQUEST[$name] ?? $_SESSION[$session] ?? $default;
@@ -319,6 +325,8 @@ if (str_starts_with($mode, 'realtime')) {
         foreach (array('user_auth_cache', 'user_auth_row_cache', 'sessions') as $table) {
             $counts[] = $db->query('SELECT COUNT(*) FROM ' . $table . ' WHERE user_id = ' . $id)->fetchColumn();
         }
+        $counts[] = $db->query('SELECT COUNT(*) FROM user_api_token WHERE revoked IS NULL AND user_id = ' . $id)->fetchColumn();
+        $counts[] = $db->query('SELECT COUNT(*) FROM user_api_token WHERE revoked = 5 AND user_id = ' . $id)->fetchColumn();
         $events[] = $id . ':' . implode(',', $counts);
     }
 } else {

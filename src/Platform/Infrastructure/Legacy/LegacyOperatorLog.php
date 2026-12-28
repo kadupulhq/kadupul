@@ -126,7 +126,7 @@ final readonly class LegacyOperatorLog
      */
     private static function dateFormat(?string $format, ?string $separator): string
     {
-        $character = isset(self::SEPARATOR[$separator]) ? self::SEPARATOR[$separator] : self::SEPARATOR[1];
+        $character = self::SEPARATOR[$separator ?? ''] ?? self::SEPARATOR[1];
         foreach (self::DATE as $code => $layout) {
             if (($format <=> $code) === 0) {
                 return sprintf($layout, $character) . ' H:i:s';

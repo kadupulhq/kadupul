@@ -17,7 +17,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
 /**
  * Symfony Security Voter evaluating KADUPUL_REALM_<id> attributes against the
- * authenticated SessionIdentity using direct and enabled group realm grants.
+ * authenticated account using direct and enabled group realm grants.
  *
  * @extends Voter<string, mixed>
  */
@@ -42,8 +42,8 @@ final class RealmVoter extends Voter
     #[\Override]
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
     {
-        $user = $token->getUser();
-        if (!$user instanceof SessionIdentity) {
+        $actor = AuthenticatedActor::from($token);
+        if ($actor === null) {
             return false;
         }
 
@@ -55,6 +55,6 @@ final class RealmVoter extends Voter
         // Direct UsersGroups (realm 1) never grants system admin via group membership alone.
         $includeGroups = $realm !== AuthRealm::UsersGroups;
 
-        return $this->realms->hasRealm($user->actor->id, $realm->value, $includeGroups);
+        return $this->realms->hasRealm($actor->id, $realm->value, $includeGroups);
     }
 }

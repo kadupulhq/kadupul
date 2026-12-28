@@ -165,8 +165,11 @@ def verify_titles_cases(harness, check):
         titles_seed_rows(harness, ids)
         native = run(harness, TITLES_SHIM, arguments)
         native_rows = titles_rows(harness)
-        # Only an argument error loses the version line; the rest must match byte for byte.
+        # Argument errors lose the version line. The shim also corrects the selector syntax and lists both aliases.
         expected = without_version(normalise(original['stdout'])) if label in ('rename unknown flag', 'rename unknown flag after a valid one') else normalise(original['stdout'])
+        expected = expected.replace('--host-id=[id|all][N1,N2,...] [--filter=[string]', '--host-id=<id|all|N1,N2,...> [--filter=<string>]')
+        expected = expected.replace("The devices id, 'all' or a comma delimited list of id's",
+                                    "The device ID, 'all' or a comma-separated list of IDs\n    --id and -id               - Aliases for --host-id")
         check(original['exit'] == native['exit'], f'{label} keeps its exit code')
         check(expected == normalise(native['stdout']), f'{label} prints the same lines')
         check(normalise(original['stderr']) == normalise(native['stderr']), f'{label} prints the same errors')
@@ -185,6 +188,10 @@ def verify_titles_differences(harness, check):
     rows = titles_rows(harness).splitlines()
     check(renamed['exit'] == 0 and rows[0] == f'{PREFIX}core {PREFIX}core-traffic', 'a rename expands the device name into the cached title')
     check(rows[2].startswith(STALE), 'a rename leaves the other device untouched')
+
+    titles_seed_rows(harness, ids)
+    alias = run(harness, TITLES_SHIM, [f"--id={ids['core']}", f'--filter={PREFIX}'])
+    check(alias == renamed and titles_rows(harness).splitlines() == rows, '--id selects the same graphs as --host-id')
 
     # The original put the filter inside the SQL text, so a quote ended the string.
     titles_seed_rows(harness, ids)
@@ -1964,6 +1971,10 @@ def verify_add_graphs_differences(harness, check):
     cg = [f'--host-id={a}', '--graph-type=cg', '--graph-template-id=3']
     add_graphs_seed(harness)
     seeded = add_graphs_rows(harness)
+    for expression in ('', '[', 'a;b', 'a' * 51):
+        rejected = run(harness, ADD_GRAPHS_SHIM, [*cg, f'--snmp-value-regex={expression}'])
+        check(rejected['exit'] == 1 and 'ERROR: --snmp-value-regex' in rejected['stdout'], 'a bad expression stops graph creation')
+        check(add_graphs_rows(harness) == seeded, 'a rejected expression leaves the graph state unchanged')
     # getopt() skipped an option it did not know and the script went on to the next check.
     original = run(harness, QUIET_PHP + ADD_GRAPHS_ORIGINAL, ['--bogus'])
     check(original['exit'] == 1 and original['stdout'].startswith('ERROR: Unknown Host ID (0)'), 'the original ignored an unknown option')

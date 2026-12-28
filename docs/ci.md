@@ -8,6 +8,14 @@ On `main` the application and test packages require PHP 8.4.1 or later.
 The application loads Symfony 8.2 from `include/vendor`. `make test` runs
 the ordered behavioral scenarios in containers.
 
+The migration job runs the full Symfony suite once. With new domain files,
+Xdebug collects branch coverage and the same run produces the JUnit report
+and skip events. Seven coverage fixture files also run under PCOV first.
+A PCOV-specific skip needs a matching pass for that exact test and data set
+in both fresh PCOV reports. The skip ledger still applies to both runs.
+Without new domain files, the full suite runs under PCOV alone. The PHP
+job runs the compatibility checks in parallel. CI requires both jobs.
+
 The [Sonar workflow](../.github/workflows/sonarcloud.yml) splits legacy unit
 coverage into six concurrent jobs. The merge job requires all six coverage
 files. The local `parallel` mode of `tests/tools/run_pest.py` runs a smaller
@@ -285,11 +293,14 @@ fails unless the merge succeeds. Ordinary pull requests skip the shards, so the
 queue is the last point that stops a change breaking them on `main`; #1365,
 #1424 and #1439 each did, and #1454 repaired them. Scope reports this as
 `merge-queue-legacy-coverage`. Application coverage, the scan and the
-changed-line coverage gate stay out of the queue: application coverage alone
-takes 85–90 minutes, more than a 90-minute queue check timeout would leave once
-scheduling and runner waits are counted; the ruleset's timeout read 180 minutes
-on 2026-12-21. The one recent fully green chain
-(run 42710796482) took about 60 minutes from creation to the merge, set by
+changed-line coverage gate stay out of the queue. Application coverage alone
+takes 85–90 minutes. On 2026-12-27 the main queue changed from five concurrent
+builds to two and from 180 to 360 minutes to receive checks. This limits the
+number of speculative builds a failed entry invalidates and leaves room for
+runner waits. Each job keeps its own timeout. The queue still requires every
+entry to pass before merging.
+
+An earlier green chain (run 42710796482) took about 60 minutes, set by
 shard 2 at about 47 minutes; the other shards took 11–22 minutes. That split
 was by class count. `tests/tools/pest_shard_filter.php` now assigns classes
 longest-first using the measured weights in

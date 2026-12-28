@@ -22,8 +22,6 @@ final readonly class TokenSecurityActor implements SecurityActor
     #[\Override]
     public function current(): ?Actor
     {
-        $user = $this->tokens->getToken()?->getUser();
-
-        return $user instanceof SessionIdentity ? $user->actor : null;
+        return AuthenticatedActor::from($this->tokens->getToken());
     }
 }

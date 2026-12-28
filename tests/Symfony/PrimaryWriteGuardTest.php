@@ -82,7 +82,7 @@ function mysql(): Connection&\PHPUnit\Framework\MockObject\MockObject
     $database = test()->createMock(Connection::class);
     $database->method('isTransactionActive')->willReturn(false);
     $database->method('getDatabasePlatform')->willReturn(new MariaDBPlatform());
-    $database->method('quoteIdentifier')->willReturnCallback(static fn(string $name): string => '`' . $name . '`');
+    $database->method('quoteSingleIdentifier')->willReturnCallback(static fn(string $name): string => '`' . $name . '`');
 
     return $database;
 }

@@ -6,14 +6,17 @@
 
 $utilSource = file_get_contents(__DIR__ . '/../../lib/utility.php');
 
-test('utility_php_extensions validates binary path before shell_exec', function () use ($utilSource) {
-	expect($utilSource)->toContain("!preg_match('/^php");
-	expect($utilSource)->toContain('is_executable($php_binary)');
+test('utility_php_extensions validates binary path before shell_exec', function () {
+	require_once __DIR__ . '/../../src/Platform/Infrastructure/Legacy/PhpCliCheck.php';
+	expect(\Kadupul\Platform\Infrastructure\Legacy\PhpCliCheck::accepts('/bin/sh'))->toBeFalse()
+		->and(\Kadupul\Platform\Infrastructure\Legacy\PhpCliCheck::accepts('/nonexistent/php'))->toBeFalse();
 });
 
 test('utility_php_recommends validates binary path', function () use ($utilSource) {
-	$count = substr_count($utilSource, 'is_executable($php_binary)');
-	expect($count)->toBeGreaterThanOrEqual(3);
+	// The three checks share one guarded call, so none can start a command of its own.
+	expect(substr_count($utilSource, 'utility_php_cli_check(\''))->toBe(3);
+	expect($utilSource)->toContain('PhpCliCheck::accepts($php_binary)');
+	expect($utilSource)->not->toContain('shell_exec(');
 });
 
 test('poller_update_poller_cache_from_buffer casts ids to intval', function () use ($utilSource) {

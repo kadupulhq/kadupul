@@ -7,6 +7,7 @@
  */
 
 require_once __DIR__ . '/graph_fonts.php';
+require_once __DIR__ . '/../src/Platform/Infrastructure/Legacy/ErrorHandlerScope.php';
 
 /**
  * get_rrdfile_names - this routine returns all of the RRDfiles know to Kadupul
@@ -629,7 +630,9 @@ function dsstats_error_handler($errno, $errmsg, $filename, $linenum, $vars = [])
             E_USER_NOTICE       => 'User Notice',
             // The former E_STRICT. PHP 8 never raises it; the literal avoids
             // the constant, which is deprecated since PHP 8.4.
-            2048                => 'Runtime Notice'
+            2048                => 'Runtime Notice',
+            E_DEPRECATED        => 'Deprecated Warning',
+            E_USER_DEPRECATED   => 'User Deprecated Warning'
         );
 
         if (defined('E_RECOVERABLE_ERROR')) {
@@ -693,15 +696,8 @@ function dsstats_poller_output(&$rrd_update_array)
     static $ds_types = array();
     static $ds_multi = array();
 
-    /* suppress warnings */
-    if (defined('E_DEPRECATED')) {
-        error_reporting(E_ALL ^ E_DEPRECATED);
-    } else {
-        error_reporting(E_ALL);
-    }
-
-    /* install the dsstats error handler */
-    set_error_handler('dsstats_error_handler');
+    /* install the dsstats error handler and hide deprecations until it is restored */
+    $errors = new \Kadupul\Platform\Infrastructure\Legacy\ErrorHandlerScope('dsstats_error_handler');
 
     /* do not make any calculations unless enabled */
     if (read_config_option('dsstats_enable') == 'on') {
@@ -989,7 +985,7 @@ function dsstats_poller_output(&$rrd_update_array)
     }
 
     /* restore original error handler */
-    restore_error_handler();
+    $errors->restore();
 }
 
 /**

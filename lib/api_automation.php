@@ -143,10 +143,6 @@ function display_matching_hosts($rule, $rule_type, $url)
 	}
 
 	$(function() {
-		$('#refreshd').on('click', function() {
-			applyDeviceFilter();
-		});
-
 		$('#host_template_id, #host_status, #rowsd').on('change', function() {
 			applyDeviceFilter();
 		});
@@ -175,7 +171,7 @@ function display_matching_hosts($rule, $rule_type, $url)
 					<tr>
                         <?php automation_device_filter_controls('filterd');?>
 						<td>
-							<label for='rowsd'><?php print __('Devices');?></label>
+							<label for='rowsd'><?php print __('Rows');?></label>
 						</td>
 						<td>
 							<select id='rowsd'>
@@ -184,7 +180,7 @@ function display_matching_hosts($rule, $rule_type, $url)
 						</td>
 						<td>
 							<span>
-								<input type='button' class='ui-button ui-corner-all ui-widget' id='refreshd' value='<?php print __esc('Go');?>'>
+								<input type='submit' class='ui-button ui-corner-all ui-widget' id='refreshd' value='<?php print __esc('Go');?>'>
 								<input type='button' class='ui-button ui-corner-all ui-widget' id='cleard' value='<?php print __esc('Clear');?>'>
 							</span>
 						</td>
@@ -393,11 +389,7 @@ function display_matching_graphs($rule, $rule_type, $url)
 	}
 
 	$(function() {
-		$('#host_id, #template_id, #rows, #filter').on('change', function() {
-			applyFilter();
-		});
-
-		$('#refresh').on('click', function() {
+		$('#host_id, #template_id, #rows').on('change', function() {
 			applyFilter();
 		});
 
@@ -423,7 +415,7 @@ function display_matching_graphs($rule, $rule_type, $url)
 				<table class='filterTable'>
 					<tr>
 						<td>
-							<?php print __('Device');?>
+							<label for='host_id'><?php print __('Device');?></label>
 						</td>
 						<td>
 							<select id='host_id'>
@@ -443,7 +435,7 @@ function display_matching_graphs($rule, $rule_type, $url)
 							</select>
 						</td>
 						<td>
-							<?php print __('Template');?>
+							<label for='template_id'><?php print __('Template');?></label>
 						</td>
 						<td>
 							<select id='template_id'>
@@ -468,7 +460,7 @@ function display_matching_graphs($rule, $rule_type, $url)
 						</td>
 						<td>
 							<span>
-								<input type='button' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>'>
+								<input type='submit' class='ui-button ui-corner-all ui-widget' id='refresh' value='<?php print __esc('Go');?>'>
 								<input type='button' class='ui-button ui-corner-all ui-widget' id='clear' value='<?php print __esc('Clear');?>'>
 							</span>
 						</td>
@@ -477,13 +469,13 @@ function display_matching_graphs($rule, $rule_type, $url)
 				<table class='filterTable'>
 					<tr>
 						<td>
-							<?php print __('Search');?>
+							<label for='filter'><?php print __('Search');?></label>
 						</td>
 						<td>
 							<input type='text' class='ui-state-default ui-corner-all' id='filter' size='25' value='<?php print html_escape_request_var('filter');?>'>
 						</td>
 						<td>
-							<label for='rows'><?php print __('Devices');?></label>
+							<label for='rows'><?php print __('Rows');?></label>
 						</td>
 						<td>
 							<select id='rows'>
@@ -541,6 +533,16 @@ function display_matching_graphs($rule, $rule_type, $url)
 		ON h.host_template_id=ht.id
 		$sql_where", '', false);
 
+    $display_text = array(
+        'description'        => array(__('Device Description'), 'ASC'),
+        'hostname'           => array(__('Hostname'), 'ASC'),
+        'host_template_name' => array(__('Device Template Name'), 'ASC'),
+        'status'             => array(__('Status'), 'ASC'),
+        'title_cache'        => array(__('Graph Title'), 'ASC'),
+        'local_graph_id'     => array(__('Graph ID'), 'ASC'),
+        'name'               => array(__('Graph Template Name'), 'ASC'),
+    );
+
     $sql = "SELECT h.id AS host_id, h.hostname, h.description,
 		h.disabled, h.status, ht.name AS host_template_name,
 		gtg.id, gtg.local_graph_id, gtg.height, gtg.width,
@@ -555,7 +557,7 @@ function display_matching_graphs($rule, $rule_type, $url)
 		LEFT JOIN host_template AS ht
 		ON h.host_template_id=ht.id
 		$sql_where
-		" . get_order_string() . "
+		" . get_order_string(array_keys($display_text)) . "
 		LIMIT " . ($rows * (get_request_var('page') - 1)) . ',' . $rows;
 
     $graph_list = db_fetch_assoc($sql, false);
@@ -565,16 +567,6 @@ function display_matching_graphs($rule, $rule_type, $url)
     print $nav;
 
     html_start_box('', '100%', '', '3', 'center', '');
-
-    $display_text = array(
-        'description'        => array(__('Device Description'), 'ASC'),
-        'hostname'           => array(__('Hostname'), 'ASC'),
-        'host_template_name' => array(__('Device Template Name'), 'ASC'),
-        'status'             => array(__('Status'), 'ASC'),
-        'title_cache'        => array(__('Graph Title'), 'ASC'),
-        'local_graph_id'     => array(__('Graph ID'), 'ASC'),
-        'name'               => array(__('Graph Template Name'), 'ASC'),
-    );
 
     html_header_sort(
         $display_text,
@@ -676,10 +668,6 @@ function display_new_graphs($rule, $url)
 	}
 
 	$(function() {
-		$('#orefresh').on('click', function() {
-			applyObjectFilter();
-		});
-
 		$('#oclear').on('click', function() {
 			clearObjectFilter();
 		});
@@ -705,13 +693,13 @@ function display_new_graphs($rule, $url)
 				<table class='filterTable'>
 					<tr>
 						<td>
-							<?php print __('Search');?>
+							<label for='filter'><?php print __('Search');?></label>
 						</td>
 						<td>
 							<input type='text' class='ui-state-default ui-corner-all' id='filter' size='25' value='<?php print html_escape_request_var('filter');?>'>
 						</td>
 						<td>
-							<label for='orows'><?php print __('Objects');?></label>
+							<label for='orows'><?php print __('Rows');?></label>
 						</td>
 						<td>
 							<select id='orows'>
@@ -720,7 +708,7 @@ function display_new_graphs($rule, $url)
 						</td>
 						<td>
 							<span>
-								<input type='button' class='ui-button ui-corner-all ui-widget' id='orefresh' value='<?php print __esc('Go');?>'>
+								<input type='submit' class='ui-button ui-corner-all ui-widget' id='orefresh' value='<?php print __esc('Go');?>'>
 								<input type='button' class='ui-button ui-corner-all ui-widget' id='oclear' value='<?php print __esc('Clear');?>'>
 							</span>
 						</td>
@@ -1043,10 +1031,6 @@ function display_matching_trees($rule_id, $rule_type, $item, $url)
 	}
 
 	$(function() {
-		$('#refresh').on('click', function() {
-			applyFilter();
-		});
-
 		$('#host_template_id, #host_status, #rows').on('change', function() {
 			applyFilter();
 		});
@@ -1075,7 +1059,7 @@ function display_matching_trees($rule_id, $rule_type, $item, $url)
 				<tr>
                         <?php automation_device_filter_controls('filter');?>
 					<td>
-						<label for='rows'><?php print __('Data Queries');?></label>
+						<label for='rows'><?php print __('Rows');?></label>
 					</td>
 					<td>
 						<select id='rows'>

@@ -125,3 +125,55 @@ test('change-only edit form binds under nonce CSP and consumes its queue before 
   expect(await page.evaluate(() => window.changeCalls)).toBe(2);
   expect(errors).toEqual([]);
 });
+
+for (const [id, handler] of [['form_automation_objects', 'applyObjectFilter'], ['form_graphs', 'applyFilter']]) {
+  test(`Go and Enter each apply the search once in ${id}`, async ({ page }) => {
+    const source = fs.readFileSync(path.join(root, 'lib/api_automation.php'), 'utf8');
+    const start = source.indexOf(`<form id='${id}'`);
+    const end = source.indexOf('</form>', start);
+    const handlers = source.slice(source.lastIndexOf('$(function()', start), source.lastIndexOf('</script>', start));
+    expect(start).toBeGreaterThan(0);
+    expect(end).toBeGreaterThan(start);
+
+    // Keep the production markup and event bindings, with English captions and no database rows.
+    const form = source.slice(start, end + 7)
+      .replace(/<\?php print __(?:esc)?\('([^']+)'\);\?>/g, '$1')
+      .replace(/<\?php[\s\S]*?\?>/g, '');
+    await page.setContent(form);
+    await page.addScriptTag({ path: path.join(root, 'include/js/jquery.js') });
+    await page.evaluate(name => {
+      window.searches = [];
+      window[name] = () => window.searches.push(document.querySelector('#filter').value);
+    }, handler);
+    await page.addScriptTag({ content: handlers });
+    await page.evaluate(() => new Promise(resolve => $(resolve.bind(null, true))));
+
+    const search = page.getByLabel('Search', { exact: true });
+    await search.fill('first');
+    await search.press('Enter');
+    await search.fill('second');
+    await page.getByRole('button', { name: 'Go', exact: true }).click();
+    expect(await page.evaluate(() => window.searches)).toEqual(['first', 'second']);
+  });
+}
+
+test('the shared table filter sends the current Search and Rows values', async ({ page }) => {
+  const { markup, script } = render({ tableFilter: "site's.filters" });
+  await page.setContent(markup);
+  await page.addScriptTag({ path: path.join(root, 'include/js/jquery.js') });
+  await page.evaluate(() => {
+    window.requests = [];
+    window.loadPageNoHeader = url => window.requests.push(url);
+  });
+  await page.addScriptTag({ content: script });
+  await page.evaluate(() => new Promise(resolve => $(resolve.bind(null, true))));
+
+  await expect(page.getByLabel('Rows', { exact: true })).toHaveValue('-1');
+  await page.getByLabel('Rows', { exact: true }).selectOption('25');
+  await page.getByLabel('Search', { exact: true }).fill('A & B');
+  await page.getByRole('button', { name: 'Go', exact: true }).click();
+  expect(await page.evaluate(() => window.requests)).toEqual([
+    'devices.php?site=7&header=false&filter=&rows=25',
+    'devices.php?site=7&header=false&filter=A%20%26%20B&rows=25',
+  ]);
+});

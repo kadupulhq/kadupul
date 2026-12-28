@@ -24,6 +24,12 @@ final readonly class DbalLoginActivity implements LoginActivity
     ) {}
 
     #[\Override]
+    public function requiresHttps(): bool
+    {
+        return $this->setting('force_https') === 'on';
+    }
+
+    #[\Override]
     public function authMethod(): int
     {
         $method = $this->setting('auth_method');
