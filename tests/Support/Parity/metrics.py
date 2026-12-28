@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import hashlib
 import json
+import os
 import subprocess
 import argparse
 from pathlib import Path
@@ -132,10 +133,14 @@ def main():
           tempfile.NamedTemporaryFile(dir=ROOT, suffix=".xml") as config):
         service_configuration(expected).write(config, encoding="utf-8")
         config.flush()
+        reports = []
+        if directory := os.environ.get("SYMFONY_REPORT_DIR"):
+            reports = ["--log-events-text", Path(directory) / "symfony.events",
+                       "--log-junit", Path(directory) / "symfony.xml"]
         subprocess.run(["php", "-d", "auto_prepend_file=tests/Support/Parity/domain_coverage.php",
                         "tests/vendor/bin/pest", "--test-directory=.", "--configuration", config.name,
                         "--fail-on-empty-test-suite", "--branch-coverage", "--coverage-xml", folder,
-                        "--fail-on-warning", "--fail-on-risky", "--fail-on-incomplete"], cwd=ROOT, check=True)
+                        "--fail-on-warning", "--fail-on-risky", "--fail-on-incomplete", *reports], cwd=ROOT, check=True)
         files = measurements(Path(folder) / "index.xml", expected)
     if services(START) != expected or subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip() != head:
