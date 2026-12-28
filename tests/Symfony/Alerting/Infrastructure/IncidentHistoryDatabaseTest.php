@@ -348,7 +348,7 @@ function notification(int $incident, string $status, int $queued = 100, int $nex
 
 function rowCount(string $table): int
 {
-    return (int) test()->database->fetchOne('SELECT COUNT(*) FROM ' . test()->database->quoteIdentifier($table));
+    return (int) test()->database->fetchOne('SELECT COUNT(*) FROM ' . test()->database->quoteSingleIdentifier($table));
 }
 
 /** Probes run on the real DBAL connection, after the production locks are held. */
