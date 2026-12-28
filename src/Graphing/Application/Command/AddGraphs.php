@@ -191,9 +191,10 @@ final readonly class AddGraphs
                     return new GraphAddition($database, GraphAddition::UNKNOWN_VALUE, $field, $value);
                 }
             } elseif (self::truthy($expression)) {
+                $pattern = SnmpFilter::pattern($expression);
                 $found = false;
                 foreach ($known as $candidate) {
-                    $found = $found || @preg_match('/' . $expression . '/i', $candidate) === 1;
+                    $found = $found || ($pattern !== null && @preg_match($pattern, $candidate) === 1);
                 }
                 // The original reported the (empty) value here, not the expression.
                 if (!$found) {
