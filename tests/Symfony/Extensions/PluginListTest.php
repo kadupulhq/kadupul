@@ -80,6 +80,19 @@ test('rows carry the plugins page actions notices and ordering arrows', function
         ->and(byDirectory(ViewPluginList::page(catalog([record(1, 'alpha', 1)], ['sort_column' => 'name']))->rows)['alpha']->ordering)->toBeFalse();
 });
 
+test('plugins awaiting upgrade offer recovery actions and respect dependent plugins', function (): void {
+    $rows = byDirectory(ViewPluginList::page(catalog([
+        record(1, 'alpha', 3),
+        record(2, 'beta', 3),
+        record(3, 'consumer', 1, requires: 'alpha'),
+    ], []))->rows);
+
+    expect($rows['beta']->actions)->toBe([PluginAction::Uninstall, PluginAction::Disable])
+        ->and($rows['beta']->notices)->toBe([])
+        ->and($rows['alpha']->actions)->toBe([PluginAction::Disable])
+        ->and($rows['alpha']->notices[0]['parameters'])->toBe(['%plugins%' => 'Consumer']);
+});
+
 test('search state sort and paging', function (): void {
     $records = [
         record(1, 'alpha', 1, version: '1.10'),
@@ -173,6 +186,7 @@ dataset('remote enable cases', function (): array {
         'no capability' => [true, 'other:1', 1, 4, false],
         'capabilities not reported' => [true, null, 1, 4, false],
         'active locally already' => [true, 'remote_collect:1', 1, 1, false],
+        'awaiting upgrade on the main' => [true, 'remote_collect:1', 3, 4, false],
         'plugin disabled on the main' => [true, 'remote_collect:1', 4, 4, false],
         'main collector' => [false, 'remote_collect:1', 1, 4, false],
     ];
