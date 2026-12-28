@@ -64,6 +64,15 @@ test('configured fallback must also be a shipped theme', function (string $confi
 })->with([['classic', 'classic'], ['', 'modern'], ['../../etc/passwd', 'modern'], ['attacker_uploaded_theme', 'modern']]);
 
 test('graph entry points retain production theme validation', function (string $file) {
-    $source = file_get_contents(dirname(__DIR__, 2) . '/' . $file);
+    $root = dirname(__DIR__, 2);
+    if ($file === 'lib/graph_media.php') {
+        // Keep the original parity identity and check that both URLs use the replacement.
+        expect($root . '/' . $file)->not->toBeFile();
+        foreach (['graph_image.php', 'graph_json.php'] as $entry) {
+            expect(file_get_contents($root . '/' . $entry))->toContain('NativeGraphMedia');
+        }
+        $file = 'src/Graphing/Infrastructure/Legacy/NativeGraphMedia.php';
+    }
+    $source = file_get_contents($root . '/' . $file);
     expect($source)->toBeString()->toContain("cacti_validate_theme(get_request_var('graph_theme'))");
 })->with(['lib/graph_media.php', 'remote_agent.php']);

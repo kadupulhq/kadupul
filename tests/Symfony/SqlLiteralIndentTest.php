@@ -22,7 +22,9 @@ dataset('files', function (): iterable {
     expect($list)->not->toBeFalse();
     expect($list)->not->toBe([]);
     foreach ($list as $file) {
-        yield $file => [$root . '/' . $file];
+        // Preserve the original dataset name when SQL moves out of the entry point.
+        $source = $file === 'graph.php' ? 'src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php' : $file;
+        yield $file => [$root . '/' . $source];
     }
 });
 

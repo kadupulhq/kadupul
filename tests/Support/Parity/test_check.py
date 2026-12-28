@@ -118,6 +118,19 @@ class MetricTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             coverage(expected, {})
 
+    def test_branch_instrumentation_preserves_the_complete_suite_and_all_domain_files(self):
+        from metrics import ET, ROOT, service_configuration
+        expected = {"src/A/Domain/One.php": "v1", "src/B/Domain/Two.php": "v2"}
+        original = ET.parse(ROOT / "phpunit-symfony.xml")
+        config = service_configuration(expected)
+        self.assertEqual(config.getroot().attrib, original.getroot().attrib)
+        self.assertEqual(ET.tostring(config.find("testsuites")), ET.tostring(original.find("testsuites")))
+        self.assertEqual(ET.tostring(config.find("php")), ET.tostring(original.find("php")))
+        self.assertEqual([(item.tag, item.text) for item in config.find("source/include")],
+                         [("file", path) for path in sorted(expected)])
+        with self.assertRaisesRegex(ValueError, "missing domain coverage scope"):
+            service_configuration({})
+
     def test_service_measurements_require_fresh_branch_totals(self):
         import hashlib
         import tempfile

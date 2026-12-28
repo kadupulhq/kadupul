@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Graphing\Infrastructure\Symfony\Controller;
 
 use Kadupul\Graphing\Infrastructure\Legacy\GraphDisplayPage;
+use Kadupul\Graphing\Infrastructure\Legacy\NativeGraphDetail;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -22,47 +23,47 @@ final class GraphDisplayController
 
     #[IsGranted('KADUPUL_NATIVE_GRAPH_PAGE', subject: 'request')]
     #[Route('/graphing/display/detail', name: 'graphing_display_detail', methods: ['GET', 'HEAD', 'POST'])]
-    public function detail(Request $request, Environment $twig): Response
+    public function detail(Request $request, NativeGraphDetail $detail, Environment $twig): Response
     {
         $actorId = $request->attributes->get('graph_display_actor');
         if ($request->attributes->get(GraphDisplayPage::class) !== GraphDisplayPage::Detail || !is_int($actorId) || $actorId < 1) {
             return new Response('', 403, self::PRIVATE_HEADERS);
         }
         $action = get_request_var('action');
-        if (!graph_detail_exists()) {
-            return $this->render(static fn() => graph_detail_missing($twig));
+        if (!$detail->exists()) {
+            return $this->render(static fn() => $detail->missing());
         }
         if (!is_graph_allowed(get_request_var('local_graph_id'), $actorId)) {
             return new Response('', 302, self::PRIVATE_HEADERS + ['Location' => 'permission_denied.php']);
         }
 
-        $archives = graph_detail_archives();
+        $archives = $detail->archives();
         $archive = [];
         if ($action === 'zoom') {
             try {
-                $archive = graph_detail_zoom_archive($archives);
+                $archive = $detail->zoomArchive($archives);
             } catch (\UnderflowException) {
                 return $this->backToGraphs($request);
             }
         }
         $graph = [];
         if ($action === 'view' || $action === 'zoom') {
-            $graph = graph_detail_row();
+            $graph = $detail->row();
             if ($graph === []) {
                 return $this->backToGraphs($request);
             }
         }
         $baseUrl = $request->attributes->getString('graph_display_base_url');
         $primaryCollector = $request->attributes->getBoolean('graph_display_primary_collector');
-        return $this->render(static function () use ($action, $graph, $archives, $archive, $actorId, $twig, $baseUrl, $primaryCollector): void {
+        return $this->render(static function () use ($action, $graph, $archives, $archive, $actorId, $detail, $twig, $baseUrl, $primaryCollector): void {
             top_graph_header();
             $title = get_graph_title(get_request_var('local_graph_id'));
             if ($action === 'properties') {
-                graph_detail_render_properties($twig, graph_detail_properties($actorId, $primaryCollector));
+                $detail->renderProperties($detail->properties($actorId, $primaryCollector));
                 return;
             }
             if ($action === 'view' || $action === 'zoom') {
-                graph_detail_render($twig, graph_detail_model($graph, $archives, $archive, $title, $baseUrl));
+                $detail->render($detail->model($graph, $archives, $archive, $title, $baseUrl));
             } else {
                 print $twig->load('graphing/display/detail.html.twig')->renderBlock('empty');
             }

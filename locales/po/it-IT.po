@@ -887,67 +887,67 @@ msgstr "La verifica della lista bianca è fallita.  Eseguire lo script CLI input
 msgid "White List Verification Succeeded."
 msgstr "La verifica della White List (Lista Bianca) Ha avuto successo."
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "CSV Export"
 msgstr "Esportazione CSV"
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Click to view just this Graph in Real-time"
 msgstr "Fare clic per visualizzare il grafico in tempo reale"
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Edit Graph Template"
 msgstr "Modifica modello grafico"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "GRAPH DOES NOT EXIST"
 msgstr "IL GRAFICO NON ESISTE"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Data"
 msgstr "Dati grafico"
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/detail.html.twig
 msgid "Graph Details, Zooming and Debugging Utilities"
 msgstr "Dettagli del grafico, utilità di zoom e debug"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Source/Properties"
 msgstr "Fonte grafica/Proprietà"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Graph Utility View"
 msgstr "Vista Grafico Utilità"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "Not Checked"
 msgstr "Non selezionato"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Command:"
 msgstr "Comando RRDtool:"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Graph Syntax"
 msgstr "Sintassi del grafico RRDtool"
 
-#: graph.php
+#: templates/graphing/display/properties.html.twig
 msgid "RRDtool Says:"
 msgstr "RRDDtool dice:"
 
-#: graph.php
+#: templates/graphing/display/messages.txt.twig
 msgid "The Graph you requested does not exist."
 msgstr "Il grafico richiesto non esiste."
 
-#: graph.php
+#: templates/graphing/display/messages.txt.twig
 msgid "This Graph has no stored data to zoom into."
 msgstr "Questo grafico non contiene dati memorizzati su cui eseguire lo zoom."
 
-#: graph.php lib/html.php
+#: lib/html.php templates/graphing/display/overview-script.html.twig
 msgid "Utility View"
 msgstr "Vista Utilità"
 
-#: graph.php
+#: templates/graphing/display/detail.html.twig
 msgid "Viewing Graph"
 msgstr "Visualizzazione del grafico"
 
@@ -989,7 +989,7 @@ msgstr "L'Image Cache Directory non esiste.  Si prega di creare e impostare i pe
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "L'Image Cache Directory non è scrivibile.  Impostare le autorizzazioni e tentare di aprire un altro grafico in tempo reale."
 
-#: graph_realtime.php lib/graph_media.php lib/rrd.php
+#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Il Kadupul Poller non ha ancora funzionato."
 

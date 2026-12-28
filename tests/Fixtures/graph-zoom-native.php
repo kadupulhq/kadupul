@@ -6,6 +6,9 @@
 $root = getenv('GRAPH_ZOOM_NATIVE_ROOT');
 $directory = getenv('GRAPH_ZOOM_NATIVE_DIRECTORY');
 $scenario = json_decode(getenv('GRAPH_ZOOM_NATIVE_SCENARIO'), true, 512, JSON_THROW_ON_ERROR);
+if (isset($scenario['locale'])) {
+    define('CACTI_LOCALE', $scenario['locale']);
+}
 require_once $root . '/include/vendor/autoload.php';
 require $root . '/include/global_constants.php';
 require $root . '/lib/functions.php';
@@ -25,7 +28,6 @@ if (($scenario['request']['action'] ?? '') === 'properties') {
 } else {
     require $root . '/lib/rrd.php';
 }
-require $root . '/lib/graph_zoom.php';
 session_start();
 $_SESSION = array('sess_user_id' => $scenario['actor'] ?? 1, 'sess_user_config_array' => array('custom_fonts' => '', 'show_graph_title' => '', 'page_refresh' => $scenario['page_refresh'] ?? 30));
 $_REQUEST = $_GET = $_POST = array_merge(array('action' => 'zoom', 'local_graph_id' => 4, 'rra_id' => 'all'), $scenario['request'] ?? array());

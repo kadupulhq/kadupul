@@ -2479,7 +2479,7 @@ const LOGOUT_PRESENTATION_SOURCES = [
     'src/IdentityAccess/Application/Port/AccountLockoutStatus.php' => '54d4a8d16b5df9320d99752c35e5173e96ceac8500eab86945115809e41c1e32',
     'src/IdentityAccess/Application/Query/IsAccountLocked.php' => 'cdf547461024111a7f55f5613717404f916a53f0c8e613a755f6a764d1492eed',
     'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php' => 'e81e2186bc6ccebf82a2af65a1a15528485a134651ec8c5507a314dfd426f469',
-    'include/layout.js' => '00687f0c81ea0df121862feaefb65515817954aa10ab880f4f7d0fcfd3a8a688',
+    'include/layout.js' => 'ba6ecd935840fb09401063cf576af7a902020ae2e1e83ef1a405ef56f74ff555',
 ];
 
 function logout_presentation_reviewed(string $root): bool

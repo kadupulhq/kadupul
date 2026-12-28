@@ -47,7 +47,7 @@ test('terminating production functions expose the never contract', function (str
 
 test('the graph zoom failure callback exposes the never contract', function () {
     $parser = (new \PhpParser\ParserFactory())->createForNewestSupportedVersion();
-    $nodes = $parser->parse(file_get_contents(dirname(__DIR__, 3) . '/graph.php'));
+    $nodes = $parser->parse(file_get_contents(dirname(__DIR__, 3) . '/src/Graphing/Infrastructure/Legacy/NativeGraphDetail.php'));
     $callback = (new \PhpParser\NodeFinder())->findFirst($nodes, function (\PhpParser\Node $node): bool {
         return $node instanceof \PhpParser\Node\Expr\Closure
             && count($node->uses) === 1

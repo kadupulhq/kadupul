@@ -17,6 +17,8 @@ test('graph display checks the admitted actor before RRDtool and preserves named
     expect($denied['headers'][0])->toContain(' 302 ')->and($denied['headers'])->toContain('Location: permission_denied.php')
         ->and($denied['acl'])->toBe([[4, 8]])->and($denied['rrd_calls'])->toBe([])->and($denied['html'])->toBe('');
     $page = GraphZoomNativeHarness::run(['actor' => 8, 'request' => ['action' => 'view'], 'realms' => [27], 'hook_markup' => true, 'page_refresh' => 'invalid']);
+    $translated = GraphZoomNativeHarness::run(['locale' => 'fr-FR', 'request' => ['action' => 'view']]);
+    expect($translated['html'])->toContain('Voir le graphique');
     expect(array_column($page['hooks'], 0))->toBe(['graph', 'page_buttons', 'graph_buttons', 'graph_buttons', 'tree_view_page_end'])
         ->and($page['html'])->toContain('<span data-plugin="page_buttons"></span>', '<span data-plugin="tree_view_page_end"></span>')
         ->and($page['html'])->toMatch('/var refreshTime\s*=\s*0;/')
