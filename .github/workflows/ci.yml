@@ -598,14 +598,6 @@ jobs:
         name: Install isolated test dependencies
         run: composer install --working-dir=tests --prefer-dist --no-progress --no-interaction
 
-      - name: Detect Composer test script
-        id: composer-test
-        if: hashFiles('composer.json') != ''
-        run: |
-          # PHP variables must remain literal until PHP parses the expression.
-          # shellcheck disable=SC2016
-          php -r '$manifest = json_decode(file_get_contents("composer.json"), true, 512, JSON_THROW_ON_ERROR); echo "available=" . (isset($manifest["scripts"]["test"]) ? "true" : "false") . PHP_EOL;' >> "$GITHUB_OUTPUT"
-
       - &php-node
         uses: ./.github/actions/setup-node # zizmor: ignore[self-repository]
         with:
@@ -639,14 +631,6 @@ jobs:
           mise exec python@3.12.12 -- python -m venv "$RUNNER_TEMP/pest-reports"
           "$RUNNER_TEMP/pest-reports/bin/python" -m pip install --only-binary=:all: --require-hashes -r .github/scripts/catalog/requirements.txt
           echo "$RUNNER_TEMP/pest-reports/bin" >> "$GITHUB_PATH"
-
-      - name: Tests
-        if: steps.composer-test.outputs.available == 'true'
-        run: |
-          start=$(date +%s)
-          composer test -- --log-events-text "$RUNNER_TEMP/symfony.events" --log-junit "$RUNNER_TEMP/symfony.xml"
-          python3 tests/Support/Parity/skips.py --suite symfony --since "$start" \
-            --events "$RUNNER_TEMP/symfony.events" --junit "$RUNNER_TEMP/symfony.xml"
 
       - name: Compare RRD updates and graph tokens
         run: make test-parity
@@ -715,8 +699,8 @@ jobs:
           path: ${{ runner.temp }}/authentication-native.xml
           if-no-files-found: error
 
-  # The full Symfony suite runs again with branch coverage when this
-  # migration adds domain services. Give it a separate runner and time limit.
+  # Run the complete Symfony suite once. Only the coverage fixtures also
+  # run under PCOV when domain measurements require Xdebug.
   migration:
     name: Migration checks (PHP ${{ matrix.php }})
     runs-on: *php-runner
@@ -735,9 +719,19 @@ jobs:
       - *php-mise
       - *php-validator
 
-      - name: Check for new domain services
+      - name: Select the coverage driver and collect PCOV evidence
         id: services
-        run: echo "count=$(python3 tests/Support/Parity/metrics.py --list)" >> "$GITHUB_OUTPUT"
+        run: |
+          set -euo pipefail
+          echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+          count=$(python3 tests/Support/Parity/metrics.py --list)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" = 0 ]; then
+            composer test -- --log-events-text "$RUNNER_TEMP/symfony.events" --log-junit "$RUNNER_TEMP/symfony.xml"
+          else
+            composer test -- --log-events-text "$RUNNER_TEMP/pcov.events" --log-junit "$RUNNER_TEMP/pcov.xml" \
+              tests/Symfony/{WorkerIoCoverage,FunctionsInventoryCoverage,CdefNativeProbeCoverage,CdefCliNativeCoverage,NativeCoverageStack,SerializedCoverage,NativeCoverageComposition}Test.php
+          fi
 
       - uses: ./.github/actions/setup-php # zizmor: ignore[self-repository]
         if: steps.services.outputs.count != '0'
@@ -748,8 +742,19 @@ jobs:
           coverage: xdebug
           tools: composer
 
-      - name: Verify Pest discovery and new domain service coverage
-        run: make test-migration-checks
+      - name: Verify Pest discovery, domain coverage and Symfony skips
+        env:
+          SYMFONY_REPORT_DIR: ${{ runner.temp }}
+          SINCE: ${{ steps.services.outputs.start }}
+          SERVICE_COUNT: ${{ steps.services.outputs.count }}
+        run: |
+          make test-migration-checks
+          extra=()
+          if [ "$SERVICE_COUNT" != 0 ]; then
+            extra+=(--pcov-events "$RUNNER_TEMP/pcov.events" --pcov-junit "$RUNNER_TEMP/pcov.xml")
+          fi
+          python3 tests/Support/Parity/skips.py --suite symfony --since "$SINCE" \
+            --events "$RUNNER_TEMP/symfony.events" --junit "$RUNNER_TEMP/symfony.xml" "${extra[@]}"
 
   static-analysis:
     timeout-minutes: 30
