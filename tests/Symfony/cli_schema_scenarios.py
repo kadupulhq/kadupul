@@ -13,7 +13,7 @@ from datetime import date
 import json
 import re
 
-from cli_parity_scenarios import clock_free, install_original, log_lines, normalise, run
+from cli_parity_scenarios import clock_free, install_original, log_lines, normalise, run, restore_settings, save_settings
 
 CONVERT_ORIGINAL = 'tests/Fixtures/legacy-cli/convert_tables.php'
 CONVERT_SHIM = 'cli/convert_tables.php'
@@ -282,7 +282,7 @@ def verify_convert_cases(harness, check):
         if label == FILE_PER_TABLE_OFF:
             harness.sql('SET GLOBAL innodb_file_per_table = OFF')
         if label == DOTTED:
-            dates = harness.sql("SELECT name, value FROM settings WHERE name IN ('default_date_format', 'default_datechar')")
+            dates = save_settings(harness, "name IN ('default_date_format', 'default_datechar')")
             harness.sql("REPLACE INTO settings (name, value) VALUES ('default_date_format', '2'), ('default_datechar', '2')")
         try:
             base_engine = 'MyISAM' if label == FULL_RUN else None
@@ -295,9 +295,7 @@ def verify_convert_cases(harness, check):
             if label == FILE_PER_TABLE_OFF:
                 harness.sql('SET GLOBAL innodb_file_per_table = ON')
             if label == DOTTED:
-                harness.sql("DELETE FROM settings WHERE name IN ('default_date_format', 'default_datechar');"
-                            + ''.join(f"INSERT INTO settings (name, value) VALUES ('{name}', '{value}');"
-                                      for name, value in (line.split('\t', 1) for line in dates.splitlines())))
+                restore_settings(harness, dates)
             if label == FULL_RUN:
                 engines = status(harness, BASE_SKIPPED), status(harness, BASE_CONVERTED)
                 seed(harness, 'InnoDB')
@@ -389,8 +387,8 @@ def verify_installer_conversion(harness, check, admin):
             "$installer = (new ReflectionClass('Installer'))->newInstanceWithoutConstructor();"
             "(new ReflectionMethod('Installer', 'convertDatabase'))->invoke($installer);")
     seed(harness)
-    names = set(harness.sql('SELECT name FROM settings').splitlines())
-    queued = harness.sql("SELECT name, value FROM settings WHERE name LIKE 'install\\_table\\_%'")
+    names = set(harness.sql('SELECT HEX(name) FROM settings').splitlines())
+    queued = save_settings(harness, "name LIKE 'install\\_table\\_%'")
     harness.sql("DELETE FROM settings WHERE name LIKE 'install\\_table\\_%'; "
                 f"INSERT INTO settings (name, value) VALUES ('install_table_{MYISAM}', '{MYISAM}'); "
                 f"REPLACE INTO settings (name,value) VALUES ('admin_user','{NO_ONE}')")
@@ -403,12 +401,12 @@ def verify_installer_conversion(harness, check, admin):
         written = after_timestamp(log_lines(harness)[marks:], 'INSTALL')
     finally:
         # Restore the queue exactly as it was before the scenario.
-        added = set(harness.sql('SELECT name FROM settings').splitlines()) - names
-        harness.sql("DELETE FROM settings WHERE name LIKE 'install\\_table\\_%';"
-                    + ''.join(f"DELETE FROM settings WHERE name = CONVERT(UNHEX('{name.encode().hex()}') USING utf8mb4) COLLATE utf8mb4_unicode_ci;" for name in added))
-        for line in queued.splitlines():
-            name, value = line.split('\t', 1)
-            harness.sql(f"INSERT INTO settings (name, value) VALUES ('{name}', CONVERT(UNHEX('{value.encode().hex()}') USING utf8mb4))")
+        added = set(harness.sql('SELECT HEX(name) FROM settings').splitlines()) - names
+        for name in added:
+            if not re.fullmatch(r'(?:[0-9A-F]{2})*', name):
+                raise ValueError('Invalid added setting name')
+            harness.sql(f"DELETE FROM settings WHERE HEX(name) = '{name}'")
+        restore_settings(harness, queued)
         harness.sql(f"REPLACE INTO settings (name,value) VALUES ('admin_user','{admin}')")
     if result['exit'] != 0 or not converted.startswith('InnoDB\tutf8mb4_unicode_ci\tDynamic'):
         print(f'installer conversion: {result!r} {converted!r} {written!r}', flush=True)
@@ -592,7 +590,7 @@ def verify_widen_hostile_name(harness, check):
 
 def verify_schema_parity(harness, check):
     admin = harness.sql("SELECT id FROM user_auth WHERE username='admin'").strip()
-    saved = harness.sql("SELECT value FROM settings WHERE name='admin_user'")
+    saved = save_settings(harness)
     try:
         # With no --as the shims act as settings.admin_user, which must hold
         # realm 26 for them to reach the schema at all.
@@ -602,6 +600,4 @@ def verify_schema_parity(harness, check):
         verify_convert(harness, check, admin)
         verify_widen(harness, check, admin)
     finally:
-        harness.sql("DELETE FROM settings WHERE name='admin_user'")
-        for value in saved.splitlines():
-            harness.sql(f"INSERT INTO settings (name,value) VALUES ('admin_user',CONVERT(UNHEX('{value.encode().hex()}') USING utf8mb4))")
+        restore_settings(harness, saved)
