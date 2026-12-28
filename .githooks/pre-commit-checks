@@ -83,6 +83,12 @@ while IFS= read -r -d '' status; do
 		*.php) lint_files+=("$file") ;;
 	esac
 
+	# Git calls pre-merge-commit for a clean automatic merge before writing
+	# MERGE_HEAD. Lint the merged PHP without rechecking inherited formatting.
+	if [ "${1:-}" = "--automatic-merge" ]; then
+		continue
+	fi
+
 	# Whitespace and style checks apply to authored and conflict-resolved
 	# content. An incoming parent's validation history is not assumed.
 	if [ "${#merge_heads[@]}" -gt 0 ] && ! was_conflicted "$file" && ! was_conflicted "$base_file" \

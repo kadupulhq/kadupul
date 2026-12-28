@@ -1298,7 +1298,7 @@ function makeFiltersResponsive() {
 				if (pageHasHidableColumnsAndProfile()) {
 					if (filterHeader.find('.cactiSwitchConstraints').length == 0) {
 						if (hScroll) {
-							$('#main, .cactiConsoleContentArea').css({ 'overflow-x': 'visible' });
+							$('#main, .cactiConsoleContentArea').css({ 'overflow-x': 'auto' });
 							filterHeader.find('div.cactiTableButton').append('<span class="cactiSwitchConstraintWrapper"><a title="'+tableConstraints+'" class="linkOverDark cactiSwitchConstraints" href="#"><i id="overflow" class="'+iconClass('columns-compress')+'"></i></a></span>');
 						} else {
 							$('#main, .cactiConsoleContentArea').css({ 'overflow-x': 'hidden' });
@@ -1316,7 +1316,7 @@ function makeFiltersResponsive() {
 								value: hScroll ? 'on':''
 								}, function() {
 								if (hScroll) {
-									$('#main, .cactiConsoleContentArea').css({ 'overflow-x': 'visible' });
+									$('#main, .cactiConsoleContentArea').css({ 'overflow-x': 'auto' });
 									$('#overflow').removeClass(iconClass('columns-expand')).addClass(iconClass('columns-compress'));
 
 									resetTables();
@@ -1724,7 +1724,6 @@ function responsiveResizeGraphs(initialize) {
 function resizeTreePanel() {
 	if (theme != 'classic') {
 		var docHeight      = $(window).outerHeight();
-		var navWidth       = $('.cactiTreeNavigationArea').width();
 		var searchHeight   = $('.cactiTreeSearch').outerHeight();
 		var pageHeadHeight = $('.cactiPageHead').outerHeight();
 		var breadCrHeight  = $('.breadCrumbBar').outerHeight();
@@ -1747,39 +1746,24 @@ function resizeTreePanel() {
 		$('#jstree').height(jsTreeHeight + 30);
 		$('.cactiTreeNavigationArea').height(treeAreaHeight+searchHeight);
 
-		var visWidth = Math.max.apply(Math, $('#jstree').children(':visible').map(function() {
-			return $(this).width();
-		}).get());
+		// The container inherits the old width. Only visible labels measure the current tree.
+		const tree = $('#jstree');
+		const treeLeft = tree.length ? tree[0].getBoundingClientRect().left : 0;
+		let visWidth = 0;
+		tree.find('.jstree-anchor:visible').each(function() {
+			visWidth = Math.max(visWidth, Math.ceil(this.getBoundingClientRect().right - treeLeft));
+		});
 
-		if (visWidth < 0) {
-			$('.cactiTreeNavigationArea').css('width', 0);
-			$('.cactiGraphContentArea').css('margin-left', 0);
-			$('.cactiTreeNavigationArea').css('overflow-x', '');
-		} else if (visWidth < minTreeWidth) {
-			$('.cactiTreeNavigationArea').css('width', minTreeWidth);
-			$('.cactiGraphContentArea').css('margin-left', minTreeWidth+5);
-			$('.cactiTreeNavigationArea').css('overflow-x', '');
-		} else if (visWidth > maxTreeWidth) {
-			$('.cactiTreeNavigationArea').css('width', maxTreeWidth);
-			$('.cactiGraphContentArea').css('margin-left', maxTreeWidth+5);
-			$('.cactiTreeNavigationArea').css('overflow-x', 'auto');
-		} else if (visWidth > navWidth) {
-			$('.cactiTreeNavigationArea').css('width', visWidth);
-			$('.cactiGraphContentArea').css('margin-left', visWidth+5);
-			$('.cactiTreeNavigationArea').css('overflow-x', 'auto');
-		} else {
-			$('.cactiTreeNavigationArea').css('width', navWidth);
-			$('.cactiGraphContentArea').css('margin-left', navWidth+5);
-			$('.cactiTreeNavigationArea').css('overflow-x', '');
-		}
+		const width = visWidth ? Math.max(minTreeWidth, Math.min(maxTreeWidth, visWidth)) : 0;
+		$('.cactiTreeNavigationArea').css({ width: width, 'overflow-x': visWidth > width ? 'auto' : '' });
+		$('.cactiGraphContentArea').css('margin-left', width ? width + 5 : 0);
 	}
 
-	var navWidth = $('#navigation').width();
-	if (navWidth > 220) {
-		$('#searcher').css('width', navWidth-70);
-	} else {
-		$('#searcher').css('width', 150);
-	}
+	$('#searcher').css('width', getTreeSearchWidth($('#navigation').width()));
+}
+
+function getTreeSearchWidth(navWidth) {
+	return Math.max(navWidth - 70, 40);
 }
 
 function countHiddenCols(object) {
@@ -1847,7 +1831,7 @@ function tuneTable(object, width) {
 
 	// Enable horizontal scroll bar
 	if (hScroll) {
-		$('#main, .cactiConsoleContentArea').css({ 'overflow-x': 'visible' });
+		$('#main, .cactiConsoleContentArea').css({ 'overflow-x': 'auto' });
 
 		return false;
 	} else {
@@ -2280,7 +2264,7 @@ function loadTopTab(href, id, force) {
 				$('#main').empty().hide();
 
 				if (matches != null) {
-					var htmlTitle   = matches[1];
+					var htmlTitle   = htmlObject.filter('title').add(htmlObject.find('title')).first().text();
 					var breadCrumbs = htmlObject.find('#breadcrumbs').html();
 					var parts       = html.split('</title>');
 					var html        = parts[1];
@@ -2491,7 +2475,7 @@ function loadPage(href, force, post) {
 				var matches     = html.match(/<title>(.*?)<\/title>/);
 
 				if (matches != null) {
-					var htmlTitle   = matches[1];
+					var htmlTitle   = htmlObject.filter('title').add(htmlObject.find('title')).first().text();
 					var breadCrumbs = htmlObject.find('#breadcrumbs').html();
 					var html        = htmlObject.find('#main').html();
 					var jstree		= htmlObject.find('.cactiTreeNavigationArea').html();
@@ -2669,7 +2653,7 @@ function loadPageNoHeader(href, scroll, force) {
 				if (matches != null) {
 					checkForRedirects(html, href);
 
-					var htmlTitle   = matches[1];
+					var htmlTitle   = htmlObject.filter('title').add(htmlObject.find('title')).first().text();
 					var breadCrumbs = htmlObject.filter('#breadcrumbs').html();
 					var html        = htmlObject.filter('#main').html();
 
@@ -2922,7 +2906,7 @@ function setupCollapsible() {
 
 		if (state == 'hide') {
 			$(this).addClass('collapsed');
-			$(this).nextUntil('div.spacer').hide();
+			$(this).nextUntil('div.spacer', 'div.formRow').hide();
 			$(this).find('i').removeClass(iconClass('hide-section')).addClass(iconClass('show-section'));
 			storage.set(id, 'hide');
 		}
@@ -2933,13 +2917,13 @@ function setupCollapsible() {
 
 		if ($(this).find('i').is(iconSelector('hide-section'))) {
 			$(this).addClass('collapsed');
-			$(this).nextUntil('div.spacer').slideUp('slow');
+			$(this).nextUntil('div.spacer', 'div.formRow').slideUp('slow');
 			$(this).find('i').removeClass(iconClass('hide-section')).addClass(iconClass('show-section'));
 			storage.set(id, 'hide');
 		} else {
 			$(this).removeClass('collapsed');
-			$(this).nextUntil('div.spacer').slideDown('slow');
-			$(this).nextUntil('div.spacer').each(function(data) {
+			$(this).nextUntil('div.spacer', 'div.formRow').slideDown('slow');
+			$(this).nextUntil('div.spacer', 'div.formRow').each(function(data) {
 				$(this).find('input, select').change();
 			});
 			$(this).find('i').removeClass(iconClass('show-section')).addClass(iconClass('hide-section'));
@@ -3153,7 +3137,9 @@ function applyTableSizing() {
 	var originalSize = 0;
 	var colWidth = 0;
 
-	$('.tableHeader').not('.tableFixed').find('th').resizable({
+	const headers = $('.tableHeader').not('.tableFixed').find('th');
+	headers.filter(':last-child.ui-resizable').resizable('destroy');
+	headers.not(':last-child').resizable({
 		handles: 'e',
 
 		start: function(event, ui) {
@@ -3507,12 +3493,7 @@ function keepWindowSize() {
 				$('#content').css({'width':'100%', 'height':$(document).height()});
 			}
 
-			const navWidth = $('#navigation').width();
-			if (navWidth > 220) {
-				$('#searcher').css('width', navWidth-70);
-			} else {
-				$('#searcher').css('width', 150);
-			}
+			$('#searcher').css('width', getTreeSearchWidth($('#navigation').width()));
 
 			responsiveResizeGraphs();
 
@@ -3773,7 +3754,7 @@ function handlePopState() {
 			} else if (basename(href) == lastPage) {
 				loadPageNoHeader(href + (href.indexOf('?') > 0 ? '&header=false&nostate=true':'?header=false&nostate=true'));
 			} else {
-				href.replace('header=false','').replace('?&', '?').replace('&&', '&');
+				href = href.replace('?&', '?').replace('&&', '&');
 				document.location = href + (href.indexOf('?') > 0 ? '&nostate=true':'?nostate=true');
 			}
 		}
@@ -4144,6 +4125,8 @@ function initializeGraphs(disable_cache) {
 			rra_id=0;
 		}
 
+		const start = $(this).attr('graph_start');
+		const end   = $(this).attr('graph_end');
 		var graph_height = $(this).attr('graph_height');
 		var graph_width  = $(this).attr('graph_width');
 		var error_url    = urlPath + 'graph_view.php';
@@ -4153,8 +4136,8 @@ function initializeGraphs(disable_cache) {
 		var url = urlPath + 'graph_json.php' +
 			'?rra_id='         +rra_id +
 			'&local_graph_id=' + graph_id +
-			'&graph_start='    + graph_start +
-			'&graph_end='      + graph_end +
+			'&graph_start='    + (/^-?\d+$/.test(start) ? start : graph_start) +
+			'&graph_end='      + (/^-?\d+$/.test(end) ? end : graph_end) +
 			'&graph_height='   + graph_height +
 			'&graph_width='    + graph_width +
 			(disable_cache ? '&disable_cache=true':'') +
