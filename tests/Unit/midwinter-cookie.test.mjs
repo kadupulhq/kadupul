@@ -29,12 +29,13 @@ function zoneCookies(protocol) {
     { Date, document, urlPath: '/kadupul/', window: { location: { protocol } } });
   return writes;
 }
-function themeCookie(protocol) {
-  const calls = [];
-  const scope = { $: { cookie: (...args) => { calls.push(args); return args.length === 1 ? 'dark' : undefined; } },
-    urlPath: '/kadupul/', window: { location: { protocol } } };
+function themeCookie(protocol, stored = '') {
+  const writes = [];
+  const document = {};
+  Object.defineProperty(document, 'cookie', { get: () => stored, set: value => writes.push(value) });
+  const scope = { Date, document, urlPath: '/kadupul/', window: { location: { protocol } } };
   runInNewContext(['setCookieValue', 'getCookieValue'].map(name => implementation(themeSource, name)).join('\n'), scope);
-  return { scope, calls };
+  return { scope, writes };
 }
 
 test('timezone cookies are strict scoped and Secure over HTTPS', () => {
@@ -46,26 +47,29 @@ test('timezone cookies are strict scoped and Secure over HTTPS', () => {
 });
 
 test('the midwinter colour-mode cookie keeps its path and lifetime and is Secure over HTTPS', () => {
-  const { scope, calls } = themeCookie('https:');
+  const { scope, writes } = themeCookie('https:', 'other=1; CactiColorMode=dark; xCactiColorMode=light');
   scope.setCookieValue('CactiColorMode', 'dark');
-  assert.deepEqual(calls[0].slice(0, 2), ['CactiColorMode', 'dark']);
-  assert.equal(calls[0][2].expires, 365);
-  assert.equal(calls[0][2].path, '/kadupul/;SameSite=Lax');
-  assert.equal(calls[0][2].secure, true);
+  assert.equal(writes.length, 1);
+  assert.match(writes[0], /^CactiColorMode=dark; expires=[^;]+ GMT; path=\/kadupul\/; SameSite=Lax; secure$/);
+  const days = (Date.parse(/expires=([^;]+)/.exec(writes[0])[1]) - Date.now()) / 86_400_000;
+  assert.ok(days > 364.9 && days < 365.1, `expires in ${days} days`);
   assert.equal(scope.getCookieValue('CactiColorMode'), 'dark');
+  assert.equal(scope.getCookieValue('ColorMode'), null);
 });
 
 test('browser helper cookies omit Secure on plain HTTP so the server still receives them', () => {
   for (const cookie of zoneCookies('http:')) {
     assert.doesNotMatch(cookie, /Secure/);
   }
-  const { scope, calls } = themeCookie('http:');
+  const { scope, writes } = themeCookie('http:');
   scope.setCookieValue('CactiColorMode', 'light');
-  assert.equal(calls[0][2].secure, false);
+  assert.equal(writes.length, 1);
+  assert.doesNotMatch(writes[0], /secure/i);
 });
 
 test('an unrecognised scheme does not mark the colour-mode cookie Secure', () => {
-  const { scope, calls } = themeCookie('file:');
+  const { scope, writes } = themeCookie('file:');
   scope.setCookieValue('CactiColorMode', 'light');
-  assert.equal(calls[0][2].secure, false);
+  assert.equal(writes.length, 1);
+  assert.doesNotMatch(writes[0], /secure/i);
 });
