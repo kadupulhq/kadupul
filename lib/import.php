@@ -8,7 +8,8 @@
 
 require_once __DIR__ . '/graph_template_input.php';
 
-function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphans = false, $replace_svalues = false, $import_hashes = array(), $class = '')
+/** Pass $info_array to retain completed object results if a later import fails. */
+function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphans = false, $replace_svalues = false, $import_hashes = array(), $class = '', &$info_array = null)
 {
     global $config, $hash_type_codes, $cacti_version_codes, $ignorable_hashes, $preview_only;
     global $import_debug_info, $import_messages, $legacy_template;
@@ -216,7 +217,12 @@ function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphan
 
                 switch ($type) {
                     case 'graph_template':
-                        $hash_cache += xml_to_graph_template($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache, $dep_hash_cache[$type][$i]['version'], $remove_orphans);
+                        $cache_add = xml_to_graph_template($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache, $dep_hash_cache[$type][$i]['version'], $remove_orphans);
+                        if ($cache_add === false) {
+                            return false;
+                        }
+
+                        $hash_cache += $cache_add;
                         break;
                     case 'data_template':
                         $transaction_started = $preview_only ? false : db_begin_transaction();
@@ -239,15 +245,20 @@ function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphan
                             return false;
                         }
 
-                        if ($transaction_started) {
-                            db_commit_transaction();
+                        if ($transaction_started && !db_commit_transaction()) {
+                            return false;
                         }
 
                         $hash_cache += $cache_add;
                         $repair++;
                         break;
                     case 'host_template':
-                        $hash_cache += xml_to_host_template($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache, $host_template_data, $class);
+                        $cache_add = xml_to_host_template($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache, $host_template_data, $class);
+                        if ($cache_add === false) {
+                            return false;
+                        }
+
+                        $hash_cache += $cache_add;
                         break;
                     case 'data_input_method':
                         $transaction_started = $preview_only ? false : db_begin_transaction();
@@ -266,15 +277,20 @@ function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphan
                             return false;
                         }
 
-                        if ($transaction_started) {
-                            db_commit_transaction();
+                        if ($transaction_started && !db_commit_transaction()) {
+                            return false;
                         }
 
                         $hash_cache += $cache_add;
                         $repair++;
                         break;
                     case 'data_query':
-                        $hash_cache += xml_to_data_query($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache, $files, $replace_svalues);
+                        $cache_add = xml_to_data_query($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache, $files, $replace_svalues);
+                        if ($cache_add === false) {
+                            return false;
+                        }
+
+                        $hash_cache += $cache_add;
                         break;
                     case 'gprint_preset':
                         $hash_cache += xml_to_gprint_preset($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache);
@@ -286,7 +302,12 @@ function import_xml_data(&$xml_data, $import_as_new, $profile_id, $remove_orphan
                         }
                         break;
                     case 'vdef':
-                        $hash_cache += xml_to_vdef($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache);
+                        $cache_add = xml_to_vdef($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache);
+                        if ($cache_add === false) {
+                            return false;
+                        }
+
+                        $hash_cache += $cache_add;
                         break;
                     case 'data_source_profile':
                         $cache_add = xml_to_data_source_profile($dep_hash_cache[$type][$i]['hash'], $hash_array, $hash_cache, $import_as_new, $profile_id);

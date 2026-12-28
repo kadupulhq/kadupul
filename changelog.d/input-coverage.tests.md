@@ -1,0 +1,1 @@
+- Restore coverage for aggregate selections, automation sorting and database pattern quoting with the current input handlers.
