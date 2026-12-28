@@ -1183,3 +1183,43 @@ test("jQuery Migrate keeps legacy helpers working in the production script order
   expect(warnings.filter((text) => text.startsWith("JQMIGRATE"))).toEqual([]);
   expect(order).toEqual(needed);
 });
+
+test("graph zoom runs on jQuery 4 without Migrate", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.route("**/tests/e2e/*.html?*", (route) => route.fulfill({ body: "" }));
+  // Any helper removed in jQuery 4 throws here, because Migrate is not loaded.
+  await load(page, "jquery.js", "jquery-ui.js", "js.storage.js");
+  const labels = fs
+    .readFileSync(path.resolve(__dirname, "../../include/js/jquery.zoom.js"), "utf8")
+    .match(/zoom_i18n_\w+/g);
+  const now = 1_800_000_000;
+  await page.clock.setFixedTime(now * 1000);
+  await page.evaluate(
+    ({ labels, now }) => {
+      for (const label of labels) window[label] = label;
+      Object.assign(window, { graph_start: 0, graph_end: 0, pageAction: "preview" });
+      document.body.innerHTML =
+        '<input id="date1"><input id="date2"><select id="predefined_timespan"><option value="0"></option></select>' +
+        `<div><img id="graph_7" src="data:image/png;base64,AAAA" image_width="500" image_height="200"
+          graph_top="10" graph_left="10" graph_width="400" graph_height="100"
+          graph_start="${now - 3600}" graph_end="${now}"></div>`;
+      // Zoom reads its saved settings back from a string, so the factor must become a number again.
+      Storages.localStorage.set("cacti_zoom", "zoomMode=quick,zoomOutFactor=4,zoomOutPositioning=center");
+    },
+    { labels, now },
+  );
+  await load(page, "jquery.zoom.js");
+  const result = await page.evaluate(() => {
+    const seen = [];
+    window.initializeGraphs = () => seen.push([window.graph_start, window.graph_end]);
+    $("#graph_7").zoom({ inputfieldStartTime: "date1", inputfieldEndTime: "date2" }).trigger("mouseover");
+    const label = $("span.zoomContextMenuAction__zoom_out").text();
+    $("span.zoomContextMenuAction__zoom_out").trigger("click");
+    return { label, seen };
+  });
+  expect(errors).toEqual([]);
+  expect(result.label).toBe("zoom_i18n_zoom_out (zoom_i18n_zoom_4)");
+  // Four times the hour shown, shifted back so the window ends now.
+  expect(result.seen).toEqual([[now - 4 * 3600, now]]);
+});
