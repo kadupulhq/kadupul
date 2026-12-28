@@ -58,6 +58,13 @@
 		/* ++++++++++++++++++++ Universal Functions +++++++++++++++++++++++++ */
 
 		/**
+		 * tells whether a string or number holds a finite number, as jQuery 3's $.isNumeric() did
+		 **/
+		function isNumeric(value) {
+			return !isNaN(value - parseFloat(value));
+		}
+
+		/**
 		 * splits off the parameters of a given URL
 		 **/
 		function getUrlVars(url) {
@@ -70,7 +77,7 @@
 
 			for (var i=0; i<urlParameters.length; i++) {
 				parameter = urlParameters[i].split('=');
-				parameters[parameter[0].replace(/^graph_/, '')] = $.isNumeric(parameter[1]) ? +parameter[1] : parameter[1];
+				parameters[parameter[0].replace(/^graph_/, '')] = isNumeric(parameter[1]) ? +parameter[1] : parameter[1];
 			}
 			return parameters;
 		}
@@ -99,7 +106,7 @@
 						pair[1] = true;
 					} else if (pair[1] == 'false') {
 						pair[1] = false;
-					} else if ($.isNumeric(pair[1])) {
+					} else if (isNumeric(pair[1])) {
 						pair[1] = +pair[1];
 					}
 					obj[pair[0]] = pair[1];
@@ -803,7 +810,7 @@
 						var newGraphStartTime = parseInt(parseInt(zoom.graph.start) - (0.5 * multiplier * zoom.graph.timespan));
 						var newGraphEndTime   = parseInt(parseInt(zoom.graph.end) + (0.5 * multiplier * zoom.graph.timespan));
 					} else{
-						var now = parseInt($.now() / 1000);
+						var now = parseInt(Date.now() / 1000);
 						var newGraphEndTime   = parseInt(parseInt(zoom.graph.end) + (0.5 * multiplier * zoom.graph.timespan));
 						var newGraphStartTime = parseInt(parseInt(zoom.graph.start) - (0.5 * multiplier * zoom.graph.timespan));
 
@@ -921,7 +928,7 @@
 			$('[class*=zoomContextMenuAction__]').off().on('click', function() {
 				var zoomContextMenuAction = false;
 				var zoomContextMenuActionValue = false;
-				var classList = $.trim($(this).attr('class')).split(/\s+/);
+				var classList = $(this).attr('class').trim().split(/\s+/);
 
 				$.each( classList, function(index, item){
 					if ( item.search('zoomContextMenuAction__') != -1) {
