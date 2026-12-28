@@ -165,3 +165,22 @@ test('optional changes offer a return and only ask for the new password without 
         ->toContain('Cannot be reused for 4 password changes')
         ->not->toContain('Please enter your current password');
 });
+
+test('the password form groups and labels the visible password controls', function (string $password, int $visible) {
+    $page = change_password_username_render(['username' => 'alice', 'password' => $password]);
+    $document = Dom\HTMLDocument::createFromString($page, LIBXML_NOERROR);
+    $group = $document->querySelector('form[name="login"] fieldset');
+
+    expect($group)->not->toBeNull();
+    expect($group->firstElementChild->localName)->toBe('legend')
+        ->and(trim($group->firstElementChild->textContent))->not->toBeEmpty()
+        ->and($group->querySelector('table')->getAttribute('role'))->toBe('presentation');
+
+    $fields = $group->querySelectorAll('input[type="password"]');
+    expect($fields->length)->toBe($visible);
+    foreach ($fields as $field) {
+        $label = $group->querySelector('label[for="' . $field->id . '"]');
+        expect($label)->not->toBeNull()
+            ->and(trim($label->textContent))->not->toBeEmpty();
+    }
+})->with([['', 2], ['hash:Current1pass', 3]]);

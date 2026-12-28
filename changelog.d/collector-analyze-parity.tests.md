@@ -1,0 +1,1 @@
+- Check database analysis on remote collectors and restore CLI test settings without changing backslashes or control characters.

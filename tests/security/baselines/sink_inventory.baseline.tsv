@@ -316,8 +316,8 @@ dynamic_include	./lib/html_tree.php:475	    include_once($config['base_path'] . 
 dynamic_include	./lib/html_tree.php:831	    include($config['include_path'] . '/global_arrays.php');
 dynamic_include	./lib/html_tree.php:832	    include_once($config['library_path'] . '/data_query.php');
 dynamic_include	./lib/html_tree.php:833	    include_once($config['library_path'] . '/html_utility.php');
-dynamic_include	./lib/import.php:16	    include_once($config['library_path'] . '/xml.php');
-dynamic_include	./lib/import.php:2304	    include_once($config['library_path'] . '/vdef.php');
+dynamic_include	./lib/import.php:17	    include_once($config['library_path'] . '/xml.php');
+dynamic_include	./lib/import.php:2325	    include_once($config['library_path'] . '/vdef.php');
 dynamic_include	./lib/installer.php:3926	                include_once($upgrade_file);
 dynamic_include	./lib/mib_cache.php:42	        include_once($config['include_path'] . '/vendor/phpsnmp/mib_parser.php');
 dynamic_include	./lib/plugins.php:145	                        include_once($plugin_include);
@@ -485,7 +485,7 @@ fs_write	./lib/functions.php:1752	    $fp = fopen($file_name, 'r');
 fs_write	./lib/functions.php:7720	        if (($f = @fopen($path, 'a'))) {
 fs_write	./lib/functions.php:7729	    if (($f = @fopen($path, 'w'))) {
 fs_write	./lib/functions.php:7808	            file_put_contents($tmp_file, 'cacti');
-fs_write	./lib/import.php:689	                        $file = fopen($filename, 'wb');
+fs_write	./lib/import.php:710	                        $file = fopen($filename, 'wb');
 fs_write	./lib/input_whitelist.php:115	        $stream = @fopen($temporary, 'x+b');
 fs_write	./lib/input_whitelist.php:41	            $lock = @fopen($lockPath, 'x+b');
 fs_write	./lib/input_whitelist.php:49	            $lock = @fopen($lockPath, 'r+b');
