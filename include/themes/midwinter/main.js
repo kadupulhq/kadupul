@@ -687,7 +687,7 @@ function initStorageItem(name, default_value, data_attribute= '') {
 
 function themeLoader(state='off', force = false) {
 	if (state === 'on') {
-		if (getDocumentAttribute('data-theme-state') !== 'ready' || force === true) {
+		if (getDocumentAttribute('theme-state') !== 'ready' || force === true) {
 			setDocumentAttribute('theme-state', 'loading');
 		}
 	} else {
@@ -721,6 +721,15 @@ function toggleGuiMode() {
 	setDocumentAttribute('theme-mode', midWinter_GUI_Mode);
 }
 
+function refreshThemeGraphs() {
+	if (typeof pageAction !== 'undefined' && pageAction === 'graph' &&
+		typeof initializeGraph === 'function' && $('.graphWrapper[rra_id]').length) {
+		initializeGraph();
+	} else {
+		initializeGraphs(true);
+	}
+}
+
 function toggleColorMode() {
 	let storage = Storages.localStorage;
 	let midWinter_Color_Mode = storage.get('midWinter_Color_Mode');
@@ -732,7 +741,7 @@ function toggleColorMode() {
 		$('.toggleColorMode').text(midWinter_Color_Mode === 'dark' ? lightColorMode : darkColorMode);
 		setDocumentAttribute('theme-color', midWinter_Color_Mode);
 		setCookieValue('CactiColorMode', midWinter_Color_Mode);
-		initializeGraphs(true);
+		refreshThemeGraphs();
 	}
 }
 
@@ -811,7 +820,7 @@ function checkThemeColorSetup(color_mode) {
 	if (document_color_mode !== color_mode || cookie_color_mode !== color_mode) {
 		setDocumentAttribute('theme-color', color_mode)
 		setCookieValue('CactiColorMode', color_mode);
-		initializeGraphs(true);
+		refreshThemeGraphs();
 	}
 }
 
