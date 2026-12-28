@@ -3,8 +3,8 @@
     "name": "debug_log_insert",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 5004,
-        "end_line": 5021,
+        "start_line": 5025,
+        "end_line": 5042,
         "line_count": 18,
         "signature": {
             "parameters": [
@@ -31,7 +31,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 42, "core_outside_functions_php": 39, "tests": 8, "plugins": 0},
+        "fan_out": {"core": 40, "core_outside_functions_php": 37, "tests": 8, "plugins": 0},
         "body": {
             "uses_global": ["config"],
             "static_variables": [],

@@ -3,8 +3,8 @@
     "name": "is_hexadecimal",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 2187,
-        "end_line": 2202,
+        "start_line": 2208,
+        "end_line": 2223,
         "line_count": 16,
         "signature": {
             "parameters": [
