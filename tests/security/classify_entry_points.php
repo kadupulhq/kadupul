@@ -2709,7 +2709,7 @@ const TREE_ACCESS_SOURCES = [
 // Reviewed list admission includes the route-to-screen-to-realm mapping.
 const ADMINISTRATION_LIST_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c1ed9e7ed681b08f91a74375de11300f9156647e84743a10b303242229b4780f', // gitleaks:allow
-    'src/Navigation/Contract/Administration/ListScreen.php' => 'ddfcba2246b2389164322820baf0817aba97dfd641f727588e93d0f5fcb72858',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '639c90ef82e20c52d54eb8fd153bbab712cf63a498ada3e2deeada9ea226fef2',
     'src/Navigation/Application/Query/ViewAdministrationList.php' => '0ade5f27d35fbe6fe590f8fe8f32e54ccf8b489658bf02d82a31cffd4a99d177',
     'src/Navigation/Infrastructure/Symfony/Controller/AdministrationListController.php' => '5bd595a60cba44d1c7d83f4a5a5b0ad2a5347e5ce04292602c68d74965cac331',
 ];
@@ -2729,7 +2729,7 @@ const MANAGEMENT_CATALOG_ACCESS_SOURCES = [
 const RELATIONSHIP_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Persistence/ParentRelationshipAccess.php' => '5f8cea5579e4b0a18842f324f54565fe2fe0e804d923db97fbde29d2e7d3449d', // gitleaks:allow
     'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c1ed9e7ed681b08f91a74375de11300f9156647e84743a10b303242229b4780f', // gitleaks:allow
-    'src/Navigation/Contract/Administration/ListScreen.php' => 'ddfcba2246b2389164322820baf0817aba97dfd641f727588e93d0f5fcb72858',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '639c90ef82e20c52d54eb8fd153bbab712cf63a498ada3e2deeada9ea226fef2',
     'src/Navigation/Contract/Relationships/RelationshipScreen.php' => 'd0b154dcf7561058558fef0aa4cbe8f84be5ef0ed720c1a9954ace4177eb4fa1',
     'src/Navigation/Application/Query/ViewRelationships.php' => '121a8185cddef4421c55bc3c935aba7b322b67ecc4d21fe14ac820b570569a96',
     'src/Navigation/Infrastructure/Symfony/Controller/RelationshipController.php' => '52fba10445f01c6127c6e9148c7cebcfb58152563171003ed102e57e98e0dfcd',
@@ -2767,7 +2767,7 @@ const TEMPLATE_DETAILS_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
     'src/Navigation/Infrastructure/Persistence/RequiredTemplateDetailsAccess.php' => 'da74a2ed34dba3fc9347aaa11b832b6811b5383ee67652c2948e067dca4b6906', // gitleaks:allow
     'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c1ed9e7ed681b08f91a74375de11300f9156647e84743a10b303242229b4780f', // gitleaks:allow
-    'src/Navigation/Contract/Administration/ListScreen.php' => 'ddfcba2246b2389164322820baf0817aba97dfd641f727588e93d0f5fcb72858',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '639c90ef82e20c52d54eb8fd153bbab712cf63a498ada3e2deeada9ea226fef2',
 ];
 
 // Reviewed configuration routes and feature grants and admission before parsing.
@@ -2778,7 +2778,7 @@ const CONFIGURATION_DETAILS_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
     'src/Navigation/Infrastructure/Persistence/RequiredConfigurationDetailsAccess.php' => '5a0fbe7e48fd86d0145aeaf06808bee2d6d85983756c5ae96e7796e7729a614f', // gitleaks:allow
     'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c1ed9e7ed681b08f91a74375de11300f9156647e84743a10b303242229b4780f', // gitleaks:allow
-    'src/Navigation/Contract/Administration/ListScreen.php' => 'ddfcba2246b2389164322820baf0817aba97dfd641f727588e93d0f5fcb72858',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '639c90ef82e20c52d54eb8fd153bbab712cf63a498ada3e2deeada9ea226fef2',
 ];
 
 
@@ -2790,7 +2790,7 @@ const USAGE_DETAILS_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
     'src/Navigation/Infrastructure/Persistence/RequiredUsageDetailsAccess.php' => '1efafea811691c27d8973582ac9c8642edc20a06dd16e953f64e0deabda52eee', // gitleaks:allow
     'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c1ed9e7ed681b08f91a74375de11300f9156647e84743a10b303242229b4780f', // gitleaks:allow
-    'src/Navigation/Contract/Administration/ListScreen.php' => 'ddfcba2246b2389164322820baf0817aba97dfd641f727588e93d0f5fcb72858',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '639c90ef82e20c52d54eb8fd153bbab712cf63a498ada3e2deeada9ea226fef2',
 ];
 
 
@@ -2815,7 +2815,7 @@ const OPERATIONAL_STATUS_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
     'src/Navigation/Infrastructure/Persistence/RequiredOperationalStatusAccess.php' => 'fb6cda494fb3fa8db17d4dba14dcb64ef34bdc6ceaa0b2069c1e407c77224ac6', // gitleaks:allow
     'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c1ed9e7ed681b08f91a74375de11300f9156647e84743a10b303242229b4780f', // gitleaks:allow
-    'src/Navigation/Contract/Administration/ListScreen.php' => 'ddfcba2246b2389164322820baf0817aba97dfd641f727588e93d0f5fcb72858',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '639c90ef82e20c52d54eb8fd153bbab712cf63a498ada3e2deeada9ea226fef2',
 ];
 
 
@@ -2829,7 +2829,7 @@ const REFERENCE_DETAILS_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Persistence/DbalReferenceDetails.php' => 'f51a0eabebfd2fc6859b9527f4958cc2008d643289f4009f1bc21c290bb937b2',
     'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c1ed9e7ed681b08f91a74375de11300f9156647e84743a10b303242229b4780f', // gitleaks:allow
     'src/Navigation/Infrastructure/Persistence/DbalManagementCatalogAccess.php' => '8b94808f21edc4eee06755454b97e88313a6193e5dcd95ff765eb2331a41af9d', // gitleaks:allow
-    'src/Navigation/Contract/Administration/ListScreen.php' => 'ddfcba2246b2389164322820baf0817aba97dfd641f727588e93d0f5fcb72858',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '639c90ef82e20c52d54eb8fd153bbab712cf63a498ada3e2deeada9ea226fef2',
     'src/Navigation/Contract/Management/CatalogScreen.php' => 'e7fbd0f1499fd5430947c67870d278fc71552a41c6d7d311a5a994a55aa549d2',
 ];
 
@@ -2842,7 +2842,7 @@ const TEMPLATE_DEPENDENCY_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Persistence/RequiredTemplateDependencyAccess.php' => '0bb2d5aac0afbd421b7a3192227c8555069701cf22c808f39da1d8eba68f5d2e', // gitleaks:allow
     'src/Navigation/Infrastructure/Persistence/DbalTemplateDependencies.php' => 'f6a37a03772211e2531b4e00980c257a22f7682c006d7ab9f3dacf84c2feeb7d',
     'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c1ed9e7ed681b08f91a74375de11300f9156647e84743a10b303242229b4780f', // gitleaks:allow
-    'src/Navigation/Contract/Administration/ListScreen.php' => 'ddfcba2246b2389164322820baf0817aba97dfd641f727588e93d0f5fcb72858',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '639c90ef82e20c52d54eb8fd153bbab712cf63a498ada3e2deeada9ea226fef2',
     'src/Graphing/Contract/ProfileReadAccess.php' => '78b46605403403a03c8e74c1c63f1b639724ad7ab738a37083ca4069b61fefe7', // gitleaks:allow
     'src/Graphing/Contract/ProfileReadDenied.php' => '893616825a1147ae94b2cda9285a037b2edc3705f0b3a90819a3685d07eccb66',
     'src/Graphing/Infrastructure/Persistence/DbalProfileReadAccess.php' => 'b19c1f4dac0b1112311a14b82d81e364ccad57cf9f2d7b9bc625b3fc7823c0b6', // gitleaks:allow
@@ -2859,7 +2859,7 @@ const FUNCTION_REFERENCE_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Persistence/RequiredFunctionReferenceAccess.php' => 'ac002306160d349b36b372da6d9b80a8cc8ad99f78495dade3e39b569fddce0d', // gitleaks:allow
     'src/Navigation/Infrastructure/Persistence/DbalFunctionReferences.php' => '5f064739d3cd42800f0911df81a5704e513483bce40e01f3594aee16b1faceaa',
     'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c1ed9e7ed681b08f91a74375de11300f9156647e84743a10b303242229b4780f', // gitleaks:allow
-    'src/Navigation/Contract/Administration/ListScreen.php' => 'ddfcba2246b2389164322820baf0817aba97dfd641f727588e93d0f5fcb72858',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '639c90ef82e20c52d54eb8fd153bbab712cf63a498ada3e2deeada9ea226fef2',
     'src/GraphDefinition/Contract/FunctionReadAccess.php' => '74dea95032293677505111449aca12b1596bd66eb8a800f9700b8a5ca5e072e9', // gitleaks:allow
     'src/GraphDefinition/Contract/FunctionReadDenied.php' => '62354adc34353200088e69daf2788aa17496bda1b8d123b720d50cdc16d53ff6',
     'src/GraphDefinition/Infrastructure/Persistence/DbalFunctionReadAccess.php' => '2ab3b7de66e1e8fab37f36a86f00e34de76d7bd173bea34804424830cd655243', // gitleaks:allow
@@ -2875,7 +2875,7 @@ const COLLECTION_DETAILS_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Persistence/RequiredCollectionDetailsAccess.php' => 'bc37128a377fea57abfee99bb85820119c0c35a38018be8ae0dad29831f687bb', // gitleaks:allow
     'src/Navigation/Infrastructure/Persistence/DbalCollectionDetails.php' => '4d979eb15347f4fc9b26911fb5316b7315c0681b2648ac07f879c3914bcdcd3f',
     'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c1ed9e7ed681b08f91a74375de11300f9156647e84743a10b303242229b4780f', // gitleaks:allow
-    'src/Navigation/Contract/Administration/ListScreen.php' => 'ddfcba2246b2389164322820baf0817aba97dfd641f727588e93d0f5fcb72858',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '639c90ef82e20c52d54eb8fd153bbab712cf63a498ada3e2deeada9ea226fef2',
 ];
 
 const GRAPH_PRESENTATION_ACCESS_SOURCES = [
@@ -2886,7 +2886,7 @@ const GRAPH_PRESENTATION_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Persistence/RequiredGraphPresentationAccess.php' => 'de8133c6a094b99155dd757863424db5c21394d47edb86edb66d52140f584787', // gitleaks:allow
     'src/Navigation/Infrastructure/Persistence/DbalGraphPresentation.php' => 'd2fffe1bf7610c9c844e54d6ec04878cd4a110a94ea8c35047165b22ec98acd7',
     'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c1ed9e7ed681b08f91a74375de11300f9156647e84743a10b303242229b4780f', // gitleaks:allow
-    'src/Navigation/Contract/Administration/ListScreen.php' => 'ddfcba2246b2389164322820baf0817aba97dfd641f727588e93d0f5fcb72858',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '639c90ef82e20c52d54eb8fd153bbab712cf63a498ada3e2deeada9ea226fef2',
 ];
 
 const QUEUE_INSPECTION_ACCESS_SOURCES = [
@@ -2897,7 +2897,7 @@ const QUEUE_INSPECTION_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Persistence/RequiredQueueInspectionAccess.php' => 'd9b087c7c0d48d14021dc76074e853ba083ee3320346debd5fe142eae742f03f', // gitleaks:allow
     'src/Navigation/Infrastructure/Persistence/DbalQueueInspection.php' => 'c1eb84657775db01d85c947704db4c4b92a405cfdffa954a18da11a062bf589f',
     'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c1ed9e7ed681b08f91a74375de11300f9156647e84743a10b303242229b4780f', // gitleaks:allow
-    'src/Navigation/Contract/Administration/ListScreen.php' => 'ddfcba2246b2389164322820baf0817aba97dfd641f727588e93d0f5fcb72858',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '639c90ef82e20c52d54eb8fd153bbab712cf63a498ada3e2deeada9ea226fef2',
 ];
 
 const REVIEWED_FEATURE_ACCESS = [

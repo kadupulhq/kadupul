@@ -3,6 +3,11 @@
 Main adopts domain-driven design for module boundaries, hexagonal architecture
 inside each module, and Symfony 8.2 as the application framework. LTS is unchanged.
 
+Use the [defense reference architecture](architecture/defense-reference-architecture.md)
+when designing access checks, collector assignments, telemetry intake and audit
+records. It maps the DoD Zero Trust pillars to Kadupul modules and lists the
+tests required before enabling each new monitoring capability.
+
 ## Entry points on main
 
 | Start here | Follow the request |

@@ -386,6 +386,27 @@ test('snmp option sets are selected for the symfony bulk actions', function (): 
         ->and($html)->not->toContain('Changes and advanced filters use the existing administration forms.');
 });
 
+test('discovery retains its OS selection across sorting, paging and export', function (): void {
+    $screen = ListScreen::DiscoveredDevices;
+    $this->choices = ['os' => ['Linux' => 'Linux', 'Router & OS' => 'Router & OS']];
+    $dom = new \DOMDocument();
+    $response = get($screen, '?filter=edge&os=Router%20%26%20OS');
+    expect($response->getStatusCode())->toBe(200);
+    expect(@$dom->loadHTML((string) $response->getContent()))->toBeTrue();
+    $xpath = new \DOMXPath($dom);
+    expect($this->lastFilters?->extra)->toBe(['os' => 'Router & OS'])
+        ->and($xpath->query('//select[@name="os"]/option[@selected]')->item(0)?->getAttribute('value'))->toBe('Router & OS');
+    foreach (['//a[@rel="next"]', '//th/a', '//a[contains(@href, "/discovered-devices/export")]'] as $query) {
+        $url = (string) $xpath->query($query)->item(0)?->getAttribute('href');
+        parse_str((string) parse_url($url, PHP_URL_QUERY), $params);
+        expect($params)->toMatchArray(['os' => 'Router & OS', 'filter' => 'edge']);
+    }
+    foreach (['os[]=x', 'os=', 'os=%00', 'os=' . str_repeat('x', 65)] as $query) {
+        expect(get($screen, '?' . $query)->getStatusCode())->toBe(400);
+    }
+    expect(get(ListScreen::Networks, '?os=Linux')->getStatusCode())->toBe(400);
+});
+
 test('device template filters reach the catalog and stay on the links', function (): void {
     $this->choices = ['graph_template' => ['3' => 'Traffic <b>', '9' => 'CPU']];
     $dom = new \DOMDocument();
