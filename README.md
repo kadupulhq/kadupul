@@ -20,7 +20,7 @@ The Cacti project does not endorse Kadupul.
 > path from Cacti. Use a disposable environment for evaluation. For production
 > monitoring, use [Cacti](https://github.com/Cacti/cacti).
 
-[Build from source](#build-from-source) · [Run tests](#run-tests) · [Documentation](docs/README.md) · [Discussions](https://github.com/kadupulhq/kadupul/discussions)
+[Build from source](#build-from-source) · [Run tests](#run-tests) · [Zero Trust pillars](#seven-zero-trust-pillars) · [Documentation](docs/README.md) · [Discussions](https://github.com/kadupulhq/kadupul/discussions)
 
 ## Graph preview
 
@@ -126,9 +126,27 @@ Keep using the installed poller. The model-driven collector pilot has no
 route in the web application and cannot write to RRD files by default.
 Single-server installations need no extra service.
 
-The pilot checks who can activate a collection plan and which device and
-series a collector may report. See the [collector evaluation guide](docs/README.md#evaluate-the-collector-pilot)
-for the seven Zero Trust pillars, local checks and remaining deployment work.
+### Seven Zero Trust pillars
+
+A collector can present a valid certificate and still have no permission to
+report on a device. Kadupul checks the assignment again when a batch arrives.
+If one reading falls outside that assignment, the pilot rejects the whole
+batch before storage.
+
+| Pillar | What the pilot tests | What remains before deployment |
+| --- | --- | --- |
+| User | Recheck the operator’s device access and permission to activate an approved plan. | Connect the authorizer to production permissions. |
+| Device | Limit each assignment to one site, one device and specific time series. | Invalidate old assignments when a device moves sites. |
+| Applications and workloads | Verify the collector’s identity and current assignment for every batch. | Prevent duplicate submissions across workers and restarts. |
+| Data | Check each reading’s metric, unit and type. Preserve missing values as gaps. | Store the source and quality alongside each reading. |
+| Network and environment | Require mutual TLS and restrict the listener to the allowed network and route. | Verify firewall rules, certificate renewal and revocation at each site. |
+| Automation and orchestration | Bound the offline queue by size and age. Recheck permissions on reconnect. | Preserve pending batches across restarts. |
+| Visibility and analytics | Require a matching audit receipt for each authorization decision when using the audit socket. | Verify that an independent operator can retrieve records and that the application cannot alter them. |
+
+The [defense reference architecture](docs/architecture/defense-reference-architecture.md#decisions-by-zero-trust-pillar)
+explains how Kadupul applies the DoD guidance. Follow the
+[collector evaluation guide](docs/README.md#evaluate-the-collector-pilot)
+to run the checks and review the evidence for each pillar.
 
 ## Contributing
 
