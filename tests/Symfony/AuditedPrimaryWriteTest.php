@@ -111,7 +111,7 @@ dataset('non transactional definitions', function (): iterable {
 test('mysql writes require innodb participants', function (array|false $definition): void {
     $database = $this->createMock(Connection::class);
     $database->method('getDatabasePlatform')->willReturn(new MariaDBPlatform());
-    $database->method('quoteIdentifier')->willReturnCallback(static fn(string $name): string => '`' . $name . '`');
+    $database->method('quoteSingleIdentifier')->willReturnCallback(static fn(string $name): string => '`' . $name . '`');
     $database->method('fetchNumeric')->willReturn($definition);
     $database->expects($this->never())->method('executeStatement');
 
@@ -122,7 +122,7 @@ test('mysql checks every participant then the store check then the isolation', f
     $steps = [];
     $database = $this->createMock(Connection::class);
     $database->method('getDatabasePlatform')->willReturn(new MariaDBPlatform());
-    $database->method('quoteIdentifier')->willReturnCallback(static fn(string $name): string => '`' . $name . '`');
+    $database->method('quoteSingleIdentifier')->willReturnCallback(static fn(string $name): string => '`' . $name . '`');
     $database->method('fetchNumeric')->willReturnCallback(static function (string $sql) use (&$steps): array {
         $steps[] = $sql;
 

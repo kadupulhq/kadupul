@@ -1042,7 +1042,7 @@ msgid "Clear Filters"
 msgstr "絞り込み条件を解除する"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "デフォルト"
 
@@ -1872,7 +1872,7 @@ msgstr "メソッドのデータ入力がホワイトリストに登録されて
 msgid "Data Profiles"
 msgstr "データプロファイル"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "データ問合せ"
 
@@ -4567,8 +4567,8 @@ msgstr "右軸ラベル（--right-axis-label &lt;文字列&gt;）"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "剛体境界モード（--rigid）"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "行"
 
@@ -8142,10 +8142,6 @@ msgstr "ツリー作成基準なし"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "未稼働"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "道具とイメージ"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11944,6 +11940,11 @@ msgstr "プラグイン INFO は有効な compat バージョンを宣言する�
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "プラグインをインストールできません。"
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

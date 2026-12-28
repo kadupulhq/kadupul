@@ -574,7 +574,8 @@ function discoverDevices($network_id, $thread)
             if (!cacti_sizeof($exists)) {
                 automation_debug(", Status: Not in Kadupul");
 
-                if (substr($device['ip_address'], -3) < 255) {
+                // Subnet expansion already omits its broadcast address. A .255 suffix alone is valid.
+                if ($device['ip_address'] !== '255.255.255.255') {
                     automation_debug(', Ping: ');
 
                     // Set status to running
@@ -822,7 +823,7 @@ function discoverDevices($network_id, $thread)
 
                     automation_debug("\n");
                 } else {
-                    automation_debug(", Status: Ignoring Address (PHP Bug does not allow us to ping .255 as it thinks its a broadcast IP)!\n");
+                    automation_debug(", Status: Ignoring limited broadcast address\n");
                     markIPDone($device['ip_address'], $network_id);
                 }
             } else {

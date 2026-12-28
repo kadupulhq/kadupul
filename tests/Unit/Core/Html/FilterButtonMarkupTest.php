@@ -72,8 +72,8 @@ test('controls with a title carry it as an escaped attribute', function (): void
 test('controls without a title close their tag without a stray quote', function (): void {
     \Kadupul\Tests\isolated(function (): void {
         $tags = $this->render();
-        self::assertStringEndsWith("value='shown plain_go'>", $tags['plain_go']);
-        self::assertStringEndsWith("value='shown plain_clear'>", $tags['plain_clear']);
+        self::assertStringEndsWith("value='Go'>", $tags['plain_go']);
+        self::assertStringEndsWith("value='Clear'>", $tags['plain_clear']);
         foreach ($tags as $tag) {
             $document = new DOMDocument();
             expect($document->loadHTML($tag, LIBXML_NOERROR))->toBeTrue();

@@ -14,7 +14,7 @@ from pathlib import Path
 import re
 import tempfile
 
-from cli_parity_scenarios import ROOT, clock_free, install_original, normalise, run
+from cli_parity_scenarios import ROOT, clock_free, install_original, normalise, run, restore_settings, save_settings
 from cli_schema_scenarios import REFUSED, compare, realm_fallback, verify_refusals
 
 AUDIT_ORIGINAL = 'tests/Fixtures/legacy-cli/audit_database.php'
@@ -649,13 +649,11 @@ def verify_remote_collector(harness, check, start):
 
 def verify_audit_parity(harness, check):
     admin = harness.sql("SELECT id FROM user_auth WHERE username='admin'").strip()
-    saved = harness.sql("SELECT value FROM settings WHERE name='admin_user'")
+    saved = save_settings(harness)
     try:
         # With no --as the shim acts as settings.admin_user, which must hold
         # realm 26 for it to reach the schema at all.
         harness.sql(f"REPLACE INTO settings (name,value) VALUES ('admin_user','{admin}')")
         verify_audit(harness, check, admin)
     finally:
-        harness.sql("DELETE FROM settings WHERE name='admin_user'")
-        for value in saved.splitlines():
-            harness.sql(f"INSERT INTO settings (name,value) VALUES ('admin_user',CONVERT(UNHEX('{value.encode().hex()}') USING utf8mb4))")
+        restore_settings(harness, saved)

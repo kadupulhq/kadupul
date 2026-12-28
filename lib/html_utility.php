@@ -800,6 +800,10 @@ function validate_store_request_vars($filters, $sess_prefix = '')
 
 function cacti_normalize_sort_direction($direction)
 {
+    if (!is_scalar($direction)) {
+        return 'ASC';
+    }
+
     $direction = strtoupper((string) $direction);
 
     return ($direction === 'DESC') ? 'DESC' : 'ASC';
@@ -807,6 +811,10 @@ function cacti_normalize_sort_direction($direction)
 
 function cacti_normalize_sort_column($column)
 {
+    if (!is_scalar($column)) {
+        return '';
+    }
+
     $column = trim((string) $column);
 
     if (!preg_match('/^[a-zA-Z][a-zA-Z0-9_]*(?:\.[a-zA-Z][a-zA-Z0-9_]*)*$/', $column)) {
@@ -953,39 +961,54 @@ function update_order_string($inplace = false)
 
 /* get_order_string - returns a valid order string for a table
    @returns - the order string */
-function get_order_string()
+function get_order_string(?array $allowed_columns = null)
 {
-    $page        = get_order_string_page(true);
-    $sort_column = cacti_normalize_sort_column(get_nfilter_request_var('sort_column'));
-    $sort_dir    = cacti_normalize_sort_direction(get_nfilter_request_var('sort_direction'));
-
-    $request_column = get_request_var('sort_column');
-    if (!is_scalar($request_column)) {
-        $request_column = '';
+    $page = get_order_string_page(true);
+    if ($allowed_columns !== null) {
+        $_SESSION['valid_sort_columns'][$page] = $allowed_columns;
     }
 
-    if (!str_contains((string) $request_column, '(') && !str_contains((string) $request_column, '`')) {
-        $del = '`';
-    } else {
-        $del = '';
-    }
-
-    if ($sort_column != '') {
-        return cacti_build_sort_fragment($sort_column, $sort_dir) !== ''
-            ? 'ORDER BY ' . cacti_build_sort_fragment($sort_column, $sort_dir)
-            : '';
-    } else {
-        $column    = validate_sort_column($request_column, $page);
-        $direction_raw = get_nfilter_request_var('sort_direction');
-        if (!is_scalar($direction_raw)) $direction_raw = '';
-        $direction = (strtoupper((string) $direction_raw) == 'DESC' ? 'DESC' : 'ASC');
-
-        if ($column == '') {
-            return '';
+    // The table can register its columns after request processing. Recheck
+    // saved keys here and never execute a cached SQL fragment.
+    $columns = $_SESSION['sort_data'][$page] ?? array();
+    $validated = array();
+    if (is_array($columns)) {
+        foreach ($columns as $column => $direction) {
+            if (validate_sort_column($column, $page) !== '') {
+                $validated[$column] = cacti_normalize_sort_direction($direction);
+            }
         }
-
-        return 'ORDER BY ' . $del . implode($del . '.' . $del, explode('.', $column)) . $del . ' ' . $direction;
     }
+
+    if (!$validated || get_nfilter_request_var('add') === 'true') {
+        $column = validate_sort_column(get_nfilter_request_var('sort_column'), $page);
+        if ($column !== '') {
+            $validated[$column] = cacti_normalize_sort_direction(get_nfilter_request_var('sort_direction'));
+        }
+    }
+
+    // A stale sort must not leave a paginated table without an order.
+    if (!$validated) {
+        foreach ($_SESSION['valid_sort_columns'][$page] ?? array() as $column) {
+            if (is_string($column) && trim($column) !== '') {
+                $validated[$column] = 'ASC';
+                break;
+            }
+        }
+    }
+
+    $parts = array();
+    foreach ($validated as $column => $direction) {
+        // Only the table's own list can supply an expression instead of a column.
+        $parts[] = cacti_normalize_sort_column($column) !== ''
+            ? cacti_build_sort_fragment($column, $direction)
+            : $column . ' ' . $direction;
+    }
+
+    $_SESSION['sort_data'][$page] = $validated;
+    $_SESSION['sort_string'][$page] = $parts ? 'ORDER BY ' . implode(', ', $parts) : '';
+
+    return $_SESSION['sort_string'][$page];
 }
 
 /**
@@ -998,15 +1021,14 @@ function get_order_string()
  */
 function validate_sort_column($column, $page)
 {
-    if (isset($_SESSION['valid_sort_columns'][$page])) {
-        if (in_array($column, $_SESSION['valid_sort_columns'][$page], true)) {
-            return $column;
-        } else {
-            return '';
-        }
+    // A plugin table can sort before its header registers a list. Accept only a plain column name then.
+    if (!isset($_SESSION['valid_sort_columns'][$page])) {
+        return cacti_normalize_sort_column($column);
     }
 
-    return sanitize_sql_column($column);
+    $allowed = $_SESSION['valid_sort_columns'][$page];
+
+    return is_string($column) && is_array($allowed) && in_array($column, $allowed, true) ? $column : '';
 }
 
 function remove_column_from_order_string($column)

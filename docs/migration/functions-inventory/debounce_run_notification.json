@@ -45,10 +45,7 @@
             "process_functions": [],
             "plugin_hooks": []
         },
-        "calls": {
-            "functions": ["cacti_debug_backtrace", "read_config_option", "set_config_option"],
-            "recursive": false
-        },
+        "calls": {"functions": ["read_config_option", "set_config_option"], "recursive": false},
         "called_by": ["call_remote_data_collector", "get_include_relpath"]
     },
     "human": {

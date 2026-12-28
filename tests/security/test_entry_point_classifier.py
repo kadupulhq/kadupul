@@ -1767,7 +1767,8 @@ final class NullableQuery {
              'src/IdentityAccess/Application/Command/ApplyLocalLoginPolicy.php',
              'src/IdentityAccess/Domain/PasswordComplexity.php',
              'src/IdentityAccess/Application/Port/AccountLockoutStatus.php',
-             'src/IdentityAccess/Application/Query/IsAccountLocked.php']
+             'src/IdentityAccess/Application/Query/IsAccountLocked.php',
+             'src/IdentityAccess/Infrastructure/Symfony/Security/Api/ApiRequests.php']
         originals = {}
         for relative in about_bundle:
             target = root / relative
@@ -2314,7 +2315,16 @@ final class FeatureAction {
                 if rows.get('app.php/queue-inspection/' + route + '/{id}', ('missing',))[0] != 'unknown':
                     failures.append('Template view %s still certified after changing %s' % (route, path))
             (root / path).write_text((project / path).read_text())
-    collection_sources = ['src/Navigation/Contract/CollectionView.php', 'src/Navigation/Application/Query/ViewCollectionDetails.php', 'src/Navigation/Infrastructure/Symfony/Controller/CollectionDetailsController.php', 'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php', 'src/Navigation/Infrastructure/Persistence/RequiredCollectionDetailsAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalCollectionDetails.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php']
+    collection_sources = [
+        'src/Navigation/Contract/CollectionView.php',
+        'src/Navigation/Application/Query/ViewCollectionDetails.php',
+        'src/Navigation/Infrastructure/Symfony/Controller/CollectionDetailsController.php',
+        'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php',
+        'src/Navigation/Infrastructure/Persistence/RequiredCollectionDetailsAccess.php',
+        'src/Navigation/Infrastructure/Persistence/DbalCollectionDetails.php',
+        'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php',  # gitleaks:allow
+        'src/Navigation/Contract/Administration/ListScreen.php',
+    ]
     collection_routes = {'collector-sites': [3], 'collector-device-templates': [3, 12], 'collector-query-assignments': [3, 13], 'collector-data-templates': [3, 11], 'collector-graph-templates': [3, 10, 5], 'collector-reindex-summary': [3, 13, 15], 'query-reindex-summary': [13, 3, 15], 'tree-automation-rules': [4, 23], 'graph-template-automation-rules': [10, 23, 13], 'query-automation-rules': [13, 23, 10]}
     with tempfile.TemporaryDirectory(prefix='entry-classifier-collection-') as directory:
         root = Path(directory)

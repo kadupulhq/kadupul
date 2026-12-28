@@ -37,6 +37,8 @@ final class NativeSessionRoutes implements RequestMatcherInterface
         'account_profile_reset',
         'account_profile_logout_everywhere',
         'account_profile_legacy',
+        'account_api_tokens',
+        'account_api_token_revoke',
     ];
 
     /** Report pages authorize their realm and each report through the voters. */

@@ -68,8 +68,8 @@ test('initial alerting step defines the original tables', function (): void {
 test('the step adds only tables and is reachable above the deployed release', function (): void {
     isolated(function (): void {
         $root = dirname(__DIR__, 2);
-        expect(trim((string) file_get_contents($root . '/include/cacti_version')))->toBe('1.2.44')
-            ->and((string) file_get_contents($root . '/include/global_arrays.php'))->toMatch("/^\\s*'1\\.2\\.39'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.40'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.41'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.42'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.43'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.44'\\s*=>\\s*'0103',\\n\\);/m");
+        expect(trim((string) file_get_contents($root . '/include/cacti_version')))->toBe('1.2.45')
+            ->and((string) file_get_contents($root . '/include/global_arrays.php'))->toMatch("/^\\s*'1\\.2\\.39'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.40'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.41'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.42'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.43'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.44'\\s*=>\\s*'0103',\\n\\s*'1\\.2\\.45'\\s*=>\\s*'0103',\\n\\);/m");
         // Off by default (decision 10): the step writes no setting, rule or
         // row; its only write is the realm grant of decision 12.
         $source = (string) file_get_contents($root . '/install/upgrades/1_2_40.php');

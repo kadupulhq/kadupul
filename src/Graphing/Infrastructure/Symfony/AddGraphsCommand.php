@@ -14,6 +14,7 @@ use Kadupul\Graphing\Application\Command\GraphAddition;
 use Kadupul\Graphing\Application\Command\GraphManagementDenied;
 use Kadupul\Graphing\Application\Command\GraphRequest;
 use Kadupul\Graphing\Application\Command\GraphResult;
+use Kadupul\Graphing\Application\Port\SnmpFilter;
 use Kadupul\IdentityAccess\Contract\OperatorDatabase;
 use Kadupul\Platform\Infrastructure\Legacy\InstallationVersion;
 use Kadupul\Platform\Infrastructure\Symfony\Console\CliPresentation;
@@ -50,6 +51,13 @@ final readonly class AddGraphsCommand
         }
         if ($input->repeated !== []) {
             return $this->refuse($io, $output, $mode, 'invalid', 'The ' . $input->repeated[0] . ' option takes one value.', ['ERROR: Multiple values specified for non-multi argument: (' . $input->repeated[0] . ')', ''], [], true);
+        }
+        foreach ($input->snmpValueRegex as $expression) {
+            if (SnmpFilter::pattern($expression) === null) {
+                $message = '--snmp-value-regex requires a non-empty regular expression of up to 50 bytes without semicolons.';
+
+                return $this->refuse($io, $output, $mode, 'invalid', $message, ['ERROR: ' . $message], [], true);
+            }
         }
         $reindex = $this->reindex($input->reindexMethod);
         if ($reindex === null) {

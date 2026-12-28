@@ -6,6 +6,8 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
+require_once __DIR__ . '/../src/Platform/Infrastructure/Legacy/ErrorHandlerScope.php';
+
 /* boost_graph_set_file() writes images under this prefix before renaming them;
  * boost_purge_cached_png_files() removes old ones a dead writer left behind */
 define('BOOST_PNG_TEMP_PREFIX', 'boost_png_tmp_');
@@ -171,15 +173,13 @@ function boost_error_handler($errno, $errmsg, $filename, $linenum, $vars = [])
             E_COMPILE_WARNING   => 'Compile Warning',
             E_USER_ERROR        => 'User Error',
             E_USER_WARNING      => 'User Warning',
-            E_USER_NOTICE       => 'User Notice'
+            E_USER_NOTICE       => 'User Notice',
+            E_DEPRECATED        => 'Deprecated Warning',
+            E_USER_DEPRECATED   => 'User Deprecated Warning'
         );
 
         if (defined('E_RECOVERABLE_ERROR')) {
             $errortype[E_RECOVERABLE_ERROR] = 'Catchable Fatal Error';
-        }
-
-        if (defined('E_DEPRECATED')) {
-            $errortype[E_DEPRECATED] = 'Deprecated Warning';
         }
 
         /* create an error string for the log */
@@ -212,7 +212,6 @@ function boost_check_correct_enabled()
 				VALUES ('boost_rrd_update_system_enable','on')");
         }
     } else {
-        restore_error_handler();
         return false;
     }
 
@@ -299,20 +298,13 @@ function boost_poller_on_demand(&$results)
     if (read_config_option('boost_rrd_update_enable') == 'on' || $config['poller_id'] > 1) {
         set_config_option('boost_rrd_update_enable', 'on');
 
-        /* suppress warnings */
-        if (defined('E_DEPRECATED')) {
-            error_reporting(E_ALL ^ E_DEPRECATED);
-        } else {
-            error_reporting(E_ALL);
-        }
-
-        /* install the boost error handler */
-        set_error_handler('boost_error_handler');
+        /* install the boost error handler and hide deprecations until it is restored */
+        $errors = new \Kadupul\Platform\Infrastructure\Legacy\ErrorHandlerScope('boost_error_handler');
 
         if (boost_check_correct_enabled()) {
             /* if boost redirect is on, rows are being inserted directly */
             if (read_config_option('boost_redirect') == 'on') {
-                restore_error_handler();
+                $errors->restore();
                 return false;
             }
 
@@ -322,7 +314,7 @@ function boost_poller_on_demand(&$results)
             if (cacti_sizeof($results)) {
                 foreach (boost_on_demand_batches($results, (int) $max_allowed_packet) as $batch) {
                     if (db_execute_prepared($batch['sql'], $batch['params'], true, $conn) === false) {
-                        restore_error_handler();
+                        $errors->restore();
 
                         return null;
                     }
@@ -335,7 +327,7 @@ function boost_poller_on_demand(&$results)
         }
 
         /* restore original error handler */
-        restore_error_handler();
+        $errors->restore();
 
         return $return_value;
     } else {
@@ -379,17 +371,8 @@ function boost_fetch_cache_check($local_data_id, $rrdtool_pipe = false)
             return false;
         }
 
-        $previous_error_reporting = error_reporting();
-
-        /* suppress warnings */
-        if (defined('E_DEPRECATED')) {
-            error_reporting(E_ALL ^ E_DEPRECATED);
-        } else {
-            error_reporting(E_ALL);
-        }
-
-        /* install the boost error handler */
-        set_error_handler('boost_error_handler');
+        /* install the boost error handler and hide deprecations until it is restored */
+        $errors = new \Kadupul\Platform\Infrastructure\Legacy\ErrorHandlerScope('boost_error_handler');
 
         $close_pipe = false;
         try {
@@ -406,8 +389,7 @@ function boost_fetch_cache_check($local_data_id, $rrdtool_pipe = false)
                 boost_process_poller_output($local_data_id, $rrdtool_pipe);
             }
         } finally {
-            restore_error_handler();
-            error_reporting($previous_error_reporting);
+            $errors->restore();
             if ($close_pipe) {
                 rrd_close($rrdtool_pipe);
             }
@@ -506,15 +488,8 @@ function boost_graph_cache_check($local_graph_id, $rra_id, $rrdtool_pipe, &$grap
     /* include poller processing routines */
     include_once($config['library_path'] . '/poller.php');
 
-    /* suppressnwarnings */
-    if (defined('E_DEPRECATED')) {
-        error_reporting(E_ALL ^ E_DEPRECATED);
-    } else {
-        error_reporting(E_ALL);
-    }
-
-    /* install the boost error handler */
-    set_error_handler('boost_error_handler');
+    /* install the boost error handler and hide deprecations until it is restored */
+    $errors = new \Kadupul\Platform\Infrastructure\Legacy\ErrorHandlerScope('boost_error_handler');
 
     /* check to see if boost can do its job */
     if (!boost_poller_id_check()) {
@@ -524,7 +499,7 @@ function boost_graph_cache_check($local_graph_id, $rra_id, $rrdtool_pipe, &$grap
     /* This is a realtime graph */
     if (isset($graph_data_array['export_realtime'])) {
         /* restore original error handler */
-        restore_error_handler();
+        $errors->restore();
 
         return false;
     }
@@ -532,7 +507,7 @@ function boost_graph_cache_check($local_graph_id, $rra_id, $rrdtool_pipe, &$grap
     /* if we are just printing the rrd command return */
     if (isset($graph_data_array['print_source'])) {
         /* restore original error handler */
-        restore_error_handler();
+        $errors->restore();
 
         return false;
     }
@@ -541,7 +516,7 @@ function boost_graph_cache_check($local_graph_id, $rra_id, $rrdtool_pipe, &$grap
     if ((isset($graph_data_array['output_flag'])) &&
         ($graph_data_array['output_flag'] == RRDTOOL_OUTPUT_STDERR)) {
         /* restore original error handler */
-        restore_error_handler();
+        $errors->restore();
 
         return false;
     }
@@ -576,7 +551,7 @@ function boost_graph_cache_check($local_graph_id, $rra_id, $rrdtool_pipe, &$grap
             foreach ($local_data_ids as $local_data_id) {
                 $result = boost_process_poller_output($local_data_id['local_data_id'], $rrdtool_pipe);
                 if ($result < 0) {
-                    restore_error_handler();
+                    $errors->restore();
                     return false;
                 }
                 $updates += $result;
@@ -584,7 +559,7 @@ function boost_graph_cache_check($local_graph_id, $rra_id, $rrdtool_pipe, &$grap
 
             if ($updates) {
                 /* restore original error handler */
-                restore_error_handler();
+                $errors->restore();
 
                 return false;
             }
@@ -620,7 +595,7 @@ function boost_graph_cache_check($local_graph_id, $rra_id, $rrdtool_pipe, &$grap
 
                             if ($output !== false && $output !== '') {
                                 /* restore original error handler */
-                                restore_error_handler();
+                                $errors->restore();
 
                                 /* get access to the SNMP Cache of BOOST*/
                                 $mc = new MibCache('CACTI-BOOST-MIB');
@@ -647,22 +622,15 @@ function boost_graph_cache_check($local_graph_id, $rra_id, $rrdtool_pipe, &$grap
     }
 
     /* restore original error handler */
-    restore_error_handler();
+    $errors->restore();
 
     return false;
 }
 
 function boost_prep_graph_array($graph_data_array)
 {
-    /* suppress warnings */
-    if (defined('E_DEPRECATED')) {
-        error_reporting(E_ALL ^ E_DEPRECATED);
-    } else {
-        error_reporting(E_ALL);
-    }
-
-    /* install the boost error handler */
-    set_error_handler('boost_error_handler');
+    /* install the boost error handler and hide deprecations until it is restored */
+    $errors = new \Kadupul\Platform\Infrastructure\Legacy\ErrorHandlerScope('boost_error_handler');
 
     if (boost_determine_caching_state()) {
         if (!isset($graph_data_array['output_flag'])) {
@@ -673,7 +641,7 @@ function boost_prep_graph_array($graph_data_array)
     }
 
     /* restore original error handler */
-    restore_error_handler();
+    $errors->restore();
 
     return $graph_data_array;
 }
@@ -699,15 +667,8 @@ function boost_graph_set_file(&$output, $local_graph_id, $rra_id, $graph_data_ar
     /* get access to the SNMP Cache of BOOST*/
     $mc = new MibCache('CACTI-BOOST-MIB');
 
-    /* suppress warnings */
-    if (defined('E_DEPRECATED')) {
-        error_reporting(E_ALL ^ E_DEPRECATED);
-    } else {
-        error_reporting(E_ALL);
-    }
-
-    /* install the boost error handler */
-    set_error_handler('boost_error_handler');
+    /* install the boost error handler and hide deprecations until it is restored */
+    $errors = new \Kadupul\Platform\Infrastructure\Legacy\ErrorHandlerScope('boost_error_handler');
 
     if (isset($_SESSION['sess_current_timespan'])) {
         $timespan = $_SESSION['sess_current_timespan'];
@@ -764,7 +725,7 @@ function boost_graph_set_file(&$output, $local_graph_id, $rra_id, $graph_data_ar
     }
 
     /* restore original error handler */
-    restore_error_handler();
+    $errors->restore();
 }
 
 /* boost_timer - allows you to time events in boost and provide stats
@@ -889,20 +850,11 @@ function boost_process_poller_output($local_data_id, $rrdtool_pipe = '')
         }
         return -1;
     }
-    $previous_error_reporting = error_reporting();
-    $boost_handler_installed = false;
+    $errors = null;
     try {
 
-        /* suppress warnings */
-        if (defined('E_DEPRECATED')) {
-            error_reporting(E_ALL ^ E_DEPRECATED);
-        } else {
-            error_reporting(E_ALL);
-        }
-
-        /* install the boost error handler */
-        set_error_handler('boost_error_handler');
-        $boost_handler_installed = true;
+        /* install the boost error handler and hide deprecations until it is restored */
+        $errors = new \Kadupul\Platform\Infrastructure\Legacy\ErrorHandlerScope('boost_error_handler');
 
 
         $data_ids_to_get = read_config_option('boost_rrd_update_max_records_per_select');
@@ -1351,10 +1303,7 @@ function boost_process_poller_output($local_data_id, $rrdtool_pipe = '')
 
         return cacti_sizeof($results);
     } finally {
-        if ($boost_handler_installed) {
-            restore_error_handler();
-        }
-        error_reporting($previous_error_reporting);
+        $errors?->restore();
         if ($owned_rrd_pipe) {
             rrd_close($rrdtool_pipe);
         }

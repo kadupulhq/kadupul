@@ -162,6 +162,11 @@ $(function() {
 
 	initializeChecks();
 
+	$('#chk').on('submit', function(event) {
+		event.preventDefault();
+		applyFilter();
+	});
+
 	$('#site_id, #rows, #location, #host_id').on('change', function() {
 		applyFilter();
 	});

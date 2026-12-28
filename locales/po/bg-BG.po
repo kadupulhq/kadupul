@@ -1046,7 +1046,7 @@ msgid "Clear Filters"
 msgstr "Изчистване на филтрите"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "По подразбиране"
 
@@ -1876,7 +1876,7 @@ msgstr "Данните за въвеждане на данни изглежда 
 msgid "Data Profiles"
 msgstr "Профили за данни"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "Заявки за данни"
 
@@ -4571,8 +4571,8 @@ msgstr "Етикет на дясната ос (--right-axis-label &lt;string&gt;
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Режим на твърди граници (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Редове"
 
@@ -8146,10 +8146,6 @@ msgstr "Няма критерии за създаване на дърво"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Не е горе"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "Обекти"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11948,6 +11944,11 @@ msgstr "INFO на плъгина трябва да декларира валид
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "Приставката не може да бъде инсталирана."
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

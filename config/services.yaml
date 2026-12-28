@@ -198,6 +198,14 @@ services:
     Kadupul\IdentityAccess\Application\Command\SetSecondFactorPolicy: ~
     Kadupul\IdentityAccess\Application\Command\RotateSecondFactorKey: ~
     Kadupul\IdentityAccess\Application\Query\SecondFactorStatus: ~
+    # ADR 0016, decision 2: API tokens.
+    Kadupul\IdentityAccess\Application\Command\AuthenticateApiToken: ~
+    Kadupul\IdentityAccess\Application\Command\ConfirmPassword: ~
+    Kadupul\IdentityAccess\Application\Command\IssueApiToken: ~
+    Kadupul\IdentityAccess\Application\Command\RevokeApiToken: ~
+    Kadupul\IdentityAccess\Application\Query\ListApiTokens: ~
+    Kadupul\IdentityAccess\Application\Port\ApiTokenStore:
+        alias: Kadupul\IdentityAccess\Infrastructure\Persistence\DbalApiTokenStore
     Kadupul\IdentityAccess\Application\Port\TwoFactorCredentials:
         alias: Kadupul\IdentityAccess\Infrastructure\Persistence\DbalTwoFactorCredentials
     Kadupul\IdentityAccess\Application\Port\TwoFactorPolicies:
@@ -206,6 +214,8 @@ services:
         alias: Kadupul\IdentityAccess\Infrastructure\Crypto\SodiumSecretCipher
     Kadupul\IdentityAccess\Application\Port\RecoveryCodeHasher:
         alias: Kadupul\IdentityAccess\Infrastructure\Crypto\PasswordRecoveryCodeHasher
+    Kadupul\IdentityAccess\Application\Port\PasswordConfirmationLimiter:
+        alias: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\SymfonyPasswordConfirmationLimiter
     Kadupul\IdentityAccess\Application\Port\SecondFactorAttemptLimiter:
         alias: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\SymfonySecondFactorAttemptLimiter
     Kadupul\IdentityAccess\Application\Port\TwoFactorKeyRing:

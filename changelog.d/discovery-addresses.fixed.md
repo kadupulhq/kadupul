@@ -1,0 +1,1 @@
+- Keep valid device addresses ending in .255 when processing a discovery subnet wider than /24.

@@ -251,6 +251,7 @@ test('native object preview retains row filter and reports unavailable query', f
     expect($xpath->query('//select[@id="orows"]/option[@selected]')->item(0)->getAttribute('value'))->toBe('10')
         ->and($xpath->query('//select[@id="orows"]/option[@value="-1"]')->item(0)->textContent)->toBe('Default')
         ->and($xpath->query('//label[@for="orows"]')->length)->toBe(1)
+        ->and($xpath->query('//label[@for="filter"]')->item(0)->textContent)->toBe('Search')
         ->and($state['html'])->toContain('Error in data query')
         ->not->toContain('Warning:');
 });
@@ -277,10 +278,11 @@ test('native matching list preserves selected rows and object identity', functio
     $select = $kind === 'graph' ? 'rows' : 'rowsd';
     expect($xpath->query('//label[@for="' . $select . '"]')->length)->toBe(1);
     $refresh = $kind === 'graph' ? 'refresh' : 'refreshd';
+    $form = $kind === 'graph' ? 'form_graphs' : 'form_automation_host';
     $clear = $kind === 'graph' ? 'clear' : 'cleard';
-    expect($xpath->query('//input[@id="' . $refresh . '"]')->length)->toBe(1)
+    expect($xpath->query('//form[@id="' . $form . '"]//input[@id="' . $refresh . '" and @type="submit"]')->length)->toBe(1)
         ->and($xpath->query('//input[@id="' . $clear . '"]')->length)->toBe(1)
-        ->and($state['html'])->toContain("$('#" . $refresh . "').on('click'")
+        ->and($state['html'])->toContain("$('#" . $form . "').on('submit'")
         ->toContain("$('#" . $clear . "').on('click'");
 
     expect($xpath->query('//select[@id="' . $select . '"]/option[@selected]')->item(0)->getAttribute('value'))->toBe($kind === 'graph' ? '10' : '20')

@@ -1055,6 +1055,15 @@ INSERT INTO `table_columns` VALUES ('table_indexes',9,'idx_packed','varchar(128)
 INSERT INTO `table_columns` VALUES ('table_indexes',10,'idx_null','varchar(10)','YES','',NULL,'','utf8mb4_unicode_ci');
 INSERT INTO `table_columns` VALUES ('table_indexes',11,'idx_index_type','varchar(20)','YES','',NULL,'','utf8mb4_unicode_ci');
 INSERT INTO `table_columns` VALUES ('table_indexes',12,'idx_comment','varchar(128)','YES','',NULL,'','utf8mb4_unicode_ci');
+INSERT INTO `table_columns` VALUES ('user_api_token',1,'id','int(10) unsigned','NO','PRI',NULL,'auto_increment',NULL);
+INSERT INTO `table_columns` VALUES ('user_api_token',2,'user_id','mediumint(8) unsigned','NO','MUL',NULL,'',NULL);
+INSERT INTO `table_columns` VALUES ('user_api_token',3,'name','varchar(100)','NO','',NULL,'','utf8mb4_unicode_ci');
+INSERT INTO `table_columns` VALUES ('user_api_token',4,'token_hash','char(64)','NO','UNI',NULL,'','ascii_bin');
+INSERT INTO `table_columns` VALUES ('user_api_token',5,'credential_generation','char(64)','NO','',NULL,'','ascii_bin');
+INSERT INTO `table_columns` VALUES ('user_api_token',6,'created','int(10) unsigned','NO','',NULL,'',NULL);
+INSERT INTO `table_columns` VALUES ('user_api_token',7,'expires','int(10) unsigned','NO','',NULL,'',NULL);
+INSERT INTO `table_columns` VALUES ('user_api_token',8,'last_used','int(10) unsigned','YES','',NULL,'',NULL);
+INSERT INTO `table_columns` VALUES ('user_api_token',9,'revoked','int(10) unsigned','YES','',NULL,'',NULL);
 INSERT INTO `table_columns` VALUES ('user_auth',1,'id','mediumint(8) unsigned','NO','PRI',NULL,'auto_increment',NULL);
 INSERT INTO `table_columns` VALUES ('user_auth',2,'username','varchar(50)','NO','MUL','0','','utf8mb4_unicode_ci');
 INSERT INTO `table_columns` VALUES ('user_auth',3,'password','varchar(256)','NO','','','','utf8mb4_unicode_ci');
@@ -1568,6 +1577,9 @@ INSERT INTO `table_indexes` VALUES ('table_indexes',0,'PRIMARY',1,'idx_table_nam
 INSERT INTO `table_indexes` VALUES ('table_indexes',0,'PRIMARY',2,'idx_key_name','A',2,NULL,NULL,'','BTREE','');
 INSERT INTO `table_indexes` VALUES ('table_indexes',0,'PRIMARY',3,'idx_seq_in_index','A',2,NULL,NULL,'','BTREE','');
 INSERT INTO `table_indexes` VALUES ('table_indexes',0,'PRIMARY',4,'idx_column_name','A',2,NULL,NULL,'','BTREE','');
+INSERT INTO `table_indexes` VALUES ('user_api_token',0,'PRIMARY',1,'id','A',0,NULL,NULL,'','BTREE','');
+INSERT INTO `table_indexes` VALUES ('user_api_token',0,'token_hash',1,'token_hash','A',0,NULL,NULL,'','BTREE','');
+INSERT INTO `table_indexes` VALUES ('user_api_token',1,'user_id',1,'user_id','A',0,NULL,NULL,'','BTREE','');
 INSERT INTO `table_indexes` VALUES ('user_auth',1,'enabled',1,'enabled','A',2,NULL,NULL,'','BTREE','');
 INSERT INTO `table_indexes` VALUES ('user_auth',0,'PRIMARY',1,'id','A',2,NULL,NULL,'','BTREE','');
 INSERT INTO `table_indexes` VALUES ('user_auth',1,'realm',1,'realm','A',2,NULL,NULL,'','BTREE','');

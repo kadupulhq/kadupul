@@ -1,0 +1,1 @@
+- Use the saved size for inline realtime graphs and reset unsupported sizes to 100%.

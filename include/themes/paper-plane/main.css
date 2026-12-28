@@ -2284,6 +2284,10 @@ ul#nav {
 }
 
 @media print {
+	.graphDetailView {
+		--graph-print-background: #1d1f21;
+	}
+
 	.noprint {
 		display: none;
 	}

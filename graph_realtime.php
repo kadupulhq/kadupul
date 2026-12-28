@@ -104,6 +104,13 @@ if (!$request->isMethod('HEAD')) {
 }
 $kernel->terminate($request, $response);
 
+function graph_realtime_size(mixed $value): int
+{
+    $size = is_int($value) || is_string($value) ? filter_var($value, FILTER_VALIDATE_INT) : false;
+
+    return in_array($size, range(100, 40, -10), true) ? $size : 100;
+}
+
 function graph_realtime_load_options(string $action): void
 {
     if ($action !== 'timespan') {
@@ -111,6 +118,8 @@ function graph_realtime_load_options(string $action): void
         load_current_session_value('size', 'sess_realtime_size', read_user_setting('realtime_size', 100));
         load_current_session_value('graph_nolegend', 'sess_realtime_nolegend', read_user_setting('realtime_nolegend', 'false'));
     }
+    $_SESSION['sess_realtime_size'] = graph_realtime_size(get_request_var('size'));
+    set_request_var('size', $_SESSION['sess_realtime_size']);
     load_current_session_value('graph_start', 'sess_realtime_graph_start', read_user_setting('realtime_gwindow', 60));
 }
 
@@ -139,7 +148,7 @@ function graph_realtime_disabled(int $local_graph_id): array
         'left'           => get_request_var('left'),
         'ds_step'        => html_escape($_SESSION['sess_realtime_ds_step'] ?? read_user_setting('realtime_interval', 10)),
         'graph_start'    => html_escape($_SESSION['sess_realtime_graph_start'] ?? -read_user_setting('realtime_gwindow', 60)),
-        'size'           => html_escape($_SESSION['sess_realtime_size'] ?? read_user_setting('realtime_size', 100)),
+        'size'           => html_escape(graph_realtime_size($_SESSION['sess_realtime_size'] ?? read_user_setting('realtime_size', 100))),
         'thumbnails'     => html_escape($_SESSION['sess_realtime_nolegend'] ?? 'false'),
         'data'           => base64_encode($graph_contents),
         'image_format'   => 'png'
@@ -177,14 +186,7 @@ function graph_realtime_poll(string $action, string $hash, int $local_graph_id, 
         $graph_data_array['graph_nolegend'] = 'true';
     }
 
-    if (isset_request_var('size') && get_request_var('size') > 0) {
-        $_SESSION['sess_realtime_size'] = get_request_var('size');
-        $size = get_request_var('size');
-    } elseif (isset($_SESSION['sess_realtime_size']) && $_SESSION['sess_realtime_size'] != '') {
-        $size = $_SESSION['sess_realtime_size'];
-    } else {
-        $size = 100;
-    }
+    $size = get_request_var('size');
 
     if (isset_request_var('local_graph_id')) {
         $graph_data = db_fetch_row_prepared(
@@ -200,7 +202,7 @@ function graph_realtime_poll(string $action, string $hash, int $local_graph_id, 
         }
     }
 
-    if (isset_request_var('size') && get_request_var('size') < 100) {
+    if ($size < 100) {
         $graph_data_array['graph_height'] = $graph_data_array['graph_height'] * $size / 100;
         $graph_data_array['graph_width']  = $graph_data_array['graph_width']  * $size / 100;
     }
@@ -343,7 +345,6 @@ function graph_realtime_poll(string $action, string $hash, int $local_graph_id, 
 
     $_SESSION['sess_realtime_ds_step']     = get_request_var('ds_step');
     $_SESSION['sess_realtime_graph_start'] = get_request_var('graph_start');
-    $_SESSION['sess_realtime_size']        = get_request_var('size');
     $_SESSION['sess_realtime_nolegend']    = get_request_var('graph_nolegend');
 
     /* send text information back to browser as well as image information */
@@ -353,7 +354,7 @@ function graph_realtime_poll(string $action, string $hash, int $local_graph_id, 
         'left'           => get_request_var('left'),
         'ds_step'        => html_escape(isset($_SESSION['sess_realtime_ds_step']) ? $_SESSION['sess_realtime_ds_step'] : $graph_data_array['ds_step']),
         'graph_start'    => html_escape(isset($_SESSION['sess_realtime_graph_start']) ? $_SESSION['sess_realtime_graph_start'] : $graph_data_array['graph_start']),
-        'size'           => html_escape(isset($_SESSION['sess_realtime_size']) ? $_SESSION['sess_realtime_size'] : read_user_setting('realtime_size', 100)),
+        'size'           => html_escape($size),
         'thumbnails'     => html_escape(isset($_SESSION['sess_realtime_nolegend']) ? $_SESSION['sess_realtime_nolegend'] : 'false'),
         'data'           => (isset($data) ? $data : ''),
         'image_format'   => $graph_data_array['image_format']

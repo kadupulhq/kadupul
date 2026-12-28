@@ -112,11 +112,16 @@ if (cacti_sizeof($parms)) {
             print 'Read ' . strlen($xml_data) . ' bytes of XML data' . PHP_EOL;
 
             $import_messages = array();
-            $debug_data = import_xml_data($xml_data, false, $id, $remove_orphans, $replace_svalues);
+            $completed = array();
+            $debug_data = import_xml_data($xml_data, false, $id, $remove_orphans, $replace_svalues, info_array: $completed);
             $failed = $debug_data === false || cacti_sizeof($import_messages) > 0;
             if (!$failed) {
                 $failed = array_any($debug_data, static fn(array $items, string $type): bool => $type !== 'files'
                     && array_any($items, static fn(array $row): bool => ($row['result'] ?? null) === 'fail'));
+            }
+
+            if ($debug_data === false) {
+                $debug_data = $completed;
             }
 
             import_display_results($debug_data, array(), false, $preview_only);

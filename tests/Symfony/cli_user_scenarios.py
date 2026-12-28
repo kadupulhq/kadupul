@@ -7,7 +7,7 @@ compares stdout, stderr, the exit code and the rows each leaves behind. A case
 that cannot match, because the original misbehaved, is listed in
 SHIM_ONLY with the reason.
 """
-from cli_parity_scenarios import install_original, normalise, run
+from cli_parity_scenarios import install_original, normalise, run, restore_settings, save_settings
 
 COPY_ORIGINAL = 'tests/Fixtures/legacy-cli/copy_user.php'
 COPY_SHIM = 'cli/copy_user.php'
@@ -279,7 +279,7 @@ def verify_user_parity(harness, check):
     install_original(harness, COPY_ORIGINAL)
     install_original(harness, PERMS_ORIGINAL)
     admin = harness.sql("SELECT id FROM user_auth WHERE username='admin'").strip()
-    saved = harness.sql("SELECT value FROM settings WHERE name='admin_user'")
+    saved = save_settings(harness)
     try:
         # With no --as the shim acts as settings.admin_user, which needs
         # Console Access (8) and User Management (1).
@@ -293,6 +293,4 @@ def verify_user_parity(harness, check):
     finally:
         reset(harness)
         perms_reset(harness)
-        harness.sql("DELETE FROM settings WHERE name='admin_user'")
-        for value in saved.splitlines():
-            harness.sql(f"INSERT INTO settings (name,value) VALUES ('admin_user',CONVERT(UNHEX('{value.encode().hex()}') USING utf8mb4))")
+        restore_settings(harness, saved)

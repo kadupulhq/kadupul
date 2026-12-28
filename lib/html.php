@@ -2310,7 +2310,7 @@ function html_host_filter($host_id = '-1', $call_back = 'applyFilter', $sql_wher
     if ($theme == 'classic' || !read_config_option('autocomplete_enabled')) {
         ?>
 		<td>
-			<?php print __('Device');?>
+			<label for='host_id'><?php print __('Device');?></label>
 		</td>
 		<td>
 			<select id='host_id' name='host_id'>
@@ -2347,7 +2347,7 @@ function html_host_filter($host_id = '-1', $call_back = 'applyFilter', $sql_wher
 
         ?>
 		<td>
-			<?php print __('Device');?>
+			<label for='host'><?php print __('Device');?></label>
 		</td>
 		<td>
 			<span id='host_wrapper' style='width:200px;' class='ui-selectmenu-button ui-selectmenu-button-closed ui-corner-all ui-corner-all ui-button ui-widget'>
@@ -2377,7 +2377,7 @@ function html_site_filter($site_id = '-1', $call_back = 'applyFilter', $sql_wher
 
     ?>
 	<td>
-		<?php print __('Site');?>
+		<label for='site_id'><?php print __('Site');?></label>
 	</td>
 	<td>
 		<select id='site_id'>
@@ -2411,7 +2411,7 @@ function html_location_filter($location = '', $call_back = 'applyFilter', $sql_w
 
     ?>
 	<td>
-		<?php print __('Location');?>
+		<label for='location'><?php print __('Location');?></label>
 	</td>
 	<td>
 		<select id='location'>

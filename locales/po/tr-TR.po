@@ -1049,7 +1049,7 @@ msgid "Clear Filters"
 msgstr "Filtreleri Temizle"
 
 #: graph_view.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php
+#: lib/html_filter.php lib/html_reports.php
 msgid "Default"
 msgstr "Varsayılan"
 
@@ -1879,7 +1879,7 @@ msgstr "Yöntem için Veri Girişi beyaz listeye alınmıyor."
 msgid "Data Profiles"
 msgstr "Veri profilleri"
 
-#: include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php
 msgid "Data Queries"
 msgstr "Veri Sorguları"
 
@@ -4574,8 +4574,8 @@ msgstr "Sağ Eksen Etiketi (--right-axis-label &lt;string&gt;)"
 msgid "Rigid Boundaries Mode (--rigid)"
 msgstr "Sert Sınırlar Modu (--rigid)"
 
-#: include/global_form.php lib/html.php lib/html_filter.php lib/installer.php
-#: lib/rrd.php
+#: graph_view.php include/global_form.php lib/api_automation.php lib/html.php
+#: lib/html_filter.php lib/html_reports.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Satırlar"
 
@@ -8149,10 +8149,6 @@ msgstr "Ağaç Yaratma Kriteri Yok"
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Etkin Değil"
-
-#: lib/api_automation.php
-msgid "Objects"
-msgstr "Nesneler"
 
 #: lib/api_automation.php
 msgid "Pattern"
@@ -11951,6 +11947,11 @@ msgstr "Eklenti INFO dosyası geçerli bir compat sürümü bildirmelidir"
 #: lib/plugins.php
 msgid "Plugin cannot be installed."
 msgstr "Eklenti yüklenemiyor."
+
+#: lib/plugins.php
+#, php-format
+msgid "The install function for plugin %s failed. Check its configuration before retrying."
+msgstr ""
 
 #: lib/plugins.php
 msgid "Plugins"

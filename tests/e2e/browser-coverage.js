@@ -113,6 +113,12 @@ const scenarios = {
     'automatic logout without a CSRF token navigates by GET',
     'logout refuses a foreign destination or unknown reason before creating a form',
     'hiding the menu stores its state under the page last set by setGraphTabs',
+    'tree follows visible labels when a branch closes and the search field shrinks',
+    'last collapsible section leaves trailing controls alone on restore and click',
+    'column resize handles stop at the final column of each header',
+    'graph requests keep each archive range and fall back for absent or malformed bounds',
+    'AJAX navigation decodes title text once for the tab and history',
+    'table scroll containers only scroll horizontally when the content overflows',
   ],
   'csrf-token.spec.js': [
     'a same-origin POST form submits the page token and the server accepts it',
@@ -315,6 +321,14 @@ function verifyRejections(file, producer, scenario) {
 }
 
 function collectThemeCoverage(test) {
+  // Catch missing registrations in the PR run, before the coverage merge on main.
+  test.beforeEach(({}, testInfo) => {
+    const driver = path.basename(testInfo.file);
+    if (!scenarios[driver]?.includes(testInfo.title)) {
+      throw new Error(`Unregistered browser scenario: ${driver}: ${testInfo.title}`);
+    }
+  });
+
   const directory = process.env.KADUPUL_BROWSER_COVERAGE;
   if (!directory) return;
   test.beforeEach(async ({ page }, testInfo) => {
