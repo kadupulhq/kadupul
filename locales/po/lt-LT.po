@@ -1270,6 +1270,10 @@ msgstr "Neturite leidimo pasiekti šią Kadupul skiltį."
 msgid "You must be logged in to access this area of Kadupul."
 msgstr "Norėdami pasiekti šią Kadupul sritį, turite būti prisijungę."
 
+#: include/csrf.php
+msgid "The browser did not return the session cookie. Enable cookies and check the configured URL path and cookie domain."
+msgstr ""
+
 #: include/global.php
 msgid "The Main Data Collector has gone to an Offline or Recovering Status"
 msgstr "Pagrindinis duomenų rinkiklis tapo neveikiančiu arba atkuriamas"

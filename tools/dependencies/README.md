@@ -217,9 +217,9 @@ locked 4.19.1 and updates compatible test dependency patches.
   security endorsement.
 
 jQuery Migrate 4.0.2 loads on every page directly after jQuery. jQuery 4 removed
-helpers such as `$.isFunction`, `$.trim`, `$.isNumeric` and `$.isWindow`, which
-the bundled timepicker, colorpicker, sparkline, zoom, tableDnD and tablesorter
-widgets still call, as do plugins written for Cacti 1.2. The manifest adds
+helpers such as `$.isFunction`, `$.trim`, `$.isArray` and `$.isWindow`, which
+the bundled timepicker, colorpicker, sparkline, tableDnD and tablesorter widgets
+still call, as do plugins written for Cacti 1.2. The manifest adds
 `jQuery.migrateMute = true` to the built file, so deprecated calls are recorded in
 `jQuery.migrateMessages` without console warnings; set it to `false` in the
 browser console to see them. Remove Migrate once the bundled widgets no longer

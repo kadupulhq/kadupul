@@ -566,6 +566,136 @@ test('graph requests keep each archive range and fall back for absent or malform
   expect(ranges).toEqual([['1', '-7200', '0', null], ['2', '123', '456', null], ['0', '10', '20', null]]);
 });
 
+test('zoom stays on the selected archive when a graph ID repeats', async ({ page }) => {
+  await loadLayout(page);
+  await page.addScriptTag({ url: '/include/js/jquery-migrate.js' });
+  await page.addScriptTag({ url: '/include/js/js.storage.js' });
+  await page.addScriptTag({ url: '/include/js/jquery.zoom.js' });
+  await page.evaluate(async () => {
+    const source = await (await fetch('/include/js/jquery.zoom.js')).text();
+    for (const key of source.match(/zoom_i18n_\w+/g)) window[key] = key;
+    document.body.replaceChildren();
+    for (const archive of [5, 0]) {
+      const wrapper = $('<div class="graphWrapper" id="wrapper_7" graph_width="400">').appendTo('body');
+      const image = buildGraphImage({
+        local_graph_id: 7, rra_id: archive, graph_start: 100, graph_end: 500,
+        image_width: 460, image_height: 200, graph_top: 10, graph_left: 20,
+        graph_width: archive === 5 ? 320 : 400, graph_height: 150,
+        type: 'png', image: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a6r0AAAAASUVORK5CYII='
+      });
+      wrapper.append(image);
+      image.zoom({ inputfieldStartTime: 'date1', inputfieldEndTime: 'date2' });
+    }
+    $('.graphimage').last().trigger('mouseover');
+  });
+  await expect(page.locator('.graphWrapper').last().locator('#zoom-container')).toHaveCount(1);
+  await expect(page.locator('.graphWrapper').first().locator('#zoom-container')).toHaveCount(0);
+  const archive = await page.evaluate(() => {
+    document.execCommand = () => true;
+    $('.zoomContextMenuAction__link').first().trigger('click');
+    const link = new URL($('#zoom-textarea').val(), location.href);
+    const calls = [];
+    Object.assign(window, { pageAction: 'graph', initializeGraph: () => calls.push('archive') });
+    $.get = () => calls.push('session');
+    $('.zoomContextMenuAction__zoom_out__2').first().trigger('click');
+    return [link.searchParams.get('rra_id'), calls,
+      $('.graphimage').toArray().map(image => image.getAttribute('graph_start'))];
+  });
+  expect(archive).toEqual(['0', ['archive', 'session'], ['100', '-100']]);
+  await page.evaluate(() => $('.graphimage').first().trigger('mouseover').length);
+  await expect(page.locator('.graphWrapper').first().locator('#zoom-container')).toHaveCount(1);
+});
+
+test('archive refresh keeps the newest range and isolates zoom details', async ({ page }) => {
+  await loadLayout(page);
+  const { execFileSync } = require('node:child_process');
+  const script = execFileSync('php', ['-r', `
+    require 'include/vendor/autoload.php';
+    $twig = new Twig\\Environment(new Twig\\Loader\\FilesystemLoader('templates'));
+    echo $twig->render('graphing/display/_archive-script.html.twig', ['nonce' => 'archive-test']);`],
+  { cwd: path.resolve(__dirname, '../..'), encoding: 'utf8' });
+  await page.setContent(script);
+  expect(await page.locator('script').evaluate(node => node.nonce)).toBe('archive-test');
+  const results = await page.evaluate(() => {
+    document.body.replaceChildren();
+    $('body').append('<input id="graph_start" value="50"><input id="graph_end" value="80"><input id="thumbnails" value="true">');
+    const rows = [0, 5].map(id => $('<div class="graphWrapper" id="wrapper_7" graph_id="7" graph_width="300" graph_height="120">')
+      .attr({ rra_id: id, graph_start: 10 + id, graph_end: 40 }).appendTo('body'));
+    const pending = [], calls = [];
+    Object.assign(window, { urlPath: '/', responsiveResizeGraphs() {}, getPresentHTTPError() { calls.push('error'); } });
+    $.fn.zoom = function(options) { calls.push([this.attr('rra_id'), options.serverTimeOffset]); };
+    $.getJSON = (url, params) => {
+      const request = $.Deferred();
+      pending.push({ params, request });
+      return request.promise();
+    };
+    const respond = (index, start) => pending[index].request.resolve({
+      ...pending[index].params, graph_start: start, type: 'png', image: ''
+    });
+    rows.forEach(row => refreshGraphArchive(row, 120));
+    refreshGraphArchive(rows[0], 120);
+    respond(1, 15);
+    respond(2, 25);
+    respond(0, 10);
+    const ranges = rows.map(row => row.find('img').attr('graph_start'));
+    refreshGraphArchive(rows[0], 120);
+    refreshGraphArchive(rows[0], 120, () => calls.push($('#graph_start').val()));
+    pending[3].request.reject();
+    respond(4, 55);
+    refreshGraphArchive(rows[1], 120);
+    pending[5].request.reject();
+    return { ranges, calls, requests: pending.map(({ params }) => [params.rra_id, params.graph_start, params.graph_nolegend]) };
+  });
+  expect(results.ranges).toEqual(['25', '15']);
+  expect(results.calls).toEqual([['5', 120], ['0', 120], ['0', 120], '55', 'error']);
+  expect(results.requests).toEqual([['0', '10', true], ['5', '15', true], ['0', '10', true],
+    ['0', '25', true], ['0', '50', true], ['5', '15', true]]);
+});
+
+test('opening graph utilities retires the overview refresh timer', async ({ page }) => {
+  const { execFileSync } = require('node:child_process');
+  const pages = JSON.parse(execFileSync('php', ['-r', `
+    require 'include/vendor/autoload.php';
+    require 'tests/Helpers/GraphZoomNativeHarness.php';
+    foreach (['view', 'zoom'] as $action) {
+        $result = GraphZoomNativeHarness::run(['actor' => 8, 'realms' => [27],
+            'request' => ['action' => $action] + ($action === 'zoom' ? ['rra_id' => 5] : [])]);
+        $pages[$action] = $result['html'];
+    }
+    echo json_encode($pages, JSON_THROW_ON_ERROR);`], { cwd: path.resolve(__dirname, '../..'), encoding: 'utf8' }));
+  await loadLayout(page);
+  await page.setContent('<div id="main"></div><ul id="breadcrumbs"></ul>');
+  await page.evaluate(({ view, zoom }) => {
+    Object.assign(window, { urlPath: '/', applySkin() {}, requests: [], timers: new Map() });
+    const later = window.setTimeout, cancel = window.clearTimeout;
+    window.setTimeout = (fn, ms, ...args) => {
+      if (ms !== 30000) return later(fn, ms, ...args);
+      const id = Symbol();
+      timers.set(id, fn);
+      return id;
+    };
+    window.clearTimeout = id => { if (!timers.delete(id)) cancel(id); };
+    $.getJSON = (url, params) => {
+      requests.push(params.rra_id);
+      return $.Deferred().promise();
+    };
+    $.get = () => $.Deferred().resolve(zoom).promise();
+    $('#main').html(view);
+  }, pages);
+  await expect.poll(() => page.evaluate(() => requests)).toEqual(['5', '7']);
+  await page.evaluate(() => {
+    window.oldTick = timers.get(graphTimeout);
+    initializeGraph();
+  });
+  expect(await page.evaluate(() => timers.size)).toBe(1);
+  await page.locator('.utils').first().evaluate(node => node.click());
+  await expect.poll(() => page.evaluate(() => requests.length)).toBe(5);
+  expect(await page.evaluate(() => {
+    oldTick();
+    return [timers.size, requests];
+  })).toEqual([0, ['5', '7', '5', '7', '5']]);
+});
+
 test('AJAX navigation decodes title text once for the tab and history', async ({ page }) => {
   await loadLayout(page);
   await page.setContent('<title>Original</title><div id="main"></div>');

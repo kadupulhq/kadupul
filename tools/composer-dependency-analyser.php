@@ -58,10 +58,9 @@ return (new Configuration())
     // Declared only to be verified by the installer; used through other
     // loaders than a class reference, so no symbol can be matched.
     ->ignoreErrorsOnExtension('ext-mysqlnd', [ErrorType::UNUSED_DEPENDENCY])
-    // Pins that keep phpseclib's and the legacy code's transitive versions fixed.
+    // Pin that keeps phpseclib's transitive version fixed.
     ->ignoreErrorsOnPackages([
         'paragonie/constant_time_encoding',
-        'paragonie/random_compat',
     ], [ErrorType::UNUSED_DEPENDENCY])
     // Loaded by the framework from config/packages, not by a class reference.
     ->ignoreErrorsOnPackages([

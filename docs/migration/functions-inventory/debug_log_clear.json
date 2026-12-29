@@ -3,8 +3,8 @@
     "name": "debug_log_clear",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 5029,
-        "end_line": 5038,
+        "start_line": 5050,
+        "end_line": 5059,
         "line_count": 10,
         "signature": {
             "parameters": [

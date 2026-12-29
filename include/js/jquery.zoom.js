@@ -58,6 +58,13 @@
 		/* ++++++++++++++++++++ Universal Functions +++++++++++++++++++++++++ */
 
 		/**
+		 * tells whether a string or number holds a finite number, as jQuery 3's $.isNumeric() did
+		 **/
+		function isNumeric(value) {
+			return !isNaN(value - parseFloat(value));
+		}
+
+		/**
 		 * splits off the parameters of a given URL
 		 **/
 		function getUrlVars(url) {
@@ -70,7 +77,7 @@
 
 			for (var i=0; i<urlParameters.length; i++) {
 				parameter = urlParameters[i].split('=');
-				parameters[parameter[0].replace(/^graph_/, '')] = $.isNumeric(parameter[1]) ? +parameter[1] : parameter[1];
+				parameters[parameter[0].replace(/^graph_/, '')] = isNumeric(parameter[1]) ? +parameter[1] : parameter[1];
 			}
 			return parameters;
 		}
@@ -99,7 +106,7 @@
 						pair[1] = true;
 					} else if (pair[1] == 'false') {
 						pair[1] = false;
-					} else if ($.isNumeric(pair[1])) {
+					} else if (isNumeric(pair[1])) {
 						pair[1] = +pair[1];
 					}
 					obj[pair[0]] = pair[1];
@@ -146,32 +153,15 @@
 			);
 		}
 
-		function zoomGetElement(zoom) {
-			var id = '#' + zoom.image.reference;
-			if (zoom.image.rra_id > 0) {
-				id += '[rra_id=\'' + zoom.image.rra_id + '\']';
-			}
-			return id;
-		}
-
 		function zoomGetImageId(image) {
-			var id = image.attr('id');
-			if (image.attr('rra_id') > 0) {
-				id += '_rra' + image.attr('rra_id');
-			}
-			return id;
-		}
-
-		function zoomGetId(zoom) {
-			var id = zoom.image.reference;
-			if (zoom.image.rra_id > 0) {
-				id += '_rra' + zoom.image.rra_id;
-			}
-			return id;
+			var archive = image.attr('rra_id');
+			return image.attr('id') + (/^\d+$/.test(archive) ? '_rra' + archive : '');
 		}
 
 		function zoomFunction_init(image) {
 			var $this = image;
+			// Several archives can share a graph ID. Use the hovered image throughout.
+			zoom.initiator = image;
 
 			/* load global settings cached in a cookie if available */
 			if (storage.isSet(zoom.options.cookieName)) {
@@ -383,7 +373,7 @@
 		 * reposition all elements of Zoom
 		 **/
 		function zoomElements_reposition() {
-			$('#zoom-container').insertBefore(zoomGetElement(zoom));
+			$('#zoom-container').insertBefore(zoom.initiator);
 		}
 
 		/**
@@ -668,6 +658,27 @@
 			}
 		}
 
+		function applyZoomWindow(start, end) {
+			zoom.initiator.attr('graph_start', start).attr('graph_end', end);
+			$('#' + zoom.options.inputfieldStartTime).val(unixTime2Date(start));
+			$('#' + zoom.options.inputfieldEndTime).val(unixTime2Date(end));
+
+			if (typeof pageAction !== 'undefined' && pageAction === 'graph') {
+				zoom.attr.start = 'none';
+				$('#graph_start').val(start);
+				$('#graph_end').val(end);
+				initializeGraph();
+			} else if (graph_start !== null && graph_end !== null) {
+				zoom.attr.start = 'none';
+				graph_start = start;
+				graph_end = end;
+				initializeGraphs(true);
+			} else {
+				$("input[name='" + zoom.options.submitButton + "']").trigger('click');
+			}
+			zoomAction_update_session(start, end);
+		}
+
 		/*
 		* executes a dynamic zoom in
 		*/
@@ -706,33 +717,8 @@
 			/* hide Zoom without destroying its container */
 			$('#zoom-container').html('');
 
-			if (zoom.options.inputfieldStartTime != '' & zoom.options.inputfieldEndTime != ''){
-				zoom.initiator.attr('graph_start', newGraphStartTime);
-				zoom.initiator.attr('graph_end', newGraphEndTime);
-
-				/* execute zoom within 'tree view' or the 'preview view' */
-				$('#' + zoom.options.inputfieldStartTime).val(unixTime2Date(newGraphStartTime));
-				$('#' + zoom.options.inputfieldEndTime).val(unixTime2Date(newGraphEndTime));
-
-				if (graph_start !== null && graph_end !== null) {
-					zoom.attr.start = 'none';
-
-					if (pageAction != 'graph') {
-						graph_start = newGraphStartTime;
-						graph_end = newGraphEndTime;
-
-						initializeGraphs(true);
-					}else{
-						$('#graph_start').val(newGraphStartTime);
-						$('#graph_end').val(newGraphEndTime);
-
-						initializeGraph();
-					}
-				} else {
-					$("input[name='" + zoom.options.submitButton + "']").trigger('click');
-				}
-
-				zoomAction_update_session(newGraphStartTime, newGraphEndTime);
+			if (zoom.options.inputfieldStartTime != '' && zoom.options.inputfieldEndTime != ''){
+				applyZoomWindow(newGraphStartTime, newGraphEndTime);
 
 				return false;
 			} else {
@@ -803,7 +789,7 @@
 						var newGraphStartTime = parseInt(parseInt(zoom.graph.start) - (0.5 * multiplier * zoom.graph.timespan));
 						var newGraphEndTime   = parseInt(parseInt(zoom.graph.end) + (0.5 * multiplier * zoom.graph.timespan));
 					} else{
-						var now = parseInt($.now() / 1000);
+						var now = parseInt(Date.now() / 1000);
 						var newGraphEndTime   = parseInt(parseInt(zoom.graph.end) + (0.5 * multiplier * zoom.graph.timespan));
 						var newGraphStartTime = parseInt(parseInt(zoom.graph.start) - (0.5 * multiplier * zoom.graph.timespan));
 
@@ -832,33 +818,8 @@
 			/* hide Zoom without destroying its container */
 			$('#zoom-container').html('');
 
-			if (zoom.options.inputfieldStartTime != '' & zoom.options.inputfieldEndTime != ''){
-				zoom.initiator.attr('graph_start', newGraphStartTime);
-				zoom.initiator.attr('graph_end', newGraphEndTime);
-
-				/* execute zoom within 'tree view' or the 'preview view' */
-				$('#' + zoom.options.inputfieldStartTime).val(unixTime2Date(newGraphStartTime));
-				$('#' + zoom.options.inputfieldEndTime).val(unixTime2Date(newGraphEndTime));
-
-				if (graph_start !== null && graph_end !== null) {
-					zoom.attr.start = 'none';
-
-					if (pageAction != 'graph') {
-						graph_start = newGraphStartTime;
-						graph_end = newGraphEndTime;
-
-						initializeGraphs(true);
-					}else{
-						$('#graph_start').val(newGraphStartTime);
-						$('#graph_end').val(newGraphEndTime);
-
-						initializeGraph();
-					}
-				} else {
-					$("input[name='" + zoom.options.submitButton + "']").trigger('click');
-				}
-
-				zoomAction_update_session(newGraphStartTime, newGraphEndTime);
+			if (zoom.options.inputfieldStartTime != '' && zoom.options.inputfieldEndTime != ''){
+				applyZoomWindow(newGraphStartTime, newGraphEndTime);
 			} else {
 				open(zoom.attr.location[0] + '?action=' + zoom.graph.action + '&local_graph_id=' + zoom.graph.local_graph_id + '&rra_id=' + zoom.graph.rra_id + '&view_type=' + zoom.graph.view_type + '&graph_start=' + newGraphStartTime + '&graph_end=' + newGraphEndTime + '&graph_height=' + zoom.graph.height + '&graph_width=' + zoom.graph.width + '&title_font_size=' + zoom.graph.title_font_size + '&disable_cache=true', '_self');
 			}
@@ -921,7 +882,7 @@
 			$('[class*=zoomContextMenuAction__]').off().on('click', function() {
 				var zoomContextMenuAction = false;
 				var zoomContextMenuActionValue = false;
-				var classList = $.trim($(this).attr('class')).split(/\s+/);
+				var classList = $(this).attr('class').trim().split(/\s+/);
 
 				$.each( classList, function(index, item){
 					if ( item.search('zoomContextMenuAction__') != -1) {
@@ -1040,6 +1001,16 @@
 			}
 		}
 
+		function zoomImageUrl() {
+			var url = 'graph_image.php?local_graph_id=' + zoom.image.id;
+			if (/^\d+$/.test(zoom.image.rra_id)) {
+				url += '&rra_id=' + zoom.image.rra_id;
+			}
+			return url + '&graph_start=' + zoom.graph.start + '&graph_end=' + zoom.graph.end +
+				'&graph_width=' + zoom.graph.width + '&graph_height=' + zoom.graph.height +
+				(zoom.image.legend ? '' : '&graph_nolegend=true') + '&disable_cache=true';
+		}
+
 		function zoomContextMenuAction_do(action, value){
 			switch(action) {
 				case 'close':
@@ -1092,17 +1063,13 @@
 
 					break;
 				case 'newTab':
-					var url = zoom.attr.urlPath + 'graph_image.php?local_graph_id=' + zoom.image.id;
-					if (zoom.image.rra_id > 0) {
-						url += '&rra_id='+zoom.image.rra_id;
-					}
-					url += '&graph_start=' + zoom.graph.start + '&graph_end=' + zoom.graph.end + '&graph_width=' + zoom.graph.width + '&graph_height=' + zoom.graph.height + ( (zoom.image.legend === true) ? '' : '&graph_nolegend=true' ) + '&disable_cache=true';
+					var url = zoom.attr.urlPath + zoomImageUrl();
 					$('#zoom-image').removeAttr('download').attr({ 'href':url, 'target': '_bank' }).get(0).click();
 
 					break;
 				case 'link':
-					var url = zoom.attr.origin + ((zoom.attr.urlPath == '') ? '/' : zoom.attr.urlPath) + 'graph_image.php?local_graph_id=' + zoom.image.id + '&graph_start=' + zoom.graph.start + '&graph_end=' + zoom.graph.end + '&graph_width=' + zoom.graph.width + '&graph_height=' + zoom.graph.height + ( (zoom.image.legend === true) ? '' : '&graph_nolegend=true' ) + '&disable_cache=true';
-					$('#zoom-textarea').html(url).select();
+					var url = zoom.attr.origin + (zoom.attr.urlPath || '/') + zoomImageUrl();
+					$('#zoom-textarea').val(url).select();
 					try {
 						var successful = document.execCommand('copy');
 					} catch (err) {

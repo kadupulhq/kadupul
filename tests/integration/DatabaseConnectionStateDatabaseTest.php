@@ -216,15 +216,18 @@ test('a refused connection records each attempt without the credentials', functi
 });
 
 test('a dropped session is replaced from config while the failing call returns false', function (): void {
-    $reconnect = $this->runNative('helpers', [])['reconnect'];
+    $state = $this->runNative('helpers', []);
+    expect($state['retry'])->toBeTrue();
+    expect($state['metadata'])->toBe(['same' => true, 'queries' => 1, 'altered' => true, 'fresh' => true]);
+    expect($state['explicit'])->toBe(['connected' => true, 'updated' => true, 'remote' => true, 'local_kept' => true]);
+    expect($state['redirected'])->toBe(['connected' => true, 'updated' => true, 'local' => true, 'main' => true, 'mode' => true]);
+    $reconnect = $state['reconnect'];
+    // The non-retrying read still fails. The following read retries on the new connection.
     // Level 2 is POLLER_VERBOSITY_LOW.
     $warning = ['WARNING: The DB has gone away during a query.  Retry to connect and query in 5 seconds.', 'DBCALL', 2];
-    expect(array_diff_key($reconnect, array_flip(['sessions', 'details'])))->toBe(['dropped' => 'false', 'logged' => array_fill(0, 5, $warning), 'error' => 'DB Cell Failed!, Error 2006: MySQL server has gone away', 'config_read' => true, 'replaced' => true, 'next' => 42, 'new_session' => true, 'remote_kept' => true]);
+    expect(array_diff_key($reconnect, array_flip(['sessions', 'details'])))->toBe(['no_retry' => false, 'dropped' => '41', 'logged' => [$warning], 'error' => 'DB Cell Failed!, Error 2006: MySQL server has gone away', 'config_read' => true, 'replaced' => true, 'local_updated' => true, 'next' => 42, 'new_session' => true, 'remote_kept' => true]);
     expect($reconnect['sessions'])->toBe(['{host}:{port}:{local}' => 'replacement', '{host}:{port}:{main}' => 'remote']);
-    // Each of the five retries reconnects, and every handle it replaces
-    // stays registered (and open) in $database_details: local, main and
-    // five replacements.
-    expect($reconnect['details'])->toHaveCount(7);
+    expect($reconnect['details'])->toHaveCount(2);
 });
 
 test('close releases the default key and a passed handle', function (): void {

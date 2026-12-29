@@ -13,6 +13,7 @@ namespace Kadupul\Automation\Infrastructure\Persistence;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Kadupul\Navigation\Contract\AdministrationCatalog;
+use Kadupul\Navigation\Contract\AdministrationFilterChoices;
 use Kadupul\Navigation\Contract\Administration\ListFilters;
 use Kadupul\Navigation\Contract\Administration\ListRow;
 use Kadupul\Navigation\Contract\Administration\ListScreen;
@@ -20,7 +21,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
 #[AutoconfigureTag('kadupul.administration_catalog')]
-final readonly class DbalAutomationAdministrationCatalog implements AdministrationCatalog
+final readonly class DbalAutomationAdministrationCatalog implements AdministrationCatalog, AdministrationFilterChoices
 {
     public function __construct(
         #[Autowire(service: 'doctrine.dbal.web_connection')]
@@ -30,6 +31,22 @@ final readonly class DbalAutomationAdministrationCatalog implements Administrati
     public function supports(ListScreen $screen): bool
     {
         return in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::Networks, ListScreen::DiscoveredDevices], true);
+    }
+
+    #[\Override]
+    public function choices(ListScreen $screen, ListFilters $filters): array
+    {
+        if ($screen !== ListScreen::DiscoveredDevices) {
+            return [];
+        }
+        $choices = [];
+        foreach ($this->database->fetchFirstColumn("SELECT DISTINCT os FROM automation_devices WHERE os <> '' AND os <> '-1' ORDER BY os") as $os) {
+            if (is_string($os) && preg_match($screen->extraFilters()['os']['pattern'], $os) === 1) {
+                $choices[$os] = $os;
+            }
+        }
+
+        return ['os' => $choices];
     }
 
     public function read(ListScreen $screen, ListFilters $filters): array
@@ -98,6 +115,11 @@ SQL,
             default => ['name'],
         };
         [$where, $params] = $filters->search($search);
+        if ($screen === ListScreen::DiscoveredDevices && $filters->extra['os'] !== '-1') {
+            // Compare the stored OS before colons are replaced for display.
+            $source .= ' WHERE d.os = ?';
+            array_unshift($params, $filters->extra['os']);
+        }
         $types = array_fill(0, count($params), ParameterType::STRING);
         $rows = $this->database->fetchAllAssociative(
             'SELECT listing.* FROM (' . $source . ') listing WHERE (' . $where . ') ORDER BY listing.'

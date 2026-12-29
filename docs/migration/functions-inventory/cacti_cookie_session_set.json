@@ -3,8 +3,8 @@
     "name": "cacti_cookie_session_set",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8484,
-        "end_line": 8512,
+        "start_line": 8505,
+        "end_line": 8533,
         "line_count": 29,
         "signature": {
             "parameters": [

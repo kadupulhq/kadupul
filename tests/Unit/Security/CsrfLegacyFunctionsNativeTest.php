@@ -30,7 +30,12 @@ function csrf_legacy_run(string $scenario): array
 session_save_path($directory);
 session_id('csrflegacy' . bin2hex(random_bytes(8)));
 session_start();
-$_SESSION = $scenario === 'installer-xhr' ? [] : ['sess_user_id' => 7];
+$_SESSION = in_array($scenario, ['signed-in-check', 'tokens'], true) ? ['sess_user_id' => 7] : [];
+$_COOKIE = ['language' => 'en'];
+if ($scenario === 'returned-cookie') {
+    $_COOKIE[session_name()] = session_id();
+}
+function __($message) { return $message; }
 $_SERVER['REQUEST_METHOD'] = 'POST';
 $_SERVER['REQUEST_URI'] = '/kadupul/graphs.php?id=1';
 $_POST = [];
@@ -75,7 +80,7 @@ if ($scenario === 'tokens') {
     kadupul_csrf_reset();
     $_POST = ['_csrf_token' => $fresh];
     $result['reset without a session keeps the token'] = kadupul_csrf_request_is_valid();
-} elseif ($scenario === 'signed-in-check') {
+} elseif ($scenario !== 'installer-xhr') {
     $_POST = ['_csrf_token' => 'forged'];
     // Page output already buffered, at more than one level, is not sent.
     ob_start();
@@ -163,4 +168,18 @@ test('an installer XMLHttpRequest refusal answers 403 JSON with a fresh page tok
         ->and($body['error'])->toBe('csrf_expired')
         ->and($body['token'])->toBeString()->not->toBe('')->not->toBe('csrf-token')
         ->and($run['result'])->toBe(['status' => 403, 'session rotated' => true]);
+});
+
+test('a missing session cookie gives a configuration diagnostic without redirecting', function () {
+    $missing = csrf_legacy_run('missing-cookie');
+    expect($missing['stderr'])->toBe('')
+        ->and($missing['result'])->toBe(['status' => 403, 'session rotated' => true])
+        ->and($missing['body'])->toContain('session cookie', 'URL path', 'cookie domain')
+        ->not->toContain('page output', 'graphs.php');
+
+    $returned = csrf_legacy_run('returned-cookie');
+    expect($returned['stderr'])->toBe('')
+        ->and($returned['body'])->toBe('')
+        ->and($returned['result']['raised'])->toBe(['csrf_timeout'])
+        ->and($returned['result']['status'])->toBe(303);
 });

@@ -31,7 +31,7 @@ const markup = `
 async function loadNativeNavigation(page) {
   await page.goto('/tests/e2e/theme-smoke.html');
   await page.waitForFunction(() => window.__themeSmokeReady);
-  for (const file of ['include/js/js.storage.js', 'include/js/jquery.cookie.js', 'include/js/purify.js', 'include/js/jquery.tablesorter.js']) {
+  for (const file of ['include/js/js.storage.js', 'include/js/purify.js', 'include/js/jquery.tablesorter.js']) {
     await page.addScriptTag({ url: '/' + file });
   }
   await page.evaluate(({ names, icons }) => {
@@ -127,7 +127,7 @@ for (const [name, userAgent, browser, os, device] of clientProfiles) {
 async function loadTheme(page, { autoColorMode = 'on', stubPageSetup = true, realDefaultElements = false } = {}) {
   await page.goto('/tests/e2e/theme-smoke.html');
   await page.setContent(markup);
-  for (const file of ['include/js/jquery.js', 'include/js/js.storage.js', 'include/js/jquery.cookie.js', 'include/js/purify.js']) {
+  for (const file of ['include/js/jquery.js', 'include/js/js.storage.js', 'include/js/purify.js']) {
     await page.addScriptTag({ path: path.join(root, file) });
   }
   await page.addScriptTag({ content: iconHelpers });
@@ -269,7 +269,7 @@ test('auto colour mode follows the system scheme through one listener', async ({
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect(page.locator('html')).toHaveAttribute('data-theme-color', 'dark');
   expect(await page.evaluate(() => window.graphRefreshes)).toBe(before + 1);
-  expect(await page.evaluate(() => $.cookie('CactiColorMode'))).toBe('dark');
+  expect(await page.evaluate(() => getCookieValue('CactiColorMode'))).toBe('dark');
 });
 
 test('a system scheme change leaves a manual colour mode alone', async ({ page }) => {
@@ -294,7 +294,7 @@ test('a system scheme change leaves a manual colour mode alone', async ({ page }
   await page.evaluate(() => window.schemeChanged);
   await expect(page.locator('html')).toHaveAttribute('data-theme-color', 'light');
   expect(await page.evaluate(() => window.graphRefreshes)).toBe(before);
-  expect(await page.evaluate(() => $.cookie('CactiColorMode'))).toBe('light');
+  expect(await page.evaluate(() => getCookieValue('CactiColorMode'))).toBe('light');
 });
 
 test('ESC outside fullscreen and the retired c+F1 shortcut raise no error or alert', async ({ page }) => {

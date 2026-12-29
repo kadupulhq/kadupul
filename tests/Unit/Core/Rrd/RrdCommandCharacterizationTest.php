@@ -449,3 +449,36 @@ test('RRD file information HTML matches its golden', function () {
     }
     rrd_characterization_golden('info-html', $observed);
 });
+
+test('automatic graph windows follow successive poller runs while explicit ends stay fixed', function () {
+    require_once dirname(__DIR__, 3) . '/Helpers/PhpSource.php';
+    $source = file_get_contents(dirname(__DIR__, 4) . '/lib/rrd.php');
+    $block = \test_php_block_source($source, "if (empty(\$graph_data_array['graph_end']))", 'function rrdtool_function_graph(');
+    $fixture = <<<'PHP'
+    namespace GraphWindowFixture;
+    function read_config_option($key, $force = false) {
+        static $cached = 1699999600;
+        if ($key === 'poller_interval') {
+            return 300;
+        }
+        if ($force) {
+            $cached = $GLOBALS['graph_fixture_last_run'];
+        }
+        return $cached;
+    }
+    function windowEnd($end) {
+        $now = new \DateTimeImmutable('@1700000000');
+        $graph_data_array = array('graph_start' => -86400, 'graph_end' => $end);
+    PHP;
+    eval($fixture . $block . 'return $graph_data_array["graph_end"]; }');
+
+    try {
+        $GLOBALS['graph_fixture_last_run'] = 1699999900;
+        expect(\GraphWindowFixture\windowEnd(0))->toBe(-100);
+        $GLOBALS['graph_fixture_last_run'] = 1699999990;
+        expect(\GraphWindowFixture\windowEnd(0))->toBe(-10)
+            ->and(\GraphWindowFixture\windowEnd(1699999400))->toBe(1699999400);
+    } finally {
+        unset($GLOBALS['graph_fixture_last_run']);
+    }
+});

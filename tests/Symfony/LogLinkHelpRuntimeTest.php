@@ -69,7 +69,7 @@ function boot(array $realms, array $options = [], ?array $link = null): void
 
             function db_fetch_assoc($sql, $log = true)
             {
-                return [];
+                return str_contains($sql, 'FROM host') ? [['id' => 7, 'description' => 'Rack A & B']] : [];
             }
 
             function db_fetch_cell($sql, $column = '', $log = true)
@@ -231,6 +231,10 @@ test('log view checks the realm and applies the exclusion to viewers only', func
         $administrator = (new LogViewRuntime())->view(true, ['reverse' => '2'], true);
         expect($administrator['scope'])->toBe('admin')
             ->and($administrator['rows'])->toHaveCount(2);
+
+        $device = (new LogViewRuntime())->view(true, ['rfilter' => 'rack a & b'], false);
+        expect($device['rows'])->toHaveCount(1)
+            ->and($device['rows'][0][1])->toContain('failed');
 
         // A valid search pattern reaches tail_file() and is returned as typed.
         $searched = (new LogViewRuntime())->view(true, ['reverse' => '2', 'rfilter' => 'Device\\[7\\]'], false);

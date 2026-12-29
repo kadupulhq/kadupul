@@ -229,6 +229,7 @@ if ($scenario === 'identifiers') {
 }
 
 if ($scenario === 'device-ping') {
+    eval(test_php_function_source(file_get_contents($root . '/lib/snmp.php'), 'cacti_snmp_select_uptime'));
     require $root . '/lib/api_device.php';
     $snmp_error = '';
     $session = new class {

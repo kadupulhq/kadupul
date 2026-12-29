@@ -1,0 +1,1 @@
+- Search the log by device description as well as by device ID.

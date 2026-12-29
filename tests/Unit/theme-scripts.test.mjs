@@ -453,6 +453,24 @@ test('midwinter theme color refresh preserves missing and existing attribute beh
   }
 });
 
+test('manual and automatic Midwinter changes refresh the active archive view only', () => {
+  const calls = [];
+  const { context } = loadTheme('midwinter', {}, {
+    document: { documentElement: { dataset: {}, getAttribute: () => null, setAttribute() {} } },
+    pageAction: 'graph', lightColorMode: 'light', darkColorMode: 'dark',
+    initializeGraph: () => calls.push('archive'),
+    initializeGraphs: force => calls.push(force),
+  });
+  context.$ = selector => ({ length: selector === '.graphWrapper[rra_id]' ? 1 : 0, text() {} });
+  context.getCookieValue = () => null;
+  context.setCookieValue = () => {};
+  context.toggleColorMode();
+  context.checkThemeColorSetup('dark');
+  context.pageAction = 'tree';
+  context.toggleColorMode();
+  assert.deepEqual(calls, ['archive', 'archive', true]);
+});
+
 test('midwinter fullscreen retains exit, document and selected-element behavior', () => {
   for (const mode of ['exit', 'document', 'element']) {
     const calls = [];
@@ -520,6 +538,22 @@ test('midwinter themeLoader starts loading unless the theme is ready and no relo
   const context = createContext({ getDocumentAttribute: () => 'loading', setDocumentAttribute: (name, value) => written.push([name, value]) });
   runInContext(`${functionSource('include/themes/midwinter/main.js', 'themeLoader')}; themeLoader();`, context);
   assert.deepEqual(written, [['theme-state', 'ready']]);
+});
+
+test('only a forced reload restarts a ready Midwinter theme', () => {
+  const attributes = new Map();
+  const document = { documentElement: {
+    getAttribute: name => attributes.get(name) ?? null,
+    setAttribute: (name, value) => attributes.set(name, value),
+  } };
+  const { context } = loadTheme('midwinter', {}, { document });
+  assert.equal(attributes.get('data-theme-state'), 'loading');
+  context.themeLoader();
+  assert.equal(attributes.get('data-theme-state'), 'ready');
+  context.themeLoader('on');
+  assert.equal(attributes.get('data-theme-state'), 'ready');
+  context.themeLoader('on', true);
+  assert.equal(attributes.get('data-theme-state'), 'loading');
 });
 
 test('sunrise highlights the scroll-up control unless the menu is at its origin', () => {

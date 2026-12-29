@@ -129,17 +129,26 @@ final readonly class DbalDiscoveredDeviceStore implements DiscoveredDeviceStore
         });
     }
 
-    public function export(string $filter): iterable
+    public function export(string $filter, string $os = '-1'): iterable
     {
         // '!' escapes the wildcards: MySQL reads '\' as an unterminated string, so a backslash cannot be the escape character portably.
         $search = '%' . strtr($filter, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
         $columns = ['hostname', 'ip', 'sysName', 'sysDescr', 'sysLocation', 'sysContact'];
         $order = $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? 'INET_ATON(ip), id' : 'ip, id';
-        // As the legacy export did: an empty filter selects every row, otherwise any of the six searched columns matches.
-        $where = $filter === '' ? '' : ' WHERE ' . implode(' OR ', array_map(static fn(string $column): string => $column . " LIKE ? ESCAPE '!'", $columns));
+        $conditions = [];
+        $params = [];
+        if ($filter !== '') {
+            $conditions[] = '(' . implode(' OR ', array_map(static fn(string $column): string => $column . " LIKE ? ESCAPE '!'", $columns)) . ')';
+            $params = array_fill(0, count($columns), $search);
+        }
+        if ($os !== '-1') {
+            $conditions[] = 'os = ?';
+            $params[] = $os;
+        }
+        $where = $conditions === [] ? '' : ' WHERE ' . implode(' AND ', $conditions);
         $rows = $this->database->iterateAssociative(
             'SELECT hostname, ip, sysName, sysLocation, sysContact, sysDescr, os, sysUptime, snmp, up FROM automation_devices' . $where . ' ORDER BY ' . $order,
-            $filter === '' ? [] : array_fill(0, count($columns), $search),
+            $params,
         );
         foreach ($rows as $row) {
             yield [

@@ -1266,6 +1266,10 @@ msgstr "Laguma oggola inaad gasho qaybtan Kadupul."
 msgid "You must be logged in to access this area of Kadupul."
 msgstr "Waa inaad gashaa si aad u hesho qaybtan Kadupul."
 
+#: include/csrf.php
+msgid "The browser did not return the session cookie. Enable cookies and check the configured URL path and cookie domain."
+msgstr ""
+
 #: include/global.php
 msgid "The Main Data Collector has gone to an Offline or Recovering Status"
 msgstr "Xog-uruuriyaha Ugu Weyn wuxuu u gudbay Xaalad Offline ah ama Soo kabanaysa"

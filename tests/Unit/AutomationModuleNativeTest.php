@@ -210,6 +210,7 @@ test('native snmp credential fallback preserves status and closes successful ses
         expect($state['contracts']['closed'])->toBeTrue()
             ->and($state['contracts']['device']['snmp_sysObjectID'])->toBe('.1.3.6.1.4.1.9')
             ->and($state['contracts']['device']['snmp_sysName'])->toBe('Fixture system')
+            ->and($state['contracts']['device']['snmp_sysUptime'])->toBe('42')
             ->and((int) $state['contracts']['device']['snmp_version'])->toBe($case === 'fallback' ? 3 : 2);
     }
 })->with('snmp cases');
