@@ -469,8 +469,8 @@ fs_write	./cli/splice_rrd.php:30				if (($f = @fopen($path, 'a'))) {
 fs_write	./cli/splice_rrd.php:339	file_put_contents($newxmlfile, $new_xml);
 fs_write	./cli/splice_rrd.php:39			if (($f = @fopen($path, 'w'))) {
 fs_write	./cli/splice_rrd.php:873		return file_put_contents($xmlfile, $output);
-fs_write	./include/global_languages.php:971	        file_put_contents($config['i18n_log'], $text . $eol, $mode);
-fs_write	./include/global_languages.php:980	        file_put_contents($config['i18n_text_log'], $text . $eol, $mode);
+fs_write	./include/global_languages.php:953	        file_put_contents($config['i18n_log'], $text . $eol, $mode);
+fs_write	./include/global_languages.php:962	        file_put_contents($config['i18n_text_log'], $text . $eol, $mode);
 fs_write	./lib/api_device.php:3184	                        file_put_contents($new_xmlfile, $data);
 fs_write	./lib/boost.php:586	                            if ($fileptr = fopen($cache_file, 'rb')) {
 fs_write	./lib/boost.php:702	                        $handle    = @fopen($temp_file, 'xb');
@@ -584,13 +584,13 @@ header_redirect	./include/themes/sunrise/default/index.php:7	header("Location:..
 header_redirect	./include/themes/sunrise/images/index.php:7	header("Location:../index.php");
 header_redirect	./include/themes/sunrise/index.php:7	header("Location:../index.php");
 header_redirect	./install/upgrades/index.php:7	header("Location:../../index.php");
-header_redirect	./lib/auth.php:5612	                header('Location: ' . $referer);
-header_redirect	./lib/auth.php:5616	                header('Location: graph_view.php');
-header_redirect	./lib/auth.php:5620	                header('Location: index.php');
-header_redirect	./lib/auth.php:5626	                header('Location: ' . $config['url_path'] . 'graph_view.php' . ($newtheme ? '?newtheme=1' : ''));
-header_redirect	./lib/auth.php:5628	                header('Location: ' . $config['url_path'] . 'index.php' . ($newtheme ? '?newtheme=1' : ''));
-header_redirect	./lib/auth.php:5633	            header('Location: ' . $config['url_path'] . 'graph_view.php' . ($newtheme ? '?newtheme=1' : ''));
-header_redirect	./lib/auth.php:5844	        header('Location: ' . $config['url_path'] . 'auth_changepassword.php?action=force&ref=' . urlencode(validate_redirect_url(isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : 'index.php')));
+header_redirect	./lib/auth.php:5619	                header('Location: ' . $referer);
+header_redirect	./lib/auth.php:5623	                header('Location: graph_view.php');
+header_redirect	./lib/auth.php:5627	                header('Location: index.php');
+header_redirect	./lib/auth.php:5633	                header('Location: ' . $config['url_path'] . 'graph_view.php' . ($newtheme ? '?newtheme=1' : ''));
+header_redirect	./lib/auth.php:5635	                header('Location: ' . $config['url_path'] . 'index.php' . ($newtheme ? '?newtheme=1' : ''));
+header_redirect	./lib/auth.php:5640	            header('Location: ' . $config['url_path'] . 'graph_view.php' . ($newtheme ? '?newtheme=1' : ''));
+header_redirect	./lib/auth.php:5839	        header('Location: ' . $config['url_path'] . 'auth_changepassword.php?action=force&ref=' . urlencode(validate_redirect_url(isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : 'index.php')));
 header_redirect	./lib/clog_webapi.php:103	        header('Location: ' . get_current_page());
 header_redirect	./lib/functions.php:8879	    header('Location: ' . $save_url);
 header_redirect	./lib/functions.php:8903	    header('Location: ' . $safe_url, true, $status);

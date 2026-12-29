@@ -366,12 +366,6 @@ function load_gettext_original($domain)
 {
     global $cacti_textdomains;
 
-    // Hide deprecation errors for PHP 8 if using this
-    // Translator
-    if (version_compare(PHP_VERSION, '8.0', '>=')) {
-        error_reporting(E_ALL ^ E_DEPRECATED);
-    }
-
     i18n_debug("load_gettext_original($domain): " . $cacti_textdomains[$domain]['path2catalogue']);
 
     $input = new FileReader($cacti_textdomains[$domain]['path2catalogue']);
@@ -393,12 +387,6 @@ function load_gettext_motranslator($domain)
 {
     global $cacti_textdomains;
 
-    // Hide deprecation errors for PHP 8 if using this
-    // Translator
-    if (version_compare(PHP_VERSION, '8.0', '>=')) {
-        error_reporting(E_ALL ^ E_DEPRECATED);
-    }
-
     i18n_debug("load_gettext_mostranslator($domain): " . $cacti_textdomains[$domain]['path2catalogue']);
 
     $input = new PhpMyAdmin\MoTranslator\Translator($cacti_textdomains[$domain]['path2catalogue']);
@@ -413,12 +401,6 @@ function load_gettext_motranslator($domain)
 function load_gettext_oscarotero($domain)
 {
     global $cacti_textdomains;
-
-    // Hide deprecation errors for PHP 8 if using this
-    // Translator
-    if (version_compare(PHP_VERSION, '8.0', '>=')) {
-        error_reporting(E_ALL ^ E_DEPRECATED);
-    }
 
     i18n_debug("load_gettext_oscarotero($domain): " . $cacti_textdomains[$domain]['path2catalogue']);
 

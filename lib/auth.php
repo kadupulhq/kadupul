@@ -411,10 +411,11 @@ function get_basic_auth_username()
 
             if (cacti_sizeof($records)) {
                 foreach ($records as $r) {
-                    list($basic, $shortform) = str_getcsv($r, ',', '"', '\\');
+                    $fields = str_getcsv($r, ',', '"', '\\');
 
-                    if (trim($basic) == $username) {
-                        $username = trim($shortform);
+                    if (trim($fields[0] ?? '') == $username) {
+                        /* a line without a short name maps to an empty name */
+                        $username = trim($fields[1] ?? '');
                         $found    = true;
 
                         break;
@@ -429,6 +430,24 @@ function get_basic_auth_username()
     }
 
     return $username;
+}
+
+/**
+ * ldap_account_fields - picks the full name and email address of a new account
+ *   from a directory entry
+ *
+ * @param array<string, mixed> $attributes   attribute values by name
+ * @param string|null          $cn_full_name configured full name attribute, if any
+ * @param string|null          $cn_email     configured email attribute, if any
+ *
+ * @return array{full_name: mixed, email_address: mixed} an empty string for an attribute the entry does not have
+ */
+function ldap_account_fields($attributes, $cn_full_name, $cn_email)
+{
+    return array(
+        'full_name'     => $attributes[(string) $cn_full_name] ?? '',
+        'email_address' => $attributes[(string) $cn_email] ?? '',
+    );
 }
 
 /**
@@ -4710,19 +4729,7 @@ function domains_login_process($username)
                             $ldap_cn_search_response = domains_ldap_search_cn($username, array($cn_full_name, $cn_email), $realm);
 
                             if (isset($ldap_cn_search_response['cn'])) {
-                                $data_override = array();
-
-                                if (array_key_exists($cn_full_name, $ldap_cn_search_response['cn'])) {
-                                    $data_override['full_name'] = $ldap_cn_search_response['cn'][$cn_full_name];
-                                } else {
-                                    $data_override['full_name'] = '';
-                                }
-
-                                if (array_key_exists($cn_email, $ldap_cn_search_response['cn'])) {
-                                    $data_override['email_address'] = $ldap_cn_search_response['cn'][$cn_email];
-                                } else {
-                                    $data_override['email_address'] = '';
-                                }
+                                $data_override = ldap_account_fields($ldap_cn_search_response['cn'], $cn_full_name, $cn_email);
 
                                 user_copy($user_template['username'], $username, 0, $realm, false, $data_override);
                             } else {
@@ -5692,19 +5699,7 @@ function auth_login_create_user_from_template($username, $realm)
                 $ldap_cn_search_response = cacti_ldap_search_cn($username, array($cn_full_name, $cn_email));
 
                 if (isset($ldap_cn_search_response['cn'])) {
-                    $data_override = array();
-
-                    if (array_key_exists($cn_full_name, $ldap_cn_search_response['cn'])) {
-                        $data_override['full_name'] = $ldap_cn_search_response['cn'][$cn_full_name];
-                    } else {
-                        $data_override['full_name'] = '';
-                    }
-
-                    if (array_key_exists($cn_email, $ldap_cn_search_response['cn'])) {
-                        $data_override['email_address'] = $ldap_cn_search_response['cn'][$cn_email];
-                    } else {
-                        $data_override['email_address'] = '';
-                    }
+                    $data_override = ldap_account_fields($ldap_cn_search_response['cn'], $cn_full_name, $cn_email);
 
                     user_copy($user_template['username'], $username, $user_template['realm'], $realm, false, $data_override);
                 } else {

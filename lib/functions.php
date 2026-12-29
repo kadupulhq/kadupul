@@ -2315,8 +2315,8 @@ function normalize_poller_multi_value_result($result)
  */
 function prepare_validate_result(&$result)
 {
-    /* first trim the string */
-    $result = trim($result, "'\"\n\r");
+    /* first trim the string; a command that printed nothing gives null */
+    $result = trim((string) $result, "'\"\n\r");
 
     /* clean off ugly non-numeric data */
     if (is_numeric($result)) {
@@ -7325,7 +7325,7 @@ function date_time_format()
 
     /* setup date format */
     $date_fmt        = read_config_option('default_date_format');
-    $dateCharSetting = read_config_option('default_datechar');
+    $dateCharSetting = read_config_option('default_datechar') ?? GDC_SLASH;
 
     if (!isset($datechar[$dateCharSetting])) {
         $dateCharSetting = GDC_SLASH;
