@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests\Platform\McpTools;
 
+use Kadupul\Graphing\Infrastructure\Symfony\Api\GraphArguments;
+use Kadupul\Inventory\Infrastructure\Symfony\Api\DeviceArguments;
 use Kadupul\Tests\Graphing\GraphApiTestCase;
 
 // ADR 0016, decision 8: the MCP tools answer as the REST paths do.
@@ -230,6 +232,14 @@ test('every tool only reads and says what it takes', function (): void {
         foreach ($tool['inputSchema']['properties'] as $name => $property) {
             expect($property['description'] ?? '')->not->toBe('', $tool['name'] . '.' . $name);
         }
+    }
+});
+
+test('the get tools take the number of one item', function (): void {
+    expect((new DeviceArguments(7))->device)->toBe(7)
+        ->and((new GraphArguments(8))->graph)->toBe(8);
+    foreach (['get_device' => 'device', 'get_graph' => 'graph'] as $tool => $argument) {
+        expect($this->tools()[$tool]['inputSchema']['required'])->toBe([$argument]);
     }
 });
 

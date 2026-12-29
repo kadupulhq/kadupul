@@ -14,7 +14,7 @@ import defusedxml.ElementTree as ET
 from check import ROOT, unique
 
 LEDGER = ROOT / "docs/testing/pest-skips.json"
-COUNTS = {"legacy": 15, "unit-coverage": 71, "symfony": 1714}
+COUNTS = {"legacy": 15, "unit-coverage": 71, "symfony": 1715}
 
 
 MINIMUM = {"symfony": 12932, "unit-coverage": 7381, "legacy": 3422}
@@ -73,7 +73,7 @@ def observations(events, junit, minimum, passed_ids=None):
 
 def prerequisites():
     raw = LEDGER.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != "1e833445b33cb74aab43717fc41cab156d9f116624856de544051be3c46b7565":
+    if hashlib.sha256(raw).hexdigest() != "4e40bfe83b6d85a15e5a684384f4a4778d8712b5167c272db807631802819ccf":
         raise ValueError("review prerequisite changes before updating the inventory")
     ledger = json.loads(raw, object_pairs_hook=unique)
     output = {}
