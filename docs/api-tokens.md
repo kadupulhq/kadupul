@@ -7,9 +7,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 An API token lets a program read Kadupul data over HTTP as one account.
 [ADR 0016](adr/0016-read-only-rest-api-and-mcp-server.md) records the design.
-This version can create and revoke tokens, but `/v1` has no resources yet.
-Every `/v1` request gets 404 before its token is checked. The REST resources
-follow in a later change.
+The [REST API](rest-api.md) lists what a program can read.
 
 ## Create and revoke a token
 
@@ -61,7 +59,7 @@ session. Errors are JSON:
 | 400 and other 4xx | `INVALID_ARGUMENT` | The request is not valid. |
 | 401 | `UNAUTHENTICATED` | The token is missing or does not work. The response does not say why. |
 | 403 | `PERMISSION_DENIED` | The account may not do this, or **Force Connections over HTTPS** is on and the request used HTTP. |
-| 404 | `NOT_FOUND` | There is no such resource. |
+| 404 | `NOT_FOUND` | There is no such resource, or no such path. An unknown path gets this answer without a token too. |
 | 429 | `RESOURCE_EXHAUSTED` | Too many requests. Wait for `Retry-After` seconds. |
 | 500 | `INTERNAL` | The request failed. The Kadupul log has the error. |
 | 503 | `UNAVAILABLE` | The database is not available. The token may still work. |
@@ -113,7 +111,28 @@ CGIPassAuth On
 ```
 
 Nginx passes the header with the FastCGI settings in `tests/e2e/nginx.conf`.
-Without a rewrite, the path is `/app.php/v1`.
+
+Without a rewrite rule, the path is `/app.php/v1`. To use `/v1`, add one of
+these rules. For Nginx, before the PHP location:
+
+```nginx
+location ^~ /v1/ {
+    rewrite ^ /app.php$uri last;
+}
+```
+
+For Apache with `mod_rewrite`, in the `<Directory>` section of the installation
+directory, or in its `.htaccess` file where `AllowOverride FileInfo` is set:
+
+```apache
+RewriteEngine On
+RewriteRule ^v1/ app.php [END]
+```
+
+Below a sub-path such as `/monitor`, the Nginx rule needs the prefix twice:
+`location ^~ /monitor/v1/` and
+`rewrite ^/monitor(/v1/.*)$ /monitor/app.php$1 last;`. The Apache rule does not
+change.
 
 ## Upgrade and rollback
 

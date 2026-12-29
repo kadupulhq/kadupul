@@ -86,8 +86,8 @@ or deprecating anything. Do not remove a function on the count alone.
 | `check_changed` | 2 | 1 | 4 | 0 | legacy-retained |
 | `get_default_contextoption` | 2 | 0 | 4 | 0 | Platform/Presentation/Http |
 | `get_selective_log_level` | 2 | 1 | 4 | 0 | Platform/Infrastructure/Legacy |
-| `get_full_test_script_path` | 2 | 0 | 5 | 0 | DataInput/Application |
 | `normalize_poller_multi_value_result` | 2 | 1 | 5 | 0 | DataInput/Application |
+| `get_full_test_script_path` | 2 | 0 | 6 | 0 | DataInput/Application |
 | `sanitize_unserialize_selected_items` | 2 | 2 | 6 | 0 | Platform/Domain/Security |
 | `is_hex_string` | 2 | 2 | 8 | 0 | Platform/Domain/Text |
 | `CactiErrorHandler` | 2 | 2 | 9 | 0 | Platform/Infrastructure/Legacy |

@@ -62,6 +62,11 @@ services:
         alias: Kadupul\Platform\Infrastructure\Legacy\NativeInstallerBackend
         public: true
 
+    # Descriptions of API fields, from the @param lines of their classes.
+    api.field_descriptions:
+        class: Symfony\Component\PropertyInfo\Extractor\PhpStanExtractor
+        tags: [property_info.description_extractor]
+
     Kadupul\Platform\Infrastructure\:
         resource: '../src/Platform/Infrastructure/'
         # Built by InstallationConnectionMiddleware around each DBAL driver; a
@@ -790,6 +795,12 @@ services:
     # Data Source Troubleshooter (data_debug.php).
     Kadupul\Graphing\Application\Query\ListDataSourceDebugChecks: ~
     Kadupul\Graphing\Application\Query\FindDataSourceDebugReport: ~
+    Kadupul\Graphing\Application\Query\FindVisibleGraph: ~
+    Kadupul\Graphing\Application\Query\ListVisibleGraphs: ~
+    Kadupul\Graphing\Application\Port\GraphViewAccess:
+        alias: Kadupul\Graphing\Infrastructure\Symfony\Security\RealmGraphViewAccess
+    Kadupul\Graphing\Application\Port\VisibleGraphs:
+        alias: Kadupul\Graphing\Infrastructure\Persistence\DbalVisibleGraphs
     Kadupul\Graphing\Application\Command\StartDataSourceDebug: ~
     Kadupul\Graphing\Application\Command\DeleteDataSourceDebug: ~
     Kadupul\Graphing\Application\Command\RepairDataSource: ~

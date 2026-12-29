@@ -36,13 +36,13 @@ final readonly class DbalRuleCatalog implements RuleCatalog
         $rows = $this->rowsPerPage();
         $visible = $this->visibility->ruleVisible($actorId);
         $total = StoredValue::int($this->database->fetchOne('SELECT COUNT(*) FROM alert_rule r ' . DbalRuleRepository::SERIES_JOINS . ' WHERE ' . $visible), 'alert_rule', 'COUNT(*)');
-        $found = $this->database->fetchAllAssociative(
-            self::select() . ' WHERE ' . $visible . ' ORDER BY r.id LIMIT ? OFFSET ?',
-            [$rows, ($page - 1) * $rows],
-            [ParameterType::INTEGER, ParameterType::INTEGER],
-        );
 
-        return new RulePage(array_map(self::view(...), $found), $total, $page, $rows);
+        return new RulePage($this->visibleRows($visible, ($page - 1) * $rows, $rows), $total, $page, $rows);
+    }
+
+    public function window(int $actorId, int $offset, int $limit): array
+    {
+        return $this->visibleRows($this->visibility->ruleVisible($actorId), $offset, $limit);
     }
 
     public function find(int $actorId, int $ruleId): ?RuleView
@@ -50,6 +50,16 @@ final readonly class DbalRuleCatalog implements RuleCatalog
         $row = $this->database->fetchAssociative(self::select() . ' WHERE r.id = ? AND ' . $this->visibility->ruleVisible($actorId), [$ruleId], [ParameterType::INTEGER]);
 
         return $row === false ? null : self::view($row);
+    }
+
+    /** @return list<RuleView> */
+    private function visibleRows(string $visible, int $offset, int $limit): array
+    {
+        return array_map(self::view(...), $this->database->fetchAllAssociative(
+            self::select() . ' WHERE ' . $visible . ' ORDER BY r.id LIMIT ? OFFSET ?',
+            [$limit, $offset],
+            [ParameterType::INTEGER, ParameterType::INTEGER],
+        ));
     }
 
     /** The rule columns, the series fields the pages show and the active incident, joined on alert_rule `r`. */

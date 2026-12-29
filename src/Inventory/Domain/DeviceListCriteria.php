@@ -23,9 +23,10 @@ final readonly class DeviceListCriteria
      *
      * @param string $state One of "all", "enabled" or "disabled".
      * @param string $status One of "all", "unknown", "down", "recovering", "up", "error", "disabled" or "not-up".
+     * @param ?int $rowOffset Set only by window().
      * @throws \InvalidArgumentException When any value is outside its allowed set or range.
      */
-    public function __construct(string $search = '', public string $state = 'all', public int $page = 1, public int $pageSize = 25, string $status = 'all', public DeviceOrder $order = new DeviceOrder(), public ?int $siteId = null, public ?int $templateId = null, public ?int $collectorId = null, public ?string $location = null)
+    public function __construct(string $search = '', public string $state = 'all', public int $page = 1, public int $pageSize = 25, string $status = 'all', public DeviceOrder $order = new DeviceOrder(), public ?int $siteId = null, public ?int $templateId = null, public ?int $collectorId = null, public ?string $location = null, private ?int $rowOffset = null)
     {
         $this->search = trim($search);
         if (strlen($this->search) > 200 || !in_array($state, ['all', 'enabled', 'disabled'], true)
@@ -34,17 +35,29 @@ final readonly class DeviceListCriteria
             || ($templateId !== null && ($templateId < 0 || $templateId > 16777215))
             || ($collectorId !== null && ($collectorId < 1 || $collectorId > 16777215))
             || ($location !== null && (mb_strlen($location, 'UTF-8') > 255 || !mb_check_encoding($location, 'UTF-8') || str_contains($location, "\0")))
-            || $page < 1 || $page > 100000 || !in_array($pageSize, [25, 50, 100], true)) {
+            || !ListWindow::accepts($page, $pageSize, $rowOffset)) {
             throw new \InvalidArgumentException('Invalid device list filters.');
         }
         $this->status = $status;
     }
 
     /**
-     * Returns the zero-based row offset of the first row on the requested page.
+     * Criteria for the API, which pages by row offset and takes 1 to 100 rows instead of the web's page sizes.
+     *
+     * @param string $state One of "all", "enabled" or "disabled".
+     * @param string $status One of "all", "unknown", "down", "recovering", "up", "error", "disabled" or "not-up".
+     * @throws \InvalidArgumentException When any value is outside its allowed set or range.
+     */
+    public static function window(int $offset, int $limit, string $search = '', string $state = 'all', string $status = 'all', ?int $siteId = null): self
+    {
+        return new self($search, $state, 1, $limit, $status, siteId: $siteId, rowOffset: $offset);
+    }
+
+    /**
+     * Returns the zero-based row offset of the first requested row.
      */
     public function offset(): int
     {
-        return ($this->page - 1) * $this->pageSize;
+        return $this->rowOffset ?? ($this->page - 1) * $this->pageSize;
     }
 }
