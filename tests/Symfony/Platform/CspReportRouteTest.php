@@ -200,7 +200,7 @@ test('the shipped entry point forwards to the route', function (): void {
 
     expect($body)->toBe('')
         ->and(http_response_code())->toBe(405);
-    http_response_code(200);
+    header('HTTP/1.1 200 OK');
 });
 
 test('cookies do not make the locale subscriber read the database', function (): void {

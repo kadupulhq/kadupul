@@ -1,0 +1,120 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Run the complete unit and Symfony suites on the next PHP release. ci.yml
+# already runs its short PHP job there on every change; these suites are too
+# long to repeat for each pull request, so a red run here is a compatibility
+# defect to fix, not a blocked merge.
+name: Next PHP
+
+on:
+  schedule:
+    - cron: '43 5 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/php-next.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: php-next-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  suite:
+    name: ${{ matrix.suite }} on PHP 8.5 (${{ matrix.shard }}/4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: read
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [Unit, Symfony]
+        shard: [1, 2, 3, 4]
+    services:
+      database:
+        image: ghcr.io/kadupulhq/kadupul-mirrors/mariadb:11.8@sha256:6422478cb8e159f080fb1d8ccf65101e26fe51385787fde7d16c3b165a331f15
+        credentials:
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+        env:
+          MARIADB_DATABASE: kadupul_test
+          MARIADB_USER: cactiuser
+          MARIADB_PASSWORD: cactiuser
+          MARIADB_ROOT_PASSWORD: cactiroot
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Some tests compare with files from earlier commits.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Authenticate to GitHub Container Registry
+        uses: ./.github/actions/ghcr-login # zizmor: ignore[self-repository]
+        with:
+          token: ${{ github.token }}
+          username: ${{ github.actor }}
+
+      # PCOV serves the tests that measure coverage in their own children.
+      - uses: ./.github/actions/setup-php # zizmor: ignore[self-repository]
+        with:
+          php-version: '8.5'
+          extensions: snmp, pcntl, sockets, gd, gmp, intl, ldap, mbstring, mysqli, pdo_mysql, posix, xml, zip
+          ini-values: opcache.jit=off, opcache.jit_buffer_size=0, memory_limit=2G
+          coverage: pcov
+          tools: composer
+
+      - name: Install RRDtool
+        run: |
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends rrdtool
+
+      - name: Cache Composer downloads
+        uses: ./.github/actions/composer-cache # zizmor: ignore[self-repository]
+
+      - name: Install locked dependencies
+        run: |
+          composer install --prefer-dist --no-progress --no-interaction
+          composer install --working-dir=tests --prefer-dist --no-progress --no-interaction
+
+      - uses: ./.github/actions/setup-node # zizmor: ignore[self-repository]
+        with:
+          node-version: '22.22.2'
+          cache: npm
+
+      - name: Build and compile browser assets
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          php bin/console asset-map:compile
+
+      - name: Run the suite
+        env:
+          SUITE: ${{ matrix.suite }}
+          SHARD: ${{ matrix.shard }}/4
+          RRDTOOL_TEST_BINARY: /usr/bin/rrdtool
+          KADUPUL_TEST_MYSQL_DSN: mysql:host=127.0.0.1;port=${{ job.services.database.ports['3306'] }};dbname=kadupul_test;charset=utf8mb4
+          KADUPUL_TEST_MYSQL_USER: root
+          KADUPUL_TEST_MYSQL_PASSWORD: cactiroot
+          KADUPUL_TEST_MYSQL_ADMIN_USER: root
+          KADUPUL_TEST_MYSQL_ADMIN_PASSWORD: cactiroot
+        run: |
+          set -euo pipefail
+          php -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 5 ? 0 : 1);'
+          if [ "$SUITE" = Unit ]; then
+            cd tests
+            vendor/bin/pest --test-directory=. --configuration phpunit-coverage.xml --no-coverage \
+              --fail-on-empty-test-suite --colors=never --display-deprecations --shard="$SHARD"
+          else
+            tests/vendor/bin/pest --test-directory=. --configuration phpunit-symfony.xml --no-coverage \
+              --fail-on-empty-test-suite --colors=never --display-deprecations --shard="$SHARD"
+          fi

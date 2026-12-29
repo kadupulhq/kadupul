@@ -88,7 +88,7 @@ abstract class SessionCookieSecurityFixture extends TestCase
             }
             self::assertSame('done', $body, 'the router answered');
             $cookies = [];
-            foreach ($http_response_header as $header) {
+            foreach (http_get_last_response_headers() ?? [] as $header) {
                 if (stripos($header, 'Set-Cookie:') === 0) {
                     $cookies[explode('=', trim(substr($header, 11)), 2)[0]] = $header;
                 }
