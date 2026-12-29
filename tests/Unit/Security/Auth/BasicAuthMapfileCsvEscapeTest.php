@@ -59,3 +59,23 @@ test('an unmatched basic mapfile still falls back to the raw username', function
 
 	expect($result['return'])->toBe('CORP\\\\jdoe');
 });
+
+test('a basic mapfile name matches exactly, not as a number', function () {
+	$mapfile = tempnam(sys_get_temp_dir(), 'cacti_basic_map_');
+	file_put_contents($mapfile, "0100,first\n100,second\n");
+
+	try {
+		$result = cacti_test_run_auth_entry_probe(array(
+			'config' => array(
+				'auth_method'        => 2,
+				'path_basic_mapfile' => $mapfile,
+			),
+			'server' => array('REMOTE_USER' => '100'),
+			'call'   => array('type' => 'get_basic_auth_username'),
+		));
+	} finally {
+		unlink($mapfile);
+	}
+
+	expect($result['return'])->toBe('second');
+});
