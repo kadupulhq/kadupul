@@ -49,7 +49,13 @@ test('a value that cannot be a filter is refused by name', function (array $quer
 
 test('a parameter name that is not plain is not repeated', function (string $name) {
     expect(api_list_error(fn() => ListRequest::fromQuery('devices', [$name => 'x'], [])))->toBe('query string');
-})->with(['<script>', "a\xff", str_repeat('a', 65), "a\n"]);
+})->with([
+    // Without names these bytes would become part of the test names, and the JUnit report would not be XML.
+    'markup' => ['<script>'],
+    'not UTF-8' => ["a\xff"],
+    'too long' => [str_repeat('a', 65)],
+    'a line break' => ["a\n"],
+]);
 
 test('a filter may name one of a fixed set', function () {
     $list = ListRequest::fromQuery('devices', ['state' => 'UP'], ['state', 'disabled']);
