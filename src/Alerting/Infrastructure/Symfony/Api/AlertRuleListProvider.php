@@ -26,7 +26,7 @@ final readonly class AlertRuleListProvider implements ProviderInterface
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): AlertRuleList
     {
         $request = $context['request'] ?? null;
-        $list = ListRequest::fromQuery('alertRules', $request instanceof Request ? $request->query->all() : [], []);
+        $list = ListRequest::fromRequest('alertRules', $request instanceof Request ? $request->query->all() : [], $context['mcp_data'] ?? null, []);
         try {
             $page = ($this->rules)($list->window->offset, $list->window->limit);
         } catch (AlertingAccessDenied $error) {

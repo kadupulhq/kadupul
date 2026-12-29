@@ -326,6 +326,14 @@ app.php/management/report-items/{id}	symfony:management_report_items	methods=GET
 app.php/management/reports	symfony:management_reports	methods=GET|HEAD; ConsoleAccess realm 8 + realm 21
 app.php/management/snmp-mibs	symfony:management_snmp_mibs	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
 app.php/management/tree-items/{id}	symfony:management_tree_items	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 4
+app.php/mcp	symfony:mcp_endpoint	methods=GET|POST|DELETE|OPTIONS; not found until KADUPUL_MCP_HOSTS names its hosts; API token firewall reviewed at 9eeaecbcd754
+app.php/mcp#get_device	symfony:mcp_tool	tools/call; DeviceProvider and the project code it reaches reviewed at d474aa9df292
+app.php/mcp#get_graph	symfony:mcp_tool	tools/call; GraphProvider and the project code it reaches reviewed at 07b354a4e3de
+app.php/mcp#list_alert_rules	symfony:mcp_tool	tools/call; AlertRuleListProvider and the project code it reaches reviewed at 66723ccc00ab
+app.php/mcp#list_devices	symfony:mcp_tool	tools/call; DeviceListProvider and the project code it reaches reviewed at d645e0853886
+app.php/mcp#list_graphs	symfony:mcp_tool	tools/call; GraphListProvider and the project code it reaches reviewed at 2dd5bfcf560f
+app.php/mcp#list_incidents	symfony:mcp_tool	tools/call; IncidentListProvider and the project code it reaches reviewed at 2a92c9a08d84
+app.php/mcp#list_sites	symfony:mcp_tool	tools/call; SiteListProvider and the project code it reaches reviewed at d0513cc77f97
 app.php/operations/collector-command-summary/{id}	symfony:operational_collector_command_summary	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 15
 app.php/operations/collector-discovery-processes/{id}	symfony:operational_collector_discovery_processes	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 23
 app.php/operations/collector-networks/{id}	symfony:operational_collector_networks	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 23
@@ -521,14 +529,14 @@ app.php/utilities/system/database-status	symfony:platform_diagnostics_database_s
 app.php/utilities/system/php	symfony:platform_diagnostics_php	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
 app.php/utilities/system/poller-cache	symfony:platform_diagnostics_poller_cache	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
 app.php/utilities/system/summary	symfony:platform_diagnostics_summary	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
-app.php/v1/alertRules	symfony:api_alert_rules_list	methods=GET; API token firewall reviewed at 9eeaecbcd754; AlertRuleListProvider and the project code it reaches reviewed at 2058080c64da
-app.php/v1/devices	symfony:api_devices_list	methods=GET; API token firewall reviewed at 9eeaecbcd754; DeviceListProvider and the project code it reaches reviewed at c88482407167
+app.php/v1/alertRules	symfony:api_alert_rules_list	methods=GET; API token firewall reviewed at 9eeaecbcd754; AlertRuleListProvider and the project code it reaches reviewed at 66723ccc00ab
+app.php/v1/devices	symfony:api_devices_list	methods=GET; API token firewall reviewed at 9eeaecbcd754; DeviceListProvider and the project code it reaches reviewed at d645e0853886
 app.php/v1/devices/{device}	symfony:api_devices_get	methods=GET; API token firewall reviewed at 9eeaecbcd754; DeviceProvider and the project code it reaches reviewed at d474aa9df292
-app.php/v1/graphs	symfony:api_graphs_list	methods=GET; API token firewall reviewed at 9eeaecbcd754; GraphListProvider and the project code it reaches reviewed at 090f5a2fa245
+app.php/v1/graphs	symfony:api_graphs_list	methods=GET; API token firewall reviewed at 9eeaecbcd754; GraphListProvider and the project code it reaches reviewed at 2dd5bfcf560f
 app.php/v1/graphs/{graph}	symfony:api_graphs_get	methods=GET; API token firewall reviewed at 9eeaecbcd754; GraphProvider and the project code it reaches reviewed at 07b354a4e3de
-app.php/v1/incidents	symfony:api_incidents_list	methods=GET; API token firewall reviewed at 9eeaecbcd754; IncidentListProvider and the project code it reaches reviewed at 580a91f25a5f
+app.php/v1/incidents	symfony:api_incidents_list	methods=GET; API token firewall reviewed at 9eeaecbcd754; IncidentListProvider and the project code it reaches reviewed at 2a92c9a08d84
 app.php/v1/openapi.json	symfony:api_openapi	methods=GET; API token firewall reviewed at 9eeaecbcd754; the document of the API, without data
-app.php/v1/sites	symfony:api_sites_list	methods=GET; API token firewall reviewed at 9eeaecbcd754; SiteListProvider and the project code it reaches reviewed at 435a538fbbb3
+app.php/v1/sites	symfony:api_sites_list	methods=GET; API token firewall reviewed at 9eeaecbcd754; SiteListProvider and the project code it reaches reviewed at d0513cc77f97
 auth_changepassword.php	authenticated	own session check; action=checkpass answers anonymously with the password policy verdict; reviewed at ff7ac6fa6c55
 auth_login.php	anonymous-allowed	login handler; include/auth.php includes it after bootstrap, so a direct request stops at the first undefined function; reviewed at d43449d19ec2
 auth_profile.php	symfony:forward	forwards to app.php/account/profile/legacy

@@ -1492,15 +1492,105 @@ def verify_api_route_pins():
             if run(root, []).get(one, ('missing',))[0] != 'unknown':
                 failures.append('another source of API routes was not reported: ' + path)
             (root / path).unlink()
-        # Local files that API Platform does not read.
+        # Local files that API Platform does not read. Symfony writes the last one for editors.
         for name in ('src/Inventory/Infrastructure/Symfony/Api/.DS_Store', 'src/Inventory/Infrastructure/Symfony/Api/DeviceResource.php~',
-                     'config/packages/api_platform.yaml~'):
+                     'config/packages/api_platform.yaml~', 'config/reference.php'):
             junk = root / name
             junk.write_text('api_platform: local')
             count += 1
             if run(root, []).get(one) != admitted[one]:
                 failures.append('a local file changed an API route: ' + name)
             junk.unlink()
+    return failures, count
+
+
+def verify_mcp_tool_pins():
+    """The MCP server has one reviewed endpoint, and each tool reads through a reviewed provider."""
+    project = Path(__file__).resolve().parents[2]
+    block = re.search(r'const API_ROUTE_SOURCES = \[(.*?)\n\];', inventory.CLASSIFIER.read_text(), re.S)
+    paths = re.findall(r"'([^']+)' => '[a-f0-9]{64}'", block[1]) if block else []
+    failures = []
+    api = 'src/Inventory/Infrastructure/Symfony/Api/'
+    resource = api + 'DeviceResource.php'
+    provider = api + 'DeviceProvider.php'
+    use_case = 'src/Inventory/Application/Query/FindDeviceDetails.php'
+    endpoint, one, unread = 'app.php/mcp', 'app.php/mcp#get_device', 'app.php/mcp#'
+    server = sorted(str(path.relative_to(project)) for path in (project / 'src/Platform/Infrastructure/Symfony/Mcp').rglob('*.php'))
+    for path in ('config/packages/mcp.yaml', 'config/routes/mcp.yaml', *server):
+        if path not in paths:
+            failures.append('MCP source is not pinned: ' + path)
+    count = 2 + len(server)
+    with tempfile.TemporaryDirectory(prefix='mcp-tool-pins-') as directory:
+        root = tree(directory)
+        for path in paths + [resource, provider, api + 'DeviceListProvider.php', use_case,
+                             use_case.replace('FindDeviceDetails', 'ListDevices'),
+                             'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php']:
+            if (project / path).is_file():
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(project / path, root / path)
+        admitted = run(root, [])
+        gates = {endpoint: 'symfony:mcp_endpoint', one: 'symfony:mcp_tool', 'app.php/mcp#list_devices': 'symfony:mcp_tool'}
+        count += 1
+        if {path: admitted.get(path, ('missing',))[0] for path in gates} != gates:
+            return failures + ['reviewed MCP tools were not admitted: ' + repr(admitted)], count
+
+        def changed(path, label, old, new, refused):
+            nonlocal count
+            count += 1
+            original = (root / path).read_text()
+            if old not in original:
+                failures.append('MCP fixture no longer contains: ' + label)
+                return
+            (root / path).write_text(original.replace(old, new))
+            if not refused(run(root, [])):
+                failures.append('MCP tool admission survived: ' + label)
+            (root / path).write_text(original)
+
+        def closed(rows):
+            return all(rows.get(path, ('missing',))[0] == 'unknown' for path in gates)
+
+        settings = 'config/packages/mcp.yaml'
+        changed(settings, 'a stdio transport', 'stdio: false', 'stdio: true', closed)
+        changed(settings, 'a second server', '    servers:\n', '    servers:\n        other: { registry: { tools: ["*"] } }\n', closed)
+        changed('config/packages/security.yaml', 'an open firewall', '(?:v1|mcp)', 'v1', closed)
+        for path in server:
+            changed(path, path, '<?php\n', '<?php\n// Unreviewed.\n', closed)
+        for label, old, new in (
+            ('another provider', "provider: DeviceProvider::class,\n        ),\n    ],\n)]", "provider: OpenProvider::class,\n        ),\n    ],\n)]"),
+            ('a processor', "annotations: ['readOnlyHint' => true, 'openWorldHint' => false],", "annotations: ['readOnlyHint' => true, 'openWorldHint' => false], processor: Open::class,"),
+            ('no read-only hint', "'readOnlyHint' => true", "'readOnlyHint' => false"),
+            ('another kind of element', "'get_device' => new McpTool(", "'get_device' => new McpResource("),
+            ('a name that is not its key', "'get_device' => new McpTool(", "'read_device' => new McpTool("),
+            ('a name that is not literal', "name: 'get_device'", 'name: self::ONE'),
+            ('no list', 'mcp: [', 'mcp: self::TOOLS, extra: ['),
+        ):
+            changed(resource, label, old, new, lambda rows: rows.get(unread, ('missing',))[0] == 'unknown'
+                    or rows.get('app.php/v1', ('missing',))[0] == 'unknown')
+        changed(provider, 'another query', '($this->devices)((int) $id)', 'null', lambda rows: rows.get(one) != admitted[one])
+        changed(use_case, 'no access check', '$this->access->consoleActor()', 'new Actor(1)', lambda rows: rows.get(one) != admitted[one])
+        opened = '<?php\nnamespace Kadupul\\Inventory\\Infrastructure;\n'
+        for path, text in (
+            ('config/packages/prod/mcp.yaml', 'mcp:\n    servers: {}\n'),
+            ('config/packages/open.yaml', 'mcp:\n    servers: {}\n'),
+            ('config/packages/when.yaml', 'when@prod:\n    "mcp":\n        servers: {}\n'),
+            ('config/packages/open.php', "<?php\nreturn ['mcp' => ['servers' => []]];\n"),
+            ('config/services/open.yaml', "services:\n    Open:\n        tags: [mcp.request_handler]\n"),
+            ('config/routes/open.yaml', 'open:\n    resource: .\n    type: mcp\n'),
+            ('src/Platform/Infrastructure/Symfony/Mcp/OpenHandler.php', opened + 'final class OpenHandler implements \\Mcp\\Server\\Handler\\Request\\RequestHandlerInterface {}\n'),
+            *(('src/Inventory/Infrastructure/OpenTool.php', opened + text + 'final class OpenTool {}\n') for text in (
+                'use Mcp\\Capability\\Attribute\\McpTool;\n',
+                '#[\\Mcp\\Capability\\Attribute\\McpTool]\n',
+                "#[AutoconfigureTag('mcp.loader')]\n",
+                "#[AsDecorator('mcp.server.kadupul.session.store')]\n",
+                "#[AsDecorator('api_platform.mcp.handler')]\n",
+                'use Symfony\\AI\\McpBundle\\McpBundle;\n')),
+        ):
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_text(text)
+            count += 1
+            if not closed(run(root, [])):
+                failures.append('another source of MCP tools was not reported: ' + path + ' ' + text)
+            (root / path).unlink()
     return failures, count
 
 
@@ -1620,6 +1710,9 @@ def main():
     api_failures, api_count = verify_api_route_pins()
     failures.extend(api_failures)
     count += api_count
+    mcp_failures, mcp_count = verify_mcp_tool_pins()
+    failures.extend(mcp_failures)
+    count += mcp_count
     reach_failures, reach_count = verify_api_access_reach()
     failures.extend(reach_failures)
     count += reach_count

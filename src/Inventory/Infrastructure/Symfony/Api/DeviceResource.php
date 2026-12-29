@@ -11,10 +11,11 @@ namespace Kadupul\Inventory\Infrastructure\Symfony\Api;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\McpTool;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
 
-/** The device operations of the REST API (ADR 0016). */
+/** The device operations of the REST API and the tools of the MCP server (ADR 0016). */
 #[ApiResource(
     shortName: 'Device',
     operations: [
@@ -43,6 +44,25 @@ use ApiPlatform\OpenApi\Model\Parameter;
             output: DeviceDetail::class,
             provider: DeviceProvider::class,
             openapi: new Operation(operationId: 'getDevice', summary: 'Get one device.', parameters: [new Parameter('device', 'path', 'The number in its name.', true, schema: ['type' => 'integer', 'minimum' => 1])]),
+        ),
+    ],
+    mcp: [
+        'list_devices' => new McpTool(
+            name: 'list_devices',
+            description: 'List the devices the account may see, by display name.',
+            annotations: ['readOnlyHint' => true, 'openWorldHint' => false],
+            input: DeviceListArguments::class,
+            output: DeviceList::class,
+            provider: DeviceListProvider::class,
+        ),
+        'get_device' => new McpTool(
+            name: 'get_device',
+            description: 'Get one device.',
+            annotations: ['readOnlyHint' => true, 'openWorldHint' => false],
+            uriVariables: ['device'],
+            input: DeviceArguments::class,
+            output: DeviceDetail::class,
+            provider: DeviceProvider::class,
         ),
     ],
 )]

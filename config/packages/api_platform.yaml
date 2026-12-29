@@ -16,6 +16,10 @@ api_platform:
     enable_profiler: false
     # Resources are plain objects: nothing reads or writes through these.
     doctrine: false
+    # The tools on the resources, served by the server in mcp.yaml.
+    mcp:
+        format: json
+        servers: [kadupul]
     messenger: false
     defaults:
         controller: Kadupul\Platform\Infrastructure\Symfony\Controller\ApiResourceController

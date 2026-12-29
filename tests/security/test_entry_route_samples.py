@@ -5,7 +5,7 @@
 import re
 import unittest
 from unittest.mock import patch
-from entry_point_authorization import admitted, api_probe_gaps, api_token_only, authentication_only, BASELINE, Client, entries, forward_target, sample, route_fixtures, has_feature_realm, probe_api_token_route, probe_guarded_fragment
+from entry_point_authorization import admitted, api_probe_gaps, api_token_only, authentication_only, BASELINE, Client, entries, forward_target, sample, route_fixtures, has_feature_realm, probe_api_token_route, probe_mcp_endpoint, probe_guarded_fragment
 
 
 class RouteSamples(unittest.TestCase):
@@ -118,6 +118,29 @@ class RouteSamples(unittest.TestCase):
                 probe_api_token_route('app.php/v1/devices', [('admin', Session(status))], failures, {})
                 self.assertEqual(['admin GET %s: expected HTTP 401 without a token, got HTTP %d' % (path, status)
                                   for path in ('app.php/v1/devices', 'public/index.php/v1/devices')], failures)
+
+    def test_the_mcp_server_is_off_until_it_is_configured(self):
+        class Session:
+            def __init__(self, status):
+                self.status = status
+
+            def request(self, _path, _body=None):
+                return {'status': self.status}
+
+        rows = [row for row in entries() if row[0].startswith('app.php/mcp')]
+        self.assertEqual(8, len(rows))
+        # A tool has no URL of its own, and neither row counts as a REST route.
+        self.assertEqual(['app.php/mcp'], [entry for entry, _, _ in rows if '#' not in entry])
+        self.assertFalse(any(api_token_only(detail) for _, _, detail in rows))
+        failures, observed = [], {}
+        self.assertEqual(4, probe_mcp_endpoint([(name, Session(404)) for name in ('anonymous', 'admin')], failures, observed))
+        self.assertEqual([], failures)
+        for status in (200, 401, 405, 302):
+            with self.subTest(status=status):
+                failures = []
+                probe_mcp_endpoint([('admin', Session(status))], failures, {})
+                self.assertEqual(['admin GET %s: expected HTTP 404 while MCP is off, got HTTP %d' % (path, status)
+                                  for path in ('app.php/mcp', 'public/index.php/mcp')], failures)
 
     def test_a_sweep_that_skips_api_probes_fails(self):
         rows = [('app.php/v1/devices', 'symfony:api_devices_list', 'methods=GET; API token firewall'),

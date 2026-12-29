@@ -15,6 +15,10 @@ framework:
             cache.api_rate_limiter:
                 adapter: cache.adapter.filesystem
                 default_lifetime: 120
+            # Per-node MCP sessions under var/ (ADR 0016). They hold no account data.
+            cache.mcp_sessions:
+                adapter: cache.adapter.filesystem
+                default_lifetime: 3600
             # Per-node CSP report counters under var/, owned by the web user.
             cache.csp_report_rate_limiter:
                 adapter: cache.adapter.filesystem

@@ -255,7 +255,7 @@ def authentication_only(entry, gate, detail):
 
 def api_token_only(detail):
     """The API takes a token from the Authorization header and nothing else."""
-    return 'API token firewall' in detail
+    return 'API token firewall' in detail and 'KADUPUL_MCP_HOSTS' not in detail
 
 
 def probe_api_token_route(url, clients, failures, observed):
@@ -268,6 +268,18 @@ def probe_api_token_route(url, clients, failures, observed):
             if response['status'] != 401:
                 failures.append('%s GET %s: expected HTTP 401 without a token, got HTTP %d' % (name, path, response['status']))
             observed.setdefault('%s API status:%d' % (name, response['status']), []).append(path)
+    return len(clients) * len(paths)
+
+
+def probe_mcp_endpoint(clients, failures, observed):
+    """An install that does not name its MCP hosts has no MCP server."""
+    paths = ('app.php/mcp', 'public/index.php/mcp')
+    for name, client in clients:
+        for path in paths:
+            status = client.request(path)['status']
+            if status != 404:
+                failures.append('%s GET %s: expected HTTP 404 while MCP is off, got HTTP %d' % (name, path, status))
+            observed.setdefault('%s MCP status:%d' % (name, status), []).append(path)
     return len(clients) * len(paths)
 
 
@@ -916,7 +928,13 @@ def main():
                 url = sample(entry, detail, ids)
             post = not gate.startswith('symfony:') or ('POST' in detail.split(';')[0] and not MUTATING_SEGMENTS.search(entry))
 
-            if api_token_only(detail):
+            if gate == 'symfony:mcp_tool':
+                # Called through the endpoint, which has its own row.
+                continue
+            if gate == 'symfony:mcp_endpoint':
+                counted += probe_mcp_endpoint((('anonymous', anonymous), ('norealm', norealm),
+                                               ('console', console), ('admin', admin)), failures, observed)
+            elif api_token_only(detail):
                 counted += probe_api_token_route(url, (('anonymous', anonymous), ('norealm', norealm),
                                                        ('console', console), ('admin', admin)), failures, observed)
             elif protected:

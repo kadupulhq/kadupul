@@ -11,10 +11,11 @@ namespace Kadupul\Graphing\Infrastructure\Symfony\Api;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\McpTool;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
 
-/** The graph operations of the REST API (ADR 0016). */
+/** The graph operations of the REST API and the tools of the MCP server (ADR 0016). */
 #[ApiResource(
     shortName: 'Graph',
     operations: [
@@ -41,6 +42,25 @@ use ApiPlatform\OpenApi\Model\Parameter;
             output: ['class' => Graph::class, 'name' => 'GraphDetail'],
             provider: GraphProvider::class,
             openapi: new Operation(operationId: 'getGraph', summary: 'Get one graph.', parameters: [new Parameter('graph', 'path', 'The number in its name.', true, schema: ['type' => 'integer', 'minimum' => 1])]),
+        ),
+    ],
+    mcp: [
+        'list_graphs' => new McpTool(
+            name: 'list_graphs',
+            description: 'List the graphs the account may view, by display name.',
+            annotations: ['readOnlyHint' => true, 'openWorldHint' => false],
+            input: GraphListArguments::class,
+            output: GraphList::class,
+            provider: GraphListProvider::class,
+        ),
+        'get_graph' => new McpTool(
+            name: 'get_graph',
+            description: 'Get one graph.',
+            annotations: ['readOnlyHint' => true, 'openWorldHint' => false],
+            uriVariables: ['graph'],
+            input: GraphArguments::class,
+            output: ['class' => Graph::class, 'name' => 'GraphDetail'],
+            provider: GraphProvider::class,
         ),
     ],
 )]

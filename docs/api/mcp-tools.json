@@ -1,0 +1,806 @@
+[
+    {
+        "name": "get_device",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "device": {
+                    "description": "The number in its name, such as 7 for devices/7.",
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "device"
+            ]
+        },
+        "description": "Get one device.",
+        "annotations": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "the resource name, such as devices/7",
+                    "type": "string"
+                },
+                "displayName": {
+                    "type": "string"
+                },
+                "hostname": {
+                    "type": "string"
+                },
+                "state": {
+                    "type": "string",
+                    "enum": [
+                        "STATE_UNSPECIFIED",
+                        "DOWN",
+                        "RECOVERING",
+                        "UP",
+                        "ERROR"
+                    ]
+                },
+                "disabled": {
+                    "description": "whether polling is turned off; the state is then the last one recorded",
+                    "type": "boolean"
+                },
+                "location": {
+                    "type": "string"
+                },
+                "externalId": {
+                    "type": "string"
+                },
+                "site": {
+                    "description": "the resource name of its site, such as sites/3",
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "siteDisplayName": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "name": "get_graph",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "graph": {
+                    "description": "The number in its name, such as 7 for graphs/7.",
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "graph"
+            ]
+        },
+        "description": "Get one graph.",
+        "annotations": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "the resource name, such as graphs/7",
+                    "type": "string"
+                },
+                "displayName": {
+                    "type": "string"
+                },
+                "device": {
+                    "description": "the resource name of its device, such as devices/3",
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "graphTemplateDisplayName": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "width": {
+                    "description": "in pixels",
+                    "type": "integer"
+                },
+                "height": {
+                    "description": "in pixels",
+                    "type": "integer"
+                }
+            }
+        }
+    },
+    {
+        "name": "list_alert_rules",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "pageSize": {
+                    "description": "How many to return. 0 means 25. More than 100 means 100.",
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "pageToken": {
+                    "description": "The nextPageToken of the page before. The filters must be the same.",
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "additionalProperties": false
+        },
+        "description": "List the alert rules the account may see, oldest first.",
+        "annotations": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "alertRules": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "the resource name, such as alertRules/5",
+                                "type": "string"
+                            },
+                            "type": {
+                                "type": "string",
+                                "enum": [
+                                    "TYPE_UNSPECIFIED",
+                                    "THRESHOLD",
+                                    "BASELINE"
+                                ]
+                            },
+                            "deviceDisplayName": {
+                                "anyOf": [
+                                    {
+                                        "type": "string"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "dataSourceId": {
+                                "type": "integer"
+                            },
+                            "rrdName": {
+                                "type": "string"
+                            },
+                            "threshold": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "comparator": {
+                                                "type": "string"
+                                            },
+                                            "triggerValue": {
+                                                "type": "number"
+                                            },
+                                            "clearValue": {
+                                                "description": "the value that must be passed for an open incident to end",
+                                                "type": "number"
+                                            },
+                                            "cycles": {
+                                                "description": "how many polls in a row must breach",
+                                                "type": "integer"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "baseline": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "direction": {
+                                                "description": "the sides of the expected range that breach",
+                                                "type": "string"
+                                            },
+                                            "deviations": {
+                                                "description": "how many standard deviations from the mean breach",
+                                                "type": "number"
+                                            },
+                                            "clearDeviations": {
+                                                "description": "how many an open incident must come back within to end",
+                                                "type": "number"
+                                            },
+                                            "deviationFloor": {
+                                                "description": "the least standard deviation used",
+                                                "type": "number"
+                                            },
+                                            "minSamples": {
+                                                "description": "how many earlier weeks must have values",
+                                                "type": "integer"
+                                            },
+                                            "cycles": {
+                                                "description": "how many polls in a row must breach",
+                                                "type": "integer"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "activeIncident": {
+                                "description": "the resource name of its incident that has not ended, such as incidents/3",
+                                "anyOf": [
+                                    {
+                                        "type": "string"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "nextPageToken": {
+                    "description": "null on the last page",
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "name": "list_devices",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "description": "Text in the display name, hostname, location or external ID, or a device ID.",
+                    "maxLength": 200,
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "state": {
+                    "description": "Only enabled devices in this state.",
+                    "enum": [
+                        "DOWN",
+                        "RECOVERING",
+                        "UP",
+                        "ERROR",
+                        null
+                    ],
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "disabled": {
+                    "description": "Only devices that are disabled, or only those that are not.",
+                    "anyOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "site": {
+                    "description": "Only devices of this site, such as sites/3.",
+                    "pattern": "^sites/[1-9][0-9]*$",
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "pageSize": {
+                    "description": "How many to return. 0 means 25. More than 100 means 100.",
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "pageToken": {
+                    "description": "The nextPageToken of the page before. The filters must be the same.",
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "additionalProperties": false
+        },
+        "description": "List the devices the account may see, by display name.",
+        "annotations": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "devices": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "the resource name, such as devices/7",
+                                "type": "string"
+                            },
+                            "displayName": {
+                                "type": "string"
+                            },
+                            "hostname": {
+                                "type": "string"
+                            },
+                            "state": {
+                                "type": "string",
+                                "enum": [
+                                    "STATE_UNSPECIFIED",
+                                    "DOWN",
+                                    "RECOVERING",
+                                    "UP",
+                                    "ERROR"
+                                ]
+                            },
+                            "disabled": {
+                                "description": "whether polling is turned off; the state is then the last one recorded",
+                                "type": "boolean"
+                            },
+                            "location": {
+                                "type": "string"
+                            },
+                            "externalId": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "nextPageToken": {
+                    "description": "null on the last page",
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "name": "list_graphs",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "description": "Text in the display name.",
+                    "maxLength": 200,
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "device": {
+                    "description": "Only graphs of this device, such as devices/7.",
+                    "pattern": "^devices/[1-9][0-9]*$",
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "pageSize": {
+                    "description": "How many to return. 0 means 25. More than 100 means 100.",
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "pageToken": {
+                    "description": "The nextPageToken of the page before. The filters must be the same.",
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "additionalProperties": false
+        },
+        "description": "List the graphs the account may view, by display name.",
+        "annotations": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "graphs": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "the resource name, such as graphs/7",
+                                "type": "string"
+                            },
+                            "displayName": {
+                                "type": "string"
+                            },
+                            "device": {
+                                "description": "the resource name of its device, such as devices/3",
+                                "anyOf": [
+                                    {
+                                        "type": "string"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "graphTemplateDisplayName": {
+                                "anyOf": [
+                                    {
+                                        "type": "string"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "width": {
+                                "description": "in pixels",
+                                "type": "integer"
+                            },
+                            "height": {
+                                "description": "in pixels",
+                                "type": "integer"
+                            }
+                        }
+                    }
+                },
+                "nextPageToken": {
+                    "description": "null on the last page",
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "name": "list_incidents",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "active": {
+                    "description": "Only incidents that have not ended, or only those that have.",
+                    "anyOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "pageSize": {
+                    "description": "How many to return. 0 means 25. More than 100 means 100.",
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "pageToken": {
+                    "description": "The nextPageToken of the page before. The filters must be the same.",
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "additionalProperties": false
+        },
+        "description": "List the alert incidents the account may see, newest first.",
+        "annotations": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "incidents": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "the resource name, such as incidents/3",
+                                "type": "string"
+                            },
+                            "state": {
+                                "type": "string",
+                                "enum": [
+                                    "STATE_UNSPECIFIED",
+                                    "OPEN",
+                                    "ACKNOWLEDGED",
+                                    "CLOSED",
+                                    "ORPHANED"
+                                ]
+                            },
+                            "alertRule": {
+                                "description": "the resource name of its rule, or null when the rule is gone or the account may not see it",
+                                "anyOf": [
+                                    {
+                                        "type": "string"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "dataSourceId": {
+                                "description": "the data source the incident opened on",
+                                "type": "integer"
+                            },
+                            "rrdName": {
+                                "type": "string"
+                            },
+                            "openTime": {
+                                "anyOf": [
+                                    {
+                                        "type": "string"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "endTime": {
+                                "description": "null while the incident is active",
+                                "anyOf": [
+                                    {
+                                        "type": "string"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "acknowledgeTime": {
+                                "anyOf": [
+                                    {
+                                        "type": "string"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "acknowledgedBy": {
+                                "description": "the username of the account that acknowledged it, or null when that account is gone",
+                                "anyOf": [
+                                    {
+                                        "type": "string"
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "nextPageToken": {
+                    "description": "null on the last page",
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "name": "list_sites",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "description": "Text in the display name, city, region or country.",
+                    "maxLength": 200,
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "pageSize": {
+                    "description": "How many to return. 0 means 25. More than 100 means 100.",
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "pageToken": {
+                    "description": "The nextPageToken of the page before. The filters must be the same.",
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "additionalProperties": false
+        },
+        "description": "List the sites, by display name.",
+        "annotations": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "sites": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "the resource name, such as sites/3",
+                                "type": "string"
+                            },
+                            "displayName": {
+                                "type": "string"
+                            },
+                            "city": {
+                                "type": "string"
+                            },
+                            "region": {
+                                "type": "string"
+                            },
+                            "country": {
+                                "type": "string"
+                            },
+                            "visibleDeviceCount": {
+                                "description": "how many of its devices the account may see",
+                                "type": "integer"
+                            }
+                        }
+                    }
+                },
+                "nextPageToken": {
+                    "description": "null on the last page",
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+]

@@ -28,7 +28,7 @@ final readonly class SiteListProvider implements ProviderInterface
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): SiteList
     {
         $request = $context['request'] ?? null;
-        $list = ListRequest::fromQuery('sites', $request instanceof Request ? $request->query->all() : [], ['query']);
+        $list = ListRequest::fromRequest('sites', $request instanceof Request ? $request->query->all() : [], $context['mcp_data'] ?? null, ['query']);
         try {
             $page = ($this->sites)(SiteListCriteria::window($list->window->offset, $list->window->limit, $list->filter('query')));
         } catch (InventoryAccessDenied $error) {

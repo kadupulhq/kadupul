@@ -28,7 +28,7 @@ final readonly class DeviceListProvider implements ProviderInterface
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): DeviceList
     {
         $request = $context['request'] ?? null;
-        $list = ListRequest::fromQuery('devices', $request instanceof Request ? $request->query->all() : [], ['query', 'state', 'disabled', 'site']);
+        $list = ListRequest::fromRequest('devices', $request instanceof Request ? $request->query->all() : [], $context['mcp_data'] ?? null, ['query', 'state', 'disabled', 'site']);
         $criteria = DeviceListCriteria::window(
             $list->window->offset,
             $list->window->limit,

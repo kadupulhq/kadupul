@@ -2362,11 +2362,11 @@ function authenticated_access_adapter(string $root): string
 // CurrentUser alone is not a gate. Bind these three migrated actions to the
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
-    'config/bundles.php' => 'bf1b583b9e5012692143beadf587226c82cc08375405f2947cb708436136782b',
+    'config/bundles.php' => 'c684769413eaceec2f40fedaf78f57143baa22a65fd203a2b66dff088301a371',
     'config/packages/framework.yaml' => '994eedd1e3edc05ed31c7aff3cf4d503719be5d718d036cb9ca57da12c07e419',
-    'config/packages/security.yaml' => '0e6aeeade52654d8225182bdf57c272cf0189ec58cefb53b3e1c3f17ed09976f',
+    'config/packages/security.yaml' => '75351886e66ca547dbec490e8fcf2f47afd5bc7f8fe250c8d8bfcc4915499971',
     'config/routes.yaml' => '769caeaa867b184cb918e4a20bf4563b42f0c3115d7bdf4293f48ce27c662eb6',
-    'src/Kernel.php' => 'd30c110c57708d49865661816968e06805752ee2136949954e134aaff54ef239',
+    'src/Kernel.php' => '10280a34784ffa502f9fe1b1b5fa96d2730618fa9ce3b97848416218b5f504d0',
     'src/IdentityAccess/Application/Query/CurrentActor.php' => '30e90e34b52f2112794ae68c894fc3fb8ff599ff75fe0d49a90727de153f7a73',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => 'c7f54cadf0b5b792f6495a557d8ac6d9e0038c3f4e8d54fc8cdf8d59cdfebd76', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Symfony/Controller/SessionController.php' => '01f99f2bba9cf4d2aae8bf46e92fd42cc9a7f4fd236442898d1910dcfade2c0f',
@@ -2552,7 +2552,7 @@ const NATIVE_SESSION_FIREWALL_GRANTS = [
 const SIGN_IN_FIREWALL_SOURCES = [
     'config/routes/identity_access_security.yaml' => '682fb2f6780c6a41c4aaa3eb9f5a20548f52ce67a1e95f939ed020b5294de3a7', // gitleaks:allow
     'config/services.yaml' => 'c088b0056145adb3c026df166dcc82b3f12d9cad13b5a5016aa9ab6a4475869c',
-    'config/packages/security.yaml' => '0e6aeeade52654d8225182bdf57c272cf0189ec58cefb53b3e1c3f17ed09976f',
+    'config/packages/security.yaml' => '75351886e66ca547dbec490e8fcf2f47afd5bc7f8fe250c8d8bfcc4915499971',
     'src/IdentityAccess/Infrastructure/Symfony/Security/AuthenticationGate.php' => '06b8e13b3d0ed844f179d05e2e221b34dac169ecbbed55ccf9ed0de5d74f0674', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Symfony/Security/ClientAddress.php' => '7b8f6268253544dfeb1b6dbec0524d8b5fa958ce61345fa623af3e07d1f86921',
     'src/IdentityAccess/Infrastructure/Symfony/Security/LoginPage.php' => '4ca88b46612ad4f7c22be4d03097344fe2f7bd0cf106c9860e4df7632a95f99a',
@@ -5152,11 +5152,22 @@ function session_realms(string $root, array $files): array
 // what the account may read. Each row holds a digest of the token check and one
 // of the provider, both with the project code they reach, so a change to a token
 // rule, an access check, a query or the visibility rule shows as drift.
+// The MCP server at /mcp stands behind the same firewall, and each of its tools
+// is declared beside those routes and reads through the same providers.
 const API_ROUTE_SOURCES = [
-    'src/Kernel.php' => 'd30c110c57708d49865661816968e06805752ee2136949954e134aaff54ef239', // gitleaks:allow
-    'config/packages/security.yaml' => '0e6aeeade52654d8225182bdf57c272cf0189ec58cefb53b3e1c3f17ed09976f', // gitleaks:allow
-    'config/packages/api_platform.yaml' => '487082baf210826f510513a96adbbbe6ec7969f5146dac88631b056103fa531c', // gitleaks:allow
+    'src/Kernel.php' => '10280a34784ffa502f9fe1b1b5fa96d2730618fa9ce3b97848416218b5f504d0', // gitleaks:allow
+    'config/packages/security.yaml' => '75351886e66ca547dbec490e8fcf2f47afd5bc7f8fe250c8d8bfcc4915499971', // gitleaks:allow
+    'config/packages/api_platform.yaml' => 'ab03d76d337c9b9e4395c58a3263bf62379415b82df002342ac3a777ba83e5d1', // gitleaks:allow
     'config/routes/api_platform.yaml' => '8304105da2c90d15585eb2ad82bee4058d4238c34ed6badae61dc1e3e9bbada3', // gitleaks:allow
+    'config/packages/mcp.yaml' => 'aa38de3d2014aed86ee38ccecc7d5c5f13ae80de2f8fce3a92ab74504e56a913', // gitleaks:allow
+    'config/routes/mcp.yaml' => '358b1cada692ad27d280597492bb374370b4dbbef617a0cb2eb4ba5fae3988f0', // gitleaks:allow
+    'src/Platform/Infrastructure/Symfony/Controller/McpController.php' => 'bc624f873c30b243f641c9ea55707dfeabee2f22ea36978131149533416a1a0e', // gitleaks:allow
+    'src/Platform/Infrastructure/Symfony/Mcp/AccountSessionStore.php' => 'e83d557f7ea1ef5c37e2e7449ff6058f77fd212b6b7443f218d0a77c04741e41', // gitleaks:allow
+    'src/Platform/Infrastructure/Symfony/Mcp/McpConfiguration.php' => 'a5a7446fb7f3a6525f3c2d3021491629b74978ba43c6fa9e0deb1a3ed224c0f7', // gitleaks:allow
+    'src/Platform/Infrastructure/Symfony/Mcp/McpRequestLimits.php' => '3ef7d9d004fb09e7dcca0b3430aa1439d0c905a8968505641638b22f3671ede7', // gitleaks:allow
+    'src/Platform/Infrastructure/Symfony/Mcp/McpSwitch.php' => '1ce1a50abce54494aa9b68b2c0a36fb2e4689b37bd56b2bcb07535811213f4b4', // gitleaks:allow
+    'src/Platform/Infrastructure/Symfony/Mcp/ToolErrorProvider.php' => 'ab7f8e3027c59a1b9604ae156721fd15c23d5071bd65fe381b9b8fd43f766652', // gitleaks:allow
+    'src/Platform/Infrastructure/Symfony/Mcp/ToolInputSchema.php' => '3ae2deab31138357283e27ce9db88f6d942957202fdd3a5488794d236bb3dbf2', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Symfony/Security/Api/ApiAccessTokenHandler.php' => '83c2bf348f8c8f04317e092e85c2ef55dcd2e0f5c51646ed98e808b341203580', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Symfony/Security/Api/ApiRefusals.php' => '8086b4f871ad57b361806f7e921a28dd98f5514aa64dabe35d2413678a5a83f6', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Symfony/Security/Api/ApiRequests.php' => '987a1b8f4fc7609a4f1dc48579d764f58be59d300814bee2c3f3f0a29e110f6f', // gitleaks:allow
@@ -5172,6 +5183,8 @@ const API_ROUTE_SOURCES = [
 const API_METADATA = 'ApiPlatform\\Metadata\\';
 const API_RESOURCE_ATTRIBUTE = 'ApiPlatform\\Metadata\\ApiResource';
 const API_READ_OPERATION = 'ApiPlatform\\Metadata\\Get';
+const MCP_TOOL = 'ApiPlatform\\Metadata\\McpTool';
+const MCP_TOOL_ARGUMENTS = ['name', 'description', 'annotations', 'uriVariables', 'input', 'output', 'provider'];
 const API_OPERATION_ARGUMENTS = ['uriTemplate', 'uriVariables', 'requirements', 'name', 'output', 'provider', 'openapi'];
 
 function api_routes_reviewed(string $root): bool
@@ -5182,7 +5195,7 @@ function api_routes_reviewed(string $root): bool
         }
     }
     foreach (glob($root . '/config/packages/*', GLOB_ONLYDIR) as $directory) {
-        if (glob($directory . '/{security,api_platform}.*', GLOB_BRACE) !== []) {
+        if (glob($directory . '/{security,api_platform,mcp}.*', GLOB_BRACE) !== []) {
             return false;
         }
     }
@@ -5192,6 +5205,8 @@ function api_routes_reviewed(string $root): bool
     // configuration can replace a Symfony security service. None of them is
     // reviewed. A decorator of the schema, the OpenAPI document or the
     // resource names changes no route and no access.
+    // The MCP server also takes servers and routes from other configuration,
+    // and tools, handlers and loaders from tags and the attributes of its SDK.
     foreach (glob($root . '/src/*/Infrastructure/Symfony/Api', GLOB_ONLYDIR) as $directory) {
         foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS)) as $file) {
             if (in_array(strtolower($file->getExtension()), ['xml', 'yaml', 'yml'], true)) {
@@ -5200,10 +5215,11 @@ function api_routes_reviewed(string $root): bool
         }
     }
     $sources = [
-        'config' => [['php', 'xml', 'yaml', 'yml'], '~api_platform|(?<![\w.])security\.\w|Symfony\\\\+Component\\\\+Security\\\\|SecurityBundle\\\\+Security\b~'],
+        'config' => [['php', 'xml', 'yaml', 'yml'], '~api_platform|(?<![\w.])mcp(?:\.\w|[\'"]?\s*(?::|=>))|type:\s*[\'"]?mcp\b|(?<![\w.])security\.\w|Symfony\\\\+Component\\\\+Security\\\\|SecurityBundle\\\\+Security\b~'],
         'src' => [['php'], '~ApiPlatform\\\\Metadata\\\\(?:\{[^}]*\b)?Resource(?:\\\\(?:Factory\b|\{)|\s*[;,}]|\s+as\b)'
             . '|AsDecorator\([^)\]]*[\'"]api_platform\.(?!json_schema\.|openapi\.|symfony\.iri_converter\.)'
-            . '|loadFromExtension\(\s*[\'"]api_platform~'],
+            . '|loadFromExtension\(\s*[\'"](?:api_platform|mcp)\b'
+            . '|(?<![\w\\\\])\\\\?(?:Mcp|Symfony\\\\AI)\\\\|[\'"]mcp\.~'],
     ];
     foreach ($sources as $directory => [$extensions, $pattern]) {
         if (!is_dir($root . '/' . $directory)) {
@@ -5211,7 +5227,8 @@ function api_routes_reviewed(string $root): bool
         }
         foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/' . $directory, FilesystemIterator::SKIP_DOTS)) as $file) {
             $relative = substr($file->getPathname(), strlen($root) + 1);
-            if (!isset(API_ROUTE_SOURCES[$relative]) && in_array(strtolower($file->getExtension()), $extensions, true)
+            // Symfony writes config/reference.php for editors and never loads it.
+            if (!isset(API_ROUTE_SOURCES[$relative]) && $relative !== 'config/reference.php' && in_array(strtolower($file->getExtension()), $extensions, true)
                 && preg_match($pattern, (string) file_get_contents($file->getPathname())) === 1) {
                 return false;
             }
@@ -5495,7 +5512,7 @@ function api_resource_rows(string $root, array $sources, string $path, Node\Attr
     $arguments = named_arguments($attribute->args);
     $operations = $arguments['operations'] ?? null;
     if ($attribute->name->toString() !== API_RESOURCE_ATTRIBUTE || $arguments === null || !$operations instanceof Expr\Array_ || $operations->items === []
-        || array_diff(array_keys($arguments), ['shortName', 'operations']) !== []
+        || array_diff(array_keys($arguments), ['shortName', 'operations', 'mcp']) !== []
         || preg_match('~^src/[A-Za-z]+/Infrastructure/Symfony/Api/[A-Za-z]+Resource\.php$~', $path) !== 1) {
         return [['app.php/v1', 'unknown', 'unreviewed API Platform attribute in ' . $file]];
     }
@@ -5520,7 +5537,45 @@ function api_resource_rows(string $root, array $sources, string $path, Node\Attr
                 : 'API firewall or controller changed, or a use case without an access check'];
     }
 
+    return isset($arguments['mcp']) ? [...$rows, ...mcp_tool_rows($root, $sources, $file, $arguments['mcp'], $reviewed)] : $rows;
+}
+
+/**
+ * One row for each MCP tool of an #[ApiResource]. Only a tool that says it
+ * reads and whose name and provider are literal is read.
+ *
+ * @param list<string> $sources
+ * @return list<array{string, string, string}>
+ */
+function mcp_tool_rows(string $root, array $sources, string $file, Expr $tools, bool $reviewed): array
+{
+    $rows = [];
+    foreach ($tools instanceof Expr\Array_ ? $tools->items : [null] as $item) {
+        $tool = $item?->value;
+        $named = $tool instanceof Expr\New_ && $tool->class instanceof Name && $tool->class->toString() === MCP_TOOL ? named_arguments($tool->args) : null;
+        $name = $named['name'] ?? null;
+        $class = $named['provider'] ?? null;
+        $provider = $class instanceof Expr\ClassConstFetch && $class->class instanceof Name ? load_class($root, $class->class->toString()) : null;
+        if ($name === null || !is_string_node($name) || $item->key === null || !is_string_node($item->key) || $item->key->value !== $name->value
+            || $provider === null || array_diff(array_keys($named), MCP_TOOL_ARGUMENTS) !== [] || !reads_only($named['annotations'] ?? null)) {
+            $rows[] = ['app.php/mcp#', 'unknown', 'unreviewed MCP tool in ' . $file];
+            continue;
+        }
+        $access = $reviewed ? api_access_digest($root, $sources, $provider) : null;
+        $rows[] = ['app.php/mcp#' . $name->value, $access !== null ? 'symfony:mcp_tool' : 'unknown',
+            $access !== null ? 'tools/call; ' . $provider->name . ' and the project code it reaches reviewed at ' . $access
+                : 'MCP server or API firewall changed, or a use case without an access check'];
+    }
+
     return $rows;
+}
+
+/** Whether the annotations of an MCP tool say, literally, that it only reads. */
+function reads_only(?Expr $annotations): bool
+{
+    return $annotations instanceof Expr\Array_ && array_any($annotations->items, static fn(?Node\ArrayItem $item): bool => $item?->key !== null
+        && is_string_node($item->key) && $item->key->value === 'readOnlyHint'
+        && $item->value instanceof Expr\ConstFetch && $item->value->name->toLowerString() === 'true');
 }
 
 function is_route(Node\Attribute $attribute): bool
@@ -5884,6 +5939,13 @@ function symfony_routes(string $root, array $files): array
         if (substr_count($text, '#[Route') !== $found) {
             $rows[] = ['app.php', 'unknown', 'unparsed #[Route] attribute in ' . $file];
         }
+    }
+
+    if (is_file($root . '/config/routes/mcp.yaml')) {
+        $valid = api_routes_reviewed($root);
+        $rows[] = ['app.php/mcp', $valid ? 'symfony:mcp_endpoint' : 'unknown',
+            $valid ? 'methods=GET|POST|DELETE|OPTIONS; not found until KADUPUL_MCP_HOSTS names its hosts; API token firewall reviewed at ' . api_token_digest($root, $sources)
+                : 'MCP server or API firewall changed'];
     }
 
     return $rows;

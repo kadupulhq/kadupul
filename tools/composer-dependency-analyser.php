@@ -68,6 +68,12 @@ return (new Configuration())
         'phpdocumentor/type-resolver',
         'phpstan/phpdoc-parser',
     ], [ErrorType::UNUSED_DEPENDENCY])
+    // The MCP server: API Platform finds the first when it is installed, and the
+    // bundle finds the PSR-7 classes of the second.
+    ->ignoreErrorsOnPackages([
+        'api-platform/mcp',
+        'nyholm/psr7',
+    ], [ErrorType::UNUSED_DEPENDENCY])
     // Loaded by the framework from config/packages, not by a class reference.
     ->ignoreErrorsOnPackages([
         'symfony/yaml',

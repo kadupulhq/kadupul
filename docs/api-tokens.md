@@ -7,7 +7,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 An API token lets a program read Kadupul data over HTTP as one account.
 [ADR 0016](adr/0016-read-only-rest-api-and-mcp-server.md) records the design.
-The [REST API](rest-api.md) lists what a program can read.
+The [REST API](rest-api.md) lists what a program can read. AI assistants use the
+same tokens for the [MCP server](mcp.md).
 
 ## Create and revoke a token
 
@@ -89,7 +90,7 @@ tokens. Disable the account in Kadupul or revoke them.
 
 ## Limits
 
-One token can make 300 requests a minute. One client address can fail
+One token can make 300 requests a minute, REST and MCP together. One client address can fail
 authentication 30 times a minute; a working token from that address is still
 accepted. The counters are kept under `var/` on each web server, so several
 servers each apply the limits separately. Behind a proxy, configure
@@ -112,11 +113,14 @@ CGIPassAuth On
 
 Nginx passes the header with the FastCGI settings in `tests/e2e/nginx.conf`.
 
-Without a rewrite rule, the path is `/app.php/v1`. To use `/v1`, add one of
-these rules. For Nginx, before the PHP location:
+Without a rewrite rule, the paths are `/app.php/v1` and `/app.php/mcp`. To use
+`/v1` and `/mcp`, add these rules. For Nginx, before the PHP location:
 
 ```nginx
 location ^~ /v1/ {
+    rewrite ^ /app.php$uri last;
+}
+location = /mcp {
     rewrite ^ /app.php$uri last;
 }
 ```
@@ -126,13 +130,20 @@ directory, or in its `.htaccess` file where `AllowOverride FileInfo` is set:
 
 ```apache
 RewriteEngine On
-RewriteRule ^v1/ app.php [END]
+RewriteRule ^(?:v1/|mcp$) app.php [END]
 ```
 
-Below a sub-path such as `/monitor`, the Nginx rule needs the prefix twice:
-`location ^~ /monitor/v1/` and
-`rewrite ^/monitor(/v1/.*)$ /monitor/app.php$1 last;`. The Apache rule does not
-change.
+Below a sub-path such as `/monitor`, the Nginx rules need the prefix. The Apache
+rule does not change.
+
+```nginx
+location ^~ /monitor/v1/ {
+    rewrite ^/monitor(/v1/.*)$ /monitor/app.php$1 last;
+}
+location = /monitor/mcp {
+    rewrite ^ /monitor/app.php/mcp last;
+}
+```
 
 ## Upgrade and rollback
 

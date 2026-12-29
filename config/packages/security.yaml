@@ -19,9 +19,9 @@ security:
         kadupul_accounts:
             id: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\AccountUserProvider
     firewalls:
-        # ADR 0016: API tokens, from the Authorization header only.
+        # ADR 0016: API tokens, from the Authorization header only, for REST and MCP.
         api:
-            pattern: ^/v1(?:/|$)
+            pattern: ^/(?:v1|mcp)(?:/|$)
             stateless: true
             provider: kadupul_accounts
             user_checker: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\AccountUserChecker
@@ -61,7 +61,7 @@ security:
                 csrf_token_id: logout
                 invalidate_session: true
     access_control:
-        - { path: ^/v1(?:/|$), roles: IS_AUTHENTICATED_FULLY }
+        - { path: ^/(?:v1|mcp)(?:/|$), roles: IS_AUTHENTICATED_FULLY }
         - { path: ^/(?:login|login/two-factor|logout|logout/confirm)$, roles: PUBLIC_ACCESS }
         # A pending second factor (TwoFactorPendingToken) passes none of these:
         # TwoFactorPendingVoter and TwoFactorTrustResolver refuse it.
