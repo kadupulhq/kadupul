@@ -5187,21 +5187,23 @@ function api_routes_reviewed(string $root): bool
     }
 
     // API Platform also reads routes from YAML and XML files, further
-    // configuration and replaced metadata factories. None of them is reviewed.
+    // configuration, replaced metadata factories and decorated services. None of
+    // them is reviewed. A decorator of the schema, the OpenAPI document or the
+    // resource names changes no route and no access.
     foreach (glob($root . '/src/*/Infrastructure/Symfony/Api', GLOB_ONLYDIR) as $directory) {
         foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS)) as $file) {
-            if ($file->getExtension() !== 'php') {
+            if (in_array(strtolower($file->getExtension()), ['xml', 'yaml', 'yml'], true)) {
                 return false;
             }
         }
     }
-    foreach (['config' => 'api_platform', 'src' => 'ApiPlatform\\Metadata\\Resource\\Factory\\'] as $directory => $needle) {
+    foreach (['config' => '~api_platform~', 'src' => '~ApiPlatform\\\\Metadata\\\\Resource\\\\(?:Factory\\\\|\{)|AsDecorator\(\s*[\'"]api_platform\.(?!json_schema\.|openapi\.|symfony\.iri_converter\.)|loadFromExtension\(\s*[\'"]api_platform~'] as $directory => $pattern) {
         if (!is_dir($root . '/' . $directory)) {
             continue;
         }
         foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/' . $directory, FilesystemIterator::SKIP_DOTS)) as $file) {
             $relative = substr($file->getPathname(), strlen($root) + 1);
-            if (!isset(API_ROUTE_SOURCES[$relative]) && str_contains((string) file_get_contents($file->getPathname()), $needle)) {
+            if (!isset(API_ROUTE_SOURCES[$relative]) && preg_match($pattern, (string) file_get_contents($file->getPathname())) === 1) {
                 return false;
             }
         }
@@ -5248,6 +5250,57 @@ function is_api_metadata(string $root, string $name): bool
 }
 
 /**
+ * The classes, interfaces and enums in src/ that name each type as a parent.
+ *
+ * @param list<string> $sources
+ * @return array<string, list<Stmt\ClassLike>>
+ */
+function children(string $root, array $sources): array
+{
+    static $cache = [];
+    if (!isset($cache[$root])) {
+        $cache[$root] = [];
+        foreach ($sources as $path) {
+            foreach (walk(parse_file($root, $path, true) ?? []) as $class) {
+                if (!$class instanceof Stmt\ClassLike) {
+                    continue;
+                }
+                $extends = $class->extends ?? [];
+                foreach ([...(is_array($extends) ? $extends : [$extends]), ...($class->implements ?? [])] as $parent) {
+                    $cache[$root][$parent->toString()][] = $class;
+                }
+            }
+        }
+    }
+
+    return $cache[$root];
+}
+
+/**
+ * Everything in src/ that extends or implements a type, directly or not.
+ *
+ * @param list<string> $sources
+ * @return array<string, Stmt\ClassLike>
+ */
+function descendants(string $root, array $sources, string $type): array
+{
+    $found = [];
+    $pending = [$type];
+    while (($name = array_pop($pending)) !== null) {
+        foreach (children($root, $sources)[$name] ?? [] as $class) {
+            // An anonymous class has no name of its own, and nothing extends it.
+            $child = $class->namespacedName?->toString() ?? '';
+            if ($child !== '' && !isset($found[$child])) {
+                $found[$child] = $class;
+                $pending[] = $child;
+            }
+        }
+    }
+
+    return $found;
+}
+
+/**
  * The classes in src/ that implement an interface.
  *
  * @param list<string> $sources
@@ -5255,31 +5308,15 @@ function is_api_metadata(string $root, string $name): bool
  */
 function implementers(string $root, array $sources, string $interface): array
 {
-    static $cache = [];
-    $key = $root . '|' . $interface;
-    if (!isset($cache[$key])) {
-        $cache[$key] = [];
-        $short = substr((string) strrchr('\\' . $interface, '\\'), 1);
-        foreach ($sources as $path) {
-            if (!str_contains((string) file_get_contents($root . '/' . $path), $short)) {
-                continue;
-            }
-            foreach (walk(parse_file($root, $path, true) ?? []) as $class) {
-                if ($class instanceof Stmt\Class_ && in_array($interface, array_map(static fn(Name $n): string => $n->toString(), $class->implements), true)) {
-                    $cache[$key][] = $class;
-                }
-            }
-        }
-    }
-
-    return $cache[$key];
+    return array_values(array_filter(descendants($root, $sources, $interface), static fn(Stmt\ClassLike $class): bool => !$class instanceof Stmt\Interface_));
 }
 
 /**
- * The project classes that a class reaches: the types it holds, the classes it
- * creates or calls statically, and every implementation of an interface. A
- * class read only for a constant is included but not followed. The Platform
- * module is left out: it connects to the database and decides nothing.
+ * The project classes that a class reaches: every class it names, whatever
+ * extends or implements those, and for a Symfony authorization check every
+ * voter, because any of them can grant what the others refuse. A class read
+ * only for a constant is included but not followed, unless it is an enum. The
+ * Platform module is left out: it connects to the database and decides nothing.
  *
  * @param list<string> $sources
  * @return array<string, Stmt\ClassLike>
@@ -5291,27 +5328,27 @@ function reached_classes(string $root, array $sources, string $start): array
     $pending = [$start];
     while (($name = array_pop($pending)) !== null) {
         if ($name === 'Symfony\\Component\\Security\\Core\\Authorization\\AuthorizationCheckerInterface') {
-            $name = 'Kadupul\\IdentityAccess\\Infrastructure\\Symfony\\Security\\RealmVoter';
+            foreach (['VoterInterface', 'CacheableVoterInterface', 'Voter'] as $voter) {
+                array_push($pending, ...array_keys(descendants($root, $sources, 'Symfony\\Component\\Security\\Core\\Authorization\\Voter\\' . $voter)));
+            }
+            continue;
         }
         if (isset($reached[$name]) || !str_starts_with($name, 'Kadupul\\') || str_starts_with($name, 'Kadupul\\Platform\\')) {
             continue;
         }
+        array_push($pending, ...array_keys(descendants($root, $sources, $name)));
         $class = load_class($root, $name);
-        if ($class === null || $class instanceof Stmt\Interface_) {
-            foreach (implementers($root, $sources, $name) as $implementer) {
-                $pending[] = (string) $implementer->namespacedName;
-            }
-        }
         if ($class === null) {
             continue;
         }
         $reached[$name] = $class;
-        array_push($pending, ...array_values(property_types($class)));
-        foreach (walk($class->stmts) as $node) {
-            if (($node instanceof Expr\New_ || $node instanceof Expr\StaticCall) && $node->class instanceof Name) {
-                $pending[] = $node->class->toString();
-            } elseif ($node instanceof Expr\ClassConstFetch && $node->class instanceof Name) {
+        $read = [];
+        foreach (walk([$class]) as $node) {
+            if ($node instanceof Expr\ClassConstFetch && $node->class instanceof Name && !load_class($root, $node->class->toString()) instanceof Stmt\Enum_) {
                 $constants[] = $node->class->toString();
+                $read[spl_object_id($node->class)] = true;
+            } elseif ($node instanceof Name && !isset($read[spl_object_id($node)])) {
+                $pending[] = $node->toString();
             }
         }
     }
