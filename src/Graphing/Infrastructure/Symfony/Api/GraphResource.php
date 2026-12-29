@@ -38,9 +38,9 @@ use ApiPlatform\OpenApi\Model\Parameter;
             uriVariables: ['graph'],
             requirements: ['graph' => '[1-9][0-9]{0,9}'],
             name: 'api_graphs_get',
-            output: Graph::class,
+            output: ['class' => Graph::class, 'name' => 'GraphDetail'],
             provider: GraphProvider::class,
-            openapi: new Operation(operationId: 'getGraph', summary: 'Get one graph.'),
+            openapi: new Operation(operationId: 'getGraph', summary: 'Get one graph.', parameters: [new Parameter('graph', 'path', 'The number in its name.', true, schema: ['type' => 'integer', 'minimum' => 1])]),
         ),
     ],
 )]

@@ -61,8 +61,63 @@ abstract class ApiTestCase extends NativeFirewallTestCase
         $this->response = $this->kernel->handle($request);
         $this->kernel->terminate($request, $this->response);
         $body = json_decode((string) $this->response->getContent(), true);
+        if ($controller === null && $this->response->getStatusCode() === 200) {
+            $this->assertDocumented((string) parse_url($uri, PHP_URL_PATH), $body);
+        }
 
         return is_array($body) ? $body : [];
+    }
+
+    /** The body has exactly the fields and types that docs/api/openapi.json gives for the path. */
+    private function assertDocumented(string $path, mixed $body): void
+    {
+        $document = json_decode((string) file_get_contents(__DIR__ . '/../../../docs/api/openapi.json'), true, flags: JSON_THROW_ON_ERROR);
+        $template = preg_replace_callback('~^(/v1/([a-z]+)s)/[0-9]+$~', static fn(array $match): string => "$match[1]/{{$match[2]}}", $path);
+        self::assertArrayHasKey((string) $template, $document['paths'], "docs/api/openapi.json has no $path.");
+        $this->assertSchema($document['paths'][$template]['get']['responses'][200]['content']['application/json']['schema'], $body, $document['components']['schemas'], $path);
+    }
+
+    /**
+     * @param array<string, mixed> $schema
+     * @param array<string, array<string, mixed>> $schemas
+     */
+    private function assertSchema(array $schema, mixed $value, array $schemas, string $at): void
+    {
+        if (isset($schema['$ref'])) {
+            $schema = $schemas[basename($schema['$ref'])];
+        }
+        if (isset($schema['anyOf'])) {
+            // The only union is an object or null.
+            self::assertSame(['type' => 'null'], $schema['anyOf'][1], $at);
+            if ($value !== null) {
+                $this->assertSchema($schema['anyOf'][0], $value, $schemas, $at);
+            }
+
+            return;
+        }
+        $type = match (true) {
+            is_array($value) => $schema['type'] === 'array' && array_is_list($value) ? 'array' : 'object',
+            is_bool($value) => 'boolean',
+            // JSON has one kind of number: 90.0 may be written as 90.
+            is_int($value) => in_array('number', (array) $schema['type'], true) ? 'number' : 'integer',
+            is_float($value) => 'number',
+            $value === null => 'null',
+            default => 'string',
+        };
+        self::assertContains($type, (array) $schema['type'], "$at has another type.");
+        if (isset($schema['enum'])) {
+            self::assertContains($value, $schema['enum'], $at);
+        }
+        if ($type === 'array') {
+            foreach ($value as $index => $item) {
+                $this->assertSchema($schema['items'], $item, $schemas, "$at.$index");
+            }
+        } elseif ($type === 'object' && isset($schema['properties'])) {
+            self::assertSame(array_keys($schema['properties']), array_keys($value), $at);
+            foreach ($schema['properties'] as $name => $property) {
+                $this->assertSchema($property, $value[$name], $schemas, "$at.$name");
+            }
+        }
     }
 
     /** @param array<string, string> $violations message by field */

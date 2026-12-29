@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Alerting\Infrastructure\Symfony\Api;
 
+use ApiPlatform\Metadata\ApiProperty;
 use Kadupul\Alerting\Domain\Rule\BaselineDirection;
 use Kadupul\Alerting\Domain\Rule\BaselineRule;
 
@@ -24,6 +25,7 @@ final readonly class BaselineCondition
      * @param int $cycles how many polls in a row must breach
      */
     public function __construct(
+        #[ApiProperty(openapiContext: ['enum' => ['ABOVE', 'BELOW', 'BOTH']])]
         public string $direction,
         public float $deviations,
         public float $clearDeviations,

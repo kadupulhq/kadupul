@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Alerting\Infrastructure\Symfony\Api;
 
+use ApiPlatform\Metadata\ApiProperty;
 use Kadupul\Alerting\Domain\Rule\Comparator;
 use Kadupul\Alerting\Domain\Rule\ThresholdRule;
 
@@ -21,6 +22,7 @@ final readonly class ThresholdCondition
      * @param int $cycles how many polls in a row must breach
      */
     public function __construct(
+        #[ApiProperty(openapiContext: ['enum' => ['GREATER_THAN', 'GREATER_OR_EQUAL', 'LESS_THAN', 'LESS_OR_EQUAL']])]
         public string $comparator,
         public float $triggerValue,
         public float $clearValue,

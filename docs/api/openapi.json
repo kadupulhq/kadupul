@@ -1,0 +1,1523 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Kadupul API",
+        "description": "",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/",
+            "description": ""
+        }
+    ],
+    "paths": {
+        "/v1/alertRules": {
+            "get": {
+                "operationId": "listAlertRules",
+                "tags": [
+                    "AlertRule"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AlertRuleList"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is unknown or not valid.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The token is missing or does not work.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account may not do this, or the request must use HTTPS.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "How many seconds to wait.",
+                                "schema": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Any other error.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "List the alert rules the account may see, oldest first.",
+                "description": "List the alert rules the account may see, oldest first.",
+                "parameters": [
+                    {
+                        "name": "pageSize",
+                        "in": "query",
+                        "description": "How many to return. 0 means 25. More than 100 means 100.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "default": 25
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pageToken",
+                        "in": "query",
+                        "description": "The nextPageToken of the page before. The filters must be the same.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    }
+                ]
+            }
+        },
+        "/v1/devices": {
+            "get": {
+                "operationId": "listDevices",
+                "tags": [
+                    "Device"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceList"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is unknown or not valid.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The token is missing or does not work.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account may not do this, or the request must use HTTPS.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "How many seconds to wait.",
+                                "schema": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Any other error.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "List the devices the account may see, by display name.",
+                "description": "List the devices the account may see, by display name.",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "in": "query",
+                        "description": "Text in the display name, hostname, location or external ID, or a device ID.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 200
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "state",
+                        "in": "query",
+                        "description": "Only enabled devices in this state.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "DOWN",
+                                "RECOVERING",
+                                "UP",
+                                "ERROR"
+                            ]
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "disabled",
+                        "in": "query",
+                        "description": "Only devices that are disabled, or only those that are not.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "site",
+                        "in": "query",
+                        "description": "Only devices of this site, such as sites/3.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^sites/[1-9][0-9]*$"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pageSize",
+                        "in": "query",
+                        "description": "How many to return. 0 means 25. More than 100 means 100.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "default": 25
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pageToken",
+                        "in": "query",
+                        "description": "The nextPageToken of the page before. The filters must be the same.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    }
+                ]
+            }
+        },
+        "/v1/devices/{device}": {
+            "get": {
+                "operationId": "getDevice",
+                "tags": [
+                    "Device"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceDetail"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The token is missing or does not work.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account may not do this, or the request must use HTTPS.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "There is no such resource, or the account may not see it.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "How many seconds to wait.",
+                                "schema": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Any other error.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Get one device.",
+                "description": "Get one device.",
+                "parameters": [
+                    {
+                        "name": "device",
+                        "in": "path",
+                        "description": "The number in its name.",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/v1/graphs": {
+            "get": {
+                "operationId": "listGraphs",
+                "tags": [
+                    "Graph"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GraphList"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is unknown or not valid.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The token is missing or does not work.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account may not do this, or the request must use HTTPS.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "How many seconds to wait.",
+                                "schema": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Any other error.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "List the graphs the account may view, by display name.",
+                "description": "List the graphs the account may view, by display name.",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "in": "query",
+                        "description": "Text in the display name.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 200
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "device",
+                        "in": "query",
+                        "description": "Only graphs of this device, such as devices/7.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^devices/[1-9][0-9]*$"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pageSize",
+                        "in": "query",
+                        "description": "How many to return. 0 means 25. More than 100 means 100.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "default": 25
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pageToken",
+                        "in": "query",
+                        "description": "The nextPageToken of the page before. The filters must be the same.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    }
+                ]
+            }
+        },
+        "/v1/graphs/{graph}": {
+            "get": {
+                "operationId": "getGraph",
+                "tags": [
+                    "Graph"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Graph"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The token is missing or does not work.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account may not do this, or the request must use HTTPS.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "There is no such resource, or the account may not see it.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "How many seconds to wait.",
+                                "schema": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Any other error.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Get one graph.",
+                "description": "Get one graph.",
+                "parameters": [
+                    {
+                        "name": "graph",
+                        "in": "path",
+                        "description": "The number in its name.",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "style": "simple",
+                        "explode": false
+                    }
+                ]
+            }
+        },
+        "/v1/incidents": {
+            "get": {
+                "operationId": "listIncidents",
+                "tags": [
+                    "Incident"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/IncidentList"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is unknown or not valid.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The token is missing or does not work.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account may not do this, or the request must use HTTPS.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "How many seconds to wait.",
+                                "schema": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Any other error.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "List the alert incidents the account may see, newest first.",
+                "description": "List the alert incidents the account may see, newest first.",
+                "parameters": [
+                    {
+                        "name": "active",
+                        "in": "query",
+                        "description": "Only incidents that have not ended, or only those that have.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pageSize",
+                        "in": "query",
+                        "description": "How many to return. 0 means 25. More than 100 means 100.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "default": 25
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pageToken",
+                        "in": "query",
+                        "description": "The nextPageToken of the page before. The filters must be the same.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    }
+                ]
+            }
+        },
+        "/v1/openapi.json": {
+            "get": {
+                "operationId": "getOpenApi",
+                "tags": [
+                    "OpenApi"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The token is missing or does not work.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account may not do this, or the request must use HTTPS.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "How many seconds to wait.",
+                                "schema": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Any other error.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Get this document."
+            }
+        },
+        "/v1/sites": {
+            "get": {
+                "operationId": "listSites",
+                "tags": [
+                    "Site"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SiteList"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is unknown or not valid.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The token is missing or does not work.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account may not do this, or the request must use HTTPS.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "How many seconds to wait.",
+                                "schema": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Any other error.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "List the sites, by display name.",
+                "description": "List the sites, by display name.",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "in": "query",
+                        "description": "Text in the display name, city, region or country.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 200
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pageSize",
+                        "in": "query",
+                        "description": "How many to return. 0 means 25. More than 100 means 100.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "default": 25
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pageToken",
+                        "in": "query",
+                        "description": "The nextPageToken of the page before. The filters must be the same.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "AlertRule": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "description": "the resource name, such as alertRules/5",
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "TYPE_UNSPECIFIED",
+                            "THRESHOLD",
+                            "BASELINE"
+                        ]
+                    },
+                    "deviceDisplayName": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "dataSourceId": {
+                        "type": "integer"
+                    },
+                    "rrdName": {
+                        "type": "string"
+                    },
+                    "threshold": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/ThresholdCondition"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "baseline": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/BaselineCondition"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "activeIncident": {
+                        "description": "the resource name of its incident that has not ended, such as incidents/3",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "name",
+                    "type",
+                    "deviceDisplayName",
+                    "dataSourceId",
+                    "rrdName",
+                    "threshold",
+                    "baseline",
+                    "activeIncident"
+                ]
+            },
+            "AlertRuleList": {
+                "type": "object",
+                "properties": {
+                    "alertRules": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AlertRule"
+                        }
+                    },
+                    "nextPageToken": {
+                        "description": "null on the last page",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "alertRules",
+                    "nextPageToken"
+                ]
+            },
+            "BaselineCondition": {
+                "type": "object",
+                "properties": {
+                    "direction": {
+                        "description": "the sides of the expected range that breach",
+                        "type": "string",
+                        "enum": [
+                            "ABOVE",
+                            "BELOW",
+                            "BOTH"
+                        ]
+                    },
+                    "deviations": {
+                        "description": "how many standard deviations from the mean breach",
+                        "type": "number"
+                    },
+                    "clearDeviations": {
+                        "description": "how many an open incident must come back within to end",
+                        "type": "number"
+                    },
+                    "deviationFloor": {
+                        "description": "the least standard deviation used",
+                        "type": "number"
+                    },
+                    "minSamples": {
+                        "description": "how many earlier weeks must have values",
+                        "type": "integer"
+                    },
+                    "cycles": {
+                        "description": "how many polls in a row must breach",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "direction",
+                    "deviations",
+                    "clearDeviations",
+                    "deviationFloor",
+                    "minSamples",
+                    "cycles"
+                ]
+            },
+            "Device": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "description": "the resource name, such as devices/7",
+                        "type": "string"
+                    },
+                    "displayName": {
+                        "type": "string"
+                    },
+                    "hostname": {
+                        "type": "string"
+                    },
+                    "state": {
+                        "type": "string",
+                        "enum": [
+                            "STATE_UNSPECIFIED",
+                            "DOWN",
+                            "RECOVERING",
+                            "UP",
+                            "ERROR"
+                        ]
+                    },
+                    "disabled": {
+                        "description": "whether polling is turned off; the state is then the last one recorded",
+                        "type": "boolean"
+                    },
+                    "location": {
+                        "type": "string"
+                    },
+                    "externalId": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "name",
+                    "displayName",
+                    "hostname",
+                    "state",
+                    "disabled",
+                    "location",
+                    "externalId"
+                ]
+            },
+            "DeviceDetail": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "description": "the resource name, such as devices/7",
+                        "type": "string"
+                    },
+                    "displayName": {
+                        "type": "string"
+                    },
+                    "hostname": {
+                        "type": "string"
+                    },
+                    "state": {
+                        "type": "string",
+                        "enum": [
+                            "STATE_UNSPECIFIED",
+                            "DOWN",
+                            "RECOVERING",
+                            "UP",
+                            "ERROR"
+                        ]
+                    },
+                    "disabled": {
+                        "description": "whether polling is turned off; the state is then the last one recorded",
+                        "type": "boolean"
+                    },
+                    "location": {
+                        "type": "string"
+                    },
+                    "externalId": {
+                        "type": "string"
+                    },
+                    "site": {
+                        "description": "the resource name of its site, such as sites/3",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "siteDisplayName": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "name",
+                    "displayName",
+                    "hostname",
+                    "state",
+                    "disabled",
+                    "location",
+                    "externalId",
+                    "site",
+                    "siteDisplayName"
+                ]
+            },
+            "DeviceList": {
+                "type": "object",
+                "properties": {
+                    "devices": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Device"
+                        }
+                    },
+                    "nextPageToken": {
+                        "description": "null on the last page",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "devices",
+                    "nextPageToken"
+                ]
+            },
+            "Error": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "object",
+                        "properties": {
+                            "code": {
+                                "type": "integer",
+                                "description": "The HTTP status."
+                            },
+                            "message": {
+                                "type": "string"
+                            },
+                            "status": {
+                                "type": "string",
+                                "enum": [
+                                    "INVALID_ARGUMENT",
+                                    "UNAUTHENTICATED",
+                                    "PERMISSION_DENIED",
+                                    "NOT_FOUND",
+                                    "RESOURCE_EXHAUSTED",
+                                    "INTERNAL",
+                                    "UNAVAILABLE"
+                                ]
+                            },
+                            "details": {
+                                "type": "array",
+                                "description": "Only when a parameter is not valid.",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "@type": {
+                                            "type": "string"
+                                        },
+                                        "fieldViolations": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "field": {
+                                                        "type": "string"
+                                                    },
+                                                    "description": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "field",
+                                                    "description"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "@type",
+                                        "fieldViolations"
+                                    ]
+                                }
+                            }
+                        },
+                        "required": [
+                            "code",
+                            "message",
+                            "status"
+                        ]
+                    }
+                },
+                "required": [
+                    "error"
+                ]
+            },
+            "Graph": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "description": "the resource name, such as graphs/7",
+                        "type": "string"
+                    },
+                    "displayName": {
+                        "type": "string"
+                    },
+                    "device": {
+                        "description": "the resource name of its device, such as devices/3",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "graphTemplateDisplayName": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "width": {
+                        "description": "in pixels",
+                        "type": "integer"
+                    },
+                    "height": {
+                        "description": "in pixels",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "name",
+                    "displayName",
+                    "device",
+                    "graphTemplateDisplayName",
+                    "width",
+                    "height"
+                ]
+            },
+            "GraphList": {
+                "type": "object",
+                "properties": {
+                    "graphs": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Graph"
+                        }
+                    },
+                    "nextPageToken": {
+                        "description": "null on the last page",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "graphs",
+                    "nextPageToken"
+                ]
+            },
+            "Incident": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "description": "the resource name, such as incidents/3",
+                        "type": "string"
+                    },
+                    "state": {
+                        "type": "string",
+                        "enum": [
+                            "STATE_UNSPECIFIED",
+                            "OPEN",
+                            "ACKNOWLEDGED",
+                            "CLOSED",
+                            "ORPHANED"
+                        ]
+                    },
+                    "alertRule": {
+                        "description": "the resource name of its rule, or null when the rule is gone or the account may not see it",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "dataSourceId": {
+                        "description": "the data source the incident opened on",
+                        "type": "integer"
+                    },
+                    "rrdName": {
+                        "type": "string"
+                    },
+                    "openTime": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "endTime": {
+                        "description": "null while the incident is active",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "acknowledgeTime": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "acknowledgedBy": {
+                        "description": "the username of the account that acknowledged it, or null when that account is gone",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "name",
+                    "state",
+                    "alertRule",
+                    "dataSourceId",
+                    "rrdName",
+                    "openTime",
+                    "endTime",
+                    "acknowledgeTime",
+                    "acknowledgedBy"
+                ]
+            },
+            "IncidentList": {
+                "type": "object",
+                "properties": {
+                    "incidents": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Incident"
+                        }
+                    },
+                    "nextPageToken": {
+                        "description": "null on the last page",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "incidents",
+                    "nextPageToken"
+                ]
+            },
+            "Site": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "description": "the resource name, such as sites/3",
+                        "type": "string"
+                    },
+                    "displayName": {
+                        "type": "string"
+                    },
+                    "city": {
+                        "type": "string"
+                    },
+                    "region": {
+                        "type": "string"
+                    },
+                    "country": {
+                        "type": "string"
+                    },
+                    "visibleDeviceCount": {
+                        "description": "how many of its devices the account may see",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "name",
+                    "displayName",
+                    "city",
+                    "region",
+                    "country",
+                    "visibleDeviceCount"
+                ]
+            },
+            "SiteList": {
+                "type": "object",
+                "properties": {
+                    "sites": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Site"
+                        }
+                    },
+                    "nextPageToken": {
+                        "description": "null on the last page",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "sites",
+                    "nextPageToken"
+                ]
+            },
+            "ThresholdCondition": {
+                "type": "object",
+                "properties": {
+                    "comparator": {
+                        "type": "string",
+                        "enum": [
+                            "GREATER_THAN",
+                            "GREATER_OR_EQUAL",
+                            "LESS_THAN",
+                            "LESS_OR_EQUAL"
+                        ]
+                    },
+                    "triggerValue": {
+                        "type": "number"
+                    },
+                    "clearValue": {
+                        "description": "the value that must be passed for an open incident to end",
+                        "type": "number"
+                    },
+                    "cycles": {
+                        "description": "how many polls in a row must breach",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "comparator",
+                    "triggerValue",
+                    "clearValue",
+                    "cycles"
+                ]
+            }
+        },
+        "responses": {},
+        "parameters": {},
+        "examples": {},
+        "requestBodies": {},
+        "headers": {},
+        "securitySchemes": {
+            "apiToken": {
+                "type": "http",
+                "description": "A token from the API Tokens page of an account.",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "security": [
+        {
+            "apiToken": []
+        }
+    ],
+    "tags": [],
+    "webhooks": {}
+}

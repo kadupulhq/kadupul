@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Alerting\Infrastructure\Symfony\Api;
 
+use ApiPlatform\Metadata\ApiProperty;
 use Kadupul\Alerting\Application\ReadModel\IncidentView;
 
 /** An alert incident. Times are RFC 3339 in UTC. */
@@ -27,8 +28,11 @@ final readonly class Incident
         public ?string $alertRule,
         public int $dataSourceId,
         public string $rrdName,
+        #[ApiProperty(openapiContext: ['format' => 'date-time'])]
         public ?string $openTime,
+        #[ApiProperty(openapiContext: ['format' => 'date-time'])]
         public ?string $endTime,
+        #[ApiProperty(openapiContext: ['format' => 'date-time'])]
         public ?string $acknowledgeTime,
         public ?string $acknowledgedBy,
     ) {}

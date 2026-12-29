@@ -42,7 +42,7 @@ use ApiPlatform\OpenApi\Model\Parameter;
             name: 'api_devices_get',
             output: DeviceDetail::class,
             provider: DeviceProvider::class,
-            openapi: new Operation(operationId: 'getDevice', summary: 'Get one device.'),
+            openapi: new Operation(operationId: 'getDevice', summary: 'Get one device.', parameters: [new Parameter('device', 'path', 'The number in its name.', true, schema: ['type' => 'integer', 'minimum' => 1])]),
         ),
     ],
 )]
