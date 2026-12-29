@@ -863,6 +863,91 @@ for (const method of ["querySelectorAll", "normalize"]) {
   });
 }
 
+test("DOMPurify table reorder check tolerates a form-associated querySelectorAll clobber", async ({
+  page,
+}) => {
+  await page.setContent(
+    '<form id="clobber-target"><b>a{</b><i>{b</i><table><tbody><tr><td>cell</td></tr></tbody></table><img onerror="window.__unsafe = true"></form><input form="clobber-target" name="querySelectorAll">',
+  );
+  await load(page, "purify.js");
+  const result = await page.evaluate(() => {
+    const form = document.getElementById("clobber-target");
+    const clobbered = typeof form.querySelectorAll !== "function";
+    let message = "";
+    try {
+      DOMPurify.sanitize(form, { IN_PLACE: true, SAFE_FOR_TEMPLATES: true });
+    } catch (error) {
+      message = error.message;
+    }
+    return {
+      clobbered,
+      message,
+      text: form.textContent,
+      handlers: Element.prototype.querySelectorAll.call(form, "[onerror]")
+        .length,
+    };
+  });
+  expect(result).toEqual({
+    clobbered: true,
+    message: "",
+    text: "a {bcell",
+    handlers: 0,
+  });
+});
+
+for (const tree of ["shadow", "template"]) {
+  test(`DOMPurify sanitizes ${tree} selectedcontent again after the walk`, async ({
+    page,
+  }) => {
+    await load(page, "purify.js");
+    const result = await page.evaluate((tree) => {
+      const root = document.createElement("div");
+      let fragment;
+      if (tree === "shadow") {
+        fragment = root.attachShadow({ mode: "open" });
+      } else {
+        const template = document.createElement("template");
+        root.append(template);
+        fragment = template.content;
+      }
+      const mirror = document.createElement("selectedcontent");
+      const last = document.createElement("span");
+      fragment.append(mirror, last);
+      DOMPurify.addHook("afterSanitizeElements", (node) => {
+        // Stands in for the engine copying an option the walk has not reached.
+        if (node === last)
+          mirror.innerHTML =
+            '<b>copy</b><img onerror="unsafe()"><iframe></iframe>';
+      });
+      DOMPurify.sanitize(root, {
+        IN_PLACE: true,
+        ADD_TAGS: ["selectedcontent"],
+      });
+      DOMPurify.removeAllHooks();
+      return {
+        text: mirror.textContent,
+        handlers: mirror.querySelectorAll("[onerror]").length,
+        frames: mirror.querySelectorAll("iframe").length,
+      };
+    }, tree);
+    expect(result).toEqual({ text: "copy", handlers: 0, frames: 0 });
+  });
+}
+
+test("DOMPurify scrubs an in-place text node", async ({ page }) => {
+  await load(page, "purify.js");
+  const result = await page.evaluate(() => {
+    const text = document.createTextNode("a{{unsafe}}b");
+    const returned = DOMPurify.sanitize(text, {
+      IN_PLACE: true,
+      SAFE_FOR_TEMPLATES: true,
+    });
+    return { same: returned === text, data: text.data };
+  });
+  // Upstream drops everything before a closing marker as well.
+  expect(result).toEqual({ same: true, data: " b" });
+});
+
 for (const fragment of ["%", "%E0%A4%A", "panel%20two"]) {
   test(`tabs tolerate encoded or malformed fragments: ${fragment}`, async ({
     page,
@@ -948,7 +1033,7 @@ test("DOMPurify keeps harmless markup and strips executable HTML and SVG", async
     };
   });
   expect(result).toEqual({
-    version: "3.5.1",
+    version: "3.5.2",
     text: "safe",
     scripts: 0,
     handlers: 0,
