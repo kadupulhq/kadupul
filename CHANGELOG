@@ -119,7 +119,7 @@ Cacti CHANGELOG
 -security: Generate the CSP nonce when the security headers are sent, before any page output; when no secure random source works the request ends with an error page and a log entry instead of a page that stops partway through (#342)
 -issue: Keep CSV export bounds on one clock snapshot and trim samples beyond an unaligned requested end, retaining complete rows and empty-window metadata (#1092)
 -issue: Take the SpikeKill windowed standard-deviation mean from the samples around the window (#1034), and ignore unknown samples and empty data source limits when building and applying its cutoffs (#1095)
--issue: Stop a PHP deprecation message in the poller when a script prints nothing and popen is disabled
+-issue: Stop PHP deprecation messages when an ICMP ping prints nothing, and when a poller script prints nothing and popen is disabled
 -issue: Match percentile ranks to RRDtool for small samples, low percentiles and half-rank boundaries without changing CSV headers (#1092)
 -security: Create a local RRDfile under a temporary name in its directory and rename it into place, so a symbolic link that appears at the path is replaced rather than written through; applies to the poller, Boost and realtime. With RRDCACHED_ADDRESS set, rrdcached must create files on the filesystem Cacti reads; a daemon that writes to another host or filesystem leaves no local temporary file and the create is reported as failed (#740)
 -security: Quote the RRDfile path in the RRDtool create and update commands, as fetch already does; with the RRDtool proxy a path that cannot be sent as one bare argument is refused and its samples stay queued (#768)
