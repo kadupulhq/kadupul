@@ -35,6 +35,44 @@ final class VisibilitySql
     }
 
     /**
+     * What each policy allows, one entry per policy: a graph is visible when
+     * every clause of any alternative of any policy holds.
+     *
+     * @param list<array<string, mixed>> $policies rows selected by USER_POLICY and GROUP_POLICY
+     * @return list<non-empty-list<non-empty-list<VisibilityClause>>>
+     */
+    public static function rule(int $mode, array $policies): array
+    {
+        $rule = [];
+        foreach ($policies as $policy) {
+            $rawId = $policy['id'];
+            $id = is_int($rawId) || is_string($rawId) ? (int) $rawId : 0;
+            $clause = static function (VisibilitySubject $subject, mixed $default) use ($policy, $id): VisibilityClause {
+                $default = is_int($default) || is_string($default) ? (int) $default : 0;
+                if (!in_array($default, [1, 2], true)) {
+                    throw new \RuntimeException('Unsupported visibility policy.');
+                }
+
+                return new VisibilityClause($subject, $policy['kind'] !== 'user', $id, $default === 1);
+            };
+            $graph = $clause(VisibilitySubject::Graph, $policy['policy_graphs']);
+            $device = $clause(VisibilitySubject::Device, $policy['policy_hosts']);
+            $template = $clause(VisibilitySubject::GraphTemplate, $policy['policy_graph_templates']);
+            $rule[] = match ($mode) {
+                1 => [[$graph], [$device], [$template]],
+                2 => [[$graph], [$device, $template]],
+                3 => [[$graph], [$device]],
+                4 => [[$graph], [$template]],
+                default => throw new \RuntimeException('Unsupported visibility policy.'),
+            };
+        }
+
+        return $rule;
+    }
+
+    /**
+     * The rule as SQL text, with the host table as "h" and graph_local as "gl".
+     *
      * @param list<array<string, mixed>> $policies rows selected by USER_POLICY and GROUP_POLICY
      * @param null|\Closure(string): string $exceptions turns an exception
      *        subquery into the SQL list placed inside IN (...); an empty
@@ -42,32 +80,28 @@ final class VisibilitySql
      */
     public static function predicate(int $mode, array $policies, ?\Closure $exceptions = null): string
     {
-        $predicates = [];
-        foreach ($policies as $policy) {
-            $table = $policy['kind'] === 'user' ? 'user_auth_perms' : 'user_auth_group_perms';
-            $column = $policy['kind'] === 'user' ? 'user_id' : 'group_id';
-            $rawId = $policy['id'];
-            $id = is_int($rawId) || is_string($rawId) ? (int) $rawId : 0;
-            $clauses = [];
-            foreach ([['gl.id', 1, 'policy_graphs'], ['h.id', 3, 'policy_hosts'], ['gl.graph_template_id', 4, 'policy_graph_templates']] as [$field, $type, $key]) {
-                $rawDefault = $policy[$key];
-                $default = is_int($rawDefault) || is_string($rawDefault) ? (int) $rawDefault : 0;
-                if (!in_array($default, [1, 2], true)) {
-                    throw new \RuntimeException('Unsupported visibility policy.');
-                }
-                $operator = $default === 1 ? 'NOT IN' : 'IN';
-                $subquery = "SELECT item_id FROM $table WHERE $column = $id AND type = $type";
-                $items = $exceptions === null ? $subquery : $exceptions($subquery);
-                $clauses[] = $items === '' ? ($default === 1 ? '1 = 1' : '1 = 0') : "$field $operator ($items)";
+        $sql = static function (VisibilityClause $clause) use ($exceptions): string {
+            $holder = $clause->isGroup ? 'group' : 'user';
+            $subquery = 'SELECT item_id FROM user_auth_' . ($clause->isGroup ? 'group_' : '') . "perms WHERE {$holder}_id = $clause->holderId AND type = {$clause->subject->value}";
+            $items = $exceptions === null ? $subquery : $exceptions($subquery);
+            if ($items === '') {
+                return $clause->allowsByDefault ? '1 = 1' : '1 = 0';
             }
-            [$graph, $device, $template] = $clauses;
-            $predicates[] = match ($mode) {
-                1 => "($graph OR $device OR $template)",
-                2 => "($graph OR ($device AND $template))",
-                3 => "($graph OR $device)",
-                4 => "($graph OR $template)",
-                default => throw new \RuntimeException('Unsupported visibility policy.'),
+            $field = match ($clause->subject) {
+                VisibilitySubject::Graph => 'gl.id',
+                VisibilitySubject::Device => 'h.id',
+                VisibilitySubject::GraphTemplate => 'gl.graph_template_id',
             };
+
+            return $field . ($clause->allowsByDefault ? ' NOT IN (' : ' IN (') . $items . ')';
+        };
+        $predicates = [];
+        foreach (self::rule($mode, $policies) as $alternatives) {
+            $predicates[] = '(' . implode(' OR ', array_map(static function (array $clauses) use ($sql): string {
+                $all = implode(' AND ', array_map($sql, $clauses));
+
+                return count($clauses) === 1 ? $all : "($all)";
+            }, $alternatives)) . ')';
         }
 
         return $predicates === [] ? '1 = 0' : implode(' OR ', $predicates);
