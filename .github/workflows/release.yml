@@ -25,7 +25,7 @@ jobs:
   # every scope the reusable jobs need has to be granted here.
   release:
     needs: offline-bundle
-    uses: kadupulhq/.github/.github/workflows/release.yml@2f20091a5d273de45df0fb60659eabe3a4a91990 # hosted-only authenticated builder inputs
+    uses: kadupulhq/.github/.github/workflows/release.yml@57c7558986120a04e0a870c5db54e4d6a22a3626 # hosted-only authenticated builder inputs
     permissions:
       contents: write     # create the release and upload its assets
       packages: write     # push the image, its signature and its attestation
