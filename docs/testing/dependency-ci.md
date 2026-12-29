@@ -107,7 +107,7 @@ changes by reverting the consumer commit; never delete a package digest still
 referenced by supported revisions. This work changes main only; LTS keeps its
 existing registry configuration.
 
-Actionlint 1.7.12 and Semgrep 1.187.0 run as native, pinned tools. The scanner
+Actionlint 1.7.12 and Semgrep 1.190.0 run as native, pinned tools. The scanner
 lock includes patched PyJWT 2.15.1 and uses mise's Python 3.12.12 with
 `tests/tools/requirements-semgrep.txt`. Regenerate the lock from
 `requirements-semgrep.in` using pip-tools 7.5.1 with
@@ -123,10 +123,21 @@ exactly 1.29.0. Published Semgrep 1.181.0 retains that pin. An isolated
 Python 3.12.12 pip dry run rejected Semgrep 1.179.0 plus MCP 1.30.0 with
 `ResolutionImpossible`. [Upstream #11992](https://github.com/semgrep/semgrep/issues/11992)
 tracks the dependency update. The MCP pin and Dependabot alert 17 remain unchanged
-by the scanner update; SDK remediation is still pending. The current lock
-(`semgrep==1.187.0`) still contains `mcp==1.29.0`; the version details in the
-previous paragraph are from 2026-10-19. Alert 17 was dismissed on 2026-10-29 as
-not used.
+by the scanner update; SDK remediation is still pending. Alert 17 was dismissed
+on 2026-10-29 as not used.
+
+As of 2026-12-28 the lock contains Semgrep 1.190.0, the newest release. It moves
+OpenTelemetry to 1.45.3, past the 1.45.2 fix for
+[GHSA-mf5v-w3w3-f6cg](https://github.com/advisories/GHSA-mf5v-w3w3-f6cg). Two pins
+still block patched versions:
+
+- `mcp==1.29.0` is required exactly, and the fixes start at 1.30.0. Semgrep uses
+  the SDK for its `semgrep mcp` server command. CI runs only `semgrep scan`.
+- `wcmatch~=8.3` is required, and the fixes start at 11.2 and 13.0.0. `semgrep scan`
+  uses it to choose files. The published issues are slow matches on crafted file
+  names, so the worst case is a slow scan, which the job's 20-minute limit stops.
+
+Recheck both when a new Semgrep release changes its requirements.
 
 The security workflow runs `semgrep scan`; it does not start the stateful MCP
 Streamable HTTP server described by the advisory. This limits the demonstrated
