@@ -15,7 +15,7 @@ use Kadupul\Alerting\Application\Query\AlertingAccessDenied;
 use Kadupul\Alerting\Application\Query\ListIncidents;
 use Kadupul\Platform\Contract\Api\ListRequest;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpKernel\Exception\HttpException;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 /** @implements ProviderInterface<IncidentList> */
 final readonly class IncidentListProvider implements ProviderInterface
@@ -30,7 +30,8 @@ final readonly class IncidentListProvider implements ProviderInterface
         try {
             $page = ($this->incidents)($list->choice('active', ['true' => true, 'false' => false]), $list->window->offset, $list->window->limit);
         } catch (AlertingAccessDenied $error) {
-            throw new HttpException($error->unauthenticated ? 401 : 403, previous: $error);
+            // The firewall has already accepted the token.
+            throw new AccessDeniedHttpException(previous: $error);
         }
 
         return new IncidentList(array_map(Incident::from(...), $page->rows), $list->window->next($page->hasNext));

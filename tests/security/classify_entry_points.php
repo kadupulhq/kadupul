@@ -5149,8 +5149,8 @@ function session_realms(string $root, array $files): array
 // The REST API (ADR 0016). API Platform builds these routes from #[ApiResource]
 // classes. The api firewall admits only a working API token, the one controller
 // repeats that with #[IsGranted], and the use case behind each provider decides
-// what the account may read. The row holds the provider's digest, so a changed
-// provider shows as drift.
+// what the account may read. The row holds one digest of the provider, its use
+// case and the access adapters, so a change to any of them shows as drift.
 const API_ROUTE_SOURCES = [
     'config/packages/security.yaml' => '0e6aeeade52654d8225182bdf57c272cf0189ec58cefb53b3e1c3f17ed09976f', // gitleaks:allow
     'config/packages/api_platform.yaml' => '487082baf210826f510513a96adbbbe6ec7969f5146dac88631b056103fa531c', // gitleaks:allow
@@ -5164,9 +5164,10 @@ const API_ROUTE_SOURCES = [
     'src/IdentityAccess/Application/Command/AuthenticateApiToken.php' => 'da69ac747a553999f395f6cfce2522b97a399481f8bfbf7116fae468ff8d8303', // gitleaks:allow
     'src/Platform/Infrastructure/Symfony/Api/ApiPlatformConfiguration.php' => '0383eec3d0bac0206f3c45fac54491221da3e0f7de2744cf69852aa3a7469038', // gitleaks:allow
     'src/Platform/Infrastructure/Symfony/Api/ApiResourceRoutes.php' => '55b27532a555e7b7b42befc67222465410dd85c347f7269001134c265e6ef3bc', // gitleaks:allow
-    'src/Platform/Infrastructure/Symfony/Controller/ApiResourceController.php' => '3149e8066682c566b62fc5c12606443642ebafa89acf3f64d04936974e7e50f9', // gitleaks:allow
+    'src/Platform/Infrastructure/Symfony/Controller/ApiResourceController.php' => '49008a4ca9818d6fffe488ba5fc576deea8ba986c98a679eb2dc1cbeaf01dae4', // gitleaks:allow
     'src/Platform/Infrastructure/Symfony/Controller/OpenApiController.php' => 'fb2df0cae2c116b39d2ecf2e7a83549ee02b44ac11cd34bbe99df9359220add4', // gitleaks:allow
 ];
+const API_METADATA = 'ApiPlatform\\Metadata\\';
 const API_RESOURCE_ATTRIBUTE = 'ApiPlatform\\Metadata\\ApiResource';
 const API_READ_OPERATION = 'ApiPlatform\\Metadata\\Get';
 const API_OPERATION_ARGUMENTS = ['uriTemplate', 'uriVariables', 'requirements', 'name', 'output', 'provider', 'openapi'];
@@ -5206,21 +5207,97 @@ function named_arguments(array $arguments): ?array
     return $named;
 }
 
+/** Whether API Platform reads this class attribute as a resource or an operation. */
+function is_api_metadata(string $root, string $name): bool
+{
+    for ($depth = 0; $depth < 10 && !str_starts_with($name, API_METADATA); $depth++) {
+        $class = load_class($root, $name);
+        if (!$class instanceof Stmt\Class_ || $class->extends === null) {
+            return false;
+        }
+        $name = $class->extends->toString();
+    }
+
+    return true;
+}
+
+/**
+ * The classes in src/ that implement an interface.
+ *
+ * @param list<string> $sources
+ * @return list<Stmt\ClassLike>
+ */
+function implementers(string $root, array $sources, string $interface): array
+{
+    static $cache = [];
+    $key = $root . '|' . $interface;
+    if (!isset($cache[$key])) {
+        $cache[$key] = [];
+        $short = substr((string) strrchr('\\' . $interface, '\\'), 1);
+        foreach ($sources as $path) {
+            if (!str_contains((string) file_get_contents($root . '/' . $path), $short)) {
+                continue;
+            }
+            foreach (walk(parse_file($root, $path, true) ?? []) as $class) {
+                if ($class instanceof Stmt\Class_ && in_array($interface, array_map(static fn(Name $n): string => $n->toString(), $class->implements), true)) {
+                    $cache[$key][] = $class;
+                }
+            }
+        }
+    }
+
+    return $cache[$key];
+}
+
+/**
+ * The code that decides who may read an operation: its provider, the use case
+ * the provider calls, and each adapter of the use case's access port. Null when
+ * a use case has no access port, or no adapter for it.
+ *
+ * @param list<string> $sources
+ */
+function api_access_digest(string $root, array $sources, Stmt\ClassLike $provider): ?string
+{
+    $code = [$provider];
+    $guarded = false;
+    foreach (property_types($provider) as $type) {
+        $useCase = load_class($root, $type);
+        if (!$useCase instanceof Stmt\Class_) {
+            return null;
+        }
+        $code[] = $useCase;
+        $adapters = [];
+        foreach (property_types($useCase) as $port) {
+            if (str_ends_with($port, 'Access')) {
+                array_push($adapters, ...implementers($root, $sources, $port));
+            }
+        }
+        if ($adapters === []) {
+            return null;
+        }
+        array_push($code, ...$adapters);
+        $guarded = true;
+    }
+
+    return $guarded ? digest($code) : null;
+}
+
 /**
  * One row for each operation of an #[ApiResource]. Only a Get whose path, name
  * and provider are literal is read; anything else is an unknown entry point.
  *
+ * @param list<string> $sources
  * @return list<array{string, string, string}>
  */
-function api_resource_rows(string $root, string $path, Node\Attribute $attribute): array
+function api_resource_rows(string $root, array $sources, string $path, Node\Attribute $attribute): array
 {
     $file = basename($path);
     $arguments = named_arguments($attribute->args);
     $operations = $arguments['operations'] ?? null;
-    if ($arguments === null || !$operations instanceof Expr\Array_ || $operations->items === []
+    if ($attribute->name->toString() !== API_RESOURCE_ATTRIBUTE || $arguments === null || !$operations instanceof Expr\Array_ || $operations->items === []
         || array_diff(array_keys($arguments), ['shortName', 'operations']) !== []
         || preg_match('~^src/[A-Za-z]+/Infrastructure/Symfony/Api/[A-Za-z]+Resource\.php$~', $path) !== 1) {
-        return [['app.php/v1', 'unknown', 'unreviewed #[ApiResource] in ' . $file]];
+        return [['app.php/v1', 'unknown', 'unreviewed API Platform attribute in ' . $file]];
     }
     $reviewed = api_routes_reviewed($root);
     $rows = [];
@@ -5237,9 +5314,10 @@ function api_resource_rows(string $root, string $path, Node\Attribute $attribute
             $rows[] = ['app.php/v1', 'unknown', 'unreviewed operation in ' . $file];
             continue;
         }
-        $rows[] = ['app.php/v1' . $uri->value, $reviewed ? 'symfony:' . $name->value : 'unknown',
-            $reviewed ? 'methods=GET; API token firewall; ' . $provider->name . ' reviewed at ' . digest($provider->stmts)
-                : 'API firewall or controller changed'];
+        $access = $reviewed ? api_access_digest($root, $sources, $provider) : null;
+        $rows[] = ['app.php/v1' . $uri->value, $access !== null ? 'symfony:' . $name->value : 'unknown',
+            $access !== null ? 'methods=GET; API token firewall; ' . $provider->name . ', its use case and access check reviewed at ' . $access
+                : 'API firewall or controller changed, or a use case without an access check'];
     }
 
     return $rows;
@@ -5365,8 +5443,8 @@ function symfony_routes(string $root, array $files): array
             }
             foreach ($class->attrGroups as $group) {
                 foreach ($group->attrs as $attribute) {
-                    if ($attribute->name->toString() === API_RESOURCE_ATTRIBUTE) {
-                        array_push($rows, ...api_resource_rows($root, $path, $attribute));
+                    if (is_api_metadata($root, $attribute->name->toString())) {
+                        array_push($rows, ...api_resource_rows($root, $sources, $path, $attribute));
                     }
                     if (is_route($attribute)) {
                         $found++;

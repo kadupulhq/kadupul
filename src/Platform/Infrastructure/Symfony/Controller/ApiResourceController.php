@@ -32,6 +32,11 @@ final readonly class ApiResourceController
 
     public function __invoke(Request $request): Response
     {
+        // API Platform cannot read an empty header. It means the same as none.
+        if (trim((string) $request->headers->get('Accept')) === '') {
+            $request->headers->remove('Accept');
+        }
+
         return ($this->operations)($request);
     }
 }

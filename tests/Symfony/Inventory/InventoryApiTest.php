@@ -171,7 +171,7 @@ test('an account without device administration is refused', function (string $ur
     $this->get($uri, 2);
     $this->assertError(403, 'PERMISSION_DENIED');
     $this->get($uri, 3);
-    expect($this->response()->getStatusCode())->toBeIn([401, 403]);
+    expect($this->response()->getStatusCode())->toBe(403);
     $this->get($uri, null);
     $this->assertError(401, 'UNAUTHENTICATED');
 })->with(['/v1/devices', '/v1/devices/7', '/v1/sites']);

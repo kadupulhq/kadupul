@@ -17,7 +17,7 @@ use Kadupul\Inventory\Application\ReadModel\DeviceSummary;
 use Kadupul\Inventory\Domain\DeviceListCriteria;
 use Kadupul\Platform\Contract\Api\ListRequest;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpKernel\Exception\HttpException;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 /** @implements ProviderInterface<DeviceList> */
 final readonly class DeviceListProvider implements ProviderInterface
@@ -40,7 +40,8 @@ final readonly class DeviceListProvider implements ProviderInterface
         try {
             $page = ($this->devices)($criteria);
         } catch (InventoryAccessDenied $error) {
-            throw new HttpException($error->unauthenticated ? 401 : 403, previous: $error);
+            // The firewall has already accepted the token.
+            throw new AccessDeniedHttpException(previous: $error);
         }
 
         return new DeviceList(

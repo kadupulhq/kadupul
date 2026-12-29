@@ -1375,12 +1375,15 @@ def verify_api_route_pins():
     count = 0
     resource = 'src/Inventory/Infrastructure/Symfony/Api/DeviceResource.php'
     provider = 'src/Inventory/Infrastructure/Symfony/Api/DeviceProvider.php'
+    use_case = 'src/Inventory/Application/Query/FindDeviceDetails.php'
+    access = 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php'
     entries = {'app.php/v1/devices': 'symfony:api_devices_list',
                'app.php/v1/devices/{device}': 'symfony:api_devices_get',
                'app.php/v1/openapi.json': 'symfony:api_openapi'}
     with tempfile.TemporaryDirectory(prefix='api-route-pins-') as directory:
         root = tree(directory)
-        for path in paths + [resource, provider, provider.replace('DeviceProvider', 'DeviceListProvider')]:
+        for path in paths + [resource, provider, provider.replace('DeviceProvider', 'DeviceListProvider'),
+                             use_case, use_case.replace('FindDeviceDetails', 'ListDevices'), access]:
             (root / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(project / path, root / path)
         admitted = run(root, [])
@@ -1408,6 +1411,15 @@ def verify_api_route_pins():
         one = 'app.php/v1/devices/{device}'
         changed(provider, 'the use case call removed', lambda text: text.replace('($this->devices)((int) $id)', 'null'),
                 lambda rows: rows.get(one) != admitted[one])
+        changed(use_case, 'the access check removed from the use case',
+                lambda text: text.replace('$this->access->consoleActor()', 'new Actor(1)'),
+                lambda rows: rows.get(one) != admitted[one])
+        changed(use_case, 'a use case without an access port',
+                lambda text: text.replace('ConsoleAccess $access', 'DeviceDetailsReader $access'),
+                lambda rows: rows.get(one, ('missing',))[0] == 'unknown')
+        changed(access, 'another access adapter',
+                lambda text: text.replace('function canManageDevices(', 'function canManageAnything('),
+                lambda rows: rows.get(one) != admitted[one])
         for label, old, text in (
             ('a write operation', "new Get(\n            uriTemplate: '/devices/{device}'", "new Delete(\n            uriTemplate: '/devices/{device}'"),
             ('another controller', "name: 'api_devices_get',", "name: 'api_devices_get', controller: Open::class,"),
@@ -1422,6 +1434,19 @@ def verify_api_route_pins():
         if run(root, []).get('app.php/v1', ('missing',))[0] != 'unknown':
             failures.append('an API resource outside the reviewed directories was not reported')
         moved.unlink()
+        extra = root / 'src/Inventory/Infrastructure/Symfony/Api/OpenThing.php'
+        base = root / 'src/Inventory/Infrastructure/Symfony/Api/OpenResourceBase.php'
+        base.write_text('<?php\nnamespace Kadupul\\Inventory\\Infrastructure\\Symfony\\Api;\n'
+                        'class OpenResourceBase extends \\ApiPlatform\\Metadata\\ApiResource {}\n')
+        for label, attribute in (('an operation attribute alone', '\\ApiPlatform\\Metadata\\Get'),
+                                 ('a subclass of the resource attribute', 'OpenResourceBase')):
+            extra.write_text('<?php\nnamespace Kadupul\\Inventory\\Infrastructure\\Symfony\\Api;\n'
+                             '#[' + attribute + "(uriTemplate: '/open', name: 'open')]\nfinal class OpenThing {}\n")
+            count += 1
+            if run(root, []).get('app.php/v1', ('missing',))[0] != 'unknown':
+                failures.append('an API resource was not reported: ' + label)
+        extra.unlink()
+        base.unlink()
     return failures, count
 
 

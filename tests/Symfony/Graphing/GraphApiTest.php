@@ -71,7 +71,7 @@ test('the graph view realm is the one that counts', function (): void {
     $this->get('/v1/graphs', 2);
     expect($this->response()->getStatusCode())->toBe(200);
     $this->get('/v1/devices', 2);
-    expect($this->response()->getStatusCode())->toBeIn([401, 403]);
+    expect($this->response()->getStatusCode())->toBe(403);
     foreach (['/v1/graphs', '/v1/graphs/1'] as $uri) {
         $this->get($uri, 3);
         $this->assertError(403, 'PERMISSION_DENIED');
@@ -92,4 +92,11 @@ test('a hidden, deleted or missing graph is the same refusal', function (): void
         $this->assertError(404, 'NOT_FOUND');
         expect((string) $this->response()->getContent())->toBe($missing);
     }
+});
+
+test('an empty Accept header asks for nothing in particular', function (): void {
+    $this->get('/v1/graphs', accept: '');
+
+    expect($this->response()->getStatusCode())->toBe(200)
+        ->and($this->response()->headers->get('Content-Type'))->toStartWith('application/json');
 });

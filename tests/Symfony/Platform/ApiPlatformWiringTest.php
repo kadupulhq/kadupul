@@ -50,3 +50,13 @@ test('an error page outside the API does not change', function (string $accept):
         ->and($response->headers->get('Content-Type'))->toStartWith('text/html')
         ->and((string) $response->getContent())->toContain('<html');
 })->with(['text/html', 'application/json', 'application/ld+json', '*/*']);
+
+test('a failed query is a 503 for each database library', function (\Throwable $error): void {
+    $this->get('/v1/graphs', controller: static fn(): never => throw $error);
+
+    $this->assertError(503, 'UNAVAILABLE');
+    expect((string) $this->response()->getContent())->not->toContain('secret_table');
+})->with([
+    'PDO' => [new \PDOException('no secret_table')],
+    'DBAL' => [new \Doctrine\DBAL\Exception\InvalidArgumentException('no secret_table')],
+]);

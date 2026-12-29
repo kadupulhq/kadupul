@@ -14,6 +14,9 @@ not return graph images or measured values.
 
 1. [Create a token](api-tokens.md#create-and-revoke-a-token) for the account
    the program will read as. It sees what that account sees.
+   Display preferences do not apply: graphs of disabled devices are listed even
+   if the account hides them on its pages, and so are graphs of an account
+   without the list view.
 2. Check the [web server settings](api-tokens.md#web-server). Without a rewrite
    rule, put `/app.php` before `/v1` in every address below.
 3. Keep the token out of the command line, where other users of the computer can

@@ -50,6 +50,6 @@ final readonly class ApiExceptionSubscriber implements EventSubscriberInterface
 
             return;
         }
-        $event->setResponse(($error instanceof DatabaseException ? ApiError::Unavailable : ApiError::Internal)->response());
+        $event->setResponse(($error instanceof DatabaseException || $error instanceof \PDOException ? ApiError::Unavailable : ApiError::Internal)->response());
     }
 }

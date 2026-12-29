@@ -173,8 +173,8 @@ test('each list needs its own realm and the console', function (): void {
         ->and($status('incidents', 10))->toBe(403)
         ->and($status('alertRules', 11))->toBe(403)
         ->and($status('incidents', 11))->toBe(200)
-        ->and($status('alertRules', 12))->toBeIn([401, 403])
-        ->and($status('incidents', 12))->toBeIn([401, 403])
+        ->and($status('alertRules', 12))->toBe(403)
+        ->and($status('incidents', 12))->toBe(403)
         ->and($status('incidents', null))->toBe(401)
         ->and($status('alertRules', null))->toBe(401);
 });

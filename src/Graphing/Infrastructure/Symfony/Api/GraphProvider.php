@@ -13,7 +13,7 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
 use Kadupul\Graphing\Application\Query\FindVisibleGraph;
 use Kadupul\Graphing\Application\Query\GraphViewDenied;
-use Symfony\Component\HttpKernel\Exception\HttpException;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 /** @implements ProviderInterface<Graph> */
 final readonly class GraphProvider implements ProviderInterface
@@ -27,7 +27,8 @@ final readonly class GraphProvider implements ProviderInterface
         try {
             $graph = is_numeric($id) ? ($this->graphs)((int) $id) : null;
         } catch (GraphViewDenied $error) {
-            throw new HttpException($error->unauthenticated ? 401 : 403, previous: $error);
+            // The firewall has already accepted the token.
+            throw new AccessDeniedHttpException(previous: $error);
         }
 
         return $graph === null ? null : Graph::from($graph);
