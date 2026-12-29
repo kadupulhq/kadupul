@@ -15,7 +15,6 @@ installation. The [versioning policy](../VERSIONING.md) distinguishes the
 ## Install and operate
 
 - [Upgrading](../UPGRADING.md): steps an operator or plugin author must take
-- [Model-driven monitoring](model-driven-monitoring.md) and its [architecture decision records](adr/README.md)
 - [Native alerting](alerting.md) ([ADR 0011](adr/0011-native-alert-evaluation.md))
 - [Legacy JavaScript libraries for plugins](plugin-legacy-javascript.md)
 - [Translations on Symfony pages](translations.md)
@@ -25,6 +24,24 @@ installation. The [versioning policy](../VERSIONING.md) distinguishes the
 - [Security headers](security-headers.md)
 - [API tokens](api-tokens.md)
 - [Asset management pilot](asset-management.md)
+
+## Evaluate the collector pilot
+
+The model-driven collector is disabled. Keep the current poller in charge of
+RRD updates. You can evaluate the pilot without connecting a device or
+opening a production listener.
+
+1. Check the [implementation status](model-driven-monitoring.md#status) and
+   [Cacti compatibility](model-driven-monitoring.md#cacti-compatibility).
+2. Read the [defense reference architecture](architecture/defense-reference-architecture.md)
+   for the DoD and NSA guidance behind the design. The
+   [traceability matrix](architecture/collector-assurance.md#traceability-matrix)
+   maps each Zero Trust pillar to code, tests and outstanding work.
+3. [Run the local checks](architecture/collector-assurance.md#verify-the-pilot-locally)
+   to test plan activation, sample intake and mutual TLS separately.
+4. Review the [threat model](architecture/collector-assurance.md#threat-model)
+   and [rollout and rollback criteria](architecture/collector-assurance.md#audit-and-rollout)
+   before considering a site trial.
 
 ## Trace a request or command
 

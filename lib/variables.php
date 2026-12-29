@@ -260,7 +260,7 @@ function expand_title($host_id, $snmp_query_id, $snmp_index, $title)
 {
     if ((strstr($title, '|')) && (!empty($host_id))) {
         if (($snmp_query_id != '0') && ($snmp_index != '')) {
-            $title = substitute_snmp_query_data(null_out_substitutions(substitute_host_data($title, '|', '|', $host_id)), $host_id, $snmp_query_id, $snmp_index, read_config_option('max_data_query_field_length'));
+            $title = substitute_snmp_query_data(null_out_substitutions(substitute_host_data($title, '|', '|', $host_id)), $host_id, $snmp_query_id, $snmp_index, read_config_option('max_data_query_field_length'), true);
         } else {
             $title = null_out_substitutions(substitute_host_data($title, '|', '|', $host_id));
         }
@@ -339,8 +339,9 @@ function substitute_host_data($string, $l_escape_string, $r_escape_string, $host
    @arg $snmp_query_id - (int) the data query ID to match
    @arg $snmp_index - the data query index to match
    @arg $max_chars - the maximum number of characters to substitute
+   @arg $allow_empty - replace known blank fields when rendering, preserving suggested-value fallbacks otherwise
    @returns - the original string with all of the variable substitutions made */
-function substitute_snmp_query_data($string, $host_id, $snmp_query_id, $snmp_index, $max_chars = 0)
+function substitute_snmp_query_data($string, $host_id, $snmp_query_id, $snmp_index, $max_chars = 0, $allow_empty = false)
 {
     if ($host_id > 0) {
         $snmp_cache_data = db_fetch_assoc_prepared(
@@ -364,16 +365,22 @@ function substitute_snmp_query_data($string, $host_id, $snmp_query_id, $snmp_ind
 
     if (cacti_sizeof($snmp_cache_data)) {
         foreach ($snmp_cache_data as $data) {
-            if (trim($data['field_value']) != '') {
-                if ($max_chars > 0) {
-                    $data['field_value'] = substr($data['field_value'], 0, $max_chars);
+            $value = (string) $data['field_value'];
+
+            if (trim($value) === '') {
+                if (!$allow_empty) {
+                    continue;
                 }
 
-                $string = stri_replace('|query_' . $data['field_name'] . '|', $data['field_value'], $string);
+                $value = '';
+            } elseif ($max_chars > 0) {
+                $value = substr($value, 0, $max_chars);
+            }
 
-                if (strpos($string, 'query_') === false) {
-                    break;
-                }
+            $string = stri_replace('|query_' . $data['field_name'] . '|', $value, $string);
+
+            if (stripos($string, '|query_') === false) {
+                break;
             }
         }
     }

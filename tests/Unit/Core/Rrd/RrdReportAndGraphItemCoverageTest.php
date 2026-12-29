@@ -63,3 +63,27 @@ test('a graph passes on only the text alignments RRDtool knows and numeric rule 
         ->and($command)->not->toContain('--bogus')
         ->and($command)->toContain('VRULE:1700001800');
 });
+
+test('an automatic window ignores the cached poll and expands a graph-level query field', function (): void {
+    $graph = rrd_characterization_graph();
+    $items = [
+        rrd_characterization_item(1, 'AREA', rrd_characterization_ds('traffic_in') + ['hex' => '00CF00', 'text_format' => 'In |query_ifSpeed|']),
+        rrd_characterization_item(2, 'COMMENT', ['text_format' => 'Speed |query_ifSpeed|']),
+    ];
+    $output = rrd_characterization_run($this, [
+        'coverage_contract' => 'rrd-observed-window',
+        'files' => ['router_traffic_11.rrd'],
+        'rrd_cfs' => ['AVERAGE', 'MIN', 'MAX', 'LAST'],
+        'options' => ['poller_lastrun_1' => '1699999990'] + rrd_characterization_options(),
+        'db' => rrd_characterization_graph_db($graph, $items),
+        'calls' => [[
+            'fn' => 'rrdtool_function_graph',
+            'clock_time' => 1700000000,
+            'clock_argument' => 6,
+            'args' => [7, 0, ['graph_start' => -3600, 'graph_end' => 0, 'print_source' => true], false, [], 0],
+        ]],
+    ]);
+    // There is no live poll in this fixture. The graph should use the interval, not the cached timestamp.
+    $command = html_entity_decode($output['results'][0]['printed'], ENT_QUOTES | ENT_HTML5);
+    expect($command)->toContain('In 1000000000')->toContain('Speed 1000000000')->toContain("--end='-300'");
+});

@@ -1,0 +1,1 @@
+- Graph titles and labels render blank data query fields as empty text. Automatic graph end times follow the latest completed poll.

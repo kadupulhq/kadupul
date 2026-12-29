@@ -1,0 +1,1 @@
+- Skip input source checks for output-only SNMP query fields.

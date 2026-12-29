@@ -55,17 +55,17 @@ final readonly class DiscoveredDeviceResultsController
             return new Response($translator->trans(self::UNAVAILABLE, [], 'automation'), 502, self::HEADERS);
         }
         try {
-            // The list's own search rules; the export takes only its text filter.
+            // Export every row matching the list's text and OS filters, independent of pagination.
             $query = $request->query->all();
-            if (array_diff(array_keys($query), ['filter']) !== []) {
+            if (array_diff(array_keys($query), ['filter', 'os']) !== []) {
                 throw new \InvalidArgumentException(self::INVALID);
             }
-            $filter = ListFilters::fromQuery(ListScreen::DiscoveredDevices, $query)->filter;
+            $filters = ListFilters::fromQuery(ListScreen::DiscoveredDevices, $query);
         } catch (\InvalidArgumentException) {
             return new Response($translator->trans(self::INVALID, [], 'automation'), 400, self::HEADERS);
         }
         try {
-            $rows = $store->export($filter);
+            $rows = $store->export($filters->filter, $filters->extra['os']);
             // Read the first row before any byte is sent, so a failed query is still a clean error.
             /** @var \Iterator<array{hostname: string, ip: string, sysName: string, sysLocation: string, sysContact: string, sysDescr: string, os: string, sysUptime: int, snmp: bool, up: bool}> $rows */
             $rows = $rows instanceof \Iterator ? $rows : new \ArrayIterator(is_array($rows) ? $rows : iterator_to_array($rows));

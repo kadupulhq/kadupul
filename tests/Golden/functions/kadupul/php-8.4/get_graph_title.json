@@ -58,18 +58,13 @@
     {
       "args": [1],
       "id": "data_query_variables",
-      "note": "query_ variables come from host_snmp_cache; an empty field value is skipped",
+      "note": "A cached empty ifAlias renders as an empty value in the graph title",
       "prelude": [
         "UPDATE graph_local SET snmp_query_id = 1, snmp_index = 'eth0' WHERE id = 1",
         "UPDATE graph_templates_graph SET title = '|host_description| - |query_ifDescr| - |query_ifAlias|' WHERE local_graph_id = 1",
         "INSERT INTO host_snmp_cache (host_id, snmp_query_id, field_name, field_value, snmp_index, oid) VALUES (1, 1, 'ifDescr', 'eth0 uplink', 'eth0', ''), (1, 1, 'ifAlias', '', 'eth0', '')"
       ],
-      "result": {
-        "returned": {
-          "type": "string",
-          "value": "Local Linux Machine - eth0 uplink - |query_ifAlias|"
-        }
-      }
+      "result": {"returned": {"type": "string", "value": "Local Linux Machine - eth0 uplink - "}}
     },
     {
       "args": [1],

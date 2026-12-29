@@ -1,0 +1,1 @@
+- Keep zoom and refresh on the selected graph archive, ignore late responses and preserve a ready Midwinter theme.

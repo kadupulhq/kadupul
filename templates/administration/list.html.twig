@@ -37,9 +37,10 @@ SPDX-License-Identifier: GPL-2.0-or-later
 {% if screen.value == 'rrd-candidates' %}<p>{{ 'This view reads the last recorded scan. Refresh and cleanup use the existing RRD Cleaner.'|trans }}</p>{% endif %}
 <p>
     {% if screen.value == 'discovered-devices' %}
-    {# The export follows the list's search; Purge asks for confirmation and an optional Network. #}
+    {% set export_filters = filters.filter is same as('') ? {} : {filter: filters.filter} %}
+    {% if filters.os is not same as('-1') %}{% set export_filters = export_filters|merge({os: filters.os}) %}{% endif %}
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed routes; the filter is URL encoded by path(). #}
-    <a href="{{ path('automation_discovered_device_export', filters.filter is same as('') ? {} : {filter: filters.filter}) }}">{{ 'Export'|trans({}, 'automation') }}</a>
+    <a href="{{ path('automation_discovered_device_export', export_filters) }}">{{ 'Export'|trans({}, 'automation') }}</a>
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
     <a href="{{ path('automation_discovered_device_purge') }}">{{ 'Purge'|trans({}, 'automation') }}</a>
     {% elseif native and native.create is defined %}
@@ -68,7 +69,14 @@ SPDX-License-Identifier: GPL-2.0-or-later
 <form method="get" action="{{ path(route) }}" class="filterTable">
     <label for="filter">{{ 'Search'|trans }}</label>
     <input id="filter" name="filter" value="{{ filters.filter }}" maxlength="255">
-    {% if screen.value == 'device-templates' %}
+    {% if screen.value == 'discovered-devices' %}
+    <label for="os">{{ 'OS'|trans }}</label>
+    <select id="os" name="os">
+        <option value="-1"{% if filters.os is same as('-1') %} selected{% endif %}>{{ 'All'|trans }}</option>
+        {% if filters.os is not same as('-1') and (choices.os ?? {})[filters.os] is not defined %}<option value="{{ filters.os }}" selected>{{ filters.os }}</option>{% endif %}
+        {% for os in choices.os ?? {} %}<option value="{{ os }}"{% if filters.os is same as(os) %} selected{% endif %}>{{ os }}</option>{% endfor %}
+    </select>
+    {% elseif screen.value == 'device-templates' %}
     {# The old page's own filters, kept under their old parameter names: a device class, a graph template and the devices-in-use switch. #}
     <label for="class">{{ 'Class'|trans }}</label>
     <select id="class" name="class">
