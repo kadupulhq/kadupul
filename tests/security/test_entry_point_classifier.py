@@ -1458,6 +1458,7 @@ def verify_api_route_pins():
             ('src/Inventory/Infrastructure/Symfony/Api/nested/open.xml', '<resources/>\n'),
             ('config/packages/open.yaml', 'api_platform:\n    mapping: {}\n'),
             ('config/routes/open.yaml', 'open:\n    resource: .\n    type: api_platform\n'),
+            ('config/services/open.yaml', "services:\n    Open:\n        decorates: 'security.access.decision_manager'\n"),
             ('src/Inventory/Infrastructure/OpenMetadata.php',
              '<?php\nnamespace Kadupul\\Inventory\\Infrastructure;\n'
              'use ApiPlatform\\Metadata\\Resource\\Factory\\ResourceMetadataCollectionFactoryInterface;\n'
@@ -1502,6 +1503,7 @@ def verify_api_access_reach():
     """A /v1 row changes with any code that decides what the account may read."""
     project = Path(__file__).resolve().parents[2]
     failures = []
+    everywhere = ('/alertRules', '/devices', '/devices/{device}', '/graphs', '/graphs/{graph}', '/incidents', '/openapi.json', '/sites')
     cases = (
         ('src/Alerting/Infrastructure/Dbal/AlertingRealmCheck.php', ('/alertRules', '/incidents')),
         ('src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php', ('/graphs', '/graphs/{graph}')),
@@ -1511,6 +1513,12 @@ def verify_api_access_reach():
         ('src/IdentityAccess/Infrastructure/Symfony/Security/ResourceAccessVoter.php', ('/graphs',)),
         # Read only for a constant.
         ('src/Alerting/Application/DeliverNotifications.php', ('/incidents',)),
+        # The token check stands before every route, the API document included.
+        ('src/IdentityAccess/Domain/ApiToken/ApiToken.php', everywhere),
+        ('src/IdentityAccess/Domain/User.php', everywhere),
+        ('src/IdentityAccess/Infrastructure/Persistence/DbalApiTokenStore.php', everywhere),
+        ('src/IdentityAccess/Infrastructure/Persistence/DbalPasswordCredentialStore.php', everywhere),
+        ('src/IdentityAccess/Infrastructure/Symfony/Security/TwoFactor/TwoFactorTrustResolver.php', everywhere),
     )
     # Each construct is added to the graph query, then the code behind it changes.
     query = 'src/Graphing/Infrastructure/Persistence/DbalVisibleGraphs.php'
@@ -1528,6 +1536,9 @@ def verify_api_access_reach():
         ('an enum method', opened + 'enum OpenScope { case Open;' + body.removeprefix(' {'), member, '    public function scope(): bool { return OpenScope::Open->open(); }\n' + member),
         ('a voter outside the module', opened.replace('Graphing\\Infrastructure\\Persistence', 'Platform\\Infrastructure\\Symfony')
          + 'class OpenScope extends \\Symfony\\Component\\Security\\Core\\Authorization\\Voter\\Voter' + body, '', ''),
+        ('a decorated security service', opened.replace('Graphing\\Infrastructure\\Persistence', 'Platform\\Infrastructure\\Symfony')
+         + "#[\\Symfony\\Component\\DependencyInjection\\Attribute\\AsDecorator('security.access.decision_manager')]\n"
+         + 'class OpenScope' + body, '', ''),
     )
     with tempfile.TemporaryDirectory(prefix='api-access-reach-') as directory:
         root = Path(directory) / 'project'
@@ -1535,7 +1546,7 @@ def verify_api_access_reach():
         shutil.copytree(project, root, symlinks=True, ignore=lambda folder, names: [
             name for name in names if (Path(folder) == project and name in skip) or name == 'vendor'])
         files = sorted(str(path.relative_to(root)) for path in (root / 'src').rglob('*.php')
-                       if 'Controller' not in path.parts)
+                       if 'Controller' not in path.parts or path.name == 'OpenApiController.php')
 
         def rows():
             return {row[0]: (row[1], row[2]) for row in inventory.classify(root, files, [])}
@@ -1567,7 +1578,7 @@ def verify_api_access_reach():
                 continue
             else:
                 (root / query).write_text(original.replace(old, new, 1))
-            scope = platform if label == 'a voter outside the module' else module
+            scope = platform if label in ('a voter outside the module', 'a decorated security service') else module
             (root / scope).write_text(declaration)
             first = rows().get('app.php/v1/graphs', ('missing',))
             (root / scope).write_text(declaration.replace('false', 'true'))

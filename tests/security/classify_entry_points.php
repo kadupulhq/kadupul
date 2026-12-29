@@ -5149,9 +5149,9 @@ function session_realms(string $root, array $files): array
 // The REST API (ADR 0016). API Platform builds these routes from #[ApiResource]
 // classes. The api firewall admits only a working API token, the one controller
 // repeats that with #[IsGranted], and the use case behind each provider decides
-// what the account may read. The row holds one digest of the provider and the
-// project code it reaches, so a change to an access check, a query or the
-// visibility rule shows as drift.
+// what the account may read. Each row holds a digest of the token check and one
+// of the provider, both with the project code they reach, so a change to a token
+// rule, an access check, a query or the visibility rule shows as drift.
 const API_ROUTE_SOURCES = [
     'config/packages/security.yaml' => '0e6aeeade52654d8225182bdf57c272cf0189ec58cefb53b3e1c3f17ed09976f', // gitleaks:allow
     'config/packages/api_platform.yaml' => '487082baf210826f510513a96adbbbe6ec7969f5146dac88631b056103fa531c', // gitleaks:allow
@@ -5198,7 +5198,7 @@ function api_routes_reviewed(string $root): bool
         }
     }
     $sources = [
-        'config' => [['php', 'xml', 'yaml', 'yml'], '~api_platform~'],
+        'config' => [['php', 'xml', 'yaml', 'yml'], '~api_platform|decorates\s*[:=]\s*[\'"]?security\.~'],
         'src' => [['php'], '~ApiPlatform\\\\Metadata\\\\(?:\{[^}]*\b)?Resource(?:\\\\(?:Factory\b|\{)|\s*[;,}]|\s+as\b)'
             . '|AsDecorator\([^)\]]*[\'"]api_platform\.(?!json_schema\.|openapi\.|symfony\.iri_converter\.)'
             . '|loadFromExtension\(\s*[\'"]api_platform~'],
@@ -5319,33 +5319,34 @@ function implementers(string $root, array $sources, string $interface): array
 }
 
 /**
- * The project classes that a class reaches: every class it names, whatever
+ * The project classes that some classes reach: every class they name, whatever
  * extends or implements those, and for a Symfony authorization check every
  * voter, because any of them can grant what the others refuse. A class read
  * only for a constant is included but not followed, unless it is an enum. The
- * Platform module is left out, except for a voter: it connects to the database and
- * decides nothing.
+ * Platform module is left out, except for a voter or a class to start from: it
+ * connects to the database and reads settings, and holds no access rule.
  *
  * @param list<string> $sources
+ * @param list<string> $start
  * @return array<string, Stmt\ClassLike>
  */
-function reached_classes(string $root, array $sources, string $start): array
+function reached_classes(string $root, array $sources, array $start): array
 {
     $reached = [];
     $constants = [];
-    $voters = [];
-    $pending = [$start];
+    $included = array_fill_keys($start, true);
+    $pending = $start;
     while (($name = array_pop($pending)) !== null) {
         if ($name === 'Symfony\\Component\\Security\\Core\\Authorization\\AuthorizationCheckerInterface' || $name === 'Symfony\\Bundle\\SecurityBundle\\Security') {
             foreach (['VoterInterface', 'CacheableVoterInterface', 'Voter'] as $voter) {
                 foreach (array_keys(descendants($root, $sources, 'Symfony\\Component\\Security\\Core\\Authorization\\Voter\\' . $voter)) as $class) {
-                    $voters[$class] = true;
+                    $included[$class] = true;
                     $pending[] = $class;
                 }
             }
             continue;
         }
-        if (isset($reached[$name]) || !str_starts_with($name, 'Kadupul\\') || (!isset($voters[$name]) && str_starts_with($name, 'Kadupul\\Platform\\'))) {
+        if (isset($reached[$name]) || !str_starts_with($name, 'Kadupul\\') || (!isset($included[$name]) && str_starts_with($name, 'Kadupul\\Platform\\'))) {
             continue;
         }
         array_push($pending, ...array_keys(descendants($root, $sources, $name)));
@@ -5402,7 +5403,55 @@ function api_access_digest(string $root, array $sources, Stmt\ClassLike $provide
         $guarded = true;
     }
 
-    return $guarded ? digest(array_values(reached_classes($root, $sources, (string) $provider->namespacedName))) : null;
+    return $guarded ? digest(array_values(reached_classes($root, $sources, [(string) $provider->namespacedName]))) : null;
+}
+
+/**
+ * The code that decides whether a token works: the reviewed classes of the api
+ * firewall, every voter, every class that decorates a Symfony security service,
+ * and everything they reach, down to the queries.
+ *
+ * @param list<string> $sources
+ */
+function api_token_digest(string $root, array $sources): string
+{
+    static $cache = [];
+    if (!isset($cache[$root])) {
+        $start = ['Symfony\\Component\\Security\\Core\\Authorization\\AuthorizationCheckerInterface'];
+        foreach (array_keys(API_ROUTE_SOURCES) as $path) {
+            if (str_starts_with($path, 'src/IdentityAccess/')) {
+                $start[] = 'Kadupul\\' . strtr(substr($path, strlen('src/'), -strlen('.php')), '/', '\\');
+            }
+        }
+        foreach ($sources as $path) {
+            foreach (walk(parse_file($root, $path, true) ?? []) as $class) {
+                if ($class instanceof Stmt\Class_ && $class->namespacedName !== null && decorates_security($class)) {
+                    $start[] = $class->namespacedName->toString();
+                }
+            }
+        }
+        $cache[$root] = digest(array_values(reached_classes($root, $sources, $start)));
+    }
+
+    return $cache[$root];
+}
+
+/** Whether a class replaces a Symfony security service. A name that is not literal counts. */
+function decorates_security(Stmt\Class_ $class): bool
+{
+    foreach ($class->attrGroups as $group) {
+        foreach ($group->attrs as $attribute) {
+            if ($attribute->name->toString() !== 'Symfony\\Component\\DependencyInjection\\Attribute\\AsDecorator') {
+                continue;
+            }
+            $service = $attribute->args[0]->value ?? null;
+            if ($service === null || !is_string_node($service) || str_starts_with($service->value, 'security.')) {
+                return true;
+            }
+        }
+    }
+
+    return false;
 }
 
 /**
@@ -5439,7 +5488,7 @@ function api_resource_rows(string $root, array $sources, string $path, Node\Attr
         }
         $access = $reviewed ? api_access_digest($root, $sources, $provider) : null;
         $rows[] = ['app.php/v1' . $uri->value, $access !== null ? 'symfony:' . $name->value : 'unknown',
-            $access !== null ? 'methods=GET; API token firewall; ' . $provider->name . ' and the project code it reaches reviewed at ' . $access
+            $access !== null ? 'methods=GET; API token firewall reviewed at ' . api_token_digest($root, $sources) . '; ' . $provider->name . ' and the project code it reaches reviewed at ' . $access
                 : 'API firewall or controller changed, or a use case without an access check'];
     }
 
@@ -5672,7 +5721,7 @@ function symfony_routes(string $root, array $files): array
                             $valid = $path === 'src/Platform/Infrastructure/Symfony/Controller/OpenApiController.php'
                                 && $route['path'] === '/v1/openapi.json' && api_routes_reviewed($root);
                             $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:api_openapi' : 'unknown',
-                                $valid ? $route['detail'] . '; API token firewall; the document of the API, without data'
+                                $valid ? $route['detail'] . '; API token firewall reviewed at ' . api_token_digest($root, $sources) . '; the document of the API, without data'
                                     : 'API firewall or controller changed'];
                             continue;
                         }
