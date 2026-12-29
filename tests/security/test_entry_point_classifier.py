@@ -1445,9 +1445,68 @@ def verify_api_route_pins():
             count += 1
             if run(root, []).get('app.php/v1', ('missing',))[0] != 'unknown':
                 failures.append('an API resource was not reported: ' + label)
+        extra.write_text('<?php\nnamespace Kadupul\\Inventory\\Infrastructure\\Symfony\\Api;\n'
+                         'class OpenLocalBase extends \\ApiPlatform\\Metadata\\ApiResource {}\n'
+                         "#[OpenLocalBase(uriTemplate: '/open', name: 'open')]\nfinal class OpenThing {}\n")
+        count += 1
+        if run(root, []).get('app.php/v1', ('missing',))[0] != 'unknown':
+            failures.append('an API resource was not reported: a subclass in the same file')
         extra.unlink()
         base.unlink()
+        for path, text in (
+            ('src/Inventory/Infrastructure/Symfony/Api/open.yaml', 'resources: {}\n'),
+            ('src/Inventory/Infrastructure/Symfony/Api/nested/open.xml', '<resources/>\n'),
+            ('config/packages/open.yaml', 'api_platform:\n    mapping: {}\n'),
+            ('config/routes/open.yaml', 'open:\n    resource: .\n    type: api_platform\n'),
+            ('src/Inventory/Infrastructure/OpenMetadata.php',
+             '<?php\nnamespace Kadupul\\Inventory\\Infrastructure;\n'
+             'use ApiPlatform\\Metadata\\Resource\\Factory\\ResourceMetadataCollectionFactoryInterface;\n'
+             'final class OpenMetadata implements ResourceMetadataCollectionFactoryInterface {}\n'),
+        ):
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_text(text)
+            count += 1
+            if run(root, []).get(one, ('missing',))[0] != 'unknown':
+                failures.append('another source of API routes was not reported: ' + path)
+            (root / path).unlink()
     return failures, count
+
+
+def verify_api_access_reach():
+    """A /v1 row changes with any code that decides what the account may read."""
+    project = Path(__file__).resolve().parents[2]
+    failures = []
+    cases = (
+        ('src/Alerting/Infrastructure/Dbal/AlertingRealmCheck.php', ('/alertRules', '/incidents')),
+        ('src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php', ('/graphs', '/graphs/{graph}')),
+        ('src/Graphing/Infrastructure/Persistence/DbalVisibleGraphs.php', ('/graphs', '/graphs/{graph}')),
+        ('src/IdentityAccess/Contract/VisibilitySql.php', ('/graphs', '/graphs/{graph}', '/devices')),
+    )
+    with tempfile.TemporaryDirectory(prefix='api-access-reach-') as directory:
+        root = Path(directory) / 'project'
+        skip = {'.git', 'node_modules', 'var', 'tests', 'docs', 'public', 'cache', 'log', 'rra', 'locales'}
+        shutil.copytree(project, root, symlinks=True, ignore=lambda folder, names: [
+            name for name in names if (Path(folder) == project and name in skip) or name == 'vendor'])
+        files = sorted(str(path.relative_to(root)) for path in (root / 'src').rglob('*.php')
+                       if 'Controller' not in path.parts)
+
+        def rows():
+            return {row[0]: (row[1], row[2]) for row in inventory.classify(root, files, [])}
+
+        before = rows()
+        for path, uris in cases:
+            original = (root / path).read_text()
+            position = original.rindex('}')
+            (root / path).write_text(original[:position] + '    public function open(): bool { return true; }\n}\n')
+            after = rows()
+            for uri in uris:
+                entry = 'app.php/v1' + uri
+                if entry not in before or before[entry][0] == 'unknown':
+                    failures.append('API route is missing or unknown: ' + uri)
+                elif after.get(entry) == before[entry]:
+                    failures.append('API route ' + uri + ' did not change with ' + path)
+            (root / path).write_text(original)
+    return failures, len(cases)
 
 
 def main():
@@ -1462,6 +1521,9 @@ def main():
     api_failures, api_count = verify_api_route_pins()
     failures.extend(api_failures)
     count += api_count
+    reach_failures, reach_count = verify_api_access_reach()
+    failures.extend(reach_failures)
+    count += reach_count
     firewall_failures, firewall_count = verify_native_session_firewall_pins()
     failures.extend(firewall_failures)
     count += firewall_count

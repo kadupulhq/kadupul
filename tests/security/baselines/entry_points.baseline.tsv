@@ -521,14 +521,14 @@ app.php/utilities/system/database-status	symfony:platform_diagnostics_database_s
 app.php/utilities/system/php	symfony:platform_diagnostics_php	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
 app.php/utilities/system/poller-cache	symfony:platform_diagnostics_poller_cache	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
 app.php/utilities/system/summary	symfony:platform_diagnostics_summary	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
-app.php/v1/alertRules	symfony:api_alert_rules_list	methods=GET; API token firewall; AlertRuleListProvider, its use case and access check reviewed at 15b911c8662c
-app.php/v1/devices	symfony:api_devices_list	methods=GET; API token firewall; DeviceListProvider, its use case and access check reviewed at cb73c1ec6978
-app.php/v1/devices/{device}	symfony:api_devices_get	methods=GET; API token firewall; DeviceProvider, its use case and access check reviewed at 5590858be9f8
-app.php/v1/graphs	symfony:api_graphs_list	methods=GET; API token firewall; GraphListProvider, its use case and access check reviewed at 54e9e0201e25
-app.php/v1/graphs/{graph}	symfony:api_graphs_get	methods=GET; API token firewall; GraphProvider, its use case and access check reviewed at 9c0f98439a9f
-app.php/v1/incidents	symfony:api_incidents_list	methods=GET; API token firewall; IncidentListProvider, its use case and access check reviewed at f14105bcb023
+app.php/v1/alertRules	symfony:api_alert_rules_list	methods=GET; API token firewall; AlertRuleListProvider and the project code it reaches reviewed at 95e2e98341a1
+app.php/v1/devices	symfony:api_devices_list	methods=GET; API token firewall; DeviceListProvider and the project code it reaches reviewed at d46582886c04
+app.php/v1/devices/{device}	symfony:api_devices_get	methods=GET; API token firewall; DeviceProvider and the project code it reaches reviewed at 4a7d4c1d4fab
+app.php/v1/graphs	symfony:api_graphs_list	methods=GET; API token firewall; GraphListProvider and the project code it reaches reviewed at c3636d774eb0
+app.php/v1/graphs/{graph}	symfony:api_graphs_get	methods=GET; API token firewall; GraphProvider and the project code it reaches reviewed at d6efdf72cd1c
+app.php/v1/incidents	symfony:api_incidents_list	methods=GET; API token firewall; IncidentListProvider and the project code it reaches reviewed at 400b98b60235
 app.php/v1/openapi.json	symfony:api_openapi	methods=GET; API token firewall; the document of the API, without data
-app.php/v1/sites	symfony:api_sites_list	methods=GET; API token firewall; SiteListProvider, its use case and access check reviewed at f15379ceb854
+app.php/v1/sites	symfony:api_sites_list	methods=GET; API token firewall; SiteListProvider and the project code it reaches reviewed at 90c430386efa
 auth_changepassword.php	authenticated	own session check; action=checkpass answers anonymously with the password policy verdict; reviewed at ff7ac6fa6c55
 auth_login.php	anonymous-allowed	login handler; include/auth.php includes it after bootstrap, so a direct request stops at the first undefined function; reviewed at d43449d19ec2
 auth_profile.php	symfony:forward	forwards to app.php/account/profile/legacy

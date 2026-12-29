@@ -5149,8 +5149,9 @@ function session_realms(string $root, array $files): array
 // The REST API (ADR 0016). API Platform builds these routes from #[ApiResource]
 // classes. The api firewall admits only a working API token, the one controller
 // repeats that with #[IsGranted], and the use case behind each provider decides
-// what the account may read. The row holds one digest of the provider, its use
-// case and the access adapters, so a change to any of them shows as drift.
+// what the account may read. The row holds one digest of the provider and the
+// project code it reaches, so a change to an access check, a query or the
+// visibility rule shows as drift.
 const API_ROUTE_SOURCES = [
     'config/packages/security.yaml' => '0e6aeeade52654d8225182bdf57c272cf0189ec58cefb53b3e1c3f17ed09976f', // gitleaks:allow
     'config/packages/api_platform.yaml' => '487082baf210826f510513a96adbbbe6ec7969f5146dac88631b056103fa531c', // gitleaks:allow
@@ -5185,6 +5186,27 @@ function api_routes_reviewed(string $root): bool
         }
     }
 
+    // API Platform also reads routes from YAML and XML files, further
+    // configuration and replaced metadata factories. None of them is reviewed.
+    foreach (glob($root . '/src/*/Infrastructure/Symfony/Api', GLOB_ONLYDIR) as $directory) {
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS)) as $file) {
+            if ($file->getExtension() !== 'php') {
+                return false;
+            }
+        }
+    }
+    foreach (['config' => 'api_platform', 'src' => 'ApiPlatform\\Metadata\\Resource\\Factory\\'] as $directory => $needle) {
+        if (!is_dir($root . '/' . $directory)) {
+            continue;
+        }
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/' . $directory, FilesystemIterator::SKIP_DOTS)) as $file) {
+            $relative = substr($file->getPathname(), strlen($root) + 1);
+            if (!isset(API_ROUTE_SOURCES[$relative]) && str_contains((string) file_get_contents($file->getPathname()), $needle)) {
+                return false;
+            }
+        }
+    }
+
     return glob($root . '/config/services_*.yaml') === [];
 }
 
@@ -5212,6 +5234,10 @@ function is_api_metadata(string $root, string $name): bool
 {
     for ($depth = 0; $depth < 10 && !str_starts_with($name, API_METADATA); $depth++) {
         $class = load_class($root, $name);
+        if ($class === null && str_starts_with($name, 'Kadupul\\')) {
+            // Declared outside its own file, so what it extends is not known.
+            return true;
+        }
         if (!$class instanceof Stmt\Class_ || $class->extends === null) {
             return false;
         }
@@ -5250,22 +5276,71 @@ function implementers(string $root, array $sources, string $interface): array
 }
 
 /**
+ * The project classes that a class reaches: the types it holds, the classes it
+ * creates or calls statically, and every implementation of an interface. A
+ * class read only for a constant is included but not followed. The Platform
+ * module is left out: it connects to the database and decides nothing.
+ *
+ * @param list<string> $sources
+ * @return array<string, Stmt\ClassLike>
+ */
+function reached_classes(string $root, array $sources, string $start): array
+{
+    $reached = [];
+    $constants = [];
+    $pending = [$start];
+    while (($name = array_pop($pending)) !== null) {
+        if ($name === 'Symfony\\Component\\Security\\Core\\Authorization\\AuthorizationCheckerInterface') {
+            $name = 'Kadupul\\IdentityAccess\\Infrastructure\\Symfony\\Security\\RealmVoter';
+        }
+        if (isset($reached[$name]) || !str_starts_with($name, 'Kadupul\\') || str_starts_with($name, 'Kadupul\\Platform\\')) {
+            continue;
+        }
+        $class = load_class($root, $name);
+        if ($class === null || $class instanceof Stmt\Interface_) {
+            foreach (implementers($root, $sources, $name) as $implementer) {
+                $pending[] = (string) $implementer->namespacedName;
+            }
+        }
+        if ($class === null) {
+            continue;
+        }
+        $reached[$name] = $class;
+        array_push($pending, ...array_values(property_types($class)));
+        foreach (walk($class->stmts) as $node) {
+            if (($node instanceof Expr\New_ || $node instanceof Expr\StaticCall) && $node->class instanceof Name) {
+                $pending[] = $node->class->toString();
+            } elseif ($node instanceof Expr\ClassConstFetch && $node->class instanceof Name) {
+                $constants[] = $node->class->toString();
+            }
+        }
+    }
+    foreach ($constants as $name) {
+        $class = str_starts_with($name, 'Kadupul\\Platform\\') ? null : load_class($root, $name);
+        if ($class !== null) {
+            $reached[$name] = $class;
+        }
+    }
+    ksort($reached);
+
+    return $reached;
+}
+
+/**
  * The code that decides who may read an operation: its provider, the use case
- * the provider calls, and each adapter of the use case's access port. Null when
+ * the provider calls, and everything they reach, down to the queries. Null when
  * a use case has no access port, or no adapter for it.
  *
  * @param list<string> $sources
  */
 function api_access_digest(string $root, array $sources, Stmt\ClassLike $provider): ?string
 {
-    $code = [$provider];
     $guarded = false;
     foreach (property_types($provider) as $type) {
         $useCase = load_class($root, $type);
         if (!$useCase instanceof Stmt\Class_) {
             return null;
         }
-        $code[] = $useCase;
         $adapters = [];
         foreach (property_types($useCase) as $port) {
             if (str_ends_with($port, 'Access')) {
@@ -5275,11 +5350,10 @@ function api_access_digest(string $root, array $sources, Stmt\ClassLike $provide
         if ($adapters === []) {
             return null;
         }
-        array_push($code, ...$adapters);
         $guarded = true;
     }
 
-    return $guarded ? digest($code) : null;
+    return $guarded ? digest(array_values(reached_classes($root, $sources, (string) $provider->namespacedName))) : null;
 }
 
 /**
@@ -5316,7 +5390,7 @@ function api_resource_rows(string $root, array $sources, string $path, Node\Attr
         }
         $access = $reviewed ? api_access_digest($root, $sources, $provider) : null;
         $rows[] = ['app.php/v1' . $uri->value, $access !== null ? 'symfony:' . $name->value : 'unknown',
-            $access !== null ? 'methods=GET; API token firewall; ' . $provider->name . ', its use case and access check reviewed at ' . $access
+            $access !== null ? 'methods=GET; API token firewall; ' . $provider->name . ' and the project code it reaches reviewed at ' . $access
                 : 'API firewall or controller changed, or a use case without an access check'];
     }
 
