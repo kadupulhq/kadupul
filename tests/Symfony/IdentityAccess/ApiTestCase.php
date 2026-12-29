@@ -68,6 +68,37 @@ abstract class ApiTestCase extends NativeFirewallTestCase
         return is_array($body) ? $body : [];
     }
 
+    /**
+     * One MCP request as an account, or without a token when the account is null.
+     *
+     * @param array<string, mixed> $params
+     * @param array<string, string> $server request headers, or HTTP_HOST for another host
+     * @return array<array-key, mixed> the decoded body
+     */
+    protected function rpc(string $method, array $params = [], ?int $userId = 1, array $server = [], string $uri = '/mcp'): array
+    {
+        $body = json_encode(['jsonrpc' => '2.0', 'id' => 1, 'method' => $method, 'params' => $params === [] ? new \stdClass() : $params], JSON_THROW_ON_ERROR);
+        $request = Request::create('http://' . ($server['HTTP_HOST'] ?? 'localhost') . $uri, 'POST', [], $this->cookies, [], $server + [
+            'REMOTE_ADDR' => '192.0.2.1',
+            'CONTENT_TYPE' => 'application/json',
+            'HTTP_ACCEPT' => 'application/json, text/event-stream',
+        ] + ($userId === null ? [] : ['HTTP_AUTHORIZATION' => 'Bearer ' . $this->issue($userId)]), $body);
+        $this->response = $this->kernel->handle($request);
+        $this->kernel->terminate($request, $this->response);
+        $body = json_decode((string) $this->response->getContent(), true);
+
+        return is_array($body) ? $body : [];
+    }
+
+    /** Starts an MCP session and returns the header that continues it. @return array<string, string> */
+    protected function startMcp(?int $userId = 1): array
+    {
+        $this->rpc('initialize', ['protocolVersion' => '2025-06-18', 'capabilities' => new \stdClass(), 'clientInfo' => ['name' => 'test', 'version' => '1']], $userId);
+        self::assertSame(200, $this->response()->getStatusCode(), (string) $this->response()->getContent());
+
+        return ['HTTP_MCP_SESSION_ID' => (string) $this->response()->headers->get('Mcp-Session-Id')];
+    }
+
     /** The body has exactly the fields and types that docs/api/openapi.json gives for the path. */
     private function assertDocumented(string $path, mixed $body): void
     {

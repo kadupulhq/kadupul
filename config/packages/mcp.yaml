@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# The MCP server (ADR 0016, decision 8). It answers 404 until KADUPUL_MCP_HOSTS
+# names the hosts it serves; McpSwitch reads that variable for each process.
+mcp:
+    servers:
+        kadupul:
+            name: Kadupul
+            version: 1.0.0
+            transports:
+                # No stdio: it has no authenticated caller.
+                stdio: false
+                http: true
+            http:
+                path: /mcp
+            session:
+                store: cache
+                cache_pool: mcp.session_cache
+                ttl: 3600
+            registry: { tools: ['*'] }
+
+services:
+    # The bundle's store takes a PSR-16 cache.
+    mcp.session_cache:
+        class: Symfony\Component\Cache\Psr16Cache
+        arguments: ['@cache.mcp_sessions']
