@@ -5153,6 +5153,7 @@ function session_realms(string $root, array $files): array
 // of the provider, both with the project code they reach, so a change to a token
 // rule, an access check, a query or the visibility rule shows as drift.
 const API_ROUTE_SOURCES = [
+    'src/Kernel.php' => 'd30c110c57708d49865661816968e06805752ee2136949954e134aaff54ef239', // gitleaks:allow
     'config/packages/security.yaml' => '0e6aeeade52654d8225182bdf57c272cf0189ec58cefb53b3e1c3f17ed09976f', // gitleaks:allow
     'config/packages/api_platform.yaml' => '487082baf210826f510513a96adbbbe6ec7969f5146dac88631b056103fa531c', // gitleaks:allow
     'config/routes/api_platform.yaml' => '8304105da2c90d15585eb2ad82bee4058d4238c34ed6badae61dc1e3e9bbada3', // gitleaks:allow
@@ -5187,8 +5188,9 @@ function api_routes_reviewed(string $root): bool
     }
 
     // API Platform also reads routes from YAML and XML files, further
-    // configuration, replaced metadata factories and decorated services. None of
-    // them is reviewed. A decorator of the schema, the OpenAPI document or the
+    // configuration, replaced metadata factories and decorated services, and
+    // configuration can replace a Symfony security service. None of them is
+    // reviewed. A decorator of the schema, the OpenAPI document or the
     // resource names changes no route and no access.
     foreach (glob($root . '/src/*/Infrastructure/Symfony/Api', GLOB_ONLYDIR) as $directory) {
         foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS)) as $file) {
@@ -5198,7 +5200,7 @@ function api_routes_reviewed(string $root): bool
         }
     }
     $sources = [
-        'config' => [['php', 'xml', 'yaml', 'yml'], '~api_platform|decorates\s*[:=]\s*[\'"]?security\.~'],
+        'config' => [['php', 'xml', 'yaml', 'yml'], '~api_platform|(?<![\w.])security\.\w|Symfony\\\\Component\\\\Security\\\\|SecurityBundle\\\\Security\b~'],
         'src' => [['php'], '~ApiPlatform\\\\Metadata\\\\(?:\{[^}]*\b)?Resource(?:\\\\(?:Factory\b|\{)|\s*[;,}]|\s+as\b)'
             . '|AsDecorator\([^)\]]*[\'"]api_platform\.(?!json_schema\.|openapi\.|symfony\.iri_converter\.)'
             . '|loadFromExtension\(\s*[\'"]api_platform~'],
@@ -5323,8 +5325,8 @@ function implementers(string $root, array $sources, string $interface): array
  * extends or implements those, and for a Symfony authorization check every
  * voter, because any of them can grant what the others refuse. A class read
  * only for a constant is included but not followed, unless it is an enum. The
- * Platform module is left out, except for a voter or a class to start from: it
- * connects to the database and reads settings, and holds no access rule.
+ * Platform module is left out, except for a voter or a class to start from: what
+ * the API reaches there connects to the database and reads settings.
  *
  * @param list<string> $sources
  * @param list<string> $start
@@ -5408,7 +5410,7 @@ function api_access_digest(string $root, array $sources, Stmt\ClassLike $provide
 
 /**
  * The code that decides whether a token works: the reviewed classes of the api
- * firewall, every voter, every class that decorates a Symfony security service,
+ * firewall, every voter, every class that replaces a Symfony security service,
  * and everything they reach, down to the queries.
  *
  * @param list<string> $sources
@@ -5425,7 +5427,7 @@ function api_token_digest(string $root, array $sources): string
         }
         foreach ($sources as $path) {
             foreach (walk(parse_file($root, $path, true) ?? []) as $class) {
-                if ($class instanceof Stmt\Class_ && $class->namespacedName !== null && decorates_security($class)) {
+                if ($class instanceof Stmt\Class_ && $class->namespacedName !== null && replaces_security($class)) {
                     $start[] = $class->namespacedName->toString();
                 }
             }
@@ -5436,16 +5438,28 @@ function api_token_digest(string $root, array $sources): string
     return $cache[$root];
 }
 
-/** Whether a class replaces a Symfony security service. A name that is not literal counts. */
-function decorates_security(Stmt\Class_ $class): bool
+/**
+ * Whether a class takes the place of a Symfony security service, as a decorator
+ * or an alias. An alias without a name stands for the interfaces of the class.
+ */
+function replaces_security(Stmt\Class_ $class): bool
 {
+    $security = static fn(string $id): bool => preg_match('~^\\\\?(?:security\.|Symfony\\\\(?:Component\\\\Security|Bundle\\\\SecurityBundle)\\\\)~', $id) === 1;
     foreach ($class->attrGroups as $group) {
         foreach ($group->attrs as $attribute) {
-            if ($attribute->name->toString() !== 'Symfony\\Component\\DependencyInjection\\Attribute\\AsDecorator') {
+            $kind = substr($attribute->name->toString(), strlen('Symfony\\Component\\DependencyInjection\\Attribute\\'));
+            if (!in_array($kind, ['AsAlias', 'AsDecorator'], true)) {
                 continue;
             }
-            $service = $attribute->args[0]->value ?? null;
-            if ($service === null || !is_string_node($service) || str_starts_with($service->value, 'security.')) {
+            foreach ($attribute->args as $argument) {
+                $value = $argument->value;
+                $id = is_string_node($value) ? $value->value
+                    : ($value instanceof Expr\ClassConstFetch && $value->class instanceof Name ? $value->class->toString() : '');
+                if ($security($id)) {
+                    return true;
+                }
+            }
+            if ($kind === 'AsAlias' && array_any($class->implements, static fn(Name $interface): bool => $security($interface->toString()))) {
                 return true;
             }
         }

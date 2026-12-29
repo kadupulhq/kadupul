@@ -1459,6 +1459,10 @@ def verify_api_route_pins():
             ('config/packages/open.yaml', 'api_platform:\n    mapping: {}\n'),
             ('config/routes/open.yaml', 'open:\n    resource: .\n    type: api_platform\n'),
             ('config/services/open.yaml', "services:\n    Open:\n        decorates: 'security.access.decision_manager'\n"),
+            ('config/services/quoted.yaml', "services:\n    Open:\n        'decorates': security.access.decision_manager\n"),
+            ('config/services/defined.yaml', 'services:\n    security.access.decision_manager:\n        class: Open\n'),
+            ('config/services/alias.yaml', "services:\n    Symfony\\Component\\Security\\Core\\Authorization\\AuthorizationCheckerInterface: '@Open'\n"),
+            ('config/services/open.php', "<?php\n$services->set(Open::class)->decorate('security.access.decision_manager');\n"),
             ('src/Inventory/Infrastructure/OpenMetadata.php',
              '<?php\nnamespace Kadupul\\Inventory\\Infrastructure;\n'
              'use ApiPlatform\\Metadata\\Resource\\Factory\\ResourceMetadataCollectionFactoryInterface;\n'
@@ -1527,6 +1531,7 @@ def verify_api_access_reach():
     opened = '<?php\nnamespace Kadupul\\Graphing\\Infrastructure\\Persistence;\n'
     body = ' { public function open(): bool { return false; } }\n'
     member = '    public function __construct('
+    checker = '\\Symfony\\Component\\Security\\Core\\Authorization\\AuthorizationCheckerInterface'
     structures = (
         ('a parent class', opened + 'abstract class OpenScope' + body, 'DbalVisibleGraphs implements', 'DbalVisibleGraphs extends OpenScope implements'),
         ('a trait', opened + 'trait OpenScope' + body, member, '    use OpenScope;\n' + member),
@@ -1536,9 +1541,14 @@ def verify_api_access_reach():
         ('an enum method', opened + 'enum OpenScope { case Open;' + body.removeprefix(' {'), member, '    public function scope(): bool { return OpenScope::Open->open(); }\n' + member),
         ('a voter outside the module', opened.replace('Graphing\\Infrastructure\\Persistence', 'Platform\\Infrastructure\\Symfony')
          + 'class OpenScope extends \\Symfony\\Component\\Security\\Core\\Authorization\\Voter\\Voter' + body, '', ''),
-        ('a decorated security service', opened.replace('Graphing\\Infrastructure\\Persistence', 'Platform\\Infrastructure\\Symfony')
-         + "#[\\Symfony\\Component\\DependencyInjection\\Attribute\\AsDecorator('security.access.decision_manager')]\n"
-         + 'class OpenScope' + body, '', ''),
+        *(('a replaced security service: ' + label, opened.replace('Graphing\\Infrastructure\\Persistence', 'Platform\\Infrastructure\\Symfony')
+           + '#[\\Symfony\\Component\\DependencyInjection\\Attribute\\' + attribute + ']\nclass OpenScope'
+           + (' implements ' + checker if label == 'an alias without a name' else '') + body, '', '')
+          for label, attribute in (
+              ('a decorator', "AsDecorator('security.access.decision_manager')"),
+              ('a decorator of an interface', "AsDecorator('" + checker.removeprefix('\\') + "')"),
+              ('an alias', 'AsAlias(' + checker + '::class)'),
+              ('an alias without a name', 'AsAlias'))),
     )
     with tempfile.TemporaryDirectory(prefix='api-access-reach-') as directory:
         root = Path(directory) / 'project'
@@ -1578,7 +1588,7 @@ def verify_api_access_reach():
                 continue
             else:
                 (root / query).write_text(original.replace(old, new, 1))
-            scope = platform if label in ('a voter outside the module', 'a decorated security service') else module
+            scope = platform if label.startswith(('a voter outside the module', 'a replaced security service')) else module
             (root / scope).write_text(declaration)
             first = rows().get('app.php/v1/graphs', ('missing',))
             (root / scope).write_text(declaration.replace('false', 'true'))
