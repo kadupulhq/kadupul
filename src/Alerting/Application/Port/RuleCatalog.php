@@ -25,5 +25,12 @@ interface RuleCatalog
 
     public function page(int $actorId, int $page): RulePage;
 
+    /**
+     * In id order, for the API, which pages by row offset.
+     *
+     * @return list<RuleView>
+     */
+    public function window(int $actorId, int $offset, int $limit): array;
+
     public function find(int $actorId, int $ruleId): ?RuleView;
 }

@@ -139,7 +139,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php' => '0d7782b359b446f8c03ec2b7c02d07d482c3fdccf49428c10b460380815bb60d',
     'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php' => '682f08fe072fb22a422919a8805f54618574506d7e18e3dff396b44562e2e91f',
     'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenManagerConfiguration.php' => '494cc5926eff7d2a0ce2da8af7e1f3082be1f58bfe1e4e65108e9ce8490f4cac',
-    'config/services.yaml' => '8cc97bd7fbc883b5cf25c4d27ca28a41c37b939cc61e38853a1e46809ae8b72e',
+    'config/services.yaml' => 'c088b0056145adb3c026df166dcc82b3f12d9cad13b5a5016aa9ab6a4475869c',
     'bin/legacy-installer.php' => '2dd7e716d0034718c1cc8bb351605125e2820101279929ed8bdfb4764d411a19',
     'src/Platform/Application/Installer/InstallerWorkflow.php' => '4a64c61932ea89558b0c7fa21b069f78cbbf27e0a1f9a5ab4888db4f2f29ad39',
     'src/Platform/Application/Installer/InstallerBackend.php' => 'a970bf951de3274bb1953d55aa177c9793990f0a1b7baa35a539187aa0f0133b',
@@ -173,7 +173,7 @@ const ASSET_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => 'c7f54cadf0b5b792f6495a557d8ac6d9e0038c3f4e8d54fc8cdf8d59cdfebd76', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Cli/CliConsoleAccess.php' => 'edfe9da71e4f5d68ed466ad87f67af03f16e50d652b01df0bca28ea3d7200106', // gitleaks:allow
     'src/Platform/Infrastructure/Legacy/CollectorIdentity.php' => 'd79950f41ab9b026bc5f18204d00af252b53c19205a7db4f029c86f5513bf7e8',
-    'config/services.yaml' => '8cc97bd7fbc883b5cf25c4d27ca28a41c37b939cc61e38853a1e46809ae8b72e',
+    'config/services.yaml' => 'c088b0056145adb3c026df166dcc82b3f12d9cad13b5a5016aa9ab6a4475869c',
 ];
 
 function asset_authentication_review(string $root): ?string
@@ -323,7 +323,7 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '41b81338cf642f0a34e4db195515a79dbafe9c6bf768cbe9f5e8a90b77192123',
     'src/IdentityAccess/Infrastructure/Symfony/Security/Api/ApiRequests.php' => '987a1b8f4fc7609a4f1dc48579d764f58be59d300814bee2c3f3f0a29e110f6f', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
-    'config/services.yaml' => '8cc97bd7fbc883b5cf25c4d27ca28a41c37b939cc61e38853a1e46809ae8b72e',
+    'config/services.yaml' => 'c088b0056145adb3c026df166dcc82b3f12d9cad13b5a5016aa9ab6a4475869c',
 ];
 
 // The IdentityAccess types whose check methods count as a gate. The adapter
@@ -2362,11 +2362,11 @@ function authenticated_access_adapter(string $root): string
 // CurrentUser alone is not a gate. Bind these three migrated actions to the
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
-    'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
+    'config/bundles.php' => 'bf1b583b9e5012692143beadf587226c82cc08375405f2947cb708436136782b',
     'config/packages/framework.yaml' => '994eedd1e3edc05ed31c7aff3cf4d503719be5d718d036cb9ca57da12c07e419',
     'config/packages/security.yaml' => '0e6aeeade52654d8225182bdf57c272cf0189ec58cefb53b3e1c3f17ed09976f',
     'config/routes.yaml' => '769caeaa867b184cb918e4a20bf4563b42f0c3115d7bdf4293f48ce27c662eb6',
-    'src/Kernel.php' => 'e452cd8ed09c39153754f4d640ef519629cbd345314d20c5aa8506bc8fdd8fe2',
+    'src/Kernel.php' => 'd30c110c57708d49865661816968e06805752ee2136949954e134aaff54ef239',
     'src/IdentityAccess/Application/Query/CurrentActor.php' => '30e90e34b52f2112794ae68c894fc3fb8ff599ff75fe0d49a90727de153f7a73',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => 'c7f54cadf0b5b792f6495a557d8ac6d9e0038c3f4e8d54fc8cdf8d59cdfebd76', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Symfony/Controller/SessionController.php' => '01f99f2bba9cf4d2aae8bf46e92fd42cc9a7f4fd236442898d1910dcfade2c0f',
@@ -2551,7 +2551,7 @@ const NATIVE_SESSION_FIREWALL_GRANTS = [
 // stage e); the pins cover the authenticator, its gate and the controllers.
 const SIGN_IN_FIREWALL_SOURCES = [
     'config/routes/identity_access_security.yaml' => '682fb2f6780c6a41c4aaa3eb9f5a20548f52ce67a1e95f939ed020b5294de3a7', // gitleaks:allow
-    'config/services.yaml' => '8cc97bd7fbc883b5cf25c4d27ca28a41c37b939cc61e38853a1e46809ae8b72e',
+    'config/services.yaml' => 'c088b0056145adb3c026df166dcc82b3f12d9cad13b5a5016aa9ab6a4475869c',
     'config/packages/security.yaml' => '0e6aeeade52654d8225182bdf57c272cf0189ec58cefb53b3e1c3f17ed09976f',
     'src/IdentityAccess/Infrastructure/Symfony/Security/AuthenticationGate.php' => '06b8e13b3d0ed844f179d05e2e221b34dac169ecbbed55ccf9ed0de5d74f0674', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Symfony/Security/ClientAddress.php' => '7b8f6268253544dfeb1b6dbec0524d8b5fa958ce61345fa623af3e07d1f86921',
@@ -5146,6 +5146,183 @@ function session_realms(string $root, array $files): array
     return $realms;
 }
 
+// The REST API (ADR 0016). API Platform builds these routes from #[ApiResource]
+// classes. The api firewall admits only a working API token, the one controller
+// repeats that with #[IsGranted], and the use case behind each provider decides
+// what the account may read. The row holds one digest of the provider, its use
+// case and the access adapters, so a change to any of them shows as drift.
+const API_ROUTE_SOURCES = [
+    'config/packages/security.yaml' => '0e6aeeade52654d8225182bdf57c272cf0189ec58cefb53b3e1c3f17ed09976f', // gitleaks:allow
+    'config/packages/api_platform.yaml' => '487082baf210826f510513a96adbbbe6ec7969f5146dac88631b056103fa531c', // gitleaks:allow
+    'config/routes/api_platform.yaml' => '8304105da2c90d15585eb2ad82bee4058d4238c34ed6badae61dc1e3e9bbada3', // gitleaks:allow
+    'src/IdentityAccess/Infrastructure/Symfony/Security/Api/ApiAccessTokenHandler.php' => '83c2bf348f8c8f04317e092e85c2ef55dcd2e0f5c51646ed98e808b341203580', // gitleaks:allow
+    'src/IdentityAccess/Infrastructure/Symfony/Security/Api/ApiRefusals.php' => '8086b4f871ad57b361806f7e921a28dd98f5514aa64dabe35d2413678a5a83f6', // gitleaks:allow
+    'src/IdentityAccess/Infrastructure/Symfony/Security/Api/ApiRequests.php' => '987a1b8f4fc7609a4f1dc48579d764f58be59d300814bee2c3f3f0a29e110f6f', // gitleaks:allow
+    'src/IdentityAccess/Infrastructure/Symfony/Security/AccountUserChecker.php' => 'daf2e06654ef2dd7f2903499377dcdc5904dd638255644e6506403d2afce53b5', // gitleaks:allow
+    'src/IdentityAccess/Infrastructure/Symfony/Security/AccountUserProvider.php' => 'f4b04f186f27137d29594a9a6e7e36988f672d5f2bf138b94fc3fcad54386c15', // gitleaks:allow
+    'src/IdentityAccess/Infrastructure/Symfony/Security/AuthenticatedActor.php' => '910fa9ef19d579d3fde6ba33084b77b1c4b5dfac459ae706bbefed4b330e81bf', // gitleaks:allow
+    'src/IdentityAccess/Application/Command/AuthenticateApiToken.php' => 'da69ac747a553999f395f6cfce2522b97a399481f8bfbf7116fae468ff8d8303', // gitleaks:allow
+    'src/Platform/Infrastructure/Symfony/Api/ApiPlatformConfiguration.php' => '598e740f08a4f37e40d5c777a6cdc9366a111b71fe800d32a18242a624c56431', // gitleaks:allow
+    'src/Platform/Infrastructure/Symfony/Api/ApiResourceRoutes.php' => '55b27532a555e7b7b42befc67222465410dd85c347f7269001134c265e6ef3bc', // gitleaks:allow
+    'src/Platform/Infrastructure/Symfony/Controller/ApiResourceController.php' => '49008a4ca9818d6fffe488ba5fc576deea8ba986c98a679eb2dc1cbeaf01dae4', // gitleaks:allow
+    'src/Platform/Infrastructure/Symfony/Controller/OpenApiController.php' => 'fb2df0cae2c116b39d2ecf2e7a83549ee02b44ac11cd34bbe99df9359220add4', // gitleaks:allow
+];
+const API_METADATA = 'ApiPlatform\\Metadata\\';
+const API_RESOURCE_ATTRIBUTE = 'ApiPlatform\\Metadata\\ApiResource';
+const API_READ_OPERATION = 'ApiPlatform\\Metadata\\Get';
+const API_OPERATION_ARGUMENTS = ['uriTemplate', 'uriVariables', 'requirements', 'name', 'output', 'provider', 'openapi'];
+
+function api_routes_reviewed(string $root): bool
+{
+    foreach (API_ROUTE_SOURCES as $relative => $hash) {
+        if (!is_file($root . '/' . $relative) || hash_file('sha256', $root . '/' . $relative) !== $hash) {
+            return false;
+        }
+    }
+    foreach (glob($root . '/config/packages/*', GLOB_ONLYDIR) as $directory) {
+        if (glob($directory . '/{security,api_platform}.*', GLOB_BRACE) !== []) {
+            return false;
+        }
+    }
+
+    return glob($root . '/config/services_*.yaml') === [];
+}
+
+/**
+ * The value of each named argument, or null when one is positional or unpacked.
+ *
+ * @param array<Node\Arg|Node\VariadicPlaceholder> $arguments
+ * @return array<string, Expr>|null
+ */
+function named_arguments(array $arguments): ?array
+{
+    $named = [];
+    foreach ($arguments as $argument) {
+        if (!$argument instanceof Node\Arg || $argument->unpack || $argument->name === null) {
+            return null;
+        }
+        $named[$argument->name->toString()] = $argument->value;
+    }
+
+    return $named;
+}
+
+/** Whether API Platform reads this class attribute as a resource or an operation. */
+function is_api_metadata(string $root, string $name): bool
+{
+    for ($depth = 0; $depth < 10 && !str_starts_with($name, API_METADATA); $depth++) {
+        $class = load_class($root, $name);
+        if (!$class instanceof Stmt\Class_ || $class->extends === null) {
+            return false;
+        }
+        $name = $class->extends->toString();
+    }
+
+    return true;
+}
+
+/**
+ * The classes in src/ that implement an interface.
+ *
+ * @param list<string> $sources
+ * @return list<Stmt\ClassLike>
+ */
+function implementers(string $root, array $sources, string $interface): array
+{
+    static $cache = [];
+    $key = $root . '|' . $interface;
+    if (!isset($cache[$key])) {
+        $cache[$key] = [];
+        $short = substr((string) strrchr('\\' . $interface, '\\'), 1);
+        foreach ($sources as $path) {
+            if (!str_contains((string) file_get_contents($root . '/' . $path), $short)) {
+                continue;
+            }
+            foreach (walk(parse_file($root, $path, true) ?? []) as $class) {
+                if ($class instanceof Stmt\Class_ && in_array($interface, array_map(static fn(Name $n): string => $n->toString(), $class->implements), true)) {
+                    $cache[$key][] = $class;
+                }
+            }
+        }
+    }
+
+    return $cache[$key];
+}
+
+/**
+ * The code that decides who may read an operation: its provider, the use case
+ * the provider calls, and each adapter of the use case's access port. Null when
+ * a use case has no access port, or no adapter for it.
+ *
+ * @param list<string> $sources
+ */
+function api_access_digest(string $root, array $sources, Stmt\ClassLike $provider): ?string
+{
+    $code = [$provider];
+    $guarded = false;
+    foreach (property_types($provider) as $type) {
+        $useCase = load_class($root, $type);
+        if (!$useCase instanceof Stmt\Class_) {
+            return null;
+        }
+        $code[] = $useCase;
+        $adapters = [];
+        foreach (property_types($useCase) as $port) {
+            if (str_ends_with($port, 'Access')) {
+                array_push($adapters, ...implementers($root, $sources, $port));
+            }
+        }
+        if ($adapters === []) {
+            return null;
+        }
+        array_push($code, ...$adapters);
+        $guarded = true;
+    }
+
+    return $guarded ? digest($code) : null;
+}
+
+/**
+ * One row for each operation of an #[ApiResource]. Only a Get whose path, name
+ * and provider are literal is read; anything else is an unknown entry point.
+ *
+ * @param list<string> $sources
+ * @return list<array{string, string, string}>
+ */
+function api_resource_rows(string $root, array $sources, string $path, Node\Attribute $attribute): array
+{
+    $file = basename($path);
+    $arguments = named_arguments($attribute->args);
+    $operations = $arguments['operations'] ?? null;
+    if ($attribute->name->toString() !== API_RESOURCE_ATTRIBUTE || $arguments === null || !$operations instanceof Expr\Array_ || $operations->items === []
+        || array_diff(array_keys($arguments), ['shortName', 'operations']) !== []
+        || preg_match('~^src/[A-Za-z]+/Infrastructure/Symfony/Api/[A-Za-z]+Resource\.php$~', $path) !== 1) {
+        return [['app.php/v1', 'unknown', 'unreviewed API Platform attribute in ' . $file]];
+    }
+    $reviewed = api_routes_reviewed($root);
+    $rows = [];
+    foreach ($operations->items as $item) {
+        $operation = $item?->value;
+        $named = $operation instanceof Expr\New_ && $operation->class instanceof Name && $operation->class->toString() === API_READ_OPERATION
+            ? named_arguments($operation->args) : null;
+        $uri = $named['uriTemplate'] ?? null;
+        $name = $named['name'] ?? null;
+        $class = $named['provider'] ?? null;
+        $provider = $class instanceof Expr\ClassConstFetch && $class->class instanceof Name ? load_class($root, $class->class->toString()) : null;
+        if ($named === null || $uri === null || $name === null || !is_string_node($uri) || !is_string_node($name) || $provider === null
+            || array_diff(array_keys($named), API_OPERATION_ARGUMENTS) !== []) {
+            $rows[] = ['app.php/v1', 'unknown', 'unreviewed operation in ' . $file];
+            continue;
+        }
+        $access = $reviewed ? api_access_digest($root, $sources, $provider) : null;
+        $rows[] = ['app.php/v1' . $uri->value, $access !== null ? 'symfony:' . $name->value : 'unknown',
+            $access !== null ? 'methods=GET; API token firewall; ' . $provider->name . ', its use case and access check reviewed at ' . $access
+                : 'API firewall or controller changed, or a use case without an access check'];
+    }
+
+    return $rows;
+}
+
 function is_route(Node\Attribute $attribute): bool
 {
     return in_array($attribute->name->toString(), ROUTE_ATTRIBUTES, true);
@@ -5266,6 +5443,9 @@ function symfony_routes(string $root, array $files): array
             }
             foreach ($class->attrGroups as $group) {
                 foreach ($group->attrs as $attribute) {
+                    if (is_api_metadata($root, $attribute->name->toString())) {
+                        array_push($rows, ...api_resource_rows($root, $sources, $path, $attribute));
+                    }
                     if (is_route($attribute)) {
                         $found++;
                         $rows[] = ['app.php', 'unknown', 'class-level #[Route] prefix in ' . $file];
@@ -5363,6 +5543,14 @@ function symfony_routes(string $root, array $files): array
                             $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:platform_installer' : 'unknown',
                                 $valid ? $route['detail'] . '; authenticated native installer capability + realm 26; CSRF before mutation; reviewed at ' . $review
                                     : 'native installer authentication handoff changed or is incomplete'];
+                            continue;
+                        }
+                        if ($route['name'] === 'api_openapi') {
+                            $valid = $path === 'src/Platform/Infrastructure/Symfony/Controller/OpenApiController.php'
+                                && $route['path'] === '/v1/openapi.json' && api_routes_reviewed($root);
+                            $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:api_openapi' : 'unknown',
+                                $valid ? $route['detail'] . '; API token firewall; the document of the API, without data'
+                                    : 'API firewall or controller changed'];
                             continue;
                         }
                         if (isset(SIGN_IN_FIREWALL_ROUTES[$route['name']])) {

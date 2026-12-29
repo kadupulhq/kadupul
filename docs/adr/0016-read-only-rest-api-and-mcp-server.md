@@ -3,8 +3,9 @@
 ## Status
 
 Accepted by maintainer decision on 2026-12-27. Main only; `lts/1.2` is not
-affected because it has no Symfony firewall or API. Nothing described here is
-implemented until its pull request merges.
+affected because it has no Symfony firewall or API. Tokens and the REST
+resources are implemented; see [API tokens](../api-tokens.md) and the
+[REST API](../rest-api.md). The MCP server is not.
 
 ## Context
 

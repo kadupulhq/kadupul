@@ -5,7 +5,7 @@
 import re
 import unittest
 from unittest.mock import patch
-from entry_point_authorization import admitted, authentication_only, BASELINE, Client, entries, forward_target, sample, route_fixtures, has_feature_realm, probe_guarded_fragment
+from entry_point_authorization import admitted, api_token_only, authentication_only, BASELINE, Client, entries, forward_target, sample, route_fixtures, has_feature_realm, probe_api_token_route, probe_guarded_fragment
 
 
 class RouteSamples(unittest.TestCase):
@@ -89,6 +89,34 @@ class RouteSamples(unittest.TestCase):
             if entry.startswith('app.php/'):
                 with self.subTest(entry=entry):
                     self.assertNotIn('{', sample(entry, detail, ids))
+
+    def test_api_routes_are_probed_for_a_token(self):
+        rows = [row for row in entries() if row[0].startswith('app.php/v1/')]
+        self.assertEqual(8, len(rows))
+        for entry, _, detail in rows:
+            with self.subTest(entry=entry):
+                self.assertTrue(api_token_only(detail))
+        self.assertFalse(api_token_only('AuthenticatedAccess signed-in account; no realm required'))
+
+    def test_api_routes_must_refuse_every_browser_session(self):
+        class Session:
+            def __init__(self, status):
+                self.status = status
+
+            def request(self, path):
+                return {'status': self.status}
+
+        failures, observed = [], {}
+        clients = [(name, Session(401)) for name in ('anonymous', 'admin')]
+        self.assertEqual(2, probe_api_token_route('app.php/v1/devices', clients, failures, observed))
+        self.assertEqual([], failures)
+        self.assertEqual({'anonymous API status:401': ['app.php/v1/devices'], 'admin API status:401': ['app.php/v1/devices']}, observed)
+        # An open route, a session that counts, a wrong refusal and a missing route.
+        for status in (200, 403, 404, 302):
+            with self.subTest(status=status):
+                failures = []
+                probe_api_token_route('app.php/v1/devices', [('admin', Session(status))], failures, {})
+                self.assertEqual(['admin GET app.php/v1/devices: expected HTTP 401 without a token, got HTTP %d' % status], failures)
 
     def test_account_pages_are_probed_without_their_realm(self):
         rows = [row for row in entries() if row[0].startswith(('app.php/account/profile', 'app.php/account/api-tokens'))]

@@ -9,17 +9,12 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests\IdentityAccess\ApiFirewallNative;
 
-use Kadupul\IdentityAccess\Application\Command\IssueApiToken;
 use Kadupul\IdentityAccess\Application\Port\ApiTokenStore;
-use Kadupul\IdentityAccess\Application\Port\Clock;
-use Kadupul\IdentityAccess\Application\Port\PasswordCredentialStore;
-use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Contract\SecurityActor;
 use Kadupul\IdentityAccess\Domain\ApiToken\ApiTokenSecret;
 use Kadupul\Platform\Infrastructure\Legacy\LegacyOperatorLog;
-use Kadupul\Tests\IdentityAccess\NativeFirewallTestCase;
-use Psr\Cache\CacheItemPoolInterface;
+use Kadupul\Tests\IdentityAccess\ApiTestCase;
 use Symfony\Component\Clock\NativeClock;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -33,19 +28,11 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 // for the REST resources: a request that names its controller skips only the
 // router, so the firewall, access rules and error responses are the real ones.
 
-abstract class ApiFirewallFixture extends NativeFirewallTestCase
+abstract class ApiFirewallFixture extends ApiTestCase
 {
-    protected const array TABLES = [...parent::TABLES, 'user_api_token'];
-    protected const int NOW = 1_800_000_000;
-    protected int $time = self::NOW;
-    private int $issued = 0;
-
     protected function setUp(): void
     {
         parent::setUp();
-        $clock = $this->createStub(Clock::class);
-        $clock->method('now')->willReturnCallback(fn(): \DateTimeImmutable => new \DateTimeImmutable('@' . $this->time));
-        $this->container->set(Clock::class, $clock);
         // Every line for the application log, at debug level.
         $this->setting('log_verbosity', '5');
         $this->setting('path_cactilog', sys_get_temp_dir() . '/cacti.log');
@@ -54,18 +41,7 @@ abstract class ApiFirewallFixture extends NativeFirewallTestCase
             $this->log[] = $line;
         });
         $this->container->set(LegacyOperatorLog::class, new LegacyOperatorLog(sys_get_temp_dir(), $files, new NativeClock()));
-        $pool = $this->container->get('cache.api_rate_limiter');
-        self::assertInstanceOf(CacheItemPoolInterface::class, $pool);
-        $pool->clear();
         $this->addUser(2, 'viewer', []);
-    }
-
-    protected function issue(int $userId = 1, int $days = 30): string
-    {
-        // Built from the container's own ports: no route issues tokens here.
-        $issue = new IssueApiToken($this->container->get(PasswordCredentialStore::class), $this->container->get(ApiTokenStore::class), $this->container->get(Clock::class), $this->createStub(AuditTrail::class));
-
-        return $issue($userId, 'test ' . ++$this->issued, $days, $userId)->secret->reveal();
     }
 
     /** @param array<string, string> $server */
@@ -78,20 +54,6 @@ abstract class ApiFirewallFixture extends NativeFirewallTestCase
         $this->kernel->terminate($request, $this->response);
 
         return $this->response;
-    }
-
-    protected function assertRefusal(int $code, string $status, ?Response $response = null): void
-    {
-        $response ??= $this->response();
-        $body = json_decode((string) $response->getContent(), true);
-        expect($response->getStatusCode())->toBe($code, (string) $response->getContent())
-            ->and($body)->toHaveKey('error')
-            ->and(array_keys($body['error']))->toBe(['code', 'message', 'status'])
-            ->and($body['error']['code'])->toBe($code)
-            ->and($body['error']['status'])->toBe($status)
-            ->and($response->headers->get('Content-Type'))->toBe('application/json')
-            ->and($response->headers->hasCacheControlDirective('no-store'))->toBeTrue()
-            ->and($response->headers->get('WWW-Authenticate') !== null)->toBe($code === 401);
     }
 }
 
@@ -106,7 +68,7 @@ test('a token signs its account in for one request', function (): void {
         ->and($this->response()->headers->getCookies())->toBe([]);
 
     $this->api(null);
-    $this->assertRefusal(401, 'UNAUTHENTICATED');
+    $this->assertError(401, 'UNAUTHENTICATED');
 });
 
 test('a use is recorded', function (): void {
@@ -156,7 +118,7 @@ test('every unusable token gets the same refusal', function (\Closure $token): v
     $value = $token->call($this);
 
     $this->api($value);
-    $this->assertRefusal(401, 'UNAUTHENTICATED');
+    $this->assertError(401, 'UNAUTHENTICATED');
     $body = (string) $this->response()->getContent();
     $this->api(ApiTokenSecret::generate()->reveal());
 
@@ -168,7 +130,7 @@ test('every unusable token gets the same refusal', function (\Closure $token): v
 test('a token is read only from the authorization header', function (): void {
     $this->api(null, uri: '/v1/probe?access_token=' . $this->issue());
 
-    $this->assertRefusal(401, 'UNAUTHENTICATED');
+    $this->assertError(401, 'UNAUTHENTICATED');
 });
 
 test('contracts on /v1 answer for the token and never for a session', function (): void {
@@ -182,7 +144,7 @@ test('contracts on /v1 answer for the token and never for a session', function (
             ->and((string) $this->api($this->issue(2), $console)->getContent())->toBe('{"actor":null}')
             ->and(session_id())->toBe('');
         $this->api(null, $console);
-        $this->assertRefusal(401, 'UNAUTHENTICATED');
+        $this->assertError(401, 'UNAUTHENTICATED');
     } finally {
         unset($_COOKIE['Cacti']);
     }
@@ -200,7 +162,7 @@ test('a site that requires HTTPS takes no token over HTTP', function (): void {
     $this->setting('force_https', 'on');
 
     $this->api($token);
-    $this->assertRefusal(403, 'PERMISSION_DENIED');
+    $this->assertError(403, 'PERMISSION_DENIED');
     $body = (string) $this->response()->getContent();
     expect((string) $this->api('nonsense')->getContent())->toBe($body)
         ->and($this->database->fetchOne('SELECT last_used FROM user_api_token'))->toBeNull()
@@ -210,20 +172,20 @@ test('a site that requires HTTPS takes no token over HTTP', function (): void {
 test('a denied request is a 403 envelope', function (): void {
     $this->api($this->issue(), fn(): Response => throw new AccessDeniedException());
 
-    $this->assertRefusal(403, 'PERMISSION_DENIED');
+    $this->assertError(403, 'PERMISSION_DENIED');
 });
 
 test('an unknown resource is a 404 envelope', function (): void {
     $this->request('GET', '/v1/nothing-here');
 
-    $this->assertRefusal(404, 'NOT_FOUND');
+    $this->assertError(404, 'NOT_FOUND');
 });
 
 test('an HTTP error keeps its headers', function (): void {
     // Symfony stores a delay in seconds as an integer.
     $this->api($this->issue(), fn(): Response => throw new ServiceUnavailableHttpException(30, 'secret detail'));
 
-    $this->assertRefusal(503, 'UNAVAILABLE');
+    $this->assertError(503, 'UNAVAILABLE');
     expect($this->response()->headers->get('Retry-After'))->toBe('30')
         ->and((string) $this->response()->getContent())->not->toContain('secret detail');
 });
@@ -231,13 +193,13 @@ test('an HTTP error keeps its headers', function (): void {
 test('other client errors keep their status', function (): void {
     $this->api($this->issue(), fn(): Response => throw new ConflictHttpException('secret detail'));
 
-    $this->assertRefusal(409, 'INVALID_ARGUMENT');
+    $this->assertError(409, 'INVALID_ARGUMENT');
 });
 
 test('an unexpected error shows no detail', function (): void {
     $this->api($this->issue(), fn(): Response => throw new \RuntimeException('secret detail'));
 
-    $this->assertRefusal(500, 'INTERNAL');
+    $this->assertError(500, 'INTERNAL');
     expect((string) $this->response()->getContent())->not->toContain('secret detail');
 });
 
@@ -246,7 +208,7 @@ test('a token store that is down is a 503, not a refusal of the token', function
     $this->database->executeStatement('DROP TABLE user_api_token');
 
     $this->api($token);
-    $this->assertRefusal(503, 'UNAVAILABLE');
+    $this->assertError(503, 'UNAVAILABLE');
     expect($this->log)->not->toBe([])
         ->and(implode("\n", $this->log))->not->toContain($token);
 });
@@ -257,7 +219,7 @@ test('failures from one address are limited, in either spelling of it', function
     }
 
     $this->api('nonsense');
-    $this->assertRefusal(429, 'RESOURCE_EXHAUSTED');
+    $this->assertError(429, 'RESOURCE_EXHAUSTED');
     expect((int) $this->response()->headers->get('Retry-After'))->toBeGreaterThan(0)
         ->and($this->api('nonsense', server: ['REMOTE_ADDR' => '192.0.2.2'])->getStatusCode())->toBe(401)
         // A broken client must not lock out a working one behind the same address.
@@ -273,7 +235,7 @@ test('requests with one token are limited', function (): void {
     }
 
     $this->api($token);
-    $this->assertRefusal(429, 'RESOURCE_EXHAUSTED');
+    $this->assertError(429, 'RESOURCE_EXHAUSTED');
     expect((int) $this->response()->headers->get('Retry-After'))->toBeGreaterThan(0)
         ->and($this->api($this->issue())->getStatusCode())->toBe(200);
 });

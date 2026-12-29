@@ -62,6 +62,12 @@ return (new Configuration())
     ->ignoreErrorsOnPackages([
         'paragonie/constant_time_encoding',
     ], [ErrorType::UNUSED_DEPENDENCY])
+    // Symfony reads the types in PHPDoc only when both are production packages.
+    // The OpenAPI document needs them for the items of each list.
+    ->ignoreErrorsOnPackages([
+        'phpdocumentor/type-resolver',
+        'phpstan/phpdoc-parser',
+    ], [ErrorType::UNUSED_DEPENDENCY])
     // Loaded by the framework from config/packages, not by a class reference.
     ->ignoreErrorsOnPackages([
         'symfony/yaml',

@@ -253,6 +253,21 @@ def authentication_only(entry, gate, detail):
     return gate == 'authenticated' or ('AuthenticatedAccess' in detail and not has_feature_realm(entry))
 
 
+def api_token_only(detail):
+    """The API takes a token from the Authorization header and nothing else."""
+    return 'API token firewall' in detail
+
+
+def probe_api_token_route(url, clients, failures, observed):
+    """No browser session opens an API route, not even an administrator's."""
+    for name, client in clients:
+        response = client.request(url)
+        if response['status'] != 401:
+            failures.append('%s GET %s: expected HTTP 401 without a token, got HTTP %d' % (name, url, response['status']))
+        observed.setdefault('%s API status:%d' % (name, response['status']), []).append(url)
+    return len(clients)
+
+
 def sample(entry, detail, ids):
     """Use concrete parent/child rows; never turn a missing fixture into a 404."""
     prefix = next((key for key in sorted(ids, key=len, reverse=True)
@@ -412,6 +427,11 @@ def route_fixtures(rig, rows, ids):
         graph = int(rig.sql("INSERT INTO graph_local (host_id) VALUES (%d); SET @entry_graph = LAST_INSERT_ID(); INSERT INTO graph_templates_graph (local_graph_id,title,title_cache) VALUES (@entry_graph,'entry-sweep','entry-sweep'); SELECT @entry_graph" % ids['devices']).strip())
         item = int(rig.sql(f"INSERT INTO graph_templates_item (local_graph_id,graph_type_id,text_format,sequence) VALUES ({graph},1,'entry-sweep',1); SELECT LAST_INSERT_ID()").strip())
         ids['graphing/graphs'] = {'id': graph, 'item': item}
+    # Every probe is refused before the row is looked up.
+    if present('v1/devices/'):
+        ids['v1/devices'] = {'device': ids['devices']}
+    if present('v1/graphs/'):
+        ids['v1/graphs'] = {'graph': ids.get('graphing/graphs', {}).get('id', 1)}
     if present('graphing/data-sources/{id}'):
         # An inactive data source with one item: nothing polls it.
         source = int(rig.sql("INSERT INTO data_local (host_id) VALUES (%d); SET @entry_source = LAST_INSERT_ID(); INSERT INTO data_template_data (local_data_id,name,name_cache,active) VALUES (@entry_source,'entry-sweep','entry-sweep',''); SELECT @entry_source" % ids['devices']).strip())
@@ -883,7 +903,10 @@ def main():
                 url = sample(entry, detail, ids)
             post = not gate.startswith('symfony:') or ('POST' in detail.split(';')[0] and not MUTATING_SEGMENTS.search(entry))
 
-            if protected:
+            if api_token_only(detail):
+                counted += probe_api_token_route(url, (('anonymous', anonymous), ('norealm', norealm),
+                                                       ('console', console), ('admin', admin)), failures, observed)
+            elif protected:
                 counted += 1
                 get_allowed = not gate.startswith('symfony:') or 'GET' in detail.split(';')[0]
                 if get_allowed:

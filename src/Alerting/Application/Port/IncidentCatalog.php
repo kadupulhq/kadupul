@@ -11,6 +11,7 @@ namespace Kadupul\Alerting\Application\Port;
 
 use Kadupul\Alerting\Application\ReadModel\IncidentDetail;
 use Kadupul\Alerting\Application\ReadModel\IncidentPage;
+use Kadupul\Alerting\Application\ReadModel\IncidentView;
 
 /**
  * Incidents the actor may see: those whose rule still exists and whose data
@@ -23,6 +24,14 @@ interface IncidentCatalog
     public function rowsPerPage(): int;
 
     public function page(int $actorId, bool $activeOnly, int $page): IncidentPage;
+
+    /**
+     * Newest first, for the API, which pages by row offset.
+     *
+     * @param ?bool $active only active incidents, only ended ones, or both when null
+     * @return list<IncidentView>
+     */
+    public function window(int $actorId, ?bool $active, int $offset, int $limit): array;
 
     /** @param int $now for the notification status (NotificationView) */
     public function find(int $actorId, int $incidentId, int $now): ?IncidentDetail;

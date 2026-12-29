@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Security\Api;
 
 use Doctrine\DBAL\Exception as DatabaseException;
+use Kadupul\Platform\Contract\Api\InvalidPageRequest;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
@@ -44,6 +45,11 @@ final readonly class ApiExceptionSubscriber implements EventSubscriberInterface
 
             return;
         }
-        $event->setResponse(($error instanceof DatabaseException ? ApiError::Unavailable : ApiError::Internal)->response());
+        if ($error instanceof InvalidPageRequest) {
+            $event->setResponse(ApiError::InvalidArgument->response(violations: [$error->field => $error->getMessage()]));
+
+            return;
+        }
+        $event->setResponse(($error instanceof DatabaseException || $error instanceof \PDOException ? ApiError::Unavailable : ApiError::Internal)->response());
     }
 }
