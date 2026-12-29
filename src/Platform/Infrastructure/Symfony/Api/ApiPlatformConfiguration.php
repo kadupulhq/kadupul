@@ -20,7 +20,7 @@ final class ApiPlatformConfiguration
         // ApiExceptionSubscriber renders every API error.
         $container->setParameter('api_platform.class_name_resources', array_values(array_filter(
             $container->getParameter('api_platform.class_name_resources'),
-            static fn(mixed $class): bool => is_string($class) && str_starts_with($class, 'Kadupul\\'),
+            static fn(string $class): bool => str_starts_with($class, 'Kadupul\\'),
         )));
 
         // The serializer would answer errors on every other page in the format of the Accept header.

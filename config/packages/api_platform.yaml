@@ -22,3 +22,8 @@ api_platform:
         normalization_context:
             # A field without a value is null, not missing.
             skip_null_values: false
+            # Device names may hold bytes that are not UTF-8.
+            json_encode_options: !php/const JSON_INVALID_UTF8_SUBSTITUTE
+    mapping:
+        paths:
+            - '%kernel.project_dir%/src/Inventory/Infrastructure/Symfony/Api'
