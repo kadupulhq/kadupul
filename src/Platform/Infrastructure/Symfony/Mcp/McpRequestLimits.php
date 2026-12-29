@@ -18,13 +18,13 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\HttpKernel\KernelEvents;
 
 /**
- * Keeps one HTTP request to one MCP message, because the rate limit counts HTTP
- * requests. The current protocol has no batches; the SDK still answers them.
+ * Keeps one HTTP request to one short MCP message, because the rate limit counts
+ * HTTP requests. The current protocol has no batches; the SDK still answers them.
  */
 final readonly class McpRequestLimits implements EventSubscriberInterface
 {
-    /** Tool arguments are a few short filters. */
-    private const int MAX_BODY_BYTES = 65536;
+    /** Tool arguments are a few short filters. The session keeps what a client says about itself. */
+    private const int MAX_BODY_BYTES = 8192;
 
     #[\Override]
     public static function getSubscribedEvents(): array
@@ -46,6 +46,10 @@ final readonly class McpRequestLimits implements EventSubscriberInterface
         // Decoded as the SDK does, which also reads an object with the names 0, 1, 2 as a batch.
         $message = json_decode($request->getContent(), true);
         if (is_array($message) && array_is_list($message)) {
+            throw new BadRequestHttpException();
+        }
+        // The server has nothing to announce. The SDK would still hold a PHP worker for 30 seconds.
+        if (is_array($message) && ($message['method'] ?? null) === 'subscriptions/listen') {
             throw new BadRequestHttpException();
         }
     }

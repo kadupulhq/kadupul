@@ -32,8 +32,12 @@ Tools never return SNMP communities, passphrases or other credentials.
    env[KADUPUL_MCP_HOSTS] = monitor.example
    ```
 
-   Write an IPv6 address in brackets. A wildcard or a URL is ignored. Restart
-   PHP-FPM afterwards.
+   In the container image, set it in the environment of the container. Write an
+   IPv6 address in brackets. A wildcard or a URL is ignored. Restart PHP-FPM
+   afterwards.
+
+   A reverse proxy in front of the web server must pass the client's `Host`
+   header unchanged. The check does not read `X-Forwarded-Host`.
 2. Check the [web server settings](api-tokens.md#web-server). Without a rewrite
    rule, the address ends in `/app.php/mcp`.
 3. [Create a token](api-tokens.md#create-and-revoke-a-token) for the account the
@@ -91,16 +95,18 @@ Every client sees all seven tools. A tool that the account may not use answers
 
 - MCP and REST requests count together toward the
   [limits](api-tokens.md#limits) of a token.
-- One request holds one message of at most 64 KiB. A batch is refused.
+- One request holds one message of at most 8 KiB. A batch is refused.
 - A session belongs to the account that started it and ends after an hour
-  without a request. Sessions are kept under `var/` on each web server. With
-  several servers, send each client to the same one.
-- The server sends nothing on its own, so a `GET` gets 405.
+  without a request, or when the application cache is cleared. The client then
+  starts a new one. Sessions are kept under `var/cache/` on each web server.
+  With several servers, send each client to the same one.
+- The server sends nothing on its own. A `GET` gets 405, and
+  `subscriptions/listen` gets 400.
 
 | Answer | Meaning |
 | --- | --- |
 | 401 | The token is missing or does not work. |
-| 403 | The `Host` or `Origin` header is not one of `KADUPUL_MCP_HOSTS`, or **Force Connections over HTTPS** is on and the request used HTTP. |
+| 403 | The `Host` header is not one of `KADUPUL_MCP_HOSTS`. Or the request has an `Origin` header that differs from the server's own scheme, host and port; behind a proxy that ends HTTPS, set `SYMFONY_TRUSTED_PROXIES`. Or **Force Connections over HTTPS** is on and the request used HTTP. |
 | 404 | The server is off, or the session is unknown or has ended. The client must start a new one. |
 | 413 | The message is too large. |
 | 429 | Too many requests. Wait for `Retry-After` seconds. |

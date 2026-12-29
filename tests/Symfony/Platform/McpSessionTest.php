@@ -18,6 +18,7 @@ use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 use Symfony\Component\Cache\PruneableInterface;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Uid\Uuid;
 
@@ -161,6 +162,16 @@ test('the rate limit counts mcp and rest together', function (): void {
     expect((int) $this->response()->headers->get('Retry-After'))->toBeGreaterThan(0);
 });
 
+test('no method holds the connection open', function (): void {
+    $meta = ['io.modelcontextprotocol/protocolVersion' => '2026-07-28', 'io.modelcontextprotocol/clientInfo' => ['name' => 'test', 'version' => '1'], 'io.modelcontextprotocol/clientCapabilities' => new \stdClass()];
+    $answer = $this->rpc('subscriptions/listen', ['notifications' => ['toolsListChanged' => true], '_meta' => $meta], 1, ['HTTP_MCP_PROTOCOL_VERSION' => '2026-07-28', 'HTTP_MCP_METHOD' => 'subscriptions/listen']);
+
+    // The stream would only repeat keep-alives, while it holds a PHP worker for 30 seconds.
+    $this->assertError(400, 'INVALID_ARGUMENT');
+    expect($this->response())->not->toBeInstanceOf(StreamedResponse::class)
+        ->and($answer)->toHaveKey('error');
+});
+
 test('a batch is refused, because it would count as one request', function (string $body): void {
     expect($this->send('POST', $this->startMcp(), $body))->toBe(400);
 
@@ -173,7 +184,7 @@ test('a batch is refused, because it would count as one request', function (stri
 ]);
 
 test('a large body is refused', function (): void {
-    $body = json_encode(['jsonrpc' => '2.0', 'id' => 1, 'method' => 'ping', 'params' => ['pad' => str_repeat('a', 65536)]]);
+    $body = json_encode(['jsonrpc' => '2.0', 'id' => 1, 'method' => 'ping', 'params' => ['pad' => str_repeat('a', 8192)]]);
 
     // With and without the length that a chunked request does not send.
     expect($this->send('POST', $this->startMcp() + ['HTTP_CONTENT_LENGTH' => (string) strlen($body)], $body))->toBe(413);

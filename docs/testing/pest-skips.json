@@ -750,6 +750,7 @@
       "P\\Symfony\\Platform\\McpSessionTest::__pest_evaluable_a_session_needs_an_account",
       "P\\Symfony\\Platform\\McpSessionTest::__pest_evaluable_a_session_works_with_each_token_of_its_account",
       "P\\Symfony\\Platform\\McpSessionTest::__pest_evaluable_another_account_cannot_end_a_session",
+      "P\\Symfony\\Platform\\McpSessionTest::__pest_evaluable_no_method_holds_the_connection_open",
       "P\\Symfony\\Platform\\McpSessionTest::__pest_evaluable_the_rate_limit_counts_mcp_and_rest_together",
       "P\\Symfony\\Platform\\McpSessionTest::__pest_evaluable_the_store_removes_expired_sessions",
       "P\\Symfony\\Platform\\McpToolsTest::__pest_evaluable_a_bad_argument_is_named#dataset \"a bad page token\"",
