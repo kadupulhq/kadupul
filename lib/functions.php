@@ -2336,8 +2336,8 @@ function normalize_poller_multi_value_result($result)
  */
 function prepare_validate_result(&$result)
 {
-    /* first trim the string */
-    $result = trim($result, "'\"\n\r");
+    /* first trim the string; a command that printed nothing gives null */
+    $result = trim((string) $result, "'\"\n\r");
 
     /* clean off ugly non-numeric data */
     if (is_numeric($result)) {
@@ -2619,7 +2619,7 @@ function test_data_source($data_template_id, $host_id, $snmp_query_id = 0, $snmp
             if ($action == POLLER_ACTION_SCRIPT) {
                 dsv_log('script_path', $script_path);
 
-                $output = shell_exec($script_path);
+                $output = (string) shell_exec($script_path);
             } else {
                 // Script server is a bit more complicated
                 $php   = cacti_escapeshellcmd(read_config_option('path_php_binary'));
@@ -5305,10 +5305,16 @@ function validate_relative_path_within($path, $base_dir)
     /* Block symlink pivots under writable base paths. */
     $walk = $base_real;
     foreach ($parts as $part) {
+        $parent = $walk;
         $walk .= '/' . $part;
 
         if (is_link($walk)) {
             return false;
+        }
+
+        // A restore can validate the destination before it creates the directories.
+        if (!file_exists($walk)) {
+            break;
         }
     }
 
@@ -5319,7 +5325,11 @@ function validate_relative_path_within($path, $base_dir)
             return false;
         }
     } else {
-        $parent = realpath(dirname($candidate));
+        if (!is_dir($parent) || (DIRECTORY_SEPARATOR === '/' && !is_executable($parent))) {
+            return false;
+        }
+
+        $parent = realpath($parent);
 
         if ($parent === false || !cacti_path_is_within($parent, $base_real)) {
             return false;
@@ -7346,7 +7356,7 @@ function date_time_format()
 
     /* setup date format */
     $date_fmt        = read_config_option('default_date_format');
-    $dateCharSetting = read_config_option('default_datechar');
+    $dateCharSetting = read_config_option('default_datechar') ?? GDC_SLASH;
 
     if (!isset($datechar[$dateCharSetting])) {
         $dateCharSetting = GDC_SLASH;

@@ -1,0 +1,2 @@
+- Retain samples when the field mapping query fails, reuse empty mappings across batches, and exclude tests and repository metadata from collector replication.
+- Load the current maintenance plugin before its legacy fallback and explain how to configure missing SNMP receivers at informational verbosity.

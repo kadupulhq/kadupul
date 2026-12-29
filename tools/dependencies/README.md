@@ -145,6 +145,18 @@ browser regressions fail; all pass with the recipes. An in-place raw-text root
 selected for removal now fails at upstream's earlier detach check: the refusal
 message changed, and the refused root is now emptied as well as detached.
 
+DOMPurify 3.5.2 (2026-12-28) keeps every protection above. Upstream moved the
+in-place code into its own `createInPlaceSanitizer()` module, so those recipes
+now patch that module: its tree walk can enter template content, and the
+allowed-attribute callback applies `FORBID_ATTR`. Upstream now sanitizes each
+shadow root once and gives `<selectedcontent>` copies a pass after the walk; the
+iterative traversal does both. `_queryAll()` replaces the separate cached
+selectors, accepts text node roots, and also covers two lookups new in 3.5.2: the table reorder
+check and the `<selectedcontent>` pass. A per-call Trusted Types policy still
+resets on the next call, which differs from the behavior upstream now documents.
+Run against unpatched 3.5.2, 24 of the browser regressions fail; all pass with
+the recipes.
+
 ## Remaining upgrade work (2026-09-19)
 
 DOMPurify is pinned in the root `package.json` and Playwright in
@@ -181,7 +193,7 @@ locked 4.19.1 and updates compatible test dependency patches.
   is ESM-only and was not adopted). jQuery 4.1.0 now ships with
   the call-site fixes from #834, and Font Awesome 7.3.1 is installed from
   `package.json` (#152).
-- billboard.js is pinned to 4.1.5 in `package.json` and `assets.json`, replacing
+- billboard.js is pinned to 4.2.1 in `package.json` and `assets.json`, replacing
   the tracked 3.18.0 copy, which matched upstream byte for byte. Its 4.0 breaking
   change applies only to ESM imports: the UMD `dist/billboard.js` that
   `lib/html.php` loads still installs `export`, `flow`, grid, region and category

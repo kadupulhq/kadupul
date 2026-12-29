@@ -3,8 +3,8 @@
     "name": "get_validated_language",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7768,
-        "end_line": 7775,
+        "start_line": 7778,
+        "end_line": 7785,
         "line_count": 8,
         "signature": {
             "parameters": [

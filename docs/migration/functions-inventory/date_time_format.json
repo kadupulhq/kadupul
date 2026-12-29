@@ -3,12 +3,12 @@
     "name": "date_time_format",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7339,
-        "end_line": 7367,
+        "start_line": 7349,
+        "end_line": 7377,
         "line_count": 29,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": true,
-        "fan_out": {"core": 3, "core_outside_functions_php": 2, "tests": 6, "plugins": 0},
+        "fan_out": {"core": 3, "core_outside_functions_php": 2, "tests": 8, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

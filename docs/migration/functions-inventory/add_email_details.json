@@ -3,8 +3,8 @@
     "name": "add_email_details",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6027,
-        "end_line": 6051,
+        "start_line": 6037,
+        "end_line": 6061,
         "line_count": 25,
         "signature": {
             "parameters": [

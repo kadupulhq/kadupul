@@ -3,8 +3,8 @@
     "name": "create_emailtext",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6165,
-        "end_line": 6178,
+        "start_line": 6175,
+        "end_line": 6188,
         "line_count": 14,
         "signature": {
             "parameters": [

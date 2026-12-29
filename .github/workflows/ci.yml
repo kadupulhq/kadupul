@@ -668,6 +668,10 @@ jobs:
         # throws on every diagnostic, including CSV default-argument deprecations.
         run: php -d error_reporting=8191 vendor/bin/pest --test-directory=. --fail-on-empty-test-suite --bootstrap=bootstrap-unit.php Unit/CsvExplicitEscapeParityTest.php --colors=never
 
+      - name: Verify edge input raises no deprecation
+        working-directory: tests
+        run: php -d error_reporting=8191 vendor/bin/pest --test-directory=. --fail-on-empty-test-suite --bootstrap=bootstrap-unit.php Unit/EdgeInputDeprecationTest.php --colors=never
+
       - name: Verify never and legacy regression contracts
         working-directory: tests
         run: |

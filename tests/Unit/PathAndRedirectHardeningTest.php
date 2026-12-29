@@ -73,10 +73,8 @@ test('cacti_normalize_windows_path is defined and exported', function () use ($f
 });
 
 test('cacti_path_is_within delegates to normalizer on Windows', function () use ($functionsSource) {
-    $start = strpos($functionsSource, 'function cacti_path_is_within(');
-    expect($start)->not->toBeFalse();
-
-    $body = substr($functionsSource, $start, 600);
+    require_once dirname(__DIR__) . '/Helpers/PhpSource.php';
+    $body = test_php_function_source($functionsSource, 'cacti_path_is_within');
     expect($body)->toContain("DIRECTORY_SEPARATOR === '\\\\'");
     expect($body)->toContain('cacti_normalize_windows_path($resolved)');
     expect($body)->toContain('cacti_normalize_windows_path($base_resolved)');

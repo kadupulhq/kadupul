@@ -3,8 +3,8 @@
     "name": "mailer",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 5665,
-        "end_line": 6017,
+        "start_line": 5675,
+        "end_line": 6027,
         "line_count": 353,
         "signature": {
             "parameters": [

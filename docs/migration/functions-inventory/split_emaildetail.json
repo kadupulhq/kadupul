@@ -3,8 +3,8 @@
     "name": "split_emaildetail",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6109,
-        "end_line": 6163,
+        "start_line": 6119,
+        "end_line": 6173,
         "line_count": 55,
         "signature": {
             "parameters": [

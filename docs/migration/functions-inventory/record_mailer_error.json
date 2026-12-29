@@ -3,8 +3,8 @@
     "name": "record_mailer_error",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6019,
-        "end_line": 6025,
+        "start_line": 6029,
+        "end_line": 6035,
         "line_count": 7,
         "signature": {
             "parameters": [

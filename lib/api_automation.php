@@ -3589,6 +3589,7 @@ function automation_get_valid_mask($range)
 {
     $cidr = false;
     if (is_numeric($range)) {
+        $range = (int) $range;
         if ($range > 0 && $range < 33) {
             $cidr = $range;
             $mask = array(

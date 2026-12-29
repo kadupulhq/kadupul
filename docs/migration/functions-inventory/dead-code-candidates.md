@@ -76,7 +76,6 @@ or deprecating anything. Do not remove a function on the count alone.
 | `get_graph_title_cache` | 2 | 1 | 1 | 0 | Graphing/Domain |
 | `get_rrd_cfs` | 2 | 0 | 1 | 0 | Graphing/Domain |
 | `is_base64_encoded` | 2 | 2 | 1 | 0 | Platform/Domain/Text |
-| `is_device_debug_enabled` | 2 | 1 | 1 | 0 | Inventory/Application |
 | `is_page_ajax` | 2 | 1 | 1 | 0 | Platform/Presentation/Http |
 | `raise_ajax_permission_denied` | 2 | 2 | 1 | 0 | Platform/Presentation/Http |
 | `is_mac_address` | 2 | 1 | 2 | 0 | Platform/Domain/Network |
@@ -87,8 +86,8 @@ or deprecating anything. Do not remove a function on the count alone.
 | `check_changed` | 2 | 1 | 4 | 0 | legacy-retained |
 | `get_default_contextoption` | 2 | 0 | 4 | 0 | Platform/Presentation/Http |
 | `get_selective_log_level` | 2 | 1 | 4 | 0 | Platform/Infrastructure/Legacy |
-| `get_full_test_script_path` | 2 | 0 | 5 | 0 | DataInput/Application |
 | `normalize_poller_multi_value_result` | 2 | 1 | 5 | 0 | DataInput/Application |
+| `get_full_test_script_path` | 2 | 0 | 6 | 0 | DataInput/Application |
 | `sanitize_unserialize_selected_items` | 2 | 2 | 6 | 0 | Platform/Domain/Security |
 | `is_hex_string` | 2 | 2 | 8 | 0 | Platform/Domain/Text |
 | `CactiErrorHandler` | 2 | 2 | 9 | 0 | Platform/Infrastructure/Legacy |
@@ -100,5 +99,5 @@ or deprecating anything. Do not remove a function on the count alone.
 | `graph_font_size` | 2 | 1 | 12 | 0 | Graphing/Domain |
 | `appendHeaderSuppression` | 2 | 2 | 14 | 0 | Navigation |
 | `clear_user_setting` | 2 | 0 | 15 | 0 | Platform/Application/Port/UserSettings |
-| `debounce_claim_notification` | 2 | 2 | 15 | 0 | Inventory/Application |
+| `debounce_claim_notification` | 2 | 2 | 19 | 0 | Inventory/Application |
 | `get_include_relpath` | 2 | 0 | 23 | 0 | Platform/Application/Port/Filesystem |

@@ -3,8 +3,8 @@
     "name": "raise_ajax_permission_denied",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8326,
-        "end_line": 8333,
+        "start_line": 8336,
+        "end_line": 8343,
         "line_count": 8,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": false,

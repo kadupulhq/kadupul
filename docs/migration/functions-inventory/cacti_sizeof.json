@@ -3,8 +3,8 @@
     "name": "cacti_sizeof",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8300,
-        "end_line": 8303,
+        "start_line": 8310,
+        "end_line": 8313,
         "line_count": 4,
         "signature": {
             "parameters": [
@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": false,
-        "fan_out": {"core": 1456, "core_outside_functions_php": 1407, "tests": 401, "plugins": 0},
+        "fan_out": {"core": 1454, "core_outside_functions_php": 1405, "tests": 413, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

@@ -3,8 +3,8 @@
     "name": "send_mail",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 5555,
-        "end_line": 5596,
+        "start_line": 5565,
+        "end_line": 5606,
         "line_count": 42,
         "signature": {
             "parameters": [

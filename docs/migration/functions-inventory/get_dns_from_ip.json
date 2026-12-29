@@ -3,8 +3,8 @@
     "name": "get_dns_from_ip",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6315,
-        "end_line": 6416,
+        "start_line": 6325,
+        "end_line": 6426,
         "line_count": 102,
         "signature": {
             "parameters": [

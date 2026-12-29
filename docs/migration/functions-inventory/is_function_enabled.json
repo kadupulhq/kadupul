@@ -3,8 +3,8 @@
     "name": "is_function_enabled",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8310,
-        "end_line": 8315,
+        "start_line": 8320,
+        "end_line": 8325,
         "line_count": 6,
         "signature": {
             "parameters": [

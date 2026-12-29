@@ -1,0 +1,1 @@
+- Allow nested plugin restore paths under a verified existing directory.

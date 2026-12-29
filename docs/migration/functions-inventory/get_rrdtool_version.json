@@ -3,8 +3,8 @@
     "name": "get_rrdtool_version",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7544,
-        "end_line": 7553,
+        "start_line": 7554,
+        "end_line": 7563,
         "line_count": 10,
         "signature": {
             "parameters": [
