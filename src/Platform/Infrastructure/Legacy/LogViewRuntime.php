@@ -74,7 +74,7 @@ final class LogViewRuntime
         $rows = [];
 
         LogPatternBudget::within(function () use ($logfile, $lines, &$page, &$total, $exclude, &$limited, &$rows): void {
-            $rawContents = \tail_file($logfile, $lines, \get_request_var('message_type'), \get_request_var('rfilter'), $page, $total, \get_request_var('matches'));
+            $rawContents = \tail_file($logfile, $lines, \get_request_var('message_type'), \get_request_var('rfilter'), $page, $total, \get_request_var('matches'), true);
             $contents = is_array($rawContents) ? $rawContents : [];
             if (self::num(\get_request_var('reverse')) === 1) {
                 $contents = array_reverse($contents);

@@ -3,8 +3,8 @@
     "name": "top_graph_header",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 5503,
-        "end_line": 5509,
+        "start_line": 5524,
+        "end_line": 5530,
         "line_count": 7,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": false,

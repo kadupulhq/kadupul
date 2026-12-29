@@ -445,6 +445,14 @@
       "optional": true,
       "type": null,
       "variadic": false
+    },
+    {
+      "by_ref": false,
+      "default": [],
+      "name": "descriptions",
+      "optional": true,
+      "type": null,
+      "variadic": false
     }
   ]
 }

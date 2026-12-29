@@ -71,9 +71,12 @@ test('a match the configured limit allows fails at the lowered limit, which is t
     $subject = str_repeat('a', BETWEEN_THE_LIMITS) . 'b';
 
     /* unbounded, the configured limit lets the match finish */
-    expect(preg_match('/(a+)+$/i', $subject))->toBe(0)
-        ->and(bounded_preg_match('(a+)+$', $subject, '/', '/i'))->toBeFalse()
-        ->and(preg_last_error())->toBe(PREG_BACKTRACK_LIMIT_ERROR)
+    expect(preg_match('/(a+)+$/i', $subject))->toBe(0);
+    $result = bounded_preg_match('(a+)+$', $subject, '/', '/i');
+    // Assertion helpers can run another regular expression and overwrite this error.
+    $error = preg_last_error();
+    expect($result)->toBeFalse()
+        ->and($error)->toBe(PREG_BACKTRACK_LIMIT_ERROR)
         ->and(ini_get('pcre.backtrack_limit'))->toBe('1000000');
 });
 
@@ -168,4 +171,25 @@ PHP;
         'validated only' => null,
         'limit' => '1000000',
     ));
+});
+
+test('log search matches any listed device, honors message types and returns the original line', function () {
+    $devices = [7 => 'Rack A & B', 8 => 'Downstairs', 9 => 'Unrelated'];
+    $line = 'ERROR: Device[8, 7] timed out';
+    expect(determine_display_log_entry(4, $line, '^rack a & b$', true, $devices))->toBe($line)
+        ->and(determine_display_log_entry(4, $line, 'rack', false, $devices))->toBeFalse()
+        ->and(determine_display_log_entry(4, $line, 'unrelated', false, $devices))->toBe($line)
+        ->and(determine_display_log_entry(4, $line, 'unrelated', true, $devices))->toBeFalse()
+        ->and(determine_display_log_entry(2, $line, 'rack', true, $devices))->toBeFalse()
+        ->and(determine_display_log_entry(4, $line, 'timed out', true, $devices))->toBe($line)
+        ->and(determine_display_log_entry(4, 'ERROR: Device[17]', 'rack', true, $devices))->toBeFalse();
+});
+
+test('punctuation in a device name matches consistently in both filter modes', function () {
+    $line = 'Device[7] timed out';
+    foreach (['Rack (7)', 'Site [West]', 'Server + Storage', 'Edge/Dist'] as $description) {
+        $devices = [7 => $description];
+        expect(determine_display_log_entry(-1, $line, $description, true, $devices))->toBe($line)
+            ->and(determine_display_log_entry(-1, $line, $description, false, $devices))->toBeFalse();
+    }
 });
