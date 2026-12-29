@@ -74,3 +74,18 @@ test('cmd.php closes the script server only when it is running', function () {
 
     expect($source)->toContain('if ($using_proc_function && $script_server_calls > 0 && is_resource($cactiphp)) {');
 });
+
+test('a silent command gives an empty string when popen is not available', function (string $call) {
+    // shell_exec() returns null for a command that prints nothing.
+    $program = 'namespace Probe;'
+        . 'function function_exists($name) { return $name !== "popen" && \function_exists($name); }'
+        . 'function read_config_option($name) { return escapeshellarg(PHP_BINARY); }'
+        . script_server_start_source('exec_poll')
+        . script_server_start_source('exec_poll_php')
+        . '$output = ' . $call . '; echo json_encode(array("output" => $output, "trimmed" => trim($output)));';
+
+    expect(script_server_start_run($program))->toBe(array('output' => '', 'trimmed' => ''));
+})->with(array(
+    'command' => array('exec_poll(escapeshellarg(PHP_BINARY) . " -r " . escapeshellarg("0;"))'),
+    'PHP script' => array('exec_poll_php("-r " . escapeshellarg("0;"), false, array(), false)'),
+));

@@ -64,7 +64,7 @@ function exec_poll($command)
 
         pclose($fp);
     } else {
-        $output = shell_exec($command);
+        $output = (string) shell_exec($command);
     }
 
     return $output;
@@ -128,7 +128,7 @@ function exec_poll_php($command, $using_proc_function, $pipes, $proc_fd)
 
             pclose($fp);
         } else {
-            $output = shell_exec($command);
+            $output = (string) shell_exec($command);
         }
     }
 
