@@ -200,7 +200,8 @@ test('the shipped entry point forwards to the route', function (): void {
 
     expect($body)->toBe('')
         ->and(http_response_code())->toBe(405);
-    http_response_code(200);
+    // Only this form also clears the status line the script sent. PHP 8.5 warns when a later test sets a code over one.
+    header('Content-Type: text/html', true, 200);
 });
 
 test('cookies do not make the locale subscriber read the database', function (): void {

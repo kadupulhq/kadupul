@@ -87,3 +87,32 @@ test('an automatic window ignores the cached poll and expands a graph-level quer
     $command = html_entity_decode($output['results'][0]['printed'], ENT_QUOTES | ENT_HTML5);
     expect($command)->toContain('In 1000000000')->toContain('Speed 1000000000')->toContain("--end='-300'");
 });
+
+test('CDEF and VDEF items use their own definitions, and a first item without a data source raises no diagnostic', function (): void {
+    $in = rrd_characterization_ds('traffic_in');
+    $items = [
+        // The first item has neither a data source nor an earlier item to take a consolidation function from.
+        rrd_characterization_item(1, 'COMMENT', ['text_format' => 'First', 'cdef_id' => '1']),
+        rrd_characterization_item(2, 'AREA', $in + ['hex' => '00CF00', 'text_format' => 'In', 'cdef_id' => '1']),
+        rrd_characterization_item(3, 'GPRINT', $in + ['text_format' => '95th of the CDEF:', 'gprint_text' => '%8.2lf', 'cdef_id' => '1', 'vdef_id' => '1']),
+        rrd_characterization_item(4, 'GPRINT', $in + ['text_format' => '95th of the data source:', 'gprint_text' => '%8.2lf', 'vdef_id' => '1']),
+    ];
+    $output = rrd_characterization_run($this, [
+        'coverage_contract' => 'rrd-observed-window',
+        'files' => ['router_traffic_11.rrd'],
+        'rrd_cfs' => ['AVERAGE', 'MIN', 'MAX', 'LAST'],
+        'options' => rrd_characterization_options(),
+        'db' => rrd_characterization_graph_db(rrd_characterization_graph(), $items),
+        'calls' => [['fn' => 'rrdtool_function_graph', 'args' => [7, 0, ['graph_start' => 1700000000, 'graph_end' => 1700003600, 'print_source' => true], false, [], 0]]],
+    ]);
+    $command = html_entity_decode($output['results'][0]['printed'], ENT_QUOTES | ENT_HTML5);
+
+    expect($output['results'][0]['diagnostics'])->toBe([])
+        ->and($command)->toContain("DEF:a='rra/router_traffic_11.rrd':'traffic_in':AVERAGE")
+        ->toContain("CDEF:cdefb='a,8,*'")
+        ->toContain("VDEF:vdefc='cdefb,95,PERCENT'")
+        ->toContain("VDEF:vdefd='a,95,PERCENT'")
+        ->toContain("AREA:cdefb#00CF00'FF':'In'")
+        ->toContain("GPRINT:vdefc:'95th of the CDEF")
+        ->toContain("GPRINT:vdefd:'95th of the data source");
+});

@@ -3282,6 +3282,8 @@ function __rrdtool_function_graph($local_graph_id, $rra_id, $graph_data_array, $
     if (cacti_sizeof($graph_items)) {
         foreach ($graph_items as $graph_item) {
             $safe_graph_item_value = rrdtool_graph_item_numeric_value($graph_item['value']);
+            /* items without a data source share the empty key */
+            $data_source_key = $graph_item['data_template_rrd_id'] ?? '';
             // ToDO: The code blcok appears to not be required as at the end of the block
             // we simply discard the $cf_id for the computed 'cf_reference' that was
             // computed previously.
@@ -3302,18 +3304,18 @@ function __rrdtool_function_graph($local_graph_id, $rra_id, $graph_data_array, $
 
             /* first we need to check if there is a DEF for the current data source/cf combination. if so,
             we will use that */
-            if (isset($cf_ds_cache[$graph_item['data_template_rrd_id']][$graph_cf])) {
+            if (isset($cf_ds_cache[$data_source_key][$graph_cf])) {
                 $cf_id = $graph_item['consolidation_function_id'];
             } else {
                 /* if there is not a DEF defined for the current data source/cf combination, then we will have to
                 improvise. choose the first available cf in the following order: AVERAGE, MAX, MIN, LAST */
-                if (isset($cf_ds_cache[$graph_item['data_template_rrd_id']][1])) {
+                if (isset($cf_ds_cache[$data_source_key][1])) {
                     $cf_id = 1; /* CF: AVERAGE */
-                } elseif (isset($cf_ds_cache[$graph_item['data_template_rrd_id']][3])) {
+                } elseif (isset($cf_ds_cache[$data_source_key][3])) {
                     $cf_id = 3; /* CF: MAX */
-                } elseif (isset($cf_ds_cache[$graph_item['data_template_rrd_id']][2])) {
+                } elseif (isset($cf_ds_cache[$data_source_key][2])) {
                     $cf_id = 2; /* CF: MIN */
-                } elseif (isset($cf_ds_cache[$graph_item['data_template_rrd_id']][4])) {
+                } elseif (isset($cf_ds_cache[$data_source_key][4])) {
                     $cf_id = 4; /* CF: LAST */
                 } else {
                     $cf_id = 1; /* CF: AVERAGE */
@@ -3321,7 +3323,7 @@ function __rrdtool_function_graph($local_graph_id, $rra_id, $graph_data_array, $
             }
 
             /* Compensate for RRDfiles that are missing CF's required for the Graph Template */
-            $cf_id = $graph_item['cf_reference'];
+            $cf_id = $graph_item['cf_reference'] ?? '';
 
             /* +++++++++++++++++++++++ GRAPH ITEMS: CDEF START +++++++++++++++++++++++ */
 
@@ -3329,7 +3331,7 @@ function __rrdtool_function_graph($local_graph_id, $rra_id, $graph_data_array, $
             data source of global cdef, but is unique when those two variables combine. */
             $cdef_graph_defs = '';
 
-            if ((!empty($graph_item['cdef_id'])) && (!isset($cdef_cache[$graph_item['cdef_id']][$graph_item['data_template_rrd_id']][$cf_id]))) {
+            if ((!empty($graph_item['cdef_id'])) && (!isset($cdef_cache[$graph_item['cdef_id']][$data_source_key][$cf_id]))) {
                 $cdef_string 	= $graph_variables['cdef_cache'][$graph_item['graph_templates_item_id']];
                 $magic_item   = array();
                 $magic_count  = array('all_dups' => 0, 'all_nodups' => 0, 'similar_dups' => 0, 'similar_nodups' => 0);
@@ -3391,7 +3393,7 @@ function __rrdtool_function_graph($local_graph_id, $rra_id, $graph_data_array, $
                 /* allow automatic rate calculations on raw gauge data */
                 $cdef_string = rrdtool_cdef_step_replace('CURRENT_DATA_SOURCE_PI', $cdef_string, $graph_item);
 
-                $cdef_string = str_replace('CURRENT_DATA_SOURCE', generate_graph_def_name(strval((isset($cf_ds_cache[$graph_item['data_template_rrd_id']][$cf_id]) ? $cf_ds_cache[$graph_item['data_template_rrd_id']][$cf_id] : '0'))), $cdef_string);
+                $cdef_string = str_replace('CURRENT_DATA_SOURCE', generate_graph_def_name(strval((isset($cf_ds_cache[$data_source_key][$cf_id]) ? $cf_ds_cache[$data_source_key][$cf_id] : '0'))), $cdef_string);
 
                 /* each _PI form is replaced before the variable it extends */
                 foreach (rrdtool_cdef_magic_variables() as $name => $variable) {
@@ -3443,7 +3445,7 @@ function __rrdtool_function_graph($local_graph_id, $rra_id, $graph_data_array, $
                 $cdef_graph_defs .= " \\\n";
 
                 /* the CDEF cache is so we do not create duplicate CDEF's on a graph */
-                $cdef_cache[$graph_item['cdef_id']][$graph_item['data_template_rrd_id']][$cf_id] = $i;
+                $cdef_cache[$graph_item['cdef_id']][$data_source_key][$cf_id] = $i;
             }
 
             /* add the cdef string to the end of the def string */
@@ -3456,15 +3458,15 @@ function __rrdtool_function_graph($local_graph_id, $rra_id, $graph_data_array, $
             /* make vdef string here, copied from cdef stuff */
             $vdef_graph_defs = '';
 
-            if ((!empty($graph_item['vdef_id'])) && (!isset($vdef_cache[$graph_item['vdef_id']][$graph_item['cdef_id']][$graph_item['data_template_rrd_id']][$cf_id]))) {
+            if ((!empty($graph_item['vdef_id'])) && (!isset($vdef_cache[$graph_item['vdef_id']][$graph_item['cdef_id']][$data_source_key][$cf_id]))) {
                 $vdef_string = $graph_variables['vdef_cache'][$graph_item['graph_templates_item_id']];
                 /* do we refer to a CDEF within this VDEF? */
                 if ($graph_item['cdef_id'] != '0') {
                     /* 'calculated' VDEF: use (cached) CDEF as base, only way to get calculations into VDEFs */
-                    $vdef_string = 'cdef' . str_replace('CURRENT_DATA_SOURCE', generate_graph_def_name(strval(isset($cdef_cache[$graph_item['cdef_id']][$graph_item['data_template_rrd_id']][$cf_id]) ? $cdef_cache[$graph_item['cdef_id']][$graph_item['data_template_rrd_id']][$cf_id] : '0')), $vdef_string);
+                    $vdef_string = 'cdef' . str_replace('CURRENT_DATA_SOURCE', generate_graph_def_name(strval(isset($cdef_cache[$graph_item['cdef_id']][$data_source_key][$cf_id]) ? $cdef_cache[$graph_item['cdef_id']][$data_source_key][$cf_id] : '0')), $vdef_string);
                 } else {
                     /* 'pure' VDEF: use DEF as base */
-                    $vdef_string = str_replace('CURRENT_DATA_SOURCE', generate_graph_def_name(strval(isset($cf_ds_cache[$graph_item['data_template_rrd_id']][$cf_id]) ? $cf_ds_cache[$graph_item['data_template_rrd_id']][$cf_id] : '0')), $vdef_string);
+                    $vdef_string = str_replace('CURRENT_DATA_SOURCE', generate_graph_def_name(strval(isset($cf_ds_cache[$data_source_key][$cf_id]) ? $cf_ds_cache[$data_source_key][$cf_id] : '0')), $vdef_string);
                 }
 
                 # TODO: It would be possible to refer to a CDEF, but that's all. So ALL_DATA_SOURCES_NODUPS and stuff can't be used directly!
@@ -3481,7 +3483,7 @@ function __rrdtool_function_graph($local_graph_id, $rra_id, $graph_data_array, $
                 /* the VDEF cache is so we do not create duplicate VDEFs on a graph,
                 * but take info account, that same VDEF may use different CDEFs
                 * so index over VDEF_ID, CDEF_ID per DATA_TEMPLATE_RRD_ID, lvm */
-                $vdef_cache[$graph_item['vdef_id']][$graph_item['cdef_id']][$graph_item['data_template_rrd_id']][$cf_id] = $i;
+                $vdef_cache[$graph_item['vdef_id']][$graph_item['cdef_id']][$data_source_key][$cf_id] = $i;
             }
 
             /* add the cdef string to the end of the def string */
@@ -3499,13 +3501,13 @@ function __rrdtool_function_graph($local_graph_id, $rra_id, $graph_data_array, $
             /* IF this graph item has a data source... get a DEF name for it, or the cdef if that applies
             to this graph item */
             if ($graph_item['cdef_id'] == '0') {
-                if (isset($cf_ds_cache[$graph_item['data_template_rrd_id']][$cf_id])) {
-                    $data_source_name = generate_graph_def_name(strval($cf_ds_cache[$graph_item['data_template_rrd_id']][$cf_id]));
+                if (isset($cf_ds_cache[$data_source_key][$cf_id])) {
+                    $data_source_name = generate_graph_def_name(strval($cf_ds_cache[$data_source_key][$cf_id]));
                 } else {
                     $data_source_name = '';
                 }
             } else {
-                $data_source_name = 'cdef' . generate_graph_def_name(strval($cdef_cache[$graph_item['cdef_id']][$graph_item['data_template_rrd_id']][$cf_id]));
+                $data_source_name = 'cdef' . generate_graph_def_name(strval($cdef_cache[$graph_item['cdef_id']][$data_source_key][$cf_id]));
             }
 
             /* IF this graph item has a data source... get a DEF name for it, or the vdef if that applies
@@ -3513,7 +3515,7 @@ function __rrdtool_function_graph($local_graph_id, $rra_id, $graph_data_array, $
             if ($graph_item['vdef_id'] == '0') {
                 /* do not overwrite $data_source_name that stems from cdef above */
             } else {
-                $data_source_name = 'vdef' . generate_graph_def_name(strval($vdef_cache[$graph_item['vdef_id']][$graph_item['cdef_id']][$graph_item['data_template_rrd_id']][$cf_id]));
+                $data_source_name = 'vdef' . generate_graph_def_name(strval($vdef_cache[$graph_item['vdef_id']][$graph_item['cdef_id']][$data_source_key][$cf_id]));
             }
 
             /* to make things easier... if there is no text format set; set blank text */

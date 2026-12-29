@@ -40,7 +40,7 @@ cmd_exec	./lib/ping.php:186	                    $result = shell_exec('ping -W ' 
 cmd_exec	./lib/ping.php:197	                        $result = shell_exec($ping_path . ' -W ' . ceil($this->timeout / 1000) . ' -c ' . $this->retries . ' -p ' . $pattern . ' ' . cacti_escapeshellarg($this->host['hostname']));
 cmd_exec	./lib/poller.php:116	                $fp = popen($command, 'r');
 cmd_exec	./lib/poller.php:118	                $fp = popen($command, 'rb');
-cmd_exec	./lib/poller.php:131	            $output = shell_exec($command);
+cmd_exec	./lib/poller.php:131	            $output = (string) shell_exec($command);
 cmd_exec	./lib/poller.php:173	                pclose(popen('start "Cactiplus" /I ' . $filename . ' ' . $args, 'r'));
 cmd_exec	./lib/poller.php:175	                pclose(popen('start "Cactiplus" /I ' . $filename . ' ' . $args . ' ' . $redirect_args, 'r'));
 cmd_exec	./lib/poller.php:178	            exec(cacti_escapeshellarg($filename) . ' ' . $args . ' > /dev/null 2>&1 &');
@@ -52,7 +52,7 @@ cmd_exec	./lib/poller.php:215	    $process = proc_open($cmd, $descriptors, $pipe
 cmd_exec	./lib/poller.php:28	    $process = proc_open($command, $descriptors, $pipes);
 cmd_exec	./lib/poller.php:52	            $fp = popen($command, 'r');
 cmd_exec	./lib/poller.php:54	            $fp = popen($command, 'rb');
-cmd_exec	./lib/poller.php:67	        $output = shell_exec($command);
+cmd_exec	./lib/poller.php:67	        $output = (string) shell_exec($command);
 cmd_exec	./lib/poller.php:78	 *                    of the proc_open() and proc_close() functions (php 4.3+)
 cmd_exec	./lib/poller.php:79	 * @param  (array)    $pipes - the array of r/w pipes returned from proc_open()
 cmd_exec	./lib/poller.php:80	 * @param  (resource) $proc_fd - the file descriptor returned from proc_open()
@@ -352,10 +352,10 @@ dynamic_include	./lib/rrd.php:2812	    include_once($config['library_path'] . '/
 dynamic_include	./lib/rrd.php:2813	    include_once($config['library_path'] . '/boost.php');
 dynamic_include	./lib/rrd.php:2814	    include_once($config['library_path'] . '/xml.php');
 dynamic_include	./lib/rrd.php:2815	    include($config['include_path'] . '/global_arrays.php');
-dynamic_include	./lib/rrd.php:4045	        include($rrdtheme);
-dynamic_include	./lib/rrd.php:4115	    include($rrdtheme);
-dynamic_include	./lib/rrd.php:4722	    include_once($config['library_path'] . '/time.php');
-dynamic_include	./lib/rrd.php:5631	        include($themefile);
+dynamic_include	./lib/rrd.php:4047	        include($rrdtheme);
+dynamic_include	./lib/rrd.php:4117	    include($rrdtheme);
+dynamic_include	./lib/rrd.php:4724	    include_once($config['library_path'] . '/time.php');
+dynamic_include	./lib/rrd.php:5633	        include($themefile);
 dynamic_include	./lib/rrdcheck.php:771	        include_once($config['base_path'] . '/lib/rrd.php');
 dynamic_include	./lib/rrdcheck.php:802	        include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/snmp.php:33	    include_once($config['include_path'] . '/vendor/phpsnmp/extension.php');
