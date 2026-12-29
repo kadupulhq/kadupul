@@ -79,6 +79,7 @@ final class Kernel extends BaseKernel implements CompilerPassInterface
     {
         \Kadupul\Platform\Infrastructure\Symfony\ConsoleTranslations::register($container, $this->getProjectDir());
         \Kadupul\Platform\Infrastructure\Symfony\Csrf\CsrfTokenManagerConfiguration::register($container);
+        \Kadupul\Platform\Infrastructure\Symfony\Api\ApiPlatformConfiguration::register($container);
 
         // In debug mode FrameworkBundle wraps every workflow in a profiler
         // decorator that needs symfony/stopwatch. Stopwatch is not installed,

@@ -1,0 +1,24 @@
+# The REST API (ADR 0016). Resources are the *Resource classes in each module's
+# Infrastructure/Symfony/Api directory. Errors come from ApiExceptionSubscriber.
+api_platform:
+    title: Kadupul API
+    version: 1.0.0
+    formats:
+        json: ['application/json']
+    error_formats:
+        json: ['application/json']
+    # /v1/openapi.json is served by OpenApiController to authenticated callers.
+    enable_docs: false
+    enable_entrypoint: false
+    enable_swagger_ui: false
+    enable_re_doc: false
+    enable_scalar: false
+    enable_profiler: false
+    # Resources are plain objects: nothing reads or writes through these.
+    doctrine: false
+    messenger: false
+    defaults:
+        stateless: true
+        normalization_context:
+            # A field without a value is null, not missing.
+            skip_null_values: false

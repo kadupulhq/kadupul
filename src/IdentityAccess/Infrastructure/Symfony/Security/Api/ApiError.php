@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
  * The error envelope of the REST API (ADR 0016), with google.rpc.Code names.
- * Messages are fixed text: no exception message ever reaches a client.
+ * Messages are fixed text: only InvalidPageRequest, written for clients, is shown.
  */
 enum ApiError: string
 {
@@ -39,8 +39,11 @@ enum ApiError: string
         };
     }
 
-    /** @param array<string, string> $headers */
-    public function response(array $headers = [], ?int $status = null): JsonResponse
+    /**
+     * @param array<string, string> $headers
+     * @param array<string, string> $violations what is wrong with each refused field, as fixed text
+     */
+    public function response(array $headers = [], ?int $status = null, array $violations = []): JsonResponse
     {
         [$default, $message] = match ($this) {
             self::InvalidArgument => [400, 'The request is not valid.'],
@@ -56,8 +59,20 @@ enum ApiError: string
             $headers['WWW-Authenticate'] = 'Bearer';
         }
 
+        $error = ['code' => $status, 'message' => $message, 'status' => $this->value];
+        if ($violations !== []) {
+            $error['details'] = [[
+                '@type' => 'type.googleapis.com/google.rpc.BadRequest',
+                'fieldViolations' => array_map(
+                    static fn(string $field, string $description): array => ['field' => $field, 'description' => $description],
+                    array_keys($violations),
+                    $violations,
+                ),
+            ]];
+        }
+
         return new JsonResponse(
-            ['error' => ['code' => $status, 'message' => $message, 'status' => $this->value]],
+            ['error' => $error],
             $status,
             $headers + ['Cache-Control' => 'private, no-store'],
         );

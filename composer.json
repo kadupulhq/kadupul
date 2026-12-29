@@ -28,6 +28,7 @@
         "ext-sodium": "*",
         "ext-sqlite3": "*",
         "ext-xml": "*",
+        "api-platform/symfony": "5.1.*",
         "doctrine/dbal": "^4.4",
         "doctrine/doctrine-bundle": "^3.3",
         "ezyang/htmlpurifier": "^4.19",
