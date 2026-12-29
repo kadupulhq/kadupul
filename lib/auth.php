@@ -413,7 +413,7 @@ function get_basic_auth_username()
                 foreach ($records as $r) {
                     $fields = str_getcsv($r, ',', '"', '\\');
 
-                    if (trim($fields[0] ?? '') == $username) {
+                    if (trim($fields[0] ?? '') === $username) {
                         /* a line without a short name maps to an empty name */
                         $username = trim($fields[1] ?? '');
                         $found    = true;

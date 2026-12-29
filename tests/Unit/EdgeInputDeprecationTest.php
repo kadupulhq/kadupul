@@ -86,6 +86,20 @@ test('basic auth reads past blank and one-column lines in the mapfile', function
     'a line without a short name' => ['lonely', ''],
 ]);
 
+test('a mapfile account name matches exactly', function () {
+    $map = (string) tempnam(sys_get_temp_dir(), 'edge-auth-');
+    try {
+        // PHP's == treats these numeric strings as the same number.
+        file_put_contents($map, "0100,first\n100,second\n");
+        $stubs = '$_SERVER["REMOTE_USER"] = "100";'
+            . 'function read_config_option($name) { return ["auth_method" => 2, "path_basic_mapfile" => ' . var_export($map, true) . '][$name] ?? ""; }'
+            . 'function cacti_sizeof($value) { return count($value); } function cacti_log(...$a) {}';
+        expect(edgeInputRun(['lib/auth.php' => ['get_basic_auth_username']], $stubs, 'get_basic_auth_username()'))->toBe('second');
+    } finally {
+        unlink($map);
+    }
+});
+
 test('directory attributes fill the new account and an unset attribute stays empty', function () {
     $run = static fn(string $arguments): mixed => edgeInputRun(['lib/auth.php' => ['ldap_account_fields']], '', 'ldap_account_fields(' . $arguments . ')');
     expect($run('["displayname" => "Ada", "mail" => "ada@example.invalid"], "displayname", "mail"'))->toBe(['full_name' => 'Ada', 'email_address' => 'ada@example.invalid'])

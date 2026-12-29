@@ -4,3 +4,4 @@
   legends use `/` when no date separator is set.
 - Keep reporting PHP deprecations when a legacy gettext library is selected.
   Loading one used to turn them off for the rest of the request.
+- Match account names in the basic authentication map file exactly.
