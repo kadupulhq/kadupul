@@ -59,7 +59,7 @@ session. Errors are JSON:
 | 400 and other 4xx | `INVALID_ARGUMENT` | The request is not valid. |
 | 401 | `UNAUTHENTICATED` | The token is missing or does not work. The response does not say why. |
 | 403 | `PERMISSION_DENIED` | The account may not do this, or **Force Connections over HTTPS** is on and the request used HTTP. |
-| 404 | `NOT_FOUND` | There is no such resource. |
+| 404 | `NOT_FOUND` | There is no such resource, or no such path. An unknown path gets this answer without a token too. |
 | 429 | `RESOURCE_EXHAUSTED` | Too many requests. Wait for `Retry-After` seconds. |
 | 500 | `INTERNAL` | The request failed. The Kadupul log has the error. |
 | 503 | `UNAVAILABLE` | The database is not available. The token may still work. |
