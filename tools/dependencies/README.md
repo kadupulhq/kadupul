@@ -181,7 +181,7 @@ locked 4.19.1 and updates compatible test dependency patches.
   is ESM-only and was not adopted). jQuery 4.1.0 now ships with
   the call-site fixes from #834, and Font Awesome 7.3.1 is installed from
   `package.json` (#152).
-- billboard.js is pinned to 4.1.5 in `package.json` and `assets.json`, replacing
+- billboard.js is pinned to 4.2.1 in `package.json` and `assets.json`, replacing
   the tracked 3.18.0 copy, which matched upstream byte for byte. Its 4.0 breaking
   change applies only to ESM imports: the UMD `dist/billboard.js` that
   `lib/html.php` loads still installs `export`, `flow`, grid, region and category
