@@ -14,14 +14,6 @@ mcp:
                 http: true
             http:
                 path: /mcp
-            session:
-                store: cache
-                cache_pool: mcp.session_cache
-                ttl: 3600
+            # McpConfiguration puts AccountSessionStore in place of this store.
+            session: { store: memory }
             registry: { tools: ['*'] }
-
-services:
-    # The bundle's store takes a PSR-16 cache.
-    mcp.session_cache:
-        class: Symfony\Component\Cache\Psr16Cache
-        arguments: ['@cache.mcp_sessions']

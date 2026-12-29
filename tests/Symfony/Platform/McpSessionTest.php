@@ -9,11 +9,17 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests\Platform\McpSession;
 
+use Kadupul\IdentityAccess\Contract\SecurityActor;
+use Kadupul\Platform\Infrastructure\Symfony\Mcp\AccountSessionStore;
 use Kadupul\Tests\IdentityAccess\ApiTestCase;
+use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use Symfony\Component\Cache\Adapter\FilesystemAdapter;
+use Symfony\Component\Cache\PruneableInterface;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
+use Symfony\Component\Uid\Uuid;
 
 // ADR 0016, decisions 8 and 9: MCP sessions belong to one account, and MCP
 // requests share the limits of the REST API.
@@ -29,8 +35,13 @@ abstract class McpSessionFixture extends ApiTestCase
         $this->addUser(2, 'viewer', []);
         $this->sessionClock = new MockClock();
         // Kept between requests, unlike an ArrayAdapter, which the kernel empties.
-        $this->container->set('cache.mcp_sessions', new class (clock: $this->sessionClock) extends ArrayAdapter {
+        $this->container->set('cache.mcp_sessions', new class (clock: $this->sessionClock) extends ArrayAdapter implements PruneableInterface {
             public function reset(): void {}
+
+            public function prune(): bool
+            {
+                return true;
+            }
         });
     }
 
@@ -112,6 +123,19 @@ test('a session expires after an hour without a request', function (): void {
     $this->rpc('ping', server: $session);
 
     expect($this->response()->getStatusCode())->toBe(404);
+});
+
+test('the store removes expired sessions', function (): void {
+    $pool = $this->createMockForIntersectionOfInterfaces([CacheItemPoolInterface::class, PruneableInterface::class]);
+    $pool->expects($this->once())->method('prune');
+
+    expect((new AccountSessionStore($pool, $this->createStub(SecurityActor::class)))->gc())->toBe([]);
+});
+
+test('a session needs an account', function (): void {
+    $store = new AccountSessionStore(new FilesystemAdapter('mcp-none'), $this->createStub(SecurityActor::class));
+
+    expect(fn(): bool => $store->exists(Uuid::v4()))->toThrow(\LogicException::class);
 });
 
 test('a GET does not wait for messages', function (): void {

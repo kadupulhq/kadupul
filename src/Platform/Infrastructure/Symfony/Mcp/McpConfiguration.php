@@ -22,6 +22,8 @@ final class McpConfiguration
             return;
         }
 
+        $container->setAlias('mcp.server.kadupul.session.store', AccountSessionStore::class);
+
         // The bundle takes only hosts that are known when the container is compiled.
         $container->getDefinition('mcp.server.kadupul.middleware_factory')
             ->setFactory([new Reference(McpSwitch::class), 'middleware'])
