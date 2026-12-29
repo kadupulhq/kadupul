@@ -5200,7 +5200,7 @@ function api_routes_reviewed(string $root): bool
         }
     }
     $sources = [
-        'config' => [['php', 'xml', 'yaml', 'yml'], '~api_platform|(?<![\w.])security\.\w|Symfony\\\\Component\\\\Security\\\\|SecurityBundle\\\\Security\b~'],
+        'config' => [['php', 'xml', 'yaml', 'yml'], '~api_platform|(?<![\w.])security\.\w|Symfony\\\\+Component\\\\+Security\\\\|SecurityBundle\\\\+Security\b~'],
         'src' => [['php'], '~ApiPlatform\\\\Metadata\\\\(?:\{[^}]*\b)?Resource(?:\\\\(?:Factory\b|\{)|\s*[;,}]|\s+as\b)'
             . '|AsDecorator\([^)\]]*[\'"]api_platform\.(?!json_schema\.|openapi\.|symfony\.iri_converter\.)'
             . '|loadFromExtension\(\s*[\'"]api_platform~'],
@@ -5440,8 +5440,8 @@ function api_token_digest(string $root, array $sources): string
 
 /**
  * Whether a class takes the place of a Symfony security service, as a decorator
- * or an alias. An alias without a name stands for the interfaces of the class.
- * A name that cannot be read here counts.
+ * or an alias. An alias without a name stands for the interfaces of the class,
+ * so one on a class with a parent counts. So does a name that cannot be read here.
  */
 function replaces_security(Stmt\Class_ $class): bool
 {
@@ -5473,7 +5473,7 @@ function replaces_security(Stmt\Class_ $class): bool
                 }
                 continue;
             }
-            if (array_any($class->implements, static fn(Name $interface): bool => $security($interface->toString()))) {
+            if ($class->extends !== null || array_any($class->implements, static fn(Name $interface): bool => $security($interface->toString()))) {
                 return true;
             }
         }

@@ -1462,6 +1462,7 @@ def verify_api_route_pins():
             ('config/services/quoted.yaml', "services:\n    Open:\n        'decorates': security.access.decision_manager\n"),
             ('config/services/defined.yaml', 'services:\n    security.access.decision_manager:\n        class: Open\n'),
             ('config/services/alias.yaml', "services:\n    Symfony\\Component\\Security\\Core\\Authorization\\AuthorizationCheckerInterface: '@Open'\n"),
+            ('config/services/escaped.yaml', 'services:\n    "Symfony\\\\Component\\\\Security\\\\Core\\\\Authorization\\\\AuthorizationCheckerInterface": "@Open"\n'),
             ('config/services/open.php', "<?php\n$services->set(Open::class)->decorate('security.access.decision_manager');\n"),
             ('src/Inventory/Infrastructure/OpenMetadata.php',
              '<?php\nnamespace Kadupul\\Inventory\\Infrastructure;\n'
@@ -1543,12 +1544,14 @@ def verify_api_access_reach():
          + 'class OpenScope extends \\Symfony\\Component\\Security\\Core\\Authorization\\Voter\\Voter' + body, '', ''),
         *(('a replaced security service: ' + label, opened.replace('Graphing\\Infrastructure\\Persistence', 'Platform\\Infrastructure\\Symfony')
            + '#[\\Symfony\\Component\\DependencyInjection\\Attribute\\' + attribute + ']\nclass OpenScope'
-           + (' implements ' + checker if label == 'an alias without a name' else '') + body, '', '')
+           + {'an alias without a name': ' implements ' + checker,
+              'an alias for what a parent implements': ' extends OpenBase'}.get(label, '') + body, '', '')
           for label, attribute in (
               ('a decorator', "AsDecorator('security.access.decision_manager')"),
               ('a decorator of an interface', "AsDecorator('" + checker.removeprefix('\\') + "')"),
               ('an alias', 'AsAlias(' + checker + '::class)'),
               ('an alias without a name', 'AsAlias'),
+              ('an alias for what a parent implements', 'AsAlias'),
               # A name that is not literal could be any service.
               ('a constant name', 'AsDecorator(self::SERVICE)'),
               ('a joined name', "AsDecorator('security.access' . '.decision_manager')"),
