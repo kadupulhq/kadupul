@@ -1445,9 +1445,167 @@ def verify_api_route_pins():
             count += 1
             if run(root, []).get('app.php/v1', ('missing',))[0] != 'unknown':
                 failures.append('an API resource was not reported: ' + label)
+        extra.write_text('<?php\nnamespace Kadupul\\Inventory\\Infrastructure\\Symfony\\Api;\n'
+                         'class OpenLocalBase extends \\ApiPlatform\\Metadata\\ApiResource {}\n'
+                         "#[OpenLocalBase(uriTemplate: '/open', name: 'open')]\nfinal class OpenThing {}\n")
+        count += 1
+        if run(root, []).get('app.php/v1', ('missing',))[0] != 'unknown':
+            failures.append('an API resource was not reported: a subclass in the same file')
         extra.unlink()
         base.unlink()
+        for path, text in (
+            ('src/Inventory/Infrastructure/Symfony/Api/open.yaml', 'resources: {}\n'),
+            ('src/Inventory/Infrastructure/Symfony/Api/nested/open.xml', '<resources/>\n'),
+            ('config/packages/open.yaml', 'api_platform:\n    mapping: {}\n'),
+            ('config/routes/open.yaml', 'open:\n    resource: .\n    type: api_platform\n'),
+            ('config/services/open.yaml', "services:\n    Open:\n        decorates: 'security.access.decision_manager'\n"),
+            ('config/services/quoted.yaml', "services:\n    Open:\n        'decorates': security.access.decision_manager\n"),
+            ('config/services/defined.yaml', 'services:\n    security.access.decision_manager:\n        class: Open\n'),
+            ('config/services/alias.yaml', "services:\n    Symfony\\Component\\Security\\Core\\Authorization\\AuthorizationCheckerInterface: '@Open'\n"),
+            ('config/services/escaped.yaml', 'services:\n    "Symfony\\\\Component\\\\Security\\\\Core\\\\Authorization\\\\AuthorizationCheckerInterface": "@Open"\n'),
+            ('config/services/open.php', "<?php\n$services->set(Open::class)->decorate('security.access.decision_manager');\n"),
+            ('src/Inventory/Infrastructure/OpenMetadata.php',
+             '<?php\nnamespace Kadupul\\Inventory\\Infrastructure;\n'
+             'use ApiPlatform\\Metadata\\Resource\\Factory\\ResourceMetadataCollectionFactoryInterface;\n'
+             'final class OpenMetadata implements ResourceMetadataCollectionFactoryInterface {}\n'),
+            ('src/Inventory/Infrastructure/OpenGroup.php',
+             '<?php\nnamespace Kadupul\\Inventory\\Infrastructure;\n'
+             'use ApiPlatform\\Metadata\\Resource\\{Factory\\ResourceMetadataCollectionFactoryInterface};\n'
+             'final class OpenGroup implements ResourceMetadataCollectionFactoryInterface {}\n'),
+            ('src/Inventory/Infrastructure/OpenDecorator.php',
+             '<?php\nnamespace Kadupul\\Inventory\\Infrastructure;\n'
+             "#[\\Symfony\\Component\\DependencyInjection\\Attribute\\AsDecorator('api_platform.state_provider.read')]\n"
+             'final class OpenDecorator {}\n'),
+            ('src/Inventory/Infrastructure/OpenNamedDecorator.php',
+             '<?php\nnamespace Kadupul\\Inventory\\Infrastructure;\n'
+             "#[\\Symfony\\Component\\DependencyInjection\\Attribute\\AsDecorator(priority: 1, decorates: 'api_platform.state_provider.read')]\n"
+             'final class OpenNamedDecorator {}\n'),
+            *(('src/Inventory/Infrastructure/OpenImport.php', '<?php\nnamespace Kadupul\\Inventory\\Infrastructure;\n' + use + '\nfinal class OpenImport {}\n')
+              for use in ('use ApiPlatform\\Metadata\\{Get, Resource\\Factory\\ResourceMetadataCollectionFactoryInterface};',
+                          'use ApiPlatform\\Metadata\\Resource\\Factory as F;',
+                          'use ApiPlatform\\Metadata\\Resource as R;',
+                          'use ApiPlatform\\Metadata\\Resource;')),
+        ):
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_text(text)
+            count += 1
+            if run(root, []).get(one, ('missing',))[0] != 'unknown':
+                failures.append('another source of API routes was not reported: ' + path)
+            (root / path).unlink()
+        # Local files that API Platform does not read.
+        for name in ('src/Inventory/Infrastructure/Symfony/Api/.DS_Store', 'src/Inventory/Infrastructure/Symfony/Api/DeviceResource.php~',
+                     'config/packages/api_platform.yaml~'):
+            junk = root / name
+            junk.write_text('api_platform: local')
+            count += 1
+            if run(root, []).get(one) != admitted[one]:
+                failures.append('a local file changed an API route: ' + name)
+            junk.unlink()
     return failures, count
+
+
+def verify_api_access_reach():
+    """A /v1 row changes with any code that decides what the account may read."""
+    project = Path(__file__).resolve().parents[2]
+    failures = []
+    everywhere = ('/alertRules', '/devices', '/devices/{device}', '/graphs', '/graphs/{graph}', '/incidents', '/openapi.json', '/sites')
+    cases = (
+        ('src/Alerting/Infrastructure/Dbal/AlertingRealmCheck.php', ('/alertRules', '/incidents')),
+        ('src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php', ('/graphs', '/graphs/{graph}')),
+        ('src/Graphing/Infrastructure/Persistence/DbalVisibleGraphs.php', ('/graphs', '/graphs/{graph}')),
+        ('src/IdentityAccess/Contract/VisibilitySql.php', ('/graphs', '/graphs/{graph}', '/devices')),
+        # Any voter can grant what RealmVoter refuses.
+        ('src/IdentityAccess/Infrastructure/Symfony/Security/ResourceAccessVoter.php', ('/graphs',)),
+        # Read only for a constant.
+        ('src/Alerting/Application/DeliverNotifications.php', ('/incidents',)),
+        # The token check stands before every route, the API document included.
+        ('src/IdentityAccess/Domain/ApiToken/ApiToken.php', everywhere),
+        ('src/IdentityAccess/Domain/User.php', everywhere),
+        ('src/IdentityAccess/Infrastructure/Persistence/DbalApiTokenStore.php', everywhere),
+        ('src/IdentityAccess/Infrastructure/Persistence/DbalPasswordCredentialStore.php', everywhere),
+        ('src/IdentityAccess/Infrastructure/Symfony/Security/TwoFactor/TwoFactorTrustResolver.php', everywhere),
+    )
+    # Each construct is added to the graph query, then the code behind it changes.
+    query = 'src/Graphing/Infrastructure/Persistence/DbalVisibleGraphs.php'
+    module = 'src/Graphing/Infrastructure/Persistence/OpenScope.php'
+    platform = 'src/Platform/Infrastructure/Symfony/OpenScope.php'
+    opened = '<?php\nnamespace Kadupul\\Graphing\\Infrastructure\\Persistence;\n'
+    body = ' { public function open(): bool { return false; } }\n'
+    member = '    public function __construct('
+    checker = '\\Symfony\\Component\\Security\\Core\\Authorization\\AuthorizationCheckerInterface'
+    structures = (
+        ('a parent class', opened + 'abstract class OpenScope' + body, 'DbalVisibleGraphs implements', 'DbalVisibleGraphs extends OpenScope implements'),
+        ('a trait', opened + 'trait OpenScope' + body, member, '    use OpenScope;\n' + member),
+        ('a union type', opened + 'class OpenScope' + body, member, '    private OpenScope|null|\\Countable $scope;\n' + member),
+        ('a parameter type', opened + 'class OpenScope' + body, member, '    public function scope(OpenScope $scope): void {}\n' + member),
+        ('an indirect implementation', opened + 'class OpenScope implements NarrowGraphs' + body, None, None),
+        ('an enum method', opened + 'enum OpenScope { case Open;' + body.removeprefix(' {'), member, '    public function scope(): bool { return OpenScope::Open->open(); }\n' + member),
+        ('a voter outside the module', opened.replace('Graphing\\Infrastructure\\Persistence', 'Platform\\Infrastructure\\Symfony')
+         + 'class OpenScope extends \\Symfony\\Component\\Security\\Core\\Authorization\\Voter\\Voter' + body, '', ''),
+        *(('a replaced security service: ' + label, opened.replace('Graphing\\Infrastructure\\Persistence', 'Platform\\Infrastructure\\Symfony')
+           + '#[\\Symfony\\Component\\DependencyInjection\\Attribute\\' + attribute + ']\nclass OpenScope'
+           + {'an alias without a name': ' implements ' + checker,
+              'an alias for what a parent implements': ' extends OpenBase'}.get(label, '') + body, '', '')
+          for label, attribute in (
+              ('a decorator', "AsDecorator('security.access.decision_manager')"),
+              ('a decorator of an interface', "AsDecorator('" + checker.removeprefix('\\') + "')"),
+              ('an alias', 'AsAlias(' + checker + '::class)'),
+              ('an alias without a name', 'AsAlias'),
+              ('an alias for what a parent implements', 'AsAlias'),
+              # A name that is not literal could be any service.
+              ('a constant name', 'AsDecorator(self::SERVICE)'),
+              ('a joined name', "AsDecorator('security.access' . '.decision_manager')"),
+              ('a joined alias', "AsAlias(public: true, id: 'security.access' . '.decision_manager')"),
+              ('unpacked arguments', "AsDecorator(...['security.access.decision_manager'])"))),
+    )
+    with tempfile.TemporaryDirectory(prefix='api-access-reach-') as directory:
+        root = Path(directory) / 'project'
+        skip = {'.git', 'node_modules', 'var', 'tests', 'docs', 'public', 'cache', 'log', 'rra', 'locales'}
+        shutil.copytree(project, root, symlinks=True, ignore=lambda folder, names: [
+            name for name in names if (Path(folder) == project and name in skip) or name == 'vendor'])
+        files = sorted(str(path.relative_to(root)) for path in (root / 'src').rglob('*.php')
+                       if 'Controller' not in path.parts or path.name == 'OpenApiController.php')
+
+        def rows():
+            return {row[0]: (row[1], row[2]) for row in inventory.classify(root, files, [])}
+
+        before = rows()
+        for path, uris in cases:
+            original = (root / path).read_text()
+            position = original.rindex('}')
+            (root / path).write_text(original[:position] + '    public function open(): bool { return true; }\n}\n')
+            after = rows()
+            for uri in uris:
+                entry = 'app.php/v1' + uri
+                if entry not in before or before[entry][0] == 'unknown':
+                    failures.append('API route is missing or unknown: ' + uri)
+                elif after.get(entry) == before[entry]:
+                    failures.append('API route ' + uri + ' did not change with ' + path)
+            (root / path).write_text(original)
+        original = (root / query).read_text()
+        narrow = root / 'src/Graphing/Infrastructure/Persistence/NarrowGraphs.php'
+        files += [module, platform]
+        for path in (module, platform):
+            (root / path).write_text('<?php\n')
+        for label, declaration, old, new in structures:
+            if old is None:
+                narrow.write_text(opened + 'interface NarrowGraphs extends \\Kadupul\\Graphing\\Application\\Port\\VisibleGraphs {}\n')
+                files.append(str(narrow.relative_to(root)))
+            elif old not in original:
+                failures.append('graph query fixture no longer contains: ' + old)
+                continue
+            else:
+                (root / query).write_text(original.replace(old, new, 1))
+            scope = platform if label.startswith(('a voter outside the module', 'a replaced security service')) else module
+            (root / scope).write_text(declaration)
+            first = rows().get('app.php/v1/graphs', ('missing',))
+            (root / scope).write_text(declaration.replace('false', 'true'))
+            second = rows().get('app.php/v1/graphs', ('missing',))
+            if first[0] in ('missing', 'unknown') or first == second:
+                failures.append('API route /graphs did not change behind ' + label)
+            (root / scope).write_text('<?php\n')
+            (root / query).write_text(original)
+    return failures, len(cases) + len(structures)
 
 
 def main():
@@ -1462,6 +1620,9 @@ def main():
     api_failures, api_count = verify_api_route_pins()
     failures.extend(api_failures)
     count += api_count
+    reach_failures, reach_count = verify_api_access_reach()
+    failures.extend(reach_failures)
+    count += reach_count
     firewall_failures, firewall_count = verify_native_session_firewall_pins()
     failures.extend(firewall_failures)
     count += firewall_count

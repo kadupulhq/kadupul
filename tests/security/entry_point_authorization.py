@@ -260,12 +260,25 @@ def api_token_only(detail):
 
 def probe_api_token_route(url, clients, failures, observed):
     """No browser session opens an API route, not even an administrator's."""
+    # The same kernel answers through both front controllers.
+    paths = (url, 'public/index.php' + url.removeprefix('app.php'))
     for name, client in clients:
-        response = client.request(url)
-        if response['status'] != 401:
-            failures.append('%s GET %s: expected HTTP 401 without a token, got HTTP %d' % (name, url, response['status']))
-        observed.setdefault('%s API status:%d' % (name, response['status']), []).append(url)
-    return len(clients)
+        for path in paths:
+            response = client.request(path)
+            if response['status'] != 401:
+                failures.append('%s GET %s: expected HTTP 401 without a token, got HTTP %d' % (name, path, response['status']))
+            observed.setdefault('%s API status:%d' % (name, response['status']), []).append(path)
+    return len(clients) * len(paths)
+
+
+def api_probe_gaps(rows, observed):
+    """The sweep must have probed every API route as every kind of caller."""
+    expected = 2 * sum(api_token_only(detail) for _, _, detail in rows)
+    if expected == 0:
+        return ['the inventory has no API routes']
+    refused = {name: len(observed.get(name + ' API status:401', [])) for name in ('anonymous', 'norealm', 'console', 'admin')}
+    return ['%s: %d of %d API probes were refused with HTTP 401' % (name, count, expected)
+            for name, count in refused.items() if count != expected]
 
 
 def sample(entry, detail, ids):
@@ -971,6 +984,7 @@ def main():
                 observed.setdefault('anonymous-allowed status:%d' % response['status'], []).append(url)
             else:
                 failures.append('%s: gate %s has no expectation in this suite' % (entry, gate))
+        failures += api_probe_gaps(rows, observed)
         for path in DENIED_EXTRA:
             counted += 1
             response = anonymous.request(path)
