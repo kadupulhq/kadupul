@@ -2598,7 +2598,7 @@ function test_data_source($data_template_id, $host_id, $snmp_query_id = 0, $snmp
             if ($action == POLLER_ACTION_SCRIPT) {
                 dsv_log('script_path', $script_path);
 
-                $output = shell_exec($script_path);
+                $output = (string) shell_exec($script_path);
             } else {
                 // Script server is a bit more complicated
                 $php   = cacti_escapeshellcmd(read_config_option('path_php_binary'));

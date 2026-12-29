@@ -55,6 +55,18 @@ test('a command that returned nothing is an invalid poll result', function () {
         ->and($run('" 42\n"')[0])->toBeTrue();
 });
 
+test('a data source whose script prints nothing fails its test', function (string $command, bool $expected) {
+    $stubs = 'const SQL_NO_CACHE = "", POLLER_VERBOSITY_MEDIUM = 3, DATA_INPUT_TYPE_SCRIPT = 1, DATA_INPUT_TYPE_SNMP = 2, DATA_INPUT_TYPE_SNMP_QUERY = 3, DATA_INPUT_TYPE_SCRIPT_QUERY = 4, DATA_INPUT_TYPE_PHP_SCRIPT_SERVER = 5, DATA_INPUT_TYPE_QUERY_SCRIPT_SERVER = 6, POLLER_ACTION_SCRIPT = 1, POLLER_ACTION_SCRIPT_PHP = 2;'
+        . 'function dsv_log(...$a) {} function is_hexadecimal($v) { return false; } function cacti_sizeof($v) { return count($v); }'
+        . 'function db_fetch_row_prepared(...$a) { return ["id" => 1, "type_id" => DATA_INPUT_TYPE_SCRIPT, "active" => "on", "data_template_data_id" => 1, "data_template_id" => 1]; }'
+        . 'function db_fetch_assoc_prepared(...$a) { return []; }'
+        . 'function get_full_test_script_path($t, $h) { return ' . var_export($command, true) . '; }';
+    expect(edgeInputRun(['lib/functions.php' => ['test_data_source', 'prepare_validate_result', 'strip_alpha']], $stubs, 'test_data_source(1, 1)'))->toBe($expected);
+})->with([
+    'no output' => ['true', false],
+    'a number' => ['echo 42', true],
+]);
+
 test('a prefix length is truncated to a whole number of bits', function (string $prefix, mixed $expected) {
     $mask = edgeInputRun(['lib/api_automation.php' => ['automation_get_valid_subnet_cidr', 'automation_get_valid_mask']], '', 'automation_get_valid_mask(' . var_export($prefix, true) . ')');
     expect($mask)->toBe($expected);
