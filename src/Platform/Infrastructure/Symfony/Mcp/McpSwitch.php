@@ -66,7 +66,7 @@ final readonly class McpSwitch implements EventSubscriberInterface
         return new MiddlewareFactory($this->hosts);
     }
 
-    private static function serves(Request $request): bool
+    public static function serves(Request $request): bool
     {
         return $request->attributes->get('_route') === self::ROUTE;
     }
