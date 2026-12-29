@@ -72,7 +72,7 @@ function exec_poll($command) {
 			cacti_log('WARNING: Collection script exited with status ' . $status . ' after printing a value; the value was recorded.', false, 'POLLER');
 		}
 	} else {
-		$output = shell_exec($command);
+		$output = (string) shell_exec($command);
 	}
 
 	return $output;
@@ -135,7 +135,7 @@ function exec_poll_php($command, $using_proc_function, $pipes, $proc_fd) {
 
 			pclose($fp);
 		} else {
-			$output = shell_exec($command);
+			$output = (string) shell_exec($command);
 		}
 	}
 
