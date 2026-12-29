@@ -3996,7 +3996,7 @@ function rrdtool_function_format_graph_date(&$graph_data_array, ?\DateTimeImmuta
     /* setup date format */
     $date_fmt = read_user_setting('default_date_format', read_config_option('default_date_format'));
     $dateCharSetting = read_user_setting('default_datechar', read_config_option('default_datechar'));
-    $datecharacter = $datechar[$dateCharSetting];
+    $datecharacter = $datechar[$dateCharSetting ?? GDC_SLASH] ?? '/';
 
     // Preserve loose comparisons because date format settings can be numeric strings.
     $graph_date = match (true) {

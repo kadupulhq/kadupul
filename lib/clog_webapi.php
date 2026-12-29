@@ -719,7 +719,7 @@ function clog_regex_parser($matches)
     }
 
     if ($key_match != -1) {
-        $key_setting = ($key_match - 1) / 4 + 1;
+        $key_setting = intdiv($key_match - 1, 4) + 1;
         $regex_array = clog_get_regex_array();
 
         if (cacti_sizeof($regex_array)) {
