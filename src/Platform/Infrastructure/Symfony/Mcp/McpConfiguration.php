@@ -18,8 +18,7 @@ final class McpConfiguration
     public static function register(ContainerBuilder $container): void
     {
         // A kernel may be started without the bundle, as the upgrade's cache refresh is in its test.
-        $bundles = $container->getParameter('kernel.bundles');
-        if (!is_array($bundles) || !isset($bundles['McpBundle'])) {
+        if (!$container->hasExtension('mcp')) {
             return;
         }
 
