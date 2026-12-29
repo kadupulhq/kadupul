@@ -81,7 +81,11 @@ $url_path = '/cacti/';
 $cacti_session_name = 'Cacti';
 
 /**
- * Default Cookie domain - The cookie domain to be used for Cacti
+ * With PHP defaults, leaving this unset gives a host-only cookie.
+ * A configured domain must match the browser-visible host or a parent
+ * domain. Check this setting and $url_path if the browser does not return
+ * the session cookie. Use distinct session names and URL paths for
+ * separate installations on the same host.
  */
 
 //$cacti_cookie_domain = 'monitoring.example.com';

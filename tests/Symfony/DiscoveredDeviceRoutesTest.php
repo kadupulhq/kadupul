@@ -93,12 +93,12 @@ beforeEach(function (): void {
         }
         $this->calls[] = ['purge', [$actor, $network]];
     });
-    $store->method('export')->willReturnCallback(function (string $filter): iterable {
+    $store->method('export')->willReturnCallback(function (string $filter, string $os = '-1'): iterable {
         $this->reads++;
         if ($this->readFails) {
             throw new \RuntimeException('database unavailable');
         }
-        $this->calls[] = ['export', [$filter]];
+        $this->calls[] = ['export', [$filter, $os]];
         return $this->rows;
     });
     $container->set(DiscoveredDeviceStore::class, $store);
@@ -267,7 +267,9 @@ test('export writes the legacy columns as safe csv', function (): void {
         ->and($csv)->toBe("Host,IP,\"System Name\",\"System Location\",\"System Contact\",\"System Description\",OS,Uptime,SNMP,Status\n"
         . "\"edge,gw\",10.0.0.7,\"'=HYPERLINK(\"\"x\"\")\",N/A,'@ops,\"Line \"\"one\"\"\",Linux,\"1 days 1 hours\",Up,Down\n"
         . "\"Not Detected\",10.0.0.8,N/A,N/A,N/A,N/A,N/A,N/A,Down,Up\n")
-        ->and($this->calls[0])->toBe(['export', ['edge']]);
+        ->and($this->calls[0])->toBe(['export', ['edge', '-1']]);
+    expect(get(EXPORT . '?filter=edge&os=Linux')->getStatusCode())->toBe(200)
+        ->and($this->calls[1])->toBe(['export', ['edge', 'Linux']]);
     $head = $this->kernel->handle(Request::create(EXPORT . '?filter=edge', 'HEAD'));
     expect($head->getStatusCode())->toBe(200);
     foreach (['Content-Type', 'Content-Disposition', 'Cache-Control'] as $header) {
@@ -278,7 +280,7 @@ test('export writes the legacy columns as safe csv', function (): void {
     expect(ob_get_clean())->toBe('')
         ->and(array_slice(DiscoveredDeviceResultsController::row(['sysUptime' => 8640000] + $this->rows[1], ['not_detected' => '', 'up' => '', 'down' => '']), 7, 1))->toBe(['1 days 0 hours']);
 
-    foreach (['?filter[]=x', '?network=3', '?filter=' . str_repeat('x', 256)] as $query) {
+    foreach (['?filter[]=x', '?os[]=x', '?network=3', '?filter=' . str_repeat('x', 256)] as $query) {
         expect(get(EXPORT . $query)->getStatusCode())->toBe(400, $query);
     }
     $this->readFails = true;
@@ -318,6 +320,8 @@ test('old links navigate and old forms are refused', function (): void {
         '' => '/automation/discovered-devices',
         '?header=false&filter=edge&rows=25&sort_column=sysName&sort_direction=DESC&status=Up&network=3&snmp=-1&os=-1' => '/automation/discovered-devices?filter=edge&rows=25&sort_column=sys_name&sort_direction=DESC',
         '?action=actions' => '/automation/discovered-devices',
+        '?os=Linux' => '/automation/discovered-devices?os=Linux',
+        '?action=export&os=Linux' => EXPORT . '?os=Linux',
         '?action=export' => EXPORT,
         '?action=export&filter=edge' => EXPORT . '?filter=edge',
         '?header=false&action=purge&network_id=3' => PURGE . '?network=3',

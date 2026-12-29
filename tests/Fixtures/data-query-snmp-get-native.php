@@ -173,6 +173,8 @@ function native_query_snmp_get(string $root, string $directory, array $scenario,
             if ($scenario['suffix']) $xml .= '<oid_suffix>5</oid_suffix>';
             $xml .= '</' . $field . '>';
         }
+        // Output-only counters have an OID, but no input source to rewrite.
+        $xml .= '<octets><direction>output</direction><method>get</method><oid>.1.3.6.1.5</oid></octets>';
         $xml .= '</fields></query>';
         $parsed = xml2array($xml);
         if (($scenario['format'] ?? false) === null) {

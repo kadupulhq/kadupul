@@ -1266,6 +1266,10 @@ msgstr "Kadupul యొక్క ఈ విభాగాన్ని యాక్�
 msgid "You must be logged in to access this area of Kadupul."
 msgstr "Kadupul యొక్క ఈ ప్రాంతాన్ని యాక్సెస్ చేయడానికి మీరు తప్పనిసరిగా లాగిన్ అయి ఉండాలి."
 
+#: include/csrf.php
+msgid "The browser did not return the session cookie. Enable cookies and check the configured URL path and cookie domain."
+msgstr ""
+
 #: include/global.php
 msgid "The Main Data Collector has gone to an Offline or Recovering Status"
 msgstr "ప్రధాన డేటా కలెక్టర్ ఆఫ్‌లైన్ లేదా పునరుద్ధరణ స్థితికి వెళ్ళింది"

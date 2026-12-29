@@ -95,6 +95,17 @@ function csrf_error_callback(?string $urlPath = null): never
         exit;
     }
 
+    // A client returning other cookies but no session cookie may be stuck
+    // in a login loop. Keep the usual login redirect for a first visit.
+    $sessionName = session_name();
+    if (!$signedIn && !empty($_COOKIE) && is_string($sessionName) && $sessionName !== '' && !isset($_COOKIE[$sessionName])) {
+        http_response_code(403);
+        header('Content-Type: text/plain; charset=UTF-8');
+        header('Cache-Control: private, no-store');
+        print __('The browser did not return the session cookie. Enable cookies and check the configured URL path and cookie domain.') . PHP_EOL;
+        exit;
+    }
+
     raise_message('csrf_timeout');
     if (!$signedIn && ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') !== 'XMLHttpRequest') {
         // With nobody signed in, send the browser to the fixed login entry

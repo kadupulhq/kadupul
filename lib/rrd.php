@@ -2853,7 +2853,7 @@ function __rrdtool_function_graph($local_graph_id, $rra_id, $graph_data_array, $
     }
 
     if (empty($graph_data_array['graph_end'])) {
-        $main_last_run = read_config_option('poller_lastrun_1');
+        $main_last_run = read_config_option('poller_lastrun_1', true);
         $now_time      = $now->getTimestamp();
         $default_delta = (int) read_config_option('poller_interval') * -1;
 
@@ -4193,7 +4193,7 @@ function rrd_substitute_host_query_data($txt_graph_item, $graph, $graph_item)
     /* replace host variables in graph elements */
     $host_id = 0;
 
-    if (!preg_match('/(\|query_|\|host_|\|input_)/', $txt_graph_item)) {
+    if (!preg_match('/(\|query_|\|host_|\|input_)/i', $txt_graph_item)) {
         return $txt_graph_item;
     }
 
@@ -4214,11 +4214,11 @@ function rrd_substitute_host_query_data($txt_graph_item, $graph, $graph_item)
     $txt_graph_item = substitute_host_data($txt_graph_item, '|', '|', $host_id);
 
     /* replace query variables in graph elements */
-    if (str_contains($txt_graph_item, '|query_')) {
+    if (stripos($txt_graph_item, '|query_') !== false) {
         if (isset($graph_item['snmp_query_id'])) {
-            $txt_graph_item = substitute_snmp_query_data($txt_graph_item, $host_id, $graph_item['snmp_query_id'], $graph_item['snmp_index']);
+            $txt_graph_item = substitute_snmp_query_data($txt_graph_item, $host_id, $graph_item['snmp_query_id'], $graph_item['snmp_index'], 0, true);
         } else if (isset($graph['snmp_query_id'])) {
-            $txt_graph_item = substitute_snmp_query_data($txt_graph_item, $host_id, $graph['snmp_query_id'], $graph['snmp_index']);
+            $txt_graph_item = substitute_snmp_query_data($txt_graph_item, $host_id, $graph['snmp_query_id'], $graph['snmp_index'], 0, true);
         }
     }
 

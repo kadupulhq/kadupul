@@ -1263,6 +1263,10 @@ msgstr "您不能访问Kadupul 的这个部分."
 msgid "You must be logged in to access this area of Kadupul."
 msgstr "您必须先登录才能访问该区域的Kadupul."
 
+#: include/csrf.php
+msgid "The browser did not return the session cookie. Enable cookies and check the configured URL path and cookie domain."
+msgstr ""
+
 #: include/global.php
 msgid "The Main Data Collector has gone to an Offline or Recovering Status"
 msgstr "主数据收集器已进入离线或恢复状态"
