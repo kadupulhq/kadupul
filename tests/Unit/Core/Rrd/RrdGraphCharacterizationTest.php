@@ -601,3 +601,16 @@ test('numeric graph item ticks keep distinct fractions and discard malformed val
     expect($fractions[1])->toBe(array('0.25', '0.5'));
     expect($command)->not->toContain('invalid');
 });
+
+test('a first graph item with a CDEF but no data source raises no diagnostic', function (string $type) {
+    // Nothing earlier in the graph has set a consolidation function for this item to refer to.
+    $items = array(
+        rrd_characterization_item(1, $type, array('hex' => 'FF9900', 'text_format' => 'First', 'cdef_id' => '1')),
+        rrd_characterization_item(2, 'LINE1', rrd_characterization_ds('traffic_in') + array('hex' => '00CF00', 'text_format' => 'In')),
+    );
+    $output = rrd_characterization_run($this, rrd_characterization_graph_scenario(array('graph_start' => 1700000000, 'graph_end' => 1700003600), array(), array(), $items));
+    $command = implode('', array_column($output['results'][0]['sent'], 'stdin'));
+    expect($output['results'][0]['diagnostics'])->toBe(array())
+        ->and($command)->toContain('CDEF:cdef')
+        ->toContain('LINE1:');
+})->with(array('LINE1', 'COMMENT'));

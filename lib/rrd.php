@@ -3323,7 +3323,7 @@ function __rrdtool_function_graph($local_graph_id, $rra_id, $graph_data_array, $
             }
 
             /* Compensate for RRDfiles that are missing CF's required for the Graph Template */
-            $cf_id = $graph_item['cf_reference'];
+            $cf_id = $graph_item['cf_reference'] ?? '';
 
             /* +++++++++++++++++++++++ GRAPH ITEMS: CDEF START +++++++++++++++++++++++ */
 
