@@ -387,8 +387,8 @@
     "version": "1.6.3",
     "tracked": true,
     "source": "https://cdn.jsdelivr.net/gh/trentrichardson/jQuery-Timepicker-Addon@v1.6.3/dist/jquery-ui-timepicker-addon.js",
-    "sha256": "d05bae41656b213a168776abdaf6b059bd7729636ba9b2e8fe272da772a8efab",
-    "modified": "Four jQuery .click(fn) and .change(fn) calls are written as .on('click', fn) and .on('change', fn)."
+    "sha256": "bb13892b395665fbc6f243936ebe9cbaef3faa65974079079709d846cf4a75c3",
+    "modified": "Four jQuery .click(fn) and .change(fn) calls are written as .on('click', fn) and .on('change', fn). Four $.isFunction and two $.trim calls, which jQuery 4 removed, use typeof and the native trim()."
   },
   {
     "file": "jquery.ui.touch.punch.js",

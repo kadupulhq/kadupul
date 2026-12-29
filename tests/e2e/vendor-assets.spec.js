@@ -1269,6 +1269,63 @@ test("jQuery Migrate keeps legacy helpers working in the production script order
   expect(order).toEqual(needed);
 });
 
+test("the date picker runs on jQuery 4 without Migrate", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  // Any helper removed in jQuery 4 throws here, because Migrate is not loaded.
+  await load(page, "jquery.js", "jquery-ui.js", "jquery.timepicker.js");
+  expect(await page.evaluate(() => [typeof $.trim, typeof $.isFunction])).toEqual([
+    "undefined",
+    "undefined",
+  ]);
+  await page.evaluate(() => {
+    document.body.innerHTML = '<input id="when" value="  2026-03-04 05:06  ">';
+    window.calls = [];
+    const note = (name) => () => void window.calls.push(name);
+    $("#when").datetimepicker({
+      dateFormat: "yy-mm-dd",
+      timeFormat: "HH:mm",
+      controlType: "select",
+      // The hour list trims its format, so the spaces must not reach a label.
+      pickerTimeFormat: " HH : mm ",
+      beforeShow: note("beforeShow"),
+      afterInject: note("afterInject"),
+      onChangeMonthYear: note("onChangeMonthYear"),
+      onClose: note("onClose"),
+    });
+  });
+  await page.click("#when");
+  await expect(page.locator("#ui-datepicker-div")).toBeVisible();
+  const hour = page.locator('.ui-timepicker-select[data-unit="hour"]');
+  await expect(hour).toHaveValue("5");
+  expect(await hour.locator("option").first().evaluate((option) => option.textContent)).toBe("00");
+  await hour.selectOption("7");
+  await page.click(".ui-datepicker-next");
+  await page.click(".ui-datepicker-close");
+  expect(errors).toEqual([]);
+  await expect(page.locator("#when")).toHaveValue(/ 07:06$/);
+  expect([...new Set(await page.evaluate(() => window.calls))].sort()).toEqual([
+    "afterInject",
+    "beforeShow",
+    "onChangeMonthYear",
+    "onClose",
+  ]);
+});
+
+test("the date picker ignores callbacks that are not functions", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await load(page, "jquery.js", "jquery-ui.js", "jquery.timepicker.js");
+  await page.evaluate(() => {
+    document.body.innerHTML = '<input id="when">';
+    $("#when").datetimepicker({ beforeShow: "x", afterInject: {}, onChangeMonthYear: 1, onClose: "x" });
+  });
+  await page.click("#when");
+  await page.click(".ui-datepicker-next");
+  await page.click(".ui-datepicker-close");
+  expect(errors).toEqual([]);
+});
+
 test("graph zoom runs on jQuery 4 without Migrate", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
