@@ -317,7 +317,7 @@ function get_basic_auth_username() {
 				foreach($records as $r) {
 					list($basic, $shortform) = str_getcsv($r, ',', '"', '\\');
 
-					if (trim($basic) == $username) {
+					if (trim($basic) === $username) {
 						$username = trim($shortform);
 						$found    = true;
 
