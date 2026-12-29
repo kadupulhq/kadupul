@@ -3,12 +3,12 @@
     "name": "get_guest_account",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 3407,
-        "end_line": 3421,
+        "start_line": 3428,
+        "end_line": 3442,
         "line_count": 15,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": true,
-        "fan_out": {"core": 20, "core_outside_functions_php": 18, "tests": 25, "plugins": 0},
+        "fan_out": {"core": 23, "core_outside_functions_php": 21, "tests": 24, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

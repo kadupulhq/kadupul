@@ -1,0 +1,1 @@
+- Ignore wall-clock engine times when displaying device uptime and use the same counter as Spine for reindex checks.

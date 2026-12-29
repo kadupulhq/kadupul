@@ -1,6 +1,6 @@
 # Legacy JavaScript libraries for plugins
 
-Four browser libraries in `include/js` are deprecated. Core does not use them. They stay on the page so that plugins written for Cacti keep working.
+Core does not use the browser libraries below. They stay on the page so that plugins written for Cacti keep working.
 
 | Key | Library | Also loads |
 | --- | --- | --- |
@@ -8,10 +8,16 @@ Four browser libraries in `include/js` are deprecated. Core does not use them. T
 | `dygraphs` | dygraph-combined.js | |
 | `sparkline` | jquery.sparkline.js | |
 | `colorpicker` | jquery.colorpicker.js | the theme's `jquery.colorpicker.css` and the colorpicker language file |
+| `cookie` | jquery.cookie.js | |
+| `hotkeys` | jquery.hotkeys.js | |
+| `tablednd` | jquery.tablednd.js | |
+| `billboard` | billboard.js | d3.js and the theme's `billboard.css` |
+
+All of them except billboard.js and D3 are deprecated. For new charts, use `billboard`.
 
 ## Status by release
 
-In 1.3 the page head still loads all four on every page. In 1.4 it will not. A plugin that uses one of them should declare the need now, so that nothing changes for it when 1.4 ships. These two release numbers were chosen before Kadupul restarted its numbering at 0.1.0 ([VERSIONING.md](../VERSIONING.md)); the on-demand default has not been given a 0.x number.
+In 1.3 the page head still loads all of them on every page. In 1.4 it will not. A plugin that uses one of them should declare the need now, so that nothing changes for it when 1.4 ships. These two release numbers were chosen before Kadupul restarted its numbering at 0.1.0 ([VERSIONING.md](../VERSIONING.md)); the on-demand default has not been given a 0.x number.
 
 ## Declaring a library
 
@@ -33,7 +39,7 @@ This matters from 1.4 on, and in 1.3 only if `KADUPUL_LEGACY_JS_ON_DEMAND` is de
 
 ## Load order
 
-The libraries are loaded with `async`, so a library can finish loading after the plugin's own inline script has run. Do not call the library at the point the script appears. Start the plugin's code from a load handler or from a callback that runs once the library's global (`Chart`, `Dygraph`, `$.fn.sparkline` or `$.fn.colorpicker`) exists. In a partial response the library is fetched after the response is inserted, so the same rule applies.
+`cookie` and `billboard` load in order, before scripts that follow them. The others are loaded with `async`, so such a library can finish loading after the plugin's own inline script has run. Do not call the library at the point the script appears. Start the plugin's code from a load handler or from a callback that runs once the library's global (`Chart`, `Dygraph`, `$.fn.sparkline`, `$.fn.colorpicker`, `$.hotkeys` or `$.fn.tableDnD`) exists. In a partial response the library is fetched after the response is inserted, so the same rule applies.
 
 ## Trying the 1.4 behavior
 

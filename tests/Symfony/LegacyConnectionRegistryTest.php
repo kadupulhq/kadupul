@@ -64,11 +64,11 @@ test('lib database no longer declares the connection state', function (): void {
         }
     }
 
-    // db_check_reconnect() still writes these globals when config.php is
+    // db_check_reconnect_handle() still writes these globals when config.php is
     // missing, so that fallback keeps its declarations, and db_dump_data()
     // keeps reading the account it hands to the client unchanged.
     expect($declared)->toBe([
-        'db_check_reconnect' => ['database_hostname', 'database_username', 'database_password', 'database_default', 'database_port'],
+        'db_check_reconnect_handle' => ['database_hostname', 'database_username', 'database_password', 'database_default', 'database_port'],
         'db_dump_data' => ['database_default', 'database_username', 'database_password'],
     ]);
     foreach (['$database_sessions', '$database_details', '$local_db_cnn_id', '$remote_db_cnn_id'] as $variable) {

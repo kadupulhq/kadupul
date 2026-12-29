@@ -332,11 +332,15 @@ function cacti_snmp_session_get($session, $oid)
         }
         return 'OID: enterprises.9';
     }
+    if ($oid === '.1.3.6.1.6.3.10.2.1.3.0') {
+        return time();
+    }
     if (str_ends_with($oid, '.3.0')) {
         return 42;
     }
     return '"Fixture system"';
 }
+eval(test_php_function_source(file_get_contents($root . '/lib/snmp.php'), 'cacti_snmp_select_uptime'));
 require $directory . '/api_automation.php';
 $rule = array('id' => 8, 'tree_id' => 8, 'host_grouping_type' => 1);
 $item = array('field' => 'h.description', 'search_pattern' => ($scenario['search'] ?? ''), 'replace_pattern' => ($scenario['replace'] ?? ''), 'propagate_changes' => '', 'sort_type' => 1);

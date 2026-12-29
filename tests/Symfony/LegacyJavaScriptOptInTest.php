@@ -19,7 +19,7 @@ require_once __DIR__ . '/../Helpers/PhpSource.php';
  */
 abstract class LegacyJavaScriptOptInFixture extends TestCase
 {
-    protected const array LEGACY = ['chart', 'dygraphs', 'sparkline', 'colorpicker'];
+    protected const array LEGACY = ['chart', 'dygraphs', 'sparkline', 'colorpicker', 'cookie', 'hotkeys', 'tablednd', 'billboard'];
 
     protected string $base;
 
@@ -130,7 +130,7 @@ abstract class LegacyJavaScriptOptInFixture extends TestCase
         return (string) ob_get_clean();
     }
 
-    /** Expected head output with only $libraries present among the four legacy ones. */
+    /** Expected head output with only $libraries present among the legacy ones. */
     protected function render(string $theme, array $libraries): string
     {
         $out = '';
@@ -162,7 +162,7 @@ abstract class LegacyJavaScriptOptInFixture extends TestCase
             [null, $t . 'jquery.multiselect.filter.css', 'css'],
             [null, $t . 'jquery.timepicker.css', 'css'],
             ['colorpicker', $t . 'jquery.colorpicker.css', 'css'],
-            [null, $t . 'billboard.css', 'css'],
+            ['billboard', $t . 'billboard.css', 'css'],
             [null, $t . 'pace.css', 'css'],
             [null, $t . 'Diff.css', 'css'],
             [null, 'include/fa/css/all.css', 'css'],
@@ -174,11 +174,11 @@ abstract class LegacyJavaScriptOptInFixture extends TestCase
             [null, 'include/js/jquery-migrate.js', 'sync'],
             [null, 'include/js/jquery-ui.js', 'sync'],
             [null, 'include/js/jquery.ui.touch.punch.js', 'async'],
-            [null, 'include/js/jquery.cookie.js', 'sync'],
+            ['cookie', 'include/js/jquery.cookie.js', 'sync'],
             [null, 'include/js/js.storage.js', 'sync'],
             [null, 'include/js/jstree.js', 'sync'],
-            [null, 'include/js/jquery.hotkeys.js', 'async'],
-            [null, 'include/js/jquery.tablednd.js', 'async'],
+            ['hotkeys', 'include/js/jquery.hotkeys.js', 'async'],
+            ['tablednd', 'include/js/jquery.tablednd.js', 'async'],
             [null, 'include/js/jquery.zoom.js', 'async'],
             [null, 'include/js/jquery.multiselect.js', 'sync'],
             [null, 'include/js/jquery.multiselect.filter.js', 'sync'],
@@ -190,8 +190,8 @@ abstract class LegacyJavaScriptOptInFixture extends TestCase
             ['sparkline', 'include/js/jquery.sparkline.js', 'async'],
             ['chart', 'include/js/Chart.js', 'async'],
             ['dygraphs', 'include/js/dygraph-combined.js', 'async'],
-            [null, 'include/js/d3.js', 'sync'],
-            [null, 'include/js/billboard.js', 'sync'],
+            ['billboard', 'include/js/d3.js', 'sync'],
+            ['billboard', 'include/js/billboard.js', 'sync'],
             [null, 'include/layout.js', 'sync'],
             [null, 'include/js/pace.js', 'sync'],
             [null, 'include/js/purify.js', 'sync'],

@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   review:
-    uses: kadupulhq/.github/.github/workflows/review.yml@2f20091a5d273de45df0fb60659eabe3a4a91990
+    uses: kadupulhq/.github/.github/workflows/review.yml@57c7558986120a04e0a870c5db54e4d6a22a3626
     with:
       pr_number: ${{ inputs.pr_number || '' }}
       review_guidance: |

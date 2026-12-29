@@ -54,6 +54,55 @@ function cacti_snmpv3_security_settings($auth_pass, $auth_proto, $priv_pass, $pr
     return array('authPriv', $priv_proto);
 }
 
+/** Prefer a plausible elapsed time for display, including when sysUpTime has wrapped. */
+function cacti_snmp_select_uptime($system_uptime, $engine_time, $now = null)
+{
+    $system_uptime = is_numeric($system_uptime) && $system_uptime >= 0 ? (int) $system_uptime : false;
+
+    if (!is_numeric($engine_time) || $engine_time <= 0) {
+        return $system_uptime;
+    }
+
+    $engine_time = (int) $engine_time;
+    $now         = $now ?? time();
+    $epoch_range = 5 * 366 * 86400;
+
+    if ($now > $epoch_range && abs($engine_time - $now) <= $epoch_range) {
+        return $system_uptime;
+    }
+
+    $engine_uptime = $engine_time * 100;
+
+    return $system_uptime === false || $engine_uptime >= $system_uptime ? $engine_uptime : $system_uptime;
+}
+
+/**
+ * Select the counter used for uptime-backwards reindex assertions.
+ *
+ * Spine prefers snmpEngineTime, even when it is smaller than sysUpTime or
+ * resembles wall-clock time. The cache baseline and PHP assertion must use
+ * that same counter. A zero engine time is valid immediately after a reset.
+ * Device display continues to use cacti_snmp_select_uptime().
+ *
+ * @return int|false Counter in hundredths of a second, or false when unavailable.
+ */
+function cacti_snmp_select_reindex_uptime($system_uptime, $engine_time)
+{
+    if ((is_int($engine_time) || is_string($engine_time)) &&
+        preg_match('/^[0-9]+$/D', (string) $engine_time) === 1 &&
+        $engine_time <= 2147483647) {
+        return (int) $engine_time * 100;
+    }
+
+    if ((is_int($system_uptime) || is_string($system_uptime)) &&
+        preg_match('/^[0-9]+$/D', (string) $system_uptime) === 1 &&
+        $system_uptime <= 4294967295) {
+        return (int) $system_uptime;
+    }
+
+    return false;
+}
+
 function cacti_snmp_session(
     $hostname,
     $community,

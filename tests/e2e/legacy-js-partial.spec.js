@@ -15,6 +15,11 @@ const nonce = '0123456789abcdefghijklmn';
 const libraries = [
   ['sparkline', () => typeof window.jQuery.fn.sparkline === 'function'],
   ['chart', () => typeof window.Chart === 'function'],
+  ['cookie', () => typeof window.jQuery.cookie === 'function'],
+  ['hotkeys', () => typeof window.jQuery.hotkeys === 'object'],
+  ['tablednd', () => typeof window.jQuery.fn.tableDnD === 'function'],
+  // billboard.js reads D3 while it loads, so this fails if the two run out of order.
+  ['billboard', () => typeof window.d3 === 'object' && typeof window.bb?.generate === 'function'],
 ];
 
 for (const [library, loaded] of libraries) {

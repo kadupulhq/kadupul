@@ -67,7 +67,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 223, "core_outside_functions_php": 221, "tests": 31, "plugins": 0},
+        "fan_out": {"core": 105, "core_outside_functions_php": 103, "tests": 29, "plugins": 0},
         "body": {
             "uses_global": ["messages"],
             "static_variables": [],

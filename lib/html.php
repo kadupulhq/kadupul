@@ -2737,6 +2737,19 @@ function html_legacy_js_registry(): array
             'js'   => array(array('include/js/jquery.colorpicker.js', true)),
             'lang' => 'path2colorpicker',
         ),
+        'cookie' => array(
+            'js' => array(array('include/js/jquery.cookie.js', false)),
+        ),
+        'hotkeys' => array(
+            'js' => array(array('include/js/jquery.hotkeys.js', true)),
+        ),
+        'tablednd' => array(
+            'js' => array(array('include/js/jquery.tablednd.js', true)),
+        ),
+        'billboard' => array(
+            'css' => 'billboard.css',
+            'js'  => array(array('include/js/d3.js', false), array('include/js/billboard.js', false)),
+        ),
     );
 }
 
@@ -2810,8 +2823,8 @@ function html_legacy_js_head(string $name, string $part, string $theme): string
 }
 
 /**
- * Declare that the current page needs a legacy browser library: chart,
- * dygraphs, sparkline or colorpicker. Unknown names are logged and ignored.
+ * Declare that the current page needs a legacy browser library, by its key in
+ * html_legacy_js_registry(). Unknown names are logged and ignored.
  */
 function html_require_legacy_js(string $name): void
 {
@@ -2999,7 +3012,7 @@ function html_common_header($title, $selectedTheme = '', $printTitle = true)
     print get_md5_include_css('include/themes/' . $selectedTheme . '/jquery.multiselect.filter.css');
     print get_md5_include_css('include/themes/' . $selectedTheme . '/jquery.timepicker.css');
     print html_legacy_js_head('colorpicker', 'css', $selectedTheme);
-    print get_md5_include_css('include/themes/' . $selectedTheme . '/billboard.css');
+    print html_legacy_js_head('billboard', 'css', $selectedTheme);
     print get_md5_include_css('include/themes/' . $selectedTheme . '/pace.css');
     print get_md5_include_css('include/themes/' . $selectedTheme . '/Diff.css');
     print get_md5_include_css('include/fa/css/all.css');
@@ -3011,11 +3024,11 @@ function html_common_header($title, $selectedTheme = '', $printTitle = true)
     print get_md5_include_js('include/js/jquery-migrate.js');
     print get_md5_include_js('include/js/jquery-ui.js');
     print get_md5_include_js('include/js/jquery.ui.touch.punch.js', true);
-    print get_md5_include_js('include/js/jquery.cookie.js');
+    print html_legacy_js_head('cookie', 'js', $selectedTheme);
     print get_md5_include_js('include/js/js.storage.js');
     print get_md5_include_js('include/js/jstree.js');
-    print get_md5_include_js('include/js/jquery.hotkeys.js', true);
-    print get_md5_include_js('include/js/jquery.tablednd.js', true);
+    print html_legacy_js_head('hotkeys', 'js', $selectedTheme);
+    print html_legacy_js_head('tablednd', 'js', $selectedTheme);
     print get_md5_include_js('include/js/jquery.zoom.js', true);
     print get_md5_include_js('include/js/jquery.multiselect.js');
     print get_md5_include_js('include/js/jquery.multiselect.filter.js');
@@ -3027,8 +3040,7 @@ function html_common_header($title, $selectedTheme = '', $printTitle = true)
     print html_legacy_js_head('sparkline', 'js', $selectedTheme);
     print html_legacy_js_head('chart', 'js', $selectedTheme);
     print html_legacy_js_head('dygraphs', 'js', $selectedTheme);
-    print get_md5_include_js('include/js/d3.js');
-    print get_md5_include_js('include/js/billboard.js');
+    print html_legacy_js_head('billboard', 'js', $selectedTheme);
     print get_md5_include_js('include/layout.js');
     print get_md5_include_js('include/js/pace.js');
     print get_md5_include_js('include/js/purify.js');

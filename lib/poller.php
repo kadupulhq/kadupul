@@ -396,34 +396,23 @@ function update_reindex_cache($host_id, $data_query_id)
                         $host['max_oids']
                     );
 
+                    $assert_value = '';
                     if ($session !== false) {
                         if ($oid_uptime == '.1.3.6.1.2.1.1.3.0') {
-                            $checks = array(
-                                '.1.3.6.1.6.3.10.2.1.3.0',
-                                '.1.3.6.1.2.1.1.3.0'
-                            );
-
-                            foreach ($checks as $oid_uptime) {
-                                $assert_value = cacti_snmp_session_get($session, $oid_uptime);
-
-                                if (is_numeric($assert_value)) {
-                                    if ($oid_uptime == '.1.3.6.1.6.3.10.2.1.3.0') {
-                                        $assert_value *= 100;
-                                    }
-
-                                    break;
-                                }
-                            }
-
-                            $oid_uptime = '.1.3.6.1.2.1.1.3.0';
+                            $engine_time = cacti_snmp_session_get($session, '.1.3.6.1.6.3.10.2.1.3.0');
+                            $system_uptime = cacti_snmp_session_get($session, $oid_uptime);
+                            $assert_value = cacti_snmp_select_reindex_uptime($system_uptime, $engine_time);
                         } else {
                             $assert_value = cacti_snmp_session_get($session, $oid_uptime);
                         }
+
+                        if ($assert_value === false) {
+                            $assert_value = '';
+                        }
+                        $session->close();
                     }
 
-                    $session->close();
-
-                    $recache_stack[] = "('$host_id', '$data_query_id'," . POLLER_ACTION_SNMP . ", '<', '$assert_value', '$oid_uptime', 1)";
+                    $recache_stack[] = "('$host_id', '$data_query_id'," . POLLER_ACTION_SNMP . ", '<', " . db_qstr($assert_value) . ', ' . db_qstr($oid_uptime) . ', 1)';
                 }
 
                 break;
