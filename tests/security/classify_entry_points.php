@@ -5163,7 +5163,7 @@ const API_ROUTE_SOURCES = [
     'config/routes/mcp.yaml' => '358b1cada692ad27d280597492bb374370b4dbbef617a0cb2eb4ba5fae3988f0', // gitleaks:allow
     'src/Platform/Infrastructure/Symfony/Controller/McpController.php' => 'bc624f873c30b243f641c9ea55707dfeabee2f22ea36978131149533416a1a0e', // gitleaks:allow
     'src/Platform/Infrastructure/Symfony/Mcp/AccountSessionStore.php' => 'e83d557f7ea1ef5c37e2e7449ff6058f77fd212b6b7443f218d0a77c04741e41', // gitleaks:allow
-    'src/Platform/Infrastructure/Symfony/Mcp/McpConfiguration.php' => 'a5a7446fb7f3a6525f3c2d3021491629b74978ba43c6fa9e0deb1a3ed224c0f7', // gitleaks:allow
+    'src/Platform/Infrastructure/Symfony/Mcp/McpConfiguration.php' => 'a7818e65169218ab2d5b40c71d22b485157451ea04d841658b07af5ac9f30ef0', // gitleaks:allow
     'src/Platform/Infrastructure/Symfony/Mcp/McpRequestLimits.php' => '3ef7d9d004fb09e7dcca0b3430aa1439d0c905a8968505641638b22f3671ede7', // gitleaks:allow
     'src/Platform/Infrastructure/Symfony/Mcp/McpSwitch.php' => '1ce1a50abce54494aa9b68b2c0a36fb2e4689b37bd56b2bcb07535811213f4b4', // gitleaks:allow
     'src/Platform/Infrastructure/Symfony/Mcp/ToolErrorProvider.php' => 'ab7f8e3027c59a1b9604ae156721fd15c23d5071bd65fe381b9b8fd43f766652', // gitleaks:allow
@@ -5215,7 +5215,7 @@ function api_routes_reviewed(string $root): bool
         }
     }
     $sources = [
-        'config' => [['php', 'xml', 'yaml', 'yml'], '~api_platform|(?<![\w.])mcp(?:\.\w|[\'"]?\s*(?::|=>))|type:\s*[\'"]?mcp\b|(?<![\w.])security\.\w|Symfony\\\\+Component\\\\+Security\\\\|SecurityBundle\\\\+Security\b~'],
+        'config' => [['php', 'xml', 'yaml', 'yml'], '~api_platform|(?<![\w.])mcp(?:\.\w|[\'"]?\s*(?::|=>))|type:\s*[\'"]?mcp\b|(?<![\w.])security\.\w|Symfony\\\\+Component\\\\+Security\\\\|SecurityBundle\\\\+Security\b|\b(?:ApiResource|Mcp)Controller\b~'],
         'src' => [['php'], '~ApiPlatform\\\\Metadata\\\\(?:\{[^}]*\b)?Resource(?:\\\\(?:Factory\b|\{)|\s*[;,}]|\s+as\b)'
             . '|AsDecorator\([^)\]]*[\'"]api_platform\.(?!json_schema\.|openapi\.|symfony\.iri_converter\.)'
             . '|loadFromExtension\(\s*[\'"](?:api_platform|mcp)\b'
