@@ -1364,6 +1364,67 @@ def verify_report_gate_pins():
     return failures, count
 
 
+def verify_api_route_pins():
+    """The /v1 routes come from #[ApiResource] classes, which have no #[Route]."""
+    project = Path(__file__).resolve().parents[2]
+    block = re.search(r'const API_ROUTE_SOURCES = \[(.*?)\n\];', inventory.CLASSIFIER.read_text(), re.S)
+    if block is None:
+        return ['API route source pins are missing'], 1
+    paths = re.findall(r"'([^']+)' => '[a-f0-9]{64}'", block[1])
+    failures = []
+    count = 0
+    resource = 'src/Inventory/Infrastructure/Symfony/Api/DeviceResource.php'
+    provider = 'src/Inventory/Infrastructure/Symfony/Api/DeviceProvider.php'
+    entries = {'app.php/v1/devices': 'symfony:api_devices_list',
+               'app.php/v1/devices/{device}': 'symfony:api_devices_get',
+               'app.php/v1/openapi.json': 'symfony:api_openapi'}
+    with tempfile.TemporaryDirectory(prefix='api-route-pins-') as directory:
+        root = tree(directory)
+        for path in paths + [resource, provider, provider.replace('DeviceProvider', 'DeviceListProvider')]:
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(project / path, root / path)
+        admitted = run(root, [])
+        count += 1
+        if any(admitted.get(path, ('missing',))[0] != gate for path, gate in entries.items()):
+            failures.append('reviewed API routes were not admitted: ' + repr(admitted))
+
+        def changed(path, label, replace, refused):
+            nonlocal count
+            original = (root / path).read_text()
+            text = replace(original)
+            count += 1
+            if text == original:
+                failures.append('API fixture no longer contains: ' + label)
+                return
+            (root / path).write_text(text)
+            rows = run(root, [])
+            if not refused(rows):
+                failures.append('API route admission survived: ' + label)
+            (root / path).write_text(original)
+
+        for path in paths:
+            changed(path, path, lambda text: text + '\n# Unreviewed API change.\n',
+                    lambda rows: all(rows.get(entry, ('missing',))[0] == 'unknown' for entry in entries))
+        one = 'app.php/v1/devices/{device}'
+        changed(provider, 'the use case call removed', lambda text: text.replace('($this->devices)((int) $id)', 'null'),
+                lambda rows: rows.get(one) != admitted[one])
+        for label, old, text in (
+            ('a write operation', "new Get(\n            uriTemplate: '/devices/{device}'", "new Delete(\n            uriTemplate: '/devices/{device}'"),
+            ('another controller', "name: 'api_devices_get',", "name: 'api_devices_get', controller: Open::class,"),
+            ('a route that is not literal', "uriTemplate: '/devices/{device}'", 'uriTemplate: self::ONE'),
+            ('no operations', 'operations: [', 'extra: ['),
+        ):
+            changed(resource, label, lambda source, old=old, text=text: source.replace(old, text),
+                    lambda rows: any(row[0] == 'unknown' for row in rows.values()))
+        moved = root / 'src/Inventory/Infrastructure/OpenResource.php'
+        shutil.copyfile(root / resource, moved)
+        count += 1
+        if run(root, []).get('app.php/v1', ('missing',))[0] != 'unknown':
+            failures.append('an API resource outside the reviewed directories was not reported')
+        moved.unlink()
+    return failures, count
+
+
 def main():
     failures = verify_inventory_pipeline()
     count = 4
@@ -1373,6 +1434,9 @@ def main():
     logout_failures, logout_count = verify_logout_presentation_pins()
     failures.extend(logout_failures)
     count += logout_count
+    api_failures, api_count = verify_api_route_pins()
+    failures.extend(api_failures)
+    count += api_count
     firewall_failures, firewall_count = verify_native_session_firewall_pins()
     failures.extend(firewall_failures)
     count += firewall_count

@@ -13,6 +13,8 @@ use Kadupul\Platform\Contract\Api\InvalidPageRequest;
 use Kadupul\Tests\IdentityAccess\ApiTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 uses(ApiTestCase::class);
 
@@ -25,10 +27,14 @@ test('API Platform serves no page of its own', function (string $path): void {
     '/v1/contexts/Entrypoint', '/v1/errors/404', '/v1/validation_errors/1', '/v1/.well-known/genid/1', '/v1/unknown',
 ]);
 
-test('those paths still need a token', function (): void {
-    $this->get('/v1/docs', userId: null);
+test('every API route names the sign-in it needs', function (): void {
+    $routes = array_filter($this->container->get('router')->getRouteCollection()->all(), static fn(Route $route): bool => str_starts_with($route->getPath(), '/v1'));
 
-    $this->assertError(401, 'UNAUTHENTICATED');
+    expect($routes)->toHaveCount(8);
+    foreach ($routes as $name => $route) {
+        $granted = (new \ReflectionClass($route->getDefault('_controller')))->getAttributes(IsGranted::class);
+        expect($granted)->toHaveCount(1, $name)->and($granted[0]->getArguments())->toBe(['IS_AUTHENTICATED_FULLY']);
+    }
 });
 
 test('an invalid list request names the field', function (): void {

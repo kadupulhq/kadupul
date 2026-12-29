@@ -18,6 +18,7 @@ api_platform:
     doctrine: false
     messenger: false
     defaults:
+        controller: Kadupul\Platform\Infrastructure\Symfony\Controller\ApiResourceController
         stateless: true
         normalization_context:
             # A field without a value is null, not missing.

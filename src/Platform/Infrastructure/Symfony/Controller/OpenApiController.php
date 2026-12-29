@@ -14,9 +14,11 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-/** The OpenAPI document of the REST API. The api firewall requires a token. */
+/** The OpenAPI document of the REST API. */
+#[IsGranted('IS_AUTHENTICATED_FULLY')]
 final readonly class OpenApiController
 {
     public function __construct(
