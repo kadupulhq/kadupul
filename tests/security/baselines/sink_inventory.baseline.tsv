@@ -54,7 +54,7 @@ cmd_exec	./lib/ping.php:201						$result = shell_exec('ping -W ' . ceil($this->t
 cmd_exec	./lib/ping.php:212							$result = shell_exec($ping_path . ' -W ' . ceil($this->timeout/1000) . ' -c ' . $this->retries . ' -p ' . $pattern . ' ' . cacti_escapeshellarg($this->host['hostname']));
 cmd_exec	./lib/poller.php:104					$fp = popen($command, 'r');
 cmd_exec	./lib/poller.php:106					$fp = popen($command, 'rb');
-cmd_exec	./lib/poller.php:119				$output = shell_exec($command);
+cmd_exec	./lib/poller.php:119				$output = (string) shell_exec($command);
 cmd_exec	./lib/poller.php:1645										$output = system($php_path . ' -l ' . $tmpfile, $exit);
 cmd_exec	./lib/poller.php:167					pclose(popen('start "Cactiplus" /I ' . $filename . ' ' . $args, 'r'));
 cmd_exec	./lib/poller.php:169					pclose(popen('start "Cactiplus" /I ' . $filename . ' ' . $args . ' ' . $redirect_args, 'r'));
@@ -68,7 +68,7 @@ cmd_exec	./lib/poller.php:37			$fp = popen($command, $config['cacti_server_os'] 
 cmd_exec	./lib/poller.php:67	 *                    of the proc_open() and proc_close() functions (php 4.3+)
 cmd_exec	./lib/poller.php:68	 * @param  (array)    $pipes - the array of r/w pipes returned from proc_open()
 cmd_exec	./lib/poller.php:69	 * @param  (resource) $proc_fd - the file descriptor returned from proc_open()
-cmd_exec	./lib/poller.php:75			$output = shell_exec($command);
+cmd_exec	./lib/poller.php:75			$output = (string) shell_exec($command);
 cmd_exec	./lib/rrd.php:120			$process = proc_open(array(read_config_option('path_rrdtool'), '-'),
 cmd_exec	./lib/rrd.php:153		return popen($command, 'w');
 cmd_exec	./lib/rrd.php:1917		$fp     = popen($rrdtool_cmd, 'r');
