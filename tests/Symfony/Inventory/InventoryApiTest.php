@@ -210,3 +210,13 @@ test('only GET and JSON are served', function (): void {
         expect($this->response()->headers->get('Content-Type'))->toStartWith('application/json');
     }
 });
+
+test('every device state has its own name', function (): void {
+    $this->device(10, 'returning', ['status' => 2]);
+    $this->device(11, 'broken', ['status' => 4]);
+
+    expect(array_column($this->get('/v1/devices')['devices'], 'state', 'displayName'))
+        ->toBe(['broken' => 'ERROR', 'core' => 'UP', 'edge' => 'DOWN', 'returning' => 'RECOVERING', 'spare' => 'STATE_UNSPECIFIED'])
+        ->and($this->names('/v1/devices?state=RECOVERING'))->toBe(['devices/10'])
+        ->and($this->names('/v1/devices?state=ERROR'))->toBe(['devices/11']);
+});
