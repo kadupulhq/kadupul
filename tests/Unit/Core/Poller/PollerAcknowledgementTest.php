@@ -53,6 +53,9 @@ function boost_poller_on_demand(...$args)
 function db_fetch_assoc_prepared($sql, $params = array())
 {
     if (strpos($sql, 'poller_data_template_field_mappings') !== false) {
+        if (isset($GLOBALS['ack_mapping_results'])) {
+            return array_shift($GLOBALS['ack_mapping_results']);
+        }
         return array(array('keyname' => '1_value', 'data_source_name' => 'value'), array('keyname' => '1_hidden', 'data_source_name' => 'hidden'));
     }
     $statement = $GLOBALS['ack_db']->prepare($sql);
@@ -97,7 +100,7 @@ function rrdtool_function_update($updates, $pipe = false, &$completed = null, &$
     return $GLOBALS['ack_result'];
 }
 beforeEach(function () {
-    $this->pollerKeys = ['ack_db', 'ack_dir', 'ack_result', 'ack_table', 'ack_updates', 'config', 'debug'];
+    $this->pollerKeys = ['ack_mapping_results', 'ack_db', 'ack_dir', 'ack_result', 'ack_table', 'ack_updates', 'config', 'debug'];
     $this->savedPollerGlobals = array_intersect_key($GLOBALS, array_flip($this->pollerKeys));
     foreach (array('SQL_NO_CACHE' => '','POLLER_VERBOSITY_HIGH' => 4) as $key => $value) {
         if (!defined($key)) {
@@ -267,3 +270,27 @@ test('named scalar samples retain their numeric and unknown behavior', function 
     expect($GLOBALS['ack_updates']['fixture.rrd']['times'][strtotime('2020-01-01')])->toBe(['value' => $expected]);
     expect($db->query("SELECT COUNT(*) FROM poller_output WHERE time='2020-01-01'")->fetchColumn())->toBe(0);
 })->with(['zero' => ['0', '0'], 'explicit unknown' => ['U', 'U'], 'invalid scalar' => ['not-a-number', 'U']]);
+
+test('a failed mapping lookup retains samples until a later drain succeeds', function () {
+    $GLOBALS['ack_mapping_results'] = [false, []];
+    $GLOBALS['ack_table'] = 'poller_output';
+    $GLOBALS['ack_result'] = 1;
+    $GLOBALS['ack_db']->exec("INSERT INTO poller_output VALUES(1,'value','2020-01-01','42')");
+    $pipe = true;
+
+    expect(process_poller_output($pipe))->toBeFalse()
+        ->and($GLOBALS['ack_db']->query('SELECT output FROM poller_output')->fetchColumn())->toBe('42')
+        ->and(process_poller_output($pipe))->toBe(1)
+        ->and($GLOBALS['ack_mapping_results'])->toBe([]);
+});
+
+test('pages of one drain reuse a successful empty mapping lookup', function () {
+    $GLOBALS['ack_mapping_results'] = [[], false];
+    $pipe = true;
+    $blocked = [];
+    $mappings = null;
+    for ($page = 0; $page < 2; $page++) {
+        expect(process_poller_output_page($pipe, 1, null, $count, $blocked, $next, $mappings))->toBe(0);
+    }
+    expect($GLOBALS['ack_mapping_results'])->toBe([false]);
+});

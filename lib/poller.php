@@ -879,10 +879,11 @@ function process_poller_output(&$rrdtool_pipe, $remainder = 0, $after = null, &$
 {
     $acknowledged = 0;
     $failed = false;
+    $rrd_field_names = null;
     do {
         $page_acknowledged = 0;
         $next = null;
-        $result = process_poller_output_page($rrdtool_pipe, $remainder, $after, $page_acknowledged, $blocked_paths, $next);
+        $result = process_poller_output_page($rrdtool_pipe, $remainder, $after, $page_acknowledged, $blocked_paths, $next, $rrd_field_names);
         $acknowledged += $page_acknowledged;
         $failed = $failed || $result === false;
         $after = $next;
@@ -893,7 +894,7 @@ function process_poller_output(&$rrdtool_pipe, $remainder = 0, $after = null, &$
 }
 
 // A separate page frame releases sample arrays before selecting the next page.
-function process_poller_output_page(&$rrdtool_pipe, $remainder, $after, &$acknowledged, &$blocked_paths, &$next)
+function process_poller_output_page(&$rrdtool_pipe, $remainder, $after, &$acknowledged, &$blocked_paths, &$next, &$rrd_field_names = null)
 {
     $next = null;
     $acknowledged = 0;
@@ -908,9 +909,6 @@ function process_poller_output_page(&$rrdtool_pipe, $remainder, $after, &$acknow
         return false;
     }
     $writer_failure_logged = false;
-
-    static $rrd_field_names = array();
-    static $checked_bad     = false;
 
     include_once($config['library_path'] . '/rrd.php');
 
@@ -959,14 +957,16 @@ function process_poller_output_page(&$rrdtool_pipe, $remainder, $after, &$acknow
         $results = array_merge($results, $tail);
     }
 
-    if (!cacti_sizeof($rrd_field_names)) {
-        $rrd_field_names = array_rekey(
-            db_fetch_assoc_prepared('SELECT ' . SQL_NO_CACHE . '
+    // An empty field map is valid for this drain. A failed lookup must leave samples pending.
+    if ($rrd_field_names === null) {
+        $mappings = db_fetch_assoc_prepared('SELECT ' . SQL_NO_CACHE . '
 				CONCAT(data_template_id, "_", data_name) AS keyname, data_source_names AS data_source_name
-				FROM poller_data_template_field_mappings'),
-            'keyname',
-            array('data_source_name')
-        );
+				FROM poller_data_template_field_mappings');
+        if ($mappings === false) {
+            cacti_log('ERROR: Unable to load poller field mappings. Pending samples were retained.', false, 'POLLER');
+            return false;
+        }
+        $rrd_field_names = array_rekey($mappings, 'keyname', array('data_source_name'));
     }
 
     if (cacti_sizeof($results)) {
@@ -1369,6 +1369,9 @@ function update_resource_cache($poller_id = 1)
 
         if (cacti_sizeof($files_and_dirs)) {
             foreach ($files_and_dirs as $path) {
+                if (should_ignore_from_replication($path) || ($path === '.github' && is_dir($mpath . '/plugins/' . $path))) {
+                    continue;
+                }
                 if (is_dir($mpath . '/plugins/' . $path)) {
                     if (file_exists($mpath . '/plugins/' . $path . '/INFO')) {
                         $info = parse_ini_file($mpath . '/plugins/' . $path . '/INFO', true);
@@ -1428,7 +1431,7 @@ function update_resource_cache($poller_id = 1)
         $cache = db_fetch_assoc('SELECT path FROM poller_resource_cache');
         if (cacti_sizeof($cache)) {
             foreach ($cache as $item) {
-                if (!file_exists($item['path'])) {
+                if (should_ignore_from_replication($item['path']) || !file_exists($mpath . '/' . $item['path'])) {
                     db_execute_prepared(
                         'DELETE FROM poller_resource_cache
 						WHERE `path` = ?',
@@ -1450,6 +1453,9 @@ function update_resource_cache($poller_id = 1)
 
         if (cacti_sizeof($plugin_paths)) {
             foreach ($plugin_paths as $path) {
+                if (should_ignore_from_replication($path['path'])) {
+                    continue;
+                }
                 $paths[$path['resource_type']] = array('recursive' => false, 'path' => dirname($mpath . '/' . $path['path']));
             }
         }
@@ -1482,6 +1488,15 @@ function update_resource_cache($poller_id = 1)
 function cache_in_path($path, $type, $recursive = true)
 {
     global $config;
+
+    // Configured resource directories can include a trailing slash.
+    $path = rtrim($path, '/') ?: '/';
+
+    // Match paths relative to the installation, even when its parent is named tests.
+    $prefix = rtrim($config['base_path'], '/') . '/';
+    if (str_starts_with($path, $prefix) && should_ignore_from_replication(substr($path, strlen($prefix)))) {
+        return;
+    }
 
     if (is_dir($path)) {
         $curr_md5      = md5sum_path($path, $recursive);
@@ -1565,7 +1580,7 @@ function update_db_from_path($path, $type, $recursive = true)
         $pobject = dir($path);
 
         while (($entry = $pobject->read()) !== false) {
-            if (!should_ignore_from_replication($entry)) {
+            if (!should_ignore_from_replication($entry) && !($entry === '.github' && is_dir($path . DIRECTORY_SEPARATOR . $entry))) {
                 $spath = ltrim(trim(str_replace($config['base_path'], '', $path), '/ \\') . '/' . $entry, '/ \\');
 
                 if (is_dir($path . DIRECTORY_SEPARATOR . $entry)) {
@@ -1859,7 +1874,7 @@ function md5sum_path($path, $recursive = true)
     $excluded_extensions = array('tar', 'gz', 'zip', 'tgz', 'ttf', 'z', 'exe', 'pack', 'swp', 'swo');
 
     while (($entry = $pobject->read()) !== false) {
-        if (!should_ignore_from_replication($entry)) {
+        if (!should_ignore_from_replication($entry) && !($entry === '.github' && is_dir($path . DIRECTORY_SEPARATOR . $entry))) {
             $pathinfo = pathinfo($entry);
             if (isset($pathinfo['extension'])) {
                 $extension = strtolower($pathinfo['extension']);
@@ -3104,8 +3119,20 @@ function should_ignore_from_replication($path)
         return true;
     }
 
+    // A standalone .github is a valid filename. Skip the workflow directory and its contents.
+    if (str_contains('/' . $path, '/.github/')) {
+        return true;
+    }
+
     foreach (explode('/', $path) as $entry) {
-        if ($entry === '' || $entry === '.' || $entry === '..' || $entry === '.git') {
+        if (in_array($entry, array(
+            '', '.', '..', 'tests', '.git', '.gitignore', '.gitattributes', '.gitmodules',
+            '.travis.yml', '.htaccess.dist', '.mdl_style.rb', '.mdlrc', '.githooks', '.editorconfig',
+            '.php-cs-fixer.php', 'phpunit.xml', 'phpunit-symfony.xml', 'phpunit-audit.xml', 'phpunit-csv.xml',
+            'deptrac.yaml', 'infection.json5', 'tsconfig.json', 'mise.toml', '.semgrepignore', '.symfony.insight.yaml',
+            'sonar-project.properties', '.dockerignore', '.node-version', '.snyk',
+            'phpstan.neon', 'phpstan-baseline.neon', 'phpstan-sql-baseline.neon',
+        ), true)) {
             return true;
         }
     }
