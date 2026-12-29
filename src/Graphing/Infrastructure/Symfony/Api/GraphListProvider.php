@@ -26,7 +26,7 @@ final readonly class GraphListProvider implements ProviderInterface
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): GraphList
     {
         $request = $context['request'] ?? null;
-        $list = ListRequest::fromQuery('graphs', $request instanceof Request ? $request->query->all() : [], ['query', 'device']);
+        $list = ListRequest::fromRequest('graphs', $request instanceof Request ? $request->query->all() : [], $context['mcp_data'] ?? null, ['query', 'device']);
         try {
             $page = ($this->graphs)($list->filter('query'), $list->resourceId('device', 'devices'), $list->window->offset, $list->window->limit);
         } catch (GraphViewDenied $error) {

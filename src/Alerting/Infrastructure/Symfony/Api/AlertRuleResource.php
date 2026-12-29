@@ -11,9 +11,10 @@ namespace Kadupul\Alerting\Infrastructure\Symfony\Api;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\McpTool;
 use ApiPlatform\OpenApi\Model\Operation;
 
-/** The alert rule operation of the REST API (ADR 0016). */
+/** The alert rule operation of the REST API and its MCP tool (ADR 0016). */
 #[ApiResource(
     shortName: 'AlertRule',
     operations: [
@@ -24,6 +25,16 @@ use ApiPlatform\OpenApi\Model\Operation;
             output: AlertRuleList::class,
             provider: AlertRuleListProvider::class,
             openapi: new Operation(operationId: 'listAlertRules', summary: 'List the alert rules the account may see, oldest first.'),
+        ),
+    ],
+    mcp: [
+        'list_alert_rules' => new McpTool(
+            name: 'list_alert_rules',
+            description: 'List the alert rules the account may see, oldest first.',
+            annotations: ['readOnlyHint' => true, 'openWorldHint' => false],
+            input: AlertRuleListArguments::class,
+            output: AlertRuleList::class,
+            provider: AlertRuleListProvider::class,
         ),
     ],
 )]

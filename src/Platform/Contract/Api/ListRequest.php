@@ -19,6 +19,26 @@ final readonly class ListRequest
 
     /**
      * @param array<array-key, mixed> $query the parsed query string
+     * @param mixed $arguments the arguments of an MCP tool, which take the place of the query string, or null
+     * @param list<string> $names the filters this list has
+     * @throws InvalidPageRequest
+     */
+    public static function fromRequest(string $resource, array $query, mixed $arguments, array $names): self
+    {
+        if (is_array($arguments)) {
+            // A query string has only text, and leaves out what has no value.
+            $query = array_map(static fn(mixed $value): mixed => match (true) {
+                is_bool($value) => $value ? 'true' : 'false',
+                is_int($value) => (string) $value,
+                default => $value,
+            }, array_filter($arguments, static fn(mixed $value): bool => $value !== null));
+        }
+
+        return self::fromQuery($resource, $query, $names);
+    }
+
+    /**
+     * @param array<array-key, mixed> $query the parsed query string
      * @param list<string> $names the filters this list has
      * @throws InvalidPageRequest for a value that cannot be used, or a parameter the list does not have
      */

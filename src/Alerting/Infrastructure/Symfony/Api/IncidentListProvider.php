@@ -26,7 +26,7 @@ final readonly class IncidentListProvider implements ProviderInterface
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): IncidentList
     {
         $request = $context['request'] ?? null;
-        $list = ListRequest::fromQuery('incidents', $request instanceof Request ? $request->query->all() : [], ['active']);
+        $list = ListRequest::fromRequest('incidents', $request instanceof Request ? $request->query->all() : [], $context['mcp_data'] ?? null, ['active']);
         try {
             $page = ($this->incidents)($list->choice('active', ['true' => true, 'false' => false]), $list->window->offset, $list->window->limit);
         } catch (AlertingAccessDenied $error) {
