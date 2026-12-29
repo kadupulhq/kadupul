@@ -5441,6 +5441,7 @@ function api_token_digest(string $root, array $sources): string
 /**
  * Whether a class takes the place of a Symfony security service, as a decorator
  * or an alias. An alias without a name stands for the interfaces of the class.
+ * A name that cannot be read here counts.
  */
 function replaces_security(Stmt\Class_ $class): bool
 {
@@ -5451,15 +5452,28 @@ function replaces_security(Stmt\Class_ $class): bool
             if (!in_array($kind, ['AsAlias', 'AsDecorator'], true)) {
                 continue;
             }
-            foreach ($attribute->args as $argument) {
-                $value = $argument->value;
-                $id = is_string_node($value) ? $value->value
-                    : ($value instanceof Expr\ClassConstFetch && $value->class instanceof Name ? $value->class->toString() : '');
-                if ($security($id)) {
+            $value = null;
+            foreach ($attribute->args as $position => $argument) {
+                if ($argument->unpack) {
                     return true;
                 }
+                if ($argument->name === null ? $position === 0 : in_array($argument->name->toString(), ['id', 'decorates'], true)) {
+                    $value = $argument->value;
+                }
             }
-            if ($kind === 'AsAlias' && array_any($class->implements, static fn(Name $interface): bool => $security($interface->toString()))) {
+            if ($value === null && $kind === 'AsDecorator') {
+                return true;
+            }
+            if ($value !== null) {
+                $className = $value instanceof Expr\ClassConstFetch && $value->class instanceof Name && !$value->class->isSpecialClassName()
+                    && $value->name instanceof Node\Identifier && $value->name->toLowerString() === 'class' ? $value->class->toString() : null;
+                $id = is_string_node($value) ? $value->value : $className;
+                if ($id === null || $security($id)) {
+                    return true;
+                }
+                continue;
+            }
+            if (array_any($class->implements, static fn(Name $interface): bool => $security($interface->toString()))) {
                 return true;
             }
         }

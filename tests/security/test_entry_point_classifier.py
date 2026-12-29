@@ -1548,7 +1548,12 @@ def verify_api_access_reach():
               ('a decorator', "AsDecorator('security.access.decision_manager')"),
               ('a decorator of an interface', "AsDecorator('" + checker.removeprefix('\\') + "')"),
               ('an alias', 'AsAlias(' + checker + '::class)'),
-              ('an alias without a name', 'AsAlias'))),
+              ('an alias without a name', 'AsAlias'),
+              # A name that is not literal could be any service.
+              ('a constant name', 'AsDecorator(self::SERVICE)'),
+              ('a joined name', "AsDecorator('security.access' . '.decision_manager')"),
+              ('a joined alias', "AsAlias(public: true, id: 'security.access' . '.decision_manager')"),
+              ('unpacked arguments', "AsDecorator(...['security.access.decision_manager'])"))),
     )
     with tempfile.TemporaryDirectory(prefix='api-access-reach-') as directory:
         root = Path(directory) / 'project'
