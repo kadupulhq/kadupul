@@ -24,7 +24,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
  */
 final readonly class McpSwitch implements EventSubscriberInterface
 {
-    private const string ROUTE = '_mcp_endpoint_kadupul';
+    private const string ROUTE = 'mcp_endpoint';
 
     /** @var list<string> */
     private array $hosts;

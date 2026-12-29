@@ -11,7 +11,7 @@ namespace Kadupul\Platform\Infrastructure\Symfony\Mcp;
 
 use Kadupul\IdentityAccess\Contract\SecurityActor;
 use Mcp\Server\Session\SessionStoreInterface;
-use Psr\Cache\CacheItemPoolInterface;
+use Symfony\Component\Cache\Adapter\AdapterInterface;
 use Symfony\Component\Cache\PruneableInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Uid\Uuid;
@@ -29,7 +29,7 @@ final readonly class AccountSessionStore implements SessionStoreInterface
 
     public function __construct(
         #[Autowire(service: 'cache.mcp_sessions')]
-        private CacheItemPoolInterface&PruneableInterface $sessions,
+        private AdapterInterface&PruneableInterface $sessions,
         private SecurityActor $actor,
     ) {}
 

@@ -12,7 +12,7 @@ namespace Kadupul\Tests\Platform\McpSession;
 use Kadupul\IdentityAccess\Contract\SecurityActor;
 use Kadupul\Platform\Infrastructure\Symfony\Mcp\AccountSessionStore;
 use Kadupul\Tests\IdentityAccess\ApiTestCase;
-use Psr\Cache\CacheItemPoolInterface;
+use Symfony\Component\Cache\Adapter\AdapterInterface;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 use Symfony\Component\Cache\PruneableInterface;
@@ -127,7 +127,7 @@ test('a session expires after an hour without a request', function (): void {
 });
 
 test('the store removes expired sessions', function (): void {
-    $pool = $this->createMockForIntersectionOfInterfaces([CacheItemPoolInterface::class, PruneableInterface::class]);
+    $pool = $this->createMockForIntersectionOfInterfaces([AdapterInterface::class, PruneableInterface::class]);
     $pool->expects($this->once())->method('prune');
 
     expect((new AccountSessionStore($pool, $this->createStub(SecurityActor::class)))->gc())->toBe([]);

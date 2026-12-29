@@ -1,7 +1,9 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-# One route, /mcp, from config/packages/mcp.yaml.
-mcp:
-    resource: .
-    type: mcp
+# In place of the bundle's route loader, so the route names a controller that
+# declares its authorization. The path is the one in config/packages/mcp.yaml.
+mcp_endpoint:
+    path: /mcp
+    controller: Kadupul\Platform\Infrastructure\Symfony\Controller\McpController
+    methods: [GET, POST, DELETE, OPTIONS]

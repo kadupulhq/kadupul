@@ -119,8 +119,8 @@ the web interface shows it.
 - Tokens add a table, which needs the fresh-install SQL, the audit baseline and a
   reachable upgrade. Rolling back the application leaves an unused table.
 - API Platform's MCP support is marked experimental, and `symfony/mcp-bundle` is
-  at 1.0.0-BETA1. Both are pinned to exact versions, and REST does not depend on
-  either.
+  at 1.0.0-BETA1. `composer.lock` holds both at exact versions, and REST does
+  not depend on either.
 - MCP clients must be able to send a fixed bearer header. Clients that only
   support OAuth cannot connect.
 - Web servers must route `/v1` and `/mcp` to the front controller and pass the
