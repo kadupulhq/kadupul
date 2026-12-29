@@ -5,7 +5,7 @@
 import re
 import unittest
 from unittest.mock import patch
-from entry_point_authorization import admitted, api_token_only, authentication_only, BASELINE, Client, entries, forward_target, sample, route_fixtures, has_feature_realm, probe_api_token_route, probe_guarded_fragment
+from entry_point_authorization import admitted, api_probe_gaps, api_token_only, authentication_only, BASELINE, Client, entries, forward_target, sample, route_fixtures, has_feature_realm, probe_api_token_route, probe_guarded_fragment
 
 
 class RouteSamples(unittest.TestCase):
@@ -108,15 +108,28 @@ class RouteSamples(unittest.TestCase):
 
         failures, observed = [], {}
         clients = [(name, Session(401)) for name in ('anonymous', 'admin')]
-        self.assertEqual(2, probe_api_token_route('app.php/v1/devices', clients, failures, observed))
+        self.assertEqual(4, probe_api_token_route('app.php/v1/devices', clients, failures, observed))
         self.assertEqual([], failures)
-        self.assertEqual({'anonymous API status:401': ['app.php/v1/devices'], 'admin API status:401': ['app.php/v1/devices']}, observed)
+        self.assertEqual({name + ' API status:401': ['app.php/v1/devices', 'public/index.php/v1/devices'] for name in ('anonymous', 'admin')}, observed)
         # An open route, a session that counts, a wrong refusal and a missing route.
         for status in (200, 403, 404, 302):
             with self.subTest(status=status):
                 failures = []
                 probe_api_token_route('app.php/v1/devices', [('admin', Session(status))], failures, {})
-                self.assertEqual(['admin GET app.php/v1/devices: expected HTTP 401 without a token, got HTTP %d' % status], failures)
+                self.assertEqual(['admin GET %s: expected HTTP 401 without a token, got HTTP %d' % (path, status)
+                                  for path in ('app.php/v1/devices', 'public/index.php/v1/devices')], failures)
+
+    def test_a_sweep_that_skips_api_probes_fails(self):
+        rows = [('app.php/v1/devices', 'symfony:api_devices_list', 'methods=GET; API token firewall'),
+                ('app.php/about', 'symfony:platform_about', 'methods=GET; AuthenticatedAccess')]
+        paths = ['app.php/v1/devices', 'public/index.php/v1/devices']
+        observed = {name + ' API status:401': list(paths) for name in ('anonymous', 'norealm', 'console', 'admin')}
+        self.assertEqual([], api_probe_gaps(rows, observed))
+        self.assertEqual(4, len(api_probe_gaps(rows, {})))
+        observed['admin API status:401'].pop()
+        self.assertEqual(['admin: 1 of 2 API probes were refused with HTTP 401'], api_probe_gaps(rows, observed))
+        # An inventory without API routes would leave nothing to probe.
+        self.assertEqual(['the inventory has no API routes'], api_probe_gaps(rows[1:], observed))
 
     def test_account_pages_are_probed_without_their_realm(self):
         rows = [row for row in entries() if row[0].startswith(('app.php/account/profile', 'app.php/account/api-tokens'))]

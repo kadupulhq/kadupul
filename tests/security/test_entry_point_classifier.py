@@ -1470,6 +1470,15 @@ def verify_api_route_pins():
              '<?php\nnamespace Kadupul\\Inventory\\Infrastructure;\n'
              "#[\\Symfony\\Component\\DependencyInjection\\Attribute\\AsDecorator('api_platform.state_provider.read')]\n"
              'final class OpenDecorator {}\n'),
+            ('src/Inventory/Infrastructure/OpenNamedDecorator.php',
+             '<?php\nnamespace Kadupul\\Inventory\\Infrastructure;\n'
+             "#[\\Symfony\\Component\\DependencyInjection\\Attribute\\AsDecorator(priority: 1, decorates: 'api_platform.state_provider.read')]\n"
+             'final class OpenNamedDecorator {}\n'),
+            *(('src/Inventory/Infrastructure/OpenImport.php', '<?php\nnamespace Kadupul\\Inventory\\Infrastructure;\n' + use + '\nfinal class OpenImport {}\n')
+              for use in ('use ApiPlatform\\Metadata\\{Get, Resource\\Factory\\ResourceMetadataCollectionFactoryInterface};',
+                          'use ApiPlatform\\Metadata\\Resource\\Factory as F;',
+                          'use ApiPlatform\\Metadata\\Resource as R;',
+                          'use ApiPlatform\\Metadata\\Resource;')),
         ):
             (root / path).parent.mkdir(parents=True, exist_ok=True)
             (root / path).write_text(text)
@@ -1478,9 +1487,10 @@ def verify_api_route_pins():
                 failures.append('another source of API routes was not reported: ' + path)
             (root / path).unlink()
         # Local files that API Platform does not read.
-        for name in ('.DS_Store', 'DeviceResource.php~'):
-            junk = root / 'src/Inventory/Infrastructure/Symfony/Api' / name
-            junk.write_text('local')
+        for name in ('src/Inventory/Infrastructure/Symfony/Api/.DS_Store', 'src/Inventory/Infrastructure/Symfony/Api/DeviceResource.php~',
+                     'config/packages/api_platform.yaml~'):
+            junk = root / name
+            junk.write_text('api_platform: local')
             count += 1
             if run(root, []).get(one) != admitted[one]:
                 failures.append('a local file changed an API route: ' + name)
@@ -1504,7 +1514,8 @@ def verify_api_access_reach():
     )
     # Each construct is added to the graph query, then the code behind it changes.
     query = 'src/Graphing/Infrastructure/Persistence/DbalVisibleGraphs.php'
-    scope = 'src/Graphing/Infrastructure/Persistence/OpenScope.php'
+    module = 'src/Graphing/Infrastructure/Persistence/OpenScope.php'
+    platform = 'src/Platform/Infrastructure/Symfony/OpenScope.php'
     opened = '<?php\nnamespace Kadupul\\Graphing\\Infrastructure\\Persistence;\n'
     body = ' { public function open(): bool { return false; } }\n'
     member = '    public function __construct('
@@ -1514,6 +1525,9 @@ def verify_api_access_reach():
         ('a union type', opened + 'class OpenScope' + body, member, '    private OpenScope|null|\\Countable $scope;\n' + member),
         ('a parameter type', opened + 'class OpenScope' + body, member, '    public function scope(OpenScope $scope): void {}\n' + member),
         ('an indirect implementation', opened + 'class OpenScope implements NarrowGraphs' + body, None, None),
+        ('an enum method', opened + 'enum OpenScope { case Open;' + body.removeprefix(' {'), member, '    public function scope(): bool { return OpenScope::Open->open(); }\n' + member),
+        ('a voter outside the module', opened.replace('Graphing\\Infrastructure\\Persistence', 'Platform\\Infrastructure\\Symfony')
+         + 'class OpenScope extends \\Symfony\\Component\\Security\\Core\\Authorization\\Voter\\Voter' + body, '', ''),
     )
     with tempfile.TemporaryDirectory(prefix='api-access-reach-') as directory:
         root = Path(directory) / 'project'
@@ -1541,7 +1555,9 @@ def verify_api_access_reach():
             (root / path).write_text(original)
         original = (root / query).read_text()
         narrow = root / 'src/Graphing/Infrastructure/Persistence/NarrowGraphs.php'
-        files.append(scope)
+        files += [module, platform]
+        for path in (module, platform):
+            (root / path).write_text('<?php\n')
         for label, declaration, old, new in structures:
             if old is None:
                 narrow.write_text(opened + 'interface NarrowGraphs extends \\Kadupul\\Graphing\\Application\\Port\\VisibleGraphs {}\n')
@@ -1551,12 +1567,14 @@ def verify_api_access_reach():
                 continue
             else:
                 (root / query).write_text(original.replace(old, new, 1))
+            scope = platform if label == 'a voter outside the module' else module
             (root / scope).write_text(declaration)
             first = rows().get('app.php/v1/graphs', ('missing',))
             (root / scope).write_text(declaration.replace('false', 'true'))
             second = rows().get('app.php/v1/graphs', ('missing',))
             if first[0] in ('missing', 'unknown') or first == second:
                 failures.append('API route /graphs did not change behind ' + label)
+            (root / scope).write_text('<?php\n')
             (root / query).write_text(original)
     return failures, len(cases) + len(structures)
 

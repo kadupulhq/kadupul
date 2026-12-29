@@ -5197,13 +5197,20 @@ function api_routes_reviewed(string $root): bool
             }
         }
     }
-    foreach (['config' => '~api_platform~', 'src' => '~ApiPlatform\\\\Metadata\\\\Resource\\\\(?:Factory\\\\|\{)|AsDecorator\(\s*[\'"]api_platform\.(?!json_schema\.|openapi\.|symfony\.iri_converter\.)|loadFromExtension\(\s*[\'"]api_platform~'] as $directory => $pattern) {
+    $sources = [
+        'config' => [['php', 'xml', 'yaml', 'yml'], '~api_platform~'],
+        'src' => [['php'], '~ApiPlatform\\\\Metadata\\\\(?:\{[^}]*\b)?Resource(?:\\\\(?:Factory\b|\{)|\s*[;,}]|\s+as\b)'
+            . '|AsDecorator\([^)\]]*[\'"]api_platform\.(?!json_schema\.|openapi\.|symfony\.iri_converter\.)'
+            . '|loadFromExtension\(\s*[\'"]api_platform~'],
+    ];
+    foreach ($sources as $directory => [$extensions, $pattern]) {
         if (!is_dir($root . '/' . $directory)) {
             continue;
         }
         foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/' . $directory, FilesystemIterator::SKIP_DOTS)) as $file) {
             $relative = substr($file->getPathname(), strlen($root) + 1);
-            if (!isset(API_ROUTE_SOURCES[$relative]) && preg_match($pattern, (string) file_get_contents($file->getPathname())) === 1) {
+            if (!isset(API_ROUTE_SOURCES[$relative]) && in_array(strtolower($file->getExtension()), $extensions, true)
+                && preg_match($pattern, (string) file_get_contents($file->getPathname())) === 1) {
                 return false;
             }
         }
@@ -5316,7 +5323,8 @@ function implementers(string $root, array $sources, string $interface): array
  * extends or implements those, and for a Symfony authorization check every
  * voter, because any of them can grant what the others refuse. A class read
  * only for a constant is included but not followed, unless it is an enum. The
- * Platform module is left out: it connects to the database and decides nothing.
+ * Platform module is left out, except for a voter: it connects to the database and
+ * decides nothing.
  *
  * @param list<string> $sources
  * @return array<string, Stmt\ClassLike>
@@ -5325,15 +5333,19 @@ function reached_classes(string $root, array $sources, string $start): array
 {
     $reached = [];
     $constants = [];
+    $voters = [];
     $pending = [$start];
     while (($name = array_pop($pending)) !== null) {
-        if ($name === 'Symfony\\Component\\Security\\Core\\Authorization\\AuthorizationCheckerInterface') {
+        if ($name === 'Symfony\\Component\\Security\\Core\\Authorization\\AuthorizationCheckerInterface' || $name === 'Symfony\\Bundle\\SecurityBundle\\Security') {
             foreach (['VoterInterface', 'CacheableVoterInterface', 'Voter'] as $voter) {
-                array_push($pending, ...array_keys(descendants($root, $sources, 'Symfony\\Component\\Security\\Core\\Authorization\\Voter\\' . $voter)));
+                foreach (array_keys(descendants($root, $sources, 'Symfony\\Component\\Security\\Core\\Authorization\\Voter\\' . $voter)) as $class) {
+                    $voters[$class] = true;
+                    $pending[] = $class;
+                }
             }
             continue;
         }
-        if (isset($reached[$name]) || !str_starts_with($name, 'Kadupul\\') || str_starts_with($name, 'Kadupul\\Platform\\')) {
+        if (isset($reached[$name]) || !str_starts_with($name, 'Kadupul\\') || (!isset($voters[$name]) && str_starts_with($name, 'Kadupul\\Platform\\'))) {
             continue;
         }
         array_push($pending, ...array_keys(descendants($root, $sources, $name)));
