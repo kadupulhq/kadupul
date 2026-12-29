@@ -5305,10 +5305,16 @@ function validate_relative_path_within($path, $base_dir)
     /* Block symlink pivots under writable base paths. */
     $walk = $base_real;
     foreach ($parts as $part) {
+        $parent = $walk;
         $walk .= '/' . $part;
 
         if (is_link($walk)) {
             return false;
+        }
+
+        // A restore can validate the destination before it creates the directories.
+        if (!file_exists($walk)) {
+            break;
         }
     }
 
@@ -5319,7 +5325,11 @@ function validate_relative_path_within($path, $base_dir)
             return false;
         }
     } else {
-        $parent = realpath(dirname($candidate));
+        if (!is_dir($parent) || (DIRECTORY_SEPARATOR === '/' && !is_executable($parent))) {
+            return false;
+        }
+
+        $parent = realpath($parent);
 
         if ($parent === false || !cacti_path_is_within($parent, $base_real)) {
             return false;

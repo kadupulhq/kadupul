@@ -260,3 +260,24 @@ test('rejects traversal and absolute package destinations without writing outsid
 })->with(array('scripts/../../escaped.txt', 'resource/../../outside/secret.txt',
     'scripts/../escaped.txt', 'scripts\\..\\..\\escaped.txt', '/scripts/absolute.txt',
     'C:/scripts/absolute.txt', "scripts/null\0.txt"));
+
+test('nested restore paths resolve against the closest existing directory without creating it', function () {
+    $base = $this->base . '/plugins/thold';
+    $file = 'resource/new/deeper/file.xml';
+
+    expect(validate_relative_path_within($file, $base))->toBe($base . '/' . $file);
+    expect(validate_relative_path_within('new/deeper/file.xml', $base))->toBe($base . '/new/deeper/file.xml');
+    expect(file_exists($base . '/resource/new'))->toBeFalse();
+    expect(validate_relative_path_within('resource/new/../file.xml', $base))->toBeFalse();
+});
+
+test('nested restore paths require a real directory with no link components', function () {
+    $base = $this->base . '/plugins/thold';
+    file_put_contents($base . '/plain', 'text');
+    expect(symlink($this->outside, $base . '/linked'))->toBeTrue();
+    expect(symlink($this->outside . '/missing', $base . '/dangling'))->toBeTrue();
+
+    foreach (array('plain', 'linked', 'dangling') as $parent) {
+        expect(validate_relative_path_within($parent . '/new/deeper/file.xml', $base))->toBeFalse();
+    }
+});

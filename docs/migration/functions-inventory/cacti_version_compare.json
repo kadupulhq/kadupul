@@ -3,8 +3,8 @@
     "name": "cacti_version_compare",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7408,
-        "end_line": 7448,
+        "start_line": 7418,
+        "end_line": 7458,
         "line_count": 41,
         "signature": {
             "parameters": [
@@ -40,7 +40,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 27, "core_outside_functions_php": 25, "tests": 40, "plugins": 0},
+        "fan_out": {"core": 27, "core_outside_functions_php": 25, "tests": 41, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

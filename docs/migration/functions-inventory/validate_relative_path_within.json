@@ -4,8 +4,8 @@
     "static": {
         "file": "lib/functions.php",
         "start_line": 5275,
-        "end_line": 5330,
-        "line_count": 56,
+        "end_line": 5340,
+        "line_count": 66,
         "signature": {
             "parameters": [
                 {
@@ -31,7 +31,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 4, "core_outside_functions_php": 3, "tests": 19, "plugins": 0},
+        "fan_out": {"core": 4, "core_outside_functions_php": 3, "tests": 23, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],
@@ -41,7 +41,7 @@
             "headers": [],
             "exits": [],
             "output": [],
-            "file_functions": ["file_exists", "is_link", "realpath"],
+            "file_functions": ["file_exists", "is_dir", "is_executable", "is_link", "realpath"],
             "process_functions": [],
             "plugin_hooks": []
         },
