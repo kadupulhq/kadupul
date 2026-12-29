@@ -28,3 +28,4 @@ api_platform:
         paths:
             - '%kernel.project_dir%/src/Inventory/Infrastructure/Symfony/Api'
             - '%kernel.project_dir%/src/Graphing/Infrastructure/Symfony/Api'
+            - '%kernel.project_dir%/src/Alerting/Infrastructure/Symfony/Api'

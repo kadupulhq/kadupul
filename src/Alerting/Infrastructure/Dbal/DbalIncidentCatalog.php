@@ -48,15 +48,15 @@ final readonly class DbalIncidentCatalog implements IncidentCatalog
     public function page(int $actorId, bool $activeOnly, int $page): IncidentPage
     {
         $rows = $this->rowsPerPage();
-        $where = ' WHERE ' . $this->visibility->seriesVisible($actorId, 'idl') . ($activeOnly ? ' AND i.active_rule_id IS NOT NULL' : '');
+        $where = $this->listed($actorId, $activeOnly ? true : null);
         $total = StoredValue::int($this->database->fetchOne('SELECT COUNT(*) FROM alert_incident i ' . self::INCIDENT_SERIES_JOINS . $where), 'alert_incident', 'COUNT(*)');
-        $found = $this->database->fetchAllAssociative(
-            $this->select($actorId) . $where . ' ORDER BY i.id DESC LIMIT ? OFFSET ?',
-            [$rows, ($page - 1) * $rows],
-            [ParameterType::INTEGER, ParameterType::INTEGER],
-        );
 
-        return new IncidentPage(array_map(self::view(...), $found), $total, $page, $rows, $activeOnly);
+        return new IncidentPage($this->rows($actorId, $where, ($page - 1) * $rows, $rows), $total, $page, $rows, $activeOnly);
+    }
+
+    public function window(int $actorId, ?bool $active, int $offset, int $limit): array
+    {
+        return $this->rows($actorId, $this->listed($actorId, $active), $offset, $limit);
     }
 
     public function find(int $actorId, int $incidentId, int $now): ?IncidentDetail
@@ -87,6 +87,25 @@ final readonly class DbalIncidentCatalog implements IncidentCatalog
                 $now,
             );
         }, $notifications));
+    }
+
+    /** @return list<IncidentView> */
+    private function rows(int $actorId, string $where, int $offset, int $limit): array
+    {
+        return array_map(self::view(...), $this->database->fetchAllAssociative(
+            $this->select($actorId) . $where . ' ORDER BY i.id DESC LIMIT ? OFFSET ?',
+            [$limit, $offset],
+            [ParameterType::INTEGER, ParameterType::INTEGER],
+        ));
+    }
+
+    private function listed(int $actorId, ?bool $active): string
+    {
+        return ' WHERE ' . $this->visibility->seriesVisible($actorId, 'idl') . match ($active) {
+            null => '',
+            true => ' AND i.active_rule_id IS NOT NULL',
+            false => ' AND i.active_rule_id IS NULL',
+        };
     }
 
     private function select(int $actorId): string
