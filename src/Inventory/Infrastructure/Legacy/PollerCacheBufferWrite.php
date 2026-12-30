@@ -61,13 +61,29 @@ final class PollerCacheBufferWrite
         }
         $selected = array_values(array_unique(array_merge($ids, array_keys($identities))));
         sort($selected, SORT_NUMERIC);
+        if ($selected !== []) {
+            $mapping = $this->mapping($primary, $selected, false);
+            [$mapping, $skipped] = $this->withoutMissingDevices($primary, $mapping);
+            if ($skipped !== []) {
+                $skip = array_fill_keys($skipped, true);
+                $ids = array_values(array_filter($ids, static fn(int $id): bool => !isset($skip[$id])));
+                $identities = array_diff_key($identities, $skip);
+                $records = array_values(array_filter($records, static function (string $item) use ($skip): bool {
+                    return preg_match('/\A\s*\(\s*([0-9]+)\s*,/', $item, $match) === 1 && !isset($skip[(int) $match[1]]);
+                }));
+                $selected = array_values(array_unique(array_merge($ids, array_keys($identities))));
+                sort($selected, SORT_NUMERIC);
+                if ($selected !== []) {
+                    $mapping = array_intersect_key($mapping, array_fill_keys($selected, true));
+                }
+            }
+        }
         if ($selected === []) {
             /** @var ?int */
             return $this->transactions->run($primary, fn(): int => $this->changed($primary), ['settings']);
         }
         /** @var ?int */
-        return $this->transactions->run($primary, function () use ($primary, $ids, $selected, $identities, $records, $poller, $prefix, $suffix, $connect, $unavailable): int {
-            $mapping = $this->mapping($primary, $selected, false);
+        return $this->transactions->run($primary, function () use ($primary, $ids, $selected, $identities, $records, $mapping, $poller, $prefix, $suffix, $connect, $unavailable): int {
             $hosts = array_values(array_unique(array_filter(array_values($mapping), static fn(int $id): bool => $id > 0)));
             sort($hosts, SORT_NUMERIC);
             $this->lockHosts($primary, $hosts, $poller);
@@ -181,6 +197,38 @@ final class PollerCacheBufferWrite
             throw new RuntimeException('Polling cache update could not be confirmed. Rebuild the cache.');
         }
         return $result;
+    }
+
+    /**
+     * @param array<int, int> $mapping
+     * @return array{array<int, int>, list<int>}
+     */
+    private function withoutMissingDevices(PDO $database, array $mapping): array
+    {
+        $hosts = array_values(array_unique(array_filter(array_values($mapping), static fn(int $id): bool => $id > 0)));
+        if ($hosts === []) {
+            return [$mapping, []];
+        }
+        $present = [];
+        foreach (array_chunk($hosts, 500) as $chunk) {
+            foreach ($this->rows($database, 'SELECT id FROM host WHERE id IN (' . implode(',', array_fill(0, count($chunk), '?')) . ') ORDER BY id', $chunk) as $row) {
+                $id = is_scalar($row['id'] ?? null) ? (int) $row['id'] : 0;
+                if (in_array($id, $chunk, true)) {
+                    $present[$id] = true;
+                }
+            }
+        }
+        $kept = [];
+        $skipped = [];
+        foreach ($mapping as $localDataId => $hostId) {
+            if ($hostId > 0 && !isset($present[$hostId])) {
+                $skipped[] = $localDataId;
+                continue;
+            }
+            $kept[$localDataId] = $hostId;
+        }
+        sort($skipped, SORT_NUMERIC);
+        return [$kept, $skipped];
     }
 
     /** @param list<int> $hosts */

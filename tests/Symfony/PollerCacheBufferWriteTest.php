@@ -402,9 +402,22 @@ test('mismatched owner refuses before any mutation', function (): void {
     expect($this->rows($this->remote))->toBe([]);
 });
 
+test('orphaned device skips one data source and rebuilds others', function (): void {
+    $this->primary->exec("INSERT INTO host(id,poller_id,hostname) VALUES(8,3,'valid')");
+    $this->primary->exec('INSERT INTO data_local(id,host_id) VALUES(13,8),(14,999)');
+    $this->remote->exec("INSERT INTO host(id,poller_id,hostname) VALUES(8,3,'valid')");
+    $this->remote->exec('INSERT INTO data_local(id,host_id) VALUES(13,8),(14,999)');
+    $items = [$this->tuple(13, 3, 8, 'valid rebuild')];
+    self::assertIsInt($this->apply([13, 14], $items));
+    expect($this->rows($this->primary))->toHaveCount(1);
+    expect((int) $this->rows($this->primary)[0]['local_data_id'])->toBe(13);
+    expect($this->rows($this->primary)[0]['arg1'])->toBe('valid rebuild');
+    expect($this->rows($this->remote))->toBe($this->rows($this->primary));
+});
+
 test('missing host and source refuse before cleanup', function (): void {
     $this->primary->exec('DELETE FROM host WHERE id=7');
-    $this->refused(fn() => $this->apply([11], []));
+    self::assertIsInt($this->apply([11], []));
     $this->refused(fn() => $this->apply([999], []));
     expect($this->rows($this->primary))->toBe([]);
 });
