@@ -1458,6 +1458,7 @@ def verify_api_route_pins():
             ('src/Inventory/Infrastructure/Symfony/Api/nested/open.xml', '<resources/>\n'),
             ('config/packages/open.yaml', 'api_platform:\n    mapping: {}\n'),
             ('config/routes/open.yaml', 'open:\n    resource: .\n    type: api_platform\n'),
+            ('config/routes/again.yaml', 'again:\n    path: /again\n    controller: Kadupul\\Platform\\Infrastructure\\Symfony\\Controller\\ApiResourceController\n'),
             ('config/services/open.yaml', "services:\n    Open:\n        decorates: 'security.access.decision_manager'\n"),
             ('config/services/quoted.yaml', "services:\n    Open:\n        'decorates': security.access.decision_manager\n"),
             ('config/services/defined.yaml', 'services:\n    security.access.decision_manager:\n        class: Open\n'),
@@ -1576,6 +1577,8 @@ def verify_mcp_tool_pins():
             ('config/packages/open.php', "<?php\nreturn ['mcp' => ['servers' => []]];\n"),
             ('config/services/open.yaml', "services:\n    Open:\n        tags: [mcp.request_handler]\n"),
             ('config/routes/open.yaml', 'open:\n    resource: .\n    type: mcp\n'),
+            ('config/routes/again.yaml', 'again:\n    path: /again\n    controller: Kadupul\\Platform\\Infrastructure\\Symfony\\Controller\\McpController\n'),
+            ('config/routes/again.php', '<?php\nreturn static fn($routes) => $routes->add("again", "/again")->controller(McpController::class);\n'),
             ('src/Platform/Infrastructure/Symfony/Mcp/OpenHandler.php', opened + 'final class OpenHandler implements \\Mcp\\Server\\Handler\\Request\\RequestHandlerInterface {}\n'),
             *(('src/Inventory/Infrastructure/OpenTool.php', opened + text + 'final class OpenTool {}\n') for text in (
                 'use Mcp\\Capability\\Attribute\\McpTool;\n',

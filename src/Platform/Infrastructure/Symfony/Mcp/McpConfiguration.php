@@ -18,10 +18,12 @@ final class McpConfiguration
     public static function register(ContainerBuilder $container): void
     {
         // A kernel may be started without the bundle, as the upgrade's cache refresh is in its test.
-        if (!$container->hasDefinition('mcp.server.kadupul.middleware_factory')) {
+        if (!$container->hasExtension('mcp')) {
             return;
         }
 
+        // Both lookups fail the build when a new version of the bundle renames the service.
+        $container->getDefinition('mcp.server.kadupul.session.store');
         $container->setAlias('mcp.server.kadupul.session.store', AccountSessionStore::class);
 
         // The bundle takes only hosts that are known when the container is compiled.
