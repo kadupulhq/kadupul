@@ -27,6 +27,12 @@ Checked on 2026-12-31 on the development machine.
 | OpenAI | `codex exec` 0.180.0, ChatGPT login | `gpt-6.3-astra`, provider `openai` | Printed in the run banner of a probe run that was given no repository content |
 | xAI | `grok` 1.0.112 | not probed | Installed; not used so far |
 
+A Codex reviewer runs as `codex exec --sandbox workspace-write -c
+sandbox_workspace_write.network_access=true` in its own clone. A probe in a
+clone of this branch showed that the sandbox can build the Rust workspace,
+run the drift check, PHP, Composer and Docker, and bind local sockets. It
+cannot write outside its clone and the temporary directory.
+
 Codex is an existing tool on this machine with the shared agent policy linked
 into it, and the repository is public, so a read-only review of a disposable
 clone is treated as an approved environment and not as a new provider.
@@ -128,6 +134,21 @@ SSD, macOS 27.3; the performance reviewer records the exact model.
 | 2026-12-31 | Contract skeleton built: `cargo build`, `cargo fmt --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, `cargo test --workspace --locked`, `cargo run -p xtask -- gen-php --check` | **run**; all exit 0, 62 PHP files generated and matching |
 | 2026-12-31 | Dispatched four implementers and the reference-design researcher | running |
 | 2027-01-01 | Reference designs recorded | agent report: 37 patterns across five references; sources that failed to load are listed in the file. Lead spot-checked the OpenConfig and Azure tables |
+
+| 2027-01-01 | gNMI connector (`feat/graph-p1-gnmi`) merged | **run**: format, clippy, 32 tests |
+| 2027-01-01 | Simulator, golden fixtures, acceptance harness (`feat/graph-p1-test`) merged | **run**: simulator 24 tests, fixtures 6; `tests/graph/bin/sim-interop` 9 of 9 against gnmic pinned by digest; `acceptance phase1 --self-test` |
+| 2027-01-01 | Connector run against the independently written simulator (`connector_sim.rs`, 8 tests) | **run**: pass. Found: the origin was sent in the subscription path beside a prefix; gNMI 2.7 puts it in the prefix. Fixed by the lead in `ef136bc2b` with the expectation taken from the specification text |
+| 2027-01-01 | Store evaluation, SQLite store, daemon (`feat/graph-p1-store`) merged; connector registered in the daemon (`40de38b80`) | **run**: workspace format, clippy, 144 tests |
+| 2027-01-01 | Symfony module (`feat/graph-p1-php`) merged | **run**: first full acceptance run, 93 assertions, 0 failed |
+| 2027-01-01 | Rulings at integration: snapshot batch keys carry the generation; unchanged observations write no version; paths show a hidden ancestor scope by identifier and never confirm a guessed name; a child is filed under its parent's scope | Contract updated (`12a3b5f91`, `f58869511`, `e797fb5f1`); store changed by its author; acceptance assertions added by the test agent. **run**: 149 Rust tests, acceptance 132 assertions |
+| 2027-01-01 | Benchmarks added: `kadupul-graph-bench` (real store and daemon) and `tests/graph/bin/bench phase1` (through Symfony) | **run** by the lead for the daemon benchmark; see the results below. The end-to-end figure is the test agent's |
+| 2027-01-01 | PHPStan, deptrac, PER-CS style on the integrated tree | **run**: no PHPStan errors; deptrac 0 violations; style clean on 148 changed files. The dependency analyser reports `ext-ldap` unused here and at the baseline commit alike, because the local PHP has no LDAP extension |
+| 2027-01-01 | CI workflow `graph.yml`: Rust checks, contract drift, end-to-end scenario | Linted with actionlint and zizmor. Not yet run on GitHub: nothing has been pushed |
+
+The lead wrote three small changes directly instead of returning them to an
+implementer: the gNMI origin placement (`ef136bc2b`), the registration of the
+connector in the daemon (`40de38b80`), and the harness's CI tool lookup
+(`cc5379f96`). Reviewers treat them like any other part of the candidate.
 
 Contract changes proposed by the reference-design research, scheduled for
 phase 2 because they concern retirement and cloud relationships:
