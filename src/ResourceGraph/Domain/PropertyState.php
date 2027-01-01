@@ -16,4 +16,5 @@ enum PropertyState: string
     case Stale = 'STALE';
     case Unsupported = 'UNSUPPORTED';
     case Deleted = 'DELETED';
+    case Unmodeled = 'UNMODELED';
 }

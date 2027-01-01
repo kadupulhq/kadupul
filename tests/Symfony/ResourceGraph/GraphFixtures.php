@@ -63,6 +63,7 @@ final class GraphFixtures
                 $property('speed', PropertyState::Unknown, null),
                 $property('duplex', PropertyState::Unsupported, null),
                 $property('alias', PropertyState::Deleted, null),
+                $property('loopback-mode', PropertyState::Unmodeled, null),
             ],
             [new Alias('gnmi', 'switch1', self::SCOPE, 'openconfig.interfaces/Interface', 'name', 'Ethernet1', '1', '2027-01-01T00:00:00Z', null, '2027-01-01T00:00:00Z')],
         );

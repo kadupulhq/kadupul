@@ -11,15 +11,14 @@ namespace Kadupul\ResourceGraph\Application\Query;
 
 use Kadupul\IdentityAccess\Contract\GraphAccess;
 use Kadupul\ResourceGraph\Application\Port\GraphReader;
-use Kadupul\ResourceGraph\Domain\ResourceType;
+use Kadupul\ResourceGraph\Domain\ResourceTypeCatalog;
 
 /** The registered resource types, for an account that may read graph resources. */
 final readonly class ListResourceTypes
 {
     public function __construct(private GraphAccess $access, private GraphReader $graph) {}
 
-    /** @return list<ResourceType> */
-    public function __invoke(): array
+    public function __invoke(): ResourceTypeCatalog
     {
         if ($this->access->forCurrentCaller() === null) {
             throw new GraphReadDenied();

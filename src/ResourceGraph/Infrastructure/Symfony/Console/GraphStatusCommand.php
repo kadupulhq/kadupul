@@ -38,6 +38,8 @@ final readonly class GraphStatusCommand
                 'relationshipCount' => $status->relationshipCount,
                 'installationId' => $status->installationId,
                 'rootScopeId' => $status->rootScopeId,
+                'storeWritable' => $status->storeWritable,
+                'storeError' => $status->storeError,
             ];
         });
     }

@@ -66,7 +66,7 @@ test('status prints one document', function (): void {
     [$code, $document] = $this->invoke(Commands\GraphStatusCommand::class);
 
     expect($code)->toBe(0)
-        ->and($document)->toBe(['ready' => true, 'position' => '42', 'daemonVersion' => '0.1.0', 'contractVersions' => ['v1'], 'resourceCount' => '3', 'relationshipCount' => '2', 'installationId' => 'install-1', 'rootScopeId' => GraphFixtures::ROOT]);
+        ->and($document)->toBe(['ready' => true, 'position' => '42', 'daemonVersion' => '0.1.0', 'contractVersions' => ['v1'], 'resourceCount' => '3', 'relationshipCount' => '2', 'installationId' => 'install-1', 'rootScopeId' => GraphFixtures::ROOT, 'storeWritable' => false, 'storeError' => 'full']);
 });
 
 test('a created scope reports its idempotency key, generated when none is given', function (): void {
@@ -113,8 +113,22 @@ test('sources are upserted, listed and inspected', function (): void {
         ->and($list['sources'][0]['credentialRef'])->toBe('file:sw.toml')
         ->and($status['phase'])->toBe('DEGRADED')
         ->and($status['lastAppliedPosition'])->toBe('18446744073709551615')
+        ->and($status['unmodeledProperties'])->toBe('9007199254740993')
+        ->and($status['lastRefusal'])->toBe('enum openconfig.interfaces/Interface admin-status')
+        ->and($status['advertisedModels'])->toBe([['name' => "openconfig-interfaces\e[31m<error>", 'organization' => 'OpenConfig working group', 'version' => '3.0.0']])
+        ->and($status['advertisedTime'])->toBe('2027-01-01T00:00:00Z')
         // The audit names the source, never its connection details.
         ->and(json_encode($this->audit))->not->toContain('sw.toml')->not->toContain('57400');
+});
+
+test('a model name from a device cannot drive the terminal', function (): void {
+    $access = $this->createStub(GraphOperatorAccess::class);
+    $access->method('administrator')->willReturn($this->operator);
+    $command = new Commands\GraphSourceStatusCommand(new AdministerGraph($access, $this->graph, $this->createStub(AuditTrail::class)));
+    $tester = new CommandTester(new Command(null, $command));
+    $tester->execute(['name' => 'sw'], ['decorated' => true]);
+
+    expect($tester->getDisplay())->toContain('openconfig-interfaces\u001b[31m<error>')->not->toContain("\e");
 });
 
 test('invalid input exits 2 without asking the daemon', function (string $class, array $input): void {

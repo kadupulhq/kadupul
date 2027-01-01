@@ -16,9 +16,13 @@ read socket. It never opens the graph store. The platform contract is
 | `KADUPUL_GRAPH_SOCKET` | Web and console | Path of `graphd.sock` |
 | `KADUPUL_GRAPH_ADMIN_SOCKET` | Console only | Path of `graphd-admin.sock` |
 
-Do not give the web server or PHP-FPM the administrative socket path. The
-daemon also checks the peer's user id (`read_uids`, `admin_uids`), so run
-console commands as an account listed there. Without a read socket, or when the
+The web process must not be given `KADUPUL_GRAPH_ADMIN_SOCKET`. Run the web
+server and PHP-FPM as a different user from the daemon, and keep that user out
+of the daemon's `admin_uids`. Without both, the socket split does not protect
+administration from a compromised web tier
+([ADR 0019](../adr/0019-kadupul-graphd-authority-and-rpc.md)). The daemon
+checks the peer's user id (`read_uids`, `admin_uids`), so run console commands
+as an account listed there. Without a read socket, or when the
 daemon cannot be reached, the API answers `503` `UNAVAILABLE`.
 
 ## Access
@@ -40,7 +44,8 @@ such a group, and any permission reset change it. An old page token is then
 refused by the daemon with `FAILED_PRECONDITION`. The API reports that as `400`
 `INVALID_ARGUMENT` on `pageToken` ("pageToken is not valid for this list."), the
 same answer other `/v1` lists give for a token they cannot use. Start the list
-again.
+again. A page token is also bound to the account it was issued to: another
+account presenting it gets the same answer.
 
 Removing an account or group leaves its grant rows. They give nothing, and
 `kadupul:graph:grant:list` shows them without a name. Grants are not copied to
@@ -59,6 +64,10 @@ All are `GET`.
 | `/v1/graph/scopes/{scope}` | `effectiveTime`, `knownAt` |
 | `/v1/graph/resourceTypes` | none |
 
+Every successful response carries `readMetadata`: the read position, the time
+selection and any warnings. The resource type list takes no time parameters, so
+its metadata is the position and time the daemon answered at.
+
 `scope` and `parent` take an id (`ks_...`, `kr_...`) or a resource name
 (`graph/scopes/ks_...`). `pageSize` is 25 by default and at most 100. Page
 tokens are the daemon's and are opaque. Times are RFC 3339.
@@ -75,16 +84,25 @@ curl -H "Authorization: Bearer $KADUPUL_TOKEN" -G \
 
 ## Paths
 
-A path is `<scope>/<scope>:<collection>/<name>/<collection>/<name>`: the scopes
+A path is `<scope>/<scope>:<collection>/<name>/<collection>/<name>`: scopes
 from the top down, a colon, then the resource and its parents. Each segment is
 percent-encoded, so the interface `Ethernet1/1` is written `Ethernet1%2F1`, and
 the whole value is then URL-encoded in the query string. The example above asks
 for `lab:nodes/sw1/interfaces/Ethernet1%2F1`.
 
-A caller who cannot see an ancestor scope gets that scope's identifier in its
-segment instead of its name. Resolving accepts an identifier in any scope
-segment. For a scope the caller cannot see it accepts only the identifier, so a
-guessed name is never confirmed.
+The scope part is relative to what the caller can see. It starts at the
+caller's apparent root: the nearest scope, walking up from the one the resource
+is filed under, whose parent is absent or hidden from the caller. Nothing above
+it appears in any answer, whether as a name, an identifier, a segment or a
+count. Two callers can therefore be given different paths for one resource. Its
+identifier is the same for both, so store the identifier, not the path.
+
+An apparent root is written by name. If the caller can see another apparent
+root with the same name, it is written by its identifier. Resolving looks up
+the first scope segment among the caller's apparent roots and accepts an
+identifier in place of a name in any scope segment. A name that matches more
+than one apparent root, a hidden scope and a name that matches nothing all get
+the same `404` `NOT_FOUND`. A scope's `path` follows the same rule.
 
 ## Rate limit
 
@@ -101,8 +119,12 @@ too, without `Retry-After`.
 ## Values
 
 A property has a `state` (`PRESENT`, `UNKNOWN`, `STALE`, `UNSUPPORTED`,
-`DELETED`) and a `facet`. `value` and `valueType` are set only for `PRESENT`
+`DELETED`, `UNMODELED`) and a `facet`. `value` and `valueType` are set only for `PRESENT`
 and `STALE`.
+
+`UNMODELED` means the source reported a value the registered schema cannot
+represent, such as an enumeration member the model does not define. No value is
+returned, and no earlier value is presented as current.
 
 | `valueType` | JSON `value` |
 | --- | --- |
@@ -143,6 +165,12 @@ others need installation administration.
 `--no-inherit` only a grant without inherit. `--idempotency-key` is also
 accepted by the grant commands, where repeating a change already changes
 nothing.
+
+`kadupul:graph:status` also reports `storeWritable`, and `storeError` (a class
+such as `locked`, `full` or `io`) while the store cannot commit.
+`kadupul:graph:source:status` also reports `unmodeledProperties`,
+`lastRefusal`, `advertisedModels` and `advertisedTime`. Advertised models are
+what the target claims to support, not what it has delivered.
 
 A scope change sends the revision it read just before. To repeat a change
 exactly, pass the same `--idempotency-key` and `--expected-revision`.

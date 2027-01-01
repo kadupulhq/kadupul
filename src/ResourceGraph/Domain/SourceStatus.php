@@ -11,6 +11,7 @@ namespace Kadupul\ResourceGraph\Domain;
 
 final readonly class SourceStatus
 {
+    /** @param list<AdvertisedModel> $advertisedModels */
     public function __construct(
         public string $sourceId,
         public SourcePhase $phase,
@@ -19,5 +20,9 @@ final readonly class SourceStatus
         public string $lastAppliedPosition,
         public string $lastError,
         public string $resourcesObserved,
+        public string $unmodeledProperties,
+        public string $lastRefusal,
+        public array $advertisedModels,
+        public ?string $advertisedTime,
     ) {}
 }

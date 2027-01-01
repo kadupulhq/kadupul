@@ -23,6 +23,7 @@ use Kadupul\ResourceGraph\Domain\ReadSelection;
 use Kadupul\ResourceGraph\Domain\ResourceFilter;
 use Kadupul\ResourceGraph\Domain\ResourcePage;
 use Kadupul\ResourceGraph\Domain\ResourceResult;
+use Kadupul\ResourceGraph\Domain\ResourceTypeCatalog;
 use Kadupul\ResourceGraph\Domain\ScopePage;
 use Kadupul\ResourceGraph\Domain\ScopeResult;
 
@@ -82,7 +83,7 @@ final readonly class GrpcGraphReader implements GraphReader
     }
 
     #[\Override]
-    public function listResourceTypes(): array
+    public function listResourceTypes(): ResourceTypeCatalog
     {
         $response = new ListResourceTypesResponse();
         $this->client->unary('kadupul.graph.v1.SchemaRegistry/ListResourceTypes', new ListResourceTypesRequest(), $response);
@@ -91,6 +92,6 @@ final readonly class GrpcGraphReader implements GraphReader
             $types[] = MessageMapper::resourceType($type);
         }
 
-        return $types;
+        return new ResourceTypeCatalog($types, MessageMapper::metadata($response->getReadMetadata()));
     }
 }

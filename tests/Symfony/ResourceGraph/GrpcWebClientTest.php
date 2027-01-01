@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests\ResourceGraph\GrpcWebClientContract;
 
-use Google\Protobuf\Internal\Message;
 use Kadupul\Graph\Rpc\V1 as Wire;
 use Kadupul\IdentityAccess\Contract\GraphAccessGrants;
 use Kadupul\IdentityAccess\Contract\GraphScopeGrant;
@@ -28,6 +27,7 @@ use Kadupul\ResourceGraph\Infrastructure\Grpc\GrpcGraphAdministration;
 use Kadupul\ResourceGraph\Infrastructure\Grpc\GrpcGraphReader;
 use Kadupul\ResourceGraph\Infrastructure\Grpc\GrpcWebClient;
 use Kadupul\ResourceGraph\Infrastructure\Grpc\GrpcWebCodec;
+use Kadupul\Tests\ResourceGraph\CannedResponder;
 use Kadupul\Tests\ResourceGraph\GraphFixtures;
 use PHPUnit\Framework\TestCase;
 
@@ -35,66 +35,16 @@ use PHPUnit\Framework\TestCase;
 
 abstract class ResponderFixture extends TestCase
 {
-    protected string $directory;
-    /** @var resource */
-    private $process;
-    /** @var array<int, resource> */
-    private array $pipes = [];
+    use CannedResponder;
 
     protected function setUp(): void
     {
-        // A Unix socket path is limited to about 100 bytes.
-        $this->directory = sys_get_temp_dir() . '/kg' . bin2hex(random_bytes(4));
-        mkdir($this->directory, 0700);
-        $process = proc_open([PHP_BINARY, __DIR__ . '/grpc-web-responder.php', $this->directory], [1 => ['pipe', 'w']], $this->pipes);
-        self::assertIsResource($process);
-        $this->process = $process;
-        self::assertSame("ready\n", fgets($this->pipes[1]));
+        $this->startResponder();
     }
 
     protected function tearDown(): void
     {
-        proc_terminate($this->process);
-        fclose($this->pipes[1]);
-        proc_close($this->process);
-        foreach (['s', 'request', 'response'] as $file) {
-            if (file_exists("$this->directory/$file")) {
-                unlink("$this->directory/$file");
-            }
-        }
-        rmdir($this->directory);
-    }
-
-    protected function client(int $deadlineMs = 5000, int $limit = 4_210_688): GrpcWebClient
-    {
-        return new GrpcWebClient("$this->directory/s", $deadlineMs, $limit);
-    }
-
-    /** @param list<string> $headers */
-    protected function answer(string $body, array $headers = [], int $delayMs = 0, string $status = '200 OK'): void
-    {
-        $head = "HTTP/1.1 $status\r\nContent-Type: application/grpc-web+proto\r\nContent-Length: " . strlen($body) . "\r\nConnection: close\r\n"
-            . implode('', array_map(static fn(string $header): string => "$header\r\n", $headers));
-        file_put_contents("$this->directory/response", json_encode(['delay_ms' => $delayMs, 'bytes' => base64_encode("$head\r\n$body")], JSON_THROW_ON_ERROR));
-    }
-
-    protected function reply(Message $message): void
-    {
-        $trailer = "grpc-status:0\r\n";
-        $this->answer(GrpcWebCodec::frame($message->serializeToString()) . "\x80" . pack('N', strlen($trailer)) . $trailer);
-    }
-
-    /**
-     * The request the responder received: its head, and its message decoded into $into.
-     *
-     * @return array{string, Message}
-     */
-    protected function received(Message $into): array
-    {
-        [$head, $body] = explode("\r\n\r\n", (string) file_get_contents("$this->directory/request"), 2);
-        $into->mergeFromString(substr($body, 5));
-
-        return [$head, $into];
+        $this->stopResponder();
     }
 
     protected static function access(): GraphAccessGrants
@@ -220,3 +170,86 @@ test('an unset or absent socket is unavailable and the path is not named', funct
         expect($error->getMessage())->not->toContain('/nonexistent');
     }
 })->with([null, '', '/nonexistent/graphd.sock']);
+
+test('the resource type list reads its position and time selection', function (): void {
+    $this->reply(new Wire\ListResourceTypesResponse([
+        'resource_types' => [new Wire\ResourceType(['type' => 'ietf.network/Node'])],
+        'read_metadata' => new Wire\ReadMetadata(['position' => 17, 'effective_time_ns' => 1_798_761_600_000_000_000, 'known_at_ns' => 1_798_761_600_000_000_000]),
+    ]));
+
+    $catalog = (new GrpcGraphReader($this->client()))->listResourceTypes();
+
+    expect($catalog->types[0]->type)->toBe('ietf.network/Node')
+        ->and($catalog->metadata->position)->toBe('17')
+        ->and($catalog->metadata->effectiveTime)->toBe('2027-01-01T00:00:00Z')
+        ->and($catalog->metadata->knownAt)->toBe('2027-01-01T00:00:00Z');
+});
+
+test('a resource type list without its position is outside the contract', function (): void {
+    $this->reply(new Wire\ListResourceTypesResponse());
+
+    expect(fn() => (new GrpcGraphReader($this->client()))->listResourceTypes())->toThrow(GraphInternal::class);
+});
+
+test('an unmodeled property has its state and no value, even if one is sent', function (): void {
+    $value = new Wire\Value();
+    $value->setStringValue('HALF');
+    $resource = wireResource();
+    $resource->setProperties([new Wire\Property(['name' => 'duplex', 'facet' => Wire\Facet::FACET_OBSERVED_STATE, 'state' => Wire\PropertyState::PROPERTY_STATE_UNMODELED, 'value' => $value])]);
+    $this->reply(new Wire\GetResourceResponse(['resource' => $resource, 'metadata' => new Wire\ReadMetadata()]));
+
+    $property = (new GrpcGraphReader($this->client()))->getResource(self::access(), GraphFixtures::RESOURCE, new ReadSelection())->resource->properties[0];
+
+    expect($property->state)->toBe(PropertyState::Unmodeled)
+        ->and($property->value)->toBeNull();
+});
+
+test('status answers carry the store state, refusals and advertised models', function (): void {
+    $admin = new GrpcGraphAdministration($this->client());
+    $this->reply(new Wire\SourceStatus([
+        'source_id' => GraphFixtures::SOURCE, 'phase' => Wire\SourceStatus\Phase::PHASE_DEGRADED,
+        'unmodeled_properties' => 2, 'last_refusal' => 'enum ietf.network/Node name',
+        'advertised_models' => [new Wire\AdvertisedModel(['name' => 'openconfig-interfaces', 'organization' => 'OpenConfig', 'version' => '3.0.0'])],
+        'advertised_at_ns' => 1_798_761_600_000_000_000,
+    ]));
+    $status = $admin->sourceStatus('sw');
+
+    expect($status->unmodeledProperties)->toBe('2')
+        ->and($status->lastRefusal)->toBe('enum ietf.network/Node name')
+        ->and($status->advertisedModels[0]->name)->toBe('openconfig-interfaces')
+        ->and($status->advertisedModels[0]->organization)->toBe('OpenConfig')
+        ->and($status->advertisedModels[0]->version)->toBe('3.0.0')
+        ->and($status->advertisedTime)->toBe('2027-01-01T00:00:00Z');
+
+    $this->reply(new Wire\GetStatusResponse(['ready' => true, 'store_writable' => false, 'store_error' => 'locked']));
+    $daemon = $admin->status();
+
+    expect($daemon->storeWritable)->toBeFalse()
+        ->and($daemon->storeError)->toBe('locked');
+});
+
+test('a scope read sends the access context, the id and the time selection', function (): void {
+    $this->reply(new Wire\GetScopeResponse(['scope' => new Wire\Scope(['id' => GraphFixtures::SCOPE]), 'metadata' => new Wire\ReadMetadata()]));
+
+    (new GrpcGraphReader($this->client()))->getScope(self::access(), GraphFixtures::SCOPE, new ReadSelection(5, 6));
+
+    [$head, $request] = $this->received(new Wire\GetScopeRequest());
+    $access = $request->getAccess();
+    expect($head)->toStartWith('POST /kadupul.graph.v1.GraphRead/GetScope ')
+        ->and($request->getId())->toBe(GraphFixtures::SCOPE)
+        ->and($access?->getPrincipal())->toBe('user:12')
+        ->and((int) $access?->getPolicyVersion())->toBe(7)
+        ->and($access?->getGrants()[0]->getScopeId())->toBe(GraphFixtures::SCOPE)
+        ->and($access?->getGrants()[0]->getEffect())->toBe(Wire\Effect::EFFECT_DENY)
+        ->and((int) $request->getOptions()?->getEffectiveTimeNs())->toBe(5)
+        ->and((int) $request->getOptions()?->getKnownAtNs())->toBe(6);
+});
+
+test('a resource list sends the parent filter', function (): void {
+    $this->reply(new Wire\ListResourcesResponse(['metadata' => new Wire\ReadMetadata()]));
+
+    (new GrpcGraphReader($this->client()))->listResources(self::access(), new ResourceFilter(parentId: GraphFixtures::PARENT), new PageCursor(25, ''), new ReadSelection());
+
+    [, $request] = $this->received(new Wire\ListResourcesRequest());
+    expect($request->getParentId())->toBe(GraphFixtures::PARENT);
+});

@@ -21,5 +21,7 @@ final readonly class DaemonStatus
         public string $relationshipCount,
         public string $installationId,
         public string $rootScopeId,
+        public bool $storeWritable,
+        public string $storeError,
     ) {}
 }

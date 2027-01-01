@@ -13,6 +13,7 @@ use Kadupul\Graph\Rpc\V1 as Wire;
 use Kadupul\Graph\Rpc\V1\ReadWarning\Code;
 use Kadupul\Graph\Rpc\V1\SourceStatus\Phase;
 use Kadupul\ResourceGraph\Application\Error\GraphInternal;
+use Kadupul\ResourceGraph\Domain\AdvertisedModel;
 use Kadupul\ResourceGraph\Domain\Alias;
 use Kadupul\ResourceGraph\Domain\Facet;
 use Kadupul\ResourceGraph\Domain\GraphTime;
@@ -157,6 +158,11 @@ final class MessageMapper
 
     public static function sourceStatus(Wire\SourceStatus $status): SourceStatus
     {
+        $models = [];
+        foreach ($status->getAdvertisedModels() as $model) {
+            $models[] = new AdvertisedModel($model->getName(), $model->getOrganization(), $model->getVersion());
+        }
+
         return new SourceStatus(
             $status->getSourceId(),
             match ($status->getPhase()) {
@@ -172,6 +178,10 @@ final class MessageMapper
             UnsignedDecimal::fromWire($status->getLastAppliedPosition()),
             $status->getLastError(),
             UnsignedDecimal::fromWire($status->getResourcesObserved()),
+            UnsignedDecimal::fromWire($status->getUnmodeledProperties()),
+            $status->getLastRefusal(),
+            $models,
+            self::time($status->getAdvertisedAtNs()),
         );
     }
 
@@ -197,6 +207,8 @@ final class MessageMapper
             Wire\PropertyState::PROPERTY_STATE_STALE => PropertyState::Stale,
             Wire\PropertyState::PROPERTY_STATE_UNSUPPORTED => PropertyState::Unsupported,
             Wire\PropertyState::PROPERTY_STATE_DELETED => PropertyState::Deleted,
+            // Carries no value: only PRESENT and STALE do, whatever was sent.
+            Wire\PropertyState::PROPERTY_STATE_UNMODELED => PropertyState::Unmodeled,
             default => throw self::violation(),
         };
         $value = null;

@@ -363,12 +363,31 @@ deptrac:
           value: src/ResourceGraph/Domain/.*
     - name: ResourceGraph.Application
       collectors:
-        - type: directory
-          value: src/ResourceGraph/Application/.*
+        - type: bool
+          must:
+            - type: directory
+              value: src/ResourceGraph/Application/.*
+          must_not:
+            - type: directory
+              value: src/ResourceGraph/(Application/Command/AdministerGraph|Application/Port/GraphAdministration)\.php
     - name: ResourceGraph.Infrastructure
       collectors:
+        - type: bool
+          must:
+            - type: directory
+              value: src/ResourceGraph/Infrastructure/.*
+          must_not:
+            - type: directory
+              value: src/ResourceGraph/(Infrastructure/Symfony/Api/.*|Infrastructure/Grpc/GrpcGraphAdministration\.php)
+    # The web API. It may not reach the administrative side, which runs in console commands only.
+    - name: ResourceGraph.Web
+      collectors:
         - type: directory
-          value: src/ResourceGraph/Infrastructure/.*
+          value: src/ResourceGraph/Infrastructure/Symfony/Api/.*
+    - name: ResourceGraph.Administration
+      collectors:
+        - type: directory
+          value: src/ResourceGraph/(Application/Command/AdministerGraph|Application/Port/GraphAdministration|Infrastructure/Grpc/GrpcGraphAdministration)\.php
     # The messages generated from graphd/proto. Only the adapter that speaks
     # to the daemon may use them.
     - name: GraphRpc
@@ -813,6 +832,24 @@ deptrac:
     ResourceGraph.Infrastructure:
       - ResourceGraph.Domain
       - ResourceGraph.Application
+      - ResourceGraph.Administration
+      - GraphRpc
+      - Psr
+      - Vendor
+      - Contract
+      - PlatformContract
+    ResourceGraph.Web:
+      - ResourceGraph.Domain
+      - ResourceGraph.Application
+      - ResourceGraph.Infrastructure
+      - Psr
+      - Vendor
+      - Contract
+      - PlatformContract
+    ResourceGraph.Administration:
+      - ResourceGraph.Domain
+      - ResourceGraph.Application
+      - ResourceGraph.Infrastructure
       - GraphRpc
       - Psr
       - Vendor

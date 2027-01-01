@@ -25,9 +25,13 @@ use Kadupul\ResourceGraph\Application\Port\GraphReader;
 use Kadupul\ResourceGraph\Domain\PageCursor;
 use Kadupul\ResourceGraph\Domain\ReadSelection;
 use Kadupul\ResourceGraph\Domain\ResourceFilter;
+use Kadupul\ResourceGraph\Infrastructure\Grpc\GrpcGraphReader;
+use Kadupul\ResourceGraph\Infrastructure\Symfony\Api\GraphApiCall;
+use Kadupul\ResourceGraph\Infrastructure\Symfony\Api\GraphResourceTypesProvider;
 use Kadupul\Tests\IdentityAccess\ApiTestCase;
 use Kadupul\Tests\ResourceGraph\FakeGraphReader;
 use Kadupul\Tests\ResourceGraph\GraphFixtures;
+use Kadupul\Tests\ResourceGraph\WebServiceGraph;
 
 // /v1/graph from the firewall and the grant table to the read port. The daemon is a fake.
 
@@ -83,8 +87,8 @@ test('a permitted read returns the resource with exact values', function (): voi
         ->and($body['revision'])->toBe('9007199254740993')
         ->and($body['aliases'])->toBeNull()
         ->and($body['readMetadata'])->toBe(['position' => '18446744073709551615', 'effectiveTime' => '2027-01-01T00:00:00Z', 'knownAt' => null, 'warnings' => ['TRUNCATED']])
-        ->and(array_column($body['properties'], 'state'))->toBe(['PRESENT', 'STALE', 'PRESENT', 'PRESENT', 'PRESENT', 'UNKNOWN', 'UNSUPPORTED', 'DELETED'])
-        ->and(array_column($body['properties'], 'value'))->toBe(['18446744073709551615', '-9223372036854775808', 0.5, false, '', null, null, null])
+        ->and(array_column($body['properties'], 'state'))->toBe(['PRESENT', 'STALE', 'PRESENT', 'PRESENT', 'PRESENT', 'UNKNOWN', 'UNSUPPORTED', 'DELETED', 'UNMODELED'])
+        ->and(array_column($body['properties'], 'value'))->toBe(['18446744073709551615', '-9223372036854775808', 0.5, false, '', null, null, null, null])
         ->and($body['properties'][0]['valueType'])->toBe('uint64')
         ->and($body['properties'][0]['provenance'])->toBe(['source' => GraphFixtures::SOURCE, 'observation' => 'obs-1', 'schemaPath' => '/interfaces/interface/state', 'sourceTime' => '2026-12-31T23:59:59.5Z'])
         ->and((string) $this->response()->getContent())->toContain('"value":"18446744073709551615"')
@@ -126,6 +130,52 @@ test('scopes, paths and resource types are served', function (): void {
         ->and(array_column($this->graph->calls, 0))->toBe(['listScopes', 'getScope', 'resolvePath', 'listResourceTypes'])
         ->and($this->graph->calls[2][1][1])->toBe('lab/switch1');
 });
+
+test('every successful graph route states its read position and time selection', function (): void {
+    $published = json_decode((string) file_get_contents(dirname(__DIR__, 3) . '/docs/api/openapi.json'), true, flags: JSON_THROW_ON_ERROR);
+    $parameters = ['{resource}' => GraphFixtures::RESOURCE, '{scope}' => GraphFixtures::SCOPE];
+    $required = ['api_graph_resources_resolve' => '?path=lab:nodes/switch1'];
+    $seen = 0;
+    // Driven by the router, so that a route added later is checked without being listed here.
+    foreach ($this->container->get('router')->getRouteCollection()->all() as $name => $route) {
+        $path = preg_replace('/\.\{_format\}$/', '', $route->getPath());
+        if (!str_starts_with((string) $path, '/v1/graph/')) {
+            continue;
+        }
+        $seen++;
+        $uri = strtr((string) $path, $parameters) . ($required[$name] ?? (str_ends_with((string) $path, ':resolve') ? '?path=lab:nodes/switch1' : ''));
+        $body = $this->get($uri);
+
+        expect($this->response()->getStatusCode())->toBe(200, "$name: " . $this->response()->getContent())
+            ->and($body)->toHaveKey('readMetadata', message: (string) $name)
+            ->and(array_keys($body['readMetadata']))->toBe(['position', 'effectiveTime', 'knownAt', 'warnings'], (string) $name)
+            ->and($body['readMetadata']['position'])->toMatch('/\A[0-9]+\z/');
+
+        $schema = $published['paths'][$path]['get']['responses']['200']['content']['application/json']['schema']['$ref'] ?? '';
+        expect($published['components']['schemas'][basename((string) $schema)]['properties'] ?? [])->toHaveKey('readMetadata', message: "$path in openapi.json");
+    }
+
+    expect($seen)->toBeGreaterThanOrEqual(6);
+});
+
+test('no daemon message reaches the exception chain the kernel logs', function (string $class): void {
+    $hidden = 'scope ks_0000000000000000000000000z "payroll" is hidden';
+    try {
+        GraphApiCall::run(static fn(): never => throw new $class($hidden));
+    } catch (\Throwable $error) {
+        $logged = '';
+        for ($link = $error; $link !== null; $link = $link->getPrevious()) {
+            $logged .= $link::class . ' ' . $link->getMessage() . "\n";
+        }
+        expect($logged)->not->toContain('payroll')->not->toContain('ks_');
+
+        return;
+    }
+    $this->fail('The failure was not reported.');
+})->with([
+    GraphNotFound::class, GraphInvalidArgument::class, GraphFailedPrecondition::class, GraphResourceExhausted::class,
+    GraphUnavailable::class, GraphDeadlineExceeded::class, GraphPermissionDenied::class, GraphUnauthenticated::class, GraphInternal::class,
+]);
 
 test('an account with no grant reads under an empty list', function (): void {
     $this->database->delete('kadupul_graph_grant', ['principal_id' => 1]);
@@ -247,10 +297,10 @@ test('the policy version changes with what the account is granted', function ():
     }
 });
 
-test('the web tier holds no administrative port', function (): void {
-    $files = glob(dirname(__DIR__, 3) . '/src/ResourceGraph/Infrastructure/Symfony/Api/*.php');
-    expect($files)->not->toBe([]);
-    foreach ($files as $file) {
-        expect((string) file_get_contents($file))->not->toContain('GraphAdministration')->not->toContain('KADUPUL_GRAPH_ADMIN');
-    }
+test('no service a web request reaches depends on graph administration', function (): void {
+    [$reached, $forbidden] = WebServiceGraph::walk($this->kernel->getProjectDir());
+
+    // The walk has to follow the real wiring for its silence to mean anything.
+    expect($reached)->toContain(GrpcGraphReader::class, GraphResourceTypesProvider::class)
+        ->and($forbidden)->toBe([]);
 });

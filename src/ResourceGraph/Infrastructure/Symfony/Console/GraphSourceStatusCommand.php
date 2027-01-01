@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\ResourceGraph\Infrastructure\Symfony\Console;
 
 use Kadupul\ResourceGraph\Application\Command\AdministerGraph;
+use Kadupul\ResourceGraph\Domain\AdvertisedModel;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\Option;
@@ -40,6 +41,14 @@ final readonly class GraphSourceStatusCommand
                 'lastAppliedPosition' => $status->lastAppliedPosition,
                 'lastError' => $status->lastError,
                 'resourcesObserved' => $status->resourcesObserved,
+                'unmodeledProperties' => $status->unmodeledProperties,
+                'lastRefusal' => $status->lastRefusal,
+                'advertisedModels' => array_map(static fn(AdvertisedModel $model): array => [
+                    'name' => $model->name,
+                    'organization' => $model->organization,
+                    'version' => $model->version,
+                ], $status->advertisedModels),
+                'advertisedTime' => $status->advertisedTime,
             ];
         });
     }

@@ -11,6 +11,7 @@ namespace Kadupul\Tests\ResourceGraph;
 
 use Kadupul\IdentityAccess\Contract\GraphAccessGrants;
 use Kadupul\ResourceGraph\Application\Port\GraphAdministration;
+use Kadupul\ResourceGraph\Domain\AdvertisedModel;
 use Kadupul\ResourceGraph\Domain\DaemonStatus;
 use Kadupul\ResourceGraph\Domain\PageCursor;
 use Kadupul\ResourceGraph\Domain\ScopeChange;
@@ -32,7 +33,7 @@ final class FakeGraphAdministration implements GraphAdministration
     {
         $this->record(__FUNCTION__, []);
 
-        return new DaemonStatus(['v1'], '0.1.0', '42', true, '3', '2', 'install-1', GraphFixtures::ROOT);
+        return new DaemonStatus(['v1'], '0.1.0', '42', true, '3', '2', 'install-1', GraphFixtures::ROOT, false, 'full');
     }
 
     public function createScope(string $principal, string $idempotencyKey, string $parentId, string $name, string $kind): ScopeChange
@@ -95,7 +96,9 @@ final class FakeGraphAdministration implements GraphAdministration
     {
         $this->record(__FUNCTION__, func_get_args());
 
-        return new SourceStatus(GraphFixtures::SOURCE, SourcePhase::Degraded, null, null, '18446744073709551615', 'refused', '0');
+        return new SourceStatus(GraphFixtures::SOURCE, SourcePhase::Degraded, null, null, '18446744073709551615', 'refused', '0', '9007199254740993', 'enum openconfig.interfaces/Interface admin-status', [
+            new AdvertisedModel("openconfig-interfaces\e[31m<error>", 'OpenConfig working group', '3.0.0'),
+        ], '2027-01-01T00:00:00Z');
     }
 
     /** @param list<mixed> $arguments */
