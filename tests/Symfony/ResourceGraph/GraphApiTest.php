@@ -181,12 +181,12 @@ test('without the realm nothing is read', function (): void {
     $this->assertNothingRead();
 });
 
-test('without a token nothing is read', function (): void {
-    $this->get('/v1/graph/resources', userId: null);
+test('without a token nothing is read', function (string $uri): void {
+    $this->get($uri, userId: null);
 
     $this->assertError(401, 'UNAUTHENTICATED');
     $this->assertNothingRead();
-});
+})->with(['/v1/graph/resources', '/v1/graph/resourceTypes']);
 
 test('a disabled account cannot read', function (): void {
     $this->addUser(2, 'reader', [8, 31]);

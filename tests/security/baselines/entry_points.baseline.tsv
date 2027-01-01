@@ -585,68 +585,7 @@ graph_templates_inputs.php	symfony:forward	forwards to app.php/graphing/graph-te
 graph_templates_items.php	symfony:forward	forwards to app.php/templates/graphs/items/legacy
 graph_view.php	guest-or-realm:7	include/auth.php; guest_account
 graph_xport.php	guest-or-realm:7	include/auth.php; guest_account
-graphd/gen/php/Kadupul/Graph/Rpc/V1/AccessContext.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Actor.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Alias.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/CreateScopeRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Direction.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Effect.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Facet.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/GetResourceRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/GetResourceResponse.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/GetScopeRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/GetScopeResponse.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/GetSourceStatusRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/GetStatusRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/GetStatusResponse.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Lifecycle.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ListProvidersRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ListProvidersResponse.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ListRelationshipTypesRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ListRelationshipTypesResponse.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ListRelationshipsRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ListRelationshipsResponse.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ListResourceTypesRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ListResourceTypesResponse.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ListResourcesRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ListResourcesResponse.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ListScopesRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ListScopesResponse.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ListSourcesRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ListSourcesResponse.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Metadata/Access.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Metadata/Admin.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Metadata/Common.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Metadata/Read.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Metadata/Registry.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Metadata/Resource.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/MoveScopeRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/PageRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Property.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/PropertyState.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/PropertyType.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Provenance.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Provider.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ReadMetadata.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ReadOptions.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ReadWarning.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ReadWarning/Code.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Relationship.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/RelationshipType.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/RenameScopeRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ResolvePathRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Resource.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ResourceType.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Scope.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ScopeChange.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ScopeGrant.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Source.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/SourceChange.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/SourceStatus.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/SourceStatus/Phase.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/UpsertSourceRequest.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/Value.php	anonymous-allowed	inert: declarations and literal assignments only
-graphd/gen/php/Kadupul/Graph/Rpc/V1/ValueList.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/	web-server-denied	nginx; apache .htaccess
 graphs.php	symfony:forward	forwards to app.php/management/graphs/legacy
 graphs_items.php	symfony:forward	forwards to app.php/management/graphs/items/legacy
 graphs_new.php	symfony:forward	forwards to app.php/graphing/create/legacy
