@@ -758,10 +758,12 @@ async fn the_target_receives_the_subscription_the_contract_describes() {
             .filter(|p| !p.is_empty())
             .collect();
         assert_eq!(full.join("/"), "interfaces/interface");
-        // Where the connector puts it: in the path. Never in both.
+        // gNMI 2.7: "In the case that a prefix is specified, it MUST specify
+        // any required origin. A single request MUST NOT specify origin in
+        // both prefix and path fields."
         assert_eq!(
             (request.prefix_origin.as_str(), subscription.origin.as_str()),
-            ("", "openconfig")
+            ("openconfig", "")
         );
     }
     let state = rig.sim.sim.lock().stats.clone();

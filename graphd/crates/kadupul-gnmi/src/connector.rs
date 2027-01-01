@@ -298,14 +298,16 @@ fn subscriptions(config: &GnmiSourceConfig) -> gnmi::SubscriptionList {
     } else {
         &config.origin
     };
+    // gNMI 2.7: a prefix, when sent, carries the origin, and a request never
+    // names an origin in both the prefix and a path.
     gnmi::SubscriptionList {
         prefix: Some(gnmi::Path {
+            origin: origin.to_owned(),
             target: config.target.clone(),
             ..Default::default()
         }),
         subscription: vec![gnmi::Subscription {
             path: Some(gnmi::Path {
-                origin: origin.to_owned(),
                 elem: vec![elem("interfaces"), elem("interface")],
                 ..Default::default()
             }),

@@ -108,13 +108,13 @@ async fn snapshot_parts_complete_and_delta_with_status() {
     let subscriptions = fixture.server.script.subscriptions.lock().unwrap().clone();
     let list = &subscriptions[0];
     assert_eq!(list.prefix.as_ref().unwrap().target, "leaf1");
-    assert_eq!(list.prefix.as_ref().unwrap().origin, "");
+    assert_eq!(list.prefix.as_ref().unwrap().origin, "openconfig");
     assert_eq!(list.mode, 0, "STREAM");
     assert_eq!(list.encoding, 4, "JSON_IETF");
     let subscription = &list.subscription[0];
     assert_eq!(subscription.mode, 1, "ON_CHANGE");
     let path = subscription.path.as_ref().unwrap();
-    assert_eq!(path.origin, "openconfig");
+    assert_eq!(path.origin, "", "gNMI 2.7: never in both");
     let names: Vec<_> = path.elem.iter().map(|e| e.name.as_str()).collect();
     assert_eq!(names, ["interfaces", "interface"]);
 }
