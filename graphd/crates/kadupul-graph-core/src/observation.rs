@@ -155,12 +155,19 @@ pub enum ScanMarker {
 pub struct ObservationBatch {
     /// The source (connector instance) id, `kc_...`.
     pub source_id: String,
-    /// Stable for the same source data; a repeated key is applied once.
+    /// Identifies one delivery: a batch sent again after a failure or a lost
+    /// acknowledgement carries the same key and is applied once. A snapshot
+    /// batch's key includes its generation, so a later enumeration of the
+    /// same data is applied again; the engine records which resources each
+    /// generation reported and writes no new version for an observation that
+    /// changes nothing.
     pub idempotency_key: String,
     /// When the connector received the data, in nanoseconds since the Unix
     /// epoch.
     pub received_at_ns: i64,
     pub scan: ScanMarker,
+    /// Applied in order. A later observation of a resource in the same batch
+    /// is applied after an earlier one.
     pub resources: Vec<ResourceObservation>,
     pub relationships: Vec<RelationshipObservation>,
     /// Opaque connector state stored in the same commit as the batch, and
