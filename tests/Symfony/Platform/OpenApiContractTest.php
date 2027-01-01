@@ -85,10 +85,12 @@ test('the document lists the read operations and nothing else', function (): voi
     expect($document['openapi'])->toBe('3.1.0')
         ->and(array_keys($document['paths']))->toEqualCanonicalizing([
             '/v1/alertRules', '/v1/devices', '/v1/devices/{device}', '/v1/graphs', '/v1/graphs/{graph}', '/v1/incidents', '/v1/openapi.json', '/v1/sites',
+            '/v1/graph/resourceTypes', '/v1/graph/resources', '/v1/graph/resources/{resource}', '/v1/graph/resources:resolve', '/v1/graph/scopes', '/v1/graph/scopes/{scope}',
         ])
         ->and(array_unique(array_merge(...array_values(array_map(array_keys(...), $document['paths'])))))->toBe(['get'])
         ->and(array_column(operations(), 'operationId'))->toEqualCanonicalizing([
             'listAlertRules', 'listDevices', 'getDevice', 'listGraphs', 'getGraph', 'listIncidents', 'getOpenApi', 'listSites',
+            'getGraphResourceTypes', 'listGraphResources', 'getGraphResource', 'resolveGraphResource', 'listGraphScopes', 'getGraphScope',
         ]);
 });
 
@@ -104,7 +106,9 @@ test('every operation needs the bearer token', function (): void {
 test('every operation documents its errors with the error body', function (): void {
     foreach (operations() as $path => $operation) {
         $list = str_starts_with($operation['operationId'], 'list');
-        $expected = [200, ...($list ? [400] : []), 401, 403, ...(str_contains($path, '{') ? [404] : []), 429, 'default'];
+        $invalid = $list || str_starts_with($path, '/v1/graph/');
+        $missing = str_contains($path, '{') || str_starts_with($operation['operationId'], 'resolve');
+        $expected = [200, ...($invalid ? [400] : []), 401, 403, ...($missing ? [404] : []), 429, 'default'];
         expect(array_keys($operation['responses']))->toBe($expected, $path);
         foreach (array_slice($operation['responses'], 1, preserve_keys: true) as $status => $response) {
             expect($response['content'])->toBe(['application/json' => ['schema' => ['$ref' => '#/components/schemas/Error']]], "$path $status");
@@ -116,7 +120,7 @@ test('every operation documents its errors with the error body', function (): vo
 test('every list operation documents paging', function (): void {
     $lists = array_filter(operations(), static fn(array $operation): bool => str_starts_with($operation['operationId'], 'list'));
 
-    expect($lists)->toHaveCount(5);
+    expect($lists)->toHaveCount(7);
     foreach (operations() as $path => $operation) {
         $parameters = array_column($operation['parameters'] ?? [], null, 'name');
         expect(isset($parameters['pageSize'], $parameters['pageToken']))->toBe(isset($lists[$path]), $path);
@@ -132,7 +136,9 @@ test('schemas have the names of the types they describe and all of them exist', 
 
     expect(array_keys($schemas))->toEqualCanonicalizing([
         'AlertRule', 'AlertRuleList', 'BaselineCondition', 'Device', 'DeviceDetail', 'DeviceList', 'Error',
-        'Graph', 'GraphList', 'Incident', 'IncidentList', 'Site', 'SiteList', 'ThresholdCondition',
+        'Graph', 'GraphList', 'Incident',
+        'GraphAliasView', 'GraphNode', 'GraphNodeDetail', 'GraphNodeList', 'GraphPropertyTypeView', 'GraphPropertyView', 'GraphProvenanceView',
+        'GraphReadMetadata', 'GraphResourceTypeList', 'GraphResourceTypeView', 'GraphScopeDetail', 'GraphScopeList', 'GraphScopeView', 'IncidentList', 'Site', 'SiteList', 'ThresholdCondition',
     ])->and(references($document))->toEqualCanonicalizing(array_map(static fn(string $name): string => "#/components/schemas/$name", array_keys($schemas)));
     foreach ($schemas as $name => $schema) {
         // Every field is always in the response; one without a value is null.

@@ -1123,6 +1123,42 @@ services:
     Kadupul\Collection\Contract\PollerCacheInvalidator:
         alias: Kadupul\Collection\Application\UseCase\InvalidatePollerCache
 
+    # Kadupul Graph. Each socket has its own client. Only console commands
+    # depend on GraphAdministration, so a web request never reads the
+    # administrative socket's path.
+    Kadupul\ResourceGraph\Application\Query\:
+        resource: '../src/ResourceGraph/Application/Query/'
+        exclude: '../src/ResourceGraph/Application/Query/GraphReadDenied.php'
+    Kadupul\ResourceGraph\Application\Command\AdministerGraph: ~
+    Kadupul\ResourceGraph\Infrastructure\Symfony\:
+        resource: '../src/ResourceGraph/Infrastructure/Symfony/{Api,Console}/*{Provider,Command}.php'
+    kadupul.graph.read_client:
+        class: Kadupul\ResourceGraph\Infrastructure\Grpc\GrpcWebClient
+        arguments: { $socket: '%env(default::KADUPUL_GRAPH_SOCKET)%', $deadlineMs: 5000 }
+    kadupul.graph.admin_client:
+        class: Kadupul\ResourceGraph\Infrastructure\Grpc\GrpcWebClient
+        arguments: { $socket: '%env(default::KADUPUL_GRAPH_ADMIN_SOCKET)%', $deadlineMs: 15000 }
+    Kadupul\ResourceGraph\Infrastructure\Grpc\GrpcGraphReader:
+        arguments: { $client: '@kadupul.graph.read_client' }
+    Kadupul\ResourceGraph\Application\Port\GraphReader:
+        alias: Kadupul\ResourceGraph\Infrastructure\Grpc\GrpcGraphReader
+    Kadupul\ResourceGraph\Infrastructure\Grpc\GrpcGraphAdministration:
+        arguments: { $client: '@kadupul.graph.admin_client' }
+    Kadupul\ResourceGraph\Application\Port\GraphAdministration:
+        alias: Kadupul\ResourceGraph\Infrastructure\Grpc\GrpcGraphAdministration
+
+    Kadupul\IdentityAccess\Application\Command\ManageGraphGrants: ~
+    Kadupul\IdentityAccess\Infrastructure\Persistence\DbalGraphGrantStore:
+        arguments:
+            $database: '@doctrine.dbal.main_connection'
+            $reader: '@doctrine.dbal.web_connection'
+    Kadupul\IdentityAccess\Application\Port\GraphGrantStore:
+        alias: Kadupul\IdentityAccess\Infrastructure\Persistence\DbalGraphGrantStore
+    Kadupul\IdentityAccess\Contract\GraphAccess:
+        alias: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\SecurityGraphAccess
+    Kadupul\IdentityAccess\Contract\GraphOperatorAccess:
+        alias: Kadupul\IdentityAccess\Infrastructure\Cli\CliGraphOperatorAccess
+
 when@test:
     # The release image exercises the test firewall without shipping test classes.
     imports:

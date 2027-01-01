@@ -125,7 +125,9 @@ message Scope {
   uint64 revision = 5;
   sint64 effective_from_ns = 6;
   sint64 recorded_at_ns = 7;
-  // Names from the root to this scope, each percent-encoded, joined by "/".
+  // Names from the child of the installation root down to this scope, each
+  // percent-encoded, joined by "/". The root's own path is empty. An ancestor
+  // the caller cannot see is given by its identifier instead of its name.
   string path = 8;
 }
 

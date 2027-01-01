@@ -56,7 +56,9 @@ class Scope extends \Google\Protobuf\Internal\Message
      */
     protected $recorded_at_ns = 0;
     /**
-     * Names from the root to this scope, each percent-encoded, joined by "/".
+     * Names from the child of the installation root down to this scope, each
+     * percent-encoded, joined by "/". The root's own path is empty. An ancestor
+     * the caller cannot see is given by its identifier instead of its name.
      *
      * Generated from protobuf field <code>string path = 8;</code>
      */
@@ -81,7 +83,9 @@ class Scope extends \Google\Protobuf\Internal\Message
      *     @type int|string $effective_from_ns
      *     @type int|string $recorded_at_ns
      *     @type string $path
-     *           Names from the root to this scope, each percent-encoded, joined by "/".
+     *           Names from the child of the installation root down to this scope, each
+     *           percent-encoded, joined by "/". The root's own path is empty. An ancestor
+     *           the caller cannot see is given by its identifier instead of its name.
      * }
      */
     public function __construct($data = null)
@@ -263,7 +267,9 @@ class Scope extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Names from the root to this scope, each percent-encoded, joined by "/".
+     * Names from the child of the installation root down to this scope, each
+     * percent-encoded, joined by "/". The root's own path is empty. An ancestor
+     * the caller cannot see is given by its identifier instead of its name.
      *
      * Generated from protobuf field <code>string path = 8;</code>
      * @return string
@@ -274,7 +280,9 @@ class Scope extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Names from the root to this scope, each percent-encoded, joined by "/".
+     * Names from the child of the installation root down to this scope, each
+     * percent-encoded, joined by "/". The root's own path is empty. An ancestor
+     * the caller cannot see is given by its identifier instead of its name.
      *
      * Generated from protobuf field <code>string path = 8;</code>
      * @param string $var

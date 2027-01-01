@@ -45,6 +45,9 @@ The installer needs the same `APP_SECRET` for web and CLI
 
 - **API tokens:** Apache with PHP-FPM or CGI needs `CGIPassAuth On` before
   programs can use them ([details](docs/api-tokens.md#web-server)).
+- **Graph Resources permission:** the upgrade grants it to the `admin` account
+  only. It shows nothing without a scope grant
+  ([details](docs/graph/api.md)).
 
 ### Storage
 

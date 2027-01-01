@@ -45,6 +45,7 @@ Files are named `NNNN-short-title.md`. Add a row to the index when adding a reco
 | [0017](0017-kadupul-graph-platform-contract.md) | Kadupul Graph is the platform contract | Accepted |
 | [0018](0018-rust-graph-daemon-and-symfony-application.md) | A Rust graph daemon beside the Symfony application | Accepted |
 | [0019](0019-graph-rpc-transport.md) | gRPC on Unix sockets, with gRPC-Web for PHP | Accepted |
+| [0020](0020-sqlite-graph-store.md) | SQLite is the graph store | Accepted |
 | [0021](0021-graph-identity-aliases-and-time.md) | Opaque identity, time-bounded aliases and two time dimensions | Accepted |
 | [0022](0022-graph-scopes-and-access-enforcement.md) | One administrative hierarchy, enforced inside the daemon | Accepted |
 

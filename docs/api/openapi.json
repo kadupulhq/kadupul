@@ -613,6 +613,849 @@
                 ]
             }
         },
+        "/v1/graph/resourceTypes": {
+            "get": {
+                "operationId": "getGraphResourceTypes",
+                "tags": [
+                    "GraphNode"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GraphResourceTypeList"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is unknown or not valid.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The token is missing or does not work.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account may not do this, or the request must use HTTPS.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "How many seconds to wait.",
+                                "schema": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Any other error.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "List the registered graph resource types.",
+                "description": "List the registered graph resource types.",
+                "parameters": []
+            }
+        },
+        "/v1/graph/resources": {
+            "get": {
+                "operationId": "listGraphResources",
+                "tags": [
+                    "GraphNode"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GraphNodeList"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is unknown or not valid.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The token is missing or does not work.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account may not do this, or the request must use HTTPS.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "How many seconds to wait.",
+                                "schema": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Any other error.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "List the graph resources the account may see, by id.",
+                "description": "List the graph resources the account may see, by id.",
+                "parameters": [
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "description": "Only this resource type, such as ietf.network/Node.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "scope",
+                        "in": "query",
+                        "description": "Only resources of this scope, as its id or resource name.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "parent",
+                        "in": "query",
+                        "description": "Only resources contained by this resource.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "includeDescendantScopes",
+                        "in": "query",
+                        "description": "With scope, also its descendant scopes.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "includeAliases",
+                        "in": "query",
+                        "description": "Include the aliases valid at the time.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "effectiveTime",
+                        "in": "query",
+                        "description": "What was true at this time.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "knownAt",
+                        "in": "query",
+                        "description": "What was recorded by this time.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pageSize",
+                        "in": "query",
+                        "description": "How many to return. 0 means 25. More than 100 means 100.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "default": 25
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pageToken",
+                        "in": "query",
+                        "description": "The nextPageToken of the page before. The filters must be the same.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    }
+                ]
+            }
+        },
+        "/v1/graph/resources/{resource}": {
+            "get": {
+                "operationId": "getGraphResource",
+                "tags": [
+                    "GraphNode"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GraphNodeDetail"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is unknown or not valid.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The token is missing or does not work.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account may not do this, or the request must use HTTPS.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "There is no such resource, or the account may not see it.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "How many seconds to wait.",
+                                "schema": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Any other error.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Get one graph resource.",
+                "description": "Get one graph resource.",
+                "parameters": [
+                    {
+                        "name": "resource",
+                        "in": "path",
+                        "description": "The resource id.",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^kr_[0-9a-hjkmnp-tv-z]{26}$"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    },
+                    {
+                        "name": "includeAliases",
+                        "in": "query",
+                        "description": "Include the aliases valid at the time.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "effectiveTime",
+                        "in": "query",
+                        "description": "What was true at this time.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "knownAt",
+                        "in": "query",
+                        "description": "What was recorded by this time.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        },
+                        "style": "form",
+                        "explode": true
+                    }
+                ]
+            }
+        },
+        "/v1/graph/resources:resolve": {
+            "get": {
+                "operationId": "resolveGraphResource",
+                "tags": [
+                    "GraphNode"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GraphNodeDetail"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is unknown or not valid.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The token is missing or does not work.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account may not do this, or the request must use HTTPS.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "There is no such resource, or the account may not see it.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "How many seconds to wait.",
+                                "schema": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Any other error.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Get the resource a scoped path names.",
+                "description": "Get the resource a scoped path names.",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "in": "query",
+                        "description": "The scoped human-readable path.",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "includeAliases",
+                        "in": "query",
+                        "description": "Include the aliases valid at the time.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "effectiveTime",
+                        "in": "query",
+                        "description": "What was true at this time.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "knownAt",
+                        "in": "query",
+                        "description": "What was recorded by this time.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        },
+                        "style": "form",
+                        "explode": true
+                    }
+                ]
+            }
+        },
+        "/v1/graph/scopes": {
+            "get": {
+                "operationId": "listGraphScopes",
+                "tags": [
+                    "GraphNode"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GraphScopeList"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is unknown or not valid.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The token is missing or does not work.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account may not do this, or the request must use HTTPS.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "How many seconds to wait.",
+                                "schema": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Any other error.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "List the graph scopes the account may see.",
+                "description": "List the graph scopes the account may see.",
+                "parameters": [
+                    {
+                        "name": "parent",
+                        "in": "query",
+                        "description": "The children of this scope. Without it, the visible scopes that have no visible parent.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "effectiveTime",
+                        "in": "query",
+                        "description": "What was true at this time.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "knownAt",
+                        "in": "query",
+                        "description": "What was recorded by this time.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pageSize",
+                        "in": "query",
+                        "description": "How many to return. 0 means 25. More than 100 means 100.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "default": 25
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "pageToken",
+                        "in": "query",
+                        "description": "The nextPageToken of the page before. The filters must be the same.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "style": "form",
+                        "explode": true
+                    }
+                ]
+            }
+        },
+        "/v1/graph/scopes/{scope}": {
+            "get": {
+                "operationId": "getGraphScope",
+                "tags": [
+                    "GraphNode"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request succeeded.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GraphScopeDetail"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is unknown or not valid.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The token is missing or does not work.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The account may not do this, or the request must use HTTPS.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "There is no such resource, or the account may not see it.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "How many seconds to wait.",
+                                "schema": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Any other error.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Get one graph scope.",
+                "description": "Get one graph scope.",
+                "parameters": [
+                    {
+                        "name": "scope",
+                        "in": "path",
+                        "description": "The scope id.",
+                        "required": true,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^ks_[0-9a-hjkmnp-tv-z]{26}$"
+                        },
+                        "style": "simple",
+                        "explode": false
+                    },
+                    {
+                        "name": "effectiveTime",
+                        "in": "query",
+                        "description": "What was true at this time.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        },
+                        "style": "form",
+                        "explode": true
+                    },
+                    {
+                        "name": "knownAt",
+                        "in": "query",
+                        "description": "What was recorded by this time.",
+                        "required": false,
+                        "deprecated": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        },
+                        "style": "form",
+                        "explode": true
+                    }
+                ]
+            }
+        },
         "/v1/incidents": {
             "get": {
                 "operationId": "listIncidents",
@@ -1296,6 +2139,62 @@
                     "height"
                 ]
             },
+            "GraphAliasView": {
+                "type": "object",
+                "properties": {
+                    "provider": {
+                        "type": "string"
+                    },
+                    "authority": {
+                        "type": "string"
+                    },
+                    "scope": {
+                        "type": "string"
+                    },
+                    "resourceType": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "value": {
+                        "type": "string"
+                    },
+                    "incarnation": {
+                        "type": "string"
+                    },
+                    "validFrom": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "validTo": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "recordTime": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "provider",
+                    "authority",
+                    "scope",
+                    "resourceType",
+                    "kind",
+                    "value",
+                    "incarnation",
+                    "validFrom",
+                    "validTo",
+                    "recordTime"
+                ]
+            },
             "GraphList": {
                 "type": "object",
                 "properties": {
@@ -1316,6 +2215,557 @@
                 "required": [
                     "graphs",
                     "nextPageToken"
+                ]
+            },
+            "GraphNode": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "description": "the resource name, such as graph/resources/kr_...",
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "schemaVersion": {
+                        "type": "string"
+                    },
+                    "scope": {
+                        "type": "string"
+                    },
+                    "parent": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "displayName": {
+                        "type": "string"
+                    },
+                    "path": {
+                        "type": "string"
+                    },
+                    "lifecycle": {
+                        "type": "string",
+                        "enum": [
+                            "ACTIVE",
+                            "DELETED",
+                            "RETIRED",
+                            "CONTESTED"
+                        ]
+                    },
+                    "revision": {
+                        "description": "an unsigned decimal number",
+                        "type": "string"
+                    },
+                    "properties": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/GraphPropertyView"
+                        }
+                    },
+                    "aliases": {
+                        "description": "only when includeAliases is true",
+                        "type": [
+                            "array",
+                            "null"
+                        ],
+                        "items": {
+                            "$ref": "#/components/schemas/GraphAliasView"
+                        }
+                    }
+                },
+                "required": [
+                    "name",
+                    "id",
+                    "type",
+                    "schemaVersion",
+                    "scope",
+                    "parent",
+                    "displayName",
+                    "path",
+                    "lifecycle",
+                    "revision",
+                    "properties",
+                    "aliases"
+                ]
+            },
+            "GraphNodeDetail": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "description": "the resource name, such as graph/resources/kr_...",
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "schemaVersion": {
+                        "type": "string"
+                    },
+                    "scope": {
+                        "type": "string"
+                    },
+                    "parent": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "displayName": {
+                        "type": "string"
+                    },
+                    "path": {
+                        "type": "string"
+                    },
+                    "lifecycle": {
+                        "type": "string",
+                        "enum": [
+                            "ACTIVE",
+                            "DELETED",
+                            "RETIRED",
+                            "CONTESTED"
+                        ]
+                    },
+                    "revision": {
+                        "description": "an unsigned decimal number",
+                        "type": "string"
+                    },
+                    "properties": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/GraphPropertyView"
+                        }
+                    },
+                    "aliases": {
+                        "description": "only when includeAliases is true",
+                        "type": [
+                            "array",
+                            "null"
+                        ],
+                        "items": {
+                            "$ref": "#/components/schemas/GraphAliasView"
+                        }
+                    },
+                    "readMetadata": {
+                        "$ref": "#/components/schemas/GraphReadMetadata"
+                    }
+                },
+                "required": [
+                    "name",
+                    "id",
+                    "type",
+                    "schemaVersion",
+                    "scope",
+                    "parent",
+                    "displayName",
+                    "path",
+                    "lifecycle",
+                    "revision",
+                    "properties",
+                    "aliases",
+                    "readMetadata"
+                ]
+            },
+            "GraphNodeList": {
+                "type": "object",
+                "properties": {
+                    "resources": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/GraphNode"
+                        }
+                    },
+                    "nextPageToken": {
+                        "description": "null on the last page",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "readMetadata": {
+                        "$ref": "#/components/schemas/GraphReadMetadata"
+                    }
+                },
+                "required": [
+                    "resources",
+                    "nextPageToken",
+                    "readMetadata"
+                ]
+            },
+            "GraphPropertyTypeView": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "valueType": {
+                        "type": "string"
+                    },
+                    "facets": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "unit": {
+                        "type": "string"
+                    },
+                    "enumValues": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "schemaPath": {
+                        "type": "string"
+                    },
+                    "binding": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "name",
+                    "valueType",
+                    "facets",
+                    "unit",
+                    "enumValues",
+                    "schemaPath",
+                    "binding",
+                    "description"
+                ]
+            },
+            "GraphPropertyView": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "facet": {
+                        "type": "string",
+                        "enum": [
+                            "DESIRED_CONFIG",
+                            "REPORTED_CONFIG",
+                            "OBSERVED_STATE",
+                            "DERIVED"
+                        ]
+                    },
+                    "state": {
+                        "type": "string",
+                        "enum": [
+                            "PRESENT",
+                            "UNKNOWN",
+                            "STALE",
+                            "UNSUPPORTED",
+                            "DELETED"
+                        ]
+                    },
+                    "value": {
+                        "type": [
+                            "string",
+                            "number",
+                            "boolean",
+                            "array",
+                            "null"
+                        ]
+                    },
+                    "valueType": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "string",
+                            "bool",
+                            "int",
+                            "uint64",
+                            "double",
+                            "decimal",
+                            "bytes",
+                            "enum",
+                            "time",
+                            "list",
+                            null
+                        ]
+                    },
+                    "effectiveTime": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "recordTime": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "provenance": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/GraphProvenanceView"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                },
+                "required": [
+                    "name",
+                    "facet",
+                    "state",
+                    "value",
+                    "valueType",
+                    "effectiveTime",
+                    "recordTime",
+                    "provenance"
+                ]
+            },
+            "GraphProvenanceView": {
+                "type": "object",
+                "properties": {
+                    "source": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "observation": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "schemaPath": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "sourceTime": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "source",
+                    "observation",
+                    "schemaPath",
+                    "sourceTime"
+                ]
+            },
+            "GraphReadMetadata": {
+                "type": "object",
+                "properties": {
+                    "position": {
+                        "description": "an unsigned decimal number",
+                        "type": "string"
+                    },
+                    "effectiveTime": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "knownAt": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "warnings": {
+                        "description": "warning codes, such as TRUNCATED",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "position",
+                    "effectiveTime",
+                    "knownAt",
+                    "warnings"
+                ]
+            },
+            "GraphResourceTypeList": {
+                "type": "object",
+                "properties": {
+                    "resourceTypes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/GraphResourceTypeView"
+                        }
+                    }
+                },
+                "required": [
+                    "resourceTypes"
+                ]
+            },
+            "GraphResourceTypeView": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string"
+                    },
+                    "schemaVersion": {
+                        "type": "string"
+                    },
+                    "collection": {
+                        "type": "string"
+                    },
+                    "parentType": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "properties": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/GraphPropertyTypeView"
+                        }
+                    },
+                    "aliasKinds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "deprecated": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "type",
+                    "schemaVersion",
+                    "collection",
+                    "parentType",
+                    "properties",
+                    "aliasKinds",
+                    "description",
+                    "deprecated"
+                ]
+            },
+            "GraphScopeDetail": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "parent": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "displayName": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "path": {
+                        "type": "string"
+                    },
+                    "revision": {
+                        "type": "string"
+                    },
+                    "readMetadata": {
+                        "$ref": "#/components/schemas/GraphReadMetadata"
+                    }
+                },
+                "required": [
+                    "name",
+                    "id",
+                    "parent",
+                    "displayName",
+                    "kind",
+                    "path",
+                    "revision",
+                    "readMetadata"
+                ]
+            },
+            "GraphScopeList": {
+                "type": "object",
+                "properties": {
+                    "scopes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/GraphScopeView"
+                        }
+                    },
+                    "nextPageToken": {
+                        "description": "null on the last page",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "readMetadata": {
+                        "$ref": "#/components/schemas/GraphReadMetadata"
+                    }
+                },
+                "required": [
+                    "scopes",
+                    "nextPageToken",
+                    "readMetadata"
+                ]
+            },
+            "GraphScopeView": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "parent": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "displayName": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "path": {
+                        "type": "string"
+                    },
+                    "revision": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "name",
+                    "id",
+                    "parent",
+                    "displayName",
+                    "kind",
+                    "path",
+                    "revision"
                 ]
             },
             "Incident": {
