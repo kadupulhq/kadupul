@@ -110,33 +110,90 @@ fn typed_scalar_leaves() {
 }
 
 #[test]
-fn wrong_types_are_counted_and_omitted() {
+fn values_that_do_not_fit_are_forwarded_as_sent() {
     let list = gnmi::ScalarArray {
         element: vec![gnmi::TypedValue {
             value: Some(Wire::UintVal(1)),
         }],
     };
-    let (projection, out) = apply(vec![
-        leaf("mtu", Wire::IntVal(-1)),
-        leaf("ifindex", Wire::DoubleVal(1.0)),
-        leaf(
+    let decimal = gnmi::Decimal64 {
+        digits: 15,
+        precision: 1,
+    };
+    let big = "x".repeat(70_000);
+    let cases = [
+        (leaf("mtu", Wire::IntVal(-1)), "mtu", Value::Int(-1)),
+        (
+            leaf("ifindex", Wire::DoubleVal(1.5)),
+            "ifindex",
+            Value::Double(1.5),
+        ),
+        (
+            leaf("last-change", Wire::DecimalVal(decimal)),
             "last-change",
-            Wire::DecimalVal(gnmi::Decimal64 {
-                digits: 15,
-                precision: 1,
-            }),
+            Value::Decimal("1.5".into()),
         ),
-        leaf("enabled", Wire::StringVal("true".into())),
-        leaf("description", Wire::LeaflistVal(list)),
-        leaf("oper-status", Wire::BytesVal(vec![1])),
-        json(interface("eth0", &["state", "mtu"]), "65536"),
-        json(
-            interface("eth0", &["state", "last-change"]),
-            "18446744073709551616",
+        (
+            leaf("enabled", Wire::StringVal("true".into())),
+            "enabled",
+            Value::String("true".into()),
         ),
-    ]);
-    assert_eq!(projection.invalid, 8);
-    assert!(out.is_empty(), "{out:?}");
+        (
+            leaf("description", Wire::LeaflistVal(list)),
+            "description",
+            Value::List(vec![Value::Uint(1)]),
+        ),
+        (
+            leaf("oper-status", Wire::BytesVal(vec![1])),
+            "oper-status",
+            Value::Bytes(vec![1]),
+        ),
+        (
+            json(interface("eth0", &["state", "mtu"]), "\"9000\""),
+            "mtu",
+            Value::String("9000".into()),
+        ),
+        // Above the model's range, which the engine cannot check.
+        (
+            json(interface("eth0", &["state", "mtu"]), "65536"),
+            "mtu",
+            Value::Decimal("65536".into()),
+        ),
+        (
+            leaf("ifindex", Wire::UintVal(1 << 32)),
+            "ifindex",
+            Value::Decimal("4294967296".into()),
+        ),
+        (
+            json(interface("eth0", &["state", "loopback-mode"]), "false"),
+            "loopback-mode",
+            Value::Bool(false),
+        ),
+        (
+            json(interface("eth0", &["state", "oper-status"]), "{not json"),
+            "oper-status",
+            Value::Bytes(vec![]),
+        ),
+        (
+            leaf("description", Wire::StringVal(big)),
+            "description",
+            Value::Bytes(vec![]),
+        ),
+    ];
+    for (update, name, expected) in cases {
+        let (projection, out) = apply(vec![update, oper("eth1", "UP")]);
+        assert_eq!(projection.invalid, 0, "{name}");
+        assert_eq!(state(&out[0], name), &present(expected), "{name}");
+        assert_eq!(out[1].key.value, "name=eth1");
+    }
+}
+
+#[test]
+fn a_key_the_engine_cannot_store_costs_only_its_entry() {
+    let long = "k".repeat(1_001);
+    let (projection, out) = apply(vec![oper(&long, "UP"), oper("eth1", "UP")]);
+    assert_eq!(projection.invalid, 1);
+    assert_eq!(out.len(), 1);
 }
 
 #[test]
@@ -240,6 +297,9 @@ fn delete(projection: &mut Projection, paths: Vec<gnmi::Path>) -> Vec<ResourceOb
 #[test]
 fn deletes_of_an_entry_a_leaf_and_a_container() {
     let mut projection = projection();
+    projection
+        .apply(&update(1, vec![oper("eth1", "UP")]))
+        .unwrap();
 
     let out = delete(&mut projection, vec![interface("eth0", &[])]);
     assert_eq!(out[0].change, ResourceChange::Delete);
@@ -263,6 +323,9 @@ fn deletes_of_an_entry_a_leaf_and_a_container() {
         );
     }
 
+    projection
+        .apply(&update(1, vec![oper("eth2", "UP")]))
+        .unwrap();
     let out = delete(
         &mut projection,
         vec![
@@ -311,7 +374,11 @@ fn a_delete_applies_before_the_updates_beside_it() {
         interface("eth1", &["state", "oper-status"]),
         interface("eth1", &["state", "mtu"]),
     ];
-    let out = projection().apply(&notification).unwrap();
+    let mut projection = projection();
+    projection
+        .apply(&update(1, vec![oper("eth1", "UP")]))
+        .unwrap();
+    let out = projection.apply(&notification).unwrap();
     assert_eq!(out.len(), 3);
     assert_eq!(out[0].change, ResourceChange::Delete);
     assert_eq!(out[1].key.value, "name=eth0");

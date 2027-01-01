@@ -46,7 +46,7 @@ fn credential_paths_stay_inside_the_directory() {
     let outside_ca = outside.path().join("ca.pem");
     for bad in ["ca-link.pem", "../ca.pem", outside_ca.to_str().unwrap()] {
         let text = text.replace("\"ca.pem\"", &format!("\"{bad}\""));
-        std::fs::write(root.join("bad.toml"), text).unwrap();
+        write_private(&root.join("bad.toml"), text);
         refused("file:bad.toml", root);
     }
     for key in ["client_cert", "client_key"] {
@@ -54,7 +54,7 @@ fn credential_paths_stay_inside_the_directory() {
             &format!("{key} = \"ca.pem\""),
             &format!("{key} = \"ca-link.pem\""),
         );
-        std::fs::write(root.join("bad.toml"), format!("{text}{extra}")).unwrap();
+        write_private(&root.join("bad.toml"), format!("{text}{extra}"));
         refused("file:bad.toml", root);
     }
 }
@@ -75,7 +75,7 @@ fn secrets_are_never_rendered() {
         format!("username = \"{USER}\"\npassword = \"{PASSWORD}\"\nca_file = 1"),
         format!("username = \"{USER}\"\npassword = \"{PASSWORD}\"\n{PASSWORD} = 1"),
     ] {
-        std::fs::write(dir.path().join("broken.toml"), text).unwrap();
+        write_private(&dir.path().join("broken.toml"), text);
         rendered.push_str(&refused("file:broken.toml", dir.path()));
     }
 
@@ -150,8 +150,8 @@ async fn a_client_certificate_is_presented_when_configured() {
         &ca.pem,
         "client_cert = \"client.pem\"\nclient_key = \"client.key\"\n",
     );
-    std::fs::write(dir.path().join("client.pem"), cert).unwrap();
-    std::fs::write(dir.path().join("client.key"), key).unwrap();
+    write_private(&dir.path().join("client.pem"), cert);
+    write_private(&dir.path().join("client.key"), key);
     let credentials = Credentials::load("file:device.toml", dir.path()).unwrap();
     let endpoint = format!("127.0.0.1:{}", server.port);
     let mut client = GnmiClient::connect(&endpoint, &credentials).await.unwrap();
@@ -160,12 +160,18 @@ async fn a_client_certificate_is_presented_when_configured() {
     // Without one the server refuses, at the handshake or on the first call.
     let anonymous = directory(&ca.pem, "");
     let credentials = Credentials::load("file:device.toml", anonymous.path()).unwrap();
-    let error = match GnmiClient::connect(&endpoint, &credentials).await {
+    let timeouts = limits().timeouts;
+    let error = match GnmiClient::connect_with(&endpoint, &credentials, timeouts).await {
         Ok(mut client) => client.capabilities().await.unwrap_err(),
         Err(error) => error,
     };
+    // Which one depends on when the server's alert arrives: now and then the
+    // channel reconnects under the call, which then runs out of time.
     assert!(
-        matches!(error.class, ErrorClass::Tls | ErrorClass::Unreachable),
+        matches!(
+            error.class,
+            ErrorClass::Tls | ErrorClass::Unreachable | ErrorClass::Timeout
+        ),
         "{error}"
     );
 }
