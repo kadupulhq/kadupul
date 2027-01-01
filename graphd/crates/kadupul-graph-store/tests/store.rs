@@ -1225,10 +1225,10 @@ fn a_hidden_ancestor_scope_is_given_by_its_identifier() -> TestResult {
         assert_eq!(got.resource.as_ref(), Some(resource));
         let resolved = store.resolve_path(request, &path, &cancel)?;
         assert_eq!(resolved.resource.as_ref(), Some(resource));
-        // A path that names one ancestor each way leads to the same resource.
-        let mixed = format!("{region}/hidden-site/{lab}:nodes/sw1");
-        let mixed = store.resolve_path(request, &mixed, &cancel)?;
-        assert_eq!(mixed.resource.as_ref(), Some(resource));
+        // An identifier is accepted for every scope, visible or not.
+        let ids = format!("{region}/{site}/{lab}:nodes/sw1");
+        let ids = store.resolve_path(request, &ids, &cancel)?;
+        assert_eq!(ids.resource.as_ref(), Some(resource));
         let scope = store.get_scope(request, &lab, &cancel)?;
         assert_eq!(
             scope.scope.as_ref().map(|s| s.path.as_str()),
@@ -1237,7 +1237,7 @@ fn a_hidden_ancestor_scope_is_given_by_its_identifier() -> TestResult {
         let top = store.list_scopes(request, "", &page, &cancel)?;
         let below = store.list_scopes(request, &site, &page, &cancel)?;
         Ok(format!(
-            "{listed:?}{got:?}{resolved:?}{mixed:?}{scope:?}{top:?}{below:?}"
+            "{listed:?}{got:?}{resolved:?}{ids:?}{scope:?}{top:?}{below:?}"
         ))
     };
 
@@ -1257,6 +1257,10 @@ fn a_hidden_ancestor_scope_is_given_by_its_identifier() -> TestResult {
     // A deny on a sibling changes nothing here.
     let sibling = reader(&[(&root, Effect::Allow, true), (&denied, Effect::Deny, true)]);
     read(&sibling, by_name)?;
+
+    // Where both are visible, one path may use a name and an identifier.
+    let mixed = format!("{region}/hidden-site/lab:nodes/sw1");
+    assert!(store.resolve_path(&sibling, &mixed, &cancel).is_ok());
 
     // Neither form of a path reaches what the caller cannot see.
     for request in [&sibling, &reader(&[(&lab, Effect::Allow, true)])] {

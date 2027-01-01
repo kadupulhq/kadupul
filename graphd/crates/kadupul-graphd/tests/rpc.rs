@@ -618,3 +618,53 @@ async fn a_list_filter_answers_alike_for_hidden_and_absent() -> TestResult {
     assert_eq!(resources[0], resources[1]);
     f.stop(daemon).await
 }
+
+#[tokio::test]
+async fn a_guessed_name_of_a_hidden_ancestor_is_not_confirmed() -> TestResult {
+    let mut f = Fixture::new()?;
+    let daemon = f.start().await?;
+    let mut admin = f.admin().await?;
+    let status = admin.get_status(v1::GetStatusRequest {}).await?;
+    let root = status.into_inner().root_scope_id;
+    let acme = admin.create_scope(scope_request("", "acme")).await?;
+    let acme = acme.into_inner().scope.ok_or("no scope")?.id;
+    let lab = admin.create_scope(scope_request(&acme, "lab")).await?;
+    let lab = lab.into_inner().scope.ok_or("no scope")?.id;
+    let request = source_request("source", source("src", "none", &lab, true));
+    let source = admin.upsert_source(request).await?.into_inner().source;
+    let source = source.ok_or("no source")?.id;
+    daemon.store().apply(interfaces(&source, "b1", &[1]))?;
+    let read = f.reader().await?;
+    let resolve = |scope: &str, path: String| {
+        let (mut read, access) = (read.clone(), allow(scope, 1));
+        async move {
+            let request = v1::ResolvePathRequest {
+                access,
+                path,
+                ..Default::default()
+            };
+            read.resolve_path(request).await
+        }
+    };
+
+    let mut refusals = Vec::new();
+    for name in ["acme", "nosuch"] {
+        let got = resolve(&lab, format!("{name}/lab:nodes/sw1")).await;
+        let status = got.err().ok_or("the path resolved")?;
+        let mut headers = status.metadata().clone().into_headers();
+        // The clock may move between the two calls.
+        headers.remove("date");
+        let details = status.details().to_vec();
+        refusals.push((status.code(), status.message().to_owned(), details, headers));
+    }
+    assert_eq!(refusals[0].0, Code::NotFound);
+    assert_eq!(refusals[0], refusals[1]);
+
+    let path = format!("{acme}/lab:nodes/sw1");
+    let found = resolve(&lab, path.clone()).await?.into_inner();
+    let found = found.resource.ok_or("no resource")?;
+    assert_eq!(found.path, path);
+    let named = resolve(&root, "acme/lab:nodes/sw1".into()).await?;
+    assert_eq!(named.into_inner().resource.map(|r| r.id), Some(found.id));
+    f.stop(daemon).await
+}

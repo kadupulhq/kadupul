@@ -599,7 +599,11 @@ impl View<'_> {
 
     /// The visible resource a path named at the selected time.
     fn resolve(&self, path: &ScopedPath) -> Result<Option<String>> {
-        let Some(scope) = self.snapshot.scopes.resolve(&path.scopes, self.when) else {
+        let Some(scope) = self
+            .snapshot
+            .scopes
+            .resolve(&path.scopes, self.when, &self.visible)
+        else {
             return Ok(None);
         };
         if !self.visible.contains(&scope) {

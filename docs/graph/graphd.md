@@ -77,10 +77,12 @@ emea/lab:nodes/sw1                             sees both scopes
 ks_01mb861sc7e4rssq96bcj4zf8m/lab:nodes/sw1    sees only lab
 ```
 
-`ResolvePath` accepts a name or an identifier for every scope in a path, so a
-path copied from either answer works for any caller who may see the resource.
-For everybody else it is `NOT_FOUND`. An identifier survives a rename of the
-scope and a name does not.
+`ResolvePath` accepts the identifier of any scope in a path, and the name of a
+scope the caller may see. The name of a hidden scope gives the same `NOT_FOUND`
+as a name that does not exist, so nobody can confirm a name by guessing it. A
+path copied from a caller with wider access can therefore fail for another
+one; a path that uses identifiers for all scopes works for every caller who may
+see the resource. An identifier also survives a rename of the scope.
 
 `CreateScope` and `RenameScope` refuse a name that looks like a scope
 identifier: `ks_` and 26 letters or digits, in either case. The answer is

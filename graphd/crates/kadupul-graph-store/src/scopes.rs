@@ -129,8 +129,17 @@ impl Scopes {
     }
 
     /// The scope that `segments` led to at the selected time. Each segment is
-    /// a name or an identifier; no scope has a name that looks like one.
-    pub fn resolve(&self, segments: &[String], when: Selection) -> Option<String> {
+    /// an identifier or the name of a visible scope; no scope has a name that
+    /// looks like an identifier.
+    ///
+    /// The name of a hidden scope is never compared, so a caller who guesses
+    /// it takes the same path, to the same answer, as with any wrong name.
+    pub fn resolve(
+        &self,
+        segments: &[String],
+        when: Selection,
+        visible: &BTreeSet<String>,
+    ) -> Option<String> {
         let mut current = self.root.clone();
         for segment in segments {
             let by_id = IdKind::Scope.is_valid(segment);
@@ -139,8 +148,12 @@ impl Scopes {
                 .keys()
                 .find(|id| {
                     self.at_or_first(id, when).is_some_and(|v| {
-                        let given = if by_id { *id } else { &v.name };
-                        v.parent == current && given == segment
+                        let matches = if by_id {
+                            *id == segment
+                        } else {
+                            visible.contains(*id) && v.name == *segment
+                        };
+                        matches && v.parent == current
                     })
                 })?
                 .clone();
