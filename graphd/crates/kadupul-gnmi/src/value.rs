@@ -16,10 +16,6 @@ use serde_json::Value as Json;
 
 use crate::path::Leaf;
 
-/// The engine refuses a whole batch for one value above 64 KiB. Anything this
-/// large is forwarded without its content, so it costs only its own property.
-const MAX_VALUE_BYTES: usize = 60 << 10;
-
 /// A value with no representation here. It matches no registered type, and it
 /// carries nothing.
 fn unrepresentable() -> Value {
@@ -54,7 +50,7 @@ pub(crate) fn leaf_value(leaf: Leaf, value: &TypedValue) -> Option<Value> {
 #[allow(deprecated)]
 fn as_sent_scalar(value: &TypedValue) -> Value {
     match &value.value {
-        Some(Wire::StringVal(s) | Wire::AsciiVal(s)) => bounded(Value::String(s.clone())),
+        Some(Wire::StringVal(s) | Wire::AsciiVal(s)) => Value::String(s.clone()),
         Some(Wire::IntVal(i)) => Value::Int(*i),
         Some(Wire::UintVal(u)) => Value::Uint(*u),
         Some(Wire::BoolVal(b)) => Value::Bool(*b),
@@ -64,7 +60,7 @@ fn as_sent_scalar(value: &TypedValue) -> Value {
             decimal_text(d.digits, d.precision).map_or_else(unrepresentable, Value::Decimal)
         }
         // Scalar arrays cannot nest by the specification.
-        Some(Wire::LeaflistVal(list)) => bounded(Value::List(
+        Some(Wire::LeaflistVal(list)) => Value::List(
             list.element
                 .iter()
                 .map(|e| match e.value {
@@ -72,8 +68,8 @@ fn as_sent_scalar(value: &TypedValue) -> Value {
                     _ => as_sent_scalar(e),
                 })
                 .collect(),
-        )),
-        Some(Wire::BytesVal(b)) => bounded(Value::Bytes(b.clone())),
+        ),
+        Some(Wire::BytesVal(b)) => Value::Bytes(b.clone()),
         _ => unrepresentable(),
     }
 }
@@ -92,7 +88,7 @@ fn decimal_text(digits: i64, precision: u32) -> Option<String> {
 
 /// The value of a leaf found in JSON.
 pub(crate) fn from_json(leaf: Leaf, json: &Json) -> Value {
-    let value = match (leaf, json) {
+    match (leaf, json) {
         (Leaf::Name | Leaf::Description, Json::String(s)) => Value::String(s.clone()),
         (
             Leaf::Type | Leaf::AdminStatus | Leaf::OperStatus | Leaf::LoopbackMode,
@@ -102,26 +98,14 @@ pub(crate) fn from_json(leaf: Leaf, json: &Json) -> Value {
         // The revision statement that changed it reads, in full, "change
         // loopback-mode to align with available modes" (revision 2022-10-25).
         // It defines no mapping, so a boolean is forwarded as one.
-        (Leaf::Mtu, Json::Number(n)) => in_range(n, u64::from(u16::MAX)),
-        (Leaf::Ifindex, Json::Number(n)) => in_range(n, u64::from(u32::MAX)),
-        (Leaf::LastChange, Json::Number(n)) => in_range(n, u64::MAX),
+        //
         // RFC 7951 sends 64-bit integers as strings.
         (Leaf::LastChange, Json::String(s)) if s.bytes().all(|b| b.is_ascii_digit()) => s
             .parse()
             .map_or_else(|_| Value::String(s.clone()), Value::Uint),
+        // A number stays a number whatever its size: the engine holds each
+        // property's registered type and maximum.
         _ => as_sent(json),
-    };
-    bounded(value)
-}
-
-/// The engine knows a property's type but not the range the model gives it,
-/// so an integer above that range is forwarded as exact decimal text, which
-/// no integer property accepts.
-fn in_range(number: &serde_json::Number, max: u64) -> Value {
-    match number.as_u64() {
-        Some(v) if v <= max => Value::Uint(v),
-        Some(v) => Value::Decimal(v.to_string()),
-        None => as_sent(&Json::Number(number.clone())),
     }
 }
 
@@ -137,22 +121,5 @@ fn as_sent(json: &Json) -> Value {
         Json::String(s) => Value::String(s.clone()),
         Json::Array(items) => Value::List(items.iter().map(as_sent).collect()),
         Json::Null | Json::Object(_) => unrepresentable(),
-    }
-}
-
-fn size(value: &Value) -> usize {
-    match value {
-        Value::String(s) | Value::Enum(s) | Value::Decimal(s) => s.len(),
-        Value::Bytes(b) => b.len(),
-        Value::List(items) => items.iter().map(|i| 8 + size(i)).sum(),
-        _ => 8,
-    }
-}
-
-fn bounded(value: Value) -> Value {
-    if size(&value) > MAX_VALUE_BYTES {
-        unrepresentable()
-    } else {
-        value
     }
 }

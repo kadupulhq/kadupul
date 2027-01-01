@@ -356,3 +356,38 @@ async fn l2_one_unknown_enumeration_value_keeps_the_device() {
         .await;
     assert_eq!(w.all().len(), 3);
 }
+
+fn state_of(w: &World, name: &str, property: &str) -> (i32, bool) {
+    let resource = w.named(name).unwrap();
+    let found = resource
+        .properties
+        .into_iter()
+        .find(|p| p.name == property)
+        .unwrap();
+    (found.state, found.value.is_some())
+}
+
+async fn one_bad_value(property: &str, json_text: &str) {
+    let w = world();
+    let bad = format!("{{\"oper-status\":\"UP\",\"{property}\":{json_text}}}");
+    let steps = vec![
+        send(update(100, vec![oper("eth0", "UP")])),
+        send(update(100, vec![json(interface("eth1", &["state"]), &bad)])),
+        sync(),
+    ];
+    w.run("Leaf One", vec![steps], || w.phase().0 == "PHASE_LIVE")
+        .await;
+    assert_eq!(w.all().len(), 3);
+    let unmodeled = v1::PropertyState::Unmodeled as i32;
+    assert_eq!(state_of(&w, "eth1", property), (unmodeled, false));
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a1_a_number_above_the_registered_maximum_is_unmodeled() {
+    one_bad_value("mtu", "65536").await;
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn b1_a_value_over_the_size_limit_is_unmodeled() {
+    one_bad_value("description", &format!("\"{}\"", "x".repeat(70_000))).await;
+}

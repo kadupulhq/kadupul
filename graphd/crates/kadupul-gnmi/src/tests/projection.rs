@@ -153,16 +153,21 @@ fn values_that_do_not_fit_are_forwarded_as_sent() {
             "mtu",
             Value::String("9000".into()),
         ),
-        // Above the model's range, which the engine cannot check.
+        // Above the model's range, which the engine's maximum catches.
         (
             json(interface("eth0", &["state", "mtu"]), "65536"),
             "mtu",
-            Value::Decimal("65536".into()),
+            Value::Uint(65_536),
         ),
         (
             leaf("ifindex", Wire::UintVal(1 << 32)),
             "ifindex",
-            Value::Decimal("4294967296".into()),
+            Value::Uint(1 << 32),
+        ),
+        (
+            json(interface("eth0", &["state", "mtu"]), "18446744073709551615"),
+            "mtu",
+            Value::Uint(u64::MAX),
         ),
         (
             json(interface("eth0", &["state", "loopback-mode"]), "false"),
@@ -175,9 +180,9 @@ fn values_that_do_not_fit_are_forwarded_as_sent() {
             Value::Bytes(vec![]),
         ),
         (
-            leaf("description", Wire::StringVal(big)),
+            leaf("description", Wire::StringVal(big.clone())),
             "description",
-            Value::Bytes(vec![]),
+            Value::String(big),
         ),
     ];
     for (update, name, expected) in cases {
@@ -190,10 +195,13 @@ fn values_that_do_not_fit_are_forwarded_as_sent() {
 
 #[test]
 fn a_key_the_engine_cannot_store_costs_only_its_entry() {
-    let long = "k".repeat(1_001);
+    let long = "k".repeat(1_020);
     let (projection, out) = apply(vec![oper(&long, "UP"), oper("eth1", "UP")]);
-    assert_eq!(projection.invalid, 1);
+    assert_eq!((projection.invalid, projection.long_keys), (1, 1));
     assert_eq!(out.len(), 1);
+    let longest = "k".repeat(1_019);
+    let (projection, out) = apply(vec![oper(&longest, "UP")]);
+    assert_eq!((projection.invalid, out.len()), (0, 1));
 }
 
 #[test]

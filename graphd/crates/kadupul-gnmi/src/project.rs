@@ -20,9 +20,12 @@ use crate::{DEFAULT_ORIGIN, GnmiSourceConfig, SCHEMA_VERSION};
 pub(crate) const NODE_TYPE: &str = "ietf.network/Node";
 pub(crate) const INTERFACE_TYPE: &str = "openconfig.interfaces/Interface";
 
-/// The engine refuses a whole batch for an alias over 1024 bytes, and the
-/// alias is `name=<key>`.
-const MAX_KEY_BYTES: usize = 1_000;
+/// An alias is at most 1024 bytes, and an interface's is `name=<key>`.
+const MAX_KEY_BYTES: usize = 1_024 - "name=".len();
+
+/// Why an interface was left out. Fixed text: the key is not repeated.
+pub(crate) const LONG_KEY_REASON: &str =
+    "openconfig.interfaces/Interface: a list key is longer than an alias may be";
 
 fn usable(key: &str) -> bool {
     !key.is_empty() && key.len() <= MAX_KEY_BYTES
@@ -59,9 +62,11 @@ pub(crate) struct Projection {
     known: BTreeSet<String>,
     /// Paths and members outside the supported profile.
     pub ignored: u64,
-    /// Supported data that could not be decoded. A snapshot with any is not
+    /// Supported data that could not be used. A snapshot with any is not
     /// complete.
     pub invalid: u64,
+    /// Interfaces left out because their key cannot be stored.
+    pub long_keys: u64,
 }
 
 impl Projection {
@@ -78,6 +83,7 @@ impl Projection {
             known: BTreeSet::new(),
             ignored: 0,
             invalid: 0,
+            long_keys: 0,
         }
     }
 
@@ -105,6 +111,9 @@ impl Projection {
             let position = self.position(prefix, update.path.as_ref());
             if position == Position::Outside {
                 self.ignored += 1;
+                continue;
+            }
+            if self.too_long(&position) {
                 continue;
             }
             let Some(value) = update.val.as_ref() else {
@@ -242,7 +251,20 @@ impl Projection {
         self.known.contains(key) && !changes.deleted.contains(key)
     }
 
+    /// Counts a position whose interface has to be left out.
+    fn too_long(&mut self, position: &Position) -> bool {
+        let long = position.key().is_some_and(|k| k.len() > MAX_KEY_BYTES);
+        if long {
+            self.long_keys += 1;
+            self.invalid += 1;
+        }
+        long
+    }
+
     fn walk(&mut self, position: Position, json: &Json, time: i64, changes: &mut Changes) {
+        if self.too_long(&position) {
+            return;
+        }
         match position {
             Position::Root | Position::Interfaces => self.members(&position, json, time, changes),
             Position::List => {
