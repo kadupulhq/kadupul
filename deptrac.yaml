@@ -357,6 +357,24 @@ deptrac:
           must_not:
             - type: directory
               value: src/Reporting/Infrastructure/Legacy/.*
+    - name: ResourceGraph.Domain
+      collectors:
+        - type: directory
+          value: src/ResourceGraph/Domain/.*
+    - name: ResourceGraph.Application
+      collectors:
+        - type: directory
+          value: src/ResourceGraph/Application/.*
+    - name: ResourceGraph.Infrastructure
+      collectors:
+        - type: directory
+          value: src/ResourceGraph/Infrastructure/.*
+    # The messages generated from graphd/proto. Only the adapter that speaks
+    # to the daemon may use them.
+    - name: GraphRpc
+      collectors:
+        - type: classNameRegex
+          value: '#^Kadupul\\Graph\\Rpc\\#'
     - name: Telemetry.Domain
       collectors:
         - type: directory
@@ -785,6 +803,21 @@ deptrac:
       - PlatformContract
       - Reporting.Infrastructure
       - Superglobals
+    ResourceGraph.Domain:
+      - Psr
+      - Contract
+    ResourceGraph.Application:
+      - ResourceGraph.Domain
+      - Psr
+      - Contract
+    ResourceGraph.Infrastructure:
+      - ResourceGraph.Domain
+      - ResourceGraph.Application
+      - GraphRpc
+      - Psr
+      - Vendor
+      - Contract
+      - PlatformContract
     Telemetry.Domain:
       - Psr
       - Contract

@@ -139,7 +139,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php' => '0d7782b359b446f8c03ec2b7c02d07d482c3fdccf49428c10b460380815bb60d',
     'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php' => '682f08fe072fb22a422919a8805f54618574506d7e18e3dff396b44562e2e91f',
     'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenManagerConfiguration.php' => '494cc5926eff7d2a0ce2da8af7e1f3082be1f58bfe1e4e65108e9ce8490f4cac',
-    'config/services.yaml' => 'c088b0056145adb3c026df166dcc82b3f12d9cad13b5a5016aa9ab6a4475869c',
+    'config/services.yaml' => 'f41c55d943e7a7b9803e8756f1144e31d846226521fe3ef8abf91fb7153ed878',
     'bin/legacy-installer.php' => '2dd7e716d0034718c1cc8bb351605125e2820101279929ed8bdfb4764d411a19',
     'src/Platform/Application/Installer/InstallerWorkflow.php' => '4a64c61932ea89558b0c7fa21b069f78cbbf27e0a1f9a5ab4888db4f2f29ad39',
     'src/Platform/Application/Installer/InstallerBackend.php' => 'a970bf951de3274bb1953d55aa177c9793990f0a1b7baa35a539187aa0f0133b',
@@ -173,7 +173,7 @@ const ASSET_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => 'c7f54cadf0b5b792f6495a557d8ac6d9e0038c3f4e8d54fc8cdf8d59cdfebd76', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Cli/CliConsoleAccess.php' => 'edfe9da71e4f5d68ed466ad87f67af03f16e50d652b01df0bca28ea3d7200106', // gitleaks:allow
     'src/Platform/Infrastructure/Legacy/CollectorIdentity.php' => 'd79950f41ab9b026bc5f18204d00af252b53c19205a7db4f029c86f5513bf7e8',
-    'config/services.yaml' => 'c088b0056145adb3c026df166dcc82b3f12d9cad13b5a5016aa9ab6a4475869c',
+    'config/services.yaml' => 'f41c55d943e7a7b9803e8756f1144e31d846226521fe3ef8abf91fb7153ed878',
 ];
 
 function asset_authentication_review(string $root): ?string
@@ -323,7 +323,7 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '41b81338cf642f0a34e4db195515a79dbafe9c6bf768cbe9f5e8a90b77192123',
     'src/IdentityAccess/Infrastructure/Symfony/Security/Api/ApiRequests.php' => '987a1b8f4fc7609a4f1dc48579d764f58be59d300814bee2c3f3f0a29e110f6f', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
-    'config/services.yaml' => 'c088b0056145adb3c026df166dcc82b3f12d9cad13b5a5016aa9ab6a4475869c',
+    'config/services.yaml' => 'f41c55d943e7a7b9803e8756f1144e31d846226521fe3ef8abf91fb7153ed878',
 ];
 
 // The IdentityAccess types whose check methods count as a gate. The adapter
@@ -2415,7 +2415,7 @@ const REPORT_GATE_SOURCES = [
     'src/IdentityAccess/Infrastructure/Symfony/Security/ResourceAccessVoter.php' => '46ce110398ea602a17de1835e84f527091ef82f9143adf0f2dfd99046573bb6a', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Persistence/DbalRealmAccessChecker.php' => 'ca890ee51dbfc884eecbb2d63b3af3401653abcecf0d0422ca812c6aeb45b230', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Legacy/LegacyResourceAccess.php' => '31c73647a62089af495b5a28c8050bbf9a770c196352d7ed90165605776090ab', // gitleaks:allow
-    'src/IdentityAccess/Domain/AuthRealm.php' => 'b7990690fb8252e06df82d2bd733343501ab3eeec592c256c222fa0913ca1f95', // gitleaks:allow
+    'src/IdentityAccess/Domain/AuthRealm.php' => 'ff041c8491635bee43088133c3db52acf9cbb6886318d2faf26cbeb8b4e721c6', // gitleaks:allow
 ];
 
 function report_gate_reviewed(string $root): bool
@@ -2502,7 +2502,7 @@ const IS_GRANTED_ATTRIBUTE = 'Symfony\\Component\\Security\\Http\\Attribute\\IsG
 const NATIVE_SESSION_CONSOLE_SOURCES = [
     'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => '891ac5c065dfb5ccf94995fd9a65c534ae0169d16f7a55832f58dc01fbf73cc5',
     'src/IdentityAccess/Infrastructure/Symfony/Security/AuthenticatedActor.php' => '910fa9ef19d579d3fde6ba33084b77b1c4b5dfac459ae706bbefed4b330e81bf', // gitleaks:allow
-    'src/IdentityAccess/Domain/AuthRealm.php' => 'b7990690fb8252e06df82d2bd733343501ab3eeec592c256c222fa0913ca1f95', // gitleaks:allow
+    'src/IdentityAccess/Domain/AuthRealm.php' => 'ff041c8491635bee43088133c3db52acf9cbb6886318d2faf26cbeb8b4e721c6', // gitleaks:allow
     'src/IdentityAccess/Application/Port/RealmAccessChecker.php' => 'e33cdb9e4921c70e44afaa874edffa75688e12245e1d6ee46697e8ab622d28e0', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Persistence/DbalRealmAccessChecker.php' => 'ca890ee51dbfc884eecbb2d63b3af3401653abcecf0d0422ca812c6aeb45b230', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionAccessDenied.php' => 'd9cbfad16b78cbf3226687ea60003620008f8b20d51f9771ed8f22fc626c3966', // gitleaks:allow
@@ -2551,7 +2551,7 @@ const NATIVE_SESSION_FIREWALL_GRANTS = [
 // stage e); the pins cover the authenticator, its gate and the controllers.
 const SIGN_IN_FIREWALL_SOURCES = [
     'config/routes/identity_access_security.yaml' => '682fb2f6780c6a41c4aaa3eb9f5a20548f52ce67a1e95f939ed020b5294de3a7', // gitleaks:allow
-    'config/services.yaml' => 'c088b0056145adb3c026df166dcc82b3f12d9cad13b5a5016aa9ab6a4475869c',
+    'config/services.yaml' => 'f41c55d943e7a7b9803e8756f1144e31d846226521fe3ef8abf91fb7153ed878',
     'config/packages/security.yaml' => '75351886e66ca547dbec490e8fcf2f47afd5bc7f8fe250c8d8bfcc4915499971',
     'src/IdentityAccess/Infrastructure/Symfony/Security/AuthenticationGate.php' => '06b8e13b3d0ed844f179d05e2e221b34dac169ecbbed55ccf9ed0de5d74f0674', // gitleaks:allow
     'src/IdentityAccess/Infrastructure/Symfony/Security/ClientAddress.php' => '7b8f6268253544dfeb1b6dbec0524d8b5fa958ce61345fa623af3e07d1f86921',
@@ -5157,7 +5157,7 @@ function session_realms(string $root, array $files): array
 const API_ROUTE_SOURCES = [
     'src/Kernel.php' => '10280a34784ffa502f9fe1b1b5fa96d2730618fa9ce3b97848416218b5f504d0', // gitleaks:allow
     'config/packages/security.yaml' => '75351886e66ca547dbec490e8fcf2f47afd5bc7f8fe250c8d8bfcc4915499971', // gitleaks:allow
-    'config/packages/api_platform.yaml' => 'ab03d76d337c9b9e4395c58a3263bf62379415b82df002342ac3a777ba83e5d1', // gitleaks:allow
+    'config/packages/api_platform.yaml' => '83fa2016af6da183d6f7254c0b9bc4c55aaa469b501732eacafcc37dde72b5b1', // gitleaks:allow
     'config/routes/api_platform.yaml' => '8304105da2c90d15585eb2ad82bee4058d4238c34ed6badae61dc1e3e9bbada3', // gitleaks:allow
     'config/packages/mcp.yaml' => 'aa38de3d2014aed86ee38ccecc7d5c5f13ae80de2f8fce3a92ab74504e56a913', // gitleaks:allow
     'config/routes/mcp.yaml' => '358b1cada692ad27d280597492bb374370b4dbbef617a0cb2eb4ba5fae3988f0', // gitleaks:allow

@@ -713,6 +713,13 @@ INSERT INTO `table_columns` VALUES ('host_template_graph',1,'host_template_id','
 INSERT INTO `table_columns` VALUES ('host_template_graph',2,'graph_template_id','mediumint(8) unsigned','NO','PRI','0','',NULL);
 INSERT INTO `table_columns` VALUES ('host_template_snmp_query',1,'host_template_id','mediumint(8) unsigned','NO','PRI','0','',NULL);
 INSERT INTO `table_columns` VALUES ('host_template_snmp_query',2,'snmp_query_id','mediumint(8) unsigned','NO','PRI','0','',NULL);
+INSERT INTO `table_columns` VALUES ('kadupul_graph_grant',1,'principal_type','varchar(5)','NO','PRI',NULL,'','ascii_bin');
+INSERT INTO `table_columns` VALUES ('kadupul_graph_grant',2,'principal_id','int(10) unsigned','NO','PRI',NULL,'',NULL);
+INSERT INTO `table_columns` VALUES ('kadupul_graph_grant',3,'scope_id','char(29)','NO','PRI',NULL,'','ascii_bin');
+INSERT INTO `table_columns` VALUES ('kadupul_graph_grant',4,'effect','varchar(5)','NO','PRI',NULL,'','ascii_bin');
+INSERT INTO `table_columns` VALUES ('kadupul_graph_grant',5,'inherit','tinyint(3) unsigned','NO','',NULL,'',NULL);
+INSERT INTO `table_columns` VALUES ('kadupul_graph_grant',6,'created','int(10) unsigned','NO','',NULL,'',NULL);
+INSERT INTO `table_columns` VALUES ('kadupul_graph_grant',7,'created_by','mediumint(8) unsigned','NO','',NULL,'',NULL);
 INSERT INTO `table_columns` VALUES ('kadupul_messenger_messages',1,'id','bigint(20)','NO','PRI',NULL,'auto_increment',NULL);
 INSERT INTO `table_columns` VALUES ('kadupul_messenger_messages',2,'body','longtext','NO','',NULL,'','utf8mb4_unicode_ci');
 INSERT INTO `table_columns` VALUES ('kadupul_messenger_messages',3,'headers','longtext','NO','',NULL,'','utf8mb4_unicode_ci');
@@ -1424,6 +1431,10 @@ INSERT INTO `table_indexes` VALUES ('host_template_graph',0,'PRIMARY',1,'host_te
 INSERT INTO `table_indexes` VALUES ('host_template_graph',0,'PRIMARY',2,'graph_template_id','A',96,NULL,NULL,'','BTREE','');
 INSERT INTO `table_indexes` VALUES ('host_template_snmp_query',0,'PRIMARY',1,'host_template_id','A',18,NULL,NULL,'','BTREE','');
 INSERT INTO `table_indexes` VALUES ('host_template_snmp_query',0,'PRIMARY',2,'snmp_query_id','A',37,NULL,NULL,'','BTREE','');
+INSERT INTO `table_indexes` VALUES ('kadupul_graph_grant',0,'PRIMARY',1,'principal_type','A',0,NULL,NULL,'','BTREE','');
+INSERT INTO `table_indexes` VALUES ('kadupul_graph_grant',0,'PRIMARY',2,'principal_id','A',0,NULL,NULL,'','BTREE','');
+INSERT INTO `table_indexes` VALUES ('kadupul_graph_grant',0,'PRIMARY',3,'scope_id','A',0,NULL,NULL,'','BTREE','');
+INSERT INTO `table_indexes` VALUES ('kadupul_graph_grant',0,'PRIMARY',4,'effect','A',0,NULL,NULL,'','BTREE','');
 INSERT INTO `table_indexes` VALUES ('kadupul_messenger_messages',1,'IDX_7CB5BDEEFB7336F0E3BD61CE16BA31DBBF396750',1,'queue_name','A',NULL,NULL,NULL,'','BTREE','');
 INSERT INTO `table_indexes` VALUES ('kadupul_messenger_messages',1,'IDX_7CB5BDEEFB7336F0E3BD61CE16BA31DBBF396750',2,'available_at','A',NULL,NULL,NULL,'','BTREE','');
 INSERT INTO `table_indexes` VALUES ('kadupul_messenger_messages',1,'IDX_7CB5BDEEFB7336F0E3BD61CE16BA31DBBF396750',3,'delivered_at','A',NULL,NULL,NULL,'YES','BTREE','');

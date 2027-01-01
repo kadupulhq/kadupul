@@ -38,7 +38,7 @@ app.php/alerting/rules	symfony:alerting_rule_list	methods=GET|HEAD; ConsoleAcces
 app.php/alerting/rules/new	symfony:alerting_rule_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 29
 app.php/alerting/rules/{id}/delete	symfony:alerting_rule_delete	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 29
 app.php/alerting/rules/{id}/edit	symfony:alerting_rule_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 29
-app.php/assets	symfony:asset_register	methods=GET|HEAD|POST; opt-in; primary collector; ConsoleAccess realm 8 + realm 15; CSRF before mutation; reviewed at 2313913d01c8084ebafed7978262b23cf56d297d74d6b8ca189af721b92cc43d
+app.php/assets	symfony:asset_register	methods=GET|HEAD|POST; opt-in; primary collector; ConsoleAccess realm 8 + realm 15; CSRF before mutation; reviewed at 4dc416a418a0cb26debfa8ca67987f052d9d0008ac055036b3a0f5beb1dca065
 app.php/automation/discovered-devices	symfony:admin_discovered_devices	methods=GET|HEAD; ConsoleAccess realm 8 + realm 23
 app.php/automation/discovered-devices/actions/{operation}	symfony:automation_discovered_device_action	methods=GET|HEAD|POST requirements=operation=add|delete; ConsoleAccess realm 8 + realm 23
 app.php/automation/discovered-devices/export	symfony:automation_discovered_device_export	methods=GET|HEAD; ConsoleAccess realm 8 + realm 23
@@ -251,7 +251,7 @@ app.php/graphing/viewer/realtime	symfony:graphing_viewer_realtime	methods=GET|HE
 app.php/healthz	symfony:health	methods=GET|HEAD; anonymous-allowed: liveness probe; returns a fixed status document
 app.php/help	symfony:platform_help	methods=GET|HEAD; AuthenticatedAccess signed-in account; no realm required
 app.php/help/legacy	symfony:platform_help_legacy	methods=GET|HEAD|POST; Symfony Security native session; signed-in account or established guest session; no realm required
-app.php/installer	symfony:platform_installer	methods=GET|HEAD|POST; authenticated native installer capability + realm 26; CSRF before mutation; reviewed at 281b61bf086c54f359ea79351c0224408d6d3b5873db5030d5266745043083a4
+app.php/installer	symfony:platform_installer	methods=GET|HEAD|POST; authenticated native installer capability + realm 26; CSRF before mutation; reviewed at 5f0c4861f2d9017a2e81259b7ba4fba5e449f8d1ce50e01ff30582a2c31f1d6a
 app.php/inventory/devices	symfony:inventory_devices	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
 app.php/inventory/devices.csv	symfony:inventory_devices_csv	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
 app.php/inventory/devices.json	symfony:inventory_devices_json	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
@@ -326,12 +326,12 @@ app.php/management/report-items/{id}	symfony:management_report_items	methods=GET
 app.php/management/reports	symfony:management_reports	methods=GET|HEAD; ConsoleAccess realm 8 + realm 21
 app.php/management/snmp-mibs	symfony:management_snmp_mibs	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
 app.php/management/tree-items/{id}	symfony:management_tree_items	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 4
-app.php/mcp	symfony:mcp_endpoint	methods=GET|POST|DELETE|OPTIONS; not found until KADUPUL_MCP_HOSTS names its hosts; API token firewall reviewed at 9eeaecbcd754
+app.php/mcp	symfony:mcp_endpoint	methods=GET|POST|DELETE|OPTIONS; not found until KADUPUL_MCP_HOSTS names its hosts; API token firewall reviewed at 606e048c0284
 app.php/mcp#get_device	symfony:mcp_tool	tools/call; DeviceProvider and the project code it reaches reviewed at d474aa9df292
-app.php/mcp#get_graph	symfony:mcp_tool	tools/call; GraphProvider and the project code it reaches reviewed at 07b354a4e3de
+app.php/mcp#get_graph	symfony:mcp_tool	tools/call; GraphProvider and the project code it reaches reviewed at c348a64322ed
 app.php/mcp#list_alert_rules	symfony:mcp_tool	tools/call; AlertRuleListProvider and the project code it reaches reviewed at 66723ccc00ab
 app.php/mcp#list_devices	symfony:mcp_tool	tools/call; DeviceListProvider and the project code it reaches reviewed at d645e0853886
-app.php/mcp#list_graphs	symfony:mcp_tool	tools/call; GraphListProvider and the project code it reaches reviewed at 2dd5bfcf560f
+app.php/mcp#list_graphs	symfony:mcp_tool	tools/call; GraphListProvider and the project code it reaches reviewed at b59f377cd066
 app.php/mcp#list_incidents	symfony:mcp_tool	tools/call; IncidentListProvider and the project code it reaches reviewed at 2a92c9a08d84
 app.php/mcp#list_sites	symfony:mcp_tool	tools/call; SiteListProvider and the project code it reaches reviewed at d0513cc77f97
 app.php/operations/collector-command-summary/{id}	symfony:operational_collector_command_summary	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 15
@@ -529,14 +529,20 @@ app.php/utilities/system/database-status	symfony:platform_diagnostics_database_s
 app.php/utilities/system/php	symfony:platform_diagnostics_php	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
 app.php/utilities/system/poller-cache	symfony:platform_diagnostics_poller_cache	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
 app.php/utilities/system/summary	symfony:platform_diagnostics_summary	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
-app.php/v1/alertRules	symfony:api_alert_rules_list	methods=GET; API token firewall reviewed at 9eeaecbcd754; AlertRuleListProvider and the project code it reaches reviewed at 66723ccc00ab
-app.php/v1/devices	symfony:api_devices_list	methods=GET; API token firewall reviewed at 9eeaecbcd754; DeviceListProvider and the project code it reaches reviewed at d645e0853886
-app.php/v1/devices/{device}	symfony:api_devices_get	methods=GET; API token firewall reviewed at 9eeaecbcd754; DeviceProvider and the project code it reaches reviewed at d474aa9df292
-app.php/v1/graphs	symfony:api_graphs_list	methods=GET; API token firewall reviewed at 9eeaecbcd754; GraphListProvider and the project code it reaches reviewed at 2dd5bfcf560f
-app.php/v1/graphs/{graph}	symfony:api_graphs_get	methods=GET; API token firewall reviewed at 9eeaecbcd754; GraphProvider and the project code it reaches reviewed at 07b354a4e3de
-app.php/v1/incidents	symfony:api_incidents_list	methods=GET; API token firewall reviewed at 9eeaecbcd754; IncidentListProvider and the project code it reaches reviewed at 2a92c9a08d84
-app.php/v1/openapi.json	symfony:api_openapi	methods=GET; API token firewall reviewed at 9eeaecbcd754; the document of the API, without data
-app.php/v1/sites	symfony:api_sites_list	methods=GET; API token firewall reviewed at 9eeaecbcd754; SiteListProvider and the project code it reaches reviewed at d0513cc77f97
+app.php/v1/alertRules	symfony:api_alert_rules_list	methods=GET; API token firewall reviewed at 606e048c0284; AlertRuleListProvider and the project code it reaches reviewed at 66723ccc00ab
+app.php/v1/devices	symfony:api_devices_list	methods=GET; API token firewall reviewed at 606e048c0284; DeviceListProvider and the project code it reaches reviewed at d645e0853886
+app.php/v1/devices/{device}	symfony:api_devices_get	methods=GET; API token firewall reviewed at 606e048c0284; DeviceProvider and the project code it reaches reviewed at d474aa9df292
+app.php/v1/graph/resourceTypes	symfony:api_graph_resource_types_list	methods=GET; API token firewall reviewed at 606e048c0284; GraphResourceTypesProvider and the project code it reaches reviewed at 1098c905477e
+app.php/v1/graph/resources	symfony:api_graph_resources_list	methods=GET; API token firewall reviewed at 606e048c0284; GraphResourceListProvider and the project code it reaches reviewed at 4a0532188156
+app.php/v1/graph/resources/{resource}	symfony:api_graph_resources_get	methods=GET; API token firewall reviewed at 606e048c0284; GraphResourceProvider and the project code it reaches reviewed at 392e31a70fde
+app.php/v1/graph/resources:resolve	symfony:api_graph_resources_resolve	methods=GET; API token firewall reviewed at 606e048c0284; GraphResolveProvider and the project code it reaches reviewed at ae963146dadb
+app.php/v1/graph/scopes	symfony:api_graph_scopes_list	methods=GET; API token firewall reviewed at 606e048c0284; GraphScopeListProvider and the project code it reaches reviewed at 7ad0ad4127ef
+app.php/v1/graph/scopes/{scope}	symfony:api_graph_scopes_get	methods=GET; API token firewall reviewed at 606e048c0284; GraphScopeProvider and the project code it reaches reviewed at 63f00e25cbaa
+app.php/v1/graphs	symfony:api_graphs_list	methods=GET; API token firewall reviewed at 606e048c0284; GraphListProvider and the project code it reaches reviewed at b59f377cd066
+app.php/v1/graphs/{graph}	symfony:api_graphs_get	methods=GET; API token firewall reviewed at 606e048c0284; GraphProvider and the project code it reaches reviewed at c348a64322ed
+app.php/v1/incidents	symfony:api_incidents_list	methods=GET; API token firewall reviewed at 606e048c0284; IncidentListProvider and the project code it reaches reviewed at 2a92c9a08d84
+app.php/v1/openapi.json	symfony:api_openapi	methods=GET; API token firewall reviewed at 606e048c0284; the document of the API, without data
+app.php/v1/sites	symfony:api_sites_list	methods=GET; API token firewall reviewed at 606e048c0284; SiteListProvider and the project code it reaches reviewed at d0513cc77f97
 auth_changepassword.php	authenticated	own session check; action=checkpass answers anonymously with the password policy verdict; reviewed at ff7ac6fa6c55
 auth_login.php	anonymous-allowed	login handler; include/auth.php includes it after bootstrap, so a direct request stops at the first undefined function; reviewed at d43449d19ec2
 auth_profile.php	symfony:forward	forwards to app.php/account/profile/legacy
@@ -579,6 +585,68 @@ graph_templates_inputs.php	symfony:forward	forwards to app.php/graphing/graph-te
 graph_templates_items.php	symfony:forward	forwards to app.php/templates/graphs/items/legacy
 graph_view.php	guest-or-realm:7	include/auth.php; guest_account
 graph_xport.php	guest-or-realm:7	include/auth.php; guest_account
+graphd/gen/php/Kadupul/Graph/Rpc/V1/AccessContext.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Actor.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Alias.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/CreateScopeRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Direction.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Effect.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Facet.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/GetResourceRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/GetResourceResponse.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/GetScopeRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/GetScopeResponse.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/GetSourceStatusRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/GetStatusRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/GetStatusResponse.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Lifecycle.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ListProvidersRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ListProvidersResponse.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ListRelationshipTypesRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ListRelationshipTypesResponse.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ListRelationshipsRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ListRelationshipsResponse.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ListResourceTypesRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ListResourceTypesResponse.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ListResourcesRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ListResourcesResponse.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ListScopesRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ListScopesResponse.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ListSourcesRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ListSourcesResponse.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Metadata/Access.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Metadata/Admin.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Metadata/Common.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Metadata/Read.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Metadata/Registry.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Metadata/Resource.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/MoveScopeRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/PageRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Property.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/PropertyState.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/PropertyType.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Provenance.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Provider.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ReadMetadata.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ReadOptions.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ReadWarning.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ReadWarning/Code.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Relationship.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/RelationshipType.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/RenameScopeRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ResolvePathRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Resource.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ResourceType.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Scope.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ScopeChange.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ScopeGrant.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Source.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/SourceChange.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/SourceStatus.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/SourceStatus/Phase.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/UpsertSourceRequest.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/Value.php	anonymous-allowed	inert: declarations and literal assignments only
+graphd/gen/php/Kadupul/Graph/Rpc/V1/ValueList.php	anonymous-allowed	inert: declarations and literal assignments only
 graphs.php	symfony:forward	forwards to app.php/management/graphs/legacy
 graphs_items.php	symfony:forward	forwards to app.php/management/graphs/items/legacy
 graphs_new.php	symfony:forward	forwards to app.php/graphing/create/legacy
@@ -594,7 +662,7 @@ include/config.php	web-server-denied	nginx; apache .htaccess
 include/content/index.php	anonymous-allowed	redirect-only
 include/csrf.php	anonymous-allowed	inert: declarations and literal assignments only
 include/global.php	web-server-denied	nginx; apache .htaccess
-include/global_arrays.php	anonymous-allowed	fragment without bootstrap, reviewed at 46a62375fab0; included by include/global.php, lib/api_aggregate.php, lib/boost.php
+include/global_arrays.php	anonymous-allowed	fragment without bootstrap, reviewed at f7fedd48a300; included by include/global.php, lib/api_aggregate.php, lib/boost.php
 include/global_constants.php	anonymous-allowed	fragment without bootstrap, reviewed at 44950e59dd15; included by include/global.php
 include/global_form.php	anonymous-allowed	fragment without bootstrap, reviewed at 68011fc3b2dc; included by include/global.php
 include/global_languages.php	anonymous-allowed	fragment without bootstrap, reviewed at 26add238f0db; included by include/global.php
@@ -642,14 +710,14 @@ include/top_header.php	anonymous-allowed	fragment without bootstrap, reviewed at
 include/top_header_common.php	anonymous-allowed	fragment without bootstrap, reviewed at 7d6459d21ff2; included by include/top_general_header.php, include/top_graph_header.php, include/top_header.php
 include/vendor/	web-server-denied	nginx; apache .htaccess
 index.php	symfony:forward	forwards to app.php/console
-install/background.php	cli-only	native CLI guard; reserved installer token and current actor eligibility before execution; reviewed at 281b61bf086c54f359ea79351c0224408d6d3b5873db5030d5266745043083a4
+install/background.php	cli-only	native CLI guard; reserved installer token and current actor eligibility before execution; reviewed at 5f0c4861f2d9017a2e81259b7ba4fba5e449f8d1ce50e01ff30582a2c31f1d6a
 install/cli_check.php	cli-only	guard: include/cli_check.php
 install/cli_test.php	cli-only	guard: php_sapi_name() check
 install/functions.php	anonymous-allowed	inert: declarations and literal assignments only
 install/id_columns.php	anonymous-allowed	inert: declarations and literal assignments only
 install/index.php	anonymous-allowed	redirect-only
-install/install.php	realm:26	native login/account policy and uncached realm 26 before workflow; CSRF before mutations; reviewed at 281b61bf086c54f359ea79351c0224408d6d3b5873db5030d5266745043083a4
-install/installer-bootstrap.php	guarded-fragment	direct requests return 404 before includes; only authenticated installer or trusted CLI bootstrap defines the capability; reviewed at 281b61bf086c54f359ea79351c0224408d6d3b5873db5030d5266745043083a4
+install/install.php	realm:26	native login/account policy and uncached realm 26 before workflow; CSRF before mutations; reviewed at 5f0c4861f2d9017a2e81259b7ba4fba5e449f8d1ce50e01ff30582a2c31f1d6a
+install/installer-bootstrap.php	guarded-fragment	direct requests return 404 before includes; only authenticated installer or trusted CLI bootstrap defines the capability; reviewed at 5f0c4861f2d9017a2e81259b7ba4fba5e449f8d1ce50e01ff30582a2c31f1d6a
 install/step_json.php	realm:26	include/auth.php; auth_json
 install/upgrades/0_8_1.php	anonymous-allowed	inert: declarations and literal assignments only
 install/upgrades/0_8_2.php	anonymous-allowed	inert: declarations and literal assignments only
@@ -719,6 +787,7 @@ install/upgrades/1_2_42.php	anonymous-allowed	inert: declarations and literal as
 install/upgrades/1_2_43.php	anonymous-allowed	inert: declarations and literal assignments only
 install/upgrades/1_2_44.php	anonymous-allowed	inert: declarations and literal assignments only
 install/upgrades/1_2_45.php	anonymous-allowed	inert: declarations and literal assignments only
+install/upgrades/1_2_46.php	anonymous-allowed	inert: declarations and literal assignments only
 install/upgrades/1_2_5.php	anonymous-allowed	inert: declarations and literal assignments only
 install/upgrades/1_2_7.php	anonymous-allowed	inert: declarations and literal assignments only
 install/upgrades/1_2_8.php	anonymous-allowed	inert: declarations and literal assignments only

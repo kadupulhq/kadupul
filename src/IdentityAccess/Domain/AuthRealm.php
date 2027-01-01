@@ -44,6 +44,7 @@ enum AuthRealm: int
     case UserHelpLinks = 28;
     case AlertRules = 29;
     case AlertIncidents = 30;
+    case GraphResources = 31;
     case PluginAdministration = 101;
     case SpikeHandling = 1043;
 
@@ -79,6 +80,7 @@ enum AuthRealm: int
             self::UserHelpLinks => 'Show User Help Links',
             self::AlertRules => 'Alert Rules',
             self::AlertIncidents => 'Alert Incidents',
+            self::GraphResources => 'Graph Resources',
             self::PluginAdministration => 'Plugin Administration',
             self::SpikeHandling => 'Spike Handling',
         };
@@ -89,6 +91,8 @@ enum AuthRealm: int
     {
         return !in_array($this, [
             self::ViewGraphs,
+            // Read through the API only; the scope grants decide what is visible.
+            self::GraphResources,
             self::LogViewing,
             self::UpdateProfile,
             self::ReportsCreation,
