@@ -55,6 +55,8 @@ pub struct Stats {
     pub auth_failures: u64,
     pub active_streams: u64,
     pub notifications_sent: u64,
+    /// `Subscribe` calls turned away while refusal was switched on.
+    pub refused: u64,
 }
 
 /// One path of a subscription, as it arrived.
@@ -97,6 +99,8 @@ pub struct State {
     pub step_ns: i64,
     pub stats: Stats,
     pub next: NextSubscription,
+    /// Every `Subscribe` fails with `UNAVAILABLE` until switched off.
+    pub refuse_subscribe: bool,
     /// The latest subscription requests, oldest first.
     pub subscriptions: Vec<SubscribeRecord>,
 }
@@ -135,6 +139,7 @@ impl Sim {
                 step_ns: step,
                 stats: Stats::default(),
                 next: NextSubscription::default(),
+                refuse_subscribe: false,
                 subscriptions: Vec::new(),
             }),
             events,
@@ -212,6 +217,20 @@ impl Sim {
             deletes: vec![path.to_vec()],
         });
         Ok(time)
+    }
+
+    /// Sends a delete for a path without looking at the data: a target may
+    /// announce the removal of something this subscriber no longer has, or
+    /// never had. The data does not change.
+    pub fn announce_delete(&self, path: &[Elem], time_ns: Option<i64>) -> i64 {
+        let mut state = self.lock();
+        let time = tick(&mut state, time_ns);
+        self.publish(Change {
+            time_ns: time,
+            sets: Vec::new(),
+            deletes: vec![path.to_vec()],
+        });
+        time
     }
 
     /// # Errors

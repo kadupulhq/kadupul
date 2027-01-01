@@ -184,6 +184,8 @@ A Unix socket (mode 0600). One JSON command per line, answered by
 | `restart` | `boot_time_ns`: drops streams, sets the boot time, zeroes counters |
 | `withhold_sync` | `entries`: the next subscription gets that many and no `sync_response` |
 | `close_after` | `notifications`: closes the next subscription after that many |
+| `refuse_subscribe` | `refuse`: while true every `Subscribe` fails with `UNAVAILABLE` |
+| `announce_delete` | `path`, `timestamp_ns`: sends a delete without changing the data, also for something that never existed |
 | `stats` | Counts of RPCs, authentication failures, streams and notifications |
 | `subscriptions` | The latest subscription requests as received: mode, encoding, origin, target, paths |
 

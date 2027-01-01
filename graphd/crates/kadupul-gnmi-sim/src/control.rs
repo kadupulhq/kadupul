@@ -51,6 +51,13 @@ enum Command {
     CloseAfter {
         notifications: u64,
     },
+    RefuseSubscribe {
+        refuse: bool,
+    },
+    AnnounceDelete {
+        path: String,
+        timestamp_ns: Option<String>,
+    },
     Stats,
     Subscriptions,
 }
@@ -100,6 +107,14 @@ fn run(sim: &Sim, line: &str) -> Result<Value, String> {
             let mut state = sim.lock();
             state.next.close_after = Some(notifications);
             state.now_ns
+        }
+        Command::RefuseSubscribe { refuse } => {
+            let mut state = sim.lock();
+            state.refuse_subscribe = refuse;
+            state.now_ns
+        }
+        Command::AnnounceDelete { path, timestamp_ns } => {
+            sim.announce_delete(&parse(&path)?, time(&timestamp_ns)?)
         }
         Command::Subscriptions => {
             let state = sim.lock();
