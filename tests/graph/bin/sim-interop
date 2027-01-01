@@ -7,6 +7,7 @@ Writes the captured, sanitized output to tests/graph/evidence/gnmic-interop.txt
 and exits non-zero when an expectation is not met.
 """
 
+import json
 import os
 import pathlib
 import platform
@@ -105,6 +106,18 @@ def main():
         code, out = gnmic("wrong CA", "capabilities", ca=sim.other_ca)
         expect("a client trusting another CA fails certificate verification",
                code != 0 and "certificate" in out)
+
+        # Where gnmic puts origin and target, as the simulator received them.
+        # gNMI 2.7 forbids origin in both the prefix and a path.
+        for title, extra in (("origin in the path", ["--path", "openconfig:/interfaces/interface"]),
+                             ("origin in the prefix", ["--prefix", "openconfig:/interfaces",
+                                                       "--path", "interface"])):
+            code, out = gnmic(title, "--target", "sw1", "-e", "json_ietf", "subscribe",
+                              "--mode", "once", *extra)
+            seen = sim.command(cmd="subscriptions")["subscriptions"][-1]
+            report.extend(["as the simulator received it:",
+                           json.dumps(seen, indent=2, sort_keys=True), ""])
+            expect(f"gnmic with {title} is served", code == 0 and "sync-response" in out)
 
         # A stream, with a delete driven while it is open.
         arguments = ["--target", "sw1", "-e", "json_ietf", "subscribe", "--mode",

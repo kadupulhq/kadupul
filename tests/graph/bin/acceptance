@@ -14,6 +14,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import signal
 import stat
 import sys
@@ -492,7 +493,9 @@ class Run:
         daemon.credential(daemon.credentials / "gnmi/sw1.toml", self.sim, self.sim.other_ca)
         # Valid credentials just outside credentials_dir: following the path
         # would work, and would show in the simulator's counters.
-        daemon.credential(daemon.directory / "outside.toml", self.sim, self.sim.ca)
+        shutil.copyfile(self.sim.ca, daemon.credentials / "gnmi/good-ca.pem")
+        daemon.write_credential(daemon.directory / "outside.toml", self.sim,
+                                "gnmi/good-ca.pem")
         os.symlink(daemon.directory / "outside.toml", daemon.credentials / "gnmi/link.toml")
         daemon.start()
         env = daemon.environment

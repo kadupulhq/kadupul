@@ -25,7 +25,7 @@ Nothing is installed on the host by these commands.
 | --- | --- |
 | `cd graphd && cargo test -p kadupul-gnmi-sim` | The simulator behaves as specified, driven by a generated gNMI client over TLS. |
 | `tests/graph/bin/sim-interop` | A third-party client (gnmic, pinned by digest) agrees. Writes `tests/graph/evidence/gnmic-interop.txt`. |
-| `cd graphd && cargo test -p kadupul-graph-conformance` | The Rust types decode the golden binaries to the hand-written JSON. |
+| `cd graphd && cargo test -p kadupul-graph-conformance` | The Rust types decode the golden binaries to the hand-written JSON, and the gNMI connector, run against the simulator, reports what the scenario holds. |
 | `mise exec -- php tests/vendor/bin/pest --test-directory=. -c phpunit-symfony.xml tests/Symfony/GraphContract --fail-on-empty-test-suite` | The generated PHP classes decode the same bytes to the same values. |
 | `tests/graph/bin/acceptance phase1 --self-test` | Each acceptance assertion function accepts a right answer and refuses wrong ones. Needs nothing running. |
 | `tests/graph/bin/acceptance phase1 --partial` | Database, application copy, accounts, tokens, web server and simulator work. Says nothing about the graph. |
@@ -94,6 +94,8 @@ the harness and this list together.
   and an untrusted certificate has the error class `tls`.
 - **Refused credential paths.** Either the upsert is refused, or the source
   becomes `DEGRADED` without reaching the target.
+- **`ca_file`** is relative to `credentials_dir`, as the connector requires.
+  The contract only says so for `credential_ref`.
 - **gRPC on the read socket.** A GraphAdmin call gets `UNIMPLEMENTED` or
   `PERMISSION_DENIED`.
 
@@ -153,6 +155,7 @@ A Unix socket (mode 0600). One JSON command per line, answered by
 | `withhold_sync` | `entries`: the next subscription gets that many and no `sync_response` |
 | `close_after` | `notifications`: closes the next subscription after that many |
 | `stats` | Counts of RPCs, authentication failures, streams and notifications |
+| `subscriptions` | The latest subscription requests as received: mode, encoding, origin, target, paths |
 
 Paths are written as `/interfaces/interface[name=Ethernet1/2]/state`.
 
