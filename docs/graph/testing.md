@@ -30,6 +30,7 @@ Nothing is installed on the host by these commands.
 | `tests/graph/bin/acceptance phase1 --self-test` | Each acceptance assertion function accepts a right answer and refuses wrong ones. Needs nothing running. |
 | `tests/graph/bin/acceptance phase1 --partial` | Database, application copy, accounts, tokens, web server and simulator work. Says nothing about the graph. |
 | `tests/graph/bin/acceptance phase1` | Phase 1 end to end. Needs the daemon, its `gnmi` connector and the PHP module. |
+| `tests/graph/bin/bench phase1` | Read latency against the phase 1 budget. |
 
 ## The acceptance harness
 
@@ -68,6 +69,27 @@ Every assertion prints `PASS` or `FAIL` with a requirement id:
 | `P1-ACCESS`, `P1-AUTHN` | A hidden resource answers byte for byte like an absent one. No token, no read. |
 | `P1-HIDE-A` to `P1-HIDE-E` | Contract access rules 7 to 10. A hidden ancestor scope shows as its identifier and its name is in no response (A); the given path resolves and a guessed name is never confirmed (B); a root grant sees names (C); a scope move changes access at once and no identifier (D); a page token does not outlive a grant change, and a filter naming something hidden is one naming nothing (E). |
 | `P1-SEC-*` | Socket modes, no GraphAdmin on the read socket, an untrusted certificate is never used, `credential_ref` cannot leave its directory (also through a symlink), no password or token in logs, data or responses. |
+
+## Latency benchmark
+
+```sh
+tests/graph/bin/bench phase1 [--requests 200] [--warmup 20] [--runs 3]
+```
+
+It brings up the same stack as the acceptance run and times sequential reads
+from one client: `GET` by id, the list with `pageSize=50`, resolve by path,
+and the denied account's `404`. Every response is checked, so an error page or
+an empty answer stops the run instead of being timed. Each run prints p50,
+p95, p99, minimum and maximum; the verdict compares the median of the runs'
+p95 for `GET` by id with the budget in [ledger.md](ledger.md), under 300 ms.
+`tests/graph/out/phase1-bench.json` records the numbers with the PHP version,
+opcache state, server, machine, load average and commit.
+
+The times include opening the TCP connection and PHP's own work. The daemon's
+share is not measured separately. The API admits 300 requests a minute for each
+token, so the benchmark issues several tokens for each account and uses them in
+turn; the limiter stays in force. Compare results only from the same machine,
+PHP settings and load.
 
 ## Readings of the contract
 
