@@ -92,7 +92,7 @@ class RouteSamples(unittest.TestCase):
 
     def test_api_routes_are_probed_for_a_token(self):
         rows = [row for row in entries() if row[0].startswith('app.php/v1/')]
-        self.assertEqual(8, len(rows))
+        self.assertEqual(14, len(rows))
         for entry, _, detail in rows:
             with self.subTest(entry=entry):
                 self.assertTrue(api_token_only(detail))
