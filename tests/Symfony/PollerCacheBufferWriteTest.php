@@ -152,9 +152,34 @@ abstract class PollerCacheBufferWriteFixture extends TestCase
         return '(' . implode(', ', array_map(fn($value): string => is_int($value) ? (string) $value : $this->primary->quote($value), $values)) . ')';
     }
 
-    protected function apply(array $ids = [11], ?array $items = null, int $poller = 3, ?PDO $remote = null, ?PDO $primary = null): ?int
+    protected function apply(array $ids = [11], ?array $items = null, int $poller = 3, ?PDO $remote = null, ?PDO $primary = null, ?array &$skipped = null): ?int
     {
-        return (new PollerCacheBufferWrite(new \Kadupul\Platform\Infrastructure\Legacy\NativeReferenceWriteTransactionRunner()))->write($primary ?? $this->primary, $ids, $items ?? [$this->tuple()], $poller, $this->prefix, $this->suffix, fn(): PDO => $remote ?? $this->remote, static fn(): bool => true);
+        $reported = [];
+        $result = (new PollerCacheBufferWrite(new \Kadupul\Platform\Infrastructure\Legacy\NativeReferenceWriteTransactionRunner()))->write(
+            $primary ?? $this->primary,
+            $ids,
+            $items ?? [$this->tuple()],
+            $poller,
+            $this->prefix,
+            $this->suffix,
+            fn(): PDO => $remote ?? $this->remote,
+            static function (): void {},
+            static function (array $missing) use (&$reported): void {
+                $reported = $missing;
+            }
+        );
+        if ($skipped !== null) {
+            $skipped = $reported;
+        }
+        return $result;
+    }
+
+    protected function seedPollerItem(int $localDataId, int $poller = 3, int $host = 7, string $payload = 'stale'): void
+    {
+        $tuple = $this->tuple($localDataId, $poller, $host, $payload);
+        foreach ([$this->primary, $this->remote] as $database) {
+            $database->exec($this->prefix . ' ' . $tuple . $this->suffix);
+        }
     }
 
     protected function rows(PDO $database): array
@@ -354,7 +379,7 @@ test('host zero uses default primary and does not connect remote', function (): 
     $result = (new PollerCacheBufferWrite(new \Kadupul\Platform\Infrastructure\Legacy\NativeReferenceWriteTransactionRunner()))->write($this->primary, [12], [$this->tuple(12, 1, 0)], 1, $this->prefix, $this->suffix, function () use (&$calls): bool {
         $calls++;
         return false;
-    }, static fn(): bool => true);
+    }, static function (): void {}, static function (array $missing): void {});
     self::assertIsInt($result);
     expect($calls)->toBe(0);
     expect((int) $this->rows($this->primary)[0]['host_id'])->toBe(0);
@@ -388,7 +413,7 @@ test('unavailable remote keeps primary and one warning', function (): void {
     $warnings = 0;
     $result = (new PollerCacheBufferWrite(new \Kadupul\Platform\Infrastructure\Legacy\NativeReferenceWriteTransactionRunner()))->write($this->primary, [11], [$this->tuple()], 3, $this->prefix, $this->suffix, static fn(): bool => false, function () use (&$warnings): void {
         $warnings++;
-    });
+    }, static function (array $missing): void {});
     self::assertIsInt($result);
     expect($warnings)->toBe(1);
     expect($this->rows($this->primary))->toHaveCount(1);
@@ -407,19 +432,38 @@ test('orphaned device skips one data source and rebuilds others', function (): v
     $this->primary->exec('INSERT INTO data_local(id,host_id) VALUES(13,8),(14,999)');
     $this->remote->exec("INSERT INTO host(id,poller_id,hostname) VALUES(8,3,'valid')");
     $this->remote->exec('INSERT INTO data_local(id,host_id) VALUES(13,8),(14,999)');
-    $items = [$this->tuple(13, 3, 8, 'valid rebuild')];
-    self::assertIsInt($this->apply([13, 14], $items));
+    $this->seedPollerItem(14, 3, 999, 'orphan stale');
+    $items = [$this->tuple(13, 3, 8, 'valid rebuild'), $this->tuple(14, 3, 999, 'orphan tuple')];
+    $skipped = [];
+    self::assertIsInt($this->apply([13, 14], $items, skipped: $skipped));
+    expect($skipped)->toBe([14]);
     expect($this->rows($this->primary))->toHaveCount(1);
     expect((int) $this->rows($this->primary)[0]['local_data_id'])->toBe(13);
     expect($this->rows($this->primary)[0]['arg1'])->toBe('valid rebuild');
     expect($this->rows($this->remote))->toBe($this->rows($this->primary));
 });
 
-test('missing host and source refuse before cleanup', function (): void {
-    $this->primary->exec('DELETE FROM host WHERE id=7');
-    self::assertIsInt($this->apply([11], []));
-    $this->refused(fn() => $this->apply([999], []));
+test('all orphaned devices skip and clean stale cache', function (): void {
+    $this->primary->exec('INSERT INTO data_local(id,host_id) VALUES(14,999),(15,1000)');
+    $this->remote->exec('INSERT INTO data_local(id,host_id) VALUES(14,999),(15,1000)');
+    $this->seedPollerItem(14, 3, 999, 'first orphan');
+    $this->seedPollerItem(15, 3, 1000, 'second orphan');
+    $skipped = [];
+    self::assertIsInt($this->apply([14, 15], [$this->tuple(14, 3, 999, 'orphan'), $this->tuple(15, 3, 1000, 'orphan')], skipped: $skipped));
+    expect($skipped)->toBe([14, 15]);
     expect($this->rows($this->primary))->toBe([]);
+    expect($this->rows($this->remote))->toBe([]);
+});
+
+test('missing host and source refuse before cleanup', function (): void {
+    $this->seedPollerItem(11, 3, 7, 'missing host stale');
+    $this->primary->exec('DELETE FROM host WHERE id=7');
+    $skipped = [];
+    self::assertIsInt($this->apply([11], [], skipped: $skipped));
+    expect($skipped)->toBe([11]);
+    expect($this->rows($this->primary))->toBe([]);
+    expect($this->rows($this->remote))->toBe([]);
+    $this->refused(fn() => $this->apply([999], []));
 });
 
 test('caller savepoint success keeps unrelated work pending', function (): void {
