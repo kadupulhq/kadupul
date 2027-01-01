@@ -1308,3 +1308,20 @@ fn a_scope_name_cannot_look_like_an_identifier() -> TestResult {
     }
     Ok(())
 }
+
+#[test]
+fn commits_are_flushed_unless_the_benchmark_asks_otherwise() -> TestResult {
+    let dir = tempfile::tempdir()?;
+    let real = open(dir.path())?.durability()?;
+    assert_eq!(real.journal_mode, "wal");
+    assert_eq!(real.synchronous, "FULL");
+    assert!(real.fullfsync && real.checkpoint_fullfsync);
+
+    let options = StoreOptions {
+        unsafe_no_sync: true,
+        ..StoreOptions::new(dir.path())
+    };
+    let control = Store::open(options, registry()?)?.durability()?;
+    assert_eq!(control.synchronous, "OFF");
+    Ok(())
+}

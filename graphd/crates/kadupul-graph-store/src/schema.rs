@@ -10,6 +10,7 @@ use std::time::Duration;
 
 use rusqlite::{Connection, OpenFlags};
 
+use crate::Durability;
 use crate::error::{Result, StoreError};
 
 /// Marks the file as a Kadupul Graph store ("KGRF").
@@ -200,7 +201,7 @@ fn open(path: &Path) -> Result<Connection> {
 }
 
 /// Opens the one connection that writes, creating the schema in a new file.
-pub(crate) fn open_writer(path: &Path) -> Result<Connection> {
+pub(crate) fn open_writer(path: &Path, sync: bool) -> Result<Connection> {
     // SQLite gives its log files the mode of the main file, so creating that
     // one for the owner alone covers all of them.
     OpenOptions::new()
@@ -220,7 +221,8 @@ pub(crate) fn open_writer(path: &Path) -> Result<Connection> {
     }
     // FULL syncs the log on every commit: an acknowledged change survives a
     // power failure, not only a crash of this process.
-    db.pragma_update(None, "synchronous", "FULL")?;
+    let synchronous = if sync { "FULL" } else { "OFF" };
+    db.pragma_update(None, "synchronous", synchronous)?;
     // macOS fsync leaves data in the drive cache unless asked otherwise. The
     // setting has no effect on other systems.
     db.pragma_update(None, "fullfsync", "ON")?;
@@ -251,6 +253,23 @@ pub(crate) fn open_writer(path: &Path) -> Result<Connection> {
 }
 
 /// Opens a connection that reads committed snapshots and cannot write.
+/// The durability settings a connection really has.
+pub(crate) fn durability(db: &Connection) -> Result<Durability> {
+    let number = |name: &str| db.pragma_query_value(None, name, |row| row.get::<_, i64>(0));
+    Ok(Durability {
+        journal_mode: db.pragma_query_value(None, "journal_mode", |row| row.get(0))?,
+        synchronous: match number("synchronous")? {
+            0 => "OFF",
+            1 => "NORMAL",
+            2 => "FULL",
+            3 => "EXTRA",
+            _ => "unknown",
+        },
+        fullfsync: number("fullfsync")? != 0,
+        checkpoint_fullfsync: number("checkpoint_fullfsync")? != 0,
+    })
+}
+
 pub(crate) fn open_reader(path: &Path) -> Result<Connection> {
     let db = open(path)?;
     db.pragma_update(None, "query_only", "ON")?;
