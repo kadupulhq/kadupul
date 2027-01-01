@@ -1,0 +1,174 @@
+{
+  "phase": 1,
+  "when": "2027-01-01T22:13:00+00:00",
+  "commit": "40d98c0401ee2149f6c1a9a73770c4b7f636ec24",
+  "uncommittedChanges": false,
+  "requests": 200,
+  "warmup": 20,
+  "machine": {
+    "system": "macOS-27.3.1-arm64-arm-64bit",
+    "arch": "arm64",
+    "cpus": 14,
+    "model": "Mac15,10",
+    "cpu": "Apple M3 Max",
+    "memoryBytes": "38654705664"
+  },
+  "server": {
+    "phpVersion": "8.4.25",
+    "sapi": "cli-server",
+    "opcacheEnabled": false,
+    "jitEnabled": false,
+    "xdebug": false,
+    "server": "PHP built-in server (php -S), one worker",
+    "appEnv": "prod",
+    "appDebug": "0",
+    "workers": "1"
+  },
+  "tools": {
+    "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+    "php": "8.4.25",
+    "python": "3.12.12"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "loadBefore": [
+        4.552734375,
+        21.11279296875,
+        38.31884765625
+      ],
+      "loadAfter": [
+        4.103515625,
+        16.2724609375,
+        34.52392578125
+      ],
+      "routes": {
+        "get by id": {
+          "p50": 112.53,
+          "p95": 120.42,
+          "p99": 127.13,
+          "min": 103.09,
+          "max": 133.0
+        },
+        "list, pageSize 50": {
+          "p50": 114.39,
+          "p95": 119.01,
+          "p99": 132.93,
+          "min": 104.23,
+          "max": 176.93
+        },
+        "resolve by path": {
+          "p50": 113.52,
+          "p95": 119.37,
+          "p99": 124.56,
+          "min": 104.59,
+          "max": 125.13
+        },
+        "get, denied (404)": {
+          "p50": 108.79,
+          "p95": 113.15,
+          "p99": 116.0,
+          "min": 98.07,
+          "max": 118.54
+        }
+      }
+    },
+    {
+      "run": 2,
+      "loadBefore": [
+        4.103515625,
+        16.2724609375,
+        34.52392578125
+      ],
+      "loadAfter": [
+        4.75,
+        13.1220703125,
+        31.2744140625
+      ],
+      "routes": {
+        "get by id": {
+          "p50": 114.72,
+          "p95": 119.98,
+          "p99": 124.09,
+          "min": 106.8,
+          "max": 141.32
+        },
+        "list, pageSize 50": {
+          "p50": 115.55,
+          "p95": 119.94,
+          "p99": 121.21,
+          "min": 108.4,
+          "max": 156.26
+        },
+        "resolve by path": {
+          "p50": 114.56,
+          "p95": 118.08,
+          "p99": 122.28,
+          "min": 106.5,
+          "max": 125.04
+        },
+        "get, denied (404)": {
+          "p50": 109.53,
+          "p95": 113.87,
+          "p99": 116.18,
+          "min": 103.48,
+          "max": 117.26
+        }
+      }
+    },
+    {
+      "run": 3,
+      "loadBefore": [
+        4.75,
+        13.1220703125,
+        31.2744140625
+      ],
+      "loadAfter": [
+        3.9560546875,
+        10.46435546875,
+        28.22314453125
+      ],
+      "routes": {
+        "get by id": {
+          "p50": 115.24,
+          "p95": 119.78,
+          "p99": 122.34,
+          "min": 110.47,
+          "max": 124.67
+        },
+        "list, pageSize 50": {
+          "p50": 116.04,
+          "p95": 120.04,
+          "p99": 122.51,
+          "min": 110.0,
+          "max": 125.64
+        },
+        "resolve by path": {
+          "p50": 112.93,
+          "p95": 118.49,
+          "p99": 123.66,
+          "min": 106.42,
+          "max": 126.2
+        },
+        "get, denied (404)": {
+          "p50": 109.31,
+          "p95": 111.8,
+          "p99": 113.6,
+          "min": 105.02,
+          "max": 114.5
+        }
+      }
+    }
+  ],
+  "medianP95Ms": {
+    "get by id": 119.98,
+    "list, pageSize 50": 119.94,
+    "resolve by path": 118.49,
+    "get, denied (404)": 113.15
+  },
+  "budget": {
+    "route": "get by id",
+    "p95UnderMs": 300.0,
+    "verdict": "pass"
+  }
+}

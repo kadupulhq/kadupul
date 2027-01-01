@@ -158,6 +158,61 @@ from deleted, with hidden unresolved endpoints; a source ordering token so a
 late delivery cannot overwrite newer state; a replace-subtree change for gNMI
 `atomic` notifications.
 
+### Integrated checks before the freeze
+
+Run by the lead on 2027-01-01 in a clean clone of `feat/kadupul-graph` at
+`40d98c040` (no worktrees, fresh dependency install), macOS 27.3.1, Apple M3
+Max, 14 cores, 36 GiB, Rust 1.98.0, PHP 8.4.25, MariaDB 10.11 in a disposable
+container. The candidate differs from that commit only in this ledger and the
+evidence files under [`evidence/phase1`](evidence/phase1).
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Rust format | `cargo fmt --check` | exit 0 |
+| Rust lint | `cargo clippy --workspace --all-targets --locked -- -D warnings` | exit 0 |
+| Rust tests | `cargo test --workspace --locked` | 158 passed, 0 failed, 1 ignored (the helper process of the crash test, started by that test) |
+| Contract drift | `cargo run --locked -p xtask -- gen-php --check` | 62 files match |
+| Symfony suite with a database | `pest --configuration phpunit-symfony.xml --fail-on-empty-test-suite` with `KADUPUL_TEST_MYSQL_*` set | 13,612 passed, 56 skipped, 5 failed. The 5 are the `NativeCoverageCompositionTest` cases that fail at the baseline for lack of PCOV. [Summary](evidence/phase1/symfony-suite-summary.txt) |
+| Static analysis | `composer run-script phpstan`, `composer run-script deptrac` | No errors; 0 violations. Run on the integration checkout at `30dc9775e` and again by the PHP agent on its last commit, not repeated in the clean clone |
+| Style | `tests/tools/check_php_style.sh e6e0c8e34` | 0 of 148 files to fix (integration checkout) |
+| Simulator interop | `tests/graph/bin/sim-interop` | 9 of 9 with gnmic pinned by digest |
+| Acceptance self-test | `tests/graph/bin/acceptance phase1 --self-test` | 24 right answers accepted, 28 wrong outcomes refused |
+| Acceptance | `tests/graph/bin/acceptance phase1` | 132 assertions, 0 failed, 0 steps not run. [Result](evidence/phase1/acceptance-result.json) |
+| Crash durability | `kadupul-graph-bench crash --rounds 10` | 10 writers killed; every acknowledged batch whole, none partial |
+
+Performance against the budgets recorded above, release builds, durability
+read back from the open store as WAL, `synchronous=FULL`, `fullfsync` on. The
+Symfony suite was running on the same machine during these runs.
+
+| Measure | Budget | Run 1 | Run 2 | Run 3 | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| Durable ingest, slowest phase, updates/s | at least 10,000 | 25,033 | 24,709 | 25,978 | pass |
+| `GetResource` p95 at the daemon, ms | under 5 | 0.090 | 0.094 | 0.091 | pass |
+| Daemon resident memory after reads, MiB | under 256 | 29.8 | 29.7 | 29.6 | pass |
+| Restart after `SIGKILL`, slowest, ms | under 5,000 | 8 | 7 | 8 | pass |
+| `GET /v1/graph/resources/{id}` p95 through Symfony, ms | under 300 | 120.4 | 120.0 | 119.8 | pass |
+
+An update is one property observation. The daemon's memory is measured after
+it starts on the loaded data and serves the read benchmark; the process that
+ingested the profile through the same store code peaked at 89 MiB. Raw
+output: [daemon runs](evidence/phase1/daemon-bench-1.json),
+[2](evidence/phase1/daemon-bench-2.json),
+[3](evidence/phase1/daemon-bench-3.json) and
+[end to end](evidence/phase1/phase1-bench.json). These figures are the phase 1
+baseline for later comparison.
+
+Known limits of the candidate, stated so reviewers need not rediscover them:
+
+- `graph.yml` has not run on GitHub; nothing is pushed.
+- Linux was not exercised. Every run above is macOS.
+- Crash recovery is shown with `SIGKILL`, not power loss.
+- gNMI `atomic` notifications are applied as ordinary updates; an interrupted
+  snapshot after some batches were delivered has no test (the scenario is
+  smaller than one batch).
+- The PHP image was not built with the new `.dockerignore` rules.
+- The existing API rate limit of 300 requests a minute per token applies to
+  graph reads.
+
 ### Candidate, reviews and gate
 
 Not yet frozen.
