@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kadupul:schema:graph-provider-manifest:1",
+  "title": "Kadupul Graph provider manifest v1",
+  "description": "The JSON rendering of the Provider, ResourceType and RelationshipType messages in graphd/proto/kadupul/graph/v1/registry.proto. kadupul-graphd checks further rules across manifests: every named type is registered, a collection names one type under one parent type, and a property name occurs once in each facet.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provider"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "provider": {
+      "$ref": "#/$defs/provider"
+    },
+    "resourceTypes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resourceType"
+      }
+    },
+    "relationshipTypes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationshipType"
+      }
+    }
+  },
+  "$defs": {
+    "typeName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)*/[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "namespace",
+        "title",
+        "currentSchemaVersion",
+        "supportedSchemaVersions"
+      ],
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)*$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "currentSchemaVersion": {
+          "type": "string"
+        },
+        "supportedSchemaVersions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Includes currentSchemaVersion."
+        },
+        "upstreamReference": {
+          "type": "string",
+          "description": "The upstream release or commit the types were checked against. Empty when none was checked."
+        },
+        "artifactSha256": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{64})?$"
+        },
+        "license": {
+          "type": "string",
+          "description": "SPDX expression of the upstream definitions."
+        }
+      }
+    },
+    "propertyType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "valueType",
+        "facets",
+        "binding"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "valueType": {
+          "enum": [
+            "string",
+            "bool",
+            "int",
+            "uint64",
+            "double",
+            "decimal",
+            "bytes",
+            "enum",
+            "time",
+            "list"
+          ]
+        },
+        "facets": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "DESIRED_CONFIG",
+              "REPORTED_CONFIG",
+              "OBSERVED_STATE",
+              "DERIVED",
+              "FACET_DESIRED_CONFIG",
+              "FACET_REPORTED_CONFIG",
+              "FACET_OBSERVED_STATE",
+              "FACET_DERIVED"
+            ]
+          }
+        },
+        "unit": {
+          "type": "string"
+        },
+        "enumValues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "schemaPath": {
+          "type": "string"
+        },
+        "binding": {
+          "enum": [
+            "exact",
+            "partial",
+            "derived",
+            "unmapped"
+          ]
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "binding": {
+                "not": {
+                  "const": "exact"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "description"
+            ],
+            "properties": {
+              "description": {
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "valueType": {
+                "not": {
+                  "const": "enum"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "enumValues": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "resourceType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "schemaVersion",
+        "collection",
+        "aliasKinds"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/typeName"
+        },
+        "schemaVersion": {
+          "type": "string"
+        },
+        "collection": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9-]*$"
+        },
+        "parentType": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "$ref": "#/$defs/typeName"
+            }
+          ]
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/propertyType"
+          }
+        },
+        "aliasKinds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "deprecated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "relationshipType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "schemaVersion",
+        "sourceCardinality",
+        "targetCardinality",
+        "layer"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/typeName"
+        },
+        "schemaVersion": {
+          "type": "string"
+        },
+        "sourceTypes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typeName"
+          }
+        },
+        "targetTypes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typeName"
+          }
+        },
+        "sourceCardinality": {
+          "enum": [
+            "one",
+            "many"
+          ]
+        },
+        "targetCardinality": {
+          "enum": [
+            "one",
+            "many"
+          ]
+        },
+        "layer": {
+          "enum": [
+            "physical",
+            "logical",
+            "declared",
+            "observed",
+            "administrative"
+          ]
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/propertyType"
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "deprecated": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
