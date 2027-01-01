@@ -2,16 +2,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use std::collections::VecDeque;
-use std::path::PathBuf;
+use std::os::unix::fs::PermissionsExt;
+use std::path::{Path, PathBuf};
 use std::pin::Pin;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use kadupul_gnmi_proto::gnmi;
 use kadupul_gnmi_proto::gnmi::g_nmi_server::{GNmi, GNmiServer};
 use kadupul_graph_core::observation::{
-    Applied, ObservationBatch, ObservationSink, ResourceChange, ResourceObservation, SinkError,
-    SourcePhase, SourceStatusSink,
+    AdvertisedModel, Applied, ObservationBatch, ObservationSink, ResourceChange,
+    ResourceObservation, SinkError, SourcePhase, SourceStatusSink,
 };
 use rcgen::{BasicConstraints, CertificateParams, IsCa, Issuer, KeyPair};
 use tokio_stream::Stream;
@@ -70,6 +72,8 @@ pub struct Script {
     pub connections: Mutex<VecDeque<Vec<Step>>>,
     pub subscriptions: Mutex<Vec<gnmi::SubscriptionList>>,
     pub encodings: Mutex<Option<Vec<i32>>>,
+    /// One list per Capabilities call; empty means the usual single model.
+    pub models: Mutex<VecDeque<Vec<gnmi::ModelData>>>,
 }
 
 struct Fake(Arc<Script>);
@@ -92,10 +96,18 @@ impl GNmi for Fake {
         authorize(&request)?;
         let encodings = self.0.encodings.lock().unwrap().clone();
         Ok(Response::new(gnmi::CapabilityResponse {
-            supported_models: vec![gnmi::ModelData {
-                name: "openconfig-interfaces".to_owned(),
-                ..Default::default()
-            }],
+            supported_models: self
+                .0
+                .models
+                .lock()
+                .unwrap()
+                .pop_front()
+                .unwrap_or_else(|| {
+                    vec![gnmi::ModelData {
+                        name: "openconfig-interfaces".to_owned(),
+                        ..Default::default()
+                    }]
+                }),
             supported_encodings: encodings.unwrap_or_else(|| vec![gnmi::Encoding::Json.into(), 4]),
             g_nmi_version: "0.10.0".to_owned(),
             ..Default::default()
@@ -197,12 +209,18 @@ pub async fn serve(
     TestServer { port, script, task }
 }
 
+/// Writes a file only the test's user can read, as a credential must be.
+pub fn write_private(path: &Path, contents: impl AsRef<[u8]>) {
+    std::fs::write(path, contents).unwrap();
+    std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600)).unwrap();
+}
+
 pub fn directory(ca_pem: &str, extra: &str) -> tempfile::TempDir {
     let dir = tempfile::tempdir().unwrap();
-    std::fs::write(dir.path().join("ca.pem"), ca_pem).unwrap();
+    write_private(&dir.path().join("ca.pem"), ca_pem);
     let toml =
         format!("username = \"{USER}\"\npassword = \"{PASSWORD}\"\nca_file = \"ca.pem\"\n{extra}");
-    std::fs::write(dir.path().join("device.toml"), toml).unwrap();
+    write_private(&dir.path().join("device.toml"), toml);
     dir
 }
 
@@ -228,10 +246,16 @@ pub struct Sink {
     pub calls: Mutex<Vec<ObservationBatch>>,
     pub errors: Mutex<VecDeque<Option<SinkError>>>,
     pub stored: Mutex<Option<Vec<u8>>>,
+    /// How many of the first calls panic.
+    pub panics: AtomicUsize,
 }
 
 impl ObservationSink for Sink {
     fn apply(&self, batch: ObservationBatch) -> Result<Applied, SinkError> {
+        let panics = self
+            .panics
+            .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |n| n.checked_sub(1));
+        assert!(panics.is_err(), "scripted panic");
         let error = self.errors.lock().unwrap().pop_front().flatten();
         let mut calls = self.calls.lock().unwrap();
         if error.is_none() {
@@ -254,21 +278,33 @@ impl ObservationSink for Sink {
 }
 
 #[derive(Default)]
-pub struct Statuses(pub Mutex<Vec<SourcePhase>>);
+pub struct Statuses {
+    pub phases: Mutex<Vec<SourcePhase>>,
+    pub refusals: Mutex<Vec<String>>,
+    pub models: Mutex<Vec<Vec<AdvertisedModel>>>,
+}
 
 impl SourceStatusSink for Statuses {
     fn report(&self, _: &str, phase: SourcePhase, _: i64) {
-        self.0.lock().unwrap().push(phase);
+        self.phases.lock().unwrap().push(phase);
+    }
+
+    fn refused(&self, _: &str, reason: &str, _: i64) {
+        self.refusals.lock().unwrap().push(reason.to_owned());
+    }
+
+    fn advertised(&self, _: &str, models: Vec<AdvertisedModel>, _: i64) {
+        self.models.lock().unwrap().push(models);
     }
 }
 
 impl Statuses {
     pub fn all(&self) -> Vec<SourcePhase> {
-        self.0.lock().unwrap().clone()
+        self.phases.lock().unwrap().clone()
     }
 
     pub fn has(&self, phase: &SourcePhase) -> bool {
-        self.0.lock().unwrap().contains(phase)
+        self.phases.lock().unwrap().contains(phase)
     }
 }
 
