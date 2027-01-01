@@ -166,6 +166,7 @@ fn secret_file(path: &Path, text: &str) {
 
 impl Rig {
     async fn start(scenario: Json, trust: Trust) -> Self {
+        use std::os::unix::fs::DirBuilderExt as _;
         // Under /tmp: Unix socket paths are limited to about 100 bytes.
         let directory = tempfile::Builder::new()
             .prefix("kg-conn-")
@@ -173,7 +174,11 @@ impl Rig {
             .expect("temporary directory");
         let state_dir = directory.path().join("sim");
         let credentials_dir: PathBuf = directory.path().join("credentials");
-        std::fs::create_dir_all(&credentials_dir).expect("credentials directory");
+        // The connector refuses files that group or others can access.
+        std::fs::DirBuilder::new()
+            .mode(0o700)
+            .create(&credentials_dir)
+            .expect("credentials directory");
         // Not a fixed value, so that no secret is written into the source.
         let password = format!(
             "pw-{}-{}",
@@ -198,7 +203,10 @@ impl Rig {
             Trust::Server => "ca.pem",
             Trust::Other => "other-ca.pem",
         };
-        std::fs::copy(state_dir.join(ca), credentials_dir.join("ca.pem")).expect("copy CA");
+        secret_file(
+            &credentials_dir.join("ca.pem"),
+            &std::fs::read_to_string(state_dir.join(ca)).expect("read CA"),
+        );
         secret_file(
             &credentials_dir.join("sw1.toml"),
             &format!("username = \"collector\"\npassword = \"{password}\"\nca_file = \"ca.pem\"\n"),
