@@ -1,0 +1,328 @@
+// SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+use kadupul_gnmi_proto::gnmi;
+use kadupul_gnmi_proto::gnmi::typed_value::Value as Wire;
+use kadupul_graph_core::observation::{
+    Authority, PropertyObservation, PropertyValue, ResourceChange, ResourceObservation,
+};
+use kadupul_graph_core::value::{Facet, Value};
+
+use super::support::*;
+use crate::project::Projection;
+
+fn projection() -> Projection {
+    Projection::new(&config(1, "/nowhere".into()))
+}
+
+fn apply(updates: Vec<gnmi::Update>) -> (Projection, Vec<ResourceObservation>) {
+    let mut projection = projection();
+    let out = projection.apply(&update(5, updates)).unwrap();
+    (projection, out)
+}
+
+fn properties(resource: &ResourceObservation) -> &[PropertyObservation] {
+    match &resource.change {
+        ResourceChange::Upsert { properties, .. } => properties,
+        ResourceChange::Delete => panic!("deleted"),
+    }
+}
+
+fn get<'a>(resource: &'a ResourceObservation, facet: Facet, name: &str) -> &'a PropertyValue {
+    &properties(resource)
+        .iter()
+        .find(|p| p.facet == facet && p.name == name)
+        .unwrap_or_else(|| panic!("no {name}"))
+        .value
+}
+
+fn state<'a>(resource: &'a ResourceObservation, name: &str) -> &'a PropertyValue {
+    get(resource, Facet::ObservedState, name)
+}
+
+fn present(value: Value) -> PropertyValue {
+    PropertyValue::Present(value)
+}
+
+fn leaf(name: &str, wire: Wire) -> gnmi::Update {
+    value(interface("eth0", &["state", name]), wire)
+}
+
+#[test]
+fn typed_scalar_leaves() {
+    let (projection, out) = apply(vec![
+        leaf("name", Wire::StringVal("eth0".into())),
+        leaf(
+            "type",
+            Wire::StringVal("iana-if-type:ethernetCsmacd".into()),
+        ),
+        leaf("mtu", Wire::UintVal(9000)),
+        leaf("ifindex", Wire::IntVal(7)),
+        leaf("last-change", Wire::UintVal(u64::MAX)),
+        leaf("enabled", Wire::BoolVal(true)),
+        leaf("oper-status", Wire::StringVal("UP".into())),
+        leaf("admin-status", Wire::JsonIetfVal(b"\"DOWN\"".to_vec())),
+        leaf("description", Wire::AsciiVal("uplink".into())),
+        value(interface("eth0", &["config", "mtu"]), Wire::UintVal(1500)),
+    ]);
+    assert_eq!(projection.invalid, 0);
+    let [resource] = out.as_slice() else {
+        panic!("{out:?}");
+    };
+    assert_eq!(resource.key.provider, "openconfig");
+    assert_eq!(resource.key.kind, "yang-key");
+    assert_eq!(resource.key.value, "name=eth0");
+    let Authority::Resource(node) = &resource.key.authority else {
+        panic!("authority");
+    };
+    assert_eq!(resource.parent.as_ref(), Some(node.as_ref()));
+    assert_eq!(resource.schema_version, "phase1");
+    assert_eq!(resource.observed_at_ns, 5);
+    assert_eq!(
+        state(resource, "type"),
+        &present(Value::Enum("iana-if-type:ethernetCsmacd".into()))
+    );
+    assert_eq!(state(resource, "mtu"), &present(Value::Uint(9000)));
+    assert_eq!(state(resource, "ifindex"), &present(Value::Uint(7)));
+    assert_eq!(
+        state(resource, "last-change"),
+        &present(Value::Uint(u64::MAX))
+    );
+    assert_eq!(state(resource, "enabled"), &present(Value::Bool(true)));
+    assert_eq!(
+        state(resource, "admin-status"),
+        &present(Value::Enum("DOWN".into()))
+    );
+    assert_eq!(
+        state(resource, "description"),
+        &present(Value::String("uplink".into()))
+    );
+    assert_eq!(
+        get(resource, Facet::ReportedConfig, "mtu"),
+        &present(Value::Uint(1500))
+    );
+    let oper = properties(resource)
+        .iter()
+        .find(|p| p.name == "oper-status")
+        .unwrap();
+    assert_eq!(oper.schema_path, "/interfaces/interface/state/oper-status");
+    assert_eq!(oper.source_time_ns, 5);
+}
+
+#[test]
+fn wrong_types_are_counted_and_omitted() {
+    let list = gnmi::ScalarArray {
+        element: vec![gnmi::TypedValue {
+            value: Some(Wire::UintVal(1)),
+        }],
+    };
+    let (projection, out) = apply(vec![
+        leaf("mtu", Wire::IntVal(-1)),
+        leaf("ifindex", Wire::DoubleVal(1.0)),
+        leaf(
+            "last-change",
+            Wire::DecimalVal(gnmi::Decimal64 {
+                digits: 15,
+                precision: 1,
+            }),
+        ),
+        leaf("enabled", Wire::StringVal("true".into())),
+        leaf("description", Wire::LeaflistVal(list)),
+        leaf("oper-status", Wire::BytesVal(vec![1])),
+        json(interface("eth0", &["state", "mtu"]), "65536"),
+        json(
+            interface("eth0", &["state", "last-change"]),
+            "18446744073709551616",
+        ),
+    ]);
+    assert_eq!(projection.invalid, 8);
+    assert!(out.is_empty(), "{out:?}");
+}
+
+#[test]
+fn json_ietf_subtrees_keep_unsigned_integers_exact() {
+    let exact = [(1_u64 << 53) + 1, 1_u64 << 63, u64::MAX];
+    let entries: Vec<String> = exact
+        .iter()
+        .enumerate()
+        .map(|(i, n)| {
+            format!(
+                r#"{{"name":"e{i}","openconfig-interfaces:state":{{
+                    "last-change":"{n}","openconfig-interfaces:mtu":1500,
+                    "type":"iana-if-type:ethernetCsmacd",
+                    "counters":{{"in-octets":"1"}},"vendor-x:mtu":1}},
+                  "config":{{"enabled":false}},
+                  "subinterfaces":{{}},
+                  "openconfig-if-ethernet:ethernet":{{"state":{{"mtu":2}}}}}}"#
+            )
+        })
+        .collect();
+    let document = format!(
+        r#"{{"openconfig-interfaces:interfaces":{{"interface":[{}]}}}}"#,
+        entries.join(",")
+    );
+    let (projection, out) = apply(vec![json(path(vec![]), &document)]);
+    assert_eq!(projection.invalid, 0);
+    // counters, vendor-x:mtu, subinterfaces and ethernet, for each entry.
+    assert_eq!(projection.ignored, 12);
+    assert_eq!(out.len(), 3);
+    for (resource, n) in out.iter().zip(exact) {
+        assert_eq!(state(resource, "last-change"), &present(Value::Uint(n)));
+        assert_eq!(state(resource, "mtu"), &present(Value::Uint(1500)));
+        assert_eq!(
+            get(resource, Facet::ReportedConfig, "enabled"),
+            &present(Value::Bool(false))
+        );
+        assert_eq!(properties(resource).len(), 4);
+    }
+}
+
+#[test]
+fn prefix_and_path_compose_and_keys_are_opaque() {
+    for key in ["Ethernet1/1", "a]b[c=d", "Port Channel 1"] {
+        let mut notification = update(
+            5,
+            vec![json(
+                path(vec![elem("openconfig-interfaces:state")]),
+                r#"{"oper-status":"UP"}"#,
+            )],
+        );
+        notification.prefix.as_mut().unwrap().elem =
+            vec![elem("openconfig-interfaces:interfaces"), entry(key)];
+        let out = projection().apply(&notification).unwrap();
+        assert_eq!(out[0].key.value, format!("name={key}"));
+        assert!(matches!(
+            &out[0].change,
+            ResourceChange::Upsert { name, .. } if name == key
+        ));
+        assert_eq!(
+            state(&out[0], "oper-status"),
+            &present(Value::Enum("UP".into()))
+        );
+    }
+}
+
+#[test]
+fn outside_the_profile_emits_nothing() {
+    let mut other_origin = oper("eth0", "UP");
+    other_origin.path.as_mut().unwrap().origin = "cli".into();
+    let (projection, out) = apply(vec![
+        leaf("counters", Wire::UintVal(1)),
+        value(
+            interface("eth0", &["state", "counters", "in-octets"]),
+            Wire::UintVal(1),
+        ),
+        value(
+            interface("eth0", &["subinterfaces", "subinterface"]),
+            Wire::UintVal(1),
+        ),
+        value(path(vec![elem("system")]), Wire::UintVal(1)),
+        other_origin,
+    ]);
+    assert!(out.is_empty(), "{out:?}");
+    assert_eq!(projection.ignored, 5);
+    assert_eq!(projection.invalid, 0);
+}
+
+#[test]
+fn another_target_is_a_protocol_error() {
+    let mut notification = update(5, vec![oper("eth0", "UP")]);
+    notification.prefix.as_mut().unwrap().target = "other".into();
+    assert!(projection().apply(&notification).is_err());
+}
+
+fn delete(projection: &mut Projection, paths: Vec<gnmi::Path>) -> Vec<ResourceObservation> {
+    let mut notification = update(9, vec![]);
+    notification.delete = paths;
+    projection.apply(&notification).unwrap()
+}
+
+#[test]
+fn deletes_of_an_entry_a_leaf_and_a_container() {
+    let mut projection = projection();
+
+    let out = delete(&mut projection, vec![interface("eth0", &[])]);
+    assert_eq!(out[0].change, ResourceChange::Delete);
+    assert_eq!(out[0].key.value, "name=eth0");
+    assert_eq!(out[0].observed_at_ns, 9);
+
+    let out = delete(
+        &mut projection,
+        vec![interface("eth1", &["state", "oper-status"])],
+    );
+    assert_eq!(properties(&out[0]).len(), 1);
+    assert_eq!(state(&out[0], "oper-status"), &PropertyValue::Deleted);
+
+    for (container, count) in [("state", 10), ("config", 6)] {
+        let out = delete(&mut projection, vec![interface("eth1", &[container])]);
+        assert_eq!(properties(&out[0]).len(), count);
+        assert!(
+            properties(&out[0])
+                .iter()
+                .all(|p| p.value == PropertyValue::Deleted)
+        );
+    }
+
+    let out = delete(
+        &mut projection,
+        vec![
+            interface("eth2", &["state", "oper-status"]),
+            interface("eth2", &[]),
+        ],
+    );
+    assert_eq!(out.len(), 1, "a leaf delete must not revive the entry");
+    assert_eq!(out[0].change, ResourceChange::Delete);
+}
+
+#[test]
+fn a_delete_of_the_list_names_only_entries_seen() {
+    let mut projection = projection();
+    let list = path(vec![elem("interfaces"), elem("interface")]);
+    assert!(delete(&mut projection, vec![list.clone()]).is_empty());
+    projection
+        .apply(&update(1, vec![oper("b", "UP"), oper("a", "UP")]))
+        .unwrap();
+    let out = delete(&mut projection, vec![list.clone()]);
+    let keys: Vec<_> = out.iter().map(|r| r.key.value.as_str()).collect();
+    assert_eq!(keys, ["name=a", "name=b"]);
+    assert_eq!(deletes(&out), 2);
+    assert!(delete(&mut projection, vec![list]).is_empty());
+}
+
+#[test]
+fn an_unstructured_path_is_not_read_as_the_root() {
+    let mut projection = projection();
+    projection.apply(&update(1, vec![oper("a", "UP")])).unwrap();
+    let legacy = gnmi::Path {
+        element: vec!["interfaces".into()],
+        ..Default::default()
+    };
+    assert!(delete(&mut projection, vec![legacy]).is_empty());
+}
+
+#[test]
+fn a_delete_applies_before_the_updates_beside_it() {
+    let mut notification = update(
+        9,
+        vec![oper("eth0", "UP"), oper("eth0", "DOWN"), oper("eth1", "UP")],
+    );
+    notification.delete = vec![
+        interface("eth0", &[]),
+        interface("eth1", &["state", "oper-status"]),
+        interface("eth1", &["state", "mtu"]),
+    ];
+    let out = projection().apply(&notification).unwrap();
+    assert_eq!(out.len(), 3);
+    assert_eq!(out[0].change, ResourceChange::Delete);
+    assert_eq!(out[1].key.value, "name=eth0");
+    // The last of two updates to one path wins.
+    assert_eq!(
+        state(&out[1], "oper-status"),
+        &present(Value::Enum("DOWN".into()))
+    );
+    assert_eq!(
+        state(&out[2], "oper-status"),
+        &present(Value::Enum("UP".into()))
+    );
+    assert_eq!(state(&out[2], "mtu"), &PropertyValue::Deleted);
+}
