@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Checks the simulator with gnmic, a gNMI client written independently of it.
+
+Writes the captured, sanitized output to tests/graph/evidence/gnmic-interop.txt
+and exits non-zero when an expectation is not met.
+"""
+
+import os
+import pathlib
+import platform
+import secrets
+import subprocess
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "lib"))
+import kgcommon as kg  # noqa: E402
+
+IMAGE = os.environ.get(
+    "KADUPUL_GRAPH_GNMIC_IMAGE",
+    "ghcr.io/openconfig/gnmic@sha256:"
+    "b93295aed11b06ff18b1825c9fbc1772a9593b6f7494d0e1244340f09050147c")
+EVIDENCE = kg.ROOT / "tests/graph/evidence/gnmic-interop.txt"
+LINUX = platform.system() == "Linux"
+HOST = "127.0.0.1" if LINUX else "host.docker.internal"
+# gnmic reads its password from this variable, which keeps it out of argv.
+AUTH_VARIABLE = "GNMIC_" + "PASSWORD"
+
+
+def main():
+    kg.run(["docker", "pull", "--quiet", IMAGE])
+    version = kg.run(["docker", "run", "--rm", IMAGE, "version"]).stdout
+    binary = kg.cargo_build("kadupul-gnmi-sim")
+    work = kg.run_dir("kg-interop-")
+    sim = kg.Sim(binary, kg.ROOT / "tests/graph/scenarios/phase1.json", work / "sim",
+                 sans=[] if LINUX else [HOST])
+    containers = []
+    failures = []
+    # Split so that licence scanners do not read this line as a notice for this file.
+    report = ["SPDX-" "FileCopyrightText: 2026 The Kadupul project and contributors",
+              "SPDX-" "License-Identifier: GPL-3.0-or-later",
+              "Captured by tests/graph/bin/sim-interop; the target address is replaced.", "",
+              f"image: {IMAGE}", version.strip(),
+              f"host platform: {platform.system()}", ""]
+
+    def argv(ca, *arguments):
+        name = f"kgraph-gnmic-{secrets.token_hex(4)}"
+        containers.append(name)
+        command = ["docker", "run", "--name", name, "-e", AUTH_VARIABLE,
+                   "-v", f"{ca}:/ca.pem:ro"]
+        if LINUX:
+            command += ["--network", "host"]
+        return name, command + [
+            IMAGE, "-a", f"{HOST}:{sim.port}", "-u", kg.SIM_USERNAME,
+            "--tls-ca", "/ca.pem", "--timeout", "20s", *arguments]
+
+    def environment(value):
+        env = dict(os.environ)
+        env[AUTH_VARIABLE] = value
+        return env
+
+    def record(title, arguments, code, output):
+        text = output.replace(f"{HOST}:{sim.port}", "<target>")
+        report.extend([f"== {title}", f"gnmic {' '.join(arguments)}",
+                       f"exit: {code}", text.rstrip(), ""])
+
+    def gnmic(title, *arguments, ca=None, value=None):
+        _, command = argv(ca or sim.ca, *arguments)
+        done = kg.run(command, env=environment(value or sim.password),
+                      check=False, timeout=60)
+        record(title, arguments, done.returncode, done.stdout + done.stderr)
+        return done.returncode, done.stdout + done.stderr
+
+    def expect(label, condition):
+        report.append(f"{'PASS' if condition else 'FAIL'} {label}")
+        print(report[-1])
+        if not condition:
+            failures.append(label)
+
+    try:
+        code, out = gnmic("capabilities", "capabilities")
+        expect("capabilities succeeds and lists openconfig-interfaces",
+               code == 0 and "openconfig-interfaces" in out and "JSON_IETF" in out)
+
+        code, out = gnmic("get", "--target", "sw1", "-e", "json_ietf", "get",
+                          "--path", "/interfaces/interface[name=Ethernet1]/state")
+        expect("get returns observed state with uint64 as a string",
+               code == 0 and '"18446744073709551615"' in out and "oper-status" in out)
+
+        code, out = gnmic("get unknown path", "-e", "json_ietf", "get", "--path", "/bogus")
+        expect("get of an unimplemented path is Unimplemented",
+               code != 0 and "Unimplemented" in out)
+
+        code, out = gnmic("subscribe once", "--target", "sw1", "-e", "json_ietf",
+                          "subscribe", "--mode", "once", "--path", "/interfaces/interface")
+        expect("subscribe once returns both interfaces and sync_response",
+               code == 0 and "Ethernet1/2" in out and "sync-response" in out
+               and '"target": "sw1"' in out)
+
+        code, out = gnmic("wrong password", "capabilities", value=secrets.token_hex(8))
+        expect("a wrong password is Unauthenticated",
+               code != 0 and "Unauthenticated" in out)
+
+        code, out = gnmic("wrong CA", "capabilities", ca=sim.other_ca)
+        expect("a client trusting another CA fails certificate verification",
+               code != 0 and "certificate" in out)
+
+        # A stream, with a delete driven while it is open.
+        arguments = ["--target", "sw1", "-e", "json_ietf", "subscribe", "--mode",
+                     "stream", "--stream-mode", "on-change",
+                     "--path", "/interfaces/interface"]
+        name, command = argv(sim.ca, *arguments)
+        log = work / "stream.log"
+        with open(log, "w") as handle:
+            stream = subprocess.Popen(
+                [str(c) for c in command], stdout=handle, stderr=subprocess.STDOUT,
+                env=environment(sim.password))
+            try:
+                kg.wait_for("the initial sync",
+                            lambda: "sync-response" in log.read_text(), timeout=30)
+                sim.command(cmd="delete", path="/interfaces/interface[name=Ethernet1/2]",
+                            timestamp_ns="1780315380000000000")
+                kg.wait_for("the delete",
+                            lambda: '"deletes"' in log.read_text(), timeout=30)
+            finally:
+                kg.run(["docker", "kill", name], check=False)
+                stream.wait(30)
+        out = log.read_text()
+        record("subscribe stream with a delete", arguments, "killed by the script", out)
+        tail = out.split("sync-response", 1)[-1]
+        expect("the delete arrives after sync as an explicit delete of the list entry",
+               '"deletes"' in tail and "interface[name=Ethernet1/2]" in tail)
+    finally:
+        for name in containers:
+            kg.run(["docker", "rm", "-f", name], check=False)
+        sim.stop()
+        kg.remove_tree(work)
+
+    EVIDENCE.write_text("\n".join(report) + "\n")
+    print(f"evidence: {EVIDENCE.relative_to(kg.ROOT)}")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

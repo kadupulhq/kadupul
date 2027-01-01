@@ -1,0 +1,55 @@
+{
+  "description": "Phase 1 acceptance: one node with Ethernet1 and Ethernet1/2. Configured and observed MTU differ on Ethernet1 so that facets cannot be merged unnoticed. Counters are sent and must not become properties.",
+  "start_time_ns": "1780315200000000000",
+  "step_ns": "1000000000",
+  "encodings": ["JSON", "JSON_IETF", "PROTO"],
+  "emission": "leaf",
+  "models": [
+    {"name": "openconfig-interfaces", "organization": "OpenConfig working group", "version": "3.11.1"}
+  ],
+  "system": {"boot-time": "1780000000000000000"},
+  "interfaces": [
+    {
+      "name": "Ethernet1",
+      "config": {
+        "name": "Ethernet1",
+        "type": "iana-if-type:ethernetCsmacd",
+        "mtu": 9214,
+        "description": "Uplink to core-1",
+        "enabled": true
+      },
+      "state": {
+        "name": "Ethernet1",
+        "type": "iana-if-type:ethernetCsmacd",
+        "mtu": 9000,
+        "description": "Uplink to core-1",
+        "enabled": true,
+        "ifindex": 4294967295,
+        "admin-status": "UP",
+        "oper-status": "UP",
+        "counters": {"in-octets": "18446744073709551615", "out-octets": "9007199254740993"}
+      }
+    },
+    {
+      "name": "Ethernet1/2",
+      "config": {
+        "name": "Ethernet1/2",
+        "type": "iana-if-type:ethernetCsmacd",
+        "mtu": 1500,
+        "description": "Spare port",
+        "enabled": false
+      },
+      "state": {
+        "name": "Ethernet1/2",
+        "type": "iana-if-type:ethernetCsmacd",
+        "mtu": 1500,
+        "description": "Spare port",
+        "enabled": false,
+        "ifindex": 2,
+        "admin-status": "DOWN",
+        "oper-status": "DOWN",
+        "counters": {"in-octets": "0", "out-octets": "0"}
+      }
+    }
+  ]
+}

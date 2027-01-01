@@ -1,0 +1,572 @@
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+Captured by tests/graph/bin/sim-interop; the target address is replaced.
+
+image: ghcr.io/openconfig/gnmic@sha256:b93295aed11b06ff18b1825c9fbc1772a9593b6f7494d0e1244340f09050147c
+version : 0.50.0
+ commit : 674204e7
+   date : 2026-11-21T22:07:46Z
+ gitURL : https://github.com/openconfig/gnmic
+   docs : https://gnmic.openconfig.net
+host platform: Darwin
+
+== capabilities
+gnmic capabilities
+exit: 0
+gNMI version: 0.10.0
+supported models:
+  - openconfig-interfaces, OpenConfig working group, 3.11.1
+supported encodings:
+  - JSON
+  - JSON_IETF
+  - PROTO
+
+PASS capabilities succeeds and lists openconfig-interfaces
+== get
+gnmic --target sw1 -e json_ietf get --path /interfaces/interface[name=Ethernet1]/state
+exit: 0
+[
+  {
+    "source": "<target>",
+    "timestamp": 1780315200000000000,
+    "time": "2026-06-01T12:00:00Z",
+    "prefix": "openconfig:/",
+    "target": "sw1",
+    "updates": [
+      {
+        "Path": "interfaces/interface[name=Ethernet1]/state/admin-status",
+        "values": {
+          "interfaces/interface/state/admin-status": "UP"
+        }
+      },
+      {
+        "Path": "interfaces/interface[name=Ethernet1]/state/counters/in-octets",
+        "values": {
+          "interfaces/interface/state/counters/in-octets": "18446744073709551615"
+        }
+      },
+      {
+        "Path": "interfaces/interface[name=Ethernet1]/state/counters/out-octets",
+        "values": {
+          "interfaces/interface/state/counters/out-octets": "9007199254740993"
+        }
+      },
+      {
+        "Path": "interfaces/interface[name=Ethernet1]/state/description",
+        "values": {
+          "interfaces/interface/state/description": "Uplink to core-1"
+        }
+      },
+      {
+        "Path": "interfaces/interface[name=Ethernet1]/state/enabled",
+        "values": {
+          "interfaces/interface/state/enabled": true
+        }
+      },
+      {
+        "Path": "interfaces/interface[name=Ethernet1]/state/ifindex",
+        "values": {
+          "interfaces/interface/state/ifindex": 4294967295
+        }
+      },
+      {
+        "Path": "interfaces/interface[name=Ethernet1]/state/mtu",
+        "values": {
+          "interfaces/interface/state/mtu": 9000
+        }
+      },
+      {
+        "Path": "interfaces/interface[name=Ethernet1]/state/name",
+        "values": {
+          "interfaces/interface/state/name": "Ethernet1"
+        }
+      },
+      {
+        "Path": "interfaces/interface[name=Ethernet1]/state/oper-status",
+        "values": {
+          "interfaces/interface/state/oper-status": "UP"
+        }
+      },
+      {
+        "Path": "interfaces/interface[name=Ethernet1]/state/type",
+        "values": {
+          "interfaces/interface/state/type": "iana-if-type:ethernetCsmacd"
+        }
+      }
+    ]
+  }
+]
+
+PASS get returns observed state with uint64 as a string
+== get unknown path
+gnmic -e json_ietf get --path /bogus
+exit: 1
+target "<target>" Get request failed: "<target>" GetRequest failed: rpc error: code = Unimplemented desc = path is not implemented: /bogus
+Error: one or more requests failed
+
+PASS get of an unimplemented path is Unimplemented
+== subscribe once
+gnmic --target sw1 -e json_ietf subscribe --mode once --path /interfaces/interface
+exit: 0
+{
+  "source": "<target>",
+  "subscription-name": "default-1798791245",
+  "timestamp": 1780315200000000000,
+  "time": "2026-06-01T12:00:00Z",
+  "prefix": "openconfig:/interfaces/interface[name=Ethernet1]",
+  "target": "sw1",
+  "updates": [
+    {
+      "Path": "config/description",
+      "values": {
+        "config/description": "Uplink to core-1"
+      }
+    },
+    {
+      "Path": "config/enabled",
+      "values": {
+        "config/enabled": true
+      }
+    },
+    {
+      "Path": "config/mtu",
+      "values": {
+        "config/mtu": 9214
+      }
+    },
+    {
+      "Path": "config/name",
+      "values": {
+        "config/name": "Ethernet1"
+      }
+    },
+    {
+      "Path": "config/type",
+      "values": {
+        "config/type": "iana-if-type:ethernetCsmacd"
+      }
+    },
+    {
+      "Path": "name",
+      "values": {
+        "name": "Ethernet1"
+      }
+    },
+    {
+      "Path": "state/admin-status",
+      "values": {
+        "state/admin-status": "UP"
+      }
+    },
+    {
+      "Path": "state/counters/in-octets",
+      "values": {
+        "state/counters/in-octets": "18446744073709551615"
+      }
+    },
+    {
+      "Path": "state/counters/out-octets",
+      "values": {
+        "state/counters/out-octets": "9007199254740993"
+      }
+    },
+    {
+      "Path": "state/description",
+      "values": {
+        "state/description": "Uplink to core-1"
+      }
+    },
+    {
+      "Path": "state/enabled",
+      "values": {
+        "state/enabled": true
+      }
+    },
+    {
+      "Path": "state/ifindex",
+      "values": {
+        "state/ifindex": 4294967295
+      }
+    },
+    {
+      "Path": "state/mtu",
+      "values": {
+        "state/mtu": 9000
+      }
+    },
+    {
+      "Path": "state/name",
+      "values": {
+        "state/name": "Ethernet1"
+      }
+    },
+    {
+      "Path": "state/oper-status",
+      "values": {
+        "state/oper-status": "UP"
+      }
+    },
+    {
+      "Path": "state/type",
+      "values": {
+        "state/type": "iana-if-type:ethernetCsmacd"
+      }
+    }
+  ]
+}
+{
+  "source": "<target>",
+  "subscription-name": "default-1798791245",
+  "timestamp": 1780315200000000000,
+  "time": "2026-06-01T12:00:00Z",
+  "prefix": "openconfig:/interfaces/interface[name=Ethernet1/2]",
+  "target": "sw1",
+  "updates": [
+    {
+      "Path": "config/description",
+      "values": {
+        "config/description": "Spare port"
+      }
+    },
+    {
+      "Path": "config/enabled",
+      "values": {
+        "config/enabled": false
+      }
+    },
+    {
+      "Path": "config/mtu",
+      "values": {
+        "config/mtu": 1500
+      }
+    },
+    {
+      "Path": "config/name",
+      "values": {
+        "config/name": "Ethernet1/2"
+      }
+    },
+    {
+      "Path": "config/type",
+      "values": {
+        "config/type": "iana-if-type:ethernetCsmacd"
+      }
+    },
+    {
+      "Path": "name",
+      "values": {
+        "name": "Ethernet1/2"
+      }
+    },
+    {
+      "Path": "state/admin-status",
+      "values": {
+        "state/admin-status": "DOWN"
+      }
+    },
+    {
+      "Path": "state/counters/in-octets",
+      "values": {
+        "state/counters/in-octets": "0"
+      }
+    },
+    {
+      "Path": "state/counters/out-octets",
+      "values": {
+        "state/counters/out-octets": "0"
+      }
+    },
+    {
+      "Path": "state/description",
+      "values": {
+        "state/description": "Spare port"
+      }
+    },
+    {
+      "Path": "state/enabled",
+      "values": {
+        "state/enabled": false
+      }
+    },
+    {
+      "Path": "state/ifindex",
+      "values": {
+        "state/ifindex": 2
+      }
+    },
+    {
+      "Path": "state/mtu",
+      "values": {
+        "state/mtu": 1500
+      }
+    },
+    {
+      "Path": "state/name",
+      "values": {
+        "state/name": "Ethernet1/2"
+      }
+    },
+    {
+      "Path": "state/oper-status",
+      "values": {
+        "state/oper-status": "DOWN"
+      }
+    },
+    {
+      "Path": "state/type",
+      "values": {
+        "state/type": "iana-if-type:ethernetCsmacd"
+      }
+    }
+  ]
+}
+{
+  "sync-response": true
+}
+
+PASS subscribe once returns both interfaces and sync_response
+== wrong password
+gnmic capabilities
+exit: 1
+target "<target>", capabilities request failed: "<target>" CapabilitiesRequest failed: rpc error: code = Unauthenticated desc = invalid username or password
+Error: one or more requests failed
+
+PASS a wrong password is Unauthenticated
+== wrong CA
+gnmic capabilities
+exit: 1
+target "<target>", capabilities request failed: "<target>" CapabilitiesRequest failed: rpc error: code = Unavailable desc = connection error: desc = "transport: authentication handshake failed: tls: failed to verify certificate: x509: certificate signed by unknown authority"
+Error: one or more requests failed
+
+PASS a client trusting another CA fails certificate verification
+== subscribe stream with a delete
+gnmic --target sw1 -e json_ietf subscribe --mode stream --stream-mode on-change --path /interfaces/interface
+exit: killed by the script
+{
+  "source": "<target>",
+  "subscription-name": "default-1798791246",
+  "timestamp": 1780315200000000000,
+  "time": "2026-06-01T12:00:00Z",
+  "prefix": "openconfig:/interfaces/interface[name=Ethernet1]",
+  "target": "sw1",
+  "updates": [
+    {
+      "Path": "config/description",
+      "values": {
+        "config/description": "Uplink to core-1"
+      }
+    },
+    {
+      "Path": "config/enabled",
+      "values": {
+        "config/enabled": true
+      }
+    },
+    {
+      "Path": "config/mtu",
+      "values": {
+        "config/mtu": 9214
+      }
+    },
+    {
+      "Path": "config/name",
+      "values": {
+        "config/name": "Ethernet1"
+      }
+    },
+    {
+      "Path": "config/type",
+      "values": {
+        "config/type": "iana-if-type:ethernetCsmacd"
+      }
+    },
+    {
+      "Path": "name",
+      "values": {
+        "name": "Ethernet1"
+      }
+    },
+    {
+      "Path": "state/admin-status",
+      "values": {
+        "state/admin-status": "UP"
+      }
+    },
+    {
+      "Path": "state/counters/in-octets",
+      "values": {
+        "state/counters/in-octets": "18446744073709551615"
+      }
+    },
+    {
+      "Path": "state/counters/out-octets",
+      "values": {
+        "state/counters/out-octets": "9007199254740993"
+      }
+    },
+    {
+      "Path": "state/description",
+      "values": {
+        "state/description": "Uplink to core-1"
+      }
+    },
+    {
+      "Path": "state/enabled",
+      "values": {
+        "state/enabled": true
+      }
+    },
+    {
+      "Path": "state/ifindex",
+      "values": {
+        "state/ifindex": 4294967295
+      }
+    },
+    {
+      "Path": "state/mtu",
+      "values": {
+        "state/mtu": 9000
+      }
+    },
+    {
+      "Path": "state/name",
+      "values": {
+        "state/name": "Ethernet1"
+      }
+    },
+    {
+      "Path": "state/oper-status",
+      "values": {
+        "state/oper-status": "UP"
+      }
+    },
+    {
+      "Path": "state/type",
+      "values": {
+        "state/type": "iana-if-type:ethernetCsmacd"
+      }
+    }
+  ]
+}
+{
+  "source": "<target>",
+  "subscription-name": "default-1798791246",
+  "timestamp": 1780315200000000000,
+  "time": "2026-06-01T12:00:00Z",
+  "prefix": "openconfig:/interfaces/interface[name=Ethernet1/2]",
+  "target": "sw1",
+  "updates": [
+    {
+      "Path": "config/description",
+      "values": {
+        "config/description": "Spare port"
+      }
+    },
+    {
+      "Path": "config/enabled",
+      "values": {
+        "config/enabled": false
+      }
+    },
+    {
+      "Path": "config/mtu",
+      "values": {
+        "config/mtu": 1500
+      }
+    },
+    {
+      "Path": "config/name",
+      "values": {
+        "config/name": "Ethernet1/2"
+      }
+    },
+    {
+      "Path": "config/type",
+      "values": {
+        "config/type": "iana-if-type:ethernetCsmacd"
+      }
+    },
+    {
+      "Path": "name",
+      "values": {
+        "name": "Ethernet1/2"
+      }
+    },
+    {
+      "Path": "state/admin-status",
+      "values": {
+        "state/admin-status": "DOWN"
+      }
+    },
+    {
+      "Path": "state/counters/in-octets",
+      "values": {
+        "state/counters/in-octets": "0"
+      }
+    },
+    {
+      "Path": "state/counters/out-octets",
+      "values": {
+        "state/counters/out-octets": "0"
+      }
+    },
+    {
+      "Path": "state/description",
+      "values": {
+        "state/description": "Spare port"
+      }
+    },
+    {
+      "Path": "state/enabled",
+      "values": {
+        "state/enabled": false
+      }
+    },
+    {
+      "Path": "state/ifindex",
+      "values": {
+        "state/ifindex": 2
+      }
+    },
+    {
+      "Path": "state/mtu",
+      "values": {
+        "state/mtu": 1500
+      }
+    },
+    {
+      "Path": "state/name",
+      "values": {
+        "state/name": "Ethernet1/2"
+      }
+    },
+    {
+      "Path": "state/oper-status",
+      "values": {
+        "state/oper-status": "DOWN"
+      }
+    },
+    {
+      "Path": "state/type",
+      "values": {
+        "state/type": "iana-if-type:ethernetCsmacd"
+      }
+    }
+  ]
+}
+{
+  "sync-response": true
+}
+{
+  "source": "<target>",
+  "subscription-name": "default-1798791246",
+  "timestamp": 1780315380000000000,
+  "time": "2026-06-01T12:03:00Z",
+  "prefix": "openconfig:/interfaces",
+  "target": "sw1",
+  "deletes": [
+    "interface[name=Ethernet1/2]"
+  ]
+}
+
+PASS the delete arrives after sync as an explicit delete of the list entry
