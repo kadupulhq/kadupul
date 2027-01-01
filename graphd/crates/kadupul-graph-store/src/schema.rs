@@ -3,6 +3,8 @@
 
 //! The SQLite file: its schema and how a connection to it is configured.
 
+use std::fs::OpenOptions;
+use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
 use std::time::Duration;
 
@@ -199,6 +201,16 @@ fn open(path: &Path) -> Result<Connection> {
 
 /// Opens the one connection that writes, creating the schema in a new file.
 pub(crate) fn open_writer(path: &Path) -> Result<Connection> {
+    // SQLite gives its log files the mode of the main file, so creating that
+    // one for the owner alone covers all of them.
+    OpenOptions::new()
+        .create(true)
+        .append(true)
+        .mode(0o600)
+        .open(path)
+        .map_err(|error| {
+            StoreError::Unavailable(format!("cannot open the store file: {}", error.kind()))
+        })?;
     let mut db = open(path)?;
     let mode: String = db.pragma_update_and_check(None, "journal_mode", "WAL", |row| row.get(0))?;
     if mode != "wal" {
