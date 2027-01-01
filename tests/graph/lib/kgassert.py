@@ -186,5 +186,46 @@ def contains_none(blobs, secrets):
     return not found, [], found
 
 
+def names_absent(blobs, names):
+    """No response holds any of the names, in any letter case."""
+    found = sorted({f"{name} in {label}" for label, data in blobs for name in names
+                    if name.lower().encode() in data.lower()})
+    # No responses at all would hold no names either.
+    return bool(blobs) and not found, [], found if blobs else "no responses"
+
+
+def same_empty_list(field, hidden, absent):
+    """Two (status, body) list answers: both empty and otherwise alike.
+
+    The read position counts commits in the whole store and effectiveTime is
+    the moment of the request, so neither can match between two reads.
+    """
+    def parsed(answer):
+        try:
+            body = json.loads(answer[1])
+            for field_name in ("position", "effectiveTime"):
+                body.get("readMetadata", {}).pop(field_name, None)
+        except (ValueError, AttributeError):
+            body = None
+        return [answer[0], body]
+
+    first, second = parsed(hidden), parsed(absent)
+    ok = (first == second and first[0] == 200 and first[1] is not None
+          and first[1].get(field) == [] and not first[1].get("nextPageToken"))
+    return ok, second, first
+
+
+def token_refused(status, body):
+    """A stale page token is a client error, and no page comes with it."""
+    try:
+        parsed = json.loads(body)
+        code = parsed["error"]["status"]
+    except (ValueError, KeyError, TypeError):
+        parsed, code = {}, None
+    ok = (status == 400 and code in ("INVALID_ARGUMENT", "FAILED_PRECONDITION")
+          and "resources" not in parsed)
+    return ok, [400, "INVALID_ARGUMENT", "no resources"], [status, code]
+
+
 def socket_mode(mode):
     return mode == 0o660, "0o660", oct(mode)

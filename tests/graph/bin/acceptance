@@ -16,7 +16,6 @@ import pathlib
 import re
 import shutil
 import signal
-import stat
 import sys
 import time
 import urllib.parse
@@ -26,18 +25,15 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "lib"))
 import kgassert as a
 import kgcommon as kg
 import kgstack
+from kgrun import EXPECTED, HERE, LIST_PATH, Stack
 
-HERE = kg.ROOT / "tests/graph"
-SCENARIO = HERE / "scenarios/phase1.json"
-EXPECTED = HERE / "expected/phase1.json"
 RESULT = HERE / "out/phase1-result.json"
-INTERFACE_TYPE = "openconfig.interfaces/Interface"
-LIST_PATH = "/v1/graph/resources?type=" + urllib.parse.quote(INTERFACE_TYPE, safe="")
 DAEMON_STEPS = [
     "build kadupul-graphd", "start the daemon and check socket modes",
     "console: status, scopes, source, grants", "ingest and read through /v1",
     "access control", "source changes, dropped stream, partial snapshot, deletes",
     "kill -9 and restart", "read socket refuses GraphAdmin",
+    "hidden ancestor scopes, scope moves, page tokens and filters",
     "TLS and credential path refusals", "secret scan of daemon output and responses",
 ]
 
@@ -122,6 +118,34 @@ def self_test(expected):
         ("request served without a token", a.error_status(*visible, 401, "UNAUTHENTICATED")),
     ]
 
+    empty = (200, b'{"resources":[],"nextPageToken":null,"readMetadata":{"position":"4"}}')
+    later = (200, b'{"resources":[],"nextPageToken":null,"readMetadata":'
+                  b'{"position":"5","effectiveTime":"2027-01-01T00:00:01Z"}}')
+    refused = (400, b'{"error":{"code":400,"status":"INVALID_ARGUMENT"}}')
+    positives += [
+        ("accepts responses without the name", a.names_absent([("get", b"ks_1/deep")], ["region"])),
+        ("accepts two empty lists", a.same_empty_list("resources", empty, later)),
+        ("accepts a refused token", a.token_refused(*refused)),
+    ]
+    controls += [
+        ("an ancestor name in a response",
+         a.names_absent([("get", b'{"path":"Region/deep"}')], ["region"])),
+        ("no responses to search", a.names_absent([], ["region"])),
+        ("a hidden filter that returns a resource",
+         a.same_empty_list("resources", (200, one), empty)),
+        ("two lists alike but not empty",
+         a.same_empty_list("resources", (200, one), (200, one))),
+        ("a hidden filter refused where an absent one is empty",
+         a.same_empty_list("resources", (403, empty[1]), empty)),
+        ("a warning only for the hidden filter", a.same_empty_list(
+            "resources", (200, empty[1].replace(b'"position"', b'"warnings":["X"],"position"')),
+            empty)),
+        ("a stale token accepted", a.token_refused(200, empty[1])),
+        ("a stale token answered by a server error", a.token_refused(500, refused[1])),
+        ("a name path where identifiers are required",
+         a.equal("ks_1/ks_2/deep:nodes/sw2", "region/campus/deep:nodes/sw2")),
+    ]
+
     wrong = 0
     for label, (ok, _, _) in positives:
         print(f"{'PASS' if ok else 'FAIL'} [SELF] {label}")
@@ -137,116 +161,8 @@ def self_test(expected):
 
 # ------------------------------------------------------------------ the run
 
-class Run:
-    def __init__(self, expected, partial):
-        self.expected = expected
-        self.partial = partial
-        self.record = a.Recorder()
-        self.work = kg.run_dir("kg-accept-")
-        self.cleanups = []
-        self.bodies = []
-        self.tokens = {}
-        self.not_run = []
-        self.versions = {}
-        self.php = kgstack.tool("php")
-
-    def check(self, requirement, description, outcome):
-        return self.record.check(requirement, description, outcome)
-
-    def get(self, who, path):
-        status, body = self.app.get(path, self.tokens.get(who))
-        self.bodies.append((f"response to {who or 'nobody'} for {path}", body))
-        return status, body
-
-    def get_json(self, who, path):
-        status, body = self.get(who, path)
-        if status != 200:
-            raise RuntimeError(f"GET {path} as {who} answered {status}: {body[:300]!r}")
-        return json.loads(body)
-
-    def resource(self, identifier, who="operator-a"):
-        body = self.get_json(who, f"/v1/graph/resources/{identifier}")
-        return body.get("resource", body)
-
-    def interfaces(self, who="operator-a"):
-        listed = self.get_json(who, LIST_PATH)
-        return {r.get("displayName"): r for r in listed["resources"]}
-
+class Run(Stack):
     # Steps common to both modes.
-
-    def build(self):
-        self.sim_binary = kg.cargo_build("kadupul-gnmi-sim")
-        self.daemon_binary = None if self.partial else kg.cargo_build("kadupul-graphd")
-        self.versions.update({
-            "rustc": kg.run(["mise", "exec", "--", "rustc", "-V"], cwd=kg.GRAPHD).stdout.strip(),
-            "php": kg.run([self.php, "-r", "echo PHP_VERSION;"]).stdout,
-            "python": sys.version.split()[0],
-        })
-        self.check("P1-BUILD", "release binaries are built",
-                   a.truthy(self.sim_binary.exists(), "built", str(self.sim_binary)))
-
-    def database(self):
-        self.db = kgstack.Database(self.work, self.php)
-        self.cleanups.append(self.db.stop)
-        self.db.wait()
-        self.db.load()
-        self.check("P1-DB", "cacti.sql is loaded into a disposable database",
-                   a.truthy(self.db.script("user-id", "admin"), "an admin account", None))
-
-    def application(self):
-        self.main = kgstack.Daemon(self.daemon_binary, self.work / "main")
-        self.cleanups.append(self.main.stop)
-        self.app = kgstack.Application(self.work, self.db, self.php, self.main.sockets)
-        self.cleanups.append(self.app.stop)
-
-    def realm(self):
-        named = os.environ.get("KADUPUL_GRAPH_ACCEPT_REALM") or self.expected["graphReadRealm"]
-        if named:
-            return int(named)
-        arrays = (self.app.root / "include/global_arrays.php").read_text()
-        found = re.findall(
-            r"(\d+)\s*=>\s*__\('[^']*(?:Kadupul Graph|Graph Resources|Graph Read)[^']*'\)",
-            arrays)
-        if len(set(found)) == 1:
-            return int(found[0])
-        if self.partial:
-            return None
-        raise RuntimeError(
-            "cannot tell which realm grants graph reads: set KADUPUL_GRAPH_ACCEPT_REALM")
-
-    def accounts(self):
-        realm = self.realm()
-        if realm is None:
-            self.not_run.append("grant the graph-read realm (no such realm in this checkout)")
-        # Only the graph realm: an administrator could hide a scope failure.
-        self.db.script("template", "graphtemplate", *([str(realm)] if realm else []))
-        for name in ("operator-a", "operator-b"):
-            self.app.console("kadupul:user:copy", "graphtemplate", name)
-            self.db.script("activate", name)
-            user = self.db.script("user-id", name)
-            token = self.app.console(
-                "kadupul:user:api-token-create", user, "acceptance", "--days=1").stdout.strip()
-            self.tokens[name] = token
-            self.check("P1-ACCT", f"{name} has an account and an API token",
-                       a.truthy(token.startswith("kadupul_"), "a kadupul_ token",
-                                f"{len(token)} characters"))
-
-    def simulator(self):
-        self.sim = kg.Sim(self.sim_binary, SCENARIO, self.work / "sim")
-        self.cleanups.append(self.sim.stop)
-        self.main.credential(self.main.credentials / "gnmi/sw1.toml", self.sim, self.sim.ca)
-        self.check("P1-SIM", "the simulator is listening with run-time TLS material",
-                   a.truthy(self.sim.ca.exists() and self.sim.other_ca.exists(),
-                            "ca.pem and other-ca.pem", self.sim.address))
-
-    def web(self):
-        self.app.serve()
-        # The description needs a valid token and no realm.
-        status, _ = self.get("operator-a", "/v1/openapi.json")
-        self.check("P1-WEB", "the API answers an authenticated request",
-                   a.equal(200, status))
-        self.check("P1-AUTHN", "a request without a token is refused",
-                   a.error_status(*self.get(None, "/v1/devices"), 401, "UNAUTHENTICATED"))
 
     def drive(self):
         """Partial mode: the scenario's changes are accepted by the simulator."""
@@ -260,36 +176,6 @@ class Run:
                    a.equal(0, self.sim.stats()["subscribe"]))
 
     # Steps that need the daemon and the PHP module.
-
-    def start_daemon(self):
-        self.main.start()
-        for path in self.main.sockets:
-            self.check("P1-SEC-MODE", f"{path.name} has mode 0660",
-                       a.socket_mode(stat.S_IMODE(path.stat().st_mode)))
-
-    def configure(self):
-        status = self.app.console_json("kadupul:graph:status", "--json")
-        self.check("P1-ADMIN", "kadupul:graph:status reports a ready daemon",
-                   a.truthy(status.get("ready") is True, True, status))
-        self.scopes = {}
-        for name in ("site-a", "site-b"):
-            created = self.app.console_json(
-                "kadupul:graph:scope:create", f"--name={name}", "--kind=site", "--json")
-            found = re.search(rf"ks_{a.ID}", json.dumps(created.get("scope", created)))
-            self.check("P1-ADMIN", f"scope {name} is created",
-                       a.truthy(found, "a ks_ identifier", created))
-            self.scopes[name] = found.group(0)
-        self.upsert("sw1", "file:gnmi/sw1.toml", self.scopes["site-a"])
-        for user, scope in (("operator-a", "site-a"), ("operator-b", "site-b")):
-            self.app.console("kadupul:graph:grant:add", f"--user={user}",
-                             f"--scope={self.scopes[scope]}", "--json")
-
-    def upsert(self, name, credential_ref, scope, env=None, check=True):
-        return self.app.console(
-            "kadupul:graph:source:upsert", f"--name={name}", "--connector=gnmi",
-            f"--scope={scope}", f"--endpoint=127.0.0.1:{self.sim.port}",
-            f"--credential-ref={credential_ref}", "--setting", "target=sw1",
-            "--setting", "node_name=sw1", "--json", env=env, check=check)
 
     def reads(self):
         wanted = self.expected["interfaces"]
@@ -337,13 +223,6 @@ class Run:
         self.check("P1-READ", "the parent is the network node sw1",
                    a.equal(["ietf.network/Node", "sw1"],
                            [node.get("type"), node.get("displayName")]))
-
-    def absent_id(self):
-        """A well-formed identifier that names nothing: a fresh UUIDv7."""
-        value = int(time.time() * 1000) << 80 | 0x7 << 76 | 0x2 << 62 \
-            | uuid.uuid4().int & ((0xFFF << 64) | (1 << 62) - 1)
-        digits = "0123456789abcdefghjkmnpqrstvwxyz"
-        return "kr_" + "".join(digits[value >> shift & 31] for shift in range(125, -1, -5))
 
     def access(self):
         absent = self.get("operator-b", f"/v1/graph/resources/{self.absent_id()}")
@@ -543,6 +422,168 @@ class Run:
                    a.equal([True, 0], [got.get("ready"), int(count)]))
         daemon.stop()
 
+    # Contract, "Administrative scopes and access", rules 7 to 10.
+
+    def scope(self, name, parent=None):
+        arguments = [f"--name={name}", "--kind=site", "--json"]
+        if parent:
+            arguments.append(f"--parent={parent}")
+        created = self.app.console_json("kadupul:graph:scope:create", *arguments)
+        found = re.search(rf"ks_{a.ID}", json.dumps(created.get("scope", created)))
+        if not found:
+            raise RuntimeError(f"scope {name} was not created: {created}")
+        return found.group(0)
+
+    def move(self, scope, parent):
+        self.app.console("kadupul:graph:scope:move", scope, f"--parent={parent}", "--json")
+
+    def grant(self, user, scope):
+        self.app.console("kadupul:graph:grant:add", f"--user={user}",
+                         f"--scope={scope}", "--json")
+
+    def seen(self, who, identifier):
+        """(id, path) of a resource as this account reads it, or (None, status)."""
+        status, body = self.get(who, f"/v1/graph/resources/{identifier}?includeAliases=true")
+        if status != 200:
+            return None, status
+        got = json.loads(body)
+        got = got.get("resource", got)
+        return a.resource_id(got), got.get("path")
+
+    def resolve(self, who, path):
+        quoted = urllib.parse.quote(path, safe="")
+        return self.get(who, f"/v1/graph/resources:resolve?path={quoted}")
+
+    def hidden_scopes(self):
+        tag = uuid.uuid4().hex[:8]
+        names = {k: f"zz-{k}-{tag}" for k in ("region", "campus", "deep", "holding")}
+        region = self.scope(names["region"])
+        campus = self.scope(names["campus"], region)
+        deep = self.scope(names["deep"], campus)
+        holding = self.scope(names["holding"])
+        for user in ("operator-c", "operator-d", "operator-root"):
+            self.account(user)
+        self.grant("operator-c", deep)
+        self.grant("operator-d", holding)
+        self.grant("operator-root", self.root_scope)
+        # The resources: a second source on the simulator, two scopes down.
+        self.upsert("sw2", "file:gnmi/sw1.toml", deep, target="sw2")
+
+        def ingested():
+            status, body = self.get("operator-root", f"/v1/graph/resources?scope={deep}")
+            listed = json.loads(body)["resources"] if status == 200 else []
+            by_name = {r.get("displayName"): a.resource_id(r) for r in listed}
+            return by_name if {"sw2", "Ethernet1"} <= set(by_name) else None
+
+        ids = kg.wait_for("sw2 to be ingested", ingested, timeout=90, interval=1)
+        node, interface = ids["sw2"], ids["Ethernet1"]
+        leaf = f"{names['deep']}:nodes/sw2"
+        masked = f"{region}/{campus}/{leaf}"
+        named = f"{names['region']}/{names['campus']}/{leaf}"
+        under = {identifier: suffix for identifier, suffix in
+                 ((node, ""), (interface, "/interfaces/Ethernet1"))}
+
+        # (a) Only identifiers for hidden ancestors, and no name anywhere.
+        first = len(self.bodies)
+        for identifier, suffix in under.items():
+            self.check("P1-HIDE-A", f"operator-c reads {suffix or 'the node'} with a masked path",
+                       a.equal((identifier, masked + suffix), self.seen("operator-c", identifier)))
+        listed = self.get_json("operator-c", "/v1/graph/resources?includeAliases=true&pageSize=100")
+        self.check("P1-HIDE-A", "operator-c's list gives the same masked paths", a.equal(
+            {i: masked + s for i, s in under.items() if i in {node, interface}},
+            {a.resource_id(r): r.get("path") for r in listed["resources"]
+             if a.resource_id(r) in under}))
+        scopes = self.get_json("operator-c", "/v1/graph/scopes?pageSize=100")
+        self.check("P1-HIDE-A", "operator-c sees only the granted scope", a.equal(
+            [deep], [a.find_id(s.get("id"), "ks") for s in scopes["scopes"]]))
+        self.get("operator-c", f"/v1/graph/scopes/{deep}")
+
+        # (b) The given path resolves; a hidden name is never confirmed.
+        for identifier, suffix in under.items():
+            status, body = self.resolve("operator-c", masked + suffix)
+            got = json.loads(body) if status == 200 else {}
+            self.check("P1-HIDE-B", f"operator-c resolves its own path {suffix or '(node)'}",
+                       a.equal([200, identifier],
+                               [status, a.resource_id(got.get("resource", got))]))
+        self.check("P1-HIDE-A", "no ancestor name is in any response to operator-c",
+                   a.names_absent(self.bodies[first:], [names["region"], names["campus"]]))
+        wrong_region, wrong_campus = f"zz-region-{'0' * 8}", f"zz-campus-{'0' * 8}"
+        for label, real, bogus in (
+                ("the region", f"{names['region']}/{campus}", f"{wrong_region}/{campus}"),
+                ("the campus", f"{region}/{names['campus']}", f"{region}/{wrong_campus}"),
+                ("both", f"{names['region']}/{names['campus']}",
+                 f"{wrong_region}/{wrong_campus}")):
+            self.check("P1-HIDE-B", f"the real name of {label} answers like a name of nothing",
+                       a.hidden_like_absent(self.resolve("operator-c", f"{real}/{leaf}"),
+                                            self.resolve("operator-c", f"{bogus}/{leaf}")))
+
+        # (c) The administrator sees names and may use them.
+        for identifier, suffix in under.items():
+            self.check("P1-HIDE-C", f"operator-root sees names {suffix or '(node)'}",
+                       a.equal((identifier, named + suffix),
+                               self.seen("operator-root", identifier)))
+        status, body = self.resolve("operator-root", named)
+        got = json.loads(body) if status == 200 else {}
+        self.check("P1-HIDE-C", "operator-root resolves the path of names",
+                   a.equal([200, node], [status, a.resource_id(got.get("resource", got))]))
+
+        # (e) A filter naming something hidden is one naming nothing.
+        main_node = self.node_id
+        no_scope, no_resource = self.absent_id("ks"), self.absent_id("kr")
+        filters = [("resources", "resources", f"scope={region}", f"scope={no_scope}"),
+                   ("resources", "resources", f"scope={campus}&includeDescendantScopes=true",
+                    f"scope={no_scope}&includeDescendantScopes=true"),
+                   ("resources", "resources", f"scope={self.scopes['site-a']}",
+                    f"scope={no_scope}"),
+                   ("resources", "resources", f"parent={main_node}", f"parent={no_resource}"),
+                   ("scopes", "scopes", f"parent={region}", f"parent={no_scope}"),
+                   ("scopes", "scopes", f"parent={campus}", f"parent={no_scope}")]
+        for route, field, hidden, absent in filters:
+            self.check("P1-HIDE-E", f"operator-c: {route}?{hidden.split('=')[0]}=<hidden> is empty,"
+                       " as for an absent id", a.same_empty_list(
+                           field, self.get("operator-c", f"/v1/graph/{route}?{hidden}"),
+                           self.get("operator-c", f"/v1/graph/{route}?{absent}")))
+
+        # (d) A move changes access at once and no identifier.
+        absent = self.get("operator-d", f"/v1/graph/resources/{no_resource}")
+        for identifier in under:
+            self.check("P1-HIDE-D", "operator-d cannot see the resource before the move",
+                       a.hidden_like_absent(
+                           self.get("operator-d", f"/v1/graph/resources/{identifier}"), absent))
+        self.move(deep, holding)
+        for identifier, suffix in under.items():
+            path = f"{names['holding']}/{leaf}{suffix}"
+            self.check("P1-HIDE-D", f"moved under a scope operator-d sees: same id, visible {suffix}",
+                       a.equal((identifier, path), self.seen("operator-d", identifier)))
+            self.check("P1-HIDE-D", f"operator-c keeps the same id, new ancestor masked {suffix}",
+                       a.equal((identifier, f"{holding}/{leaf}{suffix}"),
+                               self.seen("operator-c", identifier)))
+            self.check("P1-HIDE-D", f"operator-root keeps the same id {suffix}",
+                       a.equal((identifier, path), self.seen("operator-root", identifier)))
+        self.move(deep, campus)
+        for identifier, suffix in under.items():
+            self.check("P1-HIDE-D", "moved back out of sight: operator-d loses access at once",
+                       a.hidden_like_absent(
+                           self.get("operator-d", f"/v1/graph/resources/{identifier}"), absent))
+            self.check("P1-HIDE-D", f"operator-c has the first path again {suffix}",
+                       a.equal((identifier, masked + suffix), self.seen("operator-c", identifier)))
+        self.check("P1-HIDE-D", "operator-d lists nothing again",
+                   a.empty_list(*self.get("operator-d", "/v1/graph/resources")))
+
+        # (e) A page token does not outlive the grants it was issued under.
+        page = self.get_json("operator-c", "/v1/graph/resources?pageSize=1")
+        token = page.get("nextPageToken")
+        self.check("P1-HIDE-E", "a first page of one comes with a token",
+                   a.truthy(token and len(page["resources"]) == 1, "one resource and a token", page))
+        following = f"/v1/graph/resources?pageSize=1&pageToken={urllib.parse.quote(token or '')}"
+        status, body = self.get("operator-c", following)
+        self.check("P1-HIDE-E", "the token works before the grants change", a.equal(200, status))
+        self.grant("operator-c", holding)
+        self.check("P1-HIDE-E", "the token is refused after a grant change",
+                   a.token_refused(*self.get("operator-c", following)))
+        status, body = self.get("operator-c", "/v1/graph/resources?pageSize=1")
+        self.check("P1-HIDE-E", "starting again works", a.equal(200, status))
+
     def secret_scan(self):
         secrets = [self.sim.password, *self.tokens.values()]
         # Everything the run wrote, except the files that are meant to hold a
@@ -568,7 +609,8 @@ class Run:
             self.not_run += DAEMON_STEPS
             return common + [self.web, self.drive]
         return common + [self.start_daemon, self.web, self.configure, self.reads, self.access,
-                         self.changes, self.restart, self.admin_boundary, self.refusals,
+                         self.changes, self.restart, self.admin_boundary, self.hidden_scopes,
+                         self.refusals,
                          self.secret_scan]
 
     def execute(self):
@@ -582,25 +624,6 @@ class Run:
                            (False, "completion", f"{type(error).__name__}: {error}"[:4000]))
                 self.not_run += [s.__name__ for s in steps[index + 1:]]
                 break
-
-    def close(self, keep):
-        for cleanup in reversed(self.cleanups):
-            try:
-                cleanup()
-            except Exception as error:
-                print(f"cleanup failed: {error}", file=sys.stderr)
-        if not keep:
-            kg.remove_tree(self.work)
-            return
-        # Logs stay; files that hold a secret do not.
-        for path in [self.work / "sim/password", self.work / "sim/server.key",
-                     self.work / "app/include/config.php",
-                     *self.work.glob("*/credentials/gnmi/*.toml"),
-                     *self.work.glob("*/outside.toml")]:
-            path.unlink(missing_ok=True)
-        kg.remove_tree(self.work / "app/include/vendor")
-        print(f"logs kept in {self.work}")
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__,

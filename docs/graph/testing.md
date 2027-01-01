@@ -66,6 +66,7 @@ Every assertion prints `PASS` or `FAIL` with a requirement id:
 | `P1-INGEST`, `P1-REV`, `P1-TIME` | Changes appear with a newer revision and the source timestamp. |
 | `P1-DUR` | After `kill -9`, the same ids, paths and values, a position that did not go back, and collection resumes. |
 | `P1-ACCESS`, `P1-AUTHN` | A hidden resource answers byte for byte like an absent one. No token, no read. |
+| `P1-HIDE-A` to `P1-HIDE-E` | Contract access rules 7 to 10. A hidden ancestor scope shows as its identifier and its name is in no response (A); the given path resolves and a guessed name is never confirmed (B); a root grant sees names (C); a scope move changes access at once and no identifier (D); a page token does not outlive a grant change, and a filter naming something hidden is one naming nothing (E). |
 | `P1-SEC-*` | Socket modes, no GraphAdmin on the read socket, an untrusted certificate is never used, `credential_ref` cannot leave its directory (also through a symlink), no password or token in logs, data or responses. |
 
 ## Readings of the contract
@@ -96,6 +97,12 @@ the harness and this list together.
   becomes `DEGRADED` without reaching the target.
 - **`ca_file`** is relative to `credentials_dir`, as the connector requires.
   The contract only says so for `credential_ref`.
+- **Stale page token.** The contract names the daemon's
+  `FAILED_PRECONDITION`; [api.md](api.md) maps it to `400`
+  `INVALID_ARGUMENT`. The harness accepts either status word with `400`.
+- **"Answers exactly like"** for two empty lists leaves out
+  `readMetadata.position` (commits anywhere in the store) and
+  `readMetadata.effectiveTime` (the moment of the request).
 - **gRPC on the read socket.** A GraphAdmin call gets `UNIMPLEMENTED` or
   `PERMISSION_DENIED`.
 
