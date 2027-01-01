@@ -265,7 +265,16 @@ label), and optional `origin` (default `openconfig`).
 - A dropped connection, a partial snapshot or a missing `sync_response`
   deletes and retires nothing. The source becomes `DEGRADED`, reconnects with
   bounded backoff and resynchronizes. Retirement after a complete scan is
-  phase 2.
+  phase 2. A snapshot is partial when the stream ended or `sync_response`
+  did not arrive, not because one update in it could not be used.
+- An update the connector cannot use never ends the session and never makes
+  a snapshot partial, so one bad item cannot cost the rest of the device its
+  live stream. When the property is known and its value cannot be decoded,
+  the connector reports the property as `UNMODELED`. When the interface
+  cannot be identified or stored (no key, a key longer than an alias may be),
+  the update is skipped, counted, and reported on the source's status with
+  the rule and the type, never the key. The source can be `LIVE` with that
+  refusal shown; the refusal stays until a complete snapshot has none.
 - Advertised models from `Capabilities` are recorded on the source's status
   with their name, organization and version, and replaced at each connection.
   They are a claim. A path is verified only when the target has returned data

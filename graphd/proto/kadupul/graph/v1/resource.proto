@@ -179,10 +179,11 @@ message SourceStatus {
   uint64 resources_observed = 7;
   // How many of this source's properties are in state UNMODELED now.
   uint64 unmodeled_properties = 8;
-  // Why the engine last refused a batch or a value from this source: the
-  // rule, and the resource type and property when there is one. Never a
-  // value, a key, an address or a credential. Cleared by a complete
-  // snapshot that is accepted without a refusal.
+  // Why the engine last refused a batch or a value from this source, or the
+  // connector last skipped an update it could not use: the rule, and the
+  // resource type and property when there is one. Never a value, a key, an
+  // address or a credential. Cleared by a complete snapshot that has no
+  // refusal and no skip. A source can be LIVE with a refusal shown.
   string last_refusal = 9;
   // What the target said it supports when the connection was last
   // established. An advertised model is a claim: a path is verified only by
