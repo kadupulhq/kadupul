@@ -3,7 +3,10 @@
 Buffered cache publication uses the configured authoritative primary PDO and
 verifies the complete buffer before mark/insert/delete. Positive host IDs are
 locked in order before data-source mappings are locked and revalidated. An
-absent, deleted, differently assigned, or changed source refuses the buffer;
+absent or differently assigned sources refuse the buffer; data sources whose
+device row no longer exists are skipped and named, and their selected stale
+cache rows are removed while rebuild continues for the rest; deleted-device
+or changed-source mismatches still refuse;
 it does not reroute previously generated payloads. Explicit host 0 sources
 remain supported on poller 1. Empty item lists still remove selected stale
 cache rows, while empty selections update the last-change timestamp without
