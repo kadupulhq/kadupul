@@ -533,9 +533,11 @@ class Run:
         for key in ("capabilities", "subscribe", "get"):
             self.check("P1-SEC-TLS", f"no {key} RPC reached the simulator",
                        a.equal(before[key], after[key]))
-        count = self.app.console_json("kadupul:graph:status", "--json", env=env)
-        count = count.get("resourceCount", count.get("resource_count", 0))
-        self.check("P1-SEC-TLS", "the daemon ingested nothing", a.equal(0, int(count)))
+        got = self.app.console_json("kadupul:graph:status", "--json", env=env)
+        # Protobuf JSON leaves out a zero count, so require a ready status too.
+        count = got.get("resourceCount", got.get("resource_count", 0))
+        self.check("P1-SEC-TLS", "the daemon ingested nothing",
+                   a.equal([True, 0], [got.get("ready"), int(count)]))
         daemon.stop()
 
     def secret_scan(self):
