@@ -756,6 +756,11 @@ function poller_update_poller_cache_from_buffer($local_data_ids, &$poller_items,
         },
         static function () use ($poller_id) {
             raise_message('poller_down_' . $poller_id, __('Remote Poller %s is Down, you will need to perform a FullSync once it is up again', $poller_id), MESSAGE_LEVEL_WARN);
+        },
+        static function (array $skipped): void {
+            foreach ($skipped as $local_data_id) {
+                cacti_log('WARNING: Poller Cache skipped local_data_id ' . $local_data_id . ' because its device row is missing. Poller items omitted.', false, 'PCACHE');
+            }
         }
     );
     if ($changed !== null) {
