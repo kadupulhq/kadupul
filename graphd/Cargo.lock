@@ -769,6 +769,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "kadupul-graph-bench"
+version = "0.1.0"
+dependencies = [
+ "hyper-util",
+ "kadupul-graph-core",
+ "kadupul-graph-proto",
+ "kadupul-graph-store",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "toml",
+ "tonic",
+ "tower",
+]
+
+[[package]]
 name = "kadupul-graph-conformance"
 version = "0.1.0"
 dependencies = [

@@ -82,6 +82,22 @@ pub struct StoreOptions {
     /// on a full disk. `None` leaves the size to the file system.
     pub max_pages: Option<u32>,
     pub commit_hook: Option<CommitHook>,
+    /// Does not flush commits to the device, so a power failure can lose or
+    /// damage acknowledged changes. It exists for the benchmark's negative
+    /// control; no daemon setting leads to it.
+    pub unsafe_no_sync: bool,
+}
+
+/// How the connection that writes makes a commit durable, as SQLite reports
+/// it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Durability {
+    pub journal_mode: String,
+    pub synchronous: &'static str,
+    /// Whether a flush reaches past the drive's own cache on macOS. Other
+    /// systems ignore both flags.
+    pub fullfsync: bool,
+    pub checkpoint_fullfsync: bool,
 }
 
 impl StoreOptions {
@@ -90,6 +106,7 @@ impl StoreOptions {
             data_dir: data_dir.into(),
             max_pages: None,
             commit_hook: None,
+            unsafe_no_sync: false,
         }
     }
 }
@@ -99,6 +116,7 @@ impl std::fmt::Debug for StoreOptions {
         f.debug_struct("StoreOptions")
             .field("data_dir", &self.data_dir)
             .field("max_pages", &self.max_pages)
+            .field("unsafe_no_sync", &self.unsafe_no_sync)
             .finish_non_exhaustive()
     }
 }
@@ -278,7 +296,7 @@ impl Store {
     /// open for writing; the daemon holds a lock file for that.
     pub fn open(options: StoreOptions, registry: Arc<Registry>) -> Result<Self> {
         let path = options.data_dir.join(STORE_FILE);
-        let mut writer = schema::open_writer(&path)?;
+        let mut writer = schema::open_writer(&path, !options.unsafe_no_sync)?;
         if let Some(pages) = options.max_pages {
             writer.pragma_update_and_check(None, "max_page_count", pages, |_| Ok(()))?;
         }
@@ -324,6 +342,12 @@ impl Store {
     #[must_use]
     pub fn page_token_key(&self) -> &[u8; 32] {
         &self.0.page_token_key
+    }
+
+    /// The durability settings in force, read from the open connection that
+    /// writes.
+    pub fn durability(&self) -> Result<Durability> {
+        schema::durability(&lock(&self.0.writer))
     }
 
     /// Runs `work` in one durable transaction.
