@@ -24,7 +24,7 @@ Nothing is installed on the host by these commands.
 | Command | What it proves |
 | --- | --- |
 | `cd graphd && cargo test -p kadupul-gnmi-sim` | The simulator behaves as specified, driven by a generated gNMI client over TLS. |
-| `tests/graph/bin/sim-interop` | A third-party client (gnmic, pinned by digest) agrees. Writes `tests/graph/evidence/gnmic-interop.txt`. |
+| `tests/graph/bin/sim-interop` | A third-party client (gnmic, pinned by digest) agrees. Writes `tests/graph/out/gnmic-interop.txt`; `tests/graph/evidence/gnmic-interop.txt` is the dated record of one run. |
 | `cd graphd && cargo test -p kadupul-graph-conformance` | The Rust types decode the golden binaries to the hand-written JSON, and the gNMI connector, run against the simulator, reports what the scenario holds. |
 | `mise exec -- php tests/vendor/bin/pest --test-directory=. -c phpunit-symfony.xml tests/Symfony/GraphContract --fail-on-empty-test-suite` | The generated PHP classes decode the same bytes to the same values. |
 | `tests/graph/bin/acceptance phase1 --self-test` | Each acceptance assertion function accepts a right answer and refuses wrong ones. Needs nothing running. |

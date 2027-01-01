@@ -1,6 +1,7 @@
 SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 SPDX-License-Identifier: GPL-3.0-or-later
 Captured by tests/graph/bin/sim-interop; the target address is replaced.
+A record of the run of 2027-01-01. Later runs write to tests/graph/out/.
 
 image: ghcr.io/openconfig/gnmic@sha256:b93295aed11b06ff18b1825c9fbc1772a9593b6f7494d0e1244340f09050147c
 version : 0.50.0
