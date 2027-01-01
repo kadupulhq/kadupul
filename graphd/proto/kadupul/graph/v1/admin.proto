@@ -1,0 +1,115 @@
+// SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Kadupul Graph contract, version 1: administrative commands.
+//
+// This service is served only on the administrative socket. The read socket
+// that the web tier uses does not expose it, so a process holding only web
+// credentials cannot change the graph. The daemon also checks the peer's
+// user id against its configured administrators.
+//
+// Every mutating request carries an idempotency key. Repeating a request
+// with the same key and the same content returns the first result and
+// changes nothing; the same key with different content is ALREADY_EXISTS.
+syntax = "proto3";
+
+package kadupul.graph.v1;
+
+import "kadupul/graph/v1/resource.proto";
+
+option php_namespace = "Kadupul\\Graph\\Rpc\\V1";
+option php_metadata_namespace = "Kadupul\\Graph\\Rpc\\V1\\Metadata";
+
+service GraphAdmin {
+  rpc GetStatus(GetStatusRequest) returns (GetStatusResponse);
+
+  rpc CreateScope(CreateScopeRequest) returns (ScopeChange);
+  // Changes a scope's parent. The scope id, every resource id beneath it and
+  // their history are unchanged; effective access follows the new position.
+  rpc MoveScope(MoveScopeRequest) returns (ScopeChange);
+  rpc RenameScope(RenameScopeRequest) returns (ScopeChange);
+
+  rpc UpsertSource(UpsertSourceRequest) returns (SourceChange);
+  rpc ListSources(ListSourcesRequest) returns (ListSourcesResponse);
+  rpc GetSourceStatus(GetSourceStatusRequest) returns (SourceStatus);
+}
+
+// Who asked for an administrative change, for the audit record.
+message Actor {
+  // Audit label such as "user:1" or "console:root".
+  string principal = 1;
+  string request_id = 2;
+}
+
+message GetStatusRequest {}
+
+message GetStatusResponse {
+  // The contract versions this daemon serves, for example "v1".
+  repeated string contract_versions = 1;
+  string daemon_version = 2;
+  // The last durably committed change position.
+  uint64 position = 3;
+  // True once the store is open, recovered and serving reads.
+  bool ready = 4;
+  uint64 resource_count = 5;
+  uint64 relationship_count = 6;
+  // Opaque, stable for the life of the installation's graph store.
+  string installation_id = 7;
+  string root_scope_id = 8;
+}
+
+message CreateScopeRequest {
+  Actor actor = 1;
+  string idempotency_key = 2;
+  // The parent scope. Empty means directly under the installation root.
+  string parent_id = 3;
+  string name = 4;
+  string kind = 5;
+}
+
+message MoveScopeRequest {
+  Actor actor = 1;
+  string idempotency_key = 2;
+  string scope_id = 3;
+  string new_parent_id = 4;
+  // The revision the caller read. A different stored revision is ABORTED.
+  uint64 expected_revision = 5;
+}
+
+message RenameScopeRequest {
+  Actor actor = 1;
+  string idempotency_key = 2;
+  string scope_id = 3;
+  string new_name = 4;
+  uint64 expected_revision = 5;
+}
+
+message ScopeChange {
+  Scope scope = 1;
+  // The change position at which the change is durable. A read with
+  // ReadOptions.min_position set to this value observes it.
+  uint64 position = 2;
+}
+
+message UpsertSourceRequest {
+  Actor actor = 1;
+  string idempotency_key = 2;
+  // Matched by Source.name. id and revision are ignored on input.
+  Source source = 3;
+}
+
+message SourceChange {
+  Source source = 1;
+  uint64 position = 2;
+}
+
+message ListSourcesRequest {}
+
+message ListSourcesResponse {
+  repeated Source sources = 1;
+}
+
+message GetSourceStatusRequest {
+  // The source id or its name.
+  string source = 1;
+}

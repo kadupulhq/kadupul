@@ -1,0 +1,178 @@
+// SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Kadupul Graph contract, version 1: resources, relationships, aliases,
+// administrative scopes and sources.
+syntax = "proto3";
+
+package kadupul.graph.v1;
+
+import "kadupul/graph/v1/common.proto";
+
+option php_namespace = "Kadupul\\Graph\\Rpc\\V1";
+option php_metadata_namespace = "Kadupul\\Graph\\Rpc\\V1\\Metadata";
+
+// One property of a resource or relationship at the read's time selection.
+message Property {
+  // The name the registered schema gives the property, for example
+  // "oper-status".
+  string name = 1;
+  Facet facet = 2;
+  PropertyState state = 3;
+  // Set when state is PRESENT or STALE.
+  Value value = 4;
+  Provenance provenance = 5;
+  // When the value became true according to its source.
+  sint64 effective_from_ns = 6;
+  // When Kadupul recorded it.
+  sint64 recorded_at_ns = 7;
+}
+
+// The provider-neutral resource envelope.
+//
+// id is opaque, assigned once by Kadupul and never derived from a hostname,
+// address, index, YANG key or path. Every mutable identifier is an Alias.
+message Resource {
+  // "kr_" followed by 26 lowercase Crockford base32 characters.
+  string id = 1;
+  // "<provider namespace>/<TypeName>", for example
+  // "openconfig.interfaces/Interface".
+  string type = 2;
+  // The provider schema version that interprets the properties.
+  string schema_version = 3;
+  // The administrative scope that governs access. A move changes this value
+  // and never the id.
+  string scope_id = 4;
+  Lifecycle lifecycle = 5;
+  // Increments with every recorded change to this resource.
+  uint64 revision = 6;
+  // The containing resource, when the type is contained by another, for
+  // example an interface in a network node. Empty for top-level resources.
+  string parent_id = 7;
+  // The name that is unique among siblings of one type at one time. It is a
+  // label and may change; it is not identity.
+  string name = 8;
+  repeated Property properties = 9;
+  // Present when ReadOptions.include_aliases is set.
+  repeated Alias aliases = 10;
+  sint64 effective_from_ns = 11;
+  sint64 recorded_at_ns = 12;
+  // The scoped human-readable path at the read's time selection, in the form
+  // "<scope>/<scope>:<collection>/<name>/<collection>/<name>" with each
+  // segment percent-encoded. It changes on rename and move.
+  string path = 13;
+}
+
+// A time-bounded native identifier for a resource.
+//
+// The tuple (provider, authority, scope_id, resource_type, kind, value,
+// incarnation) resolves to at most one resource at one effective time. A
+// reused value with a different incarnation, or after valid_to_ns, may name a
+// different resource and never inherits the earlier one's history.
+message Alias {
+  // Provider namespace that defines the identifier, for example "openconfig"
+  // or "snmp.if-mib".
+  string provider = 1;
+  // Who assigned it: a source id, or the id of the resource whose namespace
+  // contains it (an interface name is assigned within one network node).
+  string authority = 2;
+  string scope_id = 3;
+  string resource_type = 4;
+  // What sort of identifier: "yang-key", "ifIndex", "hostname",
+  // "chassis-id", "target" and so on, as the provider registers them.
+  string kind = 5;
+  string value = 6;
+  // Distinguishes reuse: a boot epoch, a hardware serial, a provider
+  // generation. Empty when the provider has none.
+  string incarnation = 7;
+  sint64 valid_from_ns = 8;
+  // Zero while the alias is current.
+  sint64 valid_to_ns = 9;
+  sint64 recorded_at_ns = 10;
+  string resource_id = 11;
+}
+
+// A directed, typed edge with its own stable identity. Two resources may be
+// joined by several relationships of one type; each has its own id.
+message Relationship {
+  // "ke_" followed by 26 lowercase Crockford base32 characters.
+  string id = 1;
+  // "<provider namespace>/<name>", for example "ietf.network/contains".
+  string type = 2;
+  string source_id = 3;
+  string target_id = 4;
+  Lifecycle lifecycle = 5;
+  uint64 revision = 6;
+  repeated Property properties = 7;
+  Provenance provenance = 8;
+  sint64 effective_from_ns = 9;
+  sint64 recorded_at_ns = 10;
+}
+
+// A node of the single administrative hierarchy used for inherited access
+// and policy. Physical location, network attachment and business ownership
+// are relationships, not scopes.
+message Scope {
+  // "ks_" followed by 26 lowercase Crockford base32 characters.
+  string id = 1;
+  // Empty for the installation root.
+  string parent_id = 2;
+  // Unique among the children of one parent at one time.
+  string name = 3;
+  // What the scope represents, for example "installation", "site",
+  // "aws.account", "azure.subscription", "gcp.project". Informational.
+  string kind = 4;
+  uint64 revision = 5;
+  sint64 effective_from_ns = 6;
+  sint64 recorded_at_ns = 7;
+  // Names from the root to this scope, each percent-encoded, joined by "/".
+  string path = 8;
+}
+
+// A connector instance: one provider implementation pointed at one source
+// of observations within one authorized scope.
+message Source {
+  // "kc_" followed by 26 lowercase Crockford base32 characters.
+  string id = 1;
+  // Operator-chosen label, unique in the installation.
+  string name = 2;
+  // The connector kind, for example "gnmi".
+  string connector = 3;
+  // The scope observations from this source are filed under. A source never
+  // writes outside it.
+  string scope_id = 4;
+  // Where to connect, in the connector's own syntax. Never a credential.
+  string endpoint = 5;
+  // A reference the daemon resolves at run time, for example
+  // "file:gnmi/lab-sw1". The secret itself is never stored in the graph,
+  // returned by any read or written to a log.
+  string credential_ref = 6;
+  bool enabled = 7;
+  // Connector-specific non-secret settings.
+  map<string, string> settings = 8;
+  uint64 revision = 9;
+}
+
+// What a source has delivered and how current it is.
+message SourceStatus {
+  enum Phase {
+    PHASE_UNSPECIFIED = 0;
+    PHASE_DISABLED = 1;
+    PHASE_CONNECTING = 2;
+    // Receiving an initial snapshot; nothing is retired during this phase.
+    PHASE_SYNCHRONIZING = 3;
+    // The snapshot boundary was seen and incremental changes are applied.
+    PHASE_LIVE = 4;
+    // Disconnected or failing; the last error class is recorded.
+    PHASE_DEGRADED = 5;
+  }
+  string source_id = 1;
+  Phase phase = 2;
+  sint64 last_success_ns = 3;
+  sint64 last_full_sync_ns = 4;
+  // The change position of the last observation applied from this source.
+  uint64 last_applied_position = 5;
+  // A class of failure, never a credential, address or payload.
+  string last_error = 6;
+  uint64 resources_observed = 7;
+}

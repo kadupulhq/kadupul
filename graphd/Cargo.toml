@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Kadupul Graph: the Rust workspace. One deployable, kadupul-graphd, plus the
+# libraries it is built from and the tools that test it.
+# Shared dependency versions live here; a crate adds a dependency with
+# `name.workspace = true`. Cargo.lock is committed and CI builds with --locked.
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/kadupulhq/kadupul"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+
+[workspace.dependencies]
+kadupul-gnmi-proto = { path = "crates/kadupul-gnmi-proto" }
+kadupul-graph-proto = { path = "crates/kadupul-graph-proto" }
+prost = "0.14"
+prost-build = "0.14"
+prost-types = "0.14"
+protoc-bin-vendored = "3"
+sha2 = "0.10"
+tonic = "0.14"
+tonic-prost = "0.14"
+tonic-prost-build = "0.14"
+
+[profile.release]
+debug = "line-tables-only"
