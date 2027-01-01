@@ -15,7 +15,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "lib"))
-import kgcommon as kg  # noqa: E402
+import kgcommon as kg
 
 IMAGE = os.environ.get(
     "KADUPUL_GRAPH_GNMIC_IMAGE",
@@ -38,8 +38,8 @@ def main():
     containers = []
     failures = []
     # Split so that licence scanners do not read this line as a notice for this file.
-    report = ["SPDX-" "FileCopyrightText: 2026 The Kadupul project and contributors",
-              "SPDX-" "License-Identifier: GPL-3.0-or-later",
+    report = [("SPDX-" "FileCopyrightText: 2026 The Kadupul project and contributors"),
+              ("SPDX-" "License-Identifier: GPL-3.0-or-later"),
               "Captured by tests/graph/bin/sim-interop; the target address is replaced.", "",
               f"image: {IMAGE}", version.strip(),
               f"host platform: {platform.system()}", ""]

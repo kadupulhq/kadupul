@@ -110,7 +110,7 @@ gnmic --target sw1 -e json_ietf subscribe --mode once --path /interfaces/interfa
 exit: 0
 {
   "source": "<target>",
-  "subscription-name": "default-1798791245",
+  "subscription-name": "default-1798791709",
   "timestamp": 1780315200000000000,
   "time": "2026-06-01T12:00:00Z",
   "prefix": "openconfig:/interfaces/interface[name=Ethernet1]",
@@ -216,7 +216,7 @@ exit: 0
 }
 {
   "source": "<target>",
-  "subscription-name": "default-1798791245",
+  "subscription-name": "default-1798791709",
   "timestamp": 1780315200000000000,
   "time": "2026-06-01T12:00:00Z",
   "prefix": "openconfig:/interfaces/interface[name=Ethernet1/2]",
@@ -344,7 +344,7 @@ gnmic --target sw1 -e json_ietf subscribe --mode stream --stream-mode on-change 
 exit: killed by the script
 {
   "source": "<target>",
-  "subscription-name": "default-1798791246",
+  "subscription-name": "default-1798791709",
   "timestamp": 1780315200000000000,
   "time": "2026-06-01T12:00:00Z",
   "prefix": "openconfig:/interfaces/interface[name=Ethernet1]",
@@ -450,7 +450,7 @@ exit: killed by the script
 }
 {
   "source": "<target>",
-  "subscription-name": "default-1798791246",
+  "subscription-name": "default-1798791709",
   "timestamp": 1780315200000000000,
   "time": "2026-06-01T12:00:00Z",
   "prefix": "openconfig:/interfaces/interface[name=Ethernet1/2]",
@@ -559,7 +559,7 @@ exit: killed by the script
 }
 {
   "source": "<target>",
-  "subscription-name": "default-1798791246",
+  "subscription-name": "default-1798791709",
   "timestamp": 1780315380000000000,
   "time": "2026-06-01T12:03:00Z",
   "prefix": "openconfig:/interfaces",

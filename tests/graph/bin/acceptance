@@ -1,0 +1,644 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Kadupul Graph acceptance harness. See docs/graph/testing.md.
+
+    acceptance phase1              the whole phase 1 check
+    acceptance phase1 --partial    only what needs no daemon or PHP module
+    acceptance phase1 --self-test  prove that the assertions can fail
+"""
+
+import argparse
+import copy
+import json
+import os
+import pathlib
+import re
+import signal
+import stat
+import sys
+import time
+import urllib.parse
+import uuid
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "lib"))
+import kgassert as a
+import kgcommon as kg
+import kgstack
+
+HERE = kg.ROOT / "tests/graph"
+SCENARIO = HERE / "scenarios/phase1.json"
+EXPECTED = HERE / "expected/phase1.json"
+RESULT = HERE / "out/phase1-result.json"
+INTERFACE_TYPE = "openconfig.interfaces/Interface"
+LIST_PATH = "/v1/graph/resources?type=" + urllib.parse.quote(INTERFACE_TYPE, safe="")
+DAEMON_STEPS = [
+    "build kadupul-graphd", "start the daemon and check socket modes",
+    "console: status, scopes, source, grants", "ingest and read through /v1",
+    "access control", "source changes, dropped stream, partial snapshot, deletes",
+    "kill -9 and restart", "read socket refuses GraphAdmin",
+    "TLS and credential path refusals", "secret scan of daemon output and responses",
+]
+
+
+# ---------------------------------------------------------------- self-test
+
+def self_test(expected):
+    """Every assertion function must accept a right answer and refuse a wrong one."""
+    sample = json.loads((HERE / "expected/selftest-response.json").read_text())
+    good, gone = sample["resource"], sample["deleted"]
+    wanted = expected["interfaces"]["Ethernet1"]
+    oper = wanted["properties"][0]
+    down = expected["changes"]["operDown"]
+    removed = expected["changes"]["deleteLeaf"]["property"]
+    not_found = (404, json.dumps(sample["notFound"]).encode())
+    visible = (200, json.dumps(good).encode())
+    nothing = json.dumps({"resources": [], "nextPageToken": ""}).encode()
+    one = json.dumps({"resources": [good]}).encode()
+
+    def mutated(change):
+        clone = copy.deepcopy(good)
+        change(clone)
+        return clone
+
+    def set_value(name, facet, value):
+        def change(resource):
+            for item in resource["properties"]:
+                if item["name"] == name and item["facet"] == facet:
+                    item["value"] = value
+        return mutated(change)
+
+    positives = [(f"accepts {p['name']} {p['facet']}", a.property_is(good, p))
+                 for p in wanted["properties"]]
+    positives += [
+        ("accepts the path", a.equal(wanted["path"], good["path"])),
+        ("finds the resource id", a.truthy(a.resource_id(good), "an id", a.resource_id(good))),
+        ("finds the parent id", a.truthy(a.parent_id(good), "an id", a.parent_id(good))),
+        ("accepts a deleted property", a.property_is(gone, removed)),
+        ("accepts no counters", a.no_property_named(good, expected["forbiddenProperties"])),
+        ("accepts the source time",
+         a.effective_time_is(good, oper, "2026-06-01T12:00:00Z")),
+        ("accepts identical 404s", a.hidden_like_absent(not_found, not_found)),
+        ("accepts an empty list", a.empty_list(200, nothing)),
+        ("accepts clean output", a.contains_none([("log", b"fine")], ["s3cret"])),
+        ("accepts mode 0660", a.socket_mode(0o660)),
+        ("accepts a newer revision", a.newer_revision({"revision": "2"}, {"revision": "3"})),
+        ("accepts a refusal", a.error_status(*not_found, 404, "NOT_FOUND")),
+    ]
+
+    controls = [
+        ("expected oper-status flipped", a.property_is(good, dict(oper, value="DOWN"))),
+        ("configured MTU served as observed",
+         a.property_is(set_value("mtu", "OBSERVED_STATE", "9214"), wanted["properties"][2])),
+        ("uint64 as a JSON number",
+         a.property_is(set_value("mtu", "OBSERVED_STATE", 9000), wanted["properties"][2])),
+        ("boolean as a string",
+         a.property_is(set_value("enabled", "OBSERVED_STATE", "true"), wanted["properties"][5])),
+        ("property missing", a.property_is(good, dict(oper, name="no-such"))),
+        ("state PRESENT where DELETED is required", a.property_is(good, removed)),
+        ("deleted property that keeps a value",
+         a.property_is({"properties": [dict(gone["properties"][0], value="stale")]}, removed)),
+        ("two entries for one property",
+         a.property_is(mutated(lambda r: r["properties"].append(r["properties"][0])), oper)),
+        ("path not percent-encoded",
+         a.equal(expected["interfaces"]["Ethernet1/2"]["path"],
+                 "site-a:nodes/sw1/interfaces/Ethernet1/2")),
+        ("a counter served as a property",
+         a.no_property_named(mutated(lambda r: r["properties"].append(
+             {"name": "in-octets", "facet": "OBSERVED_STATE"})),
+             expected["forbiddenProperties"])),
+        ("effective time one second off",
+         a.effective_time_is(good, oper, down["effectiveTime"])),
+        ("operator-b sees the resource", a.hidden_like_absent(visible, not_found)),
+        ("hidden 404 differs from absent 404",
+         a.hidden_like_absent((404, not_found[1] + b" "), not_found)),
+        ("hidden resource is 403",
+         a.hidden_like_absent((403, not_found[1]), not_found)),
+        ("operator-b gets a non-empty list", a.empty_list(200, one)),
+        ("a leaked password", a.contains_none([("log", b"pw=s3cret")], ["s3cret"])),
+        ("socket mode 0666", a.socket_mode(0o666)),
+        ("revision unchanged", a.newer_revision({"revision": "3"}, {"revision": "3"})),
+        ("request served without a token", a.error_status(*visible, 401, "UNAUTHENTICATED")),
+    ]
+
+    wrong = 0
+    for label, (ok, _, _) in positives:
+        print(f"{'PASS' if ok else 'FAIL'} [SELF] {label}")
+        wrong += not ok
+    for label, (ok, _, _) in controls:
+        print(f"{'PASS' if not ok else 'FAIL'} [CONTROL] {label}: the assertion "
+              f"{'failed as it must' if not ok else 'wrongly passed'}")
+        wrong += ok
+    print(f"self-test: {len(positives)} right answers, {len(controls)} negative controls, "
+          f"{wrong} wrong outcomes")
+    return 1 if wrong or not controls else 0
+
+
+# ------------------------------------------------------------------ the run
+
+class Run:
+    def __init__(self, expected, partial):
+        self.expected = expected
+        self.partial = partial
+        self.record = a.Recorder()
+        self.work = kg.run_dir("kg-accept-")
+        self.cleanups = []
+        self.bodies = []
+        self.tokens = {}
+        self.not_run = []
+        self.versions = {}
+        self.php = kgstack.tool("php")
+
+    def check(self, requirement, description, outcome):
+        return self.record.check(requirement, description, outcome)
+
+    def get(self, who, path):
+        status, body = self.app.get(path, self.tokens.get(who))
+        self.bodies.append((f"response to {who or 'nobody'} for {path}", body))
+        return status, body
+
+    def get_json(self, who, path):
+        status, body = self.get(who, path)
+        if status != 200:
+            raise RuntimeError(f"GET {path} as {who} answered {status}: {body[:300]!r}")
+        return json.loads(body)
+
+    def resource(self, identifier, who="operator-a"):
+        body = self.get_json(who, f"/v1/graph/resources/{identifier}")
+        return body.get("resource", body)
+
+    def interfaces(self, who="operator-a"):
+        listed = self.get_json(who, LIST_PATH)
+        return {r.get("displayName"): r for r in listed["resources"]}
+
+    # Steps common to both modes.
+
+    def build(self):
+        self.sim_binary = kg.cargo_build("kadupul-gnmi-sim")
+        self.daemon_binary = None if self.partial else kg.cargo_build("kadupul-graphd")
+        self.versions.update({
+            "rustc": kg.run(["mise", "exec", "--", "rustc", "-V"], cwd=kg.GRAPHD).stdout.strip(),
+            "php": kg.run([self.php, "-r", "echo PHP_VERSION;"]).stdout,
+            "python": sys.version.split()[0],
+        })
+        self.check("P1-BUILD", "release binaries are built",
+                   a.truthy(self.sim_binary.exists(), "built", str(self.sim_binary)))
+
+    def database(self):
+        self.db = kgstack.Database(self.work, self.php)
+        self.cleanups.append(self.db.stop)
+        self.db.wait()
+        self.db.load()
+        self.check("P1-DB", "cacti.sql is loaded into a disposable database",
+                   a.truthy(self.db.script("user-id", "admin"), "an admin account", None))
+
+    def application(self):
+        self.main = kgstack.Daemon(self.daemon_binary, self.work / "main")
+        self.cleanups.append(self.main.stop)
+        self.app = kgstack.Application(self.work, self.db, self.php, self.main.sockets)
+        self.cleanups.append(self.app.stop)
+
+    def realm(self):
+        named = os.environ.get("KADUPUL_GRAPH_ACCEPT_REALM") or self.expected["graphReadRealm"]
+        if named:
+            return int(named)
+        arrays = (self.app.root / "include/global_arrays.php").read_text()
+        found = re.findall(
+            r"(\d+)\s*=>\s*__\('[^']*(?:Kadupul Graph|Graph Resources|Graph Read)[^']*'\)",
+            arrays)
+        if len(set(found)) == 1:
+            return int(found[0])
+        if self.partial:
+            return None
+        raise RuntimeError(
+            "cannot tell which realm grants graph reads: set KADUPUL_GRAPH_ACCEPT_REALM")
+
+    def accounts(self):
+        realm = self.realm()
+        if realm is None:
+            self.not_run.append("grant the graph-read realm (no such realm in this checkout)")
+        # Only the graph realm: an administrator could hide a scope failure.
+        self.db.script("template", "graphtemplate", *([str(realm)] if realm else []))
+        for name in ("operator-a", "operator-b"):
+            self.app.console("kadupul:user:copy", "graphtemplate", name)
+            self.db.script("activate", name)
+            user = self.db.script("user-id", name)
+            token = self.app.console(
+                "kadupul:user:api-token-create", user, "acceptance", "--days=1").stdout.strip()
+            self.tokens[name] = token
+            self.check("P1-ACCT", f"{name} has an account and an API token",
+                       a.truthy(token.startswith("kadupul_"), "a kadupul_ token",
+                                f"{len(token)} characters"))
+
+    def simulator(self):
+        self.sim = kg.Sim(self.sim_binary, SCENARIO, self.work / "sim")
+        self.cleanups.append(self.sim.stop)
+        self.main.credential(self.main.credentials / "gnmi/sw1.toml", self.sim, self.sim.ca)
+        self.check("P1-SIM", "the simulator is listening with run-time TLS material",
+                   a.truthy(self.sim.ca.exists() and self.sim.other_ca.exists(),
+                            "ca.pem and other-ca.pem", self.sim.address))
+
+    def web(self):
+        self.app.serve()
+        # The description needs a valid token and no realm.
+        status, _ = self.get("operator-a", "/v1/openapi.json")
+        self.check("P1-WEB", "the API answers an authenticated request",
+                   a.equal(200, status))
+        self.check("P1-AUTHN", "a request without a token is refused",
+                   a.error_status(*self.get(None, "/v1/devices"), 401, "UNAUTHENTICATED"))
+
+    def drive(self):
+        """Partial mode: the scenario's changes are accepted by the simulator."""
+        for name, change in self.expected["changes"].items():
+            reply = self.sim.command(**change["command"])
+            self.check("P1-DRIVE", f"the simulator applies {name}",
+                       a.equal(change["command"]["timestamp_ns"], reply["time_ns"]))
+        for command in ({"cmd": "drop_streams"}, {"cmd": "withhold_sync", "entries": 1}):
+            self.sim.command(**command)
+        self.check("P1-DRIVE", "the simulator counts the RPCs it served",
+                   a.equal(0, self.sim.stats()["subscribe"]))
+
+    # Steps that need the daemon and the PHP module.
+
+    def start_daemon(self):
+        self.main.start()
+        for path in self.main.sockets:
+            self.check("P1-SEC-MODE", f"{path.name} has mode 0660",
+                       a.socket_mode(stat.S_IMODE(path.stat().st_mode)))
+
+    def configure(self):
+        status = self.app.console_json("kadupul:graph:status", "--json")
+        self.check("P1-ADMIN", "kadupul:graph:status reports a ready daemon",
+                   a.truthy(status.get("ready") is True, True, status))
+        self.scopes = {}
+        for name in ("site-a", "site-b"):
+            created = self.app.console_json(
+                "kadupul:graph:scope:create", f"--name={name}", "--kind=site", "--json")
+            found = re.search(rf"ks_{a.ID}", json.dumps(created.get("scope", created)))
+            self.check("P1-ADMIN", f"scope {name} is created",
+                       a.truthy(found, "a ks_ identifier", created))
+            self.scopes[name] = found.group(0)
+        self.upsert("sw1", "file:gnmi/sw1.toml", self.scopes["site-a"])
+        for user, scope in (("operator-a", "site-a"), ("operator-b", "site-b")):
+            self.app.console("kadupul:graph:grant:add", f"--user={user}",
+                             f"--scope={self.scopes[scope]}", "--json")
+
+    def upsert(self, name, credential_ref, scope, env=None, check=True):
+        return self.app.console(
+            "kadupul:graph:source:upsert", f"--name={name}", "--connector=gnmi",
+            f"--scope={scope}", f"--endpoint=127.0.0.1:{self.sim.port}",
+            f"--credential-ref={credential_ref}", "--setting", "target=sw1",
+            "--setting", "node_name=sw1", "--json", env=env, check=check)
+
+    def reads(self):
+        wanted = self.expected["interfaces"]
+
+        def listed_when_complete():
+            got = self.interfaces()
+            return got if set(wanted) <= set(got) else None
+
+        found = kg.wait_for(
+            "both interfaces in operator-a's list",
+            listed_when_complete, timeout=90, interval=1)
+        self.check("P1-READ", "operator-a lists exactly the two interfaces",
+                   a.equal(sorted(wanted), sorted(found)))
+        self.ids = {}
+        parents = set()
+        for name, want in wanted.items():
+            identifier = a.resource_id(found[name])
+            self.check("P1-ID", f"{name} has an opaque kr_ identifier",
+                       a.truthy(identifier, "kr_ and 26 characters", found[name]))
+            self.ids[name] = identifier
+            got = self.resource(identifier)
+            self.check("P1-READ", f"{name} by id is the same resource",
+                       a.equal(identifier, a.resource_id(got)))
+            self.check("P1-READ", f"{name} type",
+                       a.equal(self.expected["type"], got.get("type")))
+            self.check("P1-READ", f"{name} displayName", a.equal(name, got.get("displayName")))
+            self.check("P1-PATH", f"{name} path", a.equal(want["path"], got.get("path")))
+            self.check("P1-LIFE", f"{name} lifecycle",
+                       a.equal(want["lifecycle"], a.bare(got.get("lifecycle"), "LIFECYCLE_")))
+            for prop in want["properties"]:
+                self.check("P1-PROP", f"{name} {prop['name']} ({prop['facet']})",
+                           a.property_is(got, prop))
+            self.check("P1-PROP", f"{name} has no counter properties", a.no_property_named(
+                got, self.expected["forbiddenProperties"]))
+            parents.add(a.parent_id(got))
+            resolved = self.get_json(
+                "operator-a", "/v1/graph/resources:resolve?path="
+                + urllib.parse.quote(want["path"], safe=""))
+            self.check("P1-PATH", f"{name} resolves by path to the same id",
+                       a.equal(identifier, a.resource_id(resolved.get("resource", resolved))))
+        self.check("P1-READ", "both interfaces have one parent",
+                   a.truthy(len(parents) == 1 and None not in parents, 1, sorted(map(str, parents))))
+        node = self.resource(parents.pop())
+        self.node_id = a.resource_id(node)
+        self.check("P1-READ", "the parent is the network node sw1",
+                   a.equal(["ietf.network/Node", "sw1"],
+                           [node.get("type"), node.get("displayName")]))
+
+    def absent_id(self):
+        """A well-formed identifier that names nothing: a fresh UUIDv7."""
+        value = int(time.time() * 1000) << 80 | 0x7 << 76 | 0x2 << 62 \
+            | uuid.uuid4().int & ((0xFFF << 64) | (1 << 62) - 1)
+        digits = "0123456789abcdefghjkmnpqrstvwxyz"
+        return "kr_" + "".join(digits[value >> shift & 31] for shift in range(125, -1, -5))
+
+    def access(self):
+        absent = self.get("operator-b", f"/v1/graph/resources/{self.absent_id()}")
+        for label, identifier in (*self.ids.items(), ("the node", self.node_id)):
+            hidden = self.get("operator-b", f"/v1/graph/resources/{identifier}")
+            self.check("P1-ACCESS", f"operator-b gets for {label} what an absent id gets",
+                       a.hidden_like_absent(hidden, absent))
+        for name, want in self.expected["interfaces"].items():
+            quoted = urllib.parse.quote(want["path"], safe="")
+            hidden = self.get("operator-b", f"/v1/graph/resources:resolve?path={quoted}")
+            missing = self.get("operator-b",
+                               f"/v1/graph/resources:resolve?path={quoted}-absent")
+            self.check("P1-ACCESS", f"operator-b cannot resolve the path of {name}",
+                       a.hidden_like_absent(hidden, missing))
+        self.check("P1-ACCESS", "operator-b lists nothing",
+                   a.empty_list(*self.get("operator-b", LIST_PATH)))
+        self.check("P1-AUTHN", "a graph read without a token is refused", a.error_status(
+            *self.get(None, LIST_PATH), 401, "UNAUTHENTICATED"))
+
+    def await_property(self, identifier, wanted):
+        def probe():
+            got = self.resource(identifier)
+            return got if a.property_is(got, wanted)[0] else None
+        try:
+            return kg.wait_for(f"{wanted['name']} to be {wanted.get('value', wanted['state'])}",
+                               probe, timeout=60, interval=0.5)
+        except TimeoutError:
+            # Let the assertion report what is served instead.
+            return self.resource(identifier)
+
+    def change(self, name):
+        change = self.expected["changes"][name]
+        identifier = self.ids[change["interface"]]
+        before = self.resource(identifier)
+        self.sim.command(**change["command"])
+        after = self.await_property(identifier, change["property"])
+        self.check("P1-INGEST", f"{name}: the new value is served",
+                   a.property_is(after, change["property"]))
+        self.check("P1-REV", f"{name}: the revision is newer", a.newer_revision(before, after))
+        if "effectiveTime" in change:
+            self.check("P1-TIME", f"{name}: effectiveTime is the source timestamp",
+                       a.effective_time_is(after, change["property"], change["effectiveTime"]))
+        return after
+
+    def streams(self):
+        return self.sim.stats()["subscribe_stream"]
+
+    def reconnect(self, command):
+        before = self.streams()
+        self.sim.command(**command)
+        kg.wait_for("the connector to subscribe again", lambda: self.streams() > before,
+                    timeout=90)
+
+    def still_there(self, why):
+        time.sleep(3)
+        got = self.interfaces()
+        self.check("P1-NODELETE", f"{why}: both interfaces keep their ids and stay ACTIVE",
+                   a.equal(
+                       {n: [i, "ACTIVE"] for n, i in sorted(self.ids.items())},
+                       {n: [a.resource_id(r), a.bare(r.get("lifecycle"), "LIFECYCLE_")]
+                        for n, r in sorted(got.items())}))
+
+    def changes(self):
+        self.change("operDown")
+        self.reconnect({"cmd": "drop_streams"})
+        self.still_there("after a dropped stream")
+        self.sim.command(cmd="withhold_sync", entries=1)
+        self.reconnect({"cmd": "drop_streams"})
+        self.still_there("after a snapshot without sync_response")
+        self.reconnect({"cmd": "drop_streams"})
+
+        leaf = self.expected["changes"]["deleteLeaf"]
+        after = self.change("deleteLeaf")
+        self.check("P1-FACET", "deleting the configured leaf leaves the observed one",
+                   a.property_is(after, leaf["untouched"]))
+
+        gone = self.expected["changes"]["deleteInterface"]
+        identifier = self.ids[gone["interface"]]
+        before = self.resource(identifier)
+        self.sim.command(**gone["command"])
+
+        def deleted():
+            got = self.resource(identifier)
+            return got if a.bare(got.get("lifecycle"), "LIFECYCLE_") == "DELETED" else None
+
+        try:
+            after = kg.wait_for("the interface to be DELETED", deleted, timeout=60)
+        except TimeoutError:
+            after = self.resource(identifier)
+        self.check("P1-LIFE", "an explicitly deleted interface has lifecycle DELETED",
+                   a.equal(gone["lifecycle"], a.bare(after.get("lifecycle"), "LIFECYCLE_")))
+        self.check("P1-REV", "deleteInterface: the revision is newer",
+                   a.newer_revision(before, after))
+        self.check("P1-LIFE", "the list no longer includes the deleted interface",
+                   a.equal(["Ethernet1"], sorted(self.interfaces())))
+
+    def served(self):
+        """What a restart must not change, and the read position."""
+        state = {}
+        for name, identifier in sorted(self.ids.items()):
+            got = self.resource(identifier)
+            state[name] = {
+                "id": a.resource_id(got), "path": got.get("path"),
+                "lifecycle": got.get("lifecycle"), "revision": a.revision(got),
+                "properties": sorted(
+                    [n, f, p.get("state"), json.dumps(a.plain(p.get("value")))]
+                    for (n, f), p in a.properties(got).items()),
+            }
+        return state, a.position(self.get_json("operator-a", LIST_PATH))
+
+    def restart(self):
+        before, position = self.served()
+        self.check("P1-DUR", "a read reports its change position",
+                   a.truthy(position, "a positive integer", position))
+        streams = self.streams()
+        self.main.kill()
+        self.main.start()
+        kg.wait_for("the API after the restart",
+                    lambda: self.get("operator-a", LIST_PATH)[0] == 200, timeout=60)
+        after, later = self.served()
+        # The revision may grow when the resynchronization records something.
+        for name in before:
+            for key in ("id", "path", "lifecycle", "properties"):
+                self.check("P1-DUR", f"after kill -9, {name} has the same {key}",
+                           a.equal(before[name][key], after[name][key]))
+            self.check("P1-DUR", f"after kill -9, {name}'s revision did not go back",
+                       a.truthy(after[name]["revision"] >= before[name]["revision"],
+                                before[name]["revision"], after[name]["revision"]))
+        self.check("P1-DUR", "the read position did not go backwards",
+                   a.truthy(later is not None and later >= position, position, later))
+        kg.wait_for("the connector to resume", lambda: self.streams() > streams, timeout=90)
+        self.change("afterRestart")
+
+    def admin_boundary(self):
+        method = "/kadupul.graph.v1.GraphAdmin/GetStatus"
+        self.check("P1-SEC-ADMIN", "the admin socket serves GraphAdmin (control)",
+                   a.equal(0, kgstack.grpc_web_status(self.main.admin_socket, method)))
+        status = kgstack.grpc_web_status(self.main.read_socket, method)
+        self.check("P1-SEC-ADMIN", "the read socket refuses GraphAdmin",
+                   a.truthy(status in (7, 12), "UNIMPLEMENTED or PERMISSION_DENIED", status))
+
+    def refusals(self):
+        """A second daemon, alone with the simulator, that must never get in."""
+        self.main.stop()
+        daemon = kgstack.Daemon(self.daemon_binary, self.work / "neg", "graphd-neg")
+        self.cleanups.append(daemon.stop)
+        daemon.credential(daemon.credentials / "gnmi/sw1.toml", self.sim, self.sim.other_ca)
+        # Valid credentials just outside credentials_dir: following the path
+        # would work, and would show in the simulator's counters.
+        daemon.credential(daemon.directory / "outside.toml", self.sim, self.sim.ca)
+        os.symlink(daemon.directory / "outside.toml", daemon.credentials / "gnmi/link.toml")
+        daemon.start()
+        env = daemon.environment
+        scope = re.search(rf"ks_{a.ID}", json.dumps(self.app.console_json(
+            "kadupul:graph:scope:create", "--name=neg", "--kind=site", "--json",
+            env=env))).group(0)
+        before = self.sim.stats()
+        self.upsert("sw1", "file:gnmi/sw1.toml", scope, env=env)
+        accepted = [name for name, ref in (("escape", "file:../outside.toml"),
+                                           ("escape-link", "file:gnmi/link.toml"))
+                    if self.upsert(name, ref, scope, env=env, check=False).returncode == 0]
+
+        def status(name):
+            reply = self.app.console_json(
+                "kadupul:graph:source:status", name, "--json", env=env)
+            return reply.get("status", reply)
+
+        def degraded(name):
+            got = status(name)
+            return got if "DEGRADED" in str(got.get("phase", "")).upper() else None
+
+        def error_class(got):
+            return got.get("lastError") or got.get("last_error") or got.get("errorClass")
+
+        for name in ["sw1", *accepted]:
+            try:
+                got = kg.wait_for(f"{name} to degrade", lambda n=name: degraded(n), timeout=60)
+            except TimeoutError:
+                got = status(name)
+            self.check("P1-SEC-CRED", f"source {name} is DEGRADED",
+                       a.truthy("DEGRADED" in str(got.get("phase", "")).upper(),
+                                "DEGRADED", got.get("phase")))
+            if name == "sw1":
+                self.check("P1-SEC-TLS", "the error class of an untrusted certificate is tls",
+                           a.equal("tls", error_class(got)))
+        time.sleep(5)
+        after = self.sim.stats()
+        for key in ("capabilities", "subscribe", "get"):
+            self.check("P1-SEC-TLS", f"no {key} RPC reached the simulator",
+                       a.equal(before[key], after[key]))
+        count = self.app.console_json("kadupul:graph:status", "--json", env=env)
+        count = count.get("resourceCount", count.get("resource_count", 0))
+        self.check("P1-SEC-TLS", "the daemon ingested nothing", a.equal(0, int(count)))
+        daemon.stop()
+
+    def secret_scan(self):
+        secrets = [self.sim.password, *self.tokens.values()]
+        # Everything the run wrote, except the files that are meant to hold a
+        # secret and the copied application sources.
+        skip = {self.sim.password_file}
+        blobs = list(self.bodies)
+        for path in self.work.rglob("*"):
+            relative = path.relative_to(self.work)
+            if (not path.is_file() or path.is_symlink() or path in skip
+                    or "credentials" in relative.parts or path.name == "outside.toml"):
+                continue
+            if relative.parts[0] == "app" and relative.parts[1:2] not in (("log",), ("var",)):
+                continue
+            blobs.append((str(relative), path.read_bytes()))
+        self.check("P1-SEC-LOG", "no log, data file or response holds a password or token",
+                   a.contains_none(blobs, secrets))
+        self.check("P1-SEC-LOG", "the daemon log was part of the scan", a.truthy(
+            any(label == "main/graphd.log" for label, _ in blobs), "main/graphd.log", None))
+
+    def steps(self):
+        common = [self.build, self.database, self.application, self.accounts, self.simulator]
+        if self.partial:
+            self.not_run += DAEMON_STEPS
+            return common + [self.web, self.drive]
+        return common + [self.start_daemon, self.web, self.configure, self.reads, self.access,
+                         self.changes, self.restart, self.admin_boundary, self.refusals,
+                         self.secret_scan]
+
+    def execute(self):
+        steps = self.steps()
+        for index, step in enumerate(steps):
+            print(f"-- {step.__name__}", flush=True)
+            try:
+                step()
+            except Exception as error:  # a step that cannot finish is a failure
+                self.check("P1-STEP", f"step {step.__name__} completes",
+                           (False, "completion", f"{type(error).__name__}: {error}"[:4000]))
+                self.not_run += [s.__name__ for s in steps[index + 1:]]
+                break
+
+    def close(self, keep):
+        for cleanup in reversed(self.cleanups):
+            try:
+                cleanup()
+            except Exception as error:
+                print(f"cleanup failed: {error}", file=sys.stderr)
+        if not keep:
+            kg.remove_tree(self.work)
+            return
+        # Logs stay; files that hold a secret do not.
+        for path in [self.work / "sim/password", self.work / "sim/server.key",
+                     self.work / "app/include/config.php",
+                     *self.work.glob("*/credentials/gnmi/*.toml"),
+                     *self.work.glob("*/outside.toml")]:
+            path.unlink(missing_ok=True)
+        kg.remove_tree(self.work / "app/include/vendor")
+        print(f"logs kept in {self.work}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("phase", choices=["phase1"])
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--self-test", action="store_true")
+    mode.add_argument("--partial", action="store_true")
+    parser.add_argument("--keep", action="store_true", help="keep the run directory")
+    arguments = parser.parse_args()
+    expected = json.loads(EXPECTED.read_text())
+    if arguments.self_test:
+        return self_test(expected)
+
+    # A terminated run still removes its containers and processes.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    run = Run(expected, arguments.partial)
+    finished = False
+    try:
+        run.execute()
+        finished = True
+    finally:
+        passed = finished and run.record.results and not run.record.failed
+        run.close(arguments.keep or not passed)
+        outcome = ("partial-pass" if arguments.partial else "pass") if passed else "fail"
+        RESULT.parent.mkdir(exist_ok=True)
+        RESULT.write_text(json.dumps({
+            "phase": 1,
+            "mode": "partial" if arguments.partial else "full",
+            "status": outcome,
+            "commit": kg.run(["git", "-C", kg.ROOT, "rev-parse", "HEAD"]).stdout.strip(),
+            "uncommittedChanges": bool(kg.run(
+                ["git", "-C", kg.ROOT, "status", "--porcelain", "-uno"]).stdout),
+            "command": ["tests/graph/bin/acceptance", *sys.argv[1:]],
+            "tools": run.versions,
+            "assertions": run.record.results,
+            "notRun": run.not_run,
+        }, indent=2, default=str) + "\n")
+        print(f"{outcome.upper()}: {len(run.record.results)} assertions, "
+              f"{len(run.record.failed)} failed, {len(run.not_run)} steps not run; "
+              f"result in {RESULT.relative_to(kg.ROOT)}")
+    return 0 if passed else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
