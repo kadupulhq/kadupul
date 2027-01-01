@@ -135,10 +135,17 @@ impl Batcher {
     }
 
     fn batch(&mut self, scan: ScanMarker, resources: Vec<ResourceObservation>) -> ObservationBatch {
-        // The generation and the receive time are left out: the same source
-        // data sent again after a reconnect must produce the same key.
+        // A key names one delivery. A snapshot batch includes its generation:
+        // were a later enumeration of the same data dropped as a duplicate,
+        // the engine would see nothing reported in it. The receive time is
+        // left out, and a retry sends the batch unchanged.
         let mut hash = Sha256::new();
         text(&mut hash, &self.source_id);
+        if let ScanMarker::SnapshotPart { generation }
+        | ScanMarker::SnapshotComplete { generation, .. } = &scan
+        {
+            number(&mut hash, *generation);
+        }
         for resource in &resources {
             observation(&mut hash, resource);
         }

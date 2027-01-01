@@ -151,31 +151,35 @@ async fn interrupted_snapshot_deletes_nothing_and_resynchronizes() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-async fn replayed_data_has_the_same_keys() {
+async fn a_key_names_one_delivery() {
     let mut first = three_interfaces();
     first.push(Step::End);
-    let mut changed = three_interfaces();
-    changed[0] = send(update(100, vec![oper("eth0", "DOWN")]));
-    changed.push(Step::End);
-    // The third snapshot differs only in a part, not in the closing batch.
-    let fixture = Fixture::new(vec![first.clone(), first, changed]).await;
+    // Then the same data again, followed by one update sent twice.
+    let mut second = three_interfaces();
+    second.push(send(update(200, vec![oper("eth2", "UP")])));
+    second.push(send(update(200, vec![oper("eth2", "UP")])));
+    let fixture = Fixture::new(vec![first, second]).await;
     let mut limits = limits();
     limits.batch = 2;
-    let running = start(fixture.config(), limits, Sink::default());
+    let sink = Sink::default();
+    *sink.errors.lock().unwrap() = [Some(SinkError::Backpressure)].into();
+    let running = start(fixture.config(), limits, sink);
     let batches = batches(&running, 9).await;
-    let keys: Vec<_> = batches.iter().map(|b| b.idempotency_key.clone()).collect();
 
-    assert_eq!(keys[..3], keys[3..6]);
-    assert_ne!(keys[0], keys[6]);
-    assert_eq!(keys[1], keys[7]);
-    assert_ne!(
-        keys[2], keys[8],
-        "the closing batch covers the whole snapshot"
-    );
+    assert_eq!(batches[0], batches[1], "a retry keeps its key");
+    let (earlier, later) = (&batches[1..4], &batches[4..7]);
+    for (a, b) in earlier.iter().zip(later) {
+        assert_ne!(a.idempotency_key, b.idempotency_key);
+        assert_eq!(a.resources, b.resources);
+    }
     assert!(matches!(
-        batches[5].scan,
+        later[2].scan,
         ScanMarker::SnapshotComplete { generation: 2, .. }
     ));
+    // A delta's key comes from its content alone, so the engine may drop a
+    // true repeat.
+    assert_eq!(batches[7].scan, ScanMarker::Delta);
+    assert_eq!(batches[7].idempotency_key, batches[8].idempotency_key);
 }
 
 #[tokio::test(flavor = "multi_thread")]
