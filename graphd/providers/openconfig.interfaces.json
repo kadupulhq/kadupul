@@ -3,9 +3,9 @@
   "provider": {
     "namespace": "openconfig.interfaces",
     "title": "OpenConfig interfaces",
-    "currentSchemaVersion": "1",
+    "currentSchemaVersion": "phase1",
     "supportedSchemaVersions": [
-      "1"
+      "phase1"
     ],
     "upstreamReference": "openconfig/public commit 966c94ea195b33f7d597e438cd667bf1e98fe15c, openconfig-interfaces 3.11.1 (revision 2026-10-05), openconfig-transport-types 1.6.0 for loopback-mode-type",
     "license": "Apache-2.0"
@@ -13,7 +13,7 @@
   "resourceTypes": [
     {
       "type": "openconfig.interfaces/Interface",
-      "schemaVersion": "1",
+      "schemaVersion": "phase1",
       "collection": "interfaces",
       "parentType": "ietf.network/Node",
       "properties": [

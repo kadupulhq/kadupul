@@ -203,7 +203,7 @@ pub fn interfaces(source: &str, batch_key: &str, values: &[u64]) -> ObservationB
     let upsert = |key, parent, name: &str, properties| ResourceObservation {
         key,
         other_aliases: Vec::new(),
-        schema_version: "1".into(),
+        schema_version: "phase1".into(),
         parent,
         observed_at_ns: 100,
         change: ResourceChange::Upsert {

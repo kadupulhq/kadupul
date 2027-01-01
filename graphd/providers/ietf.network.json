@@ -3,15 +3,15 @@
   "provider": {
     "namespace": "ietf.network",
     "title": "IETF network topology",
-    "currentSchemaVersion": "1",
+    "currentSchemaVersion": "phase1",
     "supportedSchemaVersions": [
-      "1"
+      "phase1"
     ]
   },
   "resourceTypes": [
     {
       "type": "ietf.network/Node",
-      "schemaVersion": "1",
+      "schemaVersion": "phase1",
       "collection": "nodes",
       "aliasKinds": [
         "target"
