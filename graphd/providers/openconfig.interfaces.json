@@ -1,0 +1,222 @@
+{
+  "$schema": "../../docs/schemas/graph-provider-manifest.v1.schema.json",
+  "provider": {
+    "namespace": "openconfig.interfaces",
+    "title": "OpenConfig interfaces",
+    "currentSchemaVersion": "phase1",
+    "supportedSchemaVersions": [
+      "phase1"
+    ],
+    "upstreamReference": "openconfig/public commit 966c94ea195b33f7d597e438cd667bf1e98fe15c, openconfig-interfaces 3.11.1 (revision 2026-10-05), openconfig-transport-types 1.6.0 for loopback-mode-type",
+    "license": "Apache-2.0"
+  },
+  "resourceTypes": [
+    {
+      "type": "openconfig.interfaces/Interface",
+      "schemaVersion": "phase1",
+      "collection": "interfaces",
+      "parentType": "ietf.network/Node",
+      "properties": [
+        {
+          "name": "name",
+          "valueType": "string",
+          "facets": [
+            "REPORTED_CONFIG"
+          ],
+          "schemaPath": "/interfaces/interface/config/name",
+          "binding": "exact",
+          "description": "The name of the interface."
+        },
+        {
+          "name": "type",
+          "valueType": "enum",
+          "facets": [
+            "REPORTED_CONFIG"
+          ],
+          "schemaPath": "/interfaces/interface/config/type",
+          "binding": "exact",
+          "description": "The type of the interface: a module-qualified identity derived from ietf-interfaces interface-type."
+        },
+        {
+          "name": "mtu",
+          "valueType": "uint64",
+          "facets": [
+            "REPORTED_CONFIG"
+          ],
+          "unit": "octets",
+          "schemaPath": "/interfaces/interface/config/mtu",
+          "binding": "exact",
+          "description": "The maximum transmission unit. uint16 in the model."
+        },
+        {
+          "name": "loopback-mode",
+          "valueType": "enum",
+          "facets": [
+            "REPORTED_CONFIG"
+          ],
+          "enumValues": [
+            "NONE",
+            "FACILITY",
+            "TERMINAL",
+            "ASIC_PHY_LOCAL",
+            "ASIC_PHY_REMOTE",
+            "ASIC_MAC_LOCAL",
+            "ASIC_MAC_REMOTE"
+          ],
+          "schemaPath": "/interfaces/interface/config/loopback-mode",
+          "binding": "exact",
+          "description": "The loopback applied to the interface."
+        },
+        {
+          "name": "description",
+          "valueType": "string",
+          "facets": [
+            "REPORTED_CONFIG"
+          ],
+          "schemaPath": "/interfaces/interface/config/description",
+          "binding": "exact",
+          "description": "A textual description of the interface."
+        },
+        {
+          "name": "enabled",
+          "valueType": "bool",
+          "facets": [
+            "REPORTED_CONFIG"
+          ],
+          "schemaPath": "/interfaces/interface/config/enabled",
+          "binding": "exact",
+          "description": "The configured, desired state of the interface."
+        },
+        {
+          "name": "name",
+          "valueType": "string",
+          "facets": [
+            "OBSERVED_STATE"
+          ],
+          "schemaPath": "/interfaces/interface/state/name",
+          "binding": "exact",
+          "description": "The name of the interface."
+        },
+        {
+          "name": "type",
+          "valueType": "enum",
+          "facets": [
+            "OBSERVED_STATE"
+          ],
+          "schemaPath": "/interfaces/interface/state/type",
+          "binding": "exact",
+          "description": "The type of the interface: a module-qualified identity derived from ietf-interfaces interface-type."
+        },
+        {
+          "name": "mtu",
+          "valueType": "uint64",
+          "facets": [
+            "OBSERVED_STATE"
+          ],
+          "unit": "octets",
+          "schemaPath": "/interfaces/interface/state/mtu",
+          "binding": "exact",
+          "description": "The maximum transmission unit. uint16 in the model."
+        },
+        {
+          "name": "loopback-mode",
+          "valueType": "enum",
+          "facets": [
+            "OBSERVED_STATE"
+          ],
+          "enumValues": [
+            "NONE",
+            "FACILITY",
+            "TERMINAL",
+            "ASIC_PHY_LOCAL",
+            "ASIC_PHY_REMOTE",
+            "ASIC_MAC_LOCAL",
+            "ASIC_MAC_REMOTE"
+          ],
+          "schemaPath": "/interfaces/interface/state/loopback-mode",
+          "binding": "exact",
+          "description": "The loopback applied to the interface."
+        },
+        {
+          "name": "description",
+          "valueType": "string",
+          "facets": [
+            "OBSERVED_STATE"
+          ],
+          "schemaPath": "/interfaces/interface/state/description",
+          "binding": "exact",
+          "description": "A textual description of the interface."
+        },
+        {
+          "name": "enabled",
+          "valueType": "bool",
+          "facets": [
+            "OBSERVED_STATE"
+          ],
+          "schemaPath": "/interfaces/interface/state/enabled",
+          "binding": "exact",
+          "description": "The configured, desired state of the interface."
+        },
+        {
+          "name": "ifindex",
+          "valueType": "uint64",
+          "facets": [
+            "OBSERVED_STATE"
+          ],
+          "schemaPath": "/interfaces/interface/state/ifindex",
+          "binding": "exact",
+          "description": "The system-assigned number of the interface, which corresponds to ifIndex. uint32 in the model."
+        },
+        {
+          "name": "admin-status",
+          "valueType": "enum",
+          "facets": [
+            "OBSERVED_STATE"
+          ],
+          "enumValues": [
+            "UP",
+            "DOWN",
+            "TESTING"
+          ],
+          "schemaPath": "/interfaces/interface/state/admin-status",
+          "binding": "exact",
+          "description": "The administrative state of the interface."
+        },
+        {
+          "name": "oper-status",
+          "valueType": "enum",
+          "facets": [
+            "OBSERVED_STATE"
+          ],
+          "enumValues": [
+            "UP",
+            "DOWN",
+            "TESTING",
+            "UNKNOWN",
+            "DORMANT",
+            "NOT_PRESENT",
+            "LOWER_LAYER_DOWN"
+          ],
+          "schemaPath": "/interfaces/interface/state/oper-status",
+          "binding": "exact",
+          "description": "The current operational state of the interface."
+        },
+        {
+          "name": "last-change",
+          "valueType": "uint64",
+          "facets": [
+            "OBSERVED_STATE"
+          ],
+          "unit": "nanoseconds",
+          "schemaPath": "/interfaces/interface/state/last-change",
+          "binding": "exact",
+          "description": "When the operational state last changed, relative to the Unix epoch. timeticks64, an unsigned 64-bit integer, in the model."
+        }
+      ],
+      "aliasKinds": [
+        "yang-key"
+      ],
+      "description": "One entry of the openconfig-interfaces list /interfaces/interface."
+    }
+  ]
+}
