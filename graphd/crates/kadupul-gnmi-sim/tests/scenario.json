@@ -1,0 +1,19 @@
+{
+  "description": "Two interfaces for the simulator's own tests.",
+  "start_time_ns": "1780315200000000000",
+  "models": [{"name": "openconfig-interfaces", "organization": "OpenConfig working group", "version": "3.11.1"}],
+  "system": {"boot-time": "1780000000000000000"},
+  "interfaces": [
+    {
+      "name": "Ethernet1",
+      "config": {"name": "Ethernet1", "type": "iana-if-type:ethernetCsmacd", "mtu": 9214, "description": "uplink", "enabled": true},
+      "state": {"name": "Ethernet1", "mtu": 9000, "oper-status": "UP", "ifindex": 1,
+                "counters": {"in-octets": "18446744073709551615", "out-octets": "9007199254740993"}}
+    },
+    {
+      "name": "Ethernet1/2",
+      "config": {"name": "Ethernet1/2", "enabled": false},
+      "state": {"name": "Ethernet1/2", "oper-status": "DOWN", "ifindex": 2}
+    }
+  ]
+}
