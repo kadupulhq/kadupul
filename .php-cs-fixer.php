@@ -29,7 +29,8 @@
 
 $finder = PhpCsFixer\Finder::create()
     ->in(__DIR__)
-    ->exclude(['include/vendor', 'tests/Fixtures']);
+    // graphd/gen is protoc output; it is regenerated, never edited.
+    ->exclude(['graphd/gen', 'include/vendor', 'tests/Fixtures']);
 
 return (new PhpCsFixer\Config())
     ->setRules([
