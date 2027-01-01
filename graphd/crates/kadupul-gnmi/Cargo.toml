@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+[package]
+name = "kadupul-gnmi"
+description = "Read-only gNMI client and OpenConfig interface connector for Kadupul Graph"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+fastrand = "2"
+kadupul-gnmi-proto.workspace = true
+kadupul-graph-core = { path = "../kadupul-graph-core" }
+rustls = { version = "0.23", default-features = false, features = ["std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2.workspace = true
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+tokio-stream = "0.1"
+tokio-util = "0.7"
+toml = "1"
+tonic = { workspace = true, features = ["tls-aws-lc"] }
+tracing = "0.1"
+
+[dev-dependencies]
+rcgen = "0.14"
+tempfile = "3"
+tokio = { version = "1", features = ["net", "rt-multi-thread"] }
+tokio-stream = { version = "0.1", features = ["net"] }
+
+[lints]
+workspace = true
