@@ -24,7 +24,10 @@ use tonic::{Request, Response, Status, Streaming};
 use crate::path::{Elem, covers, from_proto, overlaps, to_proto};
 use crate::render::{Style, entity, notifications};
 use crate::schema::{PathError, check};
-use crate::sim::{Change, Event, Leaf, Leaves, NextSubscription, Sim};
+use crate::sim::{
+    Change, Event, Leaf, Leaves, NextSubscription, REMEMBERED_SUBSCRIPTIONS, Sim, SubscribeRecord,
+    SubscribedPath,
+};
 
 /// The only origin the simulator serves; an unset origin means this one.
 pub const ORIGIN: &str = "openconfig";
@@ -353,6 +356,13 @@ impl Stream {
         let Some(SubRequest::Subscribe(list)) = first.request else {
             return Err(Status::invalid_argument("no subscription exists on this RPC").into());
         };
+        {
+            let mut state = self.target.sim.lock();
+            if state.subscriptions.len() == REMEMBERED_SUBSCRIPTIONS {
+                state.subscriptions.remove(0);
+            }
+            state.subscriptions.push(record(&list));
+        }
         let (mode, style, patterns) = self.accept(&list)?;
         let (mut events, timed) = {
             // Subscribed before the snapshot, so no change is missed. A change
@@ -580,6 +590,48 @@ impl Stream {
             }
         }
         all
+    }
+}
+
+fn record(list: &SubscriptionList) -> SubscribeRecord {
+    let text = |path: Option<&Path>| {
+        path.map_or_else(String::new, |p| {
+            p.elem
+                .iter()
+                .map(|e| {
+                    let keys: BTreeMap<_, _> = e.key.iter().collect();
+                    let keys: String = keys.iter().map(|(k, v)| format!("[{k}={v}]")).collect();
+                    format!("{}{keys}", e.name)
+                })
+                .collect::<Vec<_>>()
+                .join("/")
+        })
+    };
+    let prefix = list.prefix.as_ref();
+    SubscribeRecord {
+        mode: list.mode().as_str_name().to_owned(),
+        encoding: list.encoding().as_str_name().to_owned(),
+        prefix_origin: prefix.map(|p| p.origin.clone()).unwrap_or_default(),
+        prefix_target: prefix.map(|p| p.target.clone()).unwrap_or_default(),
+        prefix_path: text(prefix),
+        subscriptions: list
+            .subscription
+            .iter()
+            .map(|s| SubscribedPath {
+                origin: s
+                    .path
+                    .as_ref()
+                    .map(|p| p.origin.clone())
+                    .unwrap_or_default(),
+                target: s
+                    .path
+                    .as_ref()
+                    .map(|p| p.target.clone())
+                    .unwrap_or_default(),
+                path: text(s.path.as_ref()),
+                mode: s.mode().as_str_name().to_owned(),
+            })
+            .collect(),
     }
 }
 

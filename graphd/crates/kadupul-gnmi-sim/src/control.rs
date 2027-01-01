@@ -52,6 +52,7 @@ enum Command {
         notifications: u64,
     },
     Stats,
+    Subscriptions,
 }
 
 /// Applies one command line and returns the reply.
@@ -99,6 +100,14 @@ fn run(sim: &Sim, line: &str) -> Result<Value, String> {
             let mut state = sim.lock();
             state.next.close_after = Some(notifications);
             state.now_ns
+        }
+        Command::Subscriptions => {
+            let state = sim.lock();
+            return Ok(json!({
+                "ok": true,
+                "time_ns": state.now_ns.to_string(),
+                "subscriptions": state.subscriptions,
+            }));
         }
         Command::Stats => {
             let state = sim.lock();

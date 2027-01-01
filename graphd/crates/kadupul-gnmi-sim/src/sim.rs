@@ -57,6 +57,30 @@ pub struct Stats {
     pub notifications_sent: u64,
 }
 
+/// One path of a subscription, as it arrived.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+pub struct SubscribedPath {
+    pub origin: String,
+    pub target: String,
+    /// Path element names and keys, for example `interfaces/interface`.
+    pub path: String,
+    pub mode: String,
+}
+
+/// A `SubscriptionList` as it arrived, before it was checked.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+pub struct SubscribeRecord {
+    pub mode: String,
+    pub encoding: String,
+    pub prefix_origin: String,
+    pub prefix_target: String,
+    pub prefix_path: String,
+    pub subscriptions: Vec<SubscribedPath>,
+}
+
+/// How many subscription requests are remembered.
+pub const REMEMBERED_SUBSCRIPTIONS: usize = 32;
+
 /// Behaviour armed for the next subscription only.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct NextSubscription {
@@ -73,6 +97,8 @@ pub struct State {
     pub step_ns: i64,
     pub stats: Stats,
     pub next: NextSubscription,
+    /// The latest subscription requests, oldest first.
+    pub subscriptions: Vec<SubscribeRecord>,
 }
 
 #[derive(Debug)]
@@ -109,6 +135,7 @@ impl Sim {
                 step_ns: step,
                 stats: Stats::default(),
                 next: NextSubscription::default(),
+                subscriptions: Vec::new(),
             }),
             events,
         }))

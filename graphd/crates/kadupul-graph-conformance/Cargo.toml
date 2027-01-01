@@ -23,6 +23,13 @@ base64 = "0.22"
 # contract's own descriptors, independently of the typed code under test.
 prost-reflect = { version = "0.16", features = ["serde"] }
 protoc-bin-vendored.workspace = true
+# tests/connector_sim.rs: the gNMI connector against the simulator.
+kadupul-gnmi = { path = "../kadupul-gnmi" }
+kadupul-gnmi-sim = { path = "../kadupul-gnmi-sim" }
+kadupul-graph-core = { path = "../kadupul-graph-core" }
+tempfile = "3"
+tokio = { version = "1.49", features = ["io-util", "macros", "net", "rt-multi-thread", "time"] }
+tokio-util = "0.7"
 
 [lints]
 workspace = true

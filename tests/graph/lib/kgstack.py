@@ -206,10 +206,17 @@ class Daemon:
             f"admin_uids = [{uid}]\n")
 
     def credential(self, path, sim, ca):
+        """A credential file that trusts `ca`, copied beside it."""
+        copy = path.with_name(f"{path.stem}-ca.pem")
+        shutil.copyfile(ca, copy)
+        self.write_credential(path, sim, str(copy.relative_to(self.credentials)))
+
+    def write_credential(self, path, sim, ca_file):
+        # ca_file is relative to credentials_dir; it may not leave it.
         kg.write_secret(path, (
             f"username = {json.dumps(kg.SIM_USERNAME)}\n"
             f"password = {json.dumps(sim.password)}\n"
-            f"ca_file = {json.dumps(str(ca))}\n"))
+            f"ca_file = {json.dumps(ca_file)}\n"))
 
     @property
     def sockets(self):
