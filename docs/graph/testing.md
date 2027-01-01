@@ -24,12 +24,13 @@ Nothing is installed on the host by these commands.
 | Command | What it proves |
 | --- | --- |
 | `cd graphd && cargo test -p kadupul-gnmi-sim` | The simulator behaves as specified, driven by a generated gNMI client over TLS. |
-| `tests/graph/bin/sim-interop` | A third-party client (gnmic, pinned by digest) agrees. Writes `tests/graph/evidence/gnmic-interop.txt`. |
+| `tests/graph/bin/sim-interop` | A third-party client (gnmic, pinned by digest) agrees. Writes `tests/graph/out/gnmic-interop.txt`; `tests/graph/evidence/gnmic-interop.txt` is the dated record of one run. |
 | `cd graphd && cargo test -p kadupul-graph-conformance` | The Rust types decode the golden binaries to the hand-written JSON, and the gNMI connector, run against the simulator, reports what the scenario holds. |
 | `mise exec -- php tests/vendor/bin/pest --test-directory=. -c phpunit-symfony.xml tests/Symfony/GraphContract --fail-on-empty-test-suite` | The generated PHP classes decode the same bytes to the same values. |
 | `tests/graph/bin/acceptance phase1 --self-test` | Each acceptance assertion function accepts a right answer and refuses wrong ones. Needs nothing running. |
 | `tests/graph/bin/acceptance phase1 --partial` | Database, application copy, accounts, tokens, web server and simulator work. Says nothing about the graph. |
 | `tests/graph/bin/acceptance phase1` | Phase 1 end to end. Needs the daemon, its `gnmi` connector and the PHP module. |
+| `tests/graph/bin/bench phase1` | Read latency against the phase 1 budget. |
 
 ## The acceptance harness
 
@@ -66,7 +67,29 @@ Every assertion prints `PASS` or `FAIL` with a requirement id:
 | `P1-INGEST`, `P1-REV`, `P1-TIME` | Changes appear with a newer revision and the source timestamp. |
 | `P1-DUR` | After `kill -9`, the same ids, paths and values, a position that did not go back, and collection resumes. |
 | `P1-ACCESS`, `P1-AUTHN` | A hidden resource answers byte for byte like an absent one. No token, no read. |
+| `P1-HIDE-A` to `P1-HIDE-E` | Contract access rules 7 to 10. A hidden ancestor scope shows as its identifier and its name is in no response (A); the given path resolves and a guessed name is never confirmed (B); a root grant sees names (C); a scope move changes access at once and no identifier (D); a page token does not outlive a grant change, and a filter naming something hidden is one naming nothing (E). |
 | `P1-SEC-*` | Socket modes, no GraphAdmin on the read socket, an untrusted certificate is never used, `credential_ref` cannot leave its directory (also through a symlink), no password or token in logs, data or responses. |
+
+## Latency benchmark
+
+```sh
+tests/graph/bin/bench phase1 [--requests 200] [--warmup 20] [--runs 3]
+```
+
+It brings up the same stack as the acceptance run and times sequential reads
+from one client: `GET` by id, the list with `pageSize=50`, resolve by path,
+and the denied account's `404`. Every response is checked, so an error page or
+an empty answer stops the run instead of being timed. Each run prints p50,
+p95, p99, minimum and maximum; the verdict compares the median of the runs'
+p95 for `GET` by id with the budget in [ledger.md](ledger.md), under 300 ms.
+`tests/graph/out/phase1-bench.json` records the numbers with the PHP version,
+opcache state, server, machine, load average and commit.
+
+The times include opening the TCP connection and PHP's own work. The daemon's
+share is not measured separately. The API admits 300 requests a minute for each
+token, so the benchmark issues several tokens for each account and uses them in
+turn; the limiter stays in force. Compare results only from the same machine,
+PHP settings and load.
 
 ## Readings of the contract
 
@@ -96,6 +119,12 @@ the harness and this list together.
   becomes `DEGRADED` without reaching the target.
 - **`ca_file`** is relative to `credentials_dir`, as the connector requires.
   The contract only says so for `credential_ref`.
+- **Stale page token.** The contract names the daemon's
+  `FAILED_PRECONDITION`; [api.md](api.md) maps it to `400`
+  `INVALID_ARGUMENT`. The harness accepts either status word with `400`.
+- **"Answers exactly like"** for two empty lists leaves out
+  `readMetadata.position` (commits anywhere in the store) and
+  `readMetadata.effectiveTime` (the moment of the request).
 - **gRPC on the read socket.** A GraphAdmin call gets `UNIMPLEMENTED` or
   `PERMISSION_DENIED`.
 

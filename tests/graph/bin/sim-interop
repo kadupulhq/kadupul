@@ -3,8 +3,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Checks the simulator with gnmic, a gNMI client written independently of it.
 
-Writes the captured, sanitized output to tests/graph/evidence/gnmic-interop.txt
-and exits non-zero when an expectation is not met.
+Writes the captured, sanitized output to tests/graph/out/gnmic-interop.txt
+(ignored by git) and exits non-zero when an expectation is not met. The file in
+tests/graph/evidence/ is a dated record that this script does not touch.
 """
 
 import json
@@ -22,7 +23,7 @@ IMAGE = os.environ.get(
     "KADUPUL_GRAPH_GNMIC_IMAGE",
     "ghcr.io/openconfig/gnmic@sha256:"
     "b93295aed11b06ff18b1825c9fbc1772a9593b6f7494d0e1244340f09050147c")
-EVIDENCE = kg.ROOT / "tests/graph/evidence/gnmic-interop.txt"
+EVIDENCE = kg.ROOT / "tests/graph/out/gnmic-interop.txt"
 LINUX = platform.system() == "Linux"
 HOST = "127.0.0.1" if LINUX else "host.docker.internal"
 # gnmic reads its password from this variable, which keeps it out of argv.
@@ -150,6 +151,7 @@ def main():
         sim.stop()
         kg.remove_tree(work)
 
+    EVIDENCE.parent.mkdir(exist_ok=True)
     EVIDENCE.write_text("\n".join(report) + "\n")
     print(f"evidence: {EVIDENCE.relative_to(kg.ROOT)}")
     return 1 if failures else 0
