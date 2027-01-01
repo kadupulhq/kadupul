@@ -1,0 +1,142 @@
+# Kadupul Graph progress and review ledger
+
+One section per delivery phase: the plan recorded before coding, who did what,
+the frozen candidate, acceptance results, six independent reviews, fixes,
+rechecks and the gate outcome. Evidence files are under
+[`evidence/`](evidence). A statement here is either marked **run** (the lead
+ran it and the output is referenced) or attributed to the agent that reported
+it. Requirement IDs refer to [requirements.md](requirements.md).
+
+## Status
+
+| Phase | Scope | State | Candidate | Verdicts |
+| --- | --- | --- | --- | --- |
+| 1 | Baseline, contracts, addressing, scopes, one gNMI interface end to end | In progress | not frozen | 0 of 6 |
+| 2 | Schema generation, network profile, SNMP, reconciliation, history, SDK, cloud adapters | Not started | | |
+| 3 | Monitoring, series, charts, alerts, services, dependency reasoning, policy, simulation | Not started | | |
+| 4 | API, MCP, Explorer, feeds, search, queries, client | Not started | | |
+| 5 | Resilience, performance, packaging, documentation, clean install | Not started | | |
+
+## Model families available for review
+
+Checked on 2026-12-31 on the development machine.
+
+| Family | Runner | Model ID as reported | How verified |
+| --- | --- | --- | --- |
+| Anthropic | Claude Code subagents | `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-fable-5-2` (lead) | Model IDs documented by the session environment for the `opus`, `sonnet` and `fable` aliases; the subagent runner does not return a per-run model ID, so these are the environment's mapping, not a per-run reading |
+| OpenAI | `codex exec` 0.180.0, ChatGPT login | `gpt-6.3-astra`, provider `openai` | Printed in the run banner of a probe run that was given no repository content |
+| xAI | `grok` 1.0.112 | not probed | Installed; not used so far |
+
+Codex is an existing tool on this machine with the shared agent policy linked
+into it, and the repository is public, so a read-only review of a disposable
+clone is treated as an approved environment and not as a new provider.
+
+## Phase 1
+
+### Plan (recorded before coding)
+
+Baseline revision: `e6e0c8e34` on `main`; the full hash, the baseline checks
+and the keep/replace/remove matrix are in [baseline.md](baseline.md).
+
+Contract commits on `feat/kadupul-graph`, made by the lead before dispatch:
+`9dd32a94a` (protobuf contract, generated Rust and PHP, pinned gNMI
+definitions, contract document) and `94b07b6ec` (connector-to-engine
+observation contract).
+
+Acceptance scenarios, derived from the brief:
+
+| # | Scenario | Requirements |
+| --- | --- | --- |
+| A1 | A local gNMI target over TLS reports two OpenConfig interfaces. An operator granted the source's scope reads each through `GET /v1/graph/resources/{id}` with the expected type, parent, path, lifecycle, facets, states and values. | O-09, O-10, C-02, C-06, C-08, X-01 |
+| A2 | The daemon is killed with SIGKILL and restarted. The same ids, paths and values are served and the read position has not gone backwards. A later device change is ingested. | T-08, T-12, V-06, C-08 |
+| A3 | An account granted a different scope gets `NOT_FOUND`, identical to a well-formed id that does not exist, and an empty list. No token is refused. | X-09, X-10, C-24, C-28, T-05 |
+| A4 | Resolve by scoped path returns the same id; moving the parent scope changes who can read the interface and changes no id. | C-22, C-23, V-08 |
+| A5 | A dropped stream deletes nothing; an explicit delete is recorded as deleted. | O-11, C-07 |
+| A6 | Unsigned 64-bit values 2^53+1, 2^63 and 2^64-1 are identical in Rust, storage, protobuf, PHP and JSON. | O-15 |
+| A7 | A wrong CA never ingests; a credential reference outside the credentials directory is refused; the read socket refuses administrative calls; no secret appears in the store, logs or responses. | O-12, T-03, X-05, X-11 |
+
+High-impact scenario given to the requirements reviewer and to one reviewer
+of another family: A1 to A3 together (the phase 1 minimum demonstration).
+
+Negative controls: the acceptance harness's self-test runs its assertions
+against deliberately wrong expectations and must see each fail; the tests
+reviewer also breaks one outcome in a disposable copy.
+
+Work ownership:
+
+| Workstream | Agent | Model | Worktree and branch | Write scope |
+| --- | --- | --- | --- | --- |
+| Lead: contracts, ADRs, ledger, integration | lead | `claude-fable-5-2` | `feat/kadupul-graph` | `graphd/proto`, `graphd/gen`, `kadupul-graph-proto`, `kadupul-gnmi-proto`, `xtask`, observation contract, `docs/graph` (except files named below), `docs/adr` |
+| Rust and data: store and daemon | task `a38456facc457461a` | `opus` | `.worktrees/p1-store`, `graph/p1-store` | `graphd/Cargo.toml`, `graphd/Cargo.lock`, `kadupul-graph-core` additions, `kadupul-graph-store`, `kadupul-graphd`, `graphd/providers`, manifest schema, `docs/graph/store-evaluation.md`, `docs/graph/graphd.md` |
+| Rust and data: gNMI connector | task `aee814fa6a8cd71c6` | `sonnet` | `.worktrees/p1-gnmi`, `graph/p1-gnmi` | `graphd/crates/kadupul-gnmi` |
+| PHP and application | task `af0dcfe345028b630` | `sonnet` | `.worktrees/p1-php`, `graph/p1-php` | `src/ResourceGraph`, IdentityAccess graph grants, `config`, `composer.json`, `composer.lock`, schema files for the grant table, its tests, `docs/graph/api.md` |
+| Test and integration | task `ad615f63a6583b8a1` | `sonnet` | `.worktrees/p1-test`, `graph/p1-test` | `kadupul-gnmi-sim`, `kadupul-graph-conformance`, `graphd/fixtures`, `tests/graph`, `tests/Symfony/GraphContract`, `docs/graph/testing.md` |
+| Architecture research | task `a5f8546223d384a97` | `sonnet` | main checkout, one file | `docs/graph/reference-designs.md` |
+
+Shared files have one writer: the workspace manifest and lockfile (store
+agent), Composer files (PHP agent), the contract and generated code (lead).
+The Rust work is split in two because the connector depends only on the
+observation contract, so it can proceed beside the engine.
+
+Test commands for the gate:
+
+```sh
+cd graphd && cargo fmt --check \
+  && cargo clippy --workspace --all-targets --locked -- -D warnings \
+  && cargo test --workspace --locked \
+  && cargo run -p xtask -- gen-php --check
+mise exec -- php -d memory_limit=2G tests/vendor/bin/pest --test-directory=. \
+  --configuration phpunit-symfony.xml --fail-on-empty-test-suite
+mise exec -- make analyse
+tests/tools/check_php_style.sh
+tests/graph/bin/acceptance phase1 --self-test
+tests/graph/bin/acceptance phase1
+```
+
+Security control expectations:
+
+| Control | Expected policy |
+| --- | --- |
+| S1 TLS | The connector accepts only a server certificate that chains to the CA the credential names. With another CA, or a plaintext target, nothing is ingested and the source reports a degraded phase with error class `tls`. There is no setting that disables verification. |
+| S2 Credentials | The graph and the source definition hold a reference only. The secret is absent from the store file, daemon logs, RPC responses and API responses. A reference that leaves the credentials directory, also through a symlink, is refused. |
+| S3 Local RPC | No TCP listener. Sockets are mode `0660`. A peer whose user id is not listed is refused. The read socket does not serve `GraphAdmin`. |
+| S4 Reads | A permitted account reads. An out-of-scope account gets `NOT_FOUND` identical to a nonexistent id and sees empty lists. No token, or no graph realm, is refused. A deny wins over an inherited allow. A page token issued before a grant change is refused after it. |
+| S5 Web tier | The web process is not configured with the administrative socket; only console commands are. |
+
+Performance budgets and workloads (recorded before any measurement of the
+implementation; not to be relaxed afterwards):
+
+| Measure | Workload | Phase 1 limit |
+| --- | --- | --- |
+| Durable ingest | Batches of 1,000 observation updates, each acknowledged after commit, CI profile of 1,000 nodes with 10 interfaces each | At least 10,000 updates per second |
+| Indexed read at the daemon | `GetResource` by id over the read socket, warm, single client, CI profile | p95 under 5 ms |
+| End to end | `GET /v1/graph/resources/{id}` through Symfony, PHP built-in server, single client | p95 under 300 ms; recorded as the baseline |
+| Memory | Daemon resident set size after ingesting the CI profile | Under 256 MiB; recorded as the baseline |
+| Restart | SIGKILL to `GetStatus.ready` on the CI profile data | Under 5 s |
+
+Regression tolerance for later phases: 20 percent on p95 latency and on
+throughput against the recorded baseline, on the same hardware, seed,
+concurrency, cache state and durability settings, after a noisy result has
+been rerun. Hardware for phase 1: Apple Silicon, 14 cores, 36 GiB, internal
+SSD, macOS 27.3; the performance reviewer records the exact model.
+
+### Work log
+
+| When (UTC) | What | Result |
+| --- | --- | --- |
+| 2026-12-31 | Cloned `main`, created `feat/kadupul-graph`, ran the baseline checks | **run**; see [baseline.md](baseline.md) |
+| 2026-12-31 | Contract skeleton built: `cargo build`, `cargo fmt --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, `cargo test --workspace --locked`, `cargo run -p xtask -- gen-php --check` | **run**; all exit 0, 62 PHP files generated and matching |
+| 2026-12-31 | Dispatched four implementers and the reference-design researcher | running |
+| 2027-01-01 | Reference designs recorded | agent report: 37 patterns across five references; sources that failed to load are listed in the file. Lead spot-checked the OpenConfig and Azure tables |
+
+Contract changes proposed by the reference-design research, scheduled for
+phase 2 because they concern retirement and cloud relationships:
+`SnapshotComplete` needs a partition and relationship types so omission can
+end edges safely; per-source, per-type coverage to separate "not collected"
+from deleted, with hidden unresolved endpoints; a source ordering token so a
+late delivery cannot overwrite newer state; a replace-subtree change for gNMI
+`atomic` notifications.
+
+### Candidate, reviews and gate
+
+Not yet frozen.

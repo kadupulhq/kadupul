@@ -28,9 +28,9 @@ Files are named `NNNN-short-title.md`. Add a row to the index when adding a reco
 | --- | --- | --- |
 | [0001](0001-model-driven-monitoring.md) | Model-driven monitoring as a core capability | Proposed |
 | [0002](0002-monitoring-packs-and-legacy-templates.md) | Monitoring packs and legacy templates coexist | Proposed |
-| [0003](0003-standalone-protocol-libraries.md) | Standalone protocol libraries | Proposed |
+| [0003](0003-standalone-protocol-libraries.md) | Standalone protocol libraries | Superseded by 0018 |
 | [0004](0004-common-telemetry-contracts.md) | Common telemetry contracts | Proposed |
-| [0005](0005-php-control-plane-independent-collectors.md) | PHP control plane and independent collectors | Proposed |
+| [0005](0005-php-control-plane-independent-collectors.md) | PHP control plane and independent collectors | Superseded by 0018 |
 | [0006](0006-yang-processing-strategy.md) | YANG processing strategy | Proposed |
 | [0007](0007-raw-samples-and-rrd-sink-semantics.md) | Raw samples and RRD sink semantics | Proposed |
 | [0008](0008-data-source-ownership-and-bindings.md) | Data-source ownership and bindings | Proposed |
@@ -42,5 +42,11 @@ Files are named `NNNN-short-title.md`. Add a row to the index when adding a reco
 | [0014](0014-security-architecture-guardrails.md) | Security architecture guardrails | Proposed |
 | [0015](0015-replace-legacy-authentication-with-symfony-security.md) | Replace legacy authentication with Symfony Security | Accepted |
 | [0016](0016-read-only-rest-api-and-mcp-server.md) | Read-only REST API and MCP server | Accepted |
+| [0017](0017-kadupul-graph-platform-contract.md) | Kadupul Graph is the platform contract | Accepted |
+| [0018](0018-rust-graph-daemon-and-symfony-application.md) | A Rust graph daemon beside the Symfony application | Accepted |
+| [0019](0019-graph-rpc-transport.md) | gRPC on Unix sockets, with gRPC-Web for PHP | Accepted |
+| [0021](0021-graph-identity-aliases-and-time.md) | Opaque identity, time-bounded aliases and two time dimensions | Accepted |
+| [0022](0022-graph-scopes-and-access-enforcement.md) | One administrative hierarchy, enforced inside the daemon | Accepted |
 
-The design these records support is in [model-driven monitoring](../model-driven-monitoring.md).
+Records 0001 to 0009 support [model-driven monitoring](../model-driven-monitoring.md).
+Records from 0017 support [Kadupul Graph](../graph/contracts.md).
