@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+[package]
+name = "kadupul-graph-conformance"
+description = "Checks the generated Rust contract types against the shared golden fixtures"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kadupul-graph-proto.workspace = true
+prost.workspace = true
+# Reads the hand-written fixtures and renders decoded messages to compare.
+serde_json = "1.0"
+# Canonical rendering of bytes fields.
+base64 = "0.22"
+
+[dev-dependencies]
+# Used only by the generator example: parses canonical proto3 JSON against the
+# contract's own descriptors, independently of the typed code under test.
+prost-reflect = { version = "0.16", features = ["serde"] }
+protoc-bin-vendored.workspace = true
+
+[lints]
+workspace = true

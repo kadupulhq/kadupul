@@ -1,0 +1,28 @@
+{
+  "resource": {
+    "id": "kr_06bq2v9d5xj0r8t1m4c7a9w3ke",
+    "type": "openconfig.interfaces/Interface",
+    "displayName": "Ethernet1",
+    "parent": "resources/kr_06bq2v9d5xj0r8t1m4c7a9w3kg",
+    "path": "site-a:nodes/sw1/interfaces/Ethernet1",
+    "lifecycle": "ACTIVE",
+    "revision": "3",
+    "properties": [
+      {"name": "oper-status", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "UP", "effectiveTime": "2026-06-01T12:00:00Z"},
+      {"name": "admin-status", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "UP"},
+      {"name": "mtu", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "9000"},
+      {"name": "ifindex", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "4294967295"},
+      {"name": "description", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "Uplink to core-1"},
+      {"name": "enabled", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": true},
+      {"name": "mtu", "facet": "REPORTED_CONFIG", "state": "PRESENT", "value": "9214"},
+      {"name": "description", "facet": "REPORTED_CONFIG", "state": "PRESENT", "value": "Uplink to core-1"},
+      {"name": "enabled", "facet": "REPORTED_CONFIG", "state": "PRESENT", "value": true}
+    ]
+  },
+  "deleted": {
+    "properties": [
+      {"name": "description", "facet": "REPORTED_CONFIG", "state": "DELETED"}
+    ]
+  },
+  "notFound": {"error": {"code": 404, "message": "There is no such resource.", "status": "NOT_FOUND"}}
+}

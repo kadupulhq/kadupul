@@ -1,0 +1,65 @@
+{
+  "id": "kr_06bq2v9d5xj0r8t1m4c7a9w3ke",
+  "type": "openconfig.interfaces/Interface",
+  "schemaVersion": "1.0.0",
+  "scopeId": "ks_06bq2v9d5xj0r8t1m4c7a9w3kf",
+  "lifecycle": "LIFECYCLE_ACTIVE",
+  "revision": "9223372036854775809",
+  "parentId": "kr_06bq2v9d5xj0r8t1m4c7a9w3kg",
+  "name": "Ethernet1/2",
+  "properties": [
+    {
+      "name": "oper-status",
+      "facet": "FACET_OBSERVED_STATE",
+      "state": "PROPERTY_STATE_PRESENT",
+      "value": {"enumValue": "UP"},
+      "provenance": {
+        "sourceId": "kc_06bq2v9d5xj0r8t1m4c7a9w3kh",
+        "observationId": "ko_06bq2v9d5xj0r8t1m4c7a9w3kj",
+        "schemaPath": "/interfaces/interface/state/oper-status",
+        "sourceTimeNs": "1780315200000000000"
+      },
+      "effectiveFromNs": "1780315200000000000",
+      "recordedAtNs": "1780315200500000000"
+    },
+    {
+      "name": "mtu",
+      "facet": "FACET_DESIRED_CONFIG",
+      "state": "PROPERTY_STATE_PRESENT",
+      "value": {"uintValue": "9214"}
+    },
+    {
+      "name": "mtu",
+      "facet": "FACET_REPORTED_CONFIG",
+      "state": "PROPERTY_STATE_STALE",
+      "value": {"uintValue": "1500"}
+    },
+    {"name": "description", "facet": "FACET_OBSERVED_STATE", "state": "PROPERTY_STATE_UNKNOWN"},
+    {"name": "loopback-mode", "facet": "FACET_REPORTED_CONFIG", "state": "PROPERTY_STATE_UNSUPPORTED"},
+    {"name": "description", "facet": "FACET_DESIRED_CONFIG", "state": "PROPERTY_STATE_DELETED"},
+    {
+      "name": "capacity",
+      "facet": "FACET_DERIVED",
+      "state": "PROPERTY_STATE_PRESENT",
+      "value": {"uintValue": "18446744073709551615"}
+    },
+    {"name": "in-use", "facet": "FACET_DERIVED", "state": "PROPERTY_STATE_UNKNOWN"}
+  ],
+  "aliases": [
+    {
+      "provider": "openconfig",
+      "authority": "kr_06bq2v9d5xj0r8t1m4c7a9w3kg",
+      "scopeId": "ks_06bq2v9d5xj0r8t1m4c7a9w3kf",
+      "resourceType": "openconfig.interfaces/Interface",
+      "kind": "yang-key",
+      "value": "name=Ethernet1/2",
+      "incarnation": "boot-1780000000",
+      "validFromNs": "1780315200000000000",
+      "recordedAtNs": "1780315200500000000",
+      "resourceId": "kr_06bq2v9d5xj0r8t1m4c7a9w3ke"
+    }
+  ],
+  "effectiveFromNs": "1780315200000000000",
+  "recordedAtNs": "1780315200500000000",
+  "path": "site-a:nodes/sw1/interfaces/Ethernet1%2F2"
+}

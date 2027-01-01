@@ -1,0 +1,27 @@
+{
+  "resources": [
+    {
+      "id": "kr_06bq2v9d5xj0r8t1m4c7a9w3ke",
+      "type": "openconfig.interfaces/Interface",
+      "lifecycle": "LIFECYCLE_ACTIVE",
+      "revision": "1",
+      "name": "Ethernet1",
+      "path": "site-a:nodes/sw1/interfaces/Ethernet1"
+    },
+    {
+      "id": "kr_06bq2v9d5xj0r8t1m4c7a9w3kn",
+      "type": "openconfig.interfaces/Interface",
+      "lifecycle": "LIFECYCLE_DELETED",
+      "revision": "18446744073709551615",
+      "name": "Ethernet1/2",
+      "path": "site-a:nodes/sw1/interfaces/Ethernet1%2F2"
+    }
+  ],
+  "nextPageToken": "b3BhcXVl",
+  "metadata": {
+    "position": "9007199254740993",
+    "effectiveTimeNs": "1780315200000000000",
+    "knownAtNs": "-1",
+    "warnings": [{"code": "CODE_TRUNCATED", "message": "Results were cut at the page limit."}]
+  }
+}
