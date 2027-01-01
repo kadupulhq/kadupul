@@ -26,13 +26,15 @@ final class PollerCacheBufferWrite
     /**
      * @param list<int> $ids
      * @param array<int|string, mixed> $items
+     * @param Closure(list<int>): void $missingDevice
      */
-    public function write(PDO $primary, array $ids, array $items, int $poller, string $prefix, string $suffix, Closure $connect, Closure $unavailable): ?int
+    public function write(PDO $primary, array $ids, array $items, int $poller, string $prefix, string $suffix, Closure $connect, Closure $unavailable, Closure $missingDevice): ?int
     {
         if ($poller < 1 || $poller > 65535) {
             throw new RuntimeException('Polling cache update could not be confirmed. Rebuild the cache.');
         }
         $ids = array_values(array_unique($ids));
+        $cleanupIds = $ids;
         $identities = [];
         $records = [];
         foreach ($items as $item) {
@@ -61,13 +63,40 @@ final class PollerCacheBufferWrite
         }
         $selected = array_values(array_unique(array_merge($ids, array_keys($identities))));
         sort($selected, SORT_NUMERIC);
+        $mapping = [];
+        $skipped = [];
+        if ($selected !== []) {
+            $mapping = $this->mapping($primary, $selected, false);
+            [$mapping, $skipped] = $this->withoutMissingDevices($primary, $mapping);
+            if ($skipped !== []) {
+                $skip = array_fill_keys($skipped, true);
+                $identities = array_diff_key($identities, $skip);
+                $records = array_values(array_filter($records, static function (string $item) use ($skip): bool {
+                    return preg_match('/\A\s*\(\s*([0-9]+)\s*,/', $item, $match) === 1 && !isset($skip[(int) $match[1]]);
+                }));
+                $selected = array_values(array_filter(
+                    array_unique(array_merge($ids, array_keys($identities))),
+                    static fn(int $id): bool => !isset($skip[$id])
+                ));
+                sort($selected, SORT_NUMERIC);
+            }
+        }
+        if ($skipped !== []) {
+            $missingDevice($skipped);
+        }
         if ($selected === []) {
+            if ($cleanupIds === []) {
+                /** @var ?int */
+                return $this->transactions->run($primary, fn(): int => $this->changed($primary), ['settings']);
+            }
             /** @var ?int */
-            return $this->transactions->run($primary, fn(): int => $this->changed($primary), ['settings']);
+            return $this->transactions->run($primary, function () use ($primary, $cleanupIds, $poller, $prefix, $suffix, $connect, $unavailable): int {
+                $this->runCleanup($primary, $cleanupIds, [], $poller, $prefix, $suffix, $connect, $unavailable);
+                return $this->changed($primary);
+            }, ['poller_item', 'settings']);
         }
         /** @var ?int */
-        return $this->transactions->run($primary, function () use ($primary, $ids, $selected, $identities, $records, $poller, $prefix, $suffix, $connect, $unavailable): int {
-            $mapping = $this->mapping($primary, $selected, false);
+        return $this->transactions->run($primary, function () use ($primary, $cleanupIds, $selected, $identities, $records, $mapping, $poller, $prefix, $suffix, $connect, $unavailable): int {
             $hosts = array_values(array_unique(array_filter(array_values($mapping), static fn(int $id): bool => $id > 0)));
             sort($hosts, SORT_NUMERIC);
             $this->lockHosts($primary, $hosts, $poller);
@@ -81,32 +110,50 @@ final class PollerCacheBufferWrite
                     throw new RuntimeException('Polling cache update could not be confirmed. Rebuild the cache.');
                 }
             }
-            $remote = $poller > 1 ? $connect() : null;
-            if ($remote !== null && $remote !== false && !$remote instanceof PDO) {
-                throw new RuntimeException('Polling cache update connection could not be confirmed.');
-            }
-            $statements = $this->statements($ids, $records, $poller, $prefix, $suffix);
-            $apply = function (PDO $connection) use ($statements, $selected, $ids, $mapping, $identities, $poller): void {
-                foreach ($statements as [$sql, $parameters]) {
-                    $this->execute($connection, $sql, $parameters);
-                }
-                $this->confirmCache($connection, $selected, $ids, $mapping, $identities, $poller);
-            };
-            if ($remote instanceof PDO && $remote !== $primary) {
-                $this->transactions->run($remote, function () use ($primary, $remote, $hosts, $poller, $apply): bool {
-                    $this->lockHosts($remote, $hosts, $poller);
-                    $apply($primary);
-                    $apply($remote);
-                    return true;
-                }, ['host', 'poller_item']);
-            } else {
-                if ($poller > 1 && !$remote instanceof PDO) {
-                    $unavailable();
-                }
-                $apply($primary);
-            }
+            $this->runCleanup($primary, $cleanupIds, $records, $poller, $prefix, $suffix, $connect, $unavailable, $selected, $mapping, $identities);
             return $this->changed($primary);
         }, ['host', 'data_local', 'poller_item', 'settings']);
+    }
+
+    /**
+     * @param list<int> $cleanupIds
+     * @param list<string> $records
+     * @param list<int>|null $selected
+     * @param array<int, int>|null $mapping
+     * @param array<int, int>|null $identities
+     */
+    private function runCleanup(PDO $primary, array $cleanupIds, array $records, int $poller, string $prefix, string $suffix, Closure $connect, Closure $unavailable, ?array $selected = null, ?array $mapping = null, ?array $identities = null): void
+    {
+        $statements = $this->statements($cleanupIds, $records, $poller, $prefix, $suffix);
+        $apply = function (PDO $connection) use ($statements, $selected, $cleanupIds, $mapping, $identities, $poller): void {
+            foreach ($statements as [$sql, $parameters]) {
+                $this->execute($connection, $sql, $parameters);
+            }
+            if ($selected !== null && $mapping !== null && $identities !== null) {
+                $this->confirmCache($connection, $selected, $cleanupIds, $mapping, $identities, $poller);
+            }
+        };
+        $remote = $poller > 1 ? $connect() : null;
+        if ($remote !== null && $remote !== false && !$remote instanceof PDO) {
+            throw new RuntimeException('Polling cache update connection could not be confirmed.');
+        }
+        if ($remote instanceof PDO && $remote !== $primary) {
+            $hosts = $mapping === null ? [] : array_values(array_unique(array_filter(array_values($mapping), static fn(int $id): bool => $id > 0)));
+            sort($hosts, SORT_NUMERIC);
+            $this->transactions->run($remote, function () use ($primary, $remote, $hosts, $poller, $apply): bool {
+                if ($hosts !== []) {
+                    $this->lockHosts($remote, $hosts, $poller);
+                }
+                $apply($primary);
+                $apply($remote);
+                return true;
+            }, ['host', 'poller_item']);
+        } else {
+            if ($poller > 1 && !$remote instanceof PDO) {
+                $unavailable();
+            }
+            $apply($primary);
+        }
     }
 
     /**
@@ -181,6 +228,38 @@ final class PollerCacheBufferWrite
             throw new RuntimeException('Polling cache update could not be confirmed. Rebuild the cache.');
         }
         return $result;
+    }
+
+    /**
+     * @param array<int, int> $mapping
+     * @return array{array<int, int>, list<int>}
+     */
+    private function withoutMissingDevices(PDO $database, array $mapping): array
+    {
+        $hosts = array_values(array_unique(array_filter(array_values($mapping), static fn(int $id): bool => $id > 0)));
+        if ($hosts === []) {
+            return [$mapping, []];
+        }
+        $present = [];
+        foreach (array_chunk($hosts, 500) as $chunk) {
+            foreach ($this->rows($database, 'SELECT id FROM host WHERE id IN (' . implode(',', array_fill(0, count($chunk), '?')) . ') ORDER BY id', $chunk) as $row) {
+                $id = is_scalar($row['id'] ?? null) ? (int) $row['id'] : 0;
+                if (in_array($id, $chunk, true)) {
+                    $present[$id] = true;
+                }
+            }
+        }
+        $kept = [];
+        $skipped = [];
+        foreach ($mapping as $localDataId => $hostId) {
+            if ($hostId > 0 && !isset($present[$hostId])) {
+                $skipped[] = $localDataId;
+                continue;
+            }
+            $kept[$localDataId] = $hostId;
+        }
+        sort($skipped, SORT_NUMERIC);
+        return [$kept, $skipped];
     }
 
     /** @param list<int> $hosts */
