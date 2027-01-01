@@ -37,6 +37,7 @@ http = "1"
 http-body-util = "0.1"
 hyper = { version = "1", features = ["client", "http1"] }
 hyper-util = { version = "0.1", features = ["tokio"] }
+kadupul-gnmi = { path = "crates/kadupul-gnmi" }
 kadupul-gnmi-proto = { path = "crates/kadupul-gnmi-proto" }
 kadupul-graph-core = { path = "crates/kadupul-graph-core" }
 kadupul-graph-proto = { path = "crates/kadupul-graph-proto" }

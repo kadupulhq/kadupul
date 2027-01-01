@@ -12,6 +12,7 @@ publish.workspace = true
 
 [dependencies]
 hmac.workspace = true
+kadupul-gnmi.workspace = true
 kadupul-graph-core.workspace = true
 kadupul-graph-proto.workspace = true
 kadupul-graph-store.workspace = true
