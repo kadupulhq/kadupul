@@ -1,0 +1,9 @@
+{
+  "principal": "user:12",
+  "grants": [
+    {"scopeId": "ks_06bq2v9d5xj0r8t1m4c7a9w3kf", "effect": "EFFECT_ALLOW", "inherit": true},
+    {"scopeId": "ks_06bq2v9d5xj0r8t1m4c7a9w3km", "effect": "EFFECT_DENY"}
+  ],
+  "requestId": "req-0001",
+  "policyVersion": "9223372036854775808"
+}
