@@ -55,10 +55,11 @@ class SourceStatus extends \Google\Protobuf\Internal\Message
      */
     protected $unmodeled_properties = 0;
     /**
-     * Why the engine last refused a batch or a value from this source: the
-     * rule, and the resource type and property when there is one. Never a
-     * value, a key, an address or a credential. Cleared by a complete
-     * snapshot that is accepted without a refusal.
+     * Why the engine last refused a batch or a value from this source, or the
+     * connector last skipped an update it could not use: the rule, and the
+     * resource type and property when there is one. Never a value, a key, an
+     * address or a credential. Cleared by a complete snapshot that has no
+     * refusal and no skip. A source can be LIVE with a refusal shown.
      *
      * Generated from protobuf field <code>string last_refusal = 9;</code>
      */
@@ -94,10 +95,11 @@ class SourceStatus extends \Google\Protobuf\Internal\Message
      *     @type int|string $unmodeled_properties
      *           How many of this source's properties are in state UNMODELED now.
      *     @type string $last_refusal
-     *           Why the engine last refused a batch or a value from this source: the
-     *           rule, and the resource type and property when there is one. Never a
-     *           value, a key, an address or a credential. Cleared by a complete
-     *           snapshot that is accepted without a refusal.
+     *           Why the engine last refused a batch or a value from this source, or the
+     *           connector last skipped an update it could not use: the rule, and the
+     *           resource type and property when there is one. Never a value, a key, an
+     *           address or a credential. Cleared by a complete snapshot that has no
+     *           refusal and no skip. A source can be LIVE with a refusal shown.
      *     @type \Kadupul\Graph\Rpc\V1\AdvertisedModel[] $advertised_models
      *           What the target said it supports when the connection was last
      *           established. An advertised model is a claim: a path is verified only by
@@ -300,10 +302,11 @@ class SourceStatus extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Why the engine last refused a batch or a value from this source: the
-     * rule, and the resource type and property when there is one. Never a
-     * value, a key, an address or a credential. Cleared by a complete
-     * snapshot that is accepted without a refusal.
+     * Why the engine last refused a batch or a value from this source, or the
+     * connector last skipped an update it could not use: the rule, and the
+     * resource type and property when there is one. Never a value, a key, an
+     * address or a credential. Cleared by a complete snapshot that has no
+     * refusal and no skip. A source can be LIVE with a refusal shown.
      *
      * Generated from protobuf field <code>string last_refusal = 9;</code>
      * @return string
@@ -314,10 +317,11 @@ class SourceStatus extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Why the engine last refused a batch or a value from this source: the
-     * rule, and the resource type and property when there is one. Never a
-     * value, a key, an address or a credential. Cleared by a complete
-     * snapshot that is accepted without a refusal.
+     * Why the engine last refused a batch or a value from this source, or the
+     * connector last skipped an update it could not use: the rule, and the
+     * resource type and property when there is one. Never a value, a key, an
+     * address or a credential. Cleared by a complete snapshot that has no
+     * refusal and no skip. A source can be LIVE with a refusal shown.
      *
      * Generated from protobuf field <code>string last_refusal = 9;</code>
      * @param string $var
