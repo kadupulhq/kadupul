@@ -29,7 +29,8 @@ class Lifecycle
      */
     const LIFECYCLE_DELETED = 2;
     /**
-     * It was missing from a complete authoritative scan of its scope and type.
+     * It was missing from a complete authoritative scan of its scope and
+     * type, or a new incarnation took over its alias.
      *
      * Generated from protobuf enum <code>LIFECYCLE_RETIRED = 3;</code>
      */

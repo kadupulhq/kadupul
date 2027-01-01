@@ -56,6 +56,12 @@ message GetStatusResponse {
   // Opaque, stable for the life of the installation's graph store.
   string installation_id = 7;
   string root_scope_id = 8;
+  // False while the last attempt to commit failed for a reason other than
+  // the content of what was written: the disk is full, the file is locked
+  // or the device fails. Reads continue; collected changes wait.
+  bool store_writable = 9;
+  // A class such as "locked", "full" or "io" while store_writable is false.
+  string store_error = 10;
 }
 
 message CreateScopeRequest {

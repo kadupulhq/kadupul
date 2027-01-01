@@ -48,6 +48,33 @@ class SourceStatus extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>uint64 resources_observed = 7;</code>
      */
     protected $resources_observed = 0;
+    /**
+     * How many of this source's properties are in state UNMODELED now.
+     *
+     * Generated from protobuf field <code>uint64 unmodeled_properties = 8;</code>
+     */
+    protected $unmodeled_properties = 0;
+    /**
+     * Why the engine last refused a batch or a value from this source: the
+     * rule, and the resource type and property when there is one. Never a
+     * value, a key, an address or a credential. Cleared by a complete
+     * snapshot that is accepted without a refusal.
+     *
+     * Generated from protobuf field <code>string last_refusal = 9;</code>
+     */
+    protected $last_refusal = '';
+    /**
+     * What the target said it supports when the connection was last
+     * established. An advertised model is a claim: a path is verified only by
+     * data the target returned for it.
+     *
+     * Generated from protobuf field <code>repeated .kadupul.graph.v1.AdvertisedModel advertised_models = 10;</code>
+     */
+    private $advertised_models;
+    /**
+     * Generated from protobuf field <code>sint64 advertised_at_ns = 11;</code>
+     */
+    protected $advertised_at_ns = 0;
 
     /**
      * Constructor.
@@ -64,6 +91,18 @@ class SourceStatus extends \Google\Protobuf\Internal\Message
      *     @type string $last_error
      *           A class of failure, never a credential, address or payload.
      *     @type int|string $resources_observed
+     *     @type int|string $unmodeled_properties
+     *           How many of this source's properties are in state UNMODELED now.
+     *     @type string $last_refusal
+     *           Why the engine last refused a batch or a value from this source: the
+     *           rule, and the resource type and property when there is one. Never a
+     *           value, a key, an address or a credential. Cleared by a complete
+     *           snapshot that is accepted without a refusal.
+     *     @type \Kadupul\Graph\Rpc\V1\AdvertisedModel[] $advertised_models
+     *           What the target said it supports when the connection was last
+     *           established. An advertised model is a claim: a path is verified only by
+     *           data the target returned for it.
+     *     @type int|string $advertised_at_ns
      * }
      */
     public function __construct($data = null)
@@ -230,6 +269,116 @@ class SourceStatus extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkUint64($var);
         $this->resources_observed = $var;
+
+        return $this;
+    }
+
+    /**
+     * How many of this source's properties are in state UNMODELED now.
+     *
+     * Generated from protobuf field <code>uint64 unmodeled_properties = 8;</code>
+     * @return int|string
+     */
+    public function getUnmodeledProperties()
+    {
+        return $this->unmodeled_properties;
+    }
+
+    /**
+     * How many of this source's properties are in state UNMODELED now.
+     *
+     * Generated from protobuf field <code>uint64 unmodeled_properties = 8;</code>
+     * @param int|string $var
+     * @return $this
+     */
+    public function setUnmodeledProperties(int|string $var)
+    {
+        GPBUtil::checkUint64($var);
+        $this->unmodeled_properties = $var;
+
+        return $this;
+    }
+
+    /**
+     * Why the engine last refused a batch or a value from this source: the
+     * rule, and the resource type and property when there is one. Never a
+     * value, a key, an address or a credential. Cleared by a complete
+     * snapshot that is accepted without a refusal.
+     *
+     * Generated from protobuf field <code>string last_refusal = 9;</code>
+     * @return string
+     */
+    public function getLastRefusal()
+    {
+        return $this->last_refusal;
+    }
+
+    /**
+     * Why the engine last refused a batch or a value from this source: the
+     * rule, and the resource type and property when there is one. Never a
+     * value, a key, an address or a credential. Cleared by a complete
+     * snapshot that is accepted without a refusal.
+     *
+     * Generated from protobuf field <code>string last_refusal = 9;</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setLastRefusal(string $var)
+    {
+        GPBUtil::checkString($var, true);
+        $this->last_refusal = $var;
+
+        return $this;
+    }
+
+    /**
+     * What the target said it supports when the connection was last
+     * established. An advertised model is a claim: a path is verified only by
+     * data the target returned for it.
+     *
+     * Generated from protobuf field <code>repeated .kadupul.graph.v1.AdvertisedModel advertised_models = 10;</code>
+     * @return RepeatedField<\Kadupul\Graph\Rpc\V1\AdvertisedModel>
+     */
+    public function getAdvertisedModels()
+    {
+        return $this->advertised_models;
+    }
+
+    /**
+     * What the target said it supports when the connection was last
+     * established. An advertised model is a claim: a path is verified only by
+     * data the target returned for it.
+     *
+     * Generated from protobuf field <code>repeated .kadupul.graph.v1.AdvertisedModel advertised_models = 10;</code>
+     * @param \Kadupul\Graph\Rpc\V1\AdvertisedModel[] $var
+     * @return $this
+     */
+    public function setAdvertisedModels(array|RepeatedField $var)
+    {
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Kadupul\Graph\Rpc\V1\AdvertisedModel::class);
+        $this->advertised_models = $arr;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>sint64 advertised_at_ns = 11;</code>
+     * @return int|string
+     */
+    public function getAdvertisedAtNs()
+    {
+        return $this->advertised_at_ns;
+    }
+
+    /**
+     * Generated from protobuf field <code>sint64 advertised_at_ns = 11;</code>
+     * @param int|string $var
+     * @return $this
+     */
+    public function setAdvertisedAtNs(int|string $var)
+    {
+        GPBUtil::checkInt64($var);
+        $this->advertised_at_ns = $var;
 
         return $this;
     }

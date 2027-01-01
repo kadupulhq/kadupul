@@ -45,8 +45,19 @@ those.
 
 ## Consequences
 
-- Hidden data cannot influence a result, because the daemon never considers
-  it.
+- Hidden data does not appear in a result: no resource, scope, name,
+  identifier, path segment, count, warning or page token is derived from
+  anything the caller cannot see.
+- One channel remains and is accepted for now. The read position and
+  `known_at` are those of the whole store, so any caller who can read at all
+  learns that a commit happened and how many commits lie between two reads.
+  It reveals change volume and timing, not content, location or author. The
+  brief requires a read position for consistent reads, and a position that
+  reveals nothing needs one counter per visible set. Closing the channel is
+  tracked as requirement X-16a for phase 4, where permission parity across
+  every interface is verified; until then an installation that must not
+  disclose activity between tenants should not give those tenants read
+  access to one store.
 - The daemon trusts the context it is given. That trust rests on the socket
   permissions and the peer check of [0019](0019-graph-rpc-transport.md); a
   process that can open the read socket can read as any principal, so the

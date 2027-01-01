@@ -46,7 +46,9 @@ held open by a PHP request.
 - No PHP extension is added. The PHP side carries a small framing codec that
   has to be tested against the real daemon.
 - A web-tier process cannot reach administrative commands even if it is
-  compromised, because it has no access to the administrative socket.
+  compromised, provided it runs as a different user from the daemon and that
+  user is absent from `admin_uids`. Where the web tier and the daemon share a
+  user, the socket gives no separation and the claim does not hold.
 - Generated PHP classes are committed under `graphd/gen/php`, so a PHP-only
   checkout needs no Rust toolchain.
 - gRPC-Web has no client streaming. Nothing in the contract needs it.

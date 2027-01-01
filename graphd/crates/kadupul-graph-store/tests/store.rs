@@ -131,7 +131,8 @@ fn a_repeated_idempotency_key_is_applied_once() -> TestResult {
         again,
         Applied {
             position: first.position,
-            duplicate: true
+            duplicate: true,
+            unmodeled: 0,
         }
     );
     let f = f.reopen()?;

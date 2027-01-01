@@ -65,6 +65,7 @@ impl ObservationSink for Recorder {
         Ok(Applied {
             position,
             duplicate,
+            unmodeled: 0,
         })
     }
 

@@ -243,6 +243,7 @@ impl ObservationSink for Sink {
             None => Ok(Applied {
                 position: calls.len() as u64,
                 duplicate: false,
+                unmodeled: 0,
             }),
         }
     }

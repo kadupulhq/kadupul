@@ -18,6 +18,13 @@ class ListResourceTypesResponse extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>repeated .kadupul.graph.v1.ResourceType resource_types = 1;</code>
      */
     private $resource_types;
+    /**
+     * The registry is fixed while the daemon runs. The metadata states the
+     * position and time the answer was given at, like every other read.
+     *
+     * Generated from protobuf field <code>.kadupul.graph.v1.ReadMetadata read_metadata = 2;</code>
+     */
+    protected $read_metadata = null;
 
     /**
      * Constructor.
@@ -26,6 +33,9 @@ class ListResourceTypesResponse extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type \Kadupul\Graph\Rpc\V1\ResourceType[] $resource_types
+     *     @type \Kadupul\Graph\Rpc\V1\ReadMetadata $read_metadata
+     *           The registry is fixed while the daemon runs. The metadata states the
+     *           position and time the answer was given at, like every other read.
      * }
      */
     public function __construct($data = null)
@@ -52,6 +62,43 @@ class ListResourceTypesResponse extends \Google\Protobuf\Internal\Message
     {
         $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Kadupul\Graph\Rpc\V1\ResourceType::class);
         $this->resource_types = $arr;
+
+        return $this;
+    }
+
+    /**
+     * The registry is fixed while the daemon runs. The metadata states the
+     * position and time the answer was given at, like every other read.
+     *
+     * Generated from protobuf field <code>.kadupul.graph.v1.ReadMetadata read_metadata = 2;</code>
+     * @return \Kadupul\Graph\Rpc\V1\ReadMetadata|null
+     */
+    public function getReadMetadata()
+    {
+        return $this->read_metadata;
+    }
+
+    public function hasReadMetadata()
+    {
+        return isset($this->read_metadata);
+    }
+
+    public function clearReadMetadata()
+    {
+        unset($this->read_metadata);
+    }
+
+    /**
+     * The registry is fixed while the daemon runs. The metadata states the
+     * position and time the answer was given at, like every other read.
+     *
+     * Generated from protobuf field <code>.kadupul.graph.v1.ReadMetadata read_metadata = 2;</code>
+     * @param \Kadupul\Graph\Rpc\V1\ReadMetadata $var
+     * @return $this
+     */
+    public function setReadMetadata(\Kadupul\Graph\Rpc\V1\ReadMetadata|null $var)
+    {
+        $this->read_metadata = $var;
 
         return $this;
     }

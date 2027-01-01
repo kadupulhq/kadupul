@@ -54,6 +54,20 @@ class GetStatusResponse extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>string root_scope_id = 8;</code>
      */
     protected $root_scope_id = '';
+    /**
+     * False while the last attempt to commit failed for a reason other than
+     * the content of what was written: the disk is full, the file is locked
+     * or the device fails. Reads continue; collected changes wait.
+     *
+     * Generated from protobuf field <code>bool store_writable = 9;</code>
+     */
+    protected $store_writable = false;
+    /**
+     * A class such as "locked", "full" or "io" while store_writable is false.
+     *
+     * Generated from protobuf field <code>string store_error = 10;</code>
+     */
+    protected $store_error = '';
 
     /**
      * Constructor.
@@ -73,6 +87,12 @@ class GetStatusResponse extends \Google\Protobuf\Internal\Message
      *     @type string $installation_id
      *           Opaque, stable for the life of the installation's graph store.
      *     @type string $root_scope_id
+     *     @type bool $store_writable
+     *           False while the last attempt to commit failed for a reason other than
+     *           the content of what was written: the disk is full, the file is locked
+     *           or the device fails. Reads continue; collected changes wait.
+     *     @type string $store_error
+     *           A class such as "locked", "full" or "io" while store_writable is false.
      * }
      */
     public function __construct($data = null)
@@ -268,6 +288,61 @@ class GetStatusResponse extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkString($var, true);
         $this->root_scope_id = $var;
+
+        return $this;
+    }
+
+    /**
+     * False while the last attempt to commit failed for a reason other than
+     * the content of what was written: the disk is full, the file is locked
+     * or the device fails. Reads continue; collected changes wait.
+     *
+     * Generated from protobuf field <code>bool store_writable = 9;</code>
+     * @return bool
+     */
+    public function getStoreWritable()
+    {
+        return $this->store_writable;
+    }
+
+    /**
+     * False while the last attempt to commit failed for a reason other than
+     * the content of what was written: the disk is full, the file is locked
+     * or the device fails. Reads continue; collected changes wait.
+     *
+     * Generated from protobuf field <code>bool store_writable = 9;</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setStoreWritable(bool $var)
+    {
+        $this->store_writable = $var;
+
+        return $this;
+    }
+
+    /**
+     * A class such as "locked", "full" or "io" while store_writable is false.
+     *
+     * Generated from protobuf field <code>string store_error = 10;</code>
+     * @return string
+     */
+    public function getStoreError()
+    {
+        return $this->store_error;
+    }
+
+    /**
+     * A class such as "locked", "full" or "io" while store_writable is false.
+     *
+     * Generated from protobuf field <code>string store_error = 10;</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setStoreError(string $var)
+    {
+        GPBUtil::checkString($var, true);
+        $this->store_error = $var;
 
         return $this;
     }

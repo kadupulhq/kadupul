@@ -508,6 +508,7 @@ fn status_from_row(row: &Row<'_>) -> rusqlite::Result<v1::SourceStatus> {
         last_applied_position: row.get::<_, Option<i64>>(5)?.unwrap_or(0).unsigned_abs(),
         last_error: row.get::<_, Option<String>>(6)?.unwrap_or_default(),
         resources_observed: row.get::<_, i64>(7)?.unsigned_abs(),
+        ..Default::default()
     })
 }
 

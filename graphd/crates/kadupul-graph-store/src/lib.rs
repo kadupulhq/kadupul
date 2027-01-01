@@ -459,6 +459,8 @@ impl Store {
                 relationship_count: count("relationship")?,
                 installation_id: self.0.installation_id.clone(),
                 root_scope_id: snapshot.scopes.root.clone(),
+                store_writable: true,
+                store_error: String::new(),
             })
         })
     }

@@ -158,9 +158,11 @@ pub struct ObservationBatch {
     /// Identifies one delivery: a batch sent again after a failure or a lost
     /// acknowledgement carries the same key and is applied once. A snapshot
     /// batch's key includes its generation, so a later enumeration of the
-    /// same data is applied again; the engine records which resources each
-    /// generation reported and writes no new version for an observation that
-    /// changes nothing.
+    /// same data is applied again; the engine writes no new version for an
+    /// observation that changes nothing. The engine records the generation
+    /// of the source's last complete snapshot; which resources each
+    /// generation reported is recorded from phase 2, when retirement needs
+    /// it.
     pub idempotency_key: String,
     /// When the connector received the data, in nanoseconds since the Unix
     /// epoch.
@@ -183,13 +185,24 @@ pub struct Applied {
     pub position: u64,
     /// The idempotency key had already been applied; nothing changed.
     pub duplicate: bool,
+    /// How many property values in the batch the registered schema could not
+    /// represent. Each was recorded as `UNMODELED` without its value; the
+    /// rest of the batch was applied.
+    pub unmodeled: u64,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SinkError {
     /// The batch is invalid and will never be accepted as sent: an
-    /// unregistered type or property, a value of the wrong type, an alias
-    /// outside the source's scope. Retrying is pointless.
+    /// unregistered type or property, an alias outside the source's scope, a
+    /// name a sibling from another source holds. Retrying is pointless. A
+    /// value that does not fit its registered property is not a reason to
+    /// reject: the engine records that property as `UNMODELED` and applies
+    /// the rest.
+    ///
+    /// `reason` names the rule, and the resource type and property when
+    /// there is one. It never contains a value, a key, an address or a
+    /// credential, so a connector may log it and report it.
     Rejected { reason: String },
     /// The engine could not commit now. Nothing was applied. Retry with the
     /// same idempotency key after a delay.
@@ -239,8 +252,30 @@ pub enum SourcePhase {
     },
 }
 
+/// One entry of a target's own statement of what it supports.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AdvertisedModel {
+    pub name: String,
+    pub organization: String,
+    pub version: String,
+}
+
 /// Where a connector reports its connection state. Reporting never fails the
 /// connector; an implementation records what it can.
+///
+/// Every method returns at once. A connector calls them from async code, so
+/// an implementation hands the write to its own thread and never waits for a
+/// lock or a commit. When reports arrive faster than they can be written,
+/// the latest state of a source replaces an unwritten older one.
 pub trait SourceStatusSink: Send + Sync {
     fn report(&self, source_id: &str, phase: SourcePhase, at_ns: i64);
+
+    /// Why the engine refused a batch from this source: the `reason` of
+    /// `SinkError::Rejected`, unchanged. The refusal stays on the source's
+    /// status until a complete snapshot is accepted without one.
+    fn refused(&self, _source_id: &str, _reason: &str, _at_ns: i64) {}
+
+    /// What the target advertised when this connection was established. It
+    /// replaces the previous list. Advertised is not verified.
+    fn advertised(&self, _source_id: &str, _models: Vec<AdvertisedModel>, _at_ns: i64) {}
 }

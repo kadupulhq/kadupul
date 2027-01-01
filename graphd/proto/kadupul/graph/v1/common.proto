@@ -78,6 +78,10 @@ enum PropertyState {
   PROPERTY_STATE_UNSUPPORTED = 4;
   // The source explicitly deleted the value.
   PROPERTY_STATE_DELETED = 5;
+  // The source reported a value the registered schema cannot represent, for
+  // example an enumeration member the model does not define. The value is
+  // not stored and no earlier value is presented as current.
+  PROPERTY_STATE_UNMODELED = 6;
 }
 
 // Lifecycle of a resource or relationship.
@@ -86,7 +90,8 @@ enum Lifecycle {
   LIFECYCLE_ACTIVE = 1;
   // The owning source explicitly deleted it.
   LIFECYCLE_DELETED = 2;
-  // It was missing from a complete authoritative scan of its scope and type.
+  // It was missing from a complete authoritative scan of its scope and
+  // type, or a new incarnation took over its alias.
   LIFECYCLE_RETIRED = 3;
   // Evidence conflicts and an operator decision is pending. The fact stays
   // visible with its competing claims.

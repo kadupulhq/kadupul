@@ -591,6 +591,7 @@ fn resource_types(registry: &Registry, provider: &str) -> v1::ListResourceTypesR
                 deprecated: t.deprecated,
             })
             .collect(),
+        read_metadata: None,
     }
 }
 

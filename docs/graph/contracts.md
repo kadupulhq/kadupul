@@ -172,16 +172,25 @@ request. The daemon enforces it inside execution:
 5. A scope is visible when a grant reaches it.
 6. Anything not visible is reported exactly like something that does not
    exist. Counts, page tokens and warnings are computed after visibility.
-7. A page token is bound to the request and to `policy_version`; after a
-   grant change it is refused with `FAILED_PRECONDITION` and the caller starts
-   again.
+7. A page token is bound to the request, to the principal and to
+   `policy_version`. Presented by another principal, for another request or
+   after a grant change, it is refused with `FAILED_PRECONDITION` and the
+   caller starts again.
 
-8. A path names the ancestors of the scope a resource is filed under. For a
-   caller who cannot see an ancestor scope, that segment is the scope's
-   identifier instead of its name. `ResolvePath` accepts an identifier in
-   place of a name in any scope segment, and for a scope the caller cannot
-   see it accepts only the identifier, so a guessed name is never confirmed.
-   A scope name may not have the form of an identifier.
+8. A path is relative to what the caller can see. Its scope part starts at
+   the caller's apparent root: the nearest scope, walking up from the one the
+   resource is filed under, whose parent is absent or hidden from the caller.
+   Nothing above the apparent root appears in any answer: no name, no
+   identifier, no segment and no count. Two callers can therefore be given
+   different paths for one resource; the identifier is the same for both.
+   An apparent root is written by name, unless the caller can see another
+   apparent root with the same name, in which case it is written by its
+   identifier. `ResolvePath` resolves the first scope segment among the
+   caller's apparent roots and accepts an identifier in place of a name in
+   any scope segment; a name that matches more than one apparent root, a
+   hidden scope, or nothing is answered `NOT_FOUND` alike. A scope name may
+   not have the form of an identifier. The same rule gives a `Scope` its
+   `path`.
 9. A child resource is always filed under its parent resource's scope, so a
    visible resource never has a hidden parent.
 10. A list filter that names a hidden scope or parent answers exactly like one
@@ -189,6 +198,12 @@ request. The daemon enforces it inside execution:
 
 An empty grant list sees nothing. Parent membership, connectivity and shared
 tags grant nothing.
+
+One disclosure is accepted and recorded in
+[ADR 0022](../adr/0022-graph-scopes-and-access-enforcement.md): the read
+position and `known_at` in an answer belong to the whole store. A caller can
+tell from them that something was committed and how many commits there were,
+never what, where or by whom.
 
 ## RPC boundary (phase 1)
 
@@ -251,8 +266,37 @@ label), and optional `origin` (default `openconfig`).
   deletes and retires nothing. The source becomes `DEGRADED`, reconnects with
   bounded backoff and resynchronizes. Retirement after a complete scan is
   phase 2.
-- Advertised models from `Capabilities` are recorded as advertised. A path is
-  verified only when the target has returned data for it.
+- Advertised models from `Capabilities` are recorded on the source's status
+  with their name, organization and version, and replaced at each connection.
+  They are a claim. A path is verified only when the target has returned data
+  for it.
+- A value that does not fit its registered property (an enumeration member
+  the model does not define, a number out of range, the wrong type) sets that
+  property to `UNMODELED` without a value. The rest of the notification and
+  of the batch is applied, the source's status counts the property and names
+  the type and property, never the value. A boolean `loopback-mode` from a
+  model release older than 2022-10-25 is mapped only where the upstream
+  revision statement defines the mapping; otherwise it is `UNMODELED`.
+- A delete of a leaf or container changes only an interface the source has
+  reported in the current session and has not deleted. It never creates an
+  interface and never makes a deleted one `ACTIVE`.
+- The node's label comes from Kadupul's own configuration, so it takes effect
+  at the time the session starts, not at a device timestamp.
+- When the engine refuses a batch, the connector reports the refusal with its
+  reason, ends the session and resynchronizes with bounded backoff. The
+  source is `DEGRADED` until a complete snapshot has been accepted; a later
+  accepted change does not make it `LIVE`.
+- While the store cannot commit, the connector keeps what it holds, retries
+  with bounded backoff, logs a rate-limited warning, and the daemon's status
+  reports `store_writable` false with a class. Nothing is dropped and nothing
+  is reported as applied.
+- Setting names are fixed per connector; an unknown name is refused with
+  `INVALID_ARGUMENT`, so a secret cannot be filed as a setting. `target`
+  identifies the device and cannot change once the source has resources.
+- A credential file, and any file it names, must be readable by the daemon's
+  user only. A file that its group or others can read is refused with class
+  `credentials`. The daemon does not start when `data_dir` is accessible to
+  its group or others, or when `runtime_dir` is accessible to others.
 
 ## Public API (phase 1 subset, completed in phase 4)
 
@@ -269,7 +313,8 @@ hidden and absent alike.
 | List resource types | `GET /v1/graph/resourceTypes` |
 
 Times are RFC 3339 UTC strings. Unsigned 64-bit values are decimal strings.
-Every response carries the read position and the time selection.
+Every successful response carries the read position and the time selection,
+the resource type list included.
 
 ## Deprecation
 

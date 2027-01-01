@@ -177,4 +177,24 @@ message SourceStatus {
   // A class of failure, never a credential, address or payload.
   string last_error = 6;
   uint64 resources_observed = 7;
+  // How many of this source's properties are in state UNMODELED now.
+  uint64 unmodeled_properties = 8;
+  // Why the engine last refused a batch or a value from this source: the
+  // rule, and the resource type and property when there is one. Never a
+  // value, a key, an address or a credential. Cleared by a complete
+  // snapshot that is accepted without a refusal.
+  string last_refusal = 9;
+  // What the target said it supports when the connection was last
+  // established. An advertised model is a claim: a path is verified only by
+  // data the target returned for it.
+  repeated AdvertisedModel advertised_models = 10;
+  sint64 advertised_at_ns = 11;
+}
+
+// One entry of a target's own statement of support, for example a gNMI
+// ModelData.
+message AdvertisedModel {
+  string name = 1;
+  string organization = 2;
+  string version = 3;
 }

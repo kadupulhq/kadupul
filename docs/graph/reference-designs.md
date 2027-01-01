@@ -2,7 +2,7 @@
 
 This record says which patterns from five references Kadupul Graph adopts, adapts or rejects. Quotas, retention periods, prices, paid tiers and query syntax cited here are examples of how others behave, not Kadupul requirements. Kadupul never depends on a cloud subscription.
 
-Tests are still to be written; "planned" elements do not exist in the [contract](contracts.md) or code.
+Each row names the test that holds the pattern; "planned" elements do not exist in the [contract](contracts.md) or code.
 
 ## OpenConfig, RFC 8345 and gNMI
 
@@ -39,7 +39,7 @@ All rows cite [Delta query overview](https://learn.microsoft.com/en-us/graph/del
 | Tokens are opaque, stored by the client, and encode the original query | "State tokens" | Adopt | The consumer cannot alter the meaning of a cursor | `checkpoint`; public change cursor bound to filter and `policy_version` planned, phase 4 | Restart resumes; altered filter is refused. Phases 2, 4 |
 | An expired or reset token (`410 Gone`, `syncStateNotFound`) forces a full resync | "Synchronization reset", "Token duration" | Adopt | Skipping the gap silently loses deletes | `SourcePhase::Synchronizing`; cursor-expired error planned in `Source` status and the change feed, phases 2 and 4 | Expiry triggers a full scan retiring gap deletes. Phase 2 |
 | Removed items are returned as tombstones with a reason | "Resource representation" (`@removed`) | Adopt | Consumers must drop deleted items, and restorable differs from gone | `LIFECYCLE_DELETED`, `LIFECYCLE_RETIRED`; feed tombstones planned, phase 4 | Delete, retire and restore are each visible in the feed. Phase 4 |
-| The same change may be replayed | "Replays" | Adopt | At-least-once delivery is the safe assumption | `idempotency_key`; no new version for an unchanged value planned, phase 2 | Replayed items add no history. Phase 2 |
+| The same change may be replayed | "Replays" | Adopt | At-least-once delivery is the safe assumption | `idempotency_key`; no new version for an unchanged value | Replayed items add no history. Phase 2 |
 | "Sync from now" skips the baseline (`$deltatoken=latest`) | "Use delta query" note | Reject | Without a baseline, absent and unseen look alike | Every connector starts with a snapshot | A new source reports no completeness before its first `SnapshotComplete`. Phase 2 |
 
 ## Google Cloud Asset Inventory and application topology

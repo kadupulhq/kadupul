@@ -287,6 +287,7 @@ fn apply(commit: &mut Commit<'_>, batch: &ObservationBatch) -> Result<Applied> {
         return Ok(Applied {
             position: position.unsigned_abs(),
             duplicate: true,
+            unmodeled: 0,
         });
     }
     if !enabled {
@@ -314,6 +315,7 @@ fn apply(commit: &mut Commit<'_>, batch: &ObservationBatch) -> Result<Applied> {
     Ok(Applied {
         position: commit.position().unsigned_abs(),
         duplicate: false,
+        unmodeled: 0,
     })
 }
 

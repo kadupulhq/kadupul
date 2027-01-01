@@ -49,6 +49,14 @@ class PropertyState
      * Generated from protobuf enum <code>PROPERTY_STATE_DELETED = 5;</code>
      */
     const PROPERTY_STATE_DELETED = 5;
+    /**
+     * The source reported a value the registered schema cannot represent, for
+     * example an enumeration member the model does not define. The value is
+     * not stored and no earlier value is presented as current.
+     *
+     * Generated from protobuf enum <code>PROPERTY_STATE_UNMODELED = 6;</code>
+     */
+    const PROPERTY_STATE_UNMODELED = 6;
 
     private static $valueToName = [
         self::PROPERTY_STATE_UNSPECIFIED => 'PROPERTY_STATE_UNSPECIFIED',
@@ -57,6 +65,7 @@ class PropertyState
         self::PROPERTY_STATE_STALE => 'PROPERTY_STATE_STALE',
         self::PROPERTY_STATE_UNSUPPORTED => 'PROPERTY_STATE_UNSUPPORTED',
         self::PROPERTY_STATE_DELETED => 'PROPERTY_STATE_DELETED',
+        self::PROPERTY_STATE_UNMODELED => 'PROPERTY_STATE_UNMODELED',
     ];
 
     public static function name($value)
