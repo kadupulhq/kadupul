@@ -586,7 +586,10 @@ impl View<'_> {
             parent = next;
         }
         segments.reverse();
-        let scopes = self.snapshot.scopes.names(&base.scope_id, self.when);
+        let scopes = self
+            .snapshot
+            .scopes
+            .segments(&base.scope_id, self.when, Some(&self.visible));
         Ok(format!(
             "{}:{}",
             encode_scope_path(&scopes),

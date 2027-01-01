@@ -543,3 +543,78 @@ async fn one_daemon_owns_its_directories() -> TestResult {
     assert_eq!(std::fs::read_to_string(f.read_socket())?, "precious");
     Ok(())
 }
+
+#[tokio::test]
+async fn a_list_filter_answers_alike_for_hidden_and_absent() -> TestResult {
+    let mut f = Fixture::new()?;
+    let daemon = f.start().await?;
+    let mut admin = f.admin().await?;
+    let (hidden_scope, source) = seed(&mut admin, "none").await?;
+    let own = admin.create_scope(scope_request("", "own")).await?;
+    let own = own.into_inner().scope.ok_or("no scope")?.id;
+    daemon.store().apply(interfaces(&source, "b1", &[1]))?;
+    let mut read = f.reader().await?;
+    let listed = read
+        .list_resources(listing(&hidden_scope, 1, 0, ""))
+        .await?;
+    let hidden = listed.into_inner().resources.remove(0);
+    // The parent has a child, so an unfiltered answer would not be empty.
+    let options = Some(v1::ReadOptions {
+        // The answer repeats the time of the read, which must not differ.
+        effective_time_ns: 1_000,
+        ..Default::default()
+    });
+
+    let mut scopes = Vec::new();
+    for id in [&hidden_scope, "ks_00000000000000000000000000"] {
+        let by_scope = v1::ListResourcesRequest {
+            access: allow(&own, 1),
+            options,
+            scope_id: id.to_owned(),
+            include_descendant_scopes: true,
+            include_inactive: true,
+            ..Default::default()
+        };
+        let children = v1::ListScopesRequest {
+            access: allow(&own, 1),
+            options,
+            parent_id: id.to_owned(),
+            ..Default::default()
+        };
+        scopes.push((
+            read.list_resources(by_scope).await?.into_inner(),
+            read.list_scopes(children).await?.into_inner(),
+        ));
+    }
+    assert!(scopes[0].0.resources.is_empty() && scopes[0].1.scopes.is_empty());
+    assert_eq!(scopes[0], scopes[1]);
+
+    let mut resources = Vec::new();
+    for id in [&hidden.parent_id, "kr_00000000000000000000000000"] {
+        let by_parent = v1::ListResourcesRequest {
+            access: allow(&own, 1),
+            options,
+            parent_id: id.to_owned(),
+            include_inactive: true,
+            ..Default::default()
+        };
+        let edges = v1::ListRelationshipsRequest {
+            access: allow(&own, 1),
+            options,
+            resource_id: id.to_owned(),
+            include_inactive: true,
+            ..Default::default()
+        };
+        resources.push((
+            read.list_resources(by_parent).await?.into_inner(),
+            read.list_relationships(edges).await?.into_inner(),
+        ));
+    }
+    let (children, edges) = &resources[0];
+    assert!(children.resources.is_empty() && edges.relationships.is_empty());
+    for metadata in [&children.metadata, &edges.metadata] {
+        assert_eq!(metadata.as_ref().map(|m| m.warnings.len()), Some(0));
+    }
+    assert_eq!(resources[0], resources[1]);
+    f.stop(daemon).await
+}
