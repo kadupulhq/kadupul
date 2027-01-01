@@ -30,7 +30,7 @@ test('API Platform serves no page of its own', function (string $path): void {
 test('every API route names the sign-in it needs', function (): void {
     $routes = array_filter($this->container->get('router')->getRouteCollection()->all(), static fn(Route $route): bool => str_starts_with($route->getPath(), '/v1'));
 
-    expect($routes)->toHaveCount(8);
+    expect($routes)->toHaveCount(14);
     foreach ($routes as $name => $route) {
         $granted = (new \ReflectionClass($route->getDefault('_controller')))->getAttributes(IsGranted::class);
         expect($granted)->toHaveCount(1, $name)->and($granted[0]->getArguments())->toBe(['IS_AUTHENTICATED_FULLY']);
