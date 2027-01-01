@@ -4,9 +4,10 @@
 //! The provider and schema registry.
 //!
 //! A provider manifest is the JSON rendering of the `Provider`,
-//! `ResourceType` and `RelationshipType` messages in `registry.proto`. The
-//! registry is complete before the engine accepts a fact, and a fact whose
-//! type, property or value type is not registered is refused.
+//! `ResourceType` and `RelationshipType` messages in `registry.proto`, with
+//! one addition: a property's `maximum`, which the messages do not carry yet.
+//! The registry is complete before the engine accepts a fact, and a fact whose
+//! type or property is not registered is refused.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -54,6 +55,10 @@ pub struct PropertyType {
     pub unit: String,
     #[serde(default)]
     pub enum_values: Vec<String>,
+    /// The largest value of a `uint64` property whose upstream type is
+    /// narrower. Not part of the wire message.
+    #[serde(default)]
+    pub maximum: Option<u64>,
     #[serde(default)]
     pub schema_path: String,
     pub binding: String,
@@ -99,6 +104,27 @@ pub struct RelationshipType {
     #[serde(default)]
     pub deprecated: bool,
 }
+
+/// Why an observed property cannot be recorded as it was reported. The text
+/// names the rule, the type and the property and never the observed value.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum PropertyError {
+    /// The registry does not have the property in this facet. No value could
+    /// make the observation right.
+    Structural(String),
+    /// The property is registered and its schema cannot represent the value.
+    Misfit(String),
+}
+
+impl std::fmt::Display for PropertyError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Structural(why) | Self::Misfit(why) => f.write_str(why),
+        }
+    }
+}
+
+impl std::error::Error for PropertyError {}
 
 /// Why a manifest or an observation was refused. The text names types and
 /// properties and never repeats an observed value.
@@ -334,7 +360,7 @@ pub fn check_property(
     type_name: &str,
     properties: &[PropertyType],
     observed: &PropertyObservation,
-) -> Result<(), RegistryError> {
+) -> Result<(), PropertyError> {
     let name = &observed.name;
     let Some(registered) = properties.iter().find(|p| {
         p.name == *name
@@ -342,28 +368,36 @@ pub fn check_property(
                 .iter()
                 .any(|f| parse_facet(f) == Some(observed.facet))
     }) else {
-        return refuse(format!(
+        return Err(PropertyError::Structural(format!(
             "{type_name} registers no property {name:?} in facet {:?}",
             observed.facet
-        ));
+        )));
     };
     let PropertyValue::Present(value) = &observed.value else {
         return Ok(());
     };
+    let misfit = |why: &str| {
+        Err(PropertyError::Misfit(format!(
+            "{type_name} property {name:?} {why}"
+        )))
+    };
     let actual = value_type(value);
     if actual != registered.value_type {
-        return refuse(format!(
-            "{type_name} property {name:?} is registered as {} and was reported as {actual}",
+        return misfit(&format!(
+            "is registered as {} and was reported as {actual}",
             registered.value_type
         ));
+    }
+    if let (Value::Uint(number), Some(maximum)) = (value, registered.maximum)
+        && *number > maximum
+    {
+        return misfit("was reported with a number above the registered maximum");
     }
     if let Value::Enum(member) = value
         && (member.is_empty()
             || !(registered.enum_values.is_empty() || registered.enum_values.contains(member)))
     {
-        return refuse(format!(
-            "{type_name} property {name:?} was reported with a name its enumeration does not have"
-        ));
+        return misfit("was reported with a name its enumeration does not have");
     }
     Ok(())
 }
@@ -445,6 +479,11 @@ fn check_properties(owner: &str, properties: &mut [PropertyType]) -> Result<(), 
                 "{owner} property {name:?} lists enum values and is not an enum"
             ));
         }
+        if property.value_type != "uint64" && property.maximum.is_some() {
+            return refuse(format!(
+                "{owner} property {name:?} has a maximum and is not a uint64"
+            ));
+        }
         if !BINDINGS.contains(&property.binding.as_str()) {
             return refuse(format!("{owner} property {name:?} has an unknown binding"));
         }
@@ -497,6 +536,8 @@ mod tests {
                  "properties": [
                     {"name": "mtu", "valueType": "uint64", "facets": ["FACET_OBSERVED_STATE"],
                      "binding": "exact"},
+                    {"name": "index", "valueType": "uint64", "facets": ["OBSERVED_STATE"],
+                     "maximum": 255, "binding": "exact"},
                     {"name": "status", "valueType": "enum", "facets": ["OBSERVED_STATE"],
                      "enumValues": ["UP", "DOWN"], "binding": "exact"}
                  ]}
@@ -559,6 +600,10 @@ mod tests {
             ("/resourceTypes/1/properties/0/enumValues", json!(["X"])),
             ("/resourceTypes/1/properties/0/binding", json!("partial")),
             ("/resourceTypes/1/properties/1/name", json!("mtu")),
+            ("/resourceTypes/1/properties/1/maximum", json!(-1)),
+            ("/resourceTypes/1/properties/1/maximum", json!("255")),
+            ("/resourceTypes/1/properties/1/valueType", json!("int")),
+            ("/resourceTypes/1/properties/2/maximum", json!(1)),
             ("/relationshipTypes/0/layer", json!("social")),
             ("/relationshipTypes/0/sourceCardinality", json!("few")),
             ("/relationshipTypes/0/targetTypes", json!(["test.net/X"])),
@@ -575,7 +620,8 @@ mod tests {
     }
 
     #[test]
-    fn observed_properties_are_checked_by_name_facet_type_and_enum() -> Result<(), RegistryError> {
+    fn observed_properties_are_checked_by_name_facet_type_and_enum()
+    -> Result<(), Box<dyn std::error::Error>> {
         let registry = build(&manifest())?;
         let port = registry.resource_type("test.net/Port")?;
         let check = |p: &PropertyObservation| check_property("test.net/Port", &port.properties, p);
@@ -585,18 +631,31 @@ mod tests {
         check(&observe("mtu", PropertyValue::Unknown))?;
         check(&observe("status", present(Value::Enum("UP".into()))))?;
 
-        let refused = [
+        check(&observe("index", present(Value::Uint(255))))?;
+
+        let misfits = [
             observe("mtu", present(Value::Int(1))),
+            observe("index", present(Value::Uint(256))),
             observe("status", present(Value::Enum("SIDEWAYS".into()))),
             observe("status", present(Value::String("UP".into()))),
+        ];
+        for property in &misfits {
+            let got = check(property);
+            assert!(matches!(got, Err(PropertyError::Misfit(_))), "{property:?}");
+        }
+        let structural = [
             observe("speed", PropertyValue::Unknown),
             PropertyObservation {
                 facet: Facet::ReportedConfig,
                 ..observe("mtu", present(Value::Uint(1)))
             },
         ];
-        for property in &refused {
-            assert!(check(property).is_err(), "{property:?}");
+        for property in &structural {
+            let got = check(property);
+            assert!(
+                matches!(got, Err(PropertyError::Structural(_))),
+                "{property:?}"
+            );
         }
         assert!(registry.resource_type("test.net/Nope").is_err());
         assert!(registry.check_schema_version("test.net/Port", "2").is_err());
@@ -607,15 +666,18 @@ mod tests {
     fn a_refusal_never_repeats_the_observed_value() -> Result<(), RegistryError> {
         let registry = build(&manifest())?;
         let port = registry.resource_type("test.net/Port")?;
-        let secret = observe(
-            "status",
-            PropertyValue::Present(Value::Enum("hunter2".into())),
-        );
-        let message = check_property("test.net/Port", &port.properties, &secret)
-            .err()
-            .map(|e| e.to_string())
-            .unwrap_or_default();
-        assert!(!message.is_empty() && !message.contains("hunter2"));
+        for (name, value, text) in [
+            ("status", Value::Enum("hunter2".into()), "hunter2"),
+            ("index", Value::Uint(70_707), "70707"),
+        ] {
+            let secret = observe(name, PropertyValue::Present(value));
+            let message = check_property("test.net/Port", &port.properties, &secret)
+                .err()
+                .map(|e| e.to_string())
+                .unwrap_or_default();
+            assert!(message.contains("test.net/Port") && message.contains(name));
+            assert!(!message.contains(text), "{message}");
+        }
         Ok(())
     }
 }

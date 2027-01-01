@@ -18,11 +18,14 @@ mod error;
 mod read;
 mod schema;
 mod scopes;
+mod status;
 mod timeline;
 
+use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::thread::JoinHandle;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use kadupul_graph_core::ids::IdKind;
@@ -31,11 +34,13 @@ use kadupul_graph_proto::v1;
 use rusqlite::{Connection, OptionalExtension, Transaction, TransactionBehavior, params};
 use tokio::sync::watch;
 
+pub use admin::SettingRules;
 pub use convert::value_to_proto;
-pub use error::{Result, StoreError};
+pub use error::{Fault, Result, StoreError};
 pub use read::{Page, Paged, ReadRequest, RelationshipFilter, ResourceFilter, Selection};
 
 use scopes::{Scopes, scopes_position};
+use status::{Health, Reports};
 
 /// The name of the store file inside the data directory.
 pub const STORE_FILE: &str = "graph.sqlite3";
@@ -122,8 +127,40 @@ impl std::fmt::Debug for StoreOptions {
 }
 
 /// The graph store. Cloning shares it.
+///
+/// Every method may wait for a lock or the disk, and so may dropping the last
+/// clone, so async code calls them on a blocking thread. The exceptions are
+/// the methods of `SourceStatusSink`, [`Store::position`],
+/// [`Store::watch_position`], [`Store::registry`] and
+/// [`Store::page_token_key`].
 #[derive(Clone)]
-pub struct Store(Arc<Inner>);
+pub struct Store(Arc<Handle>);
+
+/// Ends the status thread with the last [`Store`], so that the file is closed
+/// when that one is gone.
+struct Handle {
+    inner: Arc<Inner>,
+    status: Option<JoinHandle<()>>,
+}
+
+impl std::ops::Deref for Handle {
+    type Target = Inner;
+
+    fn deref(&self) -> &Inner {
+        &self.inner
+    }
+}
+
+impl Drop for Handle {
+    fn drop(&mut self) {
+        self.inner.reports.stop();
+        if let Some(status) = self.status.take() {
+            // It ends by a panic only if this crate has a defect, and the
+            // panic was reported then.
+            let _ = status.join();
+        }
+    }
+}
 
 struct Inner {
     path: PathBuf,
@@ -133,6 +170,10 @@ struct Inner {
     scopes: Mutex<Arc<Scopes>>,
     waiting: AtomicUsize,
     position: watch::Sender<u64>,
+    reports: Reports,
+    health: Mutex<Health>,
+    /// The scan each source is in, and when this process first saw it.
+    scans: Mutex<HashMap<String, (u64, i64)>>,
     commit_hook: Option<CommitHook>,
     installation_id: String,
     page_token_key: [u8; 32],
@@ -306,7 +347,7 @@ impl Store {
         let (position, _) = last_change(&writer)?;
         let installation_id = meta(&writer, "installation_id")?;
         let page_token_key = meta(&writer, "page_token_key")?;
-        Ok(Self(Arc::new(Inner {
+        let inner = Arc::new(Inner {
             path,
             registry,
             writer: Mutex::new(writer),
@@ -314,10 +355,15 @@ impl Store {
             scopes: Mutex::new(Arc::new(scopes)),
             waiting: AtomicUsize::new(0),
             position: watch::Sender::new(position.unsigned_abs()),
+            reports: Reports::default(),
+            health: Mutex::new(Health::default()),
+            scans: Mutex::new(HashMap::new()),
             commit_hook: options.commit_hook,
             installation_id,
             page_token_key,
-        })))
+        });
+        let status = Some(status::start(inner.clone())?);
+        Ok(Self(Arc::new(Handle { inner, status })))
     }
 
     /// The last durable change position.
@@ -357,26 +403,7 @@ impl Store {
         cancel: &Cancel,
         work: impl FnOnce(&mut Commit<'_>) -> Result<T>,
     ) -> Result<T> {
-        let mut writer = lock(&self.0.writer);
-        cancel.check()?;
-        let tx = writer.transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let mut commit = Commit::begin(&tx, cause)?;
-        let result = work(&mut commit)?;
-        let position = commit.position().unsigned_abs();
-        if let Some(hook) = &self.0.commit_hook {
-            hook()?;
-        }
-        cancel.check()?;
-        // An error here leaves the outcome to recovery: SQLite reports the
-        // change as not committed, and a retry with the same idempotency key
-        // is correct whichever way a crash at this moment would decide.
-        tx.commit()?;
-        self.0.position.send_if_modified(|current| {
-            let advanced = position > *current;
-            *current = position;
-            advanced
-        });
-        Ok(result)
+        self.0.write(cause, cancel, work)
     }
 
     /// Runs `work` against one committed snapshot.
@@ -447,6 +474,7 @@ impl Store {
                     .query_row([active], |row| row.get(0))?;
                 Ok(count.unsigned_abs())
             };
+            let fault = lock(&self.0.health).fault();
             Ok(v1::GetStatusResponse {
                 contract_versions: kadupul_graph_proto::CONTRACT_VERSIONS
                     .iter()
@@ -459,8 +487,8 @@ impl Store {
                 relationship_count: count("relationship")?,
                 installation_id: self.0.installation_id.clone(),
                 root_scope_id: snapshot.scopes.root.clone(),
-                store_writable: true,
-                store_error: String::new(),
+                store_writable: fault.is_none(),
+                store_error: fault.map_or("", Fault::class).to_owned(),
             })
         })
     }
@@ -491,6 +519,51 @@ impl Store {
             })?;
             Ok(rows.collect::<std::result::Result<_, _>>()?)
         })
+    }
+}
+
+impl Inner {
+    /// Runs `work` in one durable transaction and notes whether the store
+    /// could commit.
+    fn write<T>(
+        &self,
+        cause: Cause,
+        cancel: &Cancel,
+        work: impl FnOnce(&mut Commit<'_>) -> Result<T>,
+    ) -> Result<T> {
+        let mut writer = lock(&self.writer);
+        let result = self.transact(&mut writer, cause, cancel, work);
+        // Before the writer is free, so that outcomes are noted in order.
+        lock(&self.health).attempt(result.as_ref().err());
+        result
+    }
+
+    fn transact<T>(
+        &self,
+        writer: &mut Connection,
+        cause: Cause,
+        cancel: &Cancel,
+        work: impl FnOnce(&mut Commit<'_>) -> Result<T>,
+    ) -> Result<T> {
+        cancel.check()?;
+        let tx = writer.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let mut commit = Commit::begin(&tx, cause)?;
+        let result = work(&mut commit)?;
+        let position = commit.position().unsigned_abs();
+        if let Some(hook) = &self.commit_hook {
+            hook()?;
+        }
+        cancel.check()?;
+        // An error here leaves the outcome to recovery: SQLite reports the
+        // change as not committed, and a retry with the same idempotency key
+        // is correct whichever way a crash at this moment would decide.
+        tx.commit()?;
+        self.position.send_if_modified(|current| {
+            let advanced = position > *current;
+            *current = position;
+            advanced
+        });
+        Ok(result)
     }
 }
 

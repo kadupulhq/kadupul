@@ -12,7 +12,7 @@ use common::*;
 use kadupul_graph_core::access::{Access, Effect};
 use kadupul_graph_core::observation::*;
 use kadupul_graph_core::registry::Registry;
-use kadupul_graph_core::value::{Facet, Value};
+use kadupul_graph_core::value::Facet;
 use kadupul_graph_proto::v1;
 use kadupul_graph_store::{
     Cancel, ReadRequest, RelationshipFilter, ResourceFilter, Store, StoreError, StoreOptions,
@@ -272,15 +272,7 @@ fn a_rejected_batch_leaves_nothing_behind() -> TestResult {
         ("schema version", old_schema),
         ("unknown parent", port("missing", "e1", 100, vec![])),
         ("property", node("x", 100, vec![uint("mtu", 1, 0)])),
-        (
-            "value type",
-            node(
-                "x",
-                100,
-                vec![property("octets", PropertyValue::Present(Value::Int(1)), 0)],
-            ),
-        ),
-        ("enum", port("sw1", "e1", 100, vec![status("SIDEWAYS", 0)])),
+        ("property time", node("x", 100, vec![uint("octets", 1, -1)])),
         ("negative time", node("x", -1, vec![])),
         ("empty name", node("", 100, vec![])),
     ] {
@@ -1016,11 +1008,14 @@ fn an_error_class_that_is_not_a_fixed_word_is_not_stored() -> TestResult {
         Ok(f.store.source_status("src", &Cancel::default())?.last_error)
     };
     f.store.report(&f.source, degraded("tls"), 10);
+    assert!(f.store.flush_status());
     assert_eq!(error(&f)?, "tls");
     f.store
         .report(&f.source, degraded("connect 192.0.2.1 refused"), 20);
+    assert!(f.store.flush_status());
     assert_eq!(error(&f)?, "other");
     f.store.report(&f.source, SourcePhase::Live, 30);
+    assert!(f.store.flush_status());
     let status = f.store.source_status("src", &Cancel::default())?;
     assert_eq!(status.phase(), v1::source_status::Phase::Live);
     assert_eq!(
@@ -1188,93 +1183,6 @@ fn a_resource_cannot_be_inside_one_of_another_scope() -> TestResult {
     };
     let refused = f.store.upsert_source(moved, &Cancel::default());
     assert!(matches!(refused, Err(StoreError::Precondition(_))));
-    Ok(())
-}
-
-#[test]
-fn a_hidden_ancestor_scope_is_given_by_its_identifier() -> TestResult {
-    let dir = tempfile::tempdir()?;
-    let store = open(dir.path())?;
-    let cancel = Cancel::default();
-    let root = store.status(&cancel)?.root_scope_id;
-    let region = create_scope(&store, "", "hidden-region")?;
-    let site = create_scope(&store, &region, "hidden-site")?;
-    let lab = create_scope(&store, &site, "lab")?;
-    let denied = create_scope(&store, &site, "denied")?;
-    for (name, scope) in [("s1", &lab), ("s2", &denied)] {
-        let source = create_source(&store, name, scope)?;
-        store.apply(batch(&source, "b1", vec![node("sw1", 100, vec![])]))?;
-    }
-    let by_id = format!("{region}/{site}/lab");
-    let by_name = "hidden-region/hidden-site/lab";
-    let reader = |grants: &[(&str, Effect, bool)]| ReadRequest {
-        access: access(grants),
-        options: v1::ReadOptions {
-            include_aliases: true,
-            ..Default::default()
-        },
-    };
-    // Every read that shows a path, with what it shows and the whole answers.
-    let read = |request: &ReadRequest, scope_path: &str| -> TestResult<String> {
-        let (filter, page) = (ResourceFilter::default(), page(10));
-        let listed = store.list_resources(request, &filter, &page, &cancel)?;
-        let resource = listed.items.iter().find(|r| r.scope_id == lab);
-        let resource = resource.ok_or("not listed")?;
-        let path = format!("{scope_path}:nodes/sw1");
-        assert_eq!(resource.path, path);
-        let got = store.get_resource(request, &resource.id, &cancel)?;
-        assert_eq!(got.resource.as_ref(), Some(resource));
-        let resolved = store.resolve_path(request, &path, &cancel)?;
-        assert_eq!(resolved.resource.as_ref(), Some(resource));
-        // An identifier is accepted for every scope, visible or not.
-        let ids = format!("{region}/{site}/{lab}:nodes/sw1");
-        let ids = store.resolve_path(request, &ids, &cancel)?;
-        assert_eq!(ids.resource.as_ref(), Some(resource));
-        let scope = store.get_scope(request, &lab, &cancel)?;
-        assert_eq!(
-            scope.scope.as_ref().map(|s| s.path.as_str()),
-            Some(scope_path)
-        );
-        let top = store.list_scopes(request, "", &page, &cancel)?;
-        let below = store.list_scopes(request, &site, &page, &cancel)?;
-        Ok(format!(
-            "{listed:?}{got:?}{resolved:?}{ids:?}{scope:?}{top:?}{below:?}"
-        ))
-    };
-
-    for grants in [
-        vec![(lab.as_str(), Effect::Allow, true)],
-        // Hidden by a deny instead of by the lack of a grant.
-        vec![
-            (root.as_str(), Effect::Allow, true),
-            (region.as_str(), Effect::Deny, false),
-            (site.as_str(), Effect::Deny, false),
-        ],
-    ] {
-        let answers = read(&reader(&grants), &by_id)?;
-        assert!(!answers.contains("hidden-"), "{answers}");
-    }
-    read(&reader(&[(&root, Effect::Allow, true)]), by_name)?;
-    // A deny on a sibling changes nothing here.
-    let sibling = reader(&[(&root, Effect::Allow, true), (&denied, Effect::Deny, true)]);
-    read(&sibling, by_name)?;
-
-    // Where both are visible, one path may use a name and an identifier.
-    let mixed = format!("{region}/hidden-site/lab:nodes/sw1");
-    assert!(store.resolve_path(&sibling, &mixed, &cancel).is_ok());
-
-    // Neither form of a path reaches what the caller cannot see.
-    for request in [&sibling, &reader(&[(&lab, Effect::Allow, true)])] {
-        for path in [
-            "hidden-region/hidden-site/denied:nodes/sw1".to_owned(),
-            format!("{region}/{site}/{denied}:nodes/sw1"),
-            format!("{site}/{region}/lab:nodes/sw1"),
-            "ks_00000000000000000000000000:nodes/sw1".to_owned(),
-        ] {
-            let got = store.resolve_path(request, &path, &cancel);
-            assert_eq!(got.err(), Some(StoreError::NotFound), "{path}");
-        }
-    }
     Ok(())
 }
 

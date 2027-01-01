@@ -12,7 +12,7 @@ use kadupul_graph_core::value::{Facet, Value};
 use kadupul_graph_proto::v1;
 use prost::Message;
 
-use crate::error::{Result, StoreError};
+use crate::error::{Fault, Result, StoreError};
 
 #[must_use]
 pub fn value_to_proto(value: &Value) -> v1::Value {
@@ -59,6 +59,8 @@ pub(crate) fn encode_property(value: &PropertyValue) -> (i32, Option<Vec<u8>>) {
 }
 
 pub(crate) fn decode<M: Message + Default>(bytes: &[u8]) -> Result<M> {
-    M::decode(bytes)
-        .map_err(|_| StoreError::Unavailable("storage failure: a stored message is damaged".into()))
+    M::decode(bytes).map_err(|_| StoreError::Storage {
+        code: "a stored message is damaged".into(),
+        fault: Some(Fault::Damaged),
+    })
 }

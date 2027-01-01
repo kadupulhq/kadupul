@@ -19,7 +19,7 @@ use kadupul_graph_core::observation::{
     Applied, ObservationBatch, ObservationSink, SinkError, SourcePhase, SourceStatusSink,
 };
 use kadupul_graph_proto::v1::Source;
-use kadupul_graph_store::{Cancel, Store, StoreError};
+use kadupul_graph_store::{Cancel, SettingRules, Store, StoreError};
 use tokio::sync::Notify;
 use tokio::task::JoinHandle;
 use tokio_util::sync::CancellationToken;
@@ -57,7 +57,9 @@ pub type ConnectorFuture = Pin<Box<dyn Future<Output = ()> + Send>>;
 /// Starts connectors of one kind.
 ///
 /// The future runs until `shutdown` is cancelled. It reports its own
-/// connection state and handles its own reconnects. If it returns or panics
+/// connection state and handles its own reconnects. It runs on the daemon's
+/// async workers, so it calls the sink, which waits for the disk, on a
+/// blocking thread; the status sink returns at once. If it returns or panics
 /// before that, the supervisor records the source as degraded and starts it
 /// again after a delay.
 pub trait ConnectorFactory: Send + Sync {
@@ -73,9 +75,15 @@ where
     }
 }
 
+#[derive(Clone)]
+struct Kind {
+    factory: Arc<dyn ConnectorFactory>,
+    settings: SettingRules<'static>,
+}
+
 /// The connector kinds this daemon can run.
 #[derive(Clone, Default)]
-pub struct Connectors(HashMap<String, Arc<dyn ConnectorFactory>>);
+pub struct Connectors(HashMap<String, Kind>);
 
 impl std::fmt::Debug for Connectors {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -84,11 +92,29 @@ impl std::fmt::Debug for Connectors {
 }
 
 impl Connectors {
-    /// Registers a kind under the name `Source.connector` uses for it.
+    /// Registers a kind that has no settings under the name
+    /// `Source.connector` uses for it.
     #[must_use]
-    pub fn with(mut self, kind: &str, factory: impl ConnectorFactory + 'static) -> Self {
-        self.0.insert(kind.to_owned(), Arc::new(factory));
+    pub fn with(self, kind: &str, factory: impl ConnectorFactory + 'static) -> Self {
+        self.with_settings(kind, SettingRules::default(), factory)
+    }
+
+    /// Registers a kind and the settings a source of that kind may have.
+    #[must_use]
+    pub fn with_settings(
+        mut self,
+        kind: &str,
+        settings: SettingRules<'static>,
+        factory: impl ConnectorFactory + 'static,
+    ) -> Self {
+        let factory = Arc::new(factory);
+        self.0.insert(kind.to_owned(), Kind { factory, settings });
         self
+    }
+
+    /// The settings of a kind. One that is not registered has none.
+    pub(crate) fn settings(&self, kind: &str) -> SettingRules<'static> {
+        self.0.get(kind).map(|k| k.settings).unwrap_or_default()
     }
 }
 
@@ -200,7 +226,10 @@ impl Supervisor {
             }
             let stop = CancellationToken::new();
             let task = tokio::spawn(keep_running(
-                self.connectors.0.get(&source.connector).cloned(),
+                self.connectors
+                    .0
+                    .get(&source.connector)
+                    .map(|k| k.factory.clone()),
                 source.clone(),
                 self.store.clone(),
                 self.credentials_dir.clone(),
@@ -235,17 +264,13 @@ async fn stop_all(instances: Vec<Running>) {
     }
 }
 
-async fn report(store: &Store, source_id: &str, phase: SourcePhase) {
-    let store = store.clone();
-    let source_id = source_id.to_owned();
+fn report(store: &Store, source_id: &str, phase: SourcePhase) {
     let at = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .ok()
         .and_then(|d| i64::try_from(d.as_nanos()).ok())
         .unwrap_or(0);
-    // The status is a record for operators; a failure to write it is logged
-    // by the store and must not stop the supervisor.
-    let _ = tokio::task::spawn_blocking(move || store.report(&source_id, phase, at)).await;
+    store.report(source_id, phase, at);
 }
 
 fn degraded(error_class: &str) -> SourcePhase {
@@ -273,13 +298,13 @@ async fn keep_running(
     let (source_id, connector) = (source.id.clone(), source.connector.clone());
     let Some(factory) = factory else {
         tracing::warn!(source_id, connector, "no connector of this kind exists");
-        report(&store, &source_id, degraded("unsupported")).await;
+        report(&store, &source_id, degraded("unsupported"));
         return;
     };
     let mut delay = FIRST_RESTART_DELAY;
     while !stop.is_cancelled() {
         // The last run may have ended as live; that is no longer true.
-        report(&store, &source_id, SourcePhase::Connecting).await;
+        report(&store, &source_id, SourcePhase::Connecting);
         tracing::info!(source_id, connector, "connector starting");
         let started = tokio::time::Instant::now();
         let context = ConnectorContext {
@@ -308,7 +333,7 @@ async fn keep_running(
             error_class,
             "connector ended by itself"
         );
-        report(&store, &source_id, degraded(error_class)).await;
+        report(&store, &source_id, degraded(error_class));
         if started.elapsed() >= HEALTHY_AFTER {
             delay = FIRST_RESTART_DELAY;
         }

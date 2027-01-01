@@ -4,8 +4,9 @@
 //! Page tokens.
 //!
 //! A token names where a listing stopped and what it belongs to: the method,
-//! the request parameters, the caller's grants and their policy version. It
-//! is authenticated, so a token is either one this store issued or malformed.
+//! the request parameters, the principal, its grants and their policy version.
+//! It is authenticated, so a token is either one this store issued or
+//! malformed.
 
 use hmac::{Hmac, Mac};
 use kadupul_graph_core::ids::IdKind;
@@ -20,15 +21,14 @@ const DIGEST: usize = 32;
 /// What a token is bound to.
 pub(crate) type Binding = [u8; DIGEST];
 
-/// Binds a listing to its parameters and to the caller's authority. The
-/// principal and request id are audit labels and may differ between pages.
+/// Binds a listing to its parameters, to the principal and to the principal's
+/// authority. The request id differs between pages, so it is left out.
 pub(crate) fn bind(
     method: &str,
     request: &impl Message,
     access: Option<&v1::AccessContext>,
 ) -> Binding {
     let mut access = access.cloned().unwrap_or_default();
-    access.principal.clear();
     access.request_id.clear();
     access.grants.sort_by(|a, b| {
         (&a.scope_id, a.effect, a.inherit).cmp(&(&b.scope_id, b.effect, b.inherit))
@@ -77,7 +77,7 @@ pub(crate) fn open(key: &[u8; 32], binding: &Binding, token: &str) -> Result<Str
         .ok_or_else(malformed)?;
     if bound != binding {
         return Err(Status::failed_precondition(
-            "page_token belongs to another request or to an earlier access policy",
+            "page_token belongs to another request, caller or access policy",
         ));
     }
     let after = String::from_utf8(after.to_vec()).map_err(|_| malformed())?;
@@ -134,17 +134,21 @@ mod tests {
         let bound = binding("List", "a", &access(1, true));
         let token = issue(&KEY, &bound, AFTER)?;
         assert_eq!(open(&KEY, &bound, &token)?, AFTER);
-        let relabelled = v1::AccessContext {
-            principal: "user:2".into(),
+        let next_request = v1::AccessContext {
             request_id: "other".into(),
             ..access(1, true)
         };
+        let other_principal = v1::AccessContext {
+            principal: "user:2".into(),
+            ..access(1, true)
+        };
         assert_eq!(
-            open(&KEY, &binding("List", "a", &relabelled), &token)?,
+            open(&KEY, &binding("List", "a", &next_request), &token)?,
             AFTER
         );
 
         for changed in [
+            binding("List", "a", &other_principal),
             binding("List", "a", &access(2, true)),
             binding("List", "a", &access(1, false)),
             binding("List", "b", &access(1, true)),

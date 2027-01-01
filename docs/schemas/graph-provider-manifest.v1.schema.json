@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:kadupul:schema:graph-provider-manifest:1",
   "title": "Kadupul Graph provider manifest v1",
-  "description": "The JSON rendering of the Provider, ResourceType and RelationshipType messages in graphd/proto/kadupul/graph/v1/registry.proto. kadupul-graphd checks further rules across manifests: every named type is registered, a collection names one type under one parent type, and a property name occurs once in each facet.",
+  "description": "The JSON rendering of the Provider, ResourceType and RelationshipType messages in graphd/proto/kadupul/graph/v1/registry.proto, and the maximum of a property, which those messages do not carry. kadupul-graphd checks further rules across manifests: every named type is registered, a collection names one type under one parent type, and a property name occurs once in each facet.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -132,6 +132,12 @@
           },
           "uniqueItems": true
         },
+        "maximum": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615,
+          "description": "The largest value of a uint64 property whose upstream type is narrower. A reported value above it is recorded as UNMODELED, without the value."
+        },
         "schemaPath": {
           "type": "string"
         },
@@ -183,6 +189,20 @@
             "properties": {
               "enumValues": {
                 "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "maximum"
+            ]
+          },
+          "then": {
+            "properties": {
+              "valueType": {
+                "const": "uint64"
               }
             }
           }

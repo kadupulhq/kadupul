@@ -46,6 +46,31 @@ pub(crate) fn create_dir(path: &Path, mode: u32) -> Result<(), Error> {
         .map_err(|e| Error::new(format!("cannot create {}: {e}", path.display())))
 }
 
+/// Refuses a directory that its mode opens to more users than `forbidden`
+/// allows. `key` is the setting that names it.
+pub(crate) fn check_mode(path: &Path, key: &str, forbidden: u32) -> Result<(), Error> {
+    let mode = std::fs::metadata(path)
+        .map_err(|e| Error::new(format!("cannot inspect {key} {}: {e}", path.display())))?
+        .permissions()
+        .mode()
+        & 0o7777;
+    let open = mode & forbidden;
+    if open == 0 {
+        return Ok(());
+    }
+    let who = match (open & 0o070 != 0, open & 0o007 != 0) {
+        (true, true) => "its group and others",
+        (true, false) => "its group",
+        _ => "others",
+    };
+    Err(Error::new(format!(
+        "{key} {} has mode {mode:04o}, which gives {who} access; remove it with: chmod {:04o} {}",
+        path.display(),
+        mode & !forbidden,
+        path.display()
+    )))
+}
+
 /// A socket that listens and is not yet reachable under its name.
 #[derive(Debug)]
 pub(crate) struct Prepared {

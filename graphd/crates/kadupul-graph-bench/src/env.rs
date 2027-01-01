@@ -3,6 +3,7 @@
 
 //! Files of one run, and facts about the machine and the build.
 
+use std::os::unix::fs::DirBuilderExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::Arc;
@@ -36,7 +37,11 @@ impl Work {
     }
 
     pub fn create(&self, profile: &Profile) -> Result<()> {
-        std::fs::create_dir_all(self.data())?;
+        // The daemon refuses a data directory that others can enter.
+        std::fs::DirBuilder::new()
+            .recursive(true)
+            .mode(0o700)
+            .create(self.data())?;
         if std::fs::read_dir(self.data())?.next().is_some() {
             return Err(format!("{} is not empty", self.data().display()).into());
         }

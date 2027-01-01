@@ -22,10 +22,14 @@ use tonic::metadata::MetadataMap;
 use tonic::{Request, Response, Status};
 
 use crate::config::Limits;
+use crate::supervisor::Connectors;
 use crate::token;
 
 /// Store calls that run at once. Further calls wait within their deadline.
 const MAX_CONCURRENT_CALLS: usize = 16;
+/// Changes among them have places of their own, so that changes which wait for
+/// the store to commit never keep a read from running.
+const MAX_CONCURRENT_CHANGES: usize = 4;
 /// Room for the parts of a list response that are not items.
 const RESPONSE_OVERHEAD: usize = 4 << 10;
 
@@ -35,7 +39,9 @@ pub(crate) struct GraphService(Arc<Shared>);
 struct Shared {
     store: Store,
     limits: Limits,
-    calls: Arc<Semaphore>,
+    reads: Arc<Semaphore>,
+    changes: Arc<Semaphore>,
+    connectors: Connectors,
     /// Signalled after a source definition changed.
     sources_changed: Arc<Notify>,
 }
@@ -134,8 +140,8 @@ fn status(error: StoreError) -> Status {
         StoreError::Conflict(why) => Status::aborted(why),
         StoreError::AlreadyExists(why) => Status::already_exists(why),
         StoreError::Exhausted(why) => Status::resource_exhausted(why),
-        StoreError::Unavailable(why) => {
-            tracing::error!(error = why, "the store failed");
+        error @ (StoreError::Unavailable(_) | StoreError::Storage { .. }) => {
+            tracing::error!(%error, "the store failed");
             Status::unavailable("the graph store is unavailable")
         }
         StoreError::Cancelled => Status::cancelled("cancelled"),
@@ -186,11 +192,18 @@ fn without_position(options: Option<v1::ReadOptions>) -> Option<v1::ReadOptions>
 }
 
 impl GraphService {
-    pub fn new(store: Store, limits: Limits, sources_changed: Arc<Notify>) -> Self {
+    pub fn new(
+        store: Store,
+        limits: Limits,
+        connectors: Connectors,
+        sources_changed: Arc<Notify>,
+    ) -> Self {
         Self(Arc::new(Shared {
             store,
             limits,
-            calls: Arc::new(Semaphore::new(MAX_CONCURRENT_CALLS)),
+            reads: Arc::new(Semaphore::new(MAX_CONCURRENT_CALLS)),
+            changes: Arc::new(Semaphore::new(MAX_CONCURRENT_CHANGES)),
+            connectors,
             sources_changed,
         }))
     }
@@ -247,7 +260,12 @@ impl GraphService {
                 .await
                 .map_err(|_| Status::unavailable("the daemon is stopping"))?;
         }
-        let permit = self.0.calls.clone().acquire_owned().await.map_err(closed)?;
+        let places = if call.mutation {
+            &self.0.changes
+        } else {
+            &self.0.reads
+        };
+        let permit = places.clone().acquire_owned().await.map_err(closed)?;
         let result = tokio::task::spawn_blocking(move || {
             // Held until the thread is done, which can be later than the
             // call: cancelled work still occupies it until it notices.
@@ -510,8 +528,10 @@ impl GraphAdmin for GraphService {
         let actor = request.actor.get_or_insert_default();
         let call = Call::admin("UpsertSource", &metadata, Some(actor), &self.0.limits);
         let changed = self.0.sources_changed.clone();
+        let kind = request.source.as_ref().map_or("", |s| &s.connector);
+        let rules = self.0.connectors.settings(kind);
         self.run(call, move |store, cancel| {
-            let change = store.upsert_source(request, cancel)?;
+            let change = store.upsert_source_with(request, rules, cancel)?;
             // From inside the work, so that a change whose caller stopped
             // waiting still reaches the supervisor.
             changed.notify_one();
@@ -576,7 +596,11 @@ fn providers(registry: &Registry) -> v1::ListProvidersResponse {
     }
 }
 
-fn resource_types(registry: &Registry, provider: &str) -> v1::ListResourceTypesResponse {
+fn resource_types(
+    registry: &Registry,
+    provider: &str,
+    metadata: v1::ReadMetadata,
+) -> v1::ListResourceTypesResponse {
     v1::ListResourceTypesResponse {
         resource_types: registry
             .resource_types(provider)
@@ -591,7 +615,7 @@ fn resource_types(registry: &Registry, provider: &str) -> v1::ListResourceTypesR
                 deprecated: t.deprecated,
             })
             .collect(),
-        read_metadata: None,
+        read_metadata: Some(metadata),
     }
 }
 
@@ -615,8 +639,9 @@ fn relationship_types(registry: &Registry, provider: &str) -> v1::ListRelationsh
     }
 }
 
-/// The registry is in memory and never changes while the daemon runs, so its
-/// calls need neither a blocking thread nor a deadline.
+/// The registry is in memory and never changes while the daemon runs, so a
+/// call that returns nothing else needs neither a blocking thread nor a
+/// deadline.
 #[tonic::async_trait]
 impl SchemaRegistry for GraphService {
     async fn list_providers(
@@ -630,11 +655,17 @@ impl SchemaRegistry for GraphService {
         &self,
         request: Request<v1::ListResourceTypesRequest>,
     ) -> Result<Response<v1::ListResourceTypesResponse>, Status> {
-        let provider = &request.get_ref().provider;
-        Ok(Response::new(resource_types(
-            self.0.store.registry(),
-            provider,
-        )))
+        let (metadata, _, request) = request.into_parts();
+        let call = Call::read("ListResourceTypes", &metadata, None, None, &self.0.limits);
+        self.run(call, move |store, cancel| {
+            let metadata = store.read_metadata(cancel)?;
+            Ok(resource_types(
+                store.registry(),
+                &request.provider,
+                metadata,
+            ))
+        })
+        .await
     }
 
     async fn list_relationship_types(

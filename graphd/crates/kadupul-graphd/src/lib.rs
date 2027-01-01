@@ -27,10 +27,11 @@ use tonic::transport::Server;
 use tonic_web::GrpcWebLayer;
 
 pub use config::{Config, Level, Limits, Log};
+pub use kadupul_graph_store::SettingRules;
 pub use supervisor::{ConnectorContext, ConnectorFactory, ConnectorFuture, Connectors};
 
 use service::GraphService;
-use socket::{DirLock, Published, accept, create_dir, own_uid, prepare};
+use socket::{DirLock, Published, accept, check_mode, create_dir, own_uid, prepare};
 use supervisor::Supervisor;
 
 pub const READ_SOCKET: &str = "graphd.sock";
@@ -97,6 +98,11 @@ pub async fn start_with(
     let registry = Arc::new(config.registry()?);
     create_dir(&config.data_dir, 0o700)?;
     create_dir(&config.runtime_dir, 0o750)?;
+    // Before anything in them is read or written. The store holds the whole
+    // graph and the key of the page tokens; the runtime directory decides who
+    // can reach, or replace, a socket.
+    check_mode(&config.data_dir, "data_dir", 0o077)?;
+    check_mode(&config.runtime_dir, "runtime_dir", 0o007)?;
     let mut locks = vec![DirLock::take(&config.data_dir)?];
     if config.runtime_dir != config.data_dir {
         locks.push(DirLock::take(&config.runtime_dir)?);
@@ -117,7 +123,12 @@ pub async fn start_with(
     tracing::info!(position = store.position(), "store recovered");
 
     let sources_changed = Arc::new(Notify::new());
-    let service = GraphService::new(store.clone(), config.limits, sources_changed.clone());
+    let service = GraphService::new(
+        store.clone(),
+        config.limits,
+        connectors.clone(),
+        sources_changed.clone(),
+    );
     let read = prepare(&config.runtime_dir, READ_SOCKET)?;
     let admin = prepare(&config.runtime_dir, ADMIN_SOCKET)?;
     let (read, read_file) = read.publish()?;
@@ -219,6 +230,7 @@ impl Daemon {
     /// lets calls in progress finish and stops the connectors.
     pub async fn wait(self) -> Result<(), Error> {
         let Self {
+            store,
             shutdown,
             mut servers,
             supervisor,
@@ -240,6 +252,14 @@ impl Daemon {
         }
         if supervisor.await.is_err() {
             outcome = Err(Error::new("the connector supervisor failed"));
+        }
+        // Writes the last source states and closes the file, which waits for
+        // the disk.
+        if tokio::task::spawn_blocking(move || drop(store))
+            .await
+            .is_err()
+        {
+            outcome = Err(Error::new("the store did not close"));
         }
         tracing::info!("stopped");
         outcome

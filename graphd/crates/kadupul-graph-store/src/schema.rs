@@ -15,7 +15,7 @@ use crate::error::{Result, StoreError};
 
 /// Marks the file as a Kadupul Graph store ("KGRF").
 const APPLICATION_ID: i32 = 0x4b47_5246;
-const SCHEMA_VERSION: i32 = 1;
+const SCHEMA_VERSION: i32 = 2;
 
 /// Time columns are nanoseconds since the Unix epoch; an open end is the
 /// largest `i64`. Lifecycle, facet, state and phase columns hold the numbers
@@ -25,7 +25,10 @@ const SCHEMA_VERSION: i32 = 1;
 /// the rows believed now and effective now for one subject are adjacent.
 /// `resource` and `relationship` hold identity, which never changes, and the
 /// present header, which is derived from `version` in the same commit.
-const SCHEMA: &str = "
+///
+/// This is version 1. A new file gets it and then every migration, so a new
+/// store and a migrated one cannot differ.
+const VERSION_1: &str = "
 CREATE TABLE meta(key TEXT PRIMARY KEY, value NOT NULL) WITHOUT ROWID;
 
 CREATE TABLE journal(
@@ -188,6 +191,35 @@ CREATE INDEX alias_key ON alias(
 CREATE INDEX alias_resource ON alias(resource_id, recorded_to);
 ";
 
+/// `confirmation` holds the times at which a source repeated a believed
+/// value, other than the start of its row and the row's own `confirmed`. For
+/// a header, `facet` is 0 and `name` is empty. Repeats that version 1 did not
+/// keep cannot be recovered.
+///
+/// `refused_at` is when `last_refusal` was set. `clean_since` is when the last
+/// complete scan without a refusal began; an older refusal that is written
+/// late does not come back. The constants in the index are
+/// `PROPERTY_STATE_UNMODELED` and the open end.
+const TO_VERSION_2: &str = "
+CREATE TABLE confirmation(
+    subject TEXT NOT NULL,
+    facet INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    at INTEGER NOT NULL,
+    PRIMARY KEY(subject, facet, name, at)
+) WITHOUT ROWID;
+
+ALTER TABLE source_status ADD COLUMN last_refusal TEXT NOT NULL DEFAULT '';
+ALTER TABLE source_status ADD COLUMN refused_at INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE source_status ADD COLUMN clean_since INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE source_status ADD COLUMN advertised BLOB;
+ALTER TABLE source_status ADD COLUMN advertised_at INTEGER NOT NULL DEFAULT 0;
+
+CREATE INDEX fact_unmodeled ON fact(source_id)
+    WHERE state = 6 AND recorded_to = 9223372036854775807
+      AND effective_to = 9223372036854775807;
+";
+
 fn open(path: &Path) -> Result<Connection> {
     let db = Connection::open_with_flags(
         path,
@@ -233,26 +265,38 @@ pub(crate) fn open_writer(path: &Path, sync: bool) -> Result<Connection> {
     let application: i32 = db.pragma_query_value(None, "application_id", |row| row.get(0))?;
     let version: i32 = db.pragma_query_value(None, "user_version", |row| row.get(0))?;
     let tables: i64 = db.query_row("SELECT COUNT(*) FROM sqlite_schema", [], |row| row.get(0))?;
-    match (application, version) {
-        (0, 0) if tables == 0 => {
-            let tx = db.transaction()?;
-            tx.execute_batch(SCHEMA)?;
-            tx.pragma_update(None, "application_id", APPLICATION_ID)?;
-            tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
-            tx.commit()?;
-            Ok(db)
+    let steps: &[&str] = match (application, version) {
+        (0, 0) if tables == 0 => &[VERSION_1, TO_VERSION_2],
+        (APPLICATION_ID, 1) => &[TO_VERSION_2],
+        (APPLICATION_ID, SCHEMA_VERSION) => &[],
+        (APPLICATION_ID, other) => {
+            return Err(StoreError::Precondition(format!(
+                "the store has schema version {other}; this build reads versions 1 to \
+                 {SCHEMA_VERSION}"
+            )));
         }
-        (APPLICATION_ID, SCHEMA_VERSION) => Ok(db),
-        (APPLICATION_ID, newer) => Err(StoreError::Precondition(format!(
-            "the store has schema version {newer}; this build reads version {SCHEMA_VERSION}"
-        ))),
-        _ => Err(StoreError::Precondition(
-            "the file in the data directory is not a Kadupul Graph store".into(),
-        )),
+        _ => {
+            return Err(StoreError::Precondition(
+                "the file in the data directory is not a Kadupul Graph store".into(),
+            ));
+        }
+    };
+    if !steps.is_empty() {
+        // One transaction: a crash leaves the old version or the new one.
+        let tx = db.transaction()?;
+        for step in steps {
+            tx.execute_batch(step)?;
+        }
+        tx.pragma_update(None, "application_id", APPLICATION_ID)?;
+        tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
+        tx.commit()?;
+        if version != 0 {
+            tracing::info!(from = version, to = SCHEMA_VERSION, "store schema migrated");
+        }
     }
+    Ok(db)
 }
 
-/// Opens a connection that reads committed snapshots and cannot write.
 /// The durability settings a connection really has.
 pub(crate) fn durability(db: &Connection) -> Result<Durability> {
     let number = |name: &str| db.pragma_query_value(None, name, |row| row.get::<_, i64>(0));
@@ -270,6 +314,7 @@ pub(crate) fn durability(db: &Connection) -> Result<Durability> {
     })
 }
 
+/// Opens a connection that reads committed snapshots and cannot write.
 pub(crate) fn open_reader(path: &Path) -> Result<Connection> {
     let db = open(path)?;
     db.pragma_update(None, "query_only", "ON")?;

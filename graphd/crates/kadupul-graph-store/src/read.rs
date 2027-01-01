@@ -8,13 +8,14 @@ use std::collections::BTreeSet;
 
 use kadupul_graph_core::access::Access;
 use kadupul_graph_core::ids::IdKind;
-use kadupul_graph_core::path::{ScopedPath, encode_scope_path, encode_segment};
+use kadupul_graph_core::path::{ScopedPath, encode_segment};
 use kadupul_graph_proto::v1;
 use prost::Message;
 use rusqlite::{OptionalExtension, Row, params};
 
 use crate::convert::decode;
 use crate::error::{Result, StoreError};
+use crate::scopes::Sight;
 use crate::timeline::OPEN;
 use crate::{Cancel, Snapshot, Store, now_ns};
 
@@ -171,8 +172,7 @@ struct View<'s> {
     snapshot: &'s Snapshot<'s>,
     when: Selection,
     include_aliases: bool,
-    /// Every scope the caller reaches, in the hierarchy as it is now.
-    visible: BTreeSet<String>,
+    sight: Sight<'s>,
 }
 
 impl Store {
@@ -188,11 +188,17 @@ impl Store {
                 snapshot,
                 when,
                 include_aliases: request.options.include_aliases,
-                visible: snapshot.scopes.tree.visible(&request.access),
+                sight: snapshot.scopes.sight(&request.access, when),
             };
             let result = work(&view)?;
             Ok((result, view.metadata()?))
         })
+    }
+
+    /// The metadata of an answer that holds nothing from the graph itself.
+    pub fn read_metadata(&self, cancel: &Cancel) -> Result<v1::ReadMetadata> {
+        let (_, metadata) = self.view(&ReadRequest::default(), cancel, |_| Ok(()))?;
+        Ok(metadata)
     }
 
     pub fn get_resource(
@@ -275,12 +281,12 @@ impl Store {
     ) -> Result<v1::GetScopeResponse> {
         check_id(IdKind::Scope, "id", id)?;
         let (scope, metadata) = self.view(request, cancel, |view| {
-            if !view.visible.contains(id) {
+            if !view.sight.visible.contains(id) {
                 return Err(StoreError::NotFound);
             }
             let scopes = &view.snapshot.scopes;
             let version = scopes.at(id, view.when).ok_or(StoreError::NotFound)?;
-            Ok(scopes.message(id, version, view.when, Some(&view.visible)))
+            Ok(scopes.message(id, version, view.when, Some(&view.sight)))
         })?;
         Ok(v1::GetScopeResponse {
             scope: Some(scope),
@@ -305,15 +311,15 @@ impl Store {
             let mut filling = Filling::new(page);
             for (id, version) in scopes.all_at(view.when) {
                 let listed = if parent_id.is_empty() {
-                    !view.visible.contains(&version.parent)
+                    !view.sight.visible.contains(&version.parent)
                 } else {
-                    version.parent == parent_id && view.visible.contains(parent_id)
+                    version.parent == parent_id && view.sight.visible.contains(parent_id)
                 };
                 if id > page.after.as_str()
                     && listed
-                    && view.visible.contains(id)
+                    && view.sight.visible.contains(id)
                     && !filling.add(id, || {
-                        Ok(scopes.message(id, version, view.when, Some(&view.visible)))
+                        Ok(scopes.message(id, version, view.when, Some(&view.sight)))
                     })?
                 {
                     break;
@@ -418,7 +424,7 @@ impl View<'_> {
                 })
             })
             .optional()?;
-        Ok(base.filter(|b| self.visible.contains(&b.scope_id)))
+        Ok(base.filter(|b| self.sight.visible.contains(&b.scope_id)))
     }
 
     fn version(&self, id: &str) -> Result<Option<Version>> {
@@ -586,29 +592,19 @@ impl View<'_> {
             parent = next;
         }
         segments.reverse();
-        let scopes = self
+        let scope = self
             .snapshot
             .scopes
-            .segments(&base.scope_id, self.when, Some(&self.visible));
-        Ok(format!(
-            "{}:{}",
-            encode_scope_path(&scopes),
-            segments.join("/")
-        ))
+            .path(&base.scope_id, self.when, &self.sight);
+        Ok(format!("{scope}:{}", segments.join("/")))
     }
 
     /// The visible resource a path named at the selected time.
     fn resolve(&self, path: &ScopedPath) -> Result<Option<String>> {
-        let Some(scope) = self
-            .snapshot
-            .scopes
-            .resolve(&path.scopes, self.when, &self.visible)
-        else {
+        let scopes = &self.snapshot.scopes;
+        let Some(scope) = scopes.resolve(&path.scopes, self.when, &self.sight) else {
             return Ok(None);
         };
-        if !self.visible.contains(&scope) {
-            return Ok(None);
-        }
         let (mut parent_id, mut parent_type) = (String::new(), String::new());
         for (collection, name) in &path.resources {
             let registry = self.snapshot.registry;
@@ -653,12 +649,18 @@ impl View<'_> {
     ) -> Result<(Vec<v1::Resource>, Option<String>)> {
         let mut filling = Filling::new(page);
         let scopes: BTreeSet<&String> = if filter.scope_id.is_empty() {
-            self.visible.iter().collect()
-        } else if filter.include_descendant_scopes && self.visible.contains(&filter.scope_id) {
+            self.sight.visible.iter().collect()
+        } else if filter.include_descendant_scopes && self.sight.visible.contains(&filter.scope_id)
+        {
             let below = self.snapshot.scopes.tree.subtree(&filter.scope_id);
-            self.visible.iter().filter(|s| below.contains(*s)).collect()
+            self.sight
+                .visible
+                .iter()
+                .filter(|s| below.contains(*s))
+                .collect()
         } else {
-            self.visible
+            self.sight
+                .visible
                 .iter()
                 .filter(|s| **s == filter.scope_id)
                 .collect()

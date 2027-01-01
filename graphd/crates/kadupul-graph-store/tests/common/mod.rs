@@ -9,14 +9,16 @@
 
 use std::error::Error;
 use std::path::Path;
-use std::sync::Arc;
+use std::sync::{Arc, Condvar, Mutex, PoisonError};
 
 use kadupul_graph_core::access::{Access, Effect, Grant};
 use kadupul_graph_core::observation::*;
 use kadupul_graph_core::registry::Registry;
 use kadupul_graph_core::value::{Facet, Value};
 use kadupul_graph_proto::v1;
-use kadupul_graph_store::{Cancel, Page, ReadRequest, ResourceFilter, Store, StoreOptions};
+use kadupul_graph_store::{
+    Cancel, CommitHook, Page, ReadRequest, ResourceFilter, Store, StoreOptions,
+};
 
 pub type TestResult<T = ()> = Result<T, Box<dyn Error>>;
 
@@ -38,7 +40,11 @@ const MANIFEST: &str = r#"{
        {"name": "mtu", "valueType": "uint64", "facets": ["OBSERVED_STATE", "REPORTED_CONFIG"],
         "binding": "exact"},
        {"name": "status", "valueType": "enum", "facets": ["OBSERVED_STATE"],
-        "enumValues": ["UP", "DOWN"], "binding": "exact"}]}],
+        "enumValues": ["UP", "DOWN"], "binding": "exact"},
+       {"name": "index", "valueType": "uint64", "facets": ["OBSERVED_STATE"], "maximum": 255,
+        "binding": "exact"},
+       {"name": "label", "valueType": "string", "facets": ["OBSERVED_STATE"],
+        "binding": "exact"}]}],
   "relationshipTypes": [
     {"type": "test.net/link", "schemaVersion": "1", "sourceCardinality": "many",
      "targetCardinality": "many", "layer": "physical",
@@ -319,5 +325,28 @@ pub fn value_of(resource: &v1::Resource, name: &str) -> String {
         Some(Kind::EnumValue(v)) => v.clone(),
         Some(_) => "other".into(),
         None => property.state().as_str_name().to_owned(),
+    }
+}
+
+/// Lets a test hold every commit, as a device that hangs would.
+#[derive(Clone, Default)]
+pub struct Gate(Arc<(Mutex<bool>, Condvar)>);
+
+impl Gate {
+    pub fn close(&self, closed: bool) {
+        *self.0.0.lock().unwrap_or_else(PoisonError::into_inner) = closed;
+        self.0.1.notify_all();
+    }
+
+    pub fn hook(&self) -> CommitHook {
+        let gate = self.0.clone();
+        Arc::new(move || {
+            let closed = gate.0.lock().unwrap_or_else(PoisonError::into_inner);
+            let _open = gate
+                .1
+                .wait_while(closed, |closed| *closed)
+                .unwrap_or_else(PoisonError::into_inner);
+            Ok(())
+        })
     }
 }

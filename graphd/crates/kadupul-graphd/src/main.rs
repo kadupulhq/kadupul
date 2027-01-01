@@ -13,7 +13,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use kadupul_gnmi::{Backoff, GnmiSourceConfig, run_source};
-use kadupul_graphd::{Config, ConnectorContext, ConnectorFuture, Connectors, start};
+use kadupul_graphd::{Config, ConnectorContext, ConnectorFuture, Connectors, SettingRules, start};
 use tokio::signal::unix::{SignalKind, signal};
 use tokio_util::sync::CancellationToken;
 use tracing_subscriber::filter::{LevelFilter, Targets};
@@ -24,8 +24,13 @@ const USAGE: &str = "usage: kadupul-graphd [check-config] --config <file>";
 
 /// The connector kinds this build can run. A connector crate is added here.
 fn connectors() -> Connectors {
-    Connectors::default().with("gnmi", gnmi)
+    Connectors::default().with_settings("gnmi", GNMI_SETTINGS, gnmi)
 }
+
+const GNMI_SETTINGS: SettingRules<'static> = SettingRules {
+    names: &["target", "node_name", "origin"],
+    identifying: &["target"],
+};
 
 /// A `gnmi` source. Settings: `target` (the gNMI prefix target and the
 /// node's alias), `origin` (empty means `openconfig`) and `node_name` (the

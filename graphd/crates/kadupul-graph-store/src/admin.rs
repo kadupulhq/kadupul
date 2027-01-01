@@ -13,9 +13,10 @@ use rusqlite::{OptionalExtension, Row, params};
 use sha2::{Digest, Sha256};
 
 use crate::convert::decode;
-use crate::error::{Result, StoreError};
+use crate::error::{Fault, Result, StoreError};
 use crate::read::Selection;
 use crate::scopes::{ScopeVersion, Scopes};
+use crate::timeline::OPEN;
 use crate::{Cancel, Cause, Commit, Entry, Store};
 
 const MAX_NAME: usize = 255;
@@ -26,6 +27,49 @@ const MAX_SCOPE_DEPTH: usize = 64;
 /// A setting whose name contains one of these is a credential in the wrong
 /// place: settings are stored and returned by reads.
 const SECRET_WORDS: &[&str] = &["password", "passwd", "secret", "token", "private_key"];
+
+/// The settings a connector kind understands.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct SettingRules<'a> {
+    /// The only names a source may use.
+    pub names: &'a [&'a str],
+    /// Those among them that say which device the source reads. They are
+    /// fixed once the source has resources, which would otherwise become
+    /// resources of another device.
+    pub identifying: &'a [&'a str],
+}
+
+impl SettingRules<'_> {
+    fn check_names(&self, source: &v1::Source) -> Result<()> {
+        if source
+            .settings
+            .keys()
+            .all(|k| self.names.contains(&k.as_str()))
+        {
+            return Ok(());
+        }
+        // The unknown name is not repeated: it can be a secret that was typed
+        // into the wrong field.
+        let allowed = if self.names.is_empty() {
+            "none".into()
+        } else {
+            self.names.join(", ")
+        };
+        invalid(format!(
+            "source.settings has a name that connector {:?} does not know; it knows: {allowed}",
+            source.connector
+        ))
+    }
+
+    /// An absent setting and an empty one mean the same to a connector.
+    fn changed(&self, old: &v1::Source, new: &v1::Source) -> Option<&str> {
+        let value = |s: &v1::Source, name: &str| s.settings.get(name).cloned().unwrap_or_default();
+        self.identifying
+            .iter()
+            .copied()
+            .find(|name| value(old, name) != value(new, name))
+    }
+}
 
 fn invalid<T>(why: impl Into<String>) -> Result<T> {
     Err(StoreError::Invalid(why.into()))
@@ -365,9 +409,30 @@ impl Store {
         })
     }
 
+    /// Creates or updates a source without rules for its settings. The daemon
+    /// uses [`Store::upsert_source_with`].
     pub fn upsert_source(
         &self,
         request: v1::UpsertSourceRequest,
+        cancel: &Cancel,
+    ) -> Result<v1::SourceChange> {
+        self.upsert(request, None, cancel)
+    }
+
+    /// Creates or updates a source whose connector kind has these rules.
+    pub fn upsert_source_with(
+        &self,
+        request: v1::UpsertSourceRequest,
+        rules: SettingRules<'_>,
+        cancel: &Cancel,
+    ) -> Result<v1::SourceChange> {
+        self.upsert(request, Some(rules), cancel)
+    }
+
+    fn upsert(
+        &self,
+        request: v1::UpsertSourceRequest,
+        rules: Option<SettingRules<'_>>,
         cancel: &Cancel,
     ) -> Result<v1::SourceChange> {
         let Some(mut source) = request.source else {
@@ -376,6 +441,9 @@ impl Store {
         source.id.clear();
         source.revision = 0;
         check_source(&source)?;
+        if let Some(rules) = rules {
+            rules.check_names(&source)?;
+        }
         let admin = Request {
             method: "UpsertSource",
             key: &request.idempotency_key,
@@ -403,10 +471,23 @@ impl Store {
                         position: commit.position().unsigned_abs(),
                     });
                 }
-                if source.scope_id != stored.scope_id && has_resources(commit, &stored.id)? {
-                    return Err(StoreError::Precondition(
-                        "the source has reported resources, so its scope cannot change".into(),
-                    ));
+                let fixed = if source.scope_id != stored.scope_id {
+                    Some("its scope".to_owned())
+                } else if rules.is_some() && source.connector != stored.connector {
+                    // Otherwise an identifying setting could be changed by way
+                    // of a kind that does not have it.
+                    Some("its connector".to_owned())
+                } else {
+                    rules
+                        .and_then(|r| r.changed(stored, &source).map(str::to_owned))
+                        .map(|name| format!("setting {name:?}, which identifies the device,"))
+                };
+                if let Some(fixed) = fixed
+                    && has_resources(commit, &stored.id)?
+                {
+                    return Err(StoreError::Precondition(format!(
+                        "the source has reported resources, so {fixed} cannot change"
+                    )));
                 }
                 prior_revision = stored.revision;
             } else {
@@ -470,25 +551,46 @@ impl Store {
 }
 
 fn malformed<E>(_: E) -> StoreError {
-    StoreError::Unavailable("storage failure: a stored row is malformed".into())
+    StoreError::Storage {
+        code: "a stored row is malformed".into(),
+        fault: Some(Fault::Damaged),
+    }
 }
 
 impl crate::Snapshot<'_> {
     fn source_status(&self, source: &str) -> Result<v1::SourceStatus> {
         let active = v1::Lifecycle::Active as i32;
-        self.db
-            .prepare_cached(
+        let unmodeled = v1::PropertyState::Unmodeled as i32;
+        // The state and the open ends are literals, because the index that
+        // serves the count applies only to them.
+        let found = self
+            .db
+            .prepare_cached(&format!(
                 "SELECT s.id, s.enabled, t.phase, t.last_success, t.last_full_sync,
                         t.last_applied_position, t.last_error,
                         (SELECT COUNT(*) FROM resource r
-                          WHERE r.source_id = s.id AND r.lifecycle = ?2)
+                          WHERE r.source_id = s.id AND r.lifecycle = ?2),
+                        (SELECT COUNT(*) FROM fact f
+                          WHERE f.source_id = s.id AND f.state = {unmodeled}
+                            AND f.recorded_to = {OPEN} AND f.effective_to = {OPEN}
+                            AND (EXISTS(SELECT 1 FROM resource r
+                                         WHERE r.id = f.subject AND r.lifecycle = ?2)
+                              OR EXISTS(SELECT 1 FROM relationship r
+                                         WHERE r.id = f.subject AND r.lifecycle = ?2))),
+                        t.last_refusal, t.advertised_at, t.advertised
                  FROM source s LEFT JOIN source_status t ON t.source_id = s.id
                  WHERE s.id = ?1 OR s.name = ?1
-                 ORDER BY s.id = ?1 DESC LIMIT 1",
-            )?
-            .query_row(params![source, active], status_from_row)
-            .optional()?
-            .ok_or(StoreError::NotFound)
+                 ORDER BY s.id = ?1 DESC LIMIT 1"
+            ))?
+            .query_row(params![source, active], |row| {
+                Ok((status_from_row(row)?, row.get::<_, Option<Vec<u8>>>(11)?))
+            })
+            .optional()?;
+        let (mut status, advertised) = found.ok_or(StoreError::NotFound)?;
+        if let Some(advertised) = advertised {
+            status.advertised_models = decode::<v1::SourceStatus>(&advertised)?.advertised_models;
+        }
+        Ok(status)
     }
 }
 
@@ -508,7 +610,11 @@ fn status_from_row(row: &Row<'_>) -> rusqlite::Result<v1::SourceStatus> {
         last_applied_position: row.get::<_, Option<i64>>(5)?.unwrap_or(0).unsigned_abs(),
         last_error: row.get::<_, Option<String>>(6)?.unwrap_or_default(),
         resources_observed: row.get::<_, i64>(7)?.unsigned_abs(),
-        ..Default::default()
+        unmodeled_properties: row.get::<_, i64>(8)?.unsigned_abs(),
+        last_refusal: row.get::<_, Option<String>>(9)?.unwrap_or_default(),
+        advertised_at_ns: row.get::<_, Option<i64>>(10)?.unwrap_or(0),
+        // Decoded by the caller.
+        advertised_models: Vec::new(),
     })
 }
 
