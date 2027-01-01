@@ -44,8 +44,9 @@ message AccessContext {
   repeated ScopeGrant grants = 2;
   // Correlates the request across the application and the daemon.
   string request_id = 3;
-  // Increments whenever the principal's grants change. The daemon binds
-  // page tokens and change cursors to it, so a token issued before a
-  // revocation is refused afterwards.
+  // A fingerprint of the principal's effective grants. It changes whenever
+  // they change and is not ordered. The daemon binds page tokens and change
+  // cursors to it, so a token issued before a revocation is refused
+  // afterwards.
   uint64 policy_version = 4;
 }

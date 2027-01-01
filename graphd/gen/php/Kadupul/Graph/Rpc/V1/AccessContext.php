@@ -35,9 +35,10 @@ class AccessContext extends \Google\Protobuf\Internal\Message
      */
     protected $request_id = '';
     /**
-     * Increments whenever the principal's grants change. The daemon binds
-     * page tokens and change cursors to it, so a token issued before a
-     * revocation is refused afterwards.
+     * A fingerprint of the principal's effective grants. It changes whenever
+     * they change and is not ordered. The daemon binds page tokens and change
+     * cursors to it, so a token issued before a revocation is refused
+     * afterwards.
      *
      * Generated from protobuf field <code>uint64 policy_version = 4;</code>
      */
@@ -55,9 +56,10 @@ class AccessContext extends \Google\Protobuf\Internal\Message
      *     @type string $request_id
      *           Correlates the request across the application and the daemon.
      *     @type int|string $policy_version
-     *           Increments whenever the principal's grants change. The daemon binds
-     *           page tokens and change cursors to it, so a token issued before a
-     *           revocation is refused afterwards.
+     *           A fingerprint of the principal's effective grants. It changes whenever
+     *           they change and is not ordered. The daemon binds page tokens and change
+     *           cursors to it, so a token issued before a revocation is refused
+     *           afterwards.
      * }
      */
     public function __construct($data = null)
@@ -141,9 +143,10 @@ class AccessContext extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Increments whenever the principal's grants change. The daemon binds
-     * page tokens and change cursors to it, so a token issued before a
-     * revocation is refused afterwards.
+     * A fingerprint of the principal's effective grants. It changes whenever
+     * they change and is not ordered. The daemon binds page tokens and change
+     * cursors to it, so a token issued before a revocation is refused
+     * afterwards.
      *
      * Generated from protobuf field <code>uint64 policy_version = 4;</code>
      * @return int|string
@@ -154,9 +157,10 @@ class AccessContext extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Increments whenever the principal's grants change. The daemon binds
-     * page tokens and change cursors to it, so a token issued before a
-     * revocation is refused afterwards.
+     * A fingerprint of the principal's effective grants. It changes whenever
+     * they change and is not ordered. The daemon binds page tokens and change
+     * cursors to it, so a token issued before a revocation is refused
+     * afterwards.
      *
      * Generated from protobuf field <code>uint64 policy_version = 4;</code>
      * @param int|string $var
