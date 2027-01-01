@@ -10,6 +10,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use kadupul_graph_core::access::ScopeTree;
+use kadupul_graph_core::ids::IdKind;
 use kadupul_graph_core::path::encode_scope_path;
 use kadupul_graph_proto::v1;
 use rusqlite::Connection;
@@ -100,31 +101,60 @@ impl Scopes {
             .or_else(|| self.versions.get(id).and_then(|v| v.first()))
     }
 
-    /// Names from the child of the root down. Empty for the root.
-    pub fn names(&self, id: &str, when: Selection) -> Vec<String> {
-        let mut names = Vec::new();
+    /// Path segments from the child of the root down. Empty for the root.
+    ///
+    /// A segment is the scope's name. With `visible`, a scope the caller may
+    /// not see is given by its identifier, because its name is not disclosed.
+    pub fn segments(
+        &self,
+        id: &str,
+        when: Selection,
+        visible: Option<&BTreeSet<String>>,
+    ) -> Vec<String> {
+        let mut segments = Vec::new();
         let mut current = id.to_owned();
         while let Some(version) = self.at_or_first(&current, when) {
-            if version.parent.is_empty() || names.len() > self.versions.len() {
+            if version.parent.is_empty() || segments.len() > self.versions.len() {
                 break;
             }
-            names.push(version.name.clone());
+            segments.push(if visible.is_none_or(|v| v.contains(&current)) {
+                version.name.clone()
+            } else {
+                current.clone()
+            });
             current.clone_from(&version.parent);
         }
-        names.reverse();
-        names
+        segments.reverse();
+        segments
     }
 
-    /// The scope that `names` led to at the selected time.
-    pub fn resolve(&self, names: &[String], when: Selection) -> Option<String> {
+    /// The scope that `segments` led to at the selected time. Each segment is
+    /// an identifier or the name of a visible scope; no scope has a name that
+    /// looks like an identifier.
+    ///
+    /// The name of a hidden scope is never compared, so a caller who guesses
+    /// it takes the same path, to the same answer, as with any wrong name.
+    pub fn resolve(
+        &self,
+        segments: &[String],
+        when: Selection,
+        visible: &BTreeSet<String>,
+    ) -> Option<String> {
         let mut current = self.root.clone();
-        for name in names {
+        for segment in segments {
+            let by_id = IdKind::Scope.is_valid(segment);
             current = self
                 .versions
                 .keys()
                 .find(|id| {
-                    self.at_or_first(id, when)
-                        .is_some_and(|v| v.parent == current && v.name == *name)
+                    self.at_or_first(id, when).is_some_and(|v| {
+                        let matches = if by_id {
+                            *id == segment
+                        } else {
+                            visible.contains(*id) && v.name == *segment
+                        };
+                        matches && v.parent == current
+                    })
                 })?
                 .clone();
         }
@@ -147,8 +177,8 @@ impl Scopes {
         })
     }
 
-    /// Renders a scope. With `visible`, a parent the caller may not see is
-    /// left out, because its identifier would say that it exists.
+    /// Renders a scope. With `visible`, the scope is the top of what the
+    /// caller sees when its parent is hidden, and `parent_id` is then empty.
     pub fn message(
         &self,
         id: &str,
@@ -169,7 +199,7 @@ impl Scopes {
             revision: version.revision,
             effective_from_ns: version.recorded_at,
             recorded_at_ns: version.recorded_at,
-            path: encode_scope_path(&self.names(id, when)),
+            path: encode_scope_path(&self.segments(id, when, visible)),
         }
     }
 }

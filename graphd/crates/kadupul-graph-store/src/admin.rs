@@ -41,6 +41,25 @@ fn check_name(what: &str, name: &str) -> Result<()> {
     Ok(())
 }
 
+/// A path names a scope by its name or by its identifier, so no name may have
+/// the shape of an identifier. The shape is taken broadly: letters of any
+/// base32 alphabet, in either case.
+fn check_scope_name(what: &str, name: &str) -> Result<()> {
+    check_name(what, name)?;
+    let prefix = IdKind::Scope.prefix();
+    let looks_like_id = name
+        .split_at_checked(prefix.len())
+        .is_some_and(|(p, body)| {
+            p.eq_ignore_ascii_case(prefix)
+                && body.len() == 26
+                && body.bytes().all(|b| b.is_ascii_alphanumeric())
+        });
+    if looks_like_id {
+        return invalid(format!("{what} looks like a scope identifier"));
+    }
+    Ok(())
+}
+
 fn check_id(kind: IdKind, what: &str, id: &str) -> Result<()> {
     if kind.is_valid(id) {
         return Ok(());
@@ -223,7 +242,7 @@ impl Store {
         mut request: v1::CreateScopeRequest,
         cancel: &Cancel,
     ) -> Result<v1::ScopeChange> {
-        check_name("name", &request.name)?;
+        check_scope_name("name", &request.name)?;
         if !request.kind.is_empty() {
             check_name("kind", &request.kind)?;
         }
@@ -323,7 +342,7 @@ impl Store {
         cancel: &Cancel,
     ) -> Result<v1::ScopeChange> {
         check_id(IdKind::Scope, "scope_id", &request.scope_id)?;
-        check_name("new_name", &request.new_name)?;
+        check_scope_name("new_name", &request.new_name)?;
         let key = std::mem::take(&mut request.idempotency_key);
         let actor = request.actor.take();
         let admin = Request {

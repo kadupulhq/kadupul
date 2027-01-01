@@ -544,6 +544,10 @@ fn sibling_names_are_unique_among_active_resources() -> TestResult {
     assert!(rejected(
         f.store.apply(f.batch("b2", vec![named("c", "A", 200)]))
     ));
+    // The same from another source in the same scope.
+    let second = create_source(&f.store, "second", &f.scope)?;
+    let clash = batch(&second, "b1", vec![named("c", "A", 200)]);
+    assert!(rejected(f.store.apply(clash)));
     // Two resources may exchange names in one commit.
     f.apply("b3", vec![named("a", "B", 300), named("b", "A", 300)])?;
     // A deleted resource gives its name up.
@@ -1146,5 +1150,161 @@ fn a_store_that_cannot_be_interpreted_is_not_opened() -> TestResult {
         Store::open(StoreOptions::new(foreign.path()), registry()?),
         Err(StoreError::Precondition(_))
     ));
+    Ok(())
+}
+
+#[test]
+fn a_resource_cannot_be_inside_one_of_another_scope() -> TestResult {
+    let f = Fixture::new()?;
+    let other = create_scope(&f.store, "", "other")?;
+    let second = create_source(&f.store, "second", &other)?;
+    f.apply("b1", vec![node("sw1", 100, vec![])])?;
+    let position = f.store.position();
+    let child = || port("sw1", "p1", 100, vec![]);
+    assert!(rejected(f.store.apply(batch(&second, "b1", vec![child()]))));
+    assert_eq!(f.store.position(), position);
+
+    // With a container of its own, the same observation is filed beside it.
+    let both = vec![node("sw1", 100, vec![]), child()];
+    f.store.apply(batch(&second, "b2", both))?;
+    let inside = f.only(PORT)?;
+    let parents = f.list(NODE)?;
+    let parent = parents.iter().find(|n| n.id == inside.parent_id);
+    assert_eq!(parent.map(|n| &n.scope_id), Some(&other));
+    assert_eq!(inside.scope_id, other);
+
+    // The source can no longer take its resources to another scope.
+    let moved = v1::UpsertSourceRequest {
+        idempotency_key: "move".into(),
+        source: Some(v1::Source {
+            name: "second".into(),
+            connector: "test".into(),
+            scope_id: f.scope.clone(),
+            enabled: true,
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+    let refused = f.store.upsert_source(moved, &Cancel::default());
+    assert!(matches!(refused, Err(StoreError::Precondition(_))));
+    Ok(())
+}
+
+#[test]
+fn a_hidden_ancestor_scope_is_given_by_its_identifier() -> TestResult {
+    let dir = tempfile::tempdir()?;
+    let store = open(dir.path())?;
+    let cancel = Cancel::default();
+    let root = store.status(&cancel)?.root_scope_id;
+    let region = create_scope(&store, "", "hidden-region")?;
+    let site = create_scope(&store, &region, "hidden-site")?;
+    let lab = create_scope(&store, &site, "lab")?;
+    let denied = create_scope(&store, &site, "denied")?;
+    for (name, scope) in [("s1", &lab), ("s2", &denied)] {
+        let source = create_source(&store, name, scope)?;
+        store.apply(batch(&source, "b1", vec![node("sw1", 100, vec![])]))?;
+    }
+    let by_id = format!("{region}/{site}/lab");
+    let by_name = "hidden-region/hidden-site/lab";
+    let reader = |grants: &[(&str, Effect, bool)]| ReadRequest {
+        access: access(grants),
+        options: v1::ReadOptions {
+            include_aliases: true,
+            ..Default::default()
+        },
+    };
+    // Every read that shows a path, with what it shows and the whole answers.
+    let read = |request: &ReadRequest, scope_path: &str| -> TestResult<String> {
+        let (filter, page) = (ResourceFilter::default(), page(10));
+        let listed = store.list_resources(request, &filter, &page, &cancel)?;
+        let resource = listed.items.iter().find(|r| r.scope_id == lab);
+        let resource = resource.ok_or("not listed")?;
+        let path = format!("{scope_path}:nodes/sw1");
+        assert_eq!(resource.path, path);
+        let got = store.get_resource(request, &resource.id, &cancel)?;
+        assert_eq!(got.resource.as_ref(), Some(resource));
+        let resolved = store.resolve_path(request, &path, &cancel)?;
+        assert_eq!(resolved.resource.as_ref(), Some(resource));
+        // An identifier is accepted for every scope, visible or not.
+        let ids = format!("{region}/{site}/{lab}:nodes/sw1");
+        let ids = store.resolve_path(request, &ids, &cancel)?;
+        assert_eq!(ids.resource.as_ref(), Some(resource));
+        let scope = store.get_scope(request, &lab, &cancel)?;
+        assert_eq!(
+            scope.scope.as_ref().map(|s| s.path.as_str()),
+            Some(scope_path)
+        );
+        let top = store.list_scopes(request, "", &page, &cancel)?;
+        let below = store.list_scopes(request, &site, &page, &cancel)?;
+        Ok(format!(
+            "{listed:?}{got:?}{resolved:?}{ids:?}{scope:?}{top:?}{below:?}"
+        ))
+    };
+
+    for grants in [
+        vec![(lab.as_str(), Effect::Allow, true)],
+        // Hidden by a deny instead of by the lack of a grant.
+        vec![
+            (root.as_str(), Effect::Allow, true),
+            (region.as_str(), Effect::Deny, false),
+            (site.as_str(), Effect::Deny, false),
+        ],
+    ] {
+        let answers = read(&reader(&grants), &by_id)?;
+        assert!(!answers.contains("hidden-"), "{answers}");
+    }
+    read(&reader(&[(&root, Effect::Allow, true)]), by_name)?;
+    // A deny on a sibling changes nothing here.
+    let sibling = reader(&[(&root, Effect::Allow, true), (&denied, Effect::Deny, true)]);
+    read(&sibling, by_name)?;
+
+    // Where both are visible, one path may use a name and an identifier.
+    let mixed = format!("{region}/hidden-site/lab:nodes/sw1");
+    assert!(store.resolve_path(&sibling, &mixed, &cancel).is_ok());
+
+    // Neither form of a path reaches what the caller cannot see.
+    for request in [&sibling, &reader(&[(&lab, Effect::Allow, true)])] {
+        for path in [
+            "hidden-region/hidden-site/denied:nodes/sw1".to_owned(),
+            format!("{region}/{site}/{denied}:nodes/sw1"),
+            format!("{site}/{region}/lab:nodes/sw1"),
+            "ks_00000000000000000000000000:nodes/sw1".to_owned(),
+        ] {
+            let got = store.resolve_path(request, &path, &cancel);
+            assert_eq!(got.err(), Some(StoreError::NotFound), "{path}");
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn a_scope_name_cannot_look_like_an_identifier() -> TestResult {
+    let f = Fixture::new()?;
+    let body = "01mb861sc7e4rssq96bcj4zf8m";
+    for name in [
+        f.scope.clone(),
+        format!("ks_{body}"),
+        format!("KS_{}", body.to_uppercase()),
+    ] {
+        let create = v1::CreateScopeRequest {
+            idempotency_key: format!("c-{name}"),
+            name: name.clone(),
+            ..Default::default()
+        };
+        let got = f.store.create_scope(create, &Cancel::default());
+        assert!(matches!(got, Err(StoreError::Invalid(_))), "{name}");
+        let rename = v1::RenameScopeRequest {
+            idempotency_key: format!("r-{name}"),
+            scope_id: f.scope.clone(),
+            new_name: name.clone(),
+            expected_revision: 1,
+            ..Default::default()
+        };
+        let got = f.store.rename_scope(rename, &Cancel::default());
+        assert!(matches!(got, Err(StoreError::Invalid(_))), "{name}");
+    }
+    for name in ["ks_lab", &format!("kr_{body}"), &format!("ks_{body}x")] {
+        create_scope(&f.store, "", name)?;
+    }
     Ok(())
 }

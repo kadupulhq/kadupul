@@ -825,6 +825,10 @@ impl Applier<'_, '_> {
     /// The resource an alias names at `at`, or else the first one it names
     /// afterwards: evidence older than the first sighting is still about the
     /// same thing. An alias whose validity ended before `at` names nothing.
+    ///
+    /// The lookup stays inside the source's scope. A container filed in
+    /// another scope is therefore unknown here, and a resource always has the
+    /// scope of its container.
     fn find(&self, alias: &AliasKey, authority: &str, at: i64) -> Result<Option<AliasMatch>> {
         self.find_row(alias, authority, at, "incarnation = ?8")
     }

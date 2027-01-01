@@ -543,3 +543,128 @@ async fn one_daemon_owns_its_directories() -> TestResult {
     assert_eq!(std::fs::read_to_string(f.read_socket())?, "precious");
     Ok(())
 }
+
+#[tokio::test]
+async fn a_list_filter_answers_alike_for_hidden_and_absent() -> TestResult {
+    let mut f = Fixture::new()?;
+    let daemon = f.start().await?;
+    let mut admin = f.admin().await?;
+    let (hidden_scope, source) = seed(&mut admin, "none").await?;
+    let own = admin.create_scope(scope_request("", "own")).await?;
+    let own = own.into_inner().scope.ok_or("no scope")?.id;
+    daemon.store().apply(interfaces(&source, "b1", &[1]))?;
+    let mut read = f.reader().await?;
+    let listed = read
+        .list_resources(listing(&hidden_scope, 1, 0, ""))
+        .await?;
+    let hidden = listed.into_inner().resources.remove(0);
+    // The parent has a child, so an unfiltered answer would not be empty.
+    let options = Some(v1::ReadOptions {
+        // The answer repeats the time of the read, which must not differ.
+        effective_time_ns: 1_000,
+        ..Default::default()
+    });
+
+    let mut scopes = Vec::new();
+    for id in [&hidden_scope, "ks_00000000000000000000000000"] {
+        let by_scope = v1::ListResourcesRequest {
+            access: allow(&own, 1),
+            options,
+            scope_id: id.to_owned(),
+            include_descendant_scopes: true,
+            include_inactive: true,
+            ..Default::default()
+        };
+        let children = v1::ListScopesRequest {
+            access: allow(&own, 1),
+            options,
+            parent_id: id.to_owned(),
+            ..Default::default()
+        };
+        scopes.push((
+            read.list_resources(by_scope).await?.into_inner(),
+            read.list_scopes(children).await?.into_inner(),
+        ));
+    }
+    assert!(scopes[0].0.resources.is_empty() && scopes[0].1.scopes.is_empty());
+    assert_eq!(scopes[0], scopes[1]);
+
+    let mut resources = Vec::new();
+    for id in [&hidden.parent_id, "kr_00000000000000000000000000"] {
+        let by_parent = v1::ListResourcesRequest {
+            access: allow(&own, 1),
+            options,
+            parent_id: id.to_owned(),
+            include_inactive: true,
+            ..Default::default()
+        };
+        let edges = v1::ListRelationshipsRequest {
+            access: allow(&own, 1),
+            options,
+            resource_id: id.to_owned(),
+            include_inactive: true,
+            ..Default::default()
+        };
+        resources.push((
+            read.list_resources(by_parent).await?.into_inner(),
+            read.list_relationships(edges).await?.into_inner(),
+        ));
+    }
+    let (children, edges) = &resources[0];
+    assert!(children.resources.is_empty() && edges.relationships.is_empty());
+    for metadata in [&children.metadata, &edges.metadata] {
+        assert_eq!(metadata.as_ref().map(|m| m.warnings.len()), Some(0));
+    }
+    assert_eq!(resources[0], resources[1]);
+    f.stop(daemon).await
+}
+
+#[tokio::test]
+async fn a_guessed_name_of_a_hidden_ancestor_is_not_confirmed() -> TestResult {
+    let mut f = Fixture::new()?;
+    let daemon = f.start().await?;
+    let mut admin = f.admin().await?;
+    let status = admin.get_status(v1::GetStatusRequest {}).await?;
+    let root = status.into_inner().root_scope_id;
+    let acme = admin.create_scope(scope_request("", "acme")).await?;
+    let acme = acme.into_inner().scope.ok_or("no scope")?.id;
+    let lab = admin.create_scope(scope_request(&acme, "lab")).await?;
+    let lab = lab.into_inner().scope.ok_or("no scope")?.id;
+    let request = source_request("source", source("src", "none", &lab, true));
+    let source = admin.upsert_source(request).await?.into_inner().source;
+    let source = source.ok_or("no source")?.id;
+    daemon.store().apply(interfaces(&source, "b1", &[1]))?;
+    let read = f.reader().await?;
+    let resolve = |scope: &str, path: String| {
+        let (mut read, access) = (read.clone(), allow(scope, 1));
+        async move {
+            let request = v1::ResolvePathRequest {
+                access,
+                path,
+                ..Default::default()
+            };
+            read.resolve_path(request).await
+        }
+    };
+
+    let mut refusals = Vec::new();
+    for name in ["acme", "nosuch"] {
+        let got = resolve(&lab, format!("{name}/lab:nodes/sw1")).await;
+        let status = got.err().ok_or("the path resolved")?;
+        let mut headers = status.metadata().clone().into_headers();
+        // The clock may move between the two calls.
+        headers.remove("date");
+        let details = status.details().to_vec();
+        refusals.push((status.code(), status.message().to_owned(), details, headers));
+    }
+    assert_eq!(refusals[0].0, Code::NotFound);
+    assert_eq!(refusals[0], refusals[1]);
+
+    let path = format!("{acme}/lab:nodes/sw1");
+    let found = resolve(&lab, path.clone()).await?.into_inner();
+    let found = found.resource.ok_or("no resource")?;
+    assert_eq!(found.path, path);
+    let named = resolve(&root, "acme/lab:nodes/sw1".into()).await?;
+    assert_eq!(named.into_inner().resource.map(|r| r.id), Some(found.id));
+    f.stop(daemon).await
+}

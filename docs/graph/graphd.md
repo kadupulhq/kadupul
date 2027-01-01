@@ -67,6 +67,31 @@ A connection to either socket is trusted to state the access of the user it
 acts for. The daemon enforces the grants in `AccessContext`; it cannot tell
 whether the web tier computed them correctly.
 
+## Scopes in paths
+
+A path starts with the names of the scopes that lead to the resource. A scope
+on the way that the caller may not see is given by its identifier instead:
+
+```text
+emea/lab:nodes/sw1                             sees both scopes
+ks_01mb861sc7e4rssq96bcj4zf8m/lab:nodes/sw1    sees only lab
+```
+
+`ResolvePath` accepts the identifier of any scope in a path, and the name of a
+scope the caller may see. The name of a hidden scope gives the same `NOT_FOUND`
+as a name that does not exist, so nobody can confirm a name by guessing it. A
+path copied from a caller with wider access can therefore fail for another
+one; a path that uses identifiers for all scopes works for every caller who may
+see the resource. An identifier also survives a rename of the scope.
+
+`CreateScope` and `RenameScope` refuse a name that looks like a scope
+identifier: `ks_` and 26 letters or digits, in either case. The answer is
+`INVALID_ARGUMENT`.
+
+A resource is always in the scope of the resource that contains it. A source
+writes only to its own scope and finds a container only there, so a batch that
+reports a resource inside one from another scope is rejected as a whole.
+
 ## Start and stop
 
 The sockets appear after the store is open and recovered, so a successful
