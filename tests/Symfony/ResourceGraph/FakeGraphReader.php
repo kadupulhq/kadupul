@@ -16,6 +16,7 @@ use Kadupul\ResourceGraph\Domain\ReadSelection;
 use Kadupul\ResourceGraph\Domain\ResourceFilter;
 use Kadupul\ResourceGraph\Domain\ResourcePage;
 use Kadupul\ResourceGraph\Domain\ResourceResult;
+use Kadupul\ResourceGraph\Domain\ResourceTypeCatalog;
 use Kadupul\ResourceGraph\Domain\ScopePage;
 use Kadupul\ResourceGraph\Domain\ScopeResult;
 
@@ -62,11 +63,11 @@ final class FakeGraphReader implements GraphReader
         return new ScopePage([GraphFixtures::scope()], $this->nextPageToken, GraphFixtures::metadata());
     }
 
-    public function listResourceTypes(): array
+    public function listResourceTypes(): ResourceTypeCatalog
     {
         $this->record(__FUNCTION__, []);
 
-        return [GraphFixtures::resourceType()];
+        return new ResourceTypeCatalog([GraphFixtures::resourceType()], GraphFixtures::metadata());
     }
 
     /** @param list<mixed> $arguments */

@@ -56,6 +56,8 @@ final readonly class GrpcGraphAdministration implements GraphAdministration
             UnsignedDecimal::fromWire($response->getRelationshipCount()),
             $response->getInstallationId(),
             $response->getRootScopeId(),
+            $response->getStoreWritable(),
+            $response->getStoreError(),
         );
     }
 

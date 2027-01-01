@@ -50,17 +50,20 @@ final class GraphApiCall
             // The firewall has already accepted the token.
             throw new AccessDeniedHttpException(previous: $error);
         } catch (GraphRpcException $error) {
+            // The kernel logs the whole exception chain, and a daemon message
+            // may name a scope the caller cannot see. Only the status is kept.
+            $cause = new \RuntimeException('Graph daemon status ' . $error->status() . '.');
             throw match (true) {
                 // Hidden and absent are one answer.
                 $error instanceof GraphNotFound => new NotFoundHttpException(),
-                $error instanceof GraphInvalidArgument, $error instanceof GraphOutOfRange => new BadRequestHttpException(previous: $error),
+                $error instanceof GraphInvalidArgument, $error instanceof GraphOutOfRange => new BadRequestHttpException(previous: $cause),
                 $error instanceof GraphFailedPrecondition && $paged => new InvalidPageRequest('pageToken', 'pageToken is not valid for this list.'),
-                $error instanceof GraphResourceExhausted => new TooManyRequestsHttpException(previous: $error),
+                $error instanceof GraphResourceExhausted => new TooManyRequestsHttpException(previous: $cause),
                 $error instanceof GraphUnavailable, $error instanceof GraphDeadlineExceeded, $error instanceof GraphCancelled,
                 $error instanceof GraphAborted, $error instanceof GraphPermissionDenied, $error instanceof GraphUnauthenticated
                     // The last two are the daemon refusing this web server, which is a deployment fault.
-                    => new ServiceUnavailableHttpException(previous: $error),
-                default => new HttpException(500, previous: $error),
+                    => new ServiceUnavailableHttpException(previous: $cause),
+                default => new HttpException(500, previous: $cause),
             };
         }
     }

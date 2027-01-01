@@ -15,7 +15,7 @@ use Kadupul\ResourceGraph\Domain\ReadSelection;
 use Kadupul\ResourceGraph\Domain\ResourceFilter;
 use Kadupul\ResourceGraph\Domain\ResourcePage;
 use Kadupul\ResourceGraph\Domain\ResourceResult;
-use Kadupul\ResourceGraph\Domain\ResourceType;
+use Kadupul\ResourceGraph\Domain\ResourceTypeCatalog;
 use Kadupul\ResourceGraph\Domain\ScopePage;
 use Kadupul\ResourceGraph\Domain\ScopeResult;
 
@@ -33,6 +33,6 @@ interface GraphReader
     /** @param string $parentId empty lists the visible scopes that have no visible parent */
     public function listScopes(GraphAccessGrants $access, string $parentId, PageCursor $page, ReadSelection $selection): ScopePage;
 
-    /** @return list<ResourceType> the registry describes types, never instances, so it takes no access context */
-    public function listResourceTypes(): array;
+    /** The registry describes types, never instances, so it takes no access context. */
+    public function listResourceTypes(): ResourceTypeCatalog;
 }

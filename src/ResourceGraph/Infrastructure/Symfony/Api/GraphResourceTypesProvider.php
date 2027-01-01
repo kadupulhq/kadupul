@@ -23,6 +23,8 @@ final readonly class GraphResourceTypesProvider implements ProviderInterface
     {
         GraphQuery::from($context, []);
 
-        return new GraphResourceTypeList(array_map(GraphViews::resourceType(...), GraphApiCall::run(fn() => ($this->query)())));
+        $catalog = GraphApiCall::run(fn() => ($this->query)());
+
+        return new GraphResourceTypeList(array_map(GraphViews::resourceType(...), $catalog->types), GraphViews::metadata($catalog->metadata));
     }
 }

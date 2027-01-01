@@ -15,5 +15,6 @@ final readonly class GraphResourceTypeList
     /** @param list<GraphResourceTypeView> $resourceTypes */
     public function __construct(
         public array $resourceTypes,
+        public GraphReadMetadata $readMetadata,
     ) {}
 }

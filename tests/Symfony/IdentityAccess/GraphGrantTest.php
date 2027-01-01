@@ -89,6 +89,16 @@ test('effective grants are the account grants and those of its enabled groups, e
     expect($store->effective(2))->toBeNull()->and($store->effective(99))->toBeNull();
 });
 
+test('a locked account has no effective grants', function (): void {
+    $store = $this->store();
+    $store->add(new GraphGrant(GraphPrincipalType::User, 2, SCOPE, false, true), 1, 100);
+    expect($store->effective(2))->not->toBeNull();
+
+    $this->database->update('user_auth', ['locked' => 'on'], ['id' => 2]);
+
+    expect($store->effective(2))->toBeNull();
+});
+
 test('a change advances the generation of every account it reaches, and no other', function (): void {
     $store = $this->store();
     $group = new GraphGrant(GraphPrincipalType::Group, 4, SCOPE, false, true);
