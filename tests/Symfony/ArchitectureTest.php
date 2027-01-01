@@ -57,6 +57,12 @@ test('module dependencies point inward and cross only contracts', function (): v
                 continue;
             }
             $name = ltrim($value, '\\');
+            // Generated from graphd/proto, not a module: only the adapter
+            // that speaks to the daemon may name it.
+            if (str_starts_with($name, 'Kadupul\\Graph\\Rpc\\')) {
+                expect([$module, $layer])->toBe(['ResourceGraph', 'Infrastructure'], $relative . ' imports ' . $name);
+                continue;
+            }
             if (str_starts_with($name, 'Kadupul\\')) {
                 $parts = explode('\\', $name);
                 $targetModule = $parts[1];
