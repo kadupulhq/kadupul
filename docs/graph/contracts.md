@@ -179,8 +179,9 @@ request. The daemon enforces it inside execution:
 8. A path names the ancestors of the scope a resource is filed under. For a
    caller who cannot see an ancestor scope, that segment is the scope's
    identifier instead of its name. `ResolvePath` accepts an identifier in
-   place of a name in any scope segment. A scope name may not have the form
-   of an identifier.
+   place of a name in any scope segment, and for a scope the caller cannot
+   see it accepts only the identifier, so a guessed name is never confirmed.
+   A scope name may not have the form of an identifier.
 9. A child resource is always filed under its parent resource's scope, so a
    visible resource never has a hidden parent.
 10. A list filter that names a hidden scope or parent answers exactly like one
