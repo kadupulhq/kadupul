@@ -215,4 +215,65 @@ Known limits of the candidate, stated so reviewers need not rediscover them:
 
 ### Candidate, reviews and gate
 
-Not yet frozen.
+#### Round 1: candidate `af02a4f77`, frozen 2027-01-01. Result: not passed
+
+Six reviewers, none an author, each in its own disposable clone of the
+candidate with a brief that gave the scenarios, the controls and the budgets
+and no author summary. The requirements and implementation reviewers were
+given scenario A1 to A3 independently and both wrote their expected results
+before running it. Every reviewer ran at least one check against its own
+oracle with a negative control. The verdicts are kept in
+[`evidence/phase1/review-round1`](evidence/phase1/review-round1), verbatim
+except that 40-character commit hashes are cut to 12 characters, because the
+repository's secret scan flags the long form.
+
+| Role | Model, provider | Verdict | Gating findings |
+| --- | --- | --- | --- |
+| Architecture | `claude-opus-5-6`, Anthropic | CHANGES REQUESTED | ARCH-1, ARCH-2, ARCH-3 |
+| Implementation | `claude-sonnet-5-6`, Anthropic | CHANGES REQUESTED | IMPL-1, IMPL-2, IMPL-3 |
+| Tests | `claude-sonnet-5-6`, Anthropic | CHANGES REQUESTED | TESTS-1, TESTS-2 |
+| Security | `claude-opus-5-6`, Anthropic | CHANGES REQUESTED | SECURITY-1 |
+| Performance | `claude-sonnet-5-6`, Anthropic | CHANGES REQUESTED | PERF-1 |
+| Requirements | `gpt-6.3-astra`, OpenAI (Codex) | CHANGES REQUESTED | REQUIREMENTS-1 to REQUIREMENTS-4 |
+
+The Codex report gives its reviewer as "not reported by runtime"; the model
+and provider above are from the banner of that `codex exec` run.
+
+All six reproduced the minimum demonstration, and all five budgets passed for
+the performance reviewer. Disposition of every finding (owner in brackets;
+each fix carries a regression test that fails on `af02a4f77`):
+
+| Finding | Lead's ruling |
+| --- | --- |
+| SECURITY-1: a path shows hidden ancestors as identifiers, which discloses their existence and number | Valid, and caused by the lead's own integration ruling. Access rule 8 rewritten: a path starts at the caller's apparent root and nothing above it appears. The requirement was not amended. [store, test] |
+| ARCH-1, IMPL-2: a refused batch is followed by `LIVE` while its data is missing | Valid. A refusal ends the session; `LIVE` only after a complete accepted snapshot; the reason is logged and kept on the source status. [gnmi, store] |
+| ARCH-3, IMPL-2: one value outside the schema costs the whole batch or the whole device | Valid. New property state `UNMODELED`: the value is not stored, the rest is applied, the source status counts it. Number ranges come from the manifest. [store, gnmi, php] |
+| ARCH-2: a leaf delete revives or creates an interface | Valid. Leaf and container deletes apply only to interfaces reported in the session. [gnmi] |
+| IMPL-1, PERF-1: status writes block the async workers and the pool reads use; reads overran their deadline during reconnect | Valid. The status sink is non-blocking by contract, with one writer and coalescing. [store] |
+| IMPL-3: unavailable storage is silent | Valid. Rate-limited warning, `store_writable` and a class in the daemon status, panic in `apply` not retried for ever. [gnmi, store] |
+| TESTS-1, REQUIREMENTS-2: advertised models are discarded | Valid. Recorded on the source status, replaced at each connection, survive restart. [gnmi, store, php, test] |
+| TESTS-2: the no-delete assertion runs before the partial snapshot ends | Valid. Assertion moved after the stream is dropped; the reviewer's mutant must fail it. [test] |
+| REQUIREMENTS-1, SECURITY-3, TESTS-4: the harness gives the web process the administrative socket | Valid. Harness changed and the absence asserted; a container-level test replaces the string search. [test, php] |
+| REQUIREMENTS-3: mapping gaps | Valid. Fixed in `48d888e6d`: 13 rows added, clauses extended, no ID reused. [lead] |
+| REQUIREMENTS-4: the resource type list has no read position | Valid. Added to the response. [store, php] |
+| SECURITY-2, IMPL-7: the read position and `known_at` are store-wide | Accepted disclosure, approved by the owner on 2027-01-01, recorded in ADR 0022 with its limit; closing it is requirement X-16a, phase 4. |
+| SECURITY-4: the daemon accepts another principal's page token | Valid. Tokens bind to the principal. [store] |
+| SECURITY-5, IMPL-5: secret-like setting names are stored; changing `target` wedges a source | Valid. Setting names are an allowlist per connector; a device-identifying setting cannot change once the source has resources. [store] |
+| SECURITY-6: the secret scan never sees debug logs | Valid. [test] |
+| SECURITY-7: open directory and credential file modes are not checked | Valid, and tightened to refusal rather than a warning, in view of requirement U-01. [gnmi, store, test] |
+| ARCH-4: a late statement between repeated values overrules confirmed evidence | Valid. [store] |
+| ARCH-5: a node rename can be recorded as past history | Valid. The node takes the session start time. [gnmi] |
+| ARCH-6: four statements disagree with the code | Valid. Corrected in `9a9ee8173`. [lead] |
+| TESTS-3, TESTS-6: six PHP mutants survive | Valid. Tests added that kill each named mutant. [php] |
+| TESTS-5: acceptance lacks 64-bit boundary values, a deny grant and a no-realm account | Valid. [test] |
+| REQUIREMENTS-5: setup commands in the testing guide fail without the LDAP extension | Valid. [test] |
+| PERF-2: the recorded memory baseline is a daemon that never ingested | Valid. Through the connectors with 1,000 sources the reviewer measured 217 to 249 MiB against 256. A daemon-path benchmark is added and the baseline replaced; the budget is not changed. [store] |
+| PERF-3: backpressure shares the reconnect backoff | Valid. Separate short delay; delta-path latency recorded, no new budget this phase. [gnmi, store] |
+| PERF-4: the end-to-end figure is PHP without OPcache | Valid. The OPcache state is recorded with the baseline. [test] |
+| IMPL-4: a leaf removed during an outage stays `PRESENT` after resynchronization | Deferred to phase 2 with retirement after a complete scan (T-22); added to the known limits. |
+| IMPL-6: a device clock that steps back hides live changes | Deferred to phase 2 with history and replay; added to the known limits. |
+
+The contract changes for this round are commit `9a9ee8173`. On 2027-01-01 the
+owner added that security work aims at DoD and NSA class standards; it is
+requirement U-01. No baseline has been named yet, so nothing here claims
+compliance.
