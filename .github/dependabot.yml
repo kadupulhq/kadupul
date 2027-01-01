@@ -48,6 +48,21 @@ updates:
         applies-to: security-updates
         patterns: ["*"]
 
+  - package-ecosystem: cargo
+    directory: /graphd
+    labels: [dependencies, branch:main, no-changelog]
+    commit-message: {prefix: chore, include: scope}
+    schedule: {interval: weekly, day: monday}
+    open-pull-requests-limit: 5
+    cooldown: {default-days: 7}
+    groups:
+      rust-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      rust-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
   - package-ecosystem: github-actions
     directory: /
     labels: [dependencies, branch:main, github_actions, no-changelog]

@@ -1,0 +1,93 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: Graph
+
+# Kadupul Graph: the Rust workspace in graphd/ and the contract it shares
+# with the Symfony application.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'graphd/**'
+      - 'src/ResourceGraph/**'
+      - 'tests/graph/**'
+      - 'tests/Symfony/GraphContract/**'
+      - '.github/workflows/graph.yml'
+  pull_request:
+    paths:
+      - 'graphd/**'
+      - 'src/ResourceGraph/**'
+      - 'tests/graph/**'
+      - 'tests/Symfony/GraphContract/**'
+      - '.github/workflows/graph.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: graph-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: '0'
+  # Keep in step with graphd/rust-toolchain.toml.
+  RUST_TOOLCHAIN: '1.98.0'
+
+jobs:
+  rust:
+    name: Rust workspace
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: graphd
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 gitleaks:allow
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Rust toolchain
+        run: |
+          set -euo pipefail
+          pinned="$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)"
+          if [ "$pinned" != "$RUST_TOOLCHAIN" ]; then
+            echo "::error::graphd/rust-toolchain.toml pins $pinned but this workflow expects $RUST_TOOLCHAIN"
+            exit 1
+          fi
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component rustfmt,clippy
+          rustc --version
+          cargo --version
+
+      - name: Cache Cargo downloads and build output
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0 gitleaks:allow
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            graphd/target
+          key: graph-cargo-${{ runner.os }}-${{ env.RUST_TOOLCHAIN }}-${{ hashFiles('graphd/Cargo.lock') }}
+
+      - name: Format
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      # A run that discovers no tests is a failure, not a pass.
+      - name: Test
+        run: |
+          set -euo pipefail
+          cargo test --workspace --locked 2>&1 | tee "$RUNNER_TEMP/cargo-test.log"
+          passed="$(awk '/^test result:/ { for (i = 1; i <= NF; i++) if ($i == "passed;") total += $(i - 1) } END { print total + 0 }' "$RUNNER_TEMP/cargo-test.log")"
+          echo "Rust tests passed: $passed" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$passed" -lt 1 ]; then
+            echo '::error::cargo test ran no tests'
+            exit 1
+          fi
+
+      # The PHP classes in graphd/gen/php are generated from graphd/proto and
+      # committed, so a PHP-only checkout needs no Rust toolchain.
+      - name: Generated PHP contract is current
+        run: cargo run --locked -p xtask -- gen-php --check
