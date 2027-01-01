@@ -118,6 +118,9 @@ was true at T according to current evidence" leaves `known_at_ns` unset.
 never edits one. Outside the retention boundary a read returns
 `HISTORY_UNAVAILABLE`, never an empty answer that looks like absence.
 
+A source time later than the commit is clamped to the commit time, so a
+source with a fast clock cannot record a fact as true in the future.
+
 Every committed change has a durable, strictly increasing change position.
 Reads report the position they reflect. A change is acknowledged only after
 it is durable.
@@ -137,6 +140,13 @@ Phase 1 rules:
   resource id, kind `yang-key`, value `name=<key>`.
 - An observation that matches a current alias updates that resource. One that
   matches none creates a resource and its alias in the same commit.
+
+- A source observes within one scope, which cannot change once the source
+  has resources. Two sources may not give sibling resources of one type the
+  same name; the second observation is refused and its source reports the
+  error.
+- `RETIRED` also marks a resource whose alias was taken over by a new
+  incarnation.
 
 Phase 2 adds rename, index reuse, hardware replacement, contested identity,
 and auditable merge and split corrections. Ambiguity stays visible as
@@ -165,6 +175,16 @@ request. The daemon enforces it inside execution:
 7. A page token is bound to the request and to `policy_version`; after a
    grant change it is refused with `FAILED_PRECONDITION` and the caller starts
    again.
+
+8. A path names the ancestors of the scope a resource is filed under. For a
+   caller who cannot see an ancestor scope, that segment is the scope's
+   identifier instead of its name. `ResolvePath` accepts an identifier in
+   place of a name in any scope segment. A scope name may not have the form
+   of an identifier.
+9. A child resource is always filed under its parent resource's scope, so a
+   visible resource never has a hidden parent.
+10. A list filter that names a hidden scope or parent answers exactly like one
+    that names an identifier that does not exist: an empty list.
 
 An empty grant list sees nothing. Parent membership, connectivity and shared
 tags grant nothing.
@@ -208,12 +228,14 @@ label), and optional `origin` (default `openconfig`).
   the daemon's `credentials_dir` when a connection starts. The path may not
   leave that directory, also through a symlink. The credential is a TOML file
   with `username`, `password`, `ca_file`, and optional `server_name`,
-  `client_cert`, `client_key`. Secrets are never stored in the graph, returned
-  by a read or logged.
+  `client_cert`, `client_key`; the three file names are paths relative to
+  `credentials_dir` under the same rule. Secrets are never stored in the
+  graph, returned by a read or logged.
 - The client calls `Capabilities`, then `Subscribe` in `STREAM` mode with
   `ON_CHANGE` for `/interfaces/interface`, using structured paths, prefix,
   origin and target, and `JSON_IETF` or typed scalar values as the target
-  sends them.
+  sends them. The origin is sent in the prefix (gNMI 2.7). `atomic`
+  notifications are applied as ordinary updates until phase 2.
 - A keyed list entry `/interfaces/interface[name=X]` is one
   `openconfig.interfaces/Interface` resource whose parent is the node. Leaves
   under `state` are `OBSERVED_STATE` properties; leaves under `config` are
