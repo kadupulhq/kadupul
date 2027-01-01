@@ -37,7 +37,10 @@ The `policyVersion` the daemon receives is a fingerprint of the account, its
 permission generation and its effective grants. Adding, changing or removing a
 grant, changing membership of a group that holds grants, enabling or disabling
 such a group, and any permission reset change it. An old page token is then
-refused with `400` `INVALID_ARGUMENT` on `pageToken`; start the list again.
+refused by the daemon with `FAILED_PRECONDITION`. The API reports that as `400`
+`INVALID_ARGUMENT` on `pageToken` ("pageToken is not valid for this list."), the
+same answer other `/v1` lists give for a token they cannot use. Start the list
+again.
 
 Removing an account or group leaves its grant rows. They give nothing, and
 `kadupul:graph:grant:list` shows them without a name. Grants are not copied to
@@ -64,9 +67,36 @@ tokens are the daemon's and are opaque. Times are RFC 3339.
 curl -H "Authorization: Bearer $KADUPUL_TOKEN" \
   "https://kadupul.example/app.php/v1/graph/resources?type=ietf.network/Node&pageSize=50"
 
-curl -H "Authorization: Bearer $KADUPUL_TOKEN" \
-  "https://kadupul.example/app.php/v1/graph/resources:resolve?path=lab/switch1&includeAliases=true"
+curl -H "Authorization: Bearer $KADUPUL_TOKEN" -G \
+  --data-urlencode 'path=lab:nodes/sw1/interfaces/Ethernet1%2F1' \
+  --data-urlencode 'includeAliases=true' \
+  "https://kadupul.example/app.php/v1/graph/resources:resolve"
 ```
+
+## Paths
+
+A path is `<scope>/<scope>:<collection>/<name>/<collection>/<name>`: the scopes
+from the top down, a colon, then the resource and its parents. Each segment is
+percent-encoded, so the interface `Ethernet1/1` is written `Ethernet1%2F1`, and
+the whole value is then URL-encoded in the query string. The example above asks
+for `lab:nodes/sw1/interfaces/Ethernet1%2F1`.
+
+A caller who cannot see an ancestor scope gets that scope's identifier in its
+segment instead of its name. Resolving accepts an identifier in any scope
+segment. For a scope the caller cannot see it accepts only the identifier, so a
+guessed name is never confirmed.
+
+## Rate limit
+
+Graph reads fall under the limit of every API token: 300 requests a minute for
+each token, shared with the rest of `/v1` and with MCP. Over it the API answers
+`429` with status `RESOURCE_EXHAUSTED` and a `Retry-After` header in seconds.
+The limit is `framework.rate_limiter.identity_api_token` in
+`config/packages/rate_limiter.yaml` (sliding window). See
+[API tokens](../api-tokens.md#limits) for the limit on failed sign-ins.
+
+The daemon can also answer `RESOURCE_EXHAUSTED`. The API reports that as `429`
+too, without `Retry-After`.
 
 ## Values
 
