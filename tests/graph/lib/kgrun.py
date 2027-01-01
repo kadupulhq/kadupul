@@ -63,7 +63,7 @@ class Stack:
         self.sim_binary = kg.cargo_build("kadupul-gnmi-sim")
         self.daemon_binary = None if self.partial else kg.cargo_build("kadupul-graphd")
         self.versions.update({
-            "rustc": kg.run(["mise", "exec", "--", "rustc", "-V"], cwd=kg.GRAPHD).stdout.strip(),
+            "rustc": kg.run(kg.pinned("rustc", "-V"), cwd=kg.GRAPHD).stdout.strip(),
             "php": kg.run([self.php, "-r", "echo PHP_VERSION;"]).stdout,
             "python": sys.version.split()[0],
         })

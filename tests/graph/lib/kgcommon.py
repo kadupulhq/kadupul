@@ -30,9 +30,17 @@ def run(argv, *, timeout=600, env=None, cwd=None, stdin=None, check=True):
     return done
 
 
+def pinned(*argv):
+    """A command run with the mise-pinned tools, or from PATH where CI has
+    installed them itself (KADUPUL_GRAPH_ACCEPT_PHP is set)."""
+    if os.environ.get("KADUPUL_GRAPH_ACCEPT_PHP"):
+        return list(argv)
+    return ["mise", "exec", "--", *argv]
+
+
 def cargo_build(package):
     """Builds one release binary from the locked workspace and returns its path."""
-    run(["mise", "exec", "--", "cargo", "build", "--release", "--locked", "-p", package],
+    run(pinned("cargo", "build", "--release", "--locked", "-p", package),
         cwd=GRAPHD, timeout=1800)
     return TARGET / "release" / package
 

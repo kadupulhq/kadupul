@@ -51,6 +51,7 @@ no assertions fails.
 | `KADUPUL_GRAPH_ACCEPT_IMAGE` | Another MariaDB image. |
 | `KADUPUL_GRAPH_ACCEPT_REALM` | The id of the graph-read realm. |
 | `KADUPUL_GRAPH_ACCEPT_TMPDIR` | Where the run directory goes. |
+| `KADUPUL_GRAPH_ACCEPT_PHP` | A PHP binary to use instead of the mise-pinned one. CI sets it. |
 
 The accounts are copied from a template that holds only the graph-read realm,
 so an administrator's rights cannot hide a scope failure. `kadupul:user:copy`

@@ -21,7 +21,13 @@ DB_IMAGE = os.environ.get("KADUPUL_GRAPH_ACCEPT_IMAGE", "mariadb:10.11")
 
 
 def tool(name):
-    """The mise-pinned binary, resolved where the checkout's mise.toml is."""
+    """The mise-pinned binary, resolved where the checkout's mise.toml is.
+
+    KADUPUL_GRAPH_ACCEPT_PHP names another PHP binary: CI installs the 8.4
+    series through setup-php, whose patch release is not the pinned one.
+    """
+    if name == "php" and os.environ.get("KADUPUL_GRAPH_ACCEPT_PHP"):
+        return os.environ["KADUPUL_GRAPH_ACCEPT_PHP"]
     return kg.run(["mise", "which", name], cwd=kg.ROOT).stdout.strip()
 
 
