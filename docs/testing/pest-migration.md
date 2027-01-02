@@ -76,8 +76,11 @@ The detector checks both integer cross products. Do not round the share.
 
 The service gate considers every new PHP file below src in a Domain directory
 since the recorded start. It checks the source digest, HEAD, completion, Xdebug
-driver and nonempty independent line and branch totals. Controlled boundary
-tests cover exact and failing ratios. When a service is added the gate runs Pest
+driver and independent line and branch totals. A file for which the report
+counts no executable line and no branch, such as an enum without methods, has
+nothing to measure and is not applicable. A file absent from the report or
+without both totals fails. Controlled boundary tests cover exact and failing
+ratios. When a service is added the gate runs Pest
 with Xdebug branch coverage in a new directory. It reads XML line and branch
 totals separately and checks the source hash. A control against the existing
 RrdUpdateFormatter found 75/76 lines and 96/111 branches. Its branch share
