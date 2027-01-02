@@ -24,6 +24,9 @@ test('a wire time and its RFC 3339 form are the same instant', function (int $na
     'every nanosecond digit' => [1_798_761_600_123_456_789, '2027-01-01T00:00:00.123456789Z'],
     'last nanosecond of a second' => [1_798_761_600_999_999_999, '2027-01-01T00:00:00.999999999Z'],
     'last nanosecond of 2261' => [9_214_646_399_999_999_999, '2261-12-31T23:59:59.999999999Z'],
+    'first instant of 2262' => [9_214_646_400_000_000_000, '2262-01-01T00:00:00Z'],
+    'one nanosecond before the last' => [9_223_372_036_854_775_806, '2262-04-11T23:47:16.854775806Z'],
+    'the largest signed 64-bit time' => [9_223_372_036_854_775_807, '2262-04-11T23:47:16.854775807Z'],
 ]);
 
 test('zero is not a time', function (): void {
@@ -32,8 +35,22 @@ test('zero is not a time', function (): void {
         ->and(GraphTime::parse('1970-01-01T01:00:00+01:00'))->toBeNull();
 });
 
-test('the largest signed 64-bit wire time is rendered exactly', function (): void {
-    expect(GraphTime::format(PHP_INT_MAX))->toBe('2262-04-11T23:47:16.854775807Z');
+// 2^63-1 ns is 106751 days, 85636 s and 854775807 ns after the epoch.
+test('the wire range ends at the same instant in every offset', function (string $last, string $next): void {
+    expect(GraphTime::parse($last))->toBe(PHP_INT_MAX)
+        ->and(GraphTime::format(GraphTime::parse($last)))->toBe('2262-04-11T23:47:16.854775807Z')
+        ->and(GraphTime::parse($next))->toBeNull();
+})->with([
+    'UTC' => ['2262-04-11T23:47:16.854775807Z', '2262-04-11T23:47:16.854775808Z'],
+    'east of UTC, next day' => ['2262-04-12T23:46:16.854775807+23:59', '2262-04-12T23:46:16.854775808+23:59'],
+    'west of UTC' => ['2262-04-10T23:48:16.854775807-23:59', '2262-04-10T23:48:16.854775808-23:59'],
+]);
+
+// The range begins one nanosecond after the epoch, wherever it is written from.
+test('the first instant can be written from west of UTC', function (): void {
+    expect(GraphTime::parse('1969-12-31T00:01:00.000000001-23:59'))->toBe(1)
+        ->and(GraphTime::format(1))->toBe('1970-01-01T00:00:00.000000001Z')
+        ->and(GraphTime::parse('1969-12-31T00:01:00-23:59'))->toBeNull();
 });
 
 test('a time before the epoch keeps its nanoseconds', function (): void {
@@ -86,7 +103,10 @@ test('text that is not an RFC 3339 time after the epoch is refused', function (s
     'second 61' => ['2027-01-01T00:00:61Z'],
     'before the epoch' => ['1969-12-31T23:59:59.999999999Z'],
     'before the epoch after the offset' => ['1970-01-01T00:00:00+00:01'],
-    'past the wire range' => ['2262-04-12T00:00:00Z'],
+    'next second after the wire range' => ['2262-04-11T23:47:17Z'],
+    'next day after the wire range' => ['2262-04-12T00:00:00Z'],
+    'year 2263' => ['2263-01-01T00:00:00Z'],
+    'year 1968' => ['1968-12-31T23:59:59-23:59'],
     'year 9999' => ['9999-12-31T23:59:59Z'],
     'leading space' => [' 2027-01-01T00:00:00Z'],
     'trailing newline' => ["2027-01-01T00:00:00Z\n"],
