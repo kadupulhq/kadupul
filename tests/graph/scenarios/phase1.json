@@ -5,7 +5,8 @@
   "encodings": ["JSON", "JSON_IETF", "PROTO"],
   "emission": "leaf",
   "models": [
-    {"name": "openconfig-interfaces", "organization": "OpenConfig working group", "version": "3.11.1"}
+    {"name": "openconfig-interfaces", "organization": "OpenConfig working group", "version": "3.11.1"},
+    {"name": "kadupul-unused-model", "organization": "Kadupul test", "version": "9.9.9"}
   ],
   "system": {"boot-time": "1780000000000000000"},
   "interfaces": [

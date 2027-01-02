@@ -8,6 +8,10 @@
     "lifecycle": "ACTIVE",
     "revision": "3",
     "properties": [
+      {"name": "name", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "Ethernet1"},
+      {"name": "type", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "iana-if-type:ethernetCsmacd"},
+      {"name": "name", "facet": "REPORTED_CONFIG", "state": "PRESENT", "value": "Ethernet1"},
+      {"name": "type", "facet": "REPORTED_CONFIG", "state": "PRESENT", "value": "iana-if-type:ethernetCsmacd"},
       {"name": "oper-status", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "UP", "effectiveTime": "2026-06-01T12:00:00Z"},
       {"name": "admin-status", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "UP"},
       {"name": "mtu", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "9000"},

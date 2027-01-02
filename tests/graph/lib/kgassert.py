@@ -197,13 +197,13 @@ def names_absent(blobs, names):
 def same_empty_list(field, hidden, absent):
     """Two (status, body) list answers: both empty and otherwise alike.
 
-    The read position counts commits in the whole store and effectiveTime is
-    the moment of the request, so neither can match between two reads.
+    The read position and knownAt belong to the whole store and effectiveTime
+    is the moment of the request, so none can match between two reads.
     """
     def parsed(answer):
         try:
             body = json.loads(answer[1])
-            for field_name in ("position", "effectiveTime"):
+            for field_name in ("position", "effectiveTime", "knownAt"):
                 body.get("readMetadata", {}).pop(field_name, None)
         except (ValueError, AttributeError):
             body = None
@@ -225,6 +225,125 @@ def token_refused(status, body):
     ok = (status == 400 and code in ("INVALID_ARGUMENT", "FAILED_PRECONDITION")
           and "resources" not in parsed)
     return ok, [400, "INVALID_ARGUMENT", "no resources"], [status, code]
+
+
+def openapi(status, body):
+    try:
+        parsed = json.loads(body)
+        ok = status == 200 and bool(parsed["openapi"]) and bool(parsed["paths"])
+    except (ValueError, KeyError, TypeError):
+        ok = False
+    return ok, "200 and an OpenAPI document", [status, body[:120].decode(errors="replace")]
+
+
+def environment(text, present, absent):
+    """Which of the variables of interest the environment holds.
+
+    A required name that is missing shows that the environment was not read.
+    """
+    found = sorted(name for name in [*present, *absent]
+                   if re.search(rf"(?:^|\s){name}=", text))
+    return found == sorted(present), sorted(present), found
+
+
+def sockets(found, expected_count):
+    return len(found) == expected_count, f"{expected_count} listening sockets", found
+
+
+def debug_logged(data):
+    levels = set(re.findall(rb'"level"\s*:\s*"(\w+)"', data))
+    return b"DEBUG" in levels, "a DEBUG line", sorted(x.decode() for x in levels)
+
+
+def refused_start(code, answered):
+    ok = code is not None and code != 0 and not answered
+    return ok, "a non-zero exit and no socket", {"exit": code, "answered": answered}
+
+
+def refused_because(code, output, statuses, naming):
+    """A console command refused for the stated reason, not some other one."""
+    try:
+        error = json.JSONDecoder().raw_decode(output[output.index("{"):])[0]["error"]
+        status, message = error["status"], str(error["message"])
+    except (ValueError, KeyError, TypeError):
+        status, message = None, output[-300:]
+    ok = code != 0 and status in statuses and naming in message
+    return ok, [list(statuses), naming], [code, status, message]
+
+
+def read_metadata(status, body):
+    """Every successful answer carries the read position and the time selection."""
+    try:
+        metadata = json.loads(body)["readMetadata"]
+        position_ok = isinstance(metadata["position"], str) and int(metadata["position"]) > 0
+        times = [parse_time(metadata[k]) for k in ("effectiveTime", "knownAt")]
+    except (ValueError, KeyError, TypeError):
+        metadata, position_ok, times = None, False, [None]
+    ok = status == 200 and position_ok and None not in times
+    return ok, "position, effectiveTime and knownAt", [status, metadata]
+
+
+def advertised_models(status, expected):
+    """The source status lists exactly what the target advertised, with a time."""
+    models = status.get("advertisedModels") or []
+    try:
+        actual = sorted([m.get("name"), m.get("organization"), m.get("version")]
+                        for m in models)
+    except (AttributeError, TypeError):
+        actual = models
+    wanted = sorted([m["name"], m["organization"], m["version"]] for m in expected)
+    stamped = bool(status.get("advertisedAtNs") or status.get("advertisedAt"))
+    return actual == wanted and stamped, [wanted, True], [actual, stamped]
+
+
+def unmodeled_count(status, expected):
+    value = status.get("unmodeledProperties")
+    try:
+        actual = int(value)
+    except (TypeError, ValueError):
+        actual = None
+    return actual == expected, expected, value
+
+
+def refusal_names(status, names, value):
+    """The last refusal names the type and property, and never the value."""
+    text = str(status.get("lastRefusal") or "")
+    ok = all(n in text for n in names) and value not in json.dumps(status)
+    return ok, [names, f"without {value}"], status
+
+
+def store_writable(status, expected):
+    value, error = status.get("storeWritable"), status.get("storeError") or ""
+    ok = value is expected and bool(error) is (not expected)
+    return ok, [expected, "no class" if expected else "a class"], [value, error]
+
+
+def warned(data):
+    """A WARN or ERROR line about the store among the given log lines."""
+    found = [line for line in data.splitlines()
+             if re.search(rb'"level"\s*:\s*"(?:WARN|ERROR)"', line)
+             and re.search(rb"store|commit|locked", line, re.IGNORECASE)]
+    return bool(found), "a warning about the store", len(found)
+
+
+def scope_is(status, body, identifier, name, kind, path):
+    """One scope read: status and every field of an apparent root."""
+    try:
+        got = json.loads(body)
+        got = got.get("scope", got)
+        actual = [status, find_id(got.get("id"), "ks"), got.get("displayName"),
+                  got.get("kind"), got.get("path"), got.get("parent")]
+    except (ValueError, AttributeError):
+        actual = [status, None]
+    wanted = [200, identifier, name, kind, path, None]
+    return actual == wanted, wanted, actual
+
+
+def unchanged(before, after):
+    """[lifecycle, revision] of each resource, before and after an event."""
+    ok = (bool(before) and before == after
+          and all(life == "ACTIVE" and revision for life, revision in before.values()))
+    return ok, before, after
 
 
 def socket_mode(mode):
