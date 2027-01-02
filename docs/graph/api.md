@@ -20,7 +20,7 @@ The web process must not be given `KADUPUL_GRAPH_ADMIN_SOCKET`. Run the web
 server and PHP-FPM as a different user from the daemon, and keep that user out
 of the daemon's `admin_uids`. Without both, the socket split does not protect
 administration from a compromised web tier
-([ADR 0019](../adr/0019-kadupul-graphd-authority-and-rpc.md)). The daemon
+([ADR 0019](../adr/0019-graph-rpc-transport.md)). The daemon
 checks the peer's user id (`read_uids`, `admin_uids`), so run console commands
 as an account listed there. Without a read socket, or when the
 daemon cannot be reached, the API answers `503` `UNAVAILABLE`.
