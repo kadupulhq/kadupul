@@ -14,6 +14,7 @@ import re
 import shutil
 import socket
 import subprocess
+import time
 
 import kgcommon as kg
 
@@ -99,9 +100,15 @@ class Application:
         self.port = None
         self._copy()
         self._configure(database)
-        self.env = dict(os.environ, APP_SECRET=kg.new_secret(), APP_ENV="prod",
-                        APP_DEBUG="0", KADUPUL_GRAPH_SOCKET=str(sockets[0]),
-                        KADUPUL_GRAPH_ADMIN_SOCKET=str(sockets[1]))
+        # The web server's environment. The administrative socket belongs to
+        # console commands only, also when the caller's shell names one.
+        self.env = dict(os.environ)
+        self.env.pop("KADUPUL_GRAPH_ADMIN_SOCKET", None)
+        self.env.update(APP_SECRET=kg.new_secret(), APP_ENV="prod", APP_DEBUG="0",
+                        KADUPUL_GRAPH_SOCKET=str(sockets[0]))
+        self.console_env = dict(self.env, KADUPUL_GRAPH_ADMIN_SOCKET=str(sockets[1]))
+        # (label, bytes) of everything console commands printed, for the scan.
+        self.outputs = []
 
     def _copy(self):
         listed = kg.run(["git", "-C", kg.ROOT, "ls-files", "-z", "--cached",
@@ -138,9 +145,17 @@ class Application:
         kg.write_secret(self.root / "include/config.php", config)
 
     def console(self, *arguments, env=None, check=True):
-        return kg.run([self.php, "bin/console", *arguments, "--no-interaction"],
-                      cwd=self.root, env=dict(self.env, **(env or {})),
-                      check=check, timeout=300)
+        done = kg.run([self.php, "bin/console", *arguments, "--no-interaction"],
+                      cwd=self.root, env=dict(self.console_env, **(env or {})),
+                      check=False, timeout=300)
+        # The one command whose output is a secret by design is left out.
+        printed = done.stderr if arguments[0] == "kadupul:user:api-token-create" \
+            else done.stdout + done.stderr
+        self.outputs.append((f"output of {arguments[0]}", printed.encode()))
+        if check and done.returncode != 0:
+            raise RuntimeError(f"{arguments[0]} exited {done.returncode}: "
+                               f"{(done.stderr or done.stdout)[-2000:]}")
+        return done
 
     def console_json(self, *arguments, env=None):
         out = self.console(*arguments, env=env).stdout
@@ -188,14 +203,20 @@ class Application:
 class Daemon:
     """One kadupul-graphd with its own data, runtime and credentials."""
 
-    def __init__(self, binary, directory, name="graphd"):
+    # The most verbose level, so the acceptance secret scan covers it.
+    log_level = "debug"
+
+    def __init__(self, binary, directory, name="graphd", data_mode=0o700,
+                 runtime_mode=0o700):
         self.binary = binary
         self.directory = pathlib.Path(directory)
         self.data = self.directory / "data"
         self.runtime = self.directory / "run"
         self.credentials = self.directory / "credentials"
-        for path in (self.data, self.runtime, self.credentials / "gnmi"):
-            path.mkdir(parents=True, exist_ok=True, mode=0o700)
+        for path in (self.data, self.runtime, self.credentials, self.credentials / "gnmi"):
+            kg.secret_dir(path)
+        self.data.chmod(data_mode)
+        self.runtime.chmod(runtime_mode)
         self.read_socket = self.runtime / "graphd.sock"
         self.admin_socket = self.runtime / "graphd-admin.sock"
         self.log_path = self.directory / f"{name}.log"
@@ -209,12 +230,13 @@ class Daemon:
             f"credentials_dir = {json.dumps(str(self.credentials))}\n"
             f"providers_dir = {json.dumps(str(kg.GRAPHD / 'providers'))}\n"
             f"read_uids = [{uid}]\n"
-            f"admin_uids = [{uid}]\n")
+            f"admin_uids = [{uid}]\n"
+            f'[log]\nlevel = "{self.log_level}"\n')
 
     def credential(self, path, sim, ca):
         """A credential file that trusts `ca`, copied beside it."""
         copy = path.with_name(f"{path.stem}-ca.pem")
-        shutil.copyfile(ca, copy)
+        kg.write_secret(copy, pathlib.Path(ca).read_text())
         self.write_credential(path, sim, str(copy.relative_to(self.credentials)))
 
     def write_credential(self, path, sim, ca_file):
@@ -252,6 +274,25 @@ class Daemon:
 
         kg.wait_for("the daemon's sockets", listening, timeout=60)
 
+    def refuses_to_start(self):
+        """(exit code or None, whether a socket answered) of one start."""
+        with open(self.log_path, "a") as log:
+            self.process = subprocess.Popen(
+                [str(self.binary), "--config", str(self.config)],
+                stdout=log, stderr=subprocess.STDOUT)
+        answered = False
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline and self.process.poll() is None and not answered:
+            try:
+                with socket.socket(socket.AF_UNIX) as probe:
+                    probe.connect(str(self.read_socket))
+                answered = True
+            except OSError:
+                time.sleep(0.2)
+        code = self.process.poll()
+        self.stop()
+        return code, answered
+
     def kill(self):
         """SIGKILL: no chance to flush or clean up."""
         if self.process and self.process.poll() is None:
@@ -279,7 +320,7 @@ class _UnixConnection(http.client.HTTPConnection):
 
 
 def grpc_web_status(socket_path, method):
-    """The gRPC status of a call with an empty request, over gRPC-Web."""
+    """(gRPC status, answer bytes) of a call with an empty request, over gRPC-Web."""
     connection = _UnixConnection(socket_path)
     try:
         connection.request("POST", method, body=b"\x00\x00\x00\x00\x00", headers={
@@ -289,6 +330,7 @@ def grpc_web_status(socket_path, method):
         response = connection.getresponse()
         body = response.read()
         status = response.getheader("grpc-status")
+        answer = b"".join(f"{k}: {v}\n".encode() for k, v in response.getheaders()) + body
     finally:
         connection.close()
     while len(body) >= 5:
@@ -300,4 +342,4 @@ def grpc_web_status(socket_path, method):
         body = body[5 + length:]
     if status is None:
         raise RuntimeError(f"no grpc-status (HTTP {response.status})")
-    return int(status)
+    return int(status), answer

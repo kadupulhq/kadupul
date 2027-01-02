@@ -249,6 +249,15 @@ impl GNmi for Target {
         request: Request<Streaming<SubscribeRequest>>,
     ) -> Result<Response<Self::SubscribeStream>, Status> {
         self.authenticate(&request)?;
+        {
+            let mut state = self.sim.lock();
+            if state.refuse_subscribe {
+                state.stats.refused += 1;
+                return Err(Status::unavailable(
+                    "subscriptions are refused by the scenario",
+                ));
+            }
+        }
         let inbound = request.into_inner();
         let (out, received) = mpsc::channel(64);
         let target = self.clone();

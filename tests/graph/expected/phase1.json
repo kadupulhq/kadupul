@@ -7,6 +7,10 @@
       "path": "site-a:nodes/sw1/interfaces/Ethernet1",
       "lifecycle": "ACTIVE",
       "properties": [
+        {"name": "name", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "Ethernet1"},
+        {"name": "type", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "iana-if-type:ethernetCsmacd"},
+        {"name": "name", "facet": "REPORTED_CONFIG", "state": "PRESENT", "value": "Ethernet1"},
+        {"name": "type", "facet": "REPORTED_CONFIG", "state": "PRESENT", "value": "iana-if-type:ethernetCsmacd"},
         {"name": "oper-status", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "UP"},
         {"name": "admin-status", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "UP"},
         {"name": "mtu", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "9000"},
@@ -22,6 +26,10 @@
       "path": "site-a:nodes/sw1/interfaces/Ethernet1%2F2",
       "lifecycle": "ACTIVE",
       "properties": [
+        {"name": "name", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "Ethernet1/2"},
+        {"name": "type", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "iana-if-type:ethernetCsmacd"},
+        {"name": "name", "facet": "REPORTED_CONFIG", "state": "PRESENT", "value": "Ethernet1/2"},
+        {"name": "type", "facet": "REPORTED_CONFIG", "state": "PRESENT", "value": "iana-if-type:ethernetCsmacd"},
         {"name": "oper-status", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "DOWN"},
         {"name": "admin-status", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "DOWN"},
         {"name": "mtu", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "1500"},
@@ -33,6 +41,57 @@
         {"name": "enabled", "facet": "REPORTED_CONFIG", "state": "PRESENT", "value": false}
       ]
     }
+  },
+  "advertisedModels": [
+    {"name": "openconfig-interfaces", "organization": "OpenConfig working group", "version": "3.11.1"},
+    {"name": "kadupul-unused-model", "organization": "Kadupul test", "version": "9.9.9"}
+  ],
+  "unusedModel": "kadupul-unused-model",
+  "edge": {
+    "unmodeledValue": "MAINTENANCE",
+    "interfaces": {
+      "Ethernet1": [
+        {"name": "mtu", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "1501"},
+        {"name": "admin-status", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "UP"},
+        {"name": "oper-status", "facet": "OBSERVED_STATE", "state": "UNMODELED"},
+        {"name": "last-change", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "9007199254740993"}
+      ],
+      "Ethernet2": [
+        {"name": "mtu", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "1502"},
+        {"name": "admin-status", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "UP"},
+        {"name": "oper-status", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "UP"},
+        {"name": "last-change", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "9223372036854775808"}
+      ],
+      "Ethernet3": [
+        {"name": "mtu", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "1503"},
+        {"name": "admin-status", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "UP"},
+        {"name": "oper-status", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "UP"},
+        {"name": "last-change", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "18446744073709551615"}
+      ]
+    },
+    "becomesUnmodeled": {
+      "command": {"cmd": "set", "path": "/interfaces/interface[name=Ethernet2]/state/oper-status", "value": "MAINTENANCE", "timestamp_ns": "1780315260000000000"},
+      "property": {"name": "oper-status", "facet": "OBSERVED_STATE", "state": "UNMODELED"}
+    },
+    "becomesValid": {
+      "command": {"cmd": "set", "path": "/interfaces/interface[name=Ethernet2]/state/oper-status", "value": "DOWN", "timestamp_ns": "1780315320000000000"},
+      "property": {"name": "oper-status", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "DOWN"}
+    }
+  },
+  "lateDeletes": {
+    "deletedInterface": {"cmd": "announce_delete", "path": "/interfaces/interface[name=Ethernet1/2]/config/description", "timestamp_ns": "1780315390000000000"},
+    "neverReported": {"cmd": "announce_delete", "path": "/interfaces/interface[name=Ethernet9]/config/description", "timestamp_ns": "1780315391000000000"},
+    "neverReportedName": "Ethernet9",
+    "canary": {
+      "command": {"cmd": "set", "path": "/interfaces/interface[name=Ethernet1]/state/description", "value": "Uplink to core-2", "timestamp_ns": "1780315400000000000"},
+      "interface": "Ethernet1",
+      "property": {"name": "description", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "Uplink to core-2"}
+    }
+  },
+  "storeLock": {
+    "command": {"cmd": "set", "path": "/interfaces/interface[name=Ethernet1]/state/admin-status", "value": "DOWN", "timestamp_ns": "1780315560000000000"},
+    "interface": "Ethernet1",
+    "property": {"name": "admin-status", "facet": "OBSERVED_STATE", "state": "PRESENT", "value": "DOWN"}
   },
   "changes": {
     "operDown": {

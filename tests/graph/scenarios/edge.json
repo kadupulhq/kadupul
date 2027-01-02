@@ -1,0 +1,49 @@
+{
+  "description": "Edge values: last-change above 2^53, at 2^63 and at 2^64-1, and an oper-status member the model does not define in the first snapshot of Ethernet1.",
+  "start_time_ns": "1780315200000000000",
+  "step_ns": "1000000000",
+  "encodings": ["JSON", "JSON_IETF", "PROTO"],
+  "emission": "leaf",
+  "models": [
+    {"name": "openconfig-interfaces", "organization": "OpenConfig working group", "version": "3.11.1"}
+  ],
+  "system": {"boot-time": "1780000000000000000"},
+  "interfaces": [
+    {
+      "name": "Ethernet1",
+      "config": {"name": "Ethernet1", "type": "iana-if-type:ethernetCsmacd", "mtu": 1501},
+      "state": {
+        "name": "Ethernet1",
+        "type": "iana-if-type:ethernetCsmacd",
+        "mtu": 1501,
+        "admin-status": "UP",
+        "oper-status": "MAINTENANCE",
+        "last-change": "9007199254740993"
+      }
+    },
+    {
+      "name": "Ethernet2",
+      "config": {"name": "Ethernet2", "type": "iana-if-type:ethernetCsmacd", "mtu": 1502},
+      "state": {
+        "name": "Ethernet2",
+        "type": "iana-if-type:ethernetCsmacd",
+        "mtu": 1502,
+        "admin-status": "UP",
+        "oper-status": "UP",
+        "last-change": "9223372036854775808"
+      }
+    },
+    {
+      "name": "Ethernet3",
+      "config": {"name": "Ethernet3", "type": "iana-if-type:ethernetCsmacd", "mtu": 1503},
+      "state": {
+        "name": "Ethernet3",
+        "type": "iana-if-type:ethernetCsmacd",
+        "mtu": 1503,
+        "admin-status": "UP",
+        "oper-status": "UP",
+        "last-change": "18446744073709551615"
+      }
+    }
+  ]
+}

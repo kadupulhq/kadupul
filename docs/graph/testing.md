@@ -13,9 +13,16 @@ hand. Never produce one by running the system under test.
 
 - `mise`, for the pinned Rust, PHP and Python.
 - Docker, for the disposable MariaDB and for gnmic.
-- `mise exec -- composer install`, for the application's `include/vendor`.
+- The application dependencies, for `include/vendor`:
+  `mise exec -- composer install --no-interaction --ignore-platform-req=ext-ldap`.
+  The flag is needed only where PHP has no `ext-ldap`, as the mise-pinned one
+  does not; nothing here uses LDAP.
+- The test dependencies, for the Pest runs:
+  `mise exec -- composer install --no-interaction --working-dir=tests`.
 - The PHP golden tests also need `google/protobuf` and the PSR-4 mapping
   `Kadupul\Graph\Rpc\` to `graphd/gen/php/Kadupul/Graph/Rpc/`.
+- `lsof` on macOS and `ps`, for the listener and environment checks. Linux
+  uses `/proc`.
 
 Nothing is installed on the host by these commands.
 
@@ -41,7 +48,15 @@ never read or written. Containers and processes are removed on every exit. The
 directory is removed on success; on failure the logs stay and the files that
 hold secrets are deleted. The result is in `tests/graph/out/phase1-result.json`,
 including the assertions that failed and the steps that did not run. A run with
-no assertions fails.
+no assertions fails. A run directory that is kept holds its own copy of the
+result, which a later run does not overwrite.
+
+A failed step stops the run only up to the first reads; after that the later
+steps still run, so one defect does not hide the others.
+
+The web server is started without `KADUPUL_GRAPH_ADMIN_SOCKET`, which only the
+console commands get. The daemon logs at `debug`, and every credential, CA and
+key file is written with mode 0600 in a 0700 directory.
 
 `--keep` keeps the run directory. Environment:
 
@@ -54,22 +69,31 @@ no assertions fails.
 | `KADUPUL_GRAPH_ACCEPT_PHP` | A PHP binary to use instead of the mise-pinned one. CI sets it. |
 
 The accounts are copied from a template that holds only the graph-read realm,
-so an administrator's rights cannot hide a scope failure. `kadupul:user:copy`
-forces a password change, which blocks token issue, so the harness clears that
-flag on its two accounts.
+so an administrator's rights cannot hide a scope failure; one account has no
+realm at all. `kadupul:user:copy` forces a password change, which blocks token
+issue, so the harness clears that flag on its accounts.
+
+A second simulator serves `scenarios/edge.json`: `last-change` at 2^53+1, 2^63
+and 2^64-1, and an `oper-status` member the model does not define.
 
 Every assertion prints `PASS` or `FAIL` with a requirement id:
 
 | Id | Requirement |
 | --- | --- |
-| `P1-ID`, `P1-PATH`, `P1-READ` | Opaque ids, percent-encoded paths, reads by id and path, the parent node. |
+| `P1-ID`, `P1-PATH`, `P1-READ` | Opaque ids, percent-encoded paths, reads by id and path, the parent node, a complete scope read. |
 | `P1-PROP`, `P1-FACET` | Properties by facet and state, uint64 as decimal strings, no counters. |
-| `P1-LIFE`, `P1-NODELETE` | Explicit deletes only. A dropped stream or a snapshot without `sync_response` deletes nothing. |
+| `P1-META` | Every successful route carries the read position and time selection. |
+| `P1-EDGE` | Values above 2^53 are exact, before and after `kill -9`. |
+| `P1-UNMODELED` | A value outside the model makes only that property `UNMODELED`; the status counts and names it; the value appears nowhere. |
+| `P1-ADVERT` | Advertised models are on the source status, also after a restart, and attribute nothing to the graph. |
+| `P1-LIFE`, `P1-NODELETE` | Explicit deletes only. A leaf delete never creates or revives. An abandoned partial snapshot changes no lifecycle or revision, checked while the target refuses to resubscribe. |
 | `P1-INGEST`, `P1-REV`, `P1-TIME` | Changes appear with a newer revision and the source timestamp. |
 | `P1-DUR` | After `kill -9`, the same ids, paths and values, a position that did not go back, and collection resumes. |
-| `P1-ACCESS`, `P1-AUTHN` | A hidden resource answers byte for byte like an absent one. No token, no read. |
-| `P1-HIDE-A` to `P1-HIDE-E` | Contract access rules 7 to 10. A hidden ancestor scope shows as its identifier and its name is in no response (A); the given path resolves and a guessed name is never confirmed (B); a root grant sees names (C); a scope move changes access at once and no identifier (D); a page token does not outlive a grant change, and a filter naming something hidden is one naming nothing (E). |
-| `P1-SEC-*` | Socket modes, no GraphAdmin on the read socket, an untrusted certificate is never used, `credential_ref` cannot leave its directory (also through a symlink), no password or token in logs, data or responses. |
+| `P1-STORE` | While another process holds the store's write lock the daemon warns and says the store is not writable, reads work, and the change is applied afterwards. |
+| `P1-ACCESS`, `P1-AUTHN`, `P1-AUTHZ`, `P1-DENY` | A hidden resource answers byte for byte like an absent one. No token, no read. No realm, 403. A deny beats an inherited allow. |
+| `P1-HIDE-A` to `P1-HIDE-F` | Contract access rules 7 to 10. Paths start at the apparent root and nothing above it appears (A); hidden prefixes resolve to nothing (B); the full view keeps the full path (C); a scope move changes access at once and no identifier (D); page tokens and filters (E); two apparent roots with one name (F). |
+| `V-08a` | A read at an earlier time gives the old path and alias with the same id; an account granted only the old parent is refused current reads. |
+| `P1-SEC-*` | Socket modes, no listener, no administrative socket in the web process, no GraphAdmin on the read socket, untrusted certificates and open credential files are never used, open directories stop the daemon, unknown settings are refused, no password or token in logs, data, command output or responses. |
 
 ## Latency benchmark
 
@@ -112,19 +136,27 @@ the harness and this list together.
   `DELETED`. The list leaves it out.
 - **Effective time** is a property's `effectiveTime`, `effectiveFrom` or
   `effectiveFromTime`, compared as an instant.
-- **Read position** is `readMetadata.position` on a list.
+- **Read metadata** is `readMetadata` with `position`, `effectiveTime` and
+  `knownAt`, all three on every successful route.
 - **Console commands** and their `--json` output are those named in
-  `tests/graph/bin/acceptance`. Source status reports `phase` and `lastError`,
-  and an untrusted certificate has the error class `tls`.
-- **Refused credential paths.** Either the upsert is refused, or the source
-  becomes `DEGRADED` without reaching the target.
+  `tests/graph/bin/acceptance`. Source status reports `phase`, `lastError`,
+  `unmodeledProperties`, `lastRefusal`, `advertisedModels` (`name`,
+  `organization`, `version`) and `advertisedAtNs` or `advertisedAt`; status
+  reports `storeWritable` and `storeError`. An untrusted certificate has the
+  error class `tls`, a refused credential file `credentials`.
+- **Refused credentials.** A `..` reference is refused by the upsert with
+  `INVALID_ARGUMENT` naming `credential_ref`. A well-formed reference that
+  cannot be used (a symlink out of the directory, a readable file or CA)
+  leaves the source `DEGRADED` without reaching the target.
+- **Changing `target`** is refused with `INVALID_ARGUMENT` or
+  `FAILED_PRECONDITION`; the contract names no status.
 - **`ca_file`** is relative to `credentials_dir`, as the connector requires.
   The contract only says so for `credential_ref`.
 - **Stale page token.** The contract names the daemon's
   `FAILED_PRECONDITION`; [api.md](api.md) maps it to `400`
   `INVALID_ARGUMENT`. The harness accepts either status word with `400`.
 - **"Answers exactly like"** for two empty lists leaves out
-  `readMetadata.position` (commits anywhere in the store) and
+  `readMetadata.position` and `knownAt` (commits anywhere in the store) and
   `readMetadata.effectiveTime` (the moment of the request).
 - **gRPC on the read socket.** A GraphAdmin call gets `UNIMPLEMENTED` or
   `PERMISSION_DENIED`.
@@ -184,6 +216,8 @@ A Unix socket (mode 0600). One JSON command per line, answered by
 | `restart` | `boot_time_ns`: drops streams, sets the boot time, zeroes counters |
 | `withhold_sync` | `entries`: the next subscription gets that many and no `sync_response` |
 | `close_after` | `notifications`: closes the next subscription after that many |
+| `refuse_subscribe` | `refuse`: while true every `Subscribe` fails with `UNAVAILABLE` |
+| `announce_delete` | `path`, `timestamp_ns`: sends a delete without changing the data, also for something that never existed |
 | `stats` | Counts of RPCs, authentication failures, streams and notifications |
 | `subscriptions` | The latest subscription requests as received: mode, encoding, origin, target, paths |
 

@@ -108,8 +108,8 @@ class Stack:
         for name in names:
             self.account(name)
 
-    def account(self, name):
-        self.app.console("kadupul:user:copy", "graphtemplate", name)
+    def account(self, name, template="graphtemplate"):
+        self.app.console("kadupul:user:copy", template, name)
         self.db.script("activate", name)
         user = self.db.script("user-id", name)
         token = self.app.console(
@@ -130,9 +130,13 @@ class Stack:
     def web(self):
         self.app.serve()
         # The description needs a valid token and no realm.
-        status, _ = self.get("operator-a", "/v1/openapi.json")
-        self.check("P1-WEB", "the API answers an authenticated request",
-                   a.equal(200, status))
+        # A PHP timeout can answer 200 with an error page, so the body must parse.
+        self.check("P1-WEB", "the API answers an authenticated request with its description",
+                   a.openapi(*self.get("operator-a", "/v1/openapi.json")))
+        self.check("P1-SEC-WEB", "the web server process has the read socket and not the"
+                   " administrative one", a.environment(
+                       kg.process_environment(self.app.server.pid),
+                       ["KADUPUL_GRAPH_SOCKET"], ["KADUPUL_GRAPH_ADMIN_SOCKET"]))
         self.check("P1-AUTHN", "a request without a token is refused",
                    a.error_status(*self.get(None, "/v1/devices"), 401, "UNAUTHENTICATED"))
 
@@ -160,12 +164,14 @@ class Stack:
             self.app.console("kadupul:graph:grant:add", f"--user={user}",
                              f"--scope={self.scopes[scope]}", "--json")
 
-    def upsert(self, name, credential_ref, scope, env=None, check=True, target="sw1"):
+    def upsert(self, name, credential_ref, scope, env=None, check=True, target="sw1",
+               sim=None, settings=()):
+        extra = [part for setting in settings for part in ("--setting", setting)]
         return self.app.console(
             "kadupul:graph:source:upsert", f"--name={name}", "--connector=gnmi",
-            f"--scope={scope}", f"--endpoint=127.0.0.1:{self.sim.port}",
+            f"--scope={scope}", f"--endpoint=127.0.0.1:{(sim or self.sim).port}",
             f"--credential-ref={credential_ref}", "--setting", f"target={target}",
-            "--setting", f"node_name={target}", "--json", env=env, check=check)
+            "--setting", f"node_name={target}", *extra, "--json", env=env, check=check)
 
     def absent_id(self, prefix="kr"):
         """A well-formed identifier that names nothing: a fresh UUIDv7."""
@@ -185,7 +191,7 @@ class Stack:
             kg.remove_tree(self.work)
             return
         # Logs stay; files that hold a secret do not.
-        for path in [self.work / "sim/password", self.work / "sim/server.key",
+        for path in [*self.work.glob("*/password"), *self.work.glob("*/server.key"),
                      self.work / "app/include/config.php",
                      *self.work.glob("*/credentials/gnmi/*.toml"),
                      *self.work.glob("*/outside.toml")]:

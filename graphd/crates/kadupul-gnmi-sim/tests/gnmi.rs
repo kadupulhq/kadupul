@@ -531,6 +531,51 @@ async fn close_after_and_drop_end_the_stream_unavailable() {
 }
 
 #[tokio::test]
+async fn refused_subscriptions_fail_until_switched_back() {
+    let t = target().await;
+    t.command(r#"{"cmd":"refuse_subscribe","refuse":true}"#);
+    for _ in 0..2 {
+        let refused = match open(
+            &t,
+            list(Mode::Stream, Encoding::JsonIetf, SubscriptionMode::OnChange),
+        )
+        .await
+        {
+            Err(status) => status,
+            Ok(mut s) => s.next().await.unwrap_err(),
+        };
+        assert_eq!(refused.code(), Code::Unavailable);
+    }
+    assert_eq!(t.running.sim.lock().stats.refused, 2);
+    assert_eq!(t.running.sim.lock().stats.subscribe, 0);
+    t.command(r#"{"cmd":"refuse_subscribe","refuse":false}"#);
+    stream(&t).await.synced().await;
+}
+
+#[tokio::test]
+async fn announced_deletes_are_sent_without_the_data_existing() {
+    let t = target().await;
+    let mut s = stream(&t).await;
+    s.synced().await;
+    let leaf = "/interfaces/interface[name=Ethernet9]/config/description";
+    t.command(&format!(
+        r#"{{"cmd":"announce_delete","path":"{leaf}","timestamp_ns":"1780315999000000000"}}"#
+    ));
+    let update = s.update().await;
+    assert_eq!(update.timestamp, 1_780_315_999_000_000_000);
+    assert_eq!((update.delete.len(), update.update.len()), (1, 0));
+    let names: Vec<&str> = elems(update.prefix.as_ref())
+        .chain(elems(update.delete.first()))
+        .map(|e| e.name.as_str())
+        .collect();
+    assert_eq!(names, ["interfaces", "interface", "config", "description"]);
+    assert!(!t.running.sim.lock().leaves.keys().any(|path| {
+        path.iter()
+            .any(|e| e.keys.values().any(|v| v == "Ethernet9"))
+    }));
+}
+
+#[tokio::test]
 async fn restart_drops_streams_resets_counters_and_moves_boot_time() {
     let t = target().await;
     let mut s = stream(&t).await;

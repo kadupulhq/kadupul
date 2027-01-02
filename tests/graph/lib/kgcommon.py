@@ -59,6 +59,63 @@ def write_secret(path, text):
         handle.write(text)
 
 
+def secret_dir(path):
+    """A directory only its owner can enter, whatever the umask is."""
+    path = pathlib.Path(path)
+    path.mkdir(parents=True, exist_ok=True)
+    path.chmod(0o700)
+    return path
+
+
+def process_environment(pid):
+    """The environment of a running process of this user, as NAME=value text."""
+    proc = pathlib.Path(f"/proc/{pid}/environ")
+    if proc.parent.parent.is_dir():
+        return proc.read_bytes().replace(b"\0", b"\n").decode(errors="replace")
+    # macOS has no /proc: ps appends the environment to the command line.
+    return run(["ps", "eww", "-o", "command=", "-p", str(pid)]).stdout
+
+
+def _proc_listening_sockets(pid):
+    inodes = set()
+    for entry in pathlib.Path(f"/proc/{pid}/fd").iterdir():
+        try:
+            target = os.readlink(entry)
+        except FileNotFoundError:  # closed since the directory was read
+            continue
+        if target.startswith("socket:["):
+            inodes.add(target[8:-1])
+    found = []
+    for table in ("tcp", "tcp6", "udp", "udp6"):
+        path = pathlib.Path(f"/proc/{pid}/net/{table}")
+        if not path.exists():
+            continue
+        for line in path.read_text().splitlines()[1:]:
+            fields = line.split()
+            # 0A is LISTEN. Every UDP socket can receive, so each counts.
+            if fields[9] in inodes and (table.startswith("udp") or fields[3] == "0A"):
+                found.append(f"{table} {fields[1]}")
+    return found
+
+
+def listening_sockets(pid):
+    """TCP sockets in LISTEN and every UDP socket that the process holds."""
+    if pathlib.Path(f"/proc/{pid}/fd").is_dir():
+        return _proc_listening_sockets(pid)
+    done = run(["lsof", "-nP", "-a", "-p", str(pid), "-i"], check=False)
+    # lsof exits 1 both for "nothing found" and for a failure that says why.
+    if done.returncode not in (0, 1) or (done.returncode == 1 and done.stderr.strip()):
+        raise RuntimeError(f"lsof exited {done.returncode}: {done.stderr[-500:]}")
+    found = []
+    for line in done.stdout.splitlines()[1:]:
+        fields = line.split()
+        if "UDP" in fields:
+            found.append(f"udp {fields[-1]}")
+        elif line.rstrip().endswith("(LISTEN)"):
+            found.append(f"tcp {fields[-2]}")
+    return found
+
+
 def new_secret():
     return secrets.token_hex(24)
 
@@ -90,7 +147,7 @@ class Sim:
 
     def __init__(self, binary, scenario, directory, sans=()):
         self.directory = pathlib.Path(directory)
-        self.directory.mkdir(parents=True, exist_ok=True)
+        secret_dir(self.directory)
         self.password = new_secret()
         self.password_file = self.directory / "password"
         write_secret(self.password_file, self.password)
