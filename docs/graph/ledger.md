@@ -11,7 +11,7 @@ it. Requirement IDs refer to [requirements.md](requirements.md).
 
 | Phase | Scope | State | Candidate | Verdicts |
 | --- | --- | --- | --- | --- |
-| 1 | Baseline, contracts, addressing, scopes, one gNMI interface end to end | In progress | not frozen | 0 of 6 |
+| 1 | Baseline, contracts, addressing, scopes, one gNMI interface end to end | In review, round 2 | see round 2 below | round 1: 0 of 6 passed |
 | 2 | Schema generation, network profile, SNMP, reconciliation, history, SDK, cloud adapters | Not started | | |
 | 3 | Monitoring, series, charts, alerts, services, dependency reasoning, policy, simulation | Not started | | |
 | 4 | API, MCP, Explorer, feeds, search, queries, client | Not started | | |
@@ -220,6 +220,136 @@ Known limits of the candidate, stated so reviewers need not rediscover them:
 - The PHP image was not built with the new `.dockerignore` rules.
 - The existing API rate limit of 300 requests a minute per token applies to
   graph reads.
+
+### Integrated checks before the second freeze
+
+Run by the lead on 2027-01-01 and 2027-01-02. Local runs: a clean clone of
+`feat/kadupul-graph` (no worktrees), macOS 27.3.1, Apple M3 Max, 14 cores,
+36 GiB, Rust 1.98.0, PHP 8.4.25, MariaDB 10.11 in a disposable container.
+Rust checks and benchmarks ran at `5cdc94435`; nothing under `graphd` or
+`tests/graph` changed after it. PHP checks ran at `db622cd72`; the only later
+code change is the refreshed route digest baseline in `10997aefa`. GitHub
+runs: draft pull request 1838 at `10997aefa`, Ubuntu runners. The candidate
+differs from `10997aefa` only in this ledger and the evidence files.
+
+| Check | Command or job | Result |
+| --- | --- | --- |
+| Rust format, lint | `cargo fmt --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings` | exit 0 |
+| Rust tests | `cargo test --workspace --locked --no-fail-fast` | 219 passed, 0 failed, 1 ignored (the helper process of the crash test) |
+| Contract drift | `cargo run --locked -p xtask -- gen-php --check` | 63 files match |
+| Simulator interop | `tests/graph/bin/sim-interop` | 9 of 9 with gnmic pinned by digest |
+| Acceptance self-test | `tests/graph/bin/acceptance phase1 --self-test` | 45 right answers accepted, 52 wrong outcomes refused |
+| Acceptance | `tests/graph/bin/acceptance phase1` | 272 assertions, 0 failed, 0 steps not run, at `5cdc94435` and again at `db622cd72`. [Result](evidence/phase1/round2/acceptance-result.json) |
+| Crash durability | `kadupul-graph-bench crash --rounds 10` | 10 writers killed; every acknowledged batch whole, none partial |
+| Symfony suite with a database | `pest --configuration phpunit-symfony.xml --fail-on-empty-test-suite` with `KADUPUL_TEST_MYSQL_*` set, `var/cache/test` removed first | 13,761 passed, 56 skipped, 5 failed, at `db622cd72`. The 5 are the `NativeCoverageCompositionTest` cases that fail at the baseline for lack of PCOV on this machine. The GitHub jobs that run the Symfony suite passed. [Summary](evidence/phase1/round2/symfony-suite-summary.txt) |
+| Static analysis | `composer run-script phpstan`, `composer run-script deptrac` | No errors; 0 violations (integration checkout, `db622cd72`) |
+| Style | `tests/tools/check_php_style.sh e6e0c8e34` | 0 files to fix |
+| Entry-point inventory | `tests/security/verify_entry_point_inventory.sh` | 793 entries match, none unknown |
+| GitHub: `Graph` workflow | jobs "Rust workspace" and "End-to-end scenario" | both passed on Linux; first Linux runs of the daemon, the connector and the scenario |
+| GitHub: every other workflow on the pull request | `CI` (with "Migration checks", PHP 8.4 and 8.5, gettext, database contracts), `Security`, `Security Proof Guardrails`, `CodeQL`, `SonarQube Cloud`, `Lint`, `Theme E2E`, release, offline bundle and container jobs | 104 checks passed, 11 skipped by their own path rules, 0 failed |
+| GitHub: mutation testing on changed lines | advisory job | no score: both runs reached the job's 60 minute limit during the mutant run and were stopped (exit 143). Of the 500 mutants the second run got through, 269 were killed, 127 ended in a fatal error, 103 escaped and 1 timed out; which lines they were on was not printed. The tests reviewer is asked to examine mutation strength directly |
+
+An earlier full-suite run at `5cdc94435` reported 8 failures. Five were the
+`NativeCoverageCompositionTest` cases that need PCOV. Three
+(`OpenApiContractTest`, two in `GraphApiTest`) came from the clone itself: the
+Symfony test kernel keeps compiled metadata in `var/cache/test`,
+`bin/console cache:clear --env=test` clears the `prod` cache in this
+application, and the clone still held metadata from the first candidate. With
+that directory removed the same tests pass. The run is kept as
+[historical evidence](evidence/phase1/round2/symfony-suite-stale-cache.txt),
+not as a result.
+
+The first GitHub runs failed on checks the local gate had not included. Each
+was a real gap and was fixed rather than waived:
+
+| Job | Cause | Fix |
+| --- | --- | --- |
+| Gettext source and compiled catalogs | a new string was in the template but not in the 71 merged catalogs | `locales/build_gettext.sh --pinned` (`50e076f20`) |
+| Migration checks: Pest discovery | `GoldenFixturesTest` was a PHPUnit class | rewritten as Pest with the same cases and assertions (`45a177bb1`) |
+| PHP 8.4, PHP 8.5: `composer validate --strict` | `google/protobuf` was pinned to an exact version | `^5.37.1`; the lock is unchanged apart from its hash (`93c42782f`) |
+| Migration checks: domain coverage gate | the branch adds 37 files under `src/*/Domain`; seven are enums with nothing executable, which the gate could not evaluate, and four others were under 95 percent of lines or 90 percent of branches | see below |
+| Entry-point gate inventory | the domain fixes changed the code digests of the six graph routes | regenerated by the project's tool after reading the change; no other row differs (`10997aefa`) |
+
+The domain coverage gate (`tests/Support/Parity/metrics.py`) is a shared
+check, so its change is recorded here. Ruling by the lead: a file that is in
+the coverage report with a matching hash and has no executable line and no
+branch has nothing to measure and is not applicable (`2dc18c62e`). Thresholds,
+scope and every other failure stay as they were, and a file without branch
+data now fails by name instead of crashing the gate. The implementer's
+reviewer found that code under a coverage-ignore annotation would have read
+as nothing to measure; the gate now disables those annotations, which makes it
+stricter than before (`a0fb002e7`). 102 tests that need no database were
+added for the domain types. Unreachable branches were removed from four
+classes: empty private constructors of static-only classes, and unqualified
+`preg_match`, `max` and `substr` calls, which compile to a namespace fallback
+that can never run (`be7333336`, `5d539b10b`). A complete gate run cannot
+succeed on the local machine, because three unrelated test files fail under
+Xdebug without PCOV; the passing run is the GitHub job.
+
+Writing those tests exposed two defects at input boundaries, both fixed with
+tests that fail on the earlier code: `UnsignedDecimal::fromWire` accepted
+text with an embedded space and wrapped an out-of-range negative number to
+zero (`83d90043d`); `GraphTime::parse` refused the last 101 days the wire
+format can hold (`37c434309`).
+
+Performance against the budgets recorded above, at `5cdc94435`, release
+builds, durability read back from the open store as WAL, `synchronous=FULL`,
+`fullfsync` on. Nothing else of this work ran during these runs, but another
+session's unrelated builds kept the one-minute load average between 10 and 26,
+so the figures are pessimistic and the latency figures are noisy.
+
+| Measure | Budget | Run 1 | Run 2 | Run 3 | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| Durable ingest, slowest phase, updates/s | at least 10,000 | 23,502 | 22,474 | 22,254 | pass |
+| `GetResource` p95 at the daemon, ms | under 5 | 0.327 | 1.005 | 0.238 | pass |
+| Daemon resident memory, 1,000 sources through the connectors, peak after restart, MiB | under 256 | 188.0 | 181.2 | | pass |
+| Daemon ready after `SIGKILL` with 1,000 sources, slowest, ms | under 5,000 | 25 | 21 | | pass |
+| `GET /v1/graph/resources/{id}` p95 through Symfony, ms | under 300 | 206.2 | 137.5 | 292.1 | pass on the median of three (206.2); run 3 at load 20 is within 3 percent of the budget |
+
+Memory is now measured on a daemon that ingested through its own connectors
+(`kadupul-graph-bench sources`), which answers PERF-2; the figure of the
+first round was a daemon that never ingested. After ingest the daemon held
+155 MiB. With 1,000 sources reconnecting after each of ten restarts, the
+slowest single `GetResource` took 456 ms, none failed and none passed its
+deadline (PERF-1). A change at every source reaches the store with a p50 of
+2.9 to 3.4 s and a maximum of 5.9 to 7.1 s; no budget is set for that in
+phase 1. The end-to-end figure is PHP's built-in server without OPcache
+(PERF-4), recorded in the result file. Raw output:
+[`evidence/phase1/round2`](evidence/phase1/round2). These replace the first
+round's figures as the phase 1 baseline.
+
+Known limits of the second candidate:
+
+- Crash recovery is shown with `SIGKILL`, not power loss.
+- Linux is exercised only by the GitHub jobs; no benchmark ran there.
+- gNMI `atomic` notifications are applied as ordinary updates.
+- A leaf removed while a source was disconnected stays `PRESENT` after
+  resynchronization (IMPL-4), and a device clock that steps back can hide
+  live changes (IMPL-6). Both are phase 2 work.
+- The read position and `known_at` are store-wide (ADR 0022, requirement
+  X-16a, phase 4).
+- The store schema moved to version 2. Repeated values recorded by a version
+  1 store cannot be recovered, and there is no way back without a backup. The
+  migration was tested from an SQL dump of a first-candidate store.
+- File and directory checks look at the mode only, not at ownership or ACLs.
+- The web tier and the administrative socket were exercised under one
+  operating-system user; the separation by user is configured, not shown.
+- No provider registers a relationship type yet, and the registered
+  `maximum` of a property is not on the wire registry. The PHP identifier
+  type accepts the three kinds its routes serve (`kr_`, `ks_`, `kc_`).
+- Administrative changes record their actor; there is no interface to read
+  those records yet.
+- The PHP side assumes 64-bit PHP: times and revisions are native integers.
+  `composer.json` does not require it, and nothing refuses to start on a
+  32-bit build.
+- API time filters accept RFC 3339 times after the epoch up to the last
+  nanosecond the wire holds, with at most nine fraction digits and no leap
+  second. The contract is silent on times before 1970: the filter refuses
+  them, while a negative wire time would still be printed.
+- The PHP container image was not built with the changed `.dockerignore`.
+- The existing API rate limit of 300 requests a minute per token applies to
+  graph reads.
+- The mutation testing job is advisory and its result is given above.
 
 ### Candidate, reviews and gate
 

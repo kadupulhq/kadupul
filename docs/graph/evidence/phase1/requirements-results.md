@@ -1,6 +1,6 @@
 # Phase 1 results by requirement
 
-One row for every requirement with a phase 1 part in [requirements.md](../../requirements.md): what was observed on the candidate and where the evidence is. "Shown so far" means the part due in phase 1 is shown and later phases add to it. Assertion names such as `P1-DUR` are groups in the [acceptance result](acceptance-result.json). Test file names are under `graphd/crates`. "Round reports" are the reviewer verdicts kept beside this file.
+One row for every requirement with a phase 1 part in [requirements.md](../../requirements.md): what was observed on the candidate and where the evidence is. "Shown so far" means the part due in phase 1 is shown and later phases add to it. Assertion names such as `P1-DUR` are groups in the [acceptance result](round2/acceptance-result.json). Test file names are under `graphd/crates`. "Round reports" are the reviewer verdicts kept beside this file.
 
 | ID | Result | Observed | Evidence |
 | --- | --- | --- | --- |
@@ -69,14 +69,14 @@ One row for every requirement with a phase 1 part in [requirements.md](../../req
 | P-11a | shown per round | Security report covers TLS, credentials, local RPC and scope denial | Round security reports |
 | P-11b | shown per round | Performance report measures ingestion, reads, end-to-end latency, memory and restart | Round performance reports |
 | P-12 | open until the gate | Six verdicts on one candidate with every finding disposed | Round tables |
-| P-13 | shown so far | No review simulated; CI not exercised and Linux not run are stated | Known limits |
+| P-13 | shown so far | No review simulated. Checks that did not run are stated: power loss, benchmarks on Linux, the container image, SonarQube analysis until it was started by hand | Known limits |
 | P-13a | shown so far | Work log entry per increment with what was run | Work log |
 | V-06 | shown so far | Daemon killed during and after ingest; the same identifiers, values and positions return | `P1-DUR`; round 1 implementation check 4 |
 | V-07a | shown so far | Hybrid 1's phase 1 part runs in the acceptance scenario | `V-08a` |
 | V-08 | shown so far | Phase 1 part only, see V-08a | `V-08a` |
 | V-08a | shown | Interface read by identifier and path; the parent move changes access and keeps identity; the earlier time returns the old path and alias | `V-08a` (9 assertions) |
 | V-13 | shown so far | Golden fixtures, property tests for access and history, projection tests, fault tests; no reference-graph differential yet (phase 2) | `cargo test` 219; Pest graph tests |
-| V-14 | shown | Repository checks kept and run; no baseline or check weakened. Baselines changed only for new routes, the schema version and new tests | Pre-freeze check table |
-| V-15 | partly shown | The workflow with the drift check and the end-to-end job is committed and linted. It has never run on GitHub because nothing is pushed | `.github/workflows/graph.yml`; known limits |
+| V-14 | shown | Repository checks kept and run, locally and on GitHub. Baselines changed only for new routes, the schema version, new tests and the graph route digests. The domain coverage gate was amended so that files with nothing to measure are not applicable and ignored code is counted; thresholds unchanged | Ledger, second pre-freeze table |
+| V-15 | shown | The `Graph` workflow ran on GitHub for draft pull request 1838: the Rust job with the drift check and the end-to-end scenario both passed on Linux. The lead altered one generated file locally: the drift check named it and exited 1, and exited 0 again once restored. That negative control was not run on GitHub | Ledger, second pre-freeze table; `.github/workflows/graph.yml` |
 | D-06 | shown so far | None of the excluded items is present | Round architecture reports |
 | U-01 | shown so far | Fail-closed file and directory checks, setting allowlist, principal-bound tokens, no disclosure above the apparent root; one residual channel recorded; no compliance claim; no baseline named yet | Round security reports; ADR 0022 |

@@ -1,0 +1,19 @@
+Historical. Full Symfony suite in a clean clone at 5cdc94435 with a disposable MariaDB 10.11,
+run with a stale var/cache/test left from the first candidate. Not a result; see the ledger.
+
+  Tests:    8 failed, 56 skipped, 13629 passed (4256890 assertions)
+  Duration: 3294.46s
+
+Failed:
+   FAILED  Symfony\NativeCoverageCompositionTest > m…  ProcessFailedException   
+   FAILED  Symfony\NativeCoverageCompositionTest > o…  ProcessFailedException   
+   FAILED  Symfony\NativeCoverageCompositionTest > r…  ProcessFailedException   
+   FAILED  Symfony\NativeCoverageCompositionTest > t…  ProcessFailedException   
+   FAILED  Symfony\Platform\OpenApiContractTest > the served document is the…   
+   FAILED  Symfony\ResourceGraph\GraphApiTest > every successful graph route…   
+   FAILED  Symfony\ResourceGraph\GraphApiTest > scopes, paths and resource t…   
+
+Rerun of tests/Symfony/Platform/OpenApiContractTest.php and tests/Symfony/ResourceGraph
+in the same clone after removing var/cache/test:
+  Tests:    113 passed (6745 assertions)
+  Duration: 36.31s
