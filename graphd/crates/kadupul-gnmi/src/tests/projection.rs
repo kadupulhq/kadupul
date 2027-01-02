@@ -9,7 +9,7 @@ use kadupul_graph_core::observation::{
 use kadupul_graph_core::value::{Facet, Value};
 
 use super::support::*;
-use crate::project::Projection;
+use crate::project::{LONG_KEY, NO_KEY, Projection, UNDECODABLE};
 
 fn projection() -> Projection {
     Projection::new(&config(1, "/nowhere".into()))
@@ -65,7 +65,7 @@ fn typed_scalar_leaves() {
         leaf("description", Wire::AsciiVal("uplink".into())),
         value(interface("eth0", &["config", "mtu"]), Wire::UintVal(1500)),
     ]);
-    assert_eq!(projection.invalid, 0);
+    assert_eq!(projection.skipped, 0);
     let [resource] = out.as_slice() else {
         panic!("{out:?}");
     };
@@ -175,11 +175,6 @@ fn values_that_do_not_fit_are_forwarded_as_sent() {
             Value::Bool(false),
         ),
         (
-            json(interface("eth0", &["state", "oper-status"]), "{not json"),
-            "oper-status",
-            Value::Bytes(vec![]),
-        ),
-        (
             leaf("description", Wire::StringVal(big.clone())),
             "description",
             Value::String(big),
@@ -187,21 +182,72 @@ fn values_that_do_not_fit_are_forwarded_as_sent() {
     ];
     for (update, name, expected) in cases {
         let (projection, out) = apply(vec![update, oper("eth1", "UP")]);
-        assert_eq!(projection.invalid, 0, "{name}");
+        assert_eq!(projection.skipped, 0, "{name}");
         assert_eq!(state(&out[0], name), &present(expected), "{name}");
         assert_eq!(out[1].key.value, "name=eth1");
     }
 }
 
+// contracts.md, "Collection: gNMI": "When the property is known and its value
+// cannot be decoded, the connector reports the property as `UNMODELED`."
 #[test]
-fn a_key_the_engine_cannot_store_costs_only_its_entry() {
+fn a_value_that_cannot_be_decoded_is_unmodeled() {
+    let nested = gnmi::ScalarArray {
+        element: vec![gnmi::TypedValue { value: None }],
+    };
+    let decimal = gnmi::Decimal64 {
+        digits: 1,
+        precision: 19,
+    };
+    let mtu = || interface("eth0", &["state", "mtu"]);
+    let cases = [
+        json(mtu(), "{not json"),
+        json(mtu(), "null"),
+        json(mtu(), "{}"),
+        json(mtu(), "[1,null]"),
+        leaf("mtu", Wire::LeaflistVal(nested)),
+        leaf("mtu", Wire::DecimalVal(decimal)),
+        gnmi::Update {
+            path: Some(mtu()),
+            ..Default::default()
+        },
+        json(interface("eth0", &["state"]), r#"{"mtu":null}"#),
+    ];
+    for update in cases {
+        let (projection, out) = apply(vec![update.clone()]);
+        assert_eq!(projection.skipped, 0, "{update:?}");
+        assert_eq!(
+            state(&out[0], "mtu"),
+            &PropertyValue::Unmodeled,
+            "{update:?}"
+        );
+    }
+}
+
+// "When the interface cannot be identified or stored (no key, a key longer
+// than an alias may be), the update is skipped, counted".
+#[test]
+fn what_cannot_be_attributed_is_skipped_under_its_rule() {
     let long = "k".repeat(1_020);
-    let (projection, out) = apply(vec![oper(&long, "UP"), oper("eth1", "UP")]);
-    assert_eq!((projection.invalid, projection.long_keys), (1, 1));
-    assert_eq!(out.len(), 1);
+    let list = || path(vec![elem("interfaces"), elem("interface")]);
+    let cases = [
+        (oper(&long, "UP"), LONG_KEY),
+        (oper("", "UP"), NO_KEY),
+        (json(list(), r#"[{"state":{}}]"#), NO_KEY),
+        (json(list(), "{}"), UNDECODABLE),
+        (json(interface("eth0", &[]), "{not json"), UNDECODABLE),
+        (json(interface("eth0", &["state"]), "5"), UNDECODABLE),
+    ];
+    for (update, rule) in cases {
+        let (projection, out) = apply(vec![update, oper("eth1", "UP")]);
+        assert_eq!(projection.skipped, 1, "{rule}");
+        assert_eq!(projection.rules.iter().collect::<Vec<_>>(), [&rule]);
+        assert_eq!(out.len(), 1, "{rule}");
+        assert_eq!(out[0].key.value, "name=eth1");
+    }
     let longest = "k".repeat(1_019);
     let (projection, out) = apply(vec![oper(&longest, "UP")]);
-    assert_eq!((projection.invalid, out.len()), (0, 1));
+    assert_eq!((projection.skipped, out.len()), (0, 1));
 }
 
 #[test]
@@ -227,7 +273,7 @@ fn json_ietf_subtrees_keep_unsigned_integers_exact() {
         entries.join(",")
     );
     let (projection, out) = apply(vec![json(path(vec![]), &document)]);
-    assert_eq!(projection.invalid, 0);
+    assert_eq!(projection.skipped, 0);
     // counters, vendor-x:mtu, subinterfaces and ethernet, for each entry.
     assert_eq!(projection.ignored, 12);
     assert_eq!(out.len(), 3);
@@ -286,7 +332,7 @@ fn outside_the_profile_emits_nothing() {
     ]);
     assert!(out.is_empty(), "{out:?}");
     assert_eq!(projection.ignored, 5);
-    assert_eq!(projection.invalid, 0);
+    assert_eq!(projection.skipped, 0);
 }
 
 #[test]

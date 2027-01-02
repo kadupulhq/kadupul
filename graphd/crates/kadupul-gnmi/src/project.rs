@@ -23,9 +23,12 @@ pub(crate) const INTERFACE_TYPE: &str = "openconfig.interfaces/Interface";
 /// An alias is at most 1024 bytes, and an interface's is `name=<key>`.
 const MAX_KEY_BYTES: usize = 1_024 - "name=".len();
 
-/// Why an interface was left out. Fixed text: the key is not repeated.
-pub(crate) const LONG_KEY_REASON: &str =
+// Why an update was left out. Fixed text: a key is never repeated.
+pub(crate) const NO_KEY: &str = "openconfig.interfaces/Interface: a list entry has no usable key";
+pub(crate) const LONG_KEY: &str =
     "openconfig.interfaces/Interface: a list key is longer than an alias may be";
+pub(crate) const UNDECODABLE: &str =
+    "openconfig.interfaces/Interface: an update could not be decoded";
 
 fn usable(key: &str) -> bool {
     !key.is_empty() && key.len() <= MAX_KEY_BYTES
@@ -62,11 +65,10 @@ pub(crate) struct Projection {
     known: BTreeSet<String>,
     /// Paths and members outside the supported profile.
     pub ignored: u64,
-    /// Supported data that could not be used. A snapshot with any is not
-    /// complete.
-    pub invalid: u64,
-    /// Interfaces left out because their key cannot be stored.
-    pub long_keys: u64,
+    /// Updates, or parts of one, left out because no property could be named.
+    pub skipped: u64,
+    /// The rules behind the skips since the caller last took them.
+    pub rules: BTreeSet<&'static str>,
 }
 
 impl Projection {
@@ -82,8 +84,8 @@ impl Projection {
             origin: origin.to_owned(),
             known: BTreeSet::new(),
             ignored: 0,
-            invalid: 0,
-            long_keys: 0,
+            skipped: 0,
+            rules: BTreeSet::new(),
         }
     }
 
@@ -113,30 +115,21 @@ impl Projection {
                 self.ignored += 1;
                 continue;
             }
-            if self.too_long(&position) {
+            if self.unusable(&position) {
                 continue;
             }
-            let Some(value) = update.val.as_ref() else {
-                self.invalid += 1;
-                continue;
-            };
-            match position {
-                Position::Leaf(key, container, leaf) if usable(&key) => {
-                    match leaf_value(leaf, value) {
-                        Some(value) => {
-                            let value = PropertyValue::Present(value);
-                            set(&mut changes, &key, container, leaf, value, time);
-                        }
-                        None => self.invalid += 1,
-                    }
+            match (position, update.val.as_ref()) {
+                (Position::Leaf(key, container, leaf), value) => {
+                    let value = value.map_or(PropertyValue::Unmodeled, |v| leaf_value(leaf, v));
+                    set(&mut changes, &key, container, leaf, value, time);
                 }
                 // The key leaf says only that the entry exists.
-                Position::Key(key) if usable(&key) => {
+                (Position::Key(key), Some(_)) => {
                     changes.upserted.entry(key).or_default();
                 }
-                position => match document(value) {
+                (position, value) => match value.and_then(document) {
                     Some(json) => self.walk(position, &json, time, &mut changes),
-                    None => self.invalid += 1,
+                    None => self.skip(UNDECODABLE),
                 },
             }
         }
@@ -251,25 +244,32 @@ impl Projection {
         self.known.contains(key) && !changes.deleted.contains(key)
     }
 
-    /// Counts a position whose interface has to be left out.
-    fn too_long(&mut self, position: &Position) -> bool {
-        let long = position.key().is_some_and(|k| k.len() > MAX_KEY_BYTES);
-        if long {
-            self.long_keys += 1;
-            self.invalid += 1;
+    fn skip(&mut self, rule: &'static str) {
+        self.skipped += 1;
+        self.rules.insert(rule);
+    }
+
+    /// Skips a position inside an entry that cannot be stored.
+    fn unusable(&mut self, position: &Position) -> bool {
+        let Some(key) = position.key() else {
+            return false;
+        };
+        if usable(key) {
+            return false;
         }
-        long
+        self.skip(if key.is_empty() { NO_KEY } else { LONG_KEY });
+        true
     }
 
     fn walk(&mut self, position: Position, json: &Json, time: i64, changes: &mut Changes) {
-        if self.too_long(&position) {
+        if self.unusable(&position) {
             return;
         }
         match position {
             Position::Root | Position::Interfaces => self.members(&position, json, time, changes),
             Position::List => {
                 let Some(entries) = json.as_array() else {
-                    self.invalid += 1;
+                    self.skip(UNDECODABLE);
                     return;
                 };
                 for entry in entries {
@@ -281,36 +281,32 @@ impl Projection {
                         Some(key) => {
                             self.walk(Position::Entry(key.to_owned()), entry, time, changes);
                         }
-                        None => self.invalid += 1,
+                        None => self.skip(NO_KEY),
                     }
                 }
             }
             Position::Entry(ref key) => {
-                if !usable(key) || !json.is_object() {
-                    self.invalid += 1;
+                if !json.is_object() {
+                    self.skip(UNDECODABLE);
                     return;
                 }
                 changes.upserted.entry(key.clone()).or_default();
                 self.members(&position, json, time, changes);
             }
-            Position::Key(key) if usable(&key) => {
+            Position::Key(key) => {
                 changes.upserted.entry(key).or_default();
             }
-            Position::Container(ref key, _) if usable(key) => {
-                self.members(&position, json, time, changes);
-            }
-            Position::Leaf(key, container, leaf) if usable(&key) => {
-                let value = PropertyValue::Present(from_json(leaf, json));
-                set(changes, &key, container, leaf, value, time);
+            Position::Container(..) => self.members(&position, json, time, changes),
+            Position::Leaf(key, container, leaf) => {
+                set(changes, &key, container, leaf, from_json(leaf, json), time);
             }
             Position::Outside => self.ignored += 1,
-            Position::Key(_) | Position::Container(..) | Position::Leaf(..) => self.invalid += 1,
         }
     }
 
     fn members(&mut self, position: &Position, json: &Json, time: i64, changes: &mut Changes) {
         let Some(object) = json.as_object() else {
-            self.invalid += 1;
+            self.skip(UNDECODABLE);
             return;
         };
         for (name, value) in object {

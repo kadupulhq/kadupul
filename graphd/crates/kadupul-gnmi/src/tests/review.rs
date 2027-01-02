@@ -15,6 +15,7 @@ use super::support::*;
 use crate::Backoff;
 use crate::credentials::Credentials;
 use crate::error::ErrorClass;
+use crate::project::{LONG_KEY, NO_KEY};
 
 const REASON: &str = "openconfig.interfaces/Interface: a scripted rule";
 
@@ -84,67 +85,52 @@ async fn arch1_a_refusal_resynchronizes_and_only_a_complete_snapshot_is_live() {
     ));
 }
 
-fn unusable() -> Step {
-    send(update(100, vec![json(interface("eth9", &[]), "{not json")]))
-}
-
+// contracts.md, "Collection: gNMI": "An update the connector cannot use never
+// ends the session and never makes a snapshot partial".
 #[tokio::test(flavor = "multi_thread")]
-async fn a_partial_snapshot_is_degraded_and_resynchronized() {
-    let mut partial = vec![unusable()];
-    partial.extend(snapshot());
-    let (running, _server) = run(vec![partial, snapshot()], Sink::default()).await;
+async fn an_unusable_update_neither_ends_the_session_nor_spoils_the_snapshot() {
+    let bad = || send(update(100, vec![json(interface("eth9", &[]), "{not json")]));
+    let mut steps = vec![bad()];
+    steps.extend(snapshot());
+    steps.push(bad());
+    steps.push(send(update(200, vec![oper("eth0", "DOWN")])));
+    let (running, _server) = run(vec![steps], Sink::default()).await;
+    until("the change after both", || calls(&running) >= 2).await;
     until("live", || running.status.has(&SourcePhase::Live)).await;
     assert_eq!(
         running.status.all(),
         [
             SourcePhase::Connecting,
             SourcePhase::Synchronizing,
-            degraded("protocol"),
-            SourcePhase::Connecting,
-            SourcePhase::Synchronizing,
             SourcePhase::Live,
         ]
     );
-    // What could be used of the first one was still delivered.
-    let batches = running.sink.calls.lock().unwrap().clone();
-    assert_eq!(batches[0].scan, ScanMarker::SnapshotPart { generation: 1 });
-    assert_eq!(batches[0].resources.len(), 2);
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn a_change_that_cannot_be_used_resynchronizes() {
-    let mut first = snapshot();
-    first.push(unusable());
-    let (running, _server) = run(vec![first, snapshot()], Sink::default()).await;
-    until("second snapshot", || {
-        calls(&running) >= 2 && running.status.all().last() == Some(&SourcePhase::Live)
-    })
-    .await;
-    assert!(running.status.has(&degraded("protocol")));
     let batches = running.sink.calls.lock().unwrap().clone();
     assert!(matches!(
-        batches[1].scan,
-        ScanMarker::SnapshotComplete { generation: 2, .. }
+        batches[0].scan,
+        ScanMarker::SnapshotComplete { generation: 1, .. }
     ));
+    assert_eq!(batches[1].scan, ScanMarker::Delta);
 }
 
+// "the update is skipped, counted, and reported on the source's status".
+// Repeating it does not repeat the report.
 #[tokio::test(flavor = "multi_thread")]
-async fn an_unstorable_key_skips_one_interface_and_is_reported() {
+async fn a_repeated_bad_update_is_reported_once_for_each_rule() {
     let long = "k".repeat(1_020);
-    let mut first = vec![send(update(100, vec![oper(&long, "UP")]))];
-    first.extend(snapshot());
-    let (running, _server) = run(vec![first], Sink::default()).await;
-    until("degraded", || running.status.has(&degraded("protocol"))).await;
-    until("delivery", || calls(&running) >= 1).await;
-    assert!(!running.status.has(&SourcePhase::Live));
-    let refusals = running.status.refusals.lock().unwrap().clone();
-    assert_eq!(
-        refusals,
-        ["openconfig.interfaces/Interface: a list key is longer than an alias may be"]
-    );
-    let batches = running.sink.calls.lock().unwrap().clone();
-    let keys: Vec<_> = batches[0].resources.iter().map(|r| &r.key.value).collect();
-    assert_eq!(keys, ["leaf1", "name=eth0"]);
+    let mut steps = snapshot();
+    for at in 0..50 {
+        steps.push(send(update(
+            200 + at,
+            vec![oper(&long, "UP"), oper("", "UP")],
+        )));
+    }
+    steps.push(send(update(900, vec![oper("eth0", "DOWN")])));
+    let (running, _server) = run(vec![steps], Sink::default()).await;
+    until("the last change", || calls(&running) >= 2).await;
+    let mut refusals = running.status.refusals.lock().unwrap().clone();
+    refusals.sort();
+    assert_eq!(refusals, [NO_KEY, LONG_KEY]);
 }
 
 #[tokio::test(flavor = "multi_thread")]
