@@ -14,7 +14,7 @@ publish.workspace = true
 kadupul-gnmi-proto.workspace = true
 tonic = { workspace = true, features = ["tls-ring"] }
 # Runtime, Unix and TCP sockets, timers and signals.
-tokio = { version = "1.49", features = ["io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio = { version = "1.49", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
 # Adapts channels and the TCP listener to the streams tonic expects.
 tokio-stream = { version = "0.1.18", features = ["net"] }
 # Scenario files, control channel and JSON_IETF values.

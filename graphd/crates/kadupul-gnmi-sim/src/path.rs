@@ -93,40 +93,15 @@ pub fn parse(text: &str) -> Result<Vec<Elem>, String> {
     let mut elems = Vec::new();
     let mut chars = rest.chars().peekable();
     while chars.peek().is_some() {
-        let mut name = String::new();
-        while let Some(&c) = chars.peek() {
-            if c == '/' || c == '[' {
-                break;
-            }
-            name.push(c);
-            chars.next();
-        }
+        let name = element_name(&mut chars);
         if name.is_empty() {
             return Err(format!("empty path element in {text}"));
         }
         let mut elem = Elem::new(&name);
         while chars.peek() == Some(&'[') {
             chars.next();
-            let mut key = String::new();
-            loop {
-                match chars.next() {
-                    Some('=') => break,
-                    Some(c) => key.push(c),
-                    None => return Err(format!("unterminated key in {text}")),
-                }
-            }
-            let mut value = String::new();
-            loop {
-                match chars.next() {
-                    Some(']') => break,
-                    Some('\\') => match chars.next() {
-                        Some(c) => value.push(c),
-                        None => return Err(format!("dangling escape in {text}")),
-                    },
-                    Some(c) => value.push(c),
-                    None => return Err(format!("unterminated key in {text}")),
-                }
-            }
+            let key = key_name(&mut chars, text)?;
+            let value = key_value(&mut chars, text)?;
             if key.is_empty() {
                 return Err(format!("empty key name in {text}"));
             }
@@ -140,6 +115,49 @@ pub fn parse(text: &str) -> Result<Vec<Elem>, String> {
         }
     }
     Ok(elems)
+}
+
+type Chars<'a> = std::iter::Peekable<std::str::Chars<'a>>;
+
+/// Reads up to the next `/` or `[` and leaves it unread.
+fn element_name(chars: &mut Chars<'_>) -> String {
+    let mut name = String::new();
+    while let Some(&c) = chars.peek() {
+        if c == '/' || c == '[' {
+            break;
+        }
+        name.push(c);
+        chars.next();
+    }
+    name
+}
+
+/// Reads a key name and the `=` that ends it.
+fn key_name(chars: &mut Chars<'_>, text: &str) -> Result<String, String> {
+    let mut key = String::new();
+    loop {
+        match chars.next() {
+            Some('=') => return Ok(key),
+            Some(c) => key.push(c),
+            None => return Err(format!("unterminated key in {text}")),
+        }
+    }
+}
+
+/// Reads a key value and the `]` that ends it.
+fn key_value(chars: &mut Chars<'_>, text: &str) -> Result<String, String> {
+    let mut value = String::new();
+    loop {
+        match chars.next() {
+            Some(']') => return Ok(value),
+            Some('\\') => match chars.next() {
+                Some(c) => value.push(c),
+                None => return Err(format!("dangling escape in {text}")),
+            },
+            Some(c) => value.push(c),
+            None => return Err(format!("unterminated key in {text}")),
+        }
+    }
 }
 
 #[cfg(test)]

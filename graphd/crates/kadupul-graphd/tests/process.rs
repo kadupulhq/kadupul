@@ -108,9 +108,10 @@ async fn acknowledged_changes_survive_sigkill() -> TestResult {
 
     // An idle client must not delay the stop.
     let (mut process, _channel) = start(dir.path(), &config).await?;
-    let stopped = Command::new("kill")
-        .args(["-TERM", &process.0.id().to_string()])
-        .status()?;
+    let id = process.0.id().to_string();
+    let stopped =
+        tokio::task::spawn_blocking(move || Command::new("kill").args(["-TERM", &id]).status())
+            .await??;
     assert!(stopped.success());
     let asked = std::time::Instant::now();
     let code = loop {

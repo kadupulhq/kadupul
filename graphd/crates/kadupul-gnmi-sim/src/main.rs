@@ -79,7 +79,7 @@ async fn main() -> ExitCode {
         "control": running.control,
     })
     .to_string();
-    if let Err(error) = std::fs::write(&ready, &line) {
+    if let Err(error) = tokio::fs::write(&ready, &line).await {
         eprintln!("cannot write {}: {error}", ready.display());
         return ExitCode::FAILURE;
     }

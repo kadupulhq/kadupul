@@ -196,62 +196,72 @@ fn validate(batch: &ObservationBatch, registry: &Registry) -> Result<()> {
     }
     check_time("a batch", batch.received_at_ns)?;
     for observed in &batch.resources {
-        let name = &observed.key.resource_type;
-        let registered = registry.resource_type(name).map_err(invalid)?;
-        registry
-            .check_schema_version(name, &observed.schema_version)
-            .map_err(invalid)?;
-        check_time(name, observed.observed_at_ns)?;
-        check_alias(&observed.key, registry, 0)?;
-        for alias in &observed.other_aliases {
-            if alias.resource_type != *name {
-                return reject(format!("an alias of a {name} names another type"));
-            }
-            check_alias(alias, registry, 0)?;
-        }
-        if let Some(parent) = &observed.parent {
-            if parent.resource_type != registered.parent_type {
-                return reject(format!("a {name} was reported inside a wrong type"));
-            }
-            check_alias(parent, registry, 0)?;
-        }
-        if let ResourceChange::Upsert {
-            name: label,
-            properties,
-        } = &observed.change
-        {
-            if observed.parent.is_none() && !registered.parent_type.is_empty() {
-                return reject(format!("a {name} was reported without its parent"));
-            }
-            if label.is_empty() || label.len() > MAX_TEXT {
-                return reject(format!("the name of a {name} is empty or too long"));
-            }
-            check_properties(name, &registered.properties, properties)?;
-        }
+        validate_resource(observed, registry)?;
     }
     for observed in &batch.relationships {
-        let key = &observed.key;
-        let name = &key.relationship_type;
-        let registered = registry.relationship_type(name).map_err(invalid)?;
-        registry
-            .check_schema_version(name, &observed.schema_version)
-            .map_err(invalid)?;
-        check_time(name, observed.observed_at_ns)?;
-        if key.discriminator.len() > MAX_TEXT {
-            return reject(format!("the discriminator of a {name} is too long"));
+        validate_relationship(observed, registry)?;
+    }
+    Ok(())
+}
+
+fn validate_resource(observed: &ResourceObservation, registry: &Registry) -> Result<()> {
+    let name = &observed.key.resource_type;
+    let registered = registry.resource_type(name).map_err(invalid)?;
+    registry
+        .check_schema_version(name, &observed.schema_version)
+        .map_err(invalid)?;
+    check_time(name, observed.observed_at_ns)?;
+    check_alias(&observed.key, registry, 0)?;
+    for alias in &observed.other_aliases {
+        if alias.resource_type != *name {
+            return reject(format!("an alias of a {name} names another type"));
         }
-        for (end, allowed) in [
-            (&key.source, &registered.source_types),
-            (&key.target, &registered.target_types),
-        ] {
-            check_alias(end, registry, 0)?;
-            if !allowed.is_empty() && !allowed.contains(&end.resource_type) {
-                return reject(format!("a {name} may not join a {}", end.resource_type));
-            }
+        check_alias(alias, registry, 0)?;
+    }
+    if let Some(parent) = &observed.parent {
+        if parent.resource_type != registered.parent_type {
+            return reject(format!("a {name} was reported inside a wrong type"));
         }
-        if let RelationshipChange::Upsert { properties } = &observed.change {
-            check_properties(name, &registered.properties, properties)?;
+        check_alias(parent, registry, 0)?;
+    }
+    if let ResourceChange::Upsert {
+        name: label,
+        properties,
+    } = &observed.change
+    {
+        if observed.parent.is_none() && !registered.parent_type.is_empty() {
+            return reject(format!("a {name} was reported without its parent"));
         }
+        if label.is_empty() || label.len() > MAX_TEXT {
+            return reject(format!("the name of a {name} is empty or too long"));
+        }
+        check_properties(name, &registered.properties, properties)?;
+    }
+    Ok(())
+}
+
+fn validate_relationship(observed: &RelationshipObservation, registry: &Registry) -> Result<()> {
+    let key = &observed.key;
+    let name = &key.relationship_type;
+    let registered = registry.relationship_type(name).map_err(invalid)?;
+    registry
+        .check_schema_version(name, &observed.schema_version)
+        .map_err(invalid)?;
+    check_time(name, observed.observed_at_ns)?;
+    if key.discriminator.len() > MAX_TEXT {
+        return reject(format!("the discriminator of a {name} is too long"));
+    }
+    for (end, allowed) in [
+        (&key.source, &registered.source_types),
+        (&key.target, &registered.target_types),
+    ] {
+        check_alias(end, registry, 0)?;
+        if !allowed.is_empty() && !allowed.contains(&end.resource_type) {
+            return reject(format!("a {name} may not join a {}", end.resource_type));
+        }
+    }
+    if let RelationshipChange::Upsert { properties } = &observed.change {
+        check_properties(name, &registered.properties, properties)?;
     }
     Ok(())
 }
