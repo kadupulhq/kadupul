@@ -40,27 +40,37 @@ fn number(report: &Json, path: &str) -> f64 {
 
 /// A budget holds only if every measure it covers is within it. A missing
 /// number is not within anything.
+fn verdict(
+    reason: Option<&str>,
+    report: &Json,
+    measures: &[(&str, &str)],
+    limit: f64,
+    at_least: bool,
+) -> Json {
+    let values: Vec<Json> = measures
+        .iter()
+        .map(|(name, path)| json!({"measure": name, "value": number(report, path)}))
+        .collect();
+    let within = measures.iter().all(|(_, path)| {
+        let value = number(report, path);
+        if at_least {
+            value >= limit
+        } else {
+            value < limit
+        }
+    });
+    let verdict = match (reason, within) {
+        (Some(_), _) => "not judged",
+        (None, true) => "pass",
+        (None, false) => "fail",
+    };
+    json!({"limit": limit, "values": values, "verdict": verdict})
+}
+
 pub fn judge(profile: &Profile, report: &Json) -> Json {
     let reason = not_comparable(profile);
-    let verdict = |measures: &[(&str, &str)], limit: f64, at_least: bool| {
-        let values: Vec<Json> = measures
-            .iter()
-            .map(|(name, path)| json!({"measure": name, "value": number(report, path)}))
-            .collect();
-        let within = measures.iter().all(|(_, path)| {
-            let value = number(report, path);
-            if at_least {
-                value >= limit
-            } else {
-                value < limit
-            }
-        });
-        let verdict = match (reason, within) {
-            (Some(_), _) => "not judged",
-            (None, true) => "pass",
-            (None, false) => "fail",
-        };
-        json!({"limit": limit, "values": values, "verdict": verdict})
+    let verdict = |measures: &[(&str, &str)], limit, at_least| {
+        verdict(reason, report, measures, limit, at_least)
     };
     json!({
         "comparable": reason.is_none(),
@@ -79,9 +89,9 @@ pub fn judge(profile: &Profile, report: &Json) -> Json {
             READ_P95_US,
             false,
         ),
-        // The daemon takes observations only from its connectors, so it does
-        // not run this ingest itself. The process that did runs the same
-        // store code and is held to the same limit.
+        // The daemon did not run this ingest itself: `sources` measures one
+        // that does. The process that did runs the same store code and is
+        // held to the same limit.
         "rss_kib": verdict(
             &[
                 ("daemon on loaded data", "/daemon/rss_loaded_kib"),
@@ -97,6 +107,125 @@ pub fn judge(profile: &Profile, report: &Json) -> Json {
             false,
         ),
     })
+}
+
+/// The memory and restart budgets, for a daemon that ingested the profile
+/// through its own connectors.
+pub fn judge_sources(profile: &Profile, report: &Json) -> Json {
+    let reason = not_comparable(profile);
+    json!({
+        "comparable": reason.is_none(),
+        "note": reason,
+        "rss_kib": verdict(
+            reason,
+            report,
+            &[
+                ("after ingest", "/sources/rss_after_ingest_kib"),
+                ("peak", "/sources/rss_peak_kib"),
+                ("after a restart", "/sources/restart_max_rss_kib"),
+                ("peak after a restart", "/sources/restart_max_rss_peak_kib"),
+            ],
+            RSS_KIB,
+            false,
+        ),
+        "restart_max_ms": verdict(
+            reason,
+            report,
+            &[("restart", "/sources/restart_max_ready_ms")],
+            RESTART_MS,
+            false,
+        ),
+    })
+}
+
+pub fn sources_table(report: &Json) -> String {
+    let mut out = String::new();
+    let mut line = |text: String| {
+        let _ = writeln!(out, "{text}");
+    };
+    if let Some(note) = report["budgets"]["note"].as_str() {
+        line(format!("*** {note} ***\n"));
+    }
+    line(format!("environment  {}", report["environment"]));
+    line(format!(
+        "load average {} -> {}",
+        report["load_average"]["start"], report["load_average"]["end"]
+    ));
+    let sources = &report["sources"];
+    line(format!(
+        "sources      {} with {} interfaces each; all live and stored after {:.1} s\n",
+        sources["sources"],
+        sources["interfaces_per_source"],
+        number(sources, "/ingest_s")
+    ));
+    line(format!(
+        "{:<24}{:>9}{:>10}{:>10}{:>10}{:>10}{:>7}{:>7}",
+        "GetResource while", "samples", "p50 ms", "p95 ms", "p99 ms", "max ms", "failed", "late"
+    ));
+    let mut reads = |name: String, reads: &Json| {
+        let p = |path: &str| number(reads, path);
+        line(format!(
+            "{name:<24}{:>9}{:>10.2}{:>10.2}{:>10.2}{:>10.2}{:>7}{:>7}",
+            p("/samples"),
+            p("/p50_us") / 1e3,
+            p("/p95_us") / 1e3,
+            p("/p99_us") / 1e3,
+            p("/max_us") / 1e3,
+            p("/failures"),
+            p("/over_deadline")
+        ));
+    };
+    let list = |name: &str| sources[name].as_array().cloned().unwrap_or_default();
+    reads("idle".into(), &sources["reads_idle"]);
+    reads("sources are added".into(), &sources["reads_during_ingest"]);
+    for (n, change) in list("changes").iter().enumerate() {
+        reads(format!("change {} arrives", n + 1), &change["reads"]);
+    }
+    for (n, restart) in list("restarts").iter().enumerate() {
+        reads(format!("restart {} reconnects", n + 1), &restart["reads"]);
+    }
+    line(format!(
+        "\n{:<24}{:>10}{:>10}{:>10}{:>10}{:>16}",
+        "change at every source", "p50 ms", "p95 ms", "p99 ms", "max ms", "writer idle ms"
+    ));
+    for (n, change) in list("changes").iter().enumerate() {
+        let p = |path: &str| number(change, &format!("/stored/{path}"));
+        line(format!(
+            "{:<24}{:>10.0}{:>10.0}{:>10.0}{:>10.0}{:>16.0}",
+            n + 1,
+            p("p50_us") / 1e3,
+            p("p95_us") / 1e3,
+            p("p99_us") / 1e3,
+            p("max_us") / 1e3,
+            p("writer_idle_ms")
+        ));
+    }
+    let mib = |value: &Json, path: &str| number(value, path) / 1_024.0;
+    line(format!(
+        "\nresident memory MiB     empty {:.1}, after ingest {:.1}, peak {:.1}",
+        mib(sources, "/rss_empty_kib"),
+        mib(sources, "/rss_after_ingest_kib"),
+        mib(sources, "/rss_peak_kib")
+    ));
+    for (n, restart) in list("restarts").iter().enumerate() {
+        line(format!(
+            "restart {:<16}ready {:.0} ms, all live {:.1} s, memory {:.1} MiB, peak {:.1} MiB",
+            n + 1,
+            number(restart, "/ready_ms"),
+            number(restart, "/all_live_s"),
+            mib(restart, "/rss_kib"),
+            mib(restart, "/rss_peak_kib")
+        ));
+    }
+    for name in ["rss_kib", "restart_max_ms"] {
+        let budget = &report["budgets"][name];
+        line(format!(
+            "budget {name:<36}limit {:<8}{}",
+            budget["limit"].as_f64().unwrap_or(f64::NAN),
+            budget["verdict"].as_str().unwrap_or("missing")
+        ));
+    }
+    out
 }
 
 pub fn table(report: &Json) -> String {

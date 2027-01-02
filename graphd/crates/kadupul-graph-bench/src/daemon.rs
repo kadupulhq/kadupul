@@ -30,12 +30,12 @@ pub struct Reads {
     pub restarts: usize,
 }
 
-/// The daemon that was built together with this program.
-fn binary() -> Result<PathBuf> {
-    let path = std::env::current_exe()?.with_file_name("kadupul-graphd");
+/// A program that was built together with this one.
+pub fn beside(name: &str) -> Result<PathBuf> {
+    let path = std::env::current_exe()?.with_file_name(name);
     if !path.exists() {
         return Err(format!(
-            "{} does not exist; build it with the same profile: cargo build -p kadupul-graphd",
+            "{} does not exist; build it with the same profile: cargo build -p {name}",
             path.display()
         )
         .into());
@@ -44,7 +44,7 @@ fn binary() -> Result<PathBuf> {
 }
 
 /// A running daemon. Dropping it kills the process.
-struct Daemon {
+pub struct Daemon {
     process: Child,
     work: Work,
 }
@@ -64,7 +64,7 @@ struct DaemonConfig {
     providers_dir: PathBuf,
 }
 
-async fn channel(socket: PathBuf) -> Result<Channel> {
+pub async fn channel(socket: PathBuf) -> Result<Channel> {
     // The address is unused: the connector always opens the socket.
     Ok(Endpoint::from_static("http://localhost")
         .connect_with_connector(tower::service_fn(move |_| {
@@ -75,11 +75,11 @@ async fn channel(socket: PathBuf) -> Result<Channel> {
 }
 
 impl Daemon {
-    fn socket(&self, name: &str) -> PathBuf {
+    pub fn socket(&self, name: &str) -> PathBuf {
         self.work.0.join("run").join(name)
     }
 
-    fn spawn(work: &Work) -> Result<Self> {
+    pub fn spawn(work: &Work) -> Result<Self> {
         let config = DaemonConfig {
             data_dir: work.data(),
             runtime_dir: work.0.join("run"),
@@ -92,7 +92,7 @@ impl Daemon {
             .create(true)
             .append(true)
             .open(work.0.join("graphd.log"))?;
-        let process = Command::new(binary()?)
+        let process = Command::new(beside("kadupul-graphd")?)
             .arg("--config")
             .arg(file)
             .stderr(Stdio::from(log))
@@ -104,7 +104,7 @@ impl Daemon {
     }
 
     /// Waits until `GetStatus` answers that the daemon is ready.
-    async fn ready(&mut self) -> Result<v1::GetStatusResponse> {
+    pub async fn ready(&mut self) -> Result<v1::GetStatusResponse> {
         let started = Instant::now();
         loop {
             // A socket that a killed daemon left behind refuses connections.
@@ -128,12 +128,16 @@ impl Daemon {
         }
     }
 
-    fn rss_kib(&self) -> Result<u64> {
+    pub fn pid(&self) -> u32 {
+        self.process.id()
+    }
+
+    pub fn rss_kib(&self) -> Result<u64> {
         rss_kib(self.process.id())
     }
 }
 
-fn grant(scope_id: &str, effect: v1::Effect) -> v1::ScopeGrant {
+pub fn grant(scope_id: &str, effect: v1::Effect) -> v1::ScopeGrant {
     v1::ScopeGrant {
         scope_id: scope_id.into(),
         effect: effect.into(),
@@ -141,7 +145,7 @@ fn grant(scope_id: &str, effect: v1::Effect) -> v1::ScopeGrant {
     }
 }
 
-fn access(grants: Vec<v1::ScopeGrant>) -> Option<v1::AccessContext> {
+pub fn access(grants: Vec<v1::ScopeGrant>) -> Option<v1::AccessContext> {
     Some(v1::AccessContext {
         principal: "bench".into(),
         grants,

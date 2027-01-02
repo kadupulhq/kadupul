@@ -33,8 +33,9 @@ fn succeeded(output: &Output) -> TestResult<String> {
     Ok(String::from_utf8(output.stdout.clone())?)
 }
 
-/// Builds the daemon, which cargo does not do for a test of another package.
-fn build_daemon() -> TestResult {
+/// Builds the daemon and the simulator, which cargo does not do for a test of
+/// another package.
+fn build_programs() -> TestResult {
     let profile = if cfg!(debug_assertions) {
         "dev"
     } else {
@@ -42,6 +43,7 @@ fn build_daemon() -> TestResult {
     };
     let built = Command::new(env!("CARGO"))
         .args(["build", "--locked", "-p", "kadupul-graphd"])
+        .args(["-p", "kadupul-gnmi-sim"])
         .args(["--profile", profile])
         .status()?;
     assert!(built.success());
@@ -51,7 +53,7 @@ fn build_daemon() -> TestResult {
 
 #[test]
 fn a_run_measures_everything_and_judges_nothing_here() -> TestResult {
-    build_daemon()?;
+    build_programs()?;
     let dir = tempfile::tempdir()?;
     for unsafe_no_sync in [false, true] {
         let file = dir.path().join("report.json");
@@ -78,6 +80,31 @@ fn a_run_measures_everything_and_judges_nothing_here() -> TestResult {
         assert_eq!(*synchronous, if unsafe_no_sync { "OFF" } else { "FULL" });
         assert_eq!(table.contains("INVALID FOR BUDGETS"), unsafe_no_sync);
     }
+    Ok(())
+}
+
+#[test]
+fn sources_are_ingested_through_the_daemon() -> TestResult {
+    build_programs()?;
+    let dir = tempfile::tempdir()?;
+    let file = dir.path().join("report.json");
+    let path = file.to_str().ok_or("a path that is not text")?;
+    succeeded(&bench("sources", &["--restarts", "1", "--json", path])?)?;
+    let report: Json = serde_json::from_slice(&std::fs::read(&file)?)?;
+    let sources = &report["sources"];
+    assert_eq!(
+        (&sources["resources"], &sources["properties"]),
+        (&48.into(), &640.into())
+    );
+    for reads in [&sources["reads_idle"], &sources["restarts"][0]["reads"]] {
+        assert!(reads["samples"].as_u64() > Some(0));
+        assert_eq!(reads["failures"], 0);
+    }
+    for change in sources["changes"].as_array().ok_or("no changes")? {
+        assert_eq!(change["stored"]["samples"], 8);
+    }
+    assert!(sources["restart_max_rss_peak_kib"].as_f64() > Some(0.0));
+    assert_eq!(report["budgets"]["rss_kib"]["verdict"], "not judged");
     Ok(())
 }
 

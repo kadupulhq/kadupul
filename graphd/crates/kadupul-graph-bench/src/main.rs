@@ -11,6 +11,7 @@ mod daemon;
 mod env;
 mod ingest;
 mod report;
+mod sources;
 mod verify;
 mod workload;
 
@@ -28,6 +29,7 @@ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
 const USAGE: &str = "\
 usage: kadupul-graph-bench run   [options]   ingest, reads, memory and restart
+       kadupul-graph-bench sources [options] the daemon with one gNMI source a node
        kadupul-graph-bench crash [options]   kill the writer, then verify
        kadupul-graph-bench verify --work-dir DIR   verify a kept directory again
 
@@ -138,6 +140,7 @@ fn dispatch(command: &str, options: &Options) -> Result<()> {
     match command {
         "run" => run(options),
         "crash" => crash(options),
+        "sources" => sources(options),
         "verify" => {
             println!("{}", verify::verify(&kept()?)?);
             Ok(())
@@ -212,6 +215,33 @@ fn run(options: &Options) -> Result<()> {
     let mut report = report;
     report["budgets"] = report::judge(&options.profile, &report);
     print!("{}", report::table(&report));
+    write_json(options, &report)
+}
+
+fn sources(options: &Options) -> Result<()> {
+    if options.profile.unsafe_no_sync {
+        return Err("--unsafe-no-sync: no daemon setting leads to that mode".into());
+    }
+    let start_load = env::load_average();
+    let measured = in_directory(options, "sources", |work| {
+        work.create(&options.profile)?;
+        tokio::runtime::Builder::new_multi_thread()
+            .worker_threads(2)
+            .enable_all()
+            .build()?
+            .block_on(sources::measure(
+                &work,
+                &options.profile,
+                options.reads.restarts,
+            ))
+    })?;
+    let mut report = json!({
+        "environment": env::environment(),
+        "load_average": {"start": start_load, "end": env::load_average()},
+        "sources": measured,
+    });
+    report["budgets"] = report::judge_sources(&options.profile, &report);
+    print!("{}", report::sources_table(&report));
     write_json(options, &report)
 }
 
