@@ -25,9 +25,8 @@ test('each kind accepts its own prefix', function (GraphId $kind, string $prefix
     'source' => [GraphId::Source, 'kc'],
 ]);
 
-// Relationship (ke) and observation (ko) identifiers name no kind the web tier asks for.
-test('each kind refuses the other four prefixes of the contract', function (GraphId $kind, string $own): void {
-    foreach (array_diff(['kr', 'ke', 'ks', 'kc', 'ko'], [$own]) as $prefix) {
+test('each kind refuses the prefixes of the other kinds', function (GraphId $kind, string $own): void {
+    foreach (array_diff(['kr', 'ks', 'kc'], [$own]) as $prefix) {
         expect($kind->matches($prefix . '_' . BODY))->toBeFalse($prefix);
     }
 })->with([
@@ -35,6 +34,14 @@ test('each kind refuses the other four prefixes of the contract', function (Grap
     'scope' => [GraphId::Scope, 'ks'],
     'source' => [GraphId::Source, 'kc'],
 ]);
+
+// The contract also defines relationship (ke) and observation (ko) identifiers.
+// The PHP API serves neither in phase 1, so there is no kind for them yet.
+test('phase 1 limit: no PHP kind accepts relationship or observation identifiers yet', function (string $prefix): void {
+    foreach (GraphId::cases() as $kind) {
+        expect($kind->matches($prefix . '_' . BODY))->toBeFalse($kind->name);
+    }
+})->with(['relationship' => ['ke'], 'observation' => ['ko']]);
 
 test('anything but exactly 26 characters of the alphabet is refused', function (string $id): void {
     expect(GraphId::Resource->matches($id))->toBeFalse();
