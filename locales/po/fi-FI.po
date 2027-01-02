@@ -13459,3 +13459,7 @@ msgstr "VDEF-kohteet [uusi]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Käytössä olevia VDEF-kohteita ei voi poistaa. Käytössä tarkoittaa, että kaavio tai kaaviomalli viittaa siihen."
+
+#: include/global_arrays.php
+msgid "Graph Resources"
+msgstr ""

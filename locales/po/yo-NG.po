@@ -13447,3 +13447,7 @@ msgstr "Àwọn VDEF [tuntun]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "A kò lè Pa àwọn VDEF tó wà ní lílò Rẹ́. Wà ní lílò túmọ̀ sí pé Gíráfù tàbí Àdàkọ Gíráfù kan ń tọ́ka sí i."
+
+#: include/global_arrays.php
+msgid "Graph Resources"
+msgstr ""
