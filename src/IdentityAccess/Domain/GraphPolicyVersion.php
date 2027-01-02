@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\IdentityAccess\Domain;
 
 use function max;
+use function substr;
 
 /**
  * The version the daemon binds page tokens to. It is a fingerprint of what the
