@@ -128,6 +128,8 @@ class MetricTest(unittest.TestCase):
         self.assertEqual(ET.tostring(config.find("php")), ET.tostring(original.find("php")))
         self.assertEqual([(item.tag, item.text) for item in config.find("source/include")],
                          [("file", path) for path in sorted(expected)])
+        # Ignored code would otherwise report nothing to measure and be not applicable.
+        self.assertEqual(config.find("coverage").get("disableCodeCoverageIgnore"), "true")
         with self.assertRaisesRegex(ValueError, "missing domain coverage scope"):
             service_configuration({})
 

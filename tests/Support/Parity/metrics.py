@@ -121,6 +121,12 @@ def service_configuration(expected):
         source = include.makeelement("file", {})
         source.text = path
         include.append(source)
+    # Ignored code reports no lines and no branches, which would read as nothing to measure.
+    report = config.find("coverage")
+    if report is None:
+        report = include.makeelement("coverage", {})
+        config.getroot().append(report)
+    report.set("disableCodeCoverageIgnore", "true")
     return config
 
 
