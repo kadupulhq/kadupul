@@ -292,7 +292,8 @@ def advertised_models(status, expected):
     except (AttributeError, TypeError):
         actual = models
     wanted = sorted([m["name"], m["organization"], m["version"]] for m in expected)
-    stamped = bool(status.get("advertisedAtNs") or status.get("advertisedAt"))
+    # Times in the console's JSON end in "Time", like lastSuccessTime.
+    stamped = bool(status.get("advertisedTime"))
     return actual == wanted and stamped, [wanted, True], [actual, stamped]
 
 

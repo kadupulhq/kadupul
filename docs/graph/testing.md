@@ -141,7 +141,7 @@ the harness and this list together.
 - **Console commands** and their `--json` output are those named in
   `tests/graph/bin/acceptance`. Source status reports `phase`, `lastError`,
   `unmodeledProperties`, `lastRefusal`, `advertisedModels` (`name`,
-  `organization`, `version`) and `advertisedAtNs` or `advertisedAt`; status
+  `organization`, `version`) and `advertisedTime`; status
   reports `storeWritable` and `storeError`. An untrusted certificate has the
   error class `tls`, a refused credential file `credentials`.
 - **Refused credentials.** A `..` reference is refused by the upsert with

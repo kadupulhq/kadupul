@@ -186,7 +186,7 @@ def review_self_test():
     meta = {"position": "4", "effectiveTime": "2026-06-01T12:00:00Z",
             "knownAt": "2026-06-01T12:00:00.5Z"}
     models = [{"name": "m", "organization": "o", "version": "1"}]
-    advert = {"advertisedModels": models, "advertisedAtNs": "5"}
+    advert = {"advertisedModels": models, "advertisedTime": "2027-01-01T00:00:05Z"}
     refusal = {"lastRefusal": "enum member: openconfig.interfaces/Interface oper-status"}
     names = ["openconfig.interfaces/Interface", "oper-status"]
     denied = json.dumps({"error": {"status": "INVALID_ARGUMENT",
@@ -258,7 +258,7 @@ def review_self_test():
         ("no read metadata", a.read_metadata(200, body({"resourceTypes": []}))),
         ("metadata without a time selection",
          a.read_metadata(200, body({"readMetadata": {"position": "4"}}))),
-        ("models that were dropped", a.advertised_models({"advertisedAtNs": "5"}, models)),
+        ("models that were dropped", a.advertised_models({"advertisedTime": "2027-01-01T00:00:05Z"}, models)),
         ("another version", a.advertised_models(advert, [dict(models[0], version="2")])),
         ("a count that is missing", a.unmodeled_count({}, 0)),
         ("a refusal that holds the value",
