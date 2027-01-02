@@ -47,12 +47,12 @@ The set of visible scopes is computed in the same SQLite read transaction as the
 ### 1. The daemon itself hides what no grant reaches; clocks; restart
 - Requirement IDs: C-11, C-24, X-09, X-10, T-08, scenarios A2, A3, A7.
 - Environment and tool versions: macOS 27.3, rustc 1.98.0, system Python 3, debug build of the candidate.
-- Command or interaction (exact): `python3 -I /private/tmp/claude-501/s/447677073354/scratchpad/review/p1/architecture/scratch/daemon_access.py`. It starts `kadupul-gnmi-sim` and `kadupul-graphd`, and calls the daemon's sockets with hand-encoded protobuf and gRPC-Web. No PHP and no generated code is involved.
+- Command or interaction (exact): `python3 -I <scratch>/review/p1/architecture/scratch/daemon_access.py`. It starts `kadupul-gnmi-sim` and `kadupul-graphd`, and calls the daemon's sockets with hand-encoded protobuf and gRPC-Web. No PHP and no generated code is involved.
 - Fixture and seed: `tests/graph/scenarios/phase1.json`; scopes `site`, `site/lab` and `other`; source in `lab`. No random seed; ids and the simulator password are generated per run.
 - Expected result and how you derived it (the oracle): From the contract (hidden and absent are alike; deny wins; no grant means no access), each read that no allow reaches must give exactly the answer for an absent id (gRPC status 5), and an empty list with no page token. From the scenario file, the first change must have effective time 1780315200 s plus one 1 s step. After SIGKILL the resource message must be byte-identical.
 - Actual result and exit status: all assertions passed, exit 0. No grants, no `AccessContext`, another scope, a parent allow without inherit, and an inherited deny over a direct allow all gave status 5 with the same message as the absent id. The read socket answered an admin call with 12 (UNIMPLEMENTED).
 - Negative control (what you changed, what happened): In `read.rs` line 421 I made the scope filter always true and rebuilt. Six checks failed, each returning the full resource, exit 1. The list checks still passed, because listing filters by scope separately. I restored the file, rebuilt, and the run passed again with exit 0. A first attempt at this control did not compile and so ran the old binary; I discarded it.
-- Output saved at: `/private/tmp/claude-501/s/447677073354/scratchpad/review/p1/architecture/scratch/daemon_access.log`, `daemon_access_negative.log` and `daemon_access_restored.log` in the same directory.
+- Output saved at: `<scratch>/review/p1/architecture/scratch/daemon_access.log`, `daemon_access_negative.log` and `daemon_access_restored.log` in the same directory.
 
 ### 2. Connector against the real store: deletes, refused batches, node name
 - Requirement IDs: O-09, O-11, C-07, C-11, scenario A5, contract "gNMI" and "Identity".
@@ -62,7 +62,7 @@ The set of visible scopes is computed in the same SQLite read transaction as the
 - Expected result and how you derived it (the oracle): From the contract and gNMI 3.5.2.3: a deleted list entry stays `DELETED`; deleting a leaf never creates an interface; a source whose data was refused does not report `LIVE` while serving the old value; one unusable value does not hide a device; a changed `node_name` is applied.
 - Actual result and exit status: 3 passed, 5 failed, exit non-zero. The failures are ARCH-1, ARCH-2 (two cases), ARCH-3 and ARCH-5.
 - Negative control (what you changed, what happened): Three paired controls differ only in the triggering input, and passed: an entry delete alone (`DELETED`), `loopback-mode` `"NONE"` instead of `false` (3 resources, `LIVE`), and a node rename with the same notification order (renamed).
-- Output saved at: `/private/tmp/claude-501/s/447677073354/scratchpad/review/p1/architecture/scratch/connector.log`; test source `connector_arch.rs` in the same directory.
+- Output saved at: `<scratch>/review/p1/architecture/scratch/connector.log`; test source `connector_arch.rs` in the same directory.
 
 ### 3. Effective-time history against the definition
 - Requirement IDs: C-11.
@@ -72,7 +72,7 @@ The set of visible scopes is computed in the same SQLite read transaction as the
 - Expected result and how you derived it (the oracle): The value at T is the latest statement not after T. This is the definition in the module's own test reference, which I reimplemented. At 55 that is value 1.
 - Actual result and exit status: at 55 the store returned 3. Times 15, 35, 85 and the present were right. 1 passed, 1 failed, exit non-zero.
 - Negative control (what you changed, what happened): The same sequence without the statement at 80 passed at all five times, so the check accepts correct behavior and the intervening change is the trigger.
-- Output saved at: `/private/tmp/claude-501/s/447677073354/scratchpad/review/p1/architecture/scratch/temporal.log`; test source `arch_review.rs` in the same directory.
+- Output saved at: `<scratch>/review/p1/architecture/scratch/temporal.log`; test source `arch_review.rs` in the same directory.
 
 ### 4. Supplied acceptance run
 - Requirement IDs: scenarios A1 to A7.
@@ -82,7 +82,7 @@ The set of visible scopes is computed in the same SQLite read transaction as the
 - Expected result and how you derived it (the oracle): The expectations are the candidate's own, so this is supporting evidence and not an independent oracle.
 - Actual result and exit status: 132 assertions, 0 failed, 0 steps not run, exit 0. The result file names the candidate commit and no uncommitted changes.
 - Negative control (what you changed, what happened): none for this run.
-- Output saved at: `/private/tmp/claude-501/s/447677073354/scratchpad/review/p1/architecture/scratch/acceptance.log`.
+- Output saved at: `<scratch>/review/p1/architecture/scratch/acceptance.log`.
 
 ### 5. Manifest against upstream YANG
 - Requirement IDs: O-09, O-10.
@@ -92,7 +92,7 @@ The set of visible scopes is computed in the same SQLite read transaction as the
 - Expected result and how you derived it (the oracle): types, units and enumerations as the upstream modules define them.
 - Actual result and exit status: `mtu`, `ifindex`, `last-change`, `oper-status`, `loopback-mode` and the module revision match.
 - Negative control (what you changed, what happened): none; this was an inspection.
-- Output saved at: `/private/tmp/claude-501/s/447677073354/scratchpad/review/p1/architecture/scratch/src/` (the upstream files).
+- Output saved at: `<scratch>/review/p1/architecture/scratch/src/` (the upstream files).
 
 ## Findings
 

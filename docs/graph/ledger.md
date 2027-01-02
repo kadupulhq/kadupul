@@ -225,7 +225,8 @@ before running it. Every reviewer ran at least one check against its own
 oracle with a negative control. The verdicts are kept in
 [`evidence/phase1/review-round1`](evidence/phase1/review-round1), verbatim
 except that 40-character commit hashes are cut to 12 characters, because the
-repository's secret scan flags the long form.
+repository's secret scan flags the long form, and the reviewers' local scratch
+directory is written `<scratch>`.
 
 | Role | Model, provider | Verdict | Gating findings |
 | --- | --- | --- | --- |

@@ -11,7 +11,7 @@ Examined: daemon (lib, socket, service, supervisor, token), store (lib, schema, 
 Not examined or only lightly: provider manifest loading and registry validation beyond check_property, admin.rs mutation bodies, console command code, the upgrade script (read, not run by hand), OpenAPI output, CI workflow, benchmarks and performance budgets (other reviewer), security controls beyond A3 (other reviewer). Relationship reads are not reachable through the API and were only read as code. Linux not exercised.
 
 ## Checks executed
-Environment for all: macOS 27.3.1 arm64, Rust 1.98.0, PHP 8.4.25, MariaDB 10.11 container, Docker 29.10.2. Other reviewers loaded the machine (load average up to 86). All paths below are under scratch/ = /private/tmp/claude-501/s/447677073354/scratchpad/review/p1/implementation/scratch/. The hand-run sockets and data were in a `mktemp -d /tmp/kgimpl.XXXX` directory (the scratch path is too long for a Unix socket name); it was trashed afterwards. Runs not redirected to a file are transcribed in scratch/observed-outputs.txt.
+Environment for all: macOS 27.3.1 arm64, Rust 1.98.0, PHP 8.4.25, MariaDB 10.11 container, Docker 29.10.2. Other reviewers loaded the machine (load average up to 86). All paths below are under scratch/ = <scratch>/review/p1/implementation/scratch/. The hand-run sockets and data were in a `mktemp -d /tmp/kgimpl.XXXX` directory (the scratch path is too long for a Unix socket name); it was trashed afterwards. Runs not redirected to a file are transcribed in scratch/observed-outputs.txt.
 
 ### 1. A1, values and identity (hand run)
 - Requirement IDs: O-09, O-10, O-15, C-02, X-01.

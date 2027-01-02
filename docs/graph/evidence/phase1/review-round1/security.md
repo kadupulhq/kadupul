@@ -20,7 +20,7 @@ One finding is gating: SECURITY-1. Answers to a scoped account disclose that hid
 
 ## Checks executed
 
-Shared environment: macOS 27.3.1 arm64, rustc 1.98.0, PHP 8.4.25, Python 3.12.12, Docker 29.10.2, MariaDB 10.11 in a disposable container. Candidate release binaries of `kadupul-graphd` and `kadupul-gnmi-sim`. `R` below is `/private/tmp/claude-501/s/447677073354/scratchpad/review/p1/security`.
+Shared environment: macOS 27.3.1 arm64, rustc 1.98.0, PHP 8.4.25, Python 3.12.12, Docker 29.10.2, MariaDB 10.11 in a disposable container. Candidate release binaries of `kadupul-graphd` and `kadupul-gnmi-sim`. `R` below is `<scratch>/review/p1/security`.
 
 Checks 1 to 6 come from one script, `R/scratch/review.py`, with a protobuf and gRPC-Web client I wrote from the `.proto` files (`R/scratch/pb.py`). It reuses `tests/graph/lib` only to start the stack.
 - Command: `mise exec -C ../clone -- python3 R/scratch/review.py` (run from `R/scratch`).

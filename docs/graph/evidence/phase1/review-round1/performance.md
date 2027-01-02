@@ -5,7 +5,7 @@ Reviewer: claude-sonnet-5-6 (Anthropic), as reported by the runtime
 
 All five recorded budgets pass. The change request is PERF-1: while connectors reconnect after a restart, the daemon stops answering reads for seconds and overruns the client deadline. PERF-1 is the only gating finding.
 
-Paths below are relative to `/private/tmp/claude-501/s/447677073354/scratchpad/review/p1/performance/scratch/`.
+Paths below are relative to `<scratch>/review/p1/performance/scratch/`.
 
 ## Coverage
 Examined: the five budgets; SIGKILL durability; the bench tool and its negative control; the store evaluation (3 reruns); the real ingest path (1,000 gNMI sources with 10 interfaces each, through the release daemon); Symfony end to end; page cap, message limit, deadline, stalled request, waiting readers, idle connections; daemon, store, connector and supervisor code on those paths.

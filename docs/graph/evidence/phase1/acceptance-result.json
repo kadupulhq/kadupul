@@ -19,7 +19,7 @@
    "description": "release binaries are built",
    "status": "pass",
    "expected": "built",
-   "actual": "/private/tmp/claude-501/s/447677073354/scratchpad/gate/p1/graphd/target/release/kadupul-gnmi-sim"
+   "actual": "<scratch>/gate/p1/graphd/target/release/kadupul-gnmi-sim"
   },
   {
    "id": "P1-DB",

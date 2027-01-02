@@ -9,7 +9,7 @@ The shared demonstration passed with the simulator offline during recovery. REQU
 I saved the brief-only oracle in `expected-before-run.md` before opening the other candidate files. I compared all nine sections with the 150 unique IDs, reviewed the baseline matrix, ADRs 0017 to 0022, reference decisions, contract, ledger, CI and changes from `e6e0c8e34`. I exercised the real console and HTTP interfaces. I sampled prior service wiring and compared every published OpenAPI path and method. I found no unjustified removal. ADR 0018 explicitly supersedes 0003 and 0005. The matrix distinguishes code inspection from executed checks and schedules the YANG decision for phase 2.
 
 ## Checks executed
-All paths below use `S=/private/tmp/claude-501/s/447677073354/scratchpad/review/p1/requirements/scratch`. Commands ran from the assigned clone. Scripts in that directory preserve the exact interactions.
+All paths below use `S=<scratch>/review/p1/requirements/scratch`. Commands ran from the assigned clone. Scripts in that directory preserve the exact interactions.
 
 ### Build and setup
 - Requirement IDs: T-01 to T-03, V-14, V-15, brief §7.1

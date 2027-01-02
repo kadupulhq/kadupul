@@ -4,7 +4,7 @@ Candidate: af02a4f775be
 Reviewer: claude-sonnet-5-6, Anthropic (as stated by the session environment)
 
 Gating findings: TESTS-1 and TESTS-2. The others do not block on their own.
-All existing suites pass. Paths below are under `/private/tmp/claude-501/s/447677073354/scratchpad/review/p1/tests/`.
+All existing suites pass. Paths below are under `<scratch>/review/p1/tests/`.
 
 ## Coverage
 
