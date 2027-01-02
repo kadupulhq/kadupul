@@ -1,0 +1,31 @@
+load before run 2: 15.91 13.12 12.21
+environment  {"build_profile":"release","cores":14,"cpu":"Apple M3 Max","memory":"36 GiB","opt_level":"3","os":"macOS 27.3.1","revision":"v1.3.0-alpha.1-775-g5cdc94435","sqlite":"3.55.0","target":"aarch64-apple-darwin","toolchain":"rustc 1.98.0 (88d9e12ae 2026-08-18)"}
+load average "15.91 13.12 12.21" -> "15.01 13.67 12.51"
+sources      1000 with 10 interfaces each; all live and stored after 22.5 s
+
+GetResource while         samples    p50 ms    p95 ms    p99 ms    max ms failed   late
+idle                          411      0.61      1.67      2.52      3.04      0      0
+sources are added            1777      0.57      4.58      6.21     16.91      0      0
+change 1 arrives              485      0.60      2.14      5.25     29.58      0      0
+change 2 arrives              528      0.74      2.38      5.38      7.65      0      0
+change 3 arrives              581      0.53      2.08      4.31      8.03      0      0
+restart 1 reconnects          597      0.43      2.56      5.11     11.12      0      0
+restart 2 reconnects          590      0.30      2.33      3.83      7.13      0      0
+restart 3 reconnects          598      0.36      2.66      4.84      5.83      0      0
+restart 4 reconnects          512      0.37      2.14      4.15      5.80      0      0
+restart 5 reconnects          541      0.36      4.81     29.44     69.85      0      0
+
+change at every source      p50 ms    p95 ms    p99 ms    max ms  writer idle ms
+1                             2933      5617      5866      5918               0
+2                             3162      6208      6500      6564               0
+3                             3446      6719      7025      7094               0
+
+resident memory MiB     empty 8.1, after ingest 155.5, peak 160.4
+restart 1               ready 19 ms, all live 7.2 s, memory 180.8 MiB, peak 179.8 MiB
+restart 2               ready 17 ms, all live 7.1 s, memory 181.2 MiB, peak 180.2 MiB
+restart 3               ready 16 ms, all live 7.2 s, memory 180.4 MiB, peak 179.4 MiB
+restart 4               ready 17 ms, all live 6.2 s, memory 176.1 MiB, peak 176.1 MiB
+restart 5               ready 21 ms, all live 7.0 s, memory 180.4 MiB, peak 180.4 MiB
+budget rss_kib                             limit 262144  pass
+budget restart_max_ms                      limit 5000    pass
+exit 0

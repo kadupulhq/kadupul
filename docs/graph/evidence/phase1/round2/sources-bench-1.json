@@ -1,0 +1,235 @@
+{
+  "budgets": {
+    "comparable": true,
+    "note": null,
+    "restart_max_ms": {
+      "limit": 5000.0,
+      "values": [
+        {
+          "measure": "restart",
+          "value": 24.537959
+        }
+      ],
+      "verdict": "pass"
+    },
+    "rss_kib": {
+      "limit": 262144.0,
+      "values": [
+        {
+          "measure": "after ingest",
+          "value": 158928.0
+        },
+        {
+          "measure": "peak",
+          "value": 163888.0
+        },
+        {
+          "measure": "after a restart",
+          "value": 192512.0
+        },
+        {
+          "measure": "peak after a restart",
+          "value": 192512.0
+        }
+      ],
+      "verdict": "pass"
+    }
+  },
+  "environment": {
+    "build_profile": "release",
+    "cores": 14,
+    "cpu": "Apple M3 Max",
+    "memory": "36 GiB",
+    "opt_level": "3",
+    "os": "macOS 27.3.1",
+    "revision": "v1.3.0-alpha.1-775-g5cdc94435",
+    "sqlite": "3.55.0",
+    "target": "aarch64-apple-darwin",
+    "toolchain": "rustc 1.98.0 (88d9e12ae 2026-08-18)"
+  },
+  "load_average": {
+    "end": "15.91 13.12 12.21",
+    "start": "15.38 11.37 11.51"
+  },
+  "sources": {
+    "changes": [
+      {
+        "reads": {
+          "failure_codes": [],
+          "failures": 0,
+          "max_us": 73046.125,
+          "over_deadline": 0,
+          "p50_us": 485.916,
+          "p95_us": 1970.375,
+          "p99_us": 3312.166,
+          "samples": 491
+        },
+        "stored": {
+          "max_us": 5928176.0,
+          "p50_us": 2935047.0,
+          "p95_us": 5630228.0,
+          "p99_us": 5864028.0,
+          "samples": 1000,
+          "writer_idle_ms": 0.0
+        }
+      },
+      {
+        "reads": {
+          "failure_codes": [],
+          "failures": 0,
+          "max_us": 12768.041,
+          "over_deadline": 0,
+          "p50_us": 439.125,
+          "p95_us": 1345.875,
+          "p99_us": 2221.792,
+          "samples": 513
+        },
+        "stored": {
+          "max_us": 6024557.0,
+          "p50_us": 3013791.0,
+          "p95_us": 5739658.0,
+          "p99_us": 5969659.0,
+          "samples": 1000,
+          "writer_idle_ms": 0.0
+        }
+      },
+      {
+        "reads": {
+          "failure_codes": [],
+          "failures": 0,
+          "max_us": 6328.667,
+          "over_deadline": 0,
+          "p50_us": 412.833,
+          "p95_us": 1311.208,
+          "p99_us": 3532.125,
+          "samples": 518
+        },
+        "stored": {
+          "max_us": 6098142.0,
+          "p50_us": 2864840.0,
+          "p95_us": 5797868.0,
+          "p99_us": 6036967.0,
+          "samples": 1000,
+          "writer_idle_ms": 0.0
+        }
+      }
+    ],
+    "files": {
+      "store_bytes": 65982464,
+      "wal_bytes": 4490832
+    },
+    "ingest_s": 24.711887541,
+    "interfaces_per_source": 10,
+    "properties": 160000,
+    "reads_during_ingest": {
+      "failure_codes": [],
+      "failures": 0,
+      "max_us": 203041.291,
+      "over_deadline": 0,
+      "p50_us": 732.5,
+      "p95_us": 5997.292,
+      "p99_us": 11581.125,
+      "samples": 1885
+    },
+    "reads_idle": {
+      "failure_codes": [],
+      "failures": 0,
+      "max_us": 6334.333,
+      "over_deadline": 0,
+      "p50_us": 583.5,
+      "p95_us": 1984.166,
+      "p99_us": 4304.292,
+      "samples": 411
+    },
+    "resources": 11000,
+    "restart_max_ready_ms": 24.537959,
+    "restart_max_rss_kib": 192512.0,
+    "restart_max_rss_peak_kib": 192512.0,
+    "restarts": [
+      {
+        "all_live_s": 6.216570834,
+        "reads": {
+          "failure_codes": [],
+          "failures": 0,
+          "max_us": 33404.542,
+          "over_deadline": 0,
+          "p50_us": 486.25,
+          "p95_us": 6980.458,
+          "p99_us": 12743.0,
+          "samples": 484
+        },
+        "ready_ms": 24.537959,
+        "rss_kib": 184128,
+        "rss_peak_kib": 184128
+      },
+      {
+        "all_live_s": 6.502866417,
+        "reads": {
+          "failure_codes": [],
+          "failures": 0,
+          "max_us": 45303.167,
+          "over_deadline": 0,
+          "p50_us": 522.0,
+          "p95_us": 3260.708,
+          "p99_us": 13933.209,
+          "samples": 519
+        },
+        "ready_ms": 18.420917,
+        "rss_kib": 182144,
+        "rss_peak_kib": 181184
+      },
+      {
+        "all_live_s": 9.911701,
+        "reads": {
+          "failure_codes": [],
+          "failures": 0,
+          "max_us": 455736.792,
+          "over_deadline": 0,
+          "p50_us": 368.709,
+          "p95_us": 7262.333,
+          "p99_us": 78831.291,
+          "samples": 665
+        },
+        "ready_ms": 21.484291,
+        "rss_kib": 192512,
+        "rss_peak_kib": 192512
+      },
+      {
+        "all_live_s": 7.632104958,
+        "reads": {
+          "failure_codes": [],
+          "failures": 0,
+          "max_us": 18006.791,
+          "over_deadline": 0,
+          "p50_us": 512.667,
+          "p95_us": 4365.917,
+          "p99_us": 7651.959,
+          "samples": 608
+        },
+        "ready_ms": 22.696291,
+        "rss_kib": 187392,
+        "rss_peak_kib": 186400
+      },
+      {
+        "all_live_s": 7.429404333,
+        "reads": {
+          "failure_codes": [],
+          "failures": 0,
+          "max_us": 16557.792,
+          "over_deadline": 0,
+          "p50_us": 358.958,
+          "p95_us": 3361.875,
+          "p99_us": 8843.708,
+          "samples": 600
+        },
+        "ready_ms": 23.011917,
+        "rss_kib": 186160,
+        "rss_peak_kib": 185152
+      }
+    ],
+    "rss_after_ingest_kib": 158928,
+    "rss_empty_kib": 8320,
+    "rss_peak_kib": 163888,
+    "sources": 1000
+  }
+}
