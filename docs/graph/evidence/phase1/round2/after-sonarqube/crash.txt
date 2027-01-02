@@ -1,0 +1,12 @@
+round 0: killed after 300 acknowledgements: {"batches_acknowledged":300,"batches_durable":300,"batches_sent_in_full_run":432,"properties_compared":160000,"resources":11000}
+round 1: killed after 19 acknowledgements: {"batches_acknowledged":20,"batches_durable":20,"batches_sent_in_full_run":432,"properties_compared":20000,"resources":1375}
+round 2: killed after 231 acknowledgements: {"batches_acknowledged":231,"batches_durable":231,"batches_sent_in_full_run":432,"properties_compared":160000,"resources":11000}
+round 3: killed after 298 acknowledgements: {"batches_acknowledged":299,"batches_durable":299,"batches_sent_in_full_run":432,"properties_compared":160000,"resources":11000}
+round 4: killed after 241 acknowledgements: {"batches_acknowledged":241,"batches_durable":241,"batches_sent_in_full_run":432,"properties_compared":160000,"resources":11000}
+round 5: killed after 201 acknowledgements: {"batches_acknowledged":201,"batches_durable":201,"batches_sent_in_full_run":432,"properties_compared":160000,"resources":11000}
+round 6: killed after 194 acknowledgements: {"batches_acknowledged":194,"batches_durable":194,"batches_sent_in_full_run":432,"properties_compared":160000,"resources":11000}
+round 7: killed after 48 acknowledgements: {"batches_acknowledged":48,"batches_durable":49,"batches_sent_in_full_run":432,"properties_compared":49000,"resources":3370}
+round 8: killed after 138 acknowledgements: {"batches_acknowledged":139,"batches_durable":139,"batches_sent_in_full_run":432,"properties_compared":139000,"resources":9557}
+round 9: killed after 71 acknowledgements: {"batches_acknowledged":71,"batches_durable":72,"batches_sent_in_full_run":432,"properties_compared":72000,"resources":4950}
+10 writers killed; every acknowledged batch is whole, no partial one is visible
+exit 0

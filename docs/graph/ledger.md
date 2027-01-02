@@ -149,13 +149,16 @@ SSD, macOS 27.3; the performance reviewer records the exact model.
 | 2027-01-01 | Fix round by the four owners, each in its own worktree, then merged: PHP (`efe58784a`), store and daemon (`aa95939ed`), connector (`be189f434`, `5cdc94435`), harness (`e4cacd8fd`) | owners' reports; **run** by the lead on the merged tree: see "Integrated checks before the second freeze" |
 | 2027-01-01 | Two mismatches between owners found at integration | the source benchmark copied a CA file readable by others, which the connector now refuses (`2ea51bd57`); the harness read the advertised time under a name the console does not use (`daa5ce49f`). Both fixed by the lead |
 | 2027-01-01 | Owner approved publication; branch pushed and draft pull request 1838 opened so that `graph.yml` runs | **run** on GitHub (Linux): Rust workspace and the end-to-end scenario passed on the first run. Three other jobs failed on checks the local gate had not included: compiled gettext catalogs, the Pest discovery check, `composer validate --strict`. Returned to a PHP implementer |
+| 2027-01-02 | Full SonarQube Cloud analysis of the branch started by hand at `10997aefa`, because the pull request trigger does not analyse this branch name | **run**: gate failed on coverage, duplication and reliability; 19 findings, no vulnerability, no hotspot. Fixed or dispositioned in `d78bd10e4` and `e5df5c8f5`; see "SonarQube Cloud" below. Rust checks, acceptance and benchmarks rerun at `e5df5c8f5`: all pass |
 
 The lead wrote three small changes directly instead of returning them to an
 implementer: the gNMI origin placement (`ef136bc2b`), the registration of the
 connector in the daemon (`40de38b80`), the harness's CI tool lookup
 (`cc5379f96`), the benchmark's owner-only CA file (`2ea51bd57`) and the
 harness's field name for the advertised time (`daa5ce49f`). The lead also
-wrote the contract and document changes of `9a9ee8173` and `685a230f0`.
+wrote the contract and document changes of `9a9ee8173` and `685a230f0`, and
+the SonarQube fixes and scanner configuration of `d78bd10e4` and
+`e5df5c8f5`.
 Reviewers treat them like any other part of the candidate.
 
 Contract changes proposed by the reference-design research, scheduled for
@@ -226,27 +229,29 @@ Known limits of the candidate, stated so reviewers need not rediscover them:
 Run by the lead on 2027-01-01 and 2027-01-02. Local runs: a clean clone of
 `feat/kadupul-graph` (no worktrees), macOS 27.3.1, Apple M3 Max, 14 cores,
 36 GiB, Rust 1.98.0, PHP 8.4.25, MariaDB 10.11 in a disposable container.
-Rust checks and benchmarks ran at `5cdc94435`; nothing under `graphd` or
-`tests/graph` changed after it. PHP checks ran at `db622cd72`; the only later
-code change is the refreshed route digest baseline in `10997aefa`. GitHub
-runs: draft pull request 1838 at `10997aefa`, Ubuntu runners. The candidate
-differs from `10997aefa` only in this ledger and the evidence files.
+Rust checks and benchmarks ran at `5cdc94435` and, after the SonarQube fixes
+described below changed five files under `graphd`, again at `e5df5c8f5`. PHP
+checks ran at `db622cd72`; no PHP file changed after it, and the only later
+change those checks read is the refreshed route digest baseline in
+`10997aefa`. GitHub runs: draft pull request 1838 at `10997aefa`, Ubuntu
+runners, and again on the pushed candidate; the candidate's own runs are
+recorded with round 2.
 
 | Check | Command or job | Result |
 | --- | --- | --- |
-| Rust format, lint | `cargo fmt --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings` | exit 0 |
-| Rust tests | `cargo test --workspace --locked --no-fail-fast` | 219 passed, 0 failed, 1 ignored (the helper process of the crash test) |
+| Rust format, lint | `cargo fmt --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings` | exit 0, at `5cdc94435` and at `e5df5c8f5` |
+| Rust tests | `cargo test --workspace --locked --no-fail-fast` | 219 passed, 0 failed, 1 ignored (the helper process of the crash test), at `5cdc94435` and at `e5df5c8f5` |
 | Contract drift | `cargo run --locked -p xtask -- gen-php --check` | 63 files match |
 | Simulator interop | `tests/graph/bin/sim-interop` | 9 of 9 with gnmic pinned by digest |
 | Acceptance self-test | `tests/graph/bin/acceptance phase1 --self-test` | 45 right answers accepted, 52 wrong outcomes refused |
-| Acceptance | `tests/graph/bin/acceptance phase1` | 272 assertions, 0 failed, 0 steps not run, at `5cdc94435` and again at `db622cd72`. [Result](evidence/phase1/round2/acceptance-result.json) |
+| Acceptance | `tests/graph/bin/acceptance phase1` | 272 assertions, 0 failed, 0 steps not run, at `5cdc94435`, at `db622cd72` and at `e5df5c8f5`. [Result of the `db622cd72` run](evidence/phase1/round2/acceptance-result.json); [summary of the `e5df5c8f5` run](evidence/phase1/round2/after-sonarqube/checks.txt) |
 | Crash durability | `kadupul-graph-bench crash --rounds 10` | 10 writers killed; every acknowledged batch whole, none partial |
 | Symfony suite with a database | `pest --configuration phpunit-symfony.xml --fail-on-empty-test-suite` with `KADUPUL_TEST_MYSQL_*` set, `var/cache/test` removed first | 13,761 passed, 56 skipped, 5 failed, at `db622cd72`. The 5 are the `NativeCoverageCompositionTest` cases that fail at the baseline for lack of PCOV on this machine. The GitHub jobs that run the Symfony suite passed. [Summary](evidence/phase1/round2/symfony-suite-summary.txt) |
 | Static analysis | `composer run-script phpstan`, `composer run-script deptrac` | No errors; 0 violations (integration checkout, `db622cd72`) |
 | Style | `tests/tools/check_php_style.sh e6e0c8e34` | 0 files to fix |
 | Entry-point inventory | `tests/security/verify_entry_point_inventory.sh` | 793 entries match, none unknown |
 | GitHub: `Graph` workflow | jobs "Rust workspace" and "End-to-end scenario" | both passed on Linux; first Linux runs of the daemon, the connector and the scenario |
-| GitHub: every other workflow on the pull request | `CI` (with "Migration checks", PHP 8.4 and 8.5, gettext, database contracts), `Security`, `Security Proof Guardrails`, `CodeQL`, `SonarQube Cloud`, `Lint`, `Theme E2E`, release, offline bundle and container jobs | 104 checks passed, 11 skipped by their own path rules, 0 failed |
+| GitHub: every other workflow on the pull request | `CI` (with "Migration checks", PHP 8.4 and 8.5, gettext, database contracts), `Security`, `Security Proof Guardrails`, `CodeQL`, `SonarQube Cloud` (scope decision only, see below), `Lint`, `Theme E2E`, release, offline bundle and container jobs | 104 checks passed, 11 skipped by their own path rules, 0 failed |
 | GitHub: mutation testing on changed lines | advisory job | no score: both runs reached the job's 60 minute limit during the mutant run and were stopped (exit 143). Of the 500 mutants the second run got through, 269 were killed, 127 ended in a fatal error, 103 escaped and 1 timed out; which lines they were on was not printed. The tests reviewer is asked to examine mutation strength directly |
 
 An earlier full-suite run at `5cdc94435` reported 8 failures. Five were the
@@ -318,6 +323,62 @@ phase 1. The end-to-end figure is PHP's built-in server without OPcache
 [`evidence/phase1/round2`](evidence/phase1/round2). These replace the first
 round's figures as the phase 1 baseline.
 
+#### SonarQube Cloud
+
+The pull request's `SonarQube Cloud` check passed without analysing
+anything: the workflow analyses `main`, `sonar/*` and `release/*` branches
+and hand-started runs, and reports only its scope decision for other branch
+names. The lead therefore started a full analysis of the branch by hand at
+`10997aefa` (run 53255756748). Its quality gate failed on three of six
+conditions. No vulnerability and no security hotspot was raised. The full
+record is in
+[`sonarqube-first-analysis.md`](evidence/phase1/round2/sonarqube-first-analysis.md).
+
+| Gate condition on new code | Value | Cause | Disposition |
+| --- | --- | --- | --- |
+| Coverage at least 80% | 39.2% | 1,721 of the 1,808 uncovered lines are the 63 generated protobuf classes; everything else is at 93.1% | Generated classes left out of the coverage measure (`e5df5c8f5`) |
+| Duplicated lines at most 3% | 5.1% | 1,970 of 2,084 duplicated lines are the same generated classes | Generated classes left out of the duplication measure (`e5df5c8f5`) |
+| Reliability rating A | C | Five findings about blocking calls in async code | Two fixed in `d78bd10e4`; three are deliberate test mechanisms and were marked false positive in SonarQube Cloud, each with its reason |
+
+The other 14 findings: two functions over the complexity limit (`validate`
+in the store, `parse` in the simulator), both split in `d78bd10e4` with no
+change in behaviour; and 12 about repeated literals in the SQL dump that the
+store's migration test reads, which is fixture data and is now excluded as
+`tests/**` already is.
+
+This changes what a gate measures, so it is stated plainly for the reviewers:
+`sonar-project.properties` now leaves `graphd/gen/**` out of the coverage and
+duplication measures and excludes `graphd/crates/*/tests/data/**`. Rules
+still run on the generated classes. Thresholds, the quality profile and the
+gate are unchanged. Three findings were closed by marking, not by a code
+change. The lead wrote `d78bd10e4` and `e5df5c8f5`. A second analysis of the
+pushed candidate was started by hand; its result is recorded with round 2,
+and a failed gate there is a finding against the candidate.
+
+The gate of `main` fails at the baseline commit on the reliability and
+security ratings of its own new code. That predates this branch and is not
+addressed here.
+
+Because `d78bd10e4` touches batch validation on the ingest path, the Rust
+checks, the acceptance scenario and the benchmarks were run again at
+`e5df5c8f5` in the clean clone, at a load average of 8 to 28:
+
+| Measure | Budget | Run 1 | Run 2 | Run 3 | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| Durable ingest, slowest phase, updates/s | at least 10,000 | 26,754 | 27,210 | 27,595 | pass |
+| `GetResource` p95 at the daemon, ms | under 5 | 0.104 | 0.112 | 0.110 | pass |
+| Daemon resident memory, 1,000 sources through the connectors, highest after restart, MiB | under 256 | 174.9 | | | pass |
+| Daemon ready after `SIGKILL` with 1,000 sources, slowest, ms | under 5,000 | 15 | | | pass |
+| `GET /v1/graph/resources/{id}` p95 through Symfony, ms | under 300 | 127.1 | 174.8 | 277.2 | pass on the median of three (174.8) |
+
+Ten writers were killed again and every acknowledged batch was whole. With
+1,000 sources reconnecting after each of five restarts the slowest single
+`GetResource` took 24.9 ms, none failed and none was late. Raw output:
+[`evidence/phase1/round2/after-sonarqube`](evidence/phase1/round2/after-sonarqube).
+These runs came out faster than the earlier ones, which ran at a higher
+load. They are not a new baseline; the earlier table stays the phase 1
+baseline.
+
 Known limits of the second candidate:
 
 - Crash recovery is shown with `SIGKILL`, not power loss.
@@ -350,6 +411,13 @@ Known limits of the second candidate:
 - The existing API rate limit of 300 requests a minute per token applies to
   graph reads.
 - The mutation testing job is advisory and its result is given above.
+- No gate measures coverage of the Rust crates. SonarQube Cloud analyses
+  them with rules but imports no Rust coverage report, and the domain
+  coverage gate covers PHP only. Rust coverage measurement is phase 5 work.
+- SonarQube Cloud does not count the generated protobuf classes in its
+  coverage and duplication measures. Of the hand-written PHP, 87 new lines
+  are not covered by the PHP coverage run, most of them the administrative
+  calls to the daemon that only the acceptance scenario exercises.
 
 ### Candidate, reviews and gate
 

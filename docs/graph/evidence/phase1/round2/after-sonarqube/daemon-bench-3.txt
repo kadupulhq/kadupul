@@ -1,0 +1,28 @@
+load before run 3: 8.41 67.68 150.75
+profile      {"batch":1000,"change_fraction":0.25,"change_rounds":4,"interfaces":10,"nodes":1000,"seed":1262568527,"unsafe_no_sync":false}
+environment  {"build_profile":"release","cores":14,"cpu":"Apple M3 Max","memory":"36 GiB","opt_level":"3","os":"macOS 27.3.1","revision":"v1.3.0-alpha.1-798-ge5df5c8f5","sqlite":"3.55.0","target":"aarch64-apple-darwin","toolchain":"rustc 1.98.0 (88d9e12ae 2026-08-18)"}
+load average "8.41 67.68 150.75" -> "8.01 64.69 148.23"
+durability   {"checkpoint_fullfsync":true,"fullfsync":true,"journal_mode":"wal","synchronous":"FULL"}
+files        {"store_bytes":124325888,"wal_bytes":8157632}
+
+ingest                     updates   updates/s resources/s     p50 ms     p95 ms     p99 ms
+load                        160000       75591        5235      10.98      21.89      24.90
+change                      110175       27595        9625      33.87      44.57      47.62
+replay                      160000      101133        7003       8.10      16.02      21.37
+
+reads at the daemon        samples      p50 us      p95 us     p99 us
+get_resource                 20000          77         110        128
+get_resource_denied          20000          48          76         88
+get_resource_absent          20000          46          75         87
+resolve_path                 20000          87         124        140
+list_resources_page_50        2000        1319        1726       2793
+
+resident memory MiB     daemon loaded 8.8, after reads 15.3; ingesting process 29.8
+restart ms              min 5, median 6, max 7 (first start 6)
+correctness             {"batches_acknowledged":432,"batches_durable":432,"batches_sent_in_full_run":432,"properties_compared":160000,"resources":11000}
+
+budget durable_ingest_updates_per_second   limit 10000   pass
+budget get_resource_p95_us                 limit 5000    pass
+budget rss_kib                             limit 262144  pass
+budget restart_max_ms                      limit 5000    pass
+exit 0

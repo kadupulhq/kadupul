@@ -1,0 +1,210 @@
+{
+  "budgets": {
+    "comparable": true,
+    "durable_ingest_updates_per_second": {
+      "limit": 10000.0,
+      "values": [
+        {
+          "measure": "load",
+          "value": 78830.50328903228
+        },
+        {
+          "measure": "change",
+          "value": 27210.009028707023
+        },
+        {
+          "measure": "replay",
+          "value": 95708.8441443702
+        }
+      ],
+      "verdict": "pass"
+    },
+    "get_resource_p95_us": {
+      "limit": 5000.0,
+      "values": [
+        {
+          "measure": "get_resource",
+          "value": 111.541
+        }
+      ],
+      "verdict": "pass"
+    },
+    "note": null,
+    "restart_max_ms": {
+      "limit": 5000.0,
+      "values": [
+        {
+          "measure": "restart",
+          "value": 7.165209
+        }
+      ],
+      "verdict": "pass"
+    },
+    "rss_kib": {
+      "limit": 262144.0,
+      "values": [
+        {
+          "measure": "daemon on loaded data",
+          "value": 8784.0
+        },
+        {
+          "measure": "daemon after reads",
+          "value": 14768.0
+        },
+        {
+          "measure": "ingesting process",
+          "value": 30320.0
+        }
+      ],
+      "verdict": "pass"
+    }
+  },
+  "daemon": {
+    "daemon_version": "0.1.0",
+    "first_start_ms": 7.258625,
+    "reads": {
+      "get_resource": {
+        "max_us": 1071.333,
+        "p50_us": 78.209,
+        "p95_us": 111.541,
+        "p99_us": 143.958,
+        "samples": 20000
+      },
+      "get_resource_absent": {
+        "max_us": 145.0,
+        "p50_us": 46.833,
+        "p95_us": 66.292,
+        "p99_us": 81.25,
+        "samples": 20000
+      },
+      "get_resource_denied": {
+        "max_us": 178.334,
+        "p50_us": 48.333,
+        "p95_us": 67.125,
+        "p99_us": 82.667,
+        "samples": 20000
+      },
+      "list_resources_page_50": {
+        "max_us": 1775.083,
+        "p50_us": 1282.709,
+        "p95_us": 1468.5,
+        "p99_us": 1560.542,
+        "samples": 2000
+      },
+      "resolve_path": {
+        "max_us": 203.375,
+        "p50_us": 82.833,
+        "p95_us": 108.084,
+        "p99_us": 139.125,
+        "samples": 20000
+      }
+    },
+    "restart": {
+      "count": 5,
+      "max_ms": 7.165209,
+      "median_ms": 5.855583,
+      "min_ms": 5.247333,
+      "wal_bytes_at_kill": [
+        8157632,
+        8157632,
+        8157632,
+        8157632,
+        8157632
+      ]
+    },
+    "rss_after_reads_kib": 14768,
+    "rss_loaded_kib": 8784
+  },
+  "environment": {
+    "build_profile": "release",
+    "cores": 14,
+    "cpu": "Apple M3 Max",
+    "memory": "36 GiB",
+    "opt_level": "3",
+    "os": "macOS 27.3.1",
+    "revision": "v1.3.0-alpha.1-798-ge5df5c8f5",
+    "sqlite": "3.55.0",
+    "target": "aarch64-apple-darwin",
+    "toolchain": "rustc 1.98.0 (88d9e12ae 2026-08-18)"
+  },
+  "ingest": {
+    "change": {
+      "batches": 112,
+      "commit": {
+        "max_us": 50988.458,
+        "p50_us": 33868.375,
+        "p95_us": 46017.75,
+        "p99_us": 49988.083,
+        "samples": 112
+      },
+      "resource_observations": 38427,
+      "resource_observations_per_second": 9490.347328759924,
+      "seconds": 4.049061501,
+      "updates": 110175,
+      "updates_per_second": 27210.009028707023
+    },
+    "durability": {
+      "checkpoint_fullfsync": true,
+      "fullfsync": true,
+      "journal_mode": "wal",
+      "synchronous": "FULL"
+    },
+    "files": {
+      "store_bytes": 124325888,
+      "wal_bytes": 8157632
+    },
+    "load": {
+      "batches": 160,
+      "commit": {
+        "max_us": 28833.666,
+        "p50_us": 10808.833,
+        "p95_us": 21765.083,
+        "p99_us": 23013.875,
+        "samples": 160
+      },
+      "resource_observations": 11080,
+      "resource_observations_per_second": 5459.012352765485,
+      "seconds": 2.029671172,
+      "updates": 160000,
+      "updates_per_second": 78830.50328903228
+    },
+    "position": 60510,
+    "process_rss_kib": 30320,
+    "replay": {
+      "batches": 160,
+      "commit": {
+        "max_us": 23139.458,
+        "p50_us": 8867.375,
+        "p95_us": 18100.542,
+        "p99_us": 22747.833,
+        "samples": 160
+      },
+      "resource_observations": 11080,
+      "resource_observations_per_second": 6627.837456997635,
+      "seconds": 1.671736833,
+      "updates": 160000,
+      "updates_per_second": 95708.8441443702
+    },
+    "scope_id": "ks_01mbas1rh1eef8nqc8xsdfa7d0"
+  },
+  "load_average": {
+    "end": "8.41 67.68 150.75",
+    "start": "9.85 72.04 154.23"
+  },
+  "profile": {
+    "batch": 1000,
+    "change_fraction": 0.25,
+    "change_rounds": 4,
+    "interfaces": 10,
+    "nodes": 1000,
+    "seed": 1262568527,
+    "unsafe_no_sync": false
+  },
+  "verified": {
+    "batches_acknowledged": 432,
+    "batches_durable": 432,
+    "batches_sent_in_full_run": 432,
+    "properties_compared": 160000,
+    "resources": 11000
+  }
+}
