@@ -30,7 +30,8 @@ def main():
                    'docs/private.md', 'lib/private.php', '.env', '.git/config',
                    'composer.json', 'composer.lock', 'package.json', 'package-lock.json',
                    'phpunit-symfony.xml', 'mise.toml', 'include/config.php',
-                   'include/vendor/private.php', 'cache/private.php']
+                   'include/vendor/private.php', 'cache/private.php',
+                   'graphd/gen/php/private.php']
         for relative in private:
             path = stage / relative
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -86,7 +87,7 @@ def main():
             else:
                 raise RuntimeError('Nginx/PHP fixture did not become ready')
             denied = private + tools + ['tools/dependencies/install-legacy.php/extra',
-                       '%74ools/dependencies/install-legacy.php', 'config', 'src', 'var', 'tools',
+                       '%74ools/dependencies/install-legacy.php', 'config', 'src', 'var', 'tools', 'graphd',
                        'include/vendor/private.php/extra', 'does-not-exist.php']
             for path in denied:
                 status, body = request(path)

@@ -1,0 +1,935 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Kadupul Graph acceptance harness. See docs/graph/testing.md.
+
+    acceptance phase1              the whole phase 1 check
+    acceptance phase1 --partial    only what needs no daemon or PHP module
+    acceptance phase1 --self-test  prove that the assertions can fail
+"""
+
+import argparse
+import copy
+import datetime
+import json
+import os
+import pathlib
+import re
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import time
+import urllib.parse
+import uuid
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "lib"))
+import kgassert as a
+import kgcommon as kg
+import kgstack
+from kgreview import ReviewSteps, lifecycle
+from kgrun import EXPECTED, HERE, LIST_PATH, Stack
+
+RESULT = HERE / "out/phase1-result.json"
+DAEMON_STEPS = [
+    "build kadupul-graphd", "start the daemon and check socket modes",
+    "console: status, scopes, source, grants", "ingest and read through /v1",
+    "read position and time selection on every route", "no network listener",
+    "advertised models", "access control",
+    "edge values, unmodeled properties, deny and no-realm accounts",
+    "source changes, dropped stream, abandoned partial snapshot, deletes",
+    "kill -9 and restart", "store write lock", "read socket refuses GraphAdmin",
+    "refusal to start with open directories",
+    "apparent roots, scope moves, history, page tokens and filters",
+    "setting names and target identity", "TLS and credential refusals",
+    "secret scan of daemon output, command output and responses",
+]
+
+
+# ---------------------------------------------------------------- self-test
+
+def self_test(expected):
+    """Every assertion function must accept a right answer and refuse a wrong one."""
+    sample = json.loads((HERE / "expected/selftest-response.json").read_text())
+    good, gone = sample["resource"], sample["deleted"]
+    wanted = expected["interfaces"]["Ethernet1"]
+
+    def named(name, facet="OBSERVED_STATE"):
+        return next(p for p in wanted["properties"]
+                    if p["name"] == name and p["facet"] == facet)
+
+    oper = named("oper-status")
+    down = expected["changes"]["operDown"]
+    removed = expected["changes"]["deleteLeaf"]["property"]
+    not_found = (404, json.dumps(sample["notFound"]).encode())
+    visible = (200, json.dumps(good).encode())
+    nothing = json.dumps({"resources": [], "nextPageToken": ""}).encode()
+    one = json.dumps({"resources": [good]}).encode()
+
+    def mutated(change):
+        clone = copy.deepcopy(good)
+        change(clone)
+        return clone
+
+    def set_value(name, facet, value):
+        def change(resource):
+            for item in resource["properties"]:
+                if item["name"] == name and item["facet"] == facet:
+                    item["value"] = value
+        return mutated(change)
+
+    positives = [(f"accepts {p['name']} {p['facet']}", a.property_is(good, p))
+                 for p in wanted["properties"]]
+    positives += [
+        ("accepts the path", a.equal(wanted["path"], good["path"])),
+        ("finds the resource id", a.truthy(a.resource_id(good), "an id", a.resource_id(good))),
+        ("finds the parent id", a.truthy(a.parent_id(good), "an id", a.parent_id(good))),
+        ("accepts a deleted property", a.property_is(gone, removed)),
+        ("accepts no counters", a.no_property_named(good, expected["forbiddenProperties"])),
+        ("accepts the source time",
+         a.effective_time_is(good, oper, "2026-06-01T12:00:00Z")),
+        ("accepts identical 404s", a.hidden_like_absent(not_found, not_found)),
+        ("accepts an empty list", a.empty_list(200, nothing)),
+        ("accepts clean output", a.contains_none([("log", b"fine")], ["s3cret"])),
+        ("accepts mode 0660", a.socket_mode(0o660)),
+        ("accepts a newer revision", a.newer_revision({"revision": "2"}, {"revision": "3"})),
+        ("accepts a refusal", a.error_status(*not_found, 404, "NOT_FOUND")),
+    ]
+
+    controls = [
+        ("expected oper-status flipped", a.property_is(good, dict(oper, value="DOWN"))),
+        ("configured MTU served as observed",
+         a.property_is(set_value("mtu", "OBSERVED_STATE", "9214"), named("mtu"))),
+        ("uint64 as a JSON number",
+         a.property_is(set_value("mtu", "OBSERVED_STATE", 9000), named("mtu"))),
+        ("boolean as a string",
+         a.property_is(set_value("enabled", "OBSERVED_STATE", "true"), named("enabled"))),
+        ("property missing", a.property_is(good, dict(oper, name="no-such"))),
+        ("state PRESENT where DELETED is required", a.property_is(good, removed)),
+        ("deleted property that keeps a value",
+         a.property_is({"properties": [dict(gone["properties"][0], value="stale")]}, removed)),
+        ("two entries for one property",
+         a.property_is(mutated(lambda r: r["properties"].append(next(
+             p for p in r["properties"] if p["name"] == oper["name"]))), oper)),
+        ("path not percent-encoded",
+         a.equal(expected["interfaces"]["Ethernet1/2"]["path"],
+                 "site-a:nodes/sw1/interfaces/Ethernet1/2")),
+        ("a counter served as a property",
+         a.no_property_named(mutated(lambda r: r["properties"].append(
+             {"name": "in-octets", "facet": "OBSERVED_STATE"})),
+             expected["forbiddenProperties"])),
+        ("effective time one second off",
+         a.effective_time_is(good, oper, down["effectiveTime"])),
+        ("operator-b sees the resource", a.hidden_like_absent(visible, not_found)),
+        ("hidden 404 differs from absent 404",
+         a.hidden_like_absent((404, not_found[1] + b" "), not_found)),
+        ("hidden resource is 403",
+         a.hidden_like_absent((403, not_found[1]), not_found)),
+        ("operator-b gets a non-empty list", a.empty_list(200, one)),
+        ("a leaked password", a.contains_none([("log", b"pw=s3cret")], ["s3cret"])),
+        ("socket mode 0666", a.socket_mode(0o666)),
+        ("revision unchanged", a.newer_revision({"revision": "3"}, {"revision": "3"})),
+        ("request served without a token", a.error_status(*visible, 401, "UNAUTHENTICATED")),
+    ]
+
+    empty = (200, b'{"resources":[],"nextPageToken":null,"readMetadata":{"position":"4"}}')
+    later = (200, b'{"resources":[],"nextPageToken":null,"readMetadata":'
+                  b'{"position":"5","effectiveTime":"2027-01-01T00:00:01Z"}}')
+    refused = (400, b'{"error":{"code":400,"status":"INVALID_ARGUMENT"}}')
+    positives += [
+        ("accepts responses without the name", a.names_absent([("get", b"ks_1/deep")], ["region"])),
+        ("accepts two empty lists", a.same_empty_list("resources", empty, later)),
+        ("accepts a refused token", a.token_refused(*refused)),
+    ]
+    controls += [
+        ("an ancestor name in a response",
+         a.names_absent([("get", b'{"path":"Region/deep"}')], ["region"])),
+        ("no responses to search", a.names_absent([], ["region"])),
+        ("a hidden filter that returns a resource",
+         a.same_empty_list("resources", (200, one), empty)),
+        ("two lists alike but not empty",
+         a.same_empty_list("resources", (200, one), (200, one))),
+        ("a hidden filter refused where an absent one is empty",
+         a.same_empty_list("resources", (403, empty[1]), empty)),
+        ("a warning only for the hidden filter", a.same_empty_list(
+            "resources", (200, empty[1].replace(b'"position"', b'"warnings":["X"],"position"')),
+            empty)),
+        ("a stale token accepted", a.token_refused(200, empty[1])),
+        ("a stale token answered by a server error", a.token_refused(500, refused[1])),
+        ("a name path where identifiers are required",
+         a.equal("ks_1/ks_2/deep:nodes/sw2", "region/campus/deep:nodes/sw2")),
+    ]
+
+    more_positives, more_controls = review_self_test()
+    positives += more_positives
+    controls += more_controls
+
+    wrong = 0
+    for label, (ok, _, _) in positives:
+        print(f"{'PASS' if ok else 'FAIL'} [SELF] {label}")
+        wrong += not ok
+    for label, (ok, _, _) in controls:
+        print(f"{'PASS' if not ok else 'FAIL'} [CONTROL] {label}: the assertion "
+              f"{'failed as it must' if not ok else 'wrongly passed'}")
+        wrong += ok
+    print(f"self-test: {len(positives)} right answers, {len(controls)} negative controls, "
+          f"{wrong} wrong outcomes")
+    return 1 if wrong or not controls else 0
+
+
+def review_self_test():
+    """The assertions of the first review round: right answers and wrong ones."""
+    def body(value):
+        return json.dumps(value).encode()
+
+    meta = {"position": "4", "effectiveTime": "2026-06-01T12:00:00Z",
+            "knownAt": "2026-06-01T12:00:00.5Z"}
+    models = [{"name": "m", "organization": "o", "version": "1"}]
+    advert = {"advertisedModels": models, "advertisedTime": "2027-01-01T00:00:05Z"}
+    refusal = {"lastRefusal": "enum member: openconfig.interfaces/Interface oper-status"}
+    names = ["openconfig.interfaces/Interface", "oper-status"]
+    denied = json.dumps({"error": {"status": "INVALID_ARGUMENT",
+                                   "message": "source.credential_ref is wrong"}})
+    scope = {"id": "ks_" + "0" * 26, "displayName": "deep", "kind": "site",
+             "path": "deep", "parent": None}
+    warning = b'{"level":"WARN","fields":{"message":"store commit failed"}}'
+    same = {"a": ["ACTIVE", 3]}
+    listing = {"resources": [], "readMetadata": {"knownAt": "2026-06-01T12:00:00Z"}}
+    later = {"resources": [], "readMetadata": {"knownAt": "2026-06-01T12:00:09Z"}}
+
+    # The two observers of a process, against processes of known shape.
+    environment = dict(os.environ, KG_SELF_READ="1")
+    environment.pop("KG_SELF_ADMIN", None)
+    child = subprocess.Popen(
+        [sys.executable, "-c", "import time; print(1, flush=True); time.sleep(60)"],
+        env=environment, stdout=subprocess.PIPE)
+    try:
+        child.stdout.readline()
+        seen = kg.process_environment(child.pid)
+    finally:
+        child.kill()
+        child.wait()
+        child.stdout.close()
+    before = kg.listening_sockets(os.getpid())
+    with socket.socket() as tcp, socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp:
+        tcp.bind(("127.0.0.1", 0))
+        tcp.listen()
+        udp.bind(("127.0.0.1", 0))
+        during = kg.listening_sockets(os.getpid())
+
+    positives = [
+        ("accepts an OpenAPI document", a.openapi(200, body({"openapi": "3.1", "paths": {"/": {}}}))),
+        ("reads a real process environment",
+         a.environment(seen, ["KG_SELF_READ"], ["KG_SELF_ADMIN"])),
+        ("sees no listener before one exists", a.sockets(before, 0)),
+        ("sees a TCP listener and a UDP socket", a.sockets(during, 2)),
+        ("accepts a DEBUG line", a.debug_logged(b'{"level":"DEBUG"}')),
+        ("accepts a refused start", a.refused_start(1, False)),
+        ("accepts the stated refusal",
+         a.refused_because(2, denied, ["INVALID_ARGUMENT"], "credential_ref")),
+        ("accepts complete read metadata", a.read_metadata(200, body({"readMetadata": meta}))),
+        ("accepts the advertised models", a.advertised_models(advert, models)),
+        ("accepts a count in a string", a.unmodeled_count({"unmodeledProperties": "2"}, 2)),
+        ("accepts a refusal without the value", a.refusal_names(refusal, names, "MAINT")),
+        ("accepts a locked store", a.store_writable(
+            {"storeWritable": False, "storeError": "locked"}, False)),
+        ("accepts a recovered store", a.store_writable(
+            {"storeWritable": True, "storeError": ""}, True)),
+        ("accepts a store warning", a.warned(warning)),
+        ("accepts a complete scope",
+         a.scope_is(200, body(scope), scope["id"], "deep", "site", "deep")),
+        ("accepts unchanged resources", a.unchanged(same, dict(same))),
+        ("ignores knownAt between two empty lists",
+         a.same_empty_list("resources", (200, body(listing)), (200, body(later)))),
+    ]
+    controls = [
+        ("a timeout page answered with 200", a.openapi(200, b"Fatal error: time exceeded")),
+        ("the web process holds the admin socket",
+         a.environment(seen + " KG_SELF_ADMIN=/x", ["KG_SELF_READ"], ["KG_SELF_ADMIN"])),
+        ("an environment that was not read", a.environment("", ["KG_SELF_READ"], [])),
+        ("a daemon that listens", a.sockets(during, 0)),
+        ("only info lines", a.debug_logged(b'{"level":"INFO"}')),
+        ("a daemon that starts anyway", a.refused_start(None, True)),
+        ("a daemon that exits zero", a.refused_start(0, False)),
+        ("an accepted command", a.refused_because(0, denied, ["INVALID_ARGUMENT"], "credential_ref")),
+        ("refused for another reason",
+         a.refused_because(2, denied, ["INVALID_ARGUMENT"], "community")),
+        ("no read metadata", a.read_metadata(200, body({"resourceTypes": []}))),
+        ("metadata without a time selection",
+         a.read_metadata(200, body({"readMetadata": {"position": "4"}}))),
+        ("models that were dropped", a.advertised_models({"advertisedTime": "2027-01-01T00:00:05Z"}, models)),
+        ("another version", a.advertised_models(advert, [dict(models[0], version="2")])),
+        ("a count that is missing", a.unmodeled_count({}, 0)),
+        ("a refusal that holds the value",
+         a.refusal_names({"lastRefusal": " ".join(names) + " MAINT"}, names, "MAINT")),
+        ("no refusal at all", a.refusal_names({}, names, "MAINT")),
+        ("a locked store reported writable", a.store_writable({"storeWritable": True}, False)),
+        ("no writable field", a.store_writable({}, False)),
+        ("an unrelated warning", a.warned(b'{"level":"WARN","fields":{"message":"slow"}}')),
+        ("a scope that names its parent", a.scope_is(
+            200, body(dict(scope, parent="graph/scopes/x")), scope["id"], "deep", "site", "deep")),
+        ("a scope path with an extra segment", a.scope_is(
+            200, body(dict(scope, path="x/deep")), scope["id"], "deep", "site", "deep")),
+        ("a deleted resource", a.unchanged(same, {"a": ["DELETED", 4]})),
+        ("a revived resource", a.unchanged(same, {"a": ["ACTIVE", 5]})),
+        ("nothing compared", a.unchanged({}, {})),
+    ]
+    return positives, controls
+
+
+# ------------------------------------------------------------------ the run
+
+class Run(ReviewSteps, Stack):
+    # Steps common to both modes.
+
+    def drive(self):
+        """Partial mode: the scenario's changes are accepted by the simulator."""
+        for name, change in self.expected["changes"].items():
+            reply = self.sim.command(**change["command"])
+            self.check("P1-DRIVE", f"the simulator applies {name}",
+                       a.equal(change["command"]["timestamp_ns"], reply["time_ns"]))
+        for command in ({"cmd": "drop_streams"}, {"cmd": "withhold_sync", "entries": 1}):
+            self.sim.command(**command)
+        self.check("P1-DRIVE", "the simulator counts the RPCs it served",
+                   a.equal(0, self.sim.stats()["subscribe"]))
+
+    # Steps that need the daemon and the PHP module.
+
+    def reads(self):
+        wanted = self.expected["interfaces"]
+
+        def listed_when_complete():
+            got = self.interfaces()
+            return got if set(wanted) <= set(got) else None
+
+        found = kg.wait_for(
+            "both interfaces in operator-a's list",
+            listed_when_complete, timeout=90, interval=1)
+        self.check("P1-READ", "operator-a lists exactly the two interfaces",
+                   a.equal(sorted(wanted), sorted(found)))
+        self.ids = {}
+        parents = set()
+        for name, want in wanted.items():
+            identifier = a.resource_id(found[name])
+            self.check("P1-ID", f"{name} has an opaque kr_ identifier",
+                       a.truthy(identifier, "kr_ and 26 characters", found[name]))
+            self.ids[name] = identifier
+            got = self.resource(identifier)
+            self.check("P1-READ", f"{name} by id is the same resource",
+                       a.equal(identifier, a.resource_id(got)))
+            self.check("P1-READ", f"{name} type",
+                       a.equal(self.expected["type"], got.get("type")))
+            self.check("P1-READ", f"{name} displayName", a.equal(name, got.get("displayName")))
+            self.check("P1-PATH", f"{name} path", a.equal(want["path"], got.get("path")))
+            self.check("P1-LIFE", f"{name} lifecycle",
+                       a.equal(want["lifecycle"], a.bare(got.get("lifecycle"), "LIFECYCLE_")))
+            for prop in want["properties"]:
+                self.check("P1-PROP", f"{name} {prop['name']} ({prop['facet']})",
+                           a.property_is(got, prop))
+            self.check("P1-PROP", f"{name} has no counter properties", a.no_property_named(
+                got, self.expected["forbiddenProperties"]))
+            parents.add(a.parent_id(got))
+            resolved = self.get_json(
+                "operator-a", "/v1/graph/resources:resolve?path="
+                + urllib.parse.quote(want["path"], safe=""))
+            self.check("P1-PATH", f"{name} resolves by path to the same id",
+                       a.equal(identifier, a.resource_id(resolved.get("resource", resolved))))
+        self.check("P1-READ", "both interfaces have one parent",
+                   a.truthy(len(parents) == 1 and None not in parents, 1, sorted(map(str, parents))))
+        node = self.resource(parents.pop())
+        self.node_id = a.resource_id(node)
+        self.check("P1-READ", "the parent is the network node sw1",
+                   a.equal(["ietf.network/Node", "sw1"],
+                           [node.get("type"), node.get("displayName")]))
+
+    def access(self):
+        absent = self.get("operator-b", f"/v1/graph/resources/{self.absent_id()}")
+        for label, identifier in (*self.ids.items(), ("the node", self.node_id)):
+            hidden = self.get("operator-b", f"/v1/graph/resources/{identifier}")
+            self.check("P1-ACCESS", f"operator-b gets for {label} what an absent id gets",
+                       a.hidden_like_absent(hidden, absent))
+        for name, want in self.expected["interfaces"].items():
+            quoted = urllib.parse.quote(want["path"], safe="")
+            hidden = self.get("operator-b", f"/v1/graph/resources:resolve?path={quoted}")
+            missing = self.get("operator-b",
+                               f"/v1/graph/resources:resolve?path={quoted}-absent")
+            self.check("P1-ACCESS", f"operator-b cannot resolve the path of {name}",
+                       a.hidden_like_absent(hidden, missing))
+        self.check("P1-ACCESS", "operator-b lists nothing",
+                   a.empty_list(*self.get("operator-b", LIST_PATH)))
+        self.check("P1-AUTHN", "a graph read without a token is refused", a.error_status(
+            *self.get(None, LIST_PATH), 401, "UNAUTHENTICATED"))
+
+    def await_property(self, identifier, wanted):
+        def probe():
+            got = self.resource(identifier)
+            return got if a.property_is(got, wanted)[0] else None
+        try:
+            return kg.wait_for(f"{wanted['name']} to be {wanted.get('value', wanted['state'])}",
+                               probe, timeout=60, interval=0.5)
+        except TimeoutError:
+            # Let the assertion report what is served instead.
+            return self.resource(identifier)
+
+    def change(self, name):
+        change = self.expected["changes"][name]
+        identifier = self.ids[change["interface"]]
+        before = self.resource(identifier)
+        self.sim.command(**change["command"])
+        after = self.await_property(identifier, change["property"])
+        self.check("P1-INGEST", f"{name}: the new value is served",
+                   a.property_is(after, change["property"]))
+        self.check("P1-REV", f"{name}: the revision is newer", a.newer_revision(before, after))
+        self.check("P1-LIFE", f"{name}: the resource stays ACTIVE",
+                   a.equal("ACTIVE", lifecycle(after)))
+        if "effectiveTime" in change:
+            self.check("P1-TIME", f"{name}: effectiveTime is the source timestamp",
+                       a.effective_time_is(after, change["property"], change["effectiveTime"]))
+        return after
+
+    def streams(self):
+        return self.sim.stats()["subscribe_stream"]
+
+    def reconnect(self, command):
+        before = self.streams()
+        self.sim.command(**command)
+        kg.wait_for("the connector to subscribe again", lambda: self.streams() > before,
+                    timeout=90)
+
+    def still_there(self, why):
+        time.sleep(3)
+        got = self.interfaces()
+        self.check("P1-NODELETE", f"{why}: both interfaces keep their ids and stay ACTIVE",
+                   a.equal(
+                       {n: [i, "ACTIVE"] for n, i in sorted(self.ids.items())},
+                       {n: [a.resource_id(r), a.bare(r.get("lifecycle"), "LIFECYCLE_")]
+                        for n, r in sorted(got.items())}))
+
+    def lifecycles(self):
+        """[lifecycle, revision] of each resource, read by identifier."""
+        state = {}
+        for name, identifier in sorted(self.ids.items()):
+            got = self.resource(identifier)
+            state[name] = [lifecycle(got), a.revision(got)]
+        return state
+
+    def abandoned_snapshot(self):
+        """Nothing may be deleted when a partial snapshot is given up.
+
+        The target refuses every new subscription while this is checked, so no
+        resynchronization can bring back what a wrong delete removed.
+        """
+        self.sim.command(cmd="withhold_sync", entries=1)
+        self.reconnect({"cmd": "drop_streams"})
+        time.sleep(3)
+        before = self.lifecycles()
+        refused = self.sim.stats()["refused"]
+        self.sim.command(cmd="refuse_subscribe", refuse=True)
+        try:
+            self.sim.command(cmd="drop_streams")
+
+            def degraded():
+                status = self.source_status("sw1")
+                return "DEGRADED" in str(status.get("phase", "")).upper() and \
+                    self.sim.stats()["refused"] > refused
+
+            try:
+                kg.wait_for("the source to degrade", degraded, timeout=60, interval=0.2)
+                seen = True
+            except TimeoutError:
+                seen = False
+            self.check("P1-NODELETE", "the abandoned snapshot leaves the source DEGRADED",
+                       a.truthy(seen, "DEGRADED and a refused subscription", seen))
+            time.sleep(3)
+            self.check("P1-NODELETE", "the abandoned snapshot changes no lifecycle or revision",
+                       a.unchanged(before, self.lifecycles()))
+            self.check("P1-NODELETE", "the list still holds both interfaces",
+                       a.equal(sorted(self.ids), sorted(self.interfaces())))
+        finally:
+            streams = self.streams()
+            self.sim.command(cmd="refuse_subscribe", refuse=False)
+        kg.wait_for("the connector to subscribe again", lambda: self.streams() > streams,
+                    timeout=90)
+        self.still_there("after resynchronization")
+
+    def changes(self):
+        self.change("operDown")
+        self.reconnect({"cmd": "drop_streams"})
+        self.still_there("after a dropped stream")
+        self.abandoned_snapshot()
+
+        leaf = self.expected["changes"]["deleteLeaf"]
+        after = self.change("deleteLeaf")
+        self.check("P1-FACET", "deleting the configured leaf leaves the observed one",
+                   a.property_is(after, leaf["untouched"]))
+
+        gone = self.expected["changes"]["deleteInterface"]
+        identifier = self.ids[gone["interface"]]
+        before = self.resource(identifier)
+        self.sim.command(**gone["command"])
+
+        def deleted():
+            got = self.resource(identifier)
+            return got if a.bare(got.get("lifecycle"), "LIFECYCLE_") == "DELETED" else None
+
+        try:
+            after = kg.wait_for("the interface to be DELETED", deleted, timeout=60)
+        except TimeoutError:
+            after = self.resource(identifier)
+        self.check("P1-LIFE", "an explicitly deleted interface has lifecycle DELETED",
+                   a.equal(gone["lifecycle"], a.bare(after.get("lifecycle"), "LIFECYCLE_")))
+        self.check("P1-REV", "deleteInterface: the revision is newer",
+                   a.newer_revision(before, after))
+        self.check("P1-LIFE", "the list no longer includes the deleted interface",
+                   a.equal(["Ethernet1"], sorted(self.interfaces())))
+        self.late_deletes()
+
+    def served(self):
+        """What a restart must not change, and the read position."""
+        state = {}
+        for name, identifier in sorted(self.ids.items()):
+            got = self.resource(identifier)
+            state[name] = {
+                "id": a.resource_id(got), "path": got.get("path"),
+                "lifecycle": got.get("lifecycle"), "revision": a.revision(got),
+                "properties": sorted(
+                    [n, f, p.get("state"), json.dumps(a.plain(p.get("value")))]
+                    for (n, f), p in a.properties(got).items()),
+            }
+        return state, a.position(self.get_json("operator-a", LIST_PATH))
+
+    def restart(self):
+        before, position = self.served()
+        self.check("P1-DUR", "a read reports its change position",
+                   a.truthy(position, "a positive integer", position))
+        # The second target's change is made and served before the kill.
+        streams = self.streams()
+        self.main.kill()
+        self.main.start()
+        kg.wait_for("the API after the restart",
+                    lambda: self.get("operator-a", LIST_PATH)[0] == 200, timeout=60)
+        after, later = self.served()
+        # The revision may grow when the resynchronization records something.
+        for name in before:
+            for key in ("id", "path", "lifecycle", "properties"):
+                self.check("P1-DUR", f"after kill -9, {name} has the same {key}",
+                           a.equal(before[name][key], after[name][key]))
+            self.check("P1-DUR", f"after kill -9, {name}'s revision did not go back",
+                       a.truthy(after[name]["revision"] >= before[name]["revision"],
+                                before[name]["revision"], after[name]["revision"]))
+        self.check("P1-DUR", "the read position did not go backwards",
+                   a.truthy(later is not None and later >= position, position, later))
+        self.edge_values("after kill -9")
+        self.advertised("after kill -9")
+        kg.wait_for("the connector to resume", lambda: self.streams() > streams, timeout=90)
+        self.change("afterRestart")
+
+    def admin_boundary(self):
+        method = "/kadupul.graph.v1.GraphAdmin/GetStatus"
+        self.check("P1-SEC-ADMIN", "the admin socket serves GraphAdmin (control)",
+                   a.equal(0, self.admin_answers(method, self.main.admin_socket)))
+        status = self.admin_answers(method, self.main.read_socket)
+        self.check("P1-SEC-ADMIN", "the read socket refuses GraphAdmin",
+                   a.truthy(status in (7, 12), "UNIMPLEMENTED or PERMISSION_DENIED", status))
+
+    def refusals(self):
+        """A second daemon, alone with the simulator, that must never get in."""
+        self.main.stop()
+        daemon = kgstack.Daemon(self.daemon_binary, self.work / "neg", "graphd-neg")
+        self.cleanups.append(daemon.stop)
+        daemon.credential(daemon.credentials / "gnmi/sw1.toml", self.sim, self.sim.other_ca)
+        # Valid credentials just outside credentials_dir: following the path
+        # would work, and would show in the simulator's counters.
+        good_ca = self.sim.ca.read_text()
+        kg.write_secret(daemon.credentials / "gnmi/good-ca.pem", good_ca)
+        daemon.write_credential(daemon.directory / "outside.toml", self.sim,
+                                "gnmi/good-ca.pem")
+        os.symlink(daemon.directory / "outside.toml", daemon.credentials / "gnmi/link.toml")
+        # Right in everything but their mode: a group-readable credential file,
+        # and a good one that names a group-readable CA.
+        open_file = daemon.credentials / "gnmi/open.toml"
+        daemon.write_credential(open_file, self.sim, "gnmi/good-ca.pem")
+        open_file.chmod(0o640)
+        open_ca = daemon.credentials / "gnmi/open-ca.pem"
+        kg.write_secret(open_ca, good_ca)
+        open_ca.chmod(0o604)
+        daemon.write_credential(daemon.credentials / "gnmi/names-open-ca.toml", self.sim,
+                                "gnmi/open-ca.pem")
+        daemon.start()
+        env = daemon.environment
+        scope = re.search(rf"ks_{a.ID}", json.dumps(self.app.console_json(
+            "kadupul:graph:scope:create", "--name=neg", "--kind=site", "--json",
+            env=env))).group(0)
+        before = self.sim.stats()
+        self.upsert("sw1", "file:gnmi/sw1.toml", scope, env=env)
+        done = self.upsert("escape", "file:../outside.toml", scope, env=env, check=False)
+        self.check("P1-SEC-CRED", "a reference that leaves credentials_dir is refused for that",
+                   a.refused_because(done.returncode, done.stdout + done.stderr,
+                                     ["INVALID_ARGUMENT"], "credential_ref"))
+        accepted = ["escape"] if done.returncode == 0 else []
+        # These references are well formed; only loading them can refuse them.
+        for name, ref in (("escape-link", "file:gnmi/link.toml"),
+                          ("open-file", "file:gnmi/open.toml"),
+                          ("open-ca", "file:gnmi/names-open-ca.toml")):
+            self.upsert(name, ref, scope, env=env)
+            accepted.append(name)
+
+        def degraded(name):
+            got = self.source_status(name, env=env)
+            return got if "DEGRADED" in str(got.get("phase", "")).upper() else None
+
+        def error_class(got):
+            return got.get("lastError") or got.get("last_error") or got.get("errorClass")
+
+        for name in ["sw1", *accepted]:
+            try:
+                got = kg.wait_for(f"{name} to degrade", lambda n=name: degraded(n), timeout=60)
+            except TimeoutError:
+                got = self.source_status(name, env=env)
+            self.check("P1-SEC-CRED", f"source {name} is DEGRADED",
+                       a.truthy("DEGRADED" in str(got.get("phase", "")).upper(),
+                                "DEGRADED", got.get("phase")))
+            if name == "sw1":
+                self.check("P1-SEC-TLS", "the error class of an untrusted certificate is tls",
+                           a.equal("tls", error_class(got)))
+            else:
+                self.check("P1-SEC-CRED", f"the error class of {name} is credentials",
+                           a.equal("credentials", error_class(got)))
+        time.sleep(5)
+        after = self.sim.stats()
+        for key in ("capabilities", "subscribe", "get", "auth_failures"):
+            self.check("P1-SEC-TLS", f"no {key} RPC reached the simulator",
+                       a.equal(before[key], after[key]))
+        got = self.app.console_json("kadupul:graph:status", "--json", env=env)
+        # Protobuf JSON leaves out a zero count, so require a ready status too.
+        count = got.get("resourceCount", got.get("resource_count", 0))
+        self.check("P1-SEC-TLS", "the daemon ingested nothing",
+                   a.equal([True, 0], [got.get("ready"), int(count)]))
+        daemon.stop()
+
+    # Contract, "Administrative scopes and access", rules 7 to 10.
+
+    def scope(self, name, parent=None):
+        arguments = [f"--name={name}", "--kind=site", "--json"]
+        if parent:
+            arguments.append(f"--parent={parent}")
+        created = self.app.console_json("kadupul:graph:scope:create", *arguments)
+        found = re.search(rf"ks_{a.ID}", json.dumps(created.get("scope", created)))
+        if not found:
+            raise RuntimeError(f"scope {name} was not created: {created}")
+        return found.group(0)
+
+    def move(self, scope, parent):
+        self.app.console("kadupul:graph:scope:move", scope, f"--parent={parent}", "--json")
+
+    def grant(self, user, scope):
+        self.app.console("kadupul:graph:grant:add", f"--user={user}",
+                         f"--scope={scope}", "--json")
+
+    def seen(self, who, identifier):
+        """(id, path) of a resource as this account reads it, or (None, status)."""
+        status, body = self.get(who, f"/v1/graph/resources/{identifier}?includeAliases=true")
+        if status != 200:
+            return None, status
+        got = json.loads(body)
+        got = got.get("resource", got)
+        return a.resource_id(got), got.get("path")
+
+    def resolve(self, who, path):
+        quoted = urllib.parse.quote(path, safe="")
+        return self.get(who, f"/v1/graph/resources:resolve?path={quoted}")
+
+    def read_at(self, who, identifier, **selection):
+        """(status, id, path, aliases) at a time selection."""
+        query = urllib.parse.urlencode(dict(selection, includeAliases="true"))
+        status, body = self.get(who, f"/v1/graph/resources/{identifier}?{query}")
+        got = json.loads(body) if status == 200 else {}
+        got = got.get("resource", got)
+        return [status, a.resource_id(got), got.get("path"), got.get("aliases")]
+
+    def resolved_id(self, who, path):
+        status, body = self.resolve(who, path)
+        got = json.loads(body) if status == 200 else {}
+        return [status, a.resource_id(got.get("resource", got))]
+
+    def ingested_in(self, scope, names):
+        def listed():
+            status, body = self.get("operator-root", f"/v1/graph/resources?scope={scope}")
+            found = json.loads(body)["resources"] if status == 200 else []
+            by_name = {r.get("displayName"): a.resource_id(r) for r in found}
+            return by_name if names <= set(by_name) else None
+
+        return kg.wait_for(f"{sorted(names)} to be ingested", listed, timeout=90, interval=1)
+
+    def hidden_scopes(self):
+        tag = uuid.uuid4().hex[:8]
+        names = {k: f"zz-{k}-{tag}"
+                 for k in ("region", "campus", "deep", "holding", "east", "west", "twin")}
+        region = self.scope(names["region"])
+        campus = self.scope(names["campus"], region)
+        deep = self.scope(names["deep"], campus)
+        holding = self.scope(names["holding"])
+        for user in ("operator-c", "operator-d", "operator-j", "operator-root"):
+            self.account(user)
+        self.grant("operator-c", deep)
+        self.grant("operator-d", holding)
+        self.grant("operator-j", campus)
+        self.grant("operator-root", self.root_scope)
+        # The resources: another source on the simulator, two scopes down.
+        self.upsert("sw2", "file:gnmi/sw1.toml", deep, target="sw2")
+        ids = self.ingested_in(deep, {"sw2", "Ethernet1"})
+        node, interface = ids["sw2"], ids["Ethernet1"]
+        leaf = f"{names['deep']}:nodes/sw2"
+        full = f"{names['region']}/{names['campus']}/{leaf}"
+        under = {node: "", interface: "/interfaces/Ethernet1"}
+        above = [names["region"], names["campus"], region, campus]
+
+        # (a) The path starts at the apparent root; nothing above appears.
+        first = len(self.bodies)
+        for identifier, suffix in under.items():
+            what = suffix or "(node)"
+            self.check("P1-HIDE-A", f"operator-c's path starts at the granted scope {what}",
+                       a.equal((identifier, leaf + suffix), self.seen("operator-c", identifier)))
+        listed = self.get_json("operator-c", "/v1/graph/resources?includeAliases=true&pageSize=100")
+        self.check("P1-HIDE-A", "operator-c's list gives the same paths", a.equal(
+            {i: leaf + s for i, s in under.items()},
+            {a.resource_id(r): r.get("path") for r in listed["resources"]
+             if a.resource_id(r) in under}))
+        scopes = self.get_json("operator-c", "/v1/graph/scopes?pageSize=100")
+        self.check("P1-HIDE-A", "operator-c sees only the granted scope, at path of its name",
+                   a.equal([[deep, names["deep"], None]],
+                           [[a.find_id(s.get("id"), "ks"), s.get("path"), s.get("parent")]
+                            for s in scopes["scopes"]]))
+        self.check("P1-HIDE-A", "operator-c's scope read is complete",
+                   a.scope_is(*self.get("operator-c", f"/v1/graph/scopes/{deep}"),
+                              deep, names["deep"], "site", names["deep"]))
+
+        # (b) The given path resolves; nothing hidden is ever confirmed.
+        for identifier, suffix in under.items():
+            for form, root in (("name", names["deep"]), ("identifier", deep)):
+                self.check("P1-HIDE-B",
+                           f"operator-c resolves by apparent root {form} {suffix or '(node)'}",
+                           a.equal([200, identifier], self.resolved_id(
+                               "operator-c", f"{root}:nodes/sw2{suffix}")))
+        self.check("P1-HIDE-A", "no answer to operator-c holds a hidden ancestor's name or id",
+                   a.names_absent(self.bodies[first:], above))
+        nothing = self.resolve("operator-c", f"zz-nothing-{tag}/{leaf}")
+        for label, prefix in (("names", f"{names['region']}/{names['campus']}"),
+                              ("identifiers", f"{region}/{campus}"),
+                              ("the parent's name", names["campus"]),
+                              ("the parent's identifier", campus)):
+            self.check("P1-HIDE-B", f"a path with hidden {label} answers like nothing",
+                       a.hidden_like_absent(
+                           self.resolve("operator-c", f"{prefix}/{leaf}"), nothing))
+
+        # (c) The full view keeps the full path and names the same resource.
+        for identifier, suffix in under.items():
+            self.check("P1-HIDE-C", f"operator-root sees the full path {suffix or '(node)'}",
+                       a.equal((identifier, full + suffix),
+                               self.seen("operator-root", identifier)))
+            self.check("P1-HIDE-C", f"the full path resolves to the same id {suffix or '(node)'}",
+                       a.equal([200, identifier],
+                               self.resolved_id("operator-root", full + suffix)))
+
+        # (e) A filter naming something hidden is one naming nothing.
+        main_node = self.node_id
+        no_scope, no_resource = self.absent_id("ks"), self.absent_id("kr")
+        filters = [("resources", "resources", f"scope={region}", f"scope={no_scope}"),
+                   ("resources", "resources", f"scope={campus}&includeDescendantScopes=true",
+                    f"scope={no_scope}&includeDescendantScopes=true"),
+                   ("resources", "resources", f"scope={self.scopes['site-a']}",
+                    f"scope={no_scope}"),
+                   ("resources", "resources", f"parent={main_node}", f"parent={no_resource}"),
+                   ("scopes", "scopes", f"parent={region}", f"parent={no_scope}"),
+                   ("scopes", "scopes", f"parent={campus}", f"parent={no_scope}")]
+        for route, field, hidden, absent in filters:
+            self.check("P1-HIDE-E", f"operator-c: {route}?{hidden.split('=')[0]}=<hidden> is empty,"
+                       " as for an absent id", a.same_empty_list(
+                           field, self.get("operator-c", f"/v1/graph/{route}?{hidden}"),
+                           self.get("operator-c", f"/v1/graph/{route}?{absent}")))
+
+        # (d) A move changes access at once, no identifier, and not history.
+        absent = self.get("operator-d", f"/v1/graph/resources/{no_resource}")
+        for identifier in under:
+            self.check("P1-HIDE-D", "operator-d cannot see the resource before the move",
+                       a.hidden_like_absent(
+                           self.get("operator-d", f"/v1/graph/resources/{identifier}"), absent))
+            self.check("V-08a", "operator-j, granted the old parent, can see it before the move",
+                       a.equal(identifier, self.seen("operator-j", identifier)[0]))
+        before = {i: self.read_at("operator-root", i) for i in under}
+        time.sleep(1)
+        instant = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+        time.sleep(1)
+        self.move(deep, holding)
+        for identifier, suffix in under.items():
+            path = f"{names['holding']}/{leaf}{suffix}"
+            self.check("P1-HIDE-D", f"moved under a scope operator-d sees: same id {suffix}",
+                       a.equal((identifier, path), self.seen("operator-d", identifier)))
+            self.check("P1-HIDE-D", f"operator-c keeps id and path {suffix}",
+                       a.equal((identifier, leaf + suffix), self.seen("operator-c", identifier)))
+            self.check("P1-HIDE-D", f"operator-root sees the new path {suffix}",
+                       a.equal((identifier, path), self.seen("operator-root", identifier)))
+            self.check("V-08a", f"an account granted only the old parent is refused {suffix}",
+                       a.hidden_like_absent(
+                           self.get("operator-j", f"/v1/graph/resources/{identifier}"), absent))
+            for selection in ("effectiveTime", "knownAt"):
+                then = self.read_at("operator-root", identifier, **{selection: instant})
+                self.check("V-08a", f"{selection} before the move gives the old path, alias and id",
+                           a.equal([200, identifier, full + suffix, before[identifier][3]], then))
+        self.check("V-08a", "the interface has an alias to recover",
+                   a.truthy(before[interface][3], "one or more aliases", before[interface][3]))
+        self.move(deep, campus)
+        for identifier, suffix in under.items():
+            self.check("P1-HIDE-D", "moved back out of sight: operator-d loses access at once",
+                       a.hidden_like_absent(
+                           self.get("operator-d", f"/v1/graph/resources/{identifier}"), absent))
+        self.check("P1-HIDE-D", "operator-d lists nothing again",
+                   a.empty_list(*self.get("operator-d", "/v1/graph/resources")))
+
+        # (e) A page token is its principal's and does not outlive the grants.
+        page = self.get_json("operator-c", "/v1/graph/resources?pageSize=1")
+        token = page.get("nextPageToken")
+        self.check("P1-HIDE-E", "a first page of one comes with a token",
+                   a.truthy(token and len(page["resources"]) == 1, "one resource and a token", page))
+        following = f"/v1/graph/resources?pageSize=1&pageToken={urllib.parse.quote(token or '')}"
+        self.check("P1-HIDE-E", "the token is refused to another principal",
+                   a.token_refused(*self.get("operator-root", following)))
+        status, body = self.get("operator-c", following)
+        self.check("P1-HIDE-E", "the token works before the grants change", a.equal(200, status))
+        self.grant("operator-c", holding)
+        self.check("P1-HIDE-E", "the token is refused after a grant change",
+                   a.token_refused(*self.get("operator-c", following)))
+        status, body = self.get("operator-c", "/v1/graph/resources?pageSize=1")
+        self.check("P1-HIDE-E", "starting again works", a.equal(200, status))
+
+        self.apparent_roots(names)
+
+    def apparent_roots(self, names):
+        """Two apparent roots with one name are written by identifier."""
+        twins = [self.scope(names["twin"], self.scope(names[side])) for side in ("east", "west")]
+        for user in ("operator-t", "operator-u"):
+            self.account(user)
+        self.grant("operator-t", twins[0])
+        self.grant("operator-t", twins[1])
+        self.grant("operator-u", twins[0])
+        self.upsert("sw3", "file:gnmi/sw1.toml", twins[0], target="sw3")
+        node = self.ingested_in(twins[0], {"sw3"})["sw3"]
+        leaf = f"{names['twin']}:nodes/sw3"
+        self.check("P1-HIDE-F", "one apparent root of that name is written by name",
+                   a.equal((node, leaf), self.seen("operator-u", node)))
+        self.check("P1-HIDE-F", "and resolves by name", a.equal(
+            [200, node], self.resolved_id("operator-u", leaf)))
+        self.check("P1-HIDE-F", "with two of that name the path uses the identifier",
+                   a.equal((node, f"{twins[0]}:nodes/sw3"), self.seen("operator-t", node)))
+        scopes = self.get_json("operator-t", "/v1/graph/scopes?pageSize=100")
+        self.check("P1-HIDE-F", "each twin's scope path is its identifier", a.equal(
+            sorted([i, i] for i in twins),
+            sorted([a.find_id(s.get("id"), "ks"), s.get("path")] for s in scopes["scopes"])))
+        nothing = self.resolve("operator-t", f"zz-nothing:nodes/sw3")
+        self.check("P1-HIDE-F", "the shared name resolves to nothing",
+                   a.hidden_like_absent(self.resolve("operator-t", leaf), nothing))
+        self.check("P1-HIDE-F", "the identifier resolves", a.equal(
+            [200, node], self.resolved_id("operator-t", f"{twins[0]}:nodes/sw3")))
+
+    def secret_scan(self):
+        self.unmodeled_value_is_nowhere()
+        sims = [s for s in (self.sim, getattr(self, "edge_sim", None)) if s]
+        secrets = [*(s.password for s in sims), *self.tokens.values()]
+        # Everything the run wrote, except the files that are meant to hold a
+        # secret and the copied application sources.
+        skip = {s.password_file for s in sims}
+        blobs = [*self.bodies, *self.app.outputs]
+        for path in self.work.rglob("*"):
+            relative = path.relative_to(self.work)
+            if (not path.is_file() or path.is_symlink() or path in skip
+                    or "credentials" in relative.parts or path.name == "outside.toml"):
+                continue
+            if relative.parts[0] == "app" and relative.parts[1:2] not in (("log",), ("var",)):
+                continue
+            blobs.append((str(relative), path.read_bytes()))
+        self.check("P1-SEC-LOG", "no log, data file, command output or answer holds a secret",
+                   a.contains_none(blobs, secrets))
+        self.check("P1-SEC-LOG", "the daemon log, command output and admin answers were scanned",
+                   a.truthy(
+                       {"main/graphd.log", "output of kadupul:graph:source:status",
+                        "answer to /kadupul.graph.v1.GraphAdmin/GetStatus"}
+                       <= {label for label, _ in blobs}, "all three", None))
+        self.check("P1-SEC-LOG", "the daemon logged at debug level",
+                   a.debug_logged(self.main.log_path.read_bytes()))
+
+    def steps(self):
+        common = [self.build, self.database, self.application, self.accounts, self.simulator]
+        if self.partial:
+            self.not_run += DAEMON_STEPS
+            return common + [self.web, self.drive]
+        return common + [self.start_daemon, self.web, self.configure, self.reads,
+                         self.metadata, self.listeners, self.advertised, self.access,
+                         self.edge, self.changes, self.restart, self.store_lock,
+                         self.admin_boundary, self.startup_refusals, self.hidden_scopes,
+                         self.upsert_rules, self.refusals, self.secret_scan]
+
+    def execute(self):
+        steps = self.steps()
+        for index, step in enumerate(steps):
+            print(f"-- {step.__name__}", flush=True)
+            try:
+                step()
+            except Exception as error:  # a step that cannot finish is a failure
+                self.check("P1-STEP", f"step {step.__name__} completes",
+                           (False, "completion", f"{type(error).__name__}: {error}"[:4000]))
+                # Everything later needs the stack and the first reads.
+                if index <= steps.index(self.reads if self.reads in steps else steps[-1]):
+                    self.not_run += [s.__name__ for s in steps[index + 1:]]
+                    break
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("phase", choices=["phase1"])
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--self-test", action="store_true")
+    mode.add_argument("--partial", action="store_true")
+    parser.add_argument("--keep", action="store_true", help="keep the run directory")
+    arguments = parser.parse_args()
+    expected = json.loads(EXPECTED.read_text())
+    if arguments.self_test:
+        return self_test(expected)
+
+    # A terminated run still removes its containers and processes.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    run = Run(expected, arguments.partial)
+    finished = False
+    try:
+        run.execute()
+        finished = True
+    finally:
+        passed = finished and run.record.results and not run.record.failed
+        kept = arguments.keep or not passed
+        outcome = ("partial-pass" if arguments.partial else "pass") if passed else "fail"
+        result = json.dumps({
+            "phase": 1,
+            "mode": "partial" if arguments.partial else "full",
+            "status": outcome,
+            "commit": kg.run(["git", "-C", kg.ROOT, "rev-parse", "HEAD"]).stdout.strip(),
+            "uncommittedChanges": bool(kg.run(
+                ["git", "-C", kg.ROOT, "status", "--porcelain", "-uno"]).stdout),
+            "command": ["tests/graph/bin/acceptance", *sys.argv[1:]],
+            "tools": run.versions,
+            "assertions": run.record.results,
+            "notRun": run.not_run,
+        }, indent=2, default=str) + "\n"
+        RESULT.parent.mkdir(exist_ok=True)
+        RESULT.write_text(result)
+        if kept:
+            (run.work / RESULT.name).write_text(result)
+        run.close(kept)
+        print(f"{outcome.upper()}: {len(run.record.results)} assertions, "
+              f"{len(run.record.failed)} failed, {len(run.not_run)} steps not run; "
+              f"result in {RESULT.relative_to(kg.ROOT)}")
+    return 0 if passed else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

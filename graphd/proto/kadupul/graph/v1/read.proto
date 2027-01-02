@@ -1,0 +1,129 @@
+// SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Kadupul Graph contract, version 1: the read service.
+//
+// Every request carries an AccessContext. A resource, relationship or scope
+// the context does not reach is reported exactly as one that does not exist:
+// status NOT_FOUND for a single read, omission from a list. Counts, page
+// tokens and warnings are computed after visibility is applied.
+//
+// Status codes: INVALID_ARGUMENT for a malformed id, path, filter or token;
+// NOT_FOUND as above; FAILED_PRECONDITION for a page token whose request or
+// access context changed; DEADLINE_EXCEEDED when the caller's deadline
+// passes; RESOURCE_EXHAUSTED when a work or size budget is reached before
+// any answer can be given; UNAVAILABLE when the store cannot be read.
+syntax = "proto3";
+
+package kadupul.graph.v1;
+
+import "kadupul/graph/v1/access.proto";
+import "kadupul/graph/v1/common.proto";
+import "kadupul/graph/v1/resource.proto";
+
+option php_namespace = "Kadupul\\Graph\\Rpc\\V1";
+option php_metadata_namespace = "Kadupul\\Graph\\Rpc\\V1\\Metadata";
+
+service GraphRead {
+  rpc GetResource(GetResourceRequest) returns (GetResourceResponse);
+  // Resolves a scoped human-readable path at the read's time selection.
+  rpc ResolvePath(ResolvePathRequest) returns (GetResourceResponse);
+  rpc ListResources(ListResourcesRequest) returns (ListResourcesResponse);
+  // The relationships that start or end at one resource.
+  rpc ListRelationships(ListRelationshipsRequest) returns (ListRelationshipsResponse);
+  rpc GetScope(GetScopeRequest) returns (GetScopeResponse);
+  rpc ListScopes(ListScopesRequest) returns (ListScopesResponse);
+}
+
+message GetResourceRequest {
+  AccessContext access = 1;
+  string id = 2;
+  ReadOptions options = 3;
+}
+
+message GetResourceResponse {
+  Resource resource = 1;
+  ReadMetadata metadata = 2;
+}
+
+message ResolvePathRequest {
+  AccessContext access = 1;
+  string path = 2;
+  ReadOptions options = 3;
+}
+
+message ListResourcesRequest {
+  AccessContext access = 1;
+  // Exact resource type. Empty lists every visible type.
+  string type = 2;
+  // Restrict to one scope. Empty lists every visible scope.
+  string scope_id = 3;
+  // With scope_id: also list resources under descendant scopes.
+  bool include_descendant_scopes = 4;
+  // Restrict to the resources contained by this parent.
+  string parent_id = 5;
+  ReadOptions options = 6;
+  PageRequest page = 7;
+  // Include resources whose lifecycle is DELETED or RETIRED.
+  bool include_inactive = 8;
+}
+
+message ListResourcesResponse {
+  // Ordered by id, which is stable across pages and restarts.
+  repeated Resource resources = 1;
+  string next_page_token = 2;
+  ReadMetadata metadata = 3;
+}
+
+enum Direction {
+  DIRECTION_UNSPECIFIED = 0;
+  // Relationships whose source is the resource.
+  DIRECTION_OUTGOING = 1;
+  // Relationships whose target is the resource.
+  DIRECTION_INCOMING = 2;
+  DIRECTION_BOTH = 3;
+}
+
+message ListRelationshipsRequest {
+  AccessContext access = 1;
+  string resource_id = 2;
+  Direction direction = 3;
+  // Exact relationship type. Empty lists every type.
+  string type = 4;
+  ReadOptions options = 5;
+  PageRequest page = 6;
+  bool include_inactive = 7;
+}
+
+message ListRelationshipsResponse {
+  // Only relationships whose two endpoints are both visible. Ordered by id.
+  repeated Relationship relationships = 1;
+  string next_page_token = 2;
+  ReadMetadata metadata = 3;
+}
+
+message GetScopeRequest {
+  AccessContext access = 1;
+  string id = 2;
+  ReadOptions options = 3;
+}
+
+message GetScopeResponse {
+  Scope scope = 1;
+  ReadMetadata metadata = 2;
+}
+
+message ListScopesRequest {
+  AccessContext access = 1;
+  // List the children of this scope. Empty lists the visible scopes that
+  // have no visible parent.
+  string parent_id = 2;
+  ReadOptions options = 3;
+  PageRequest page = 4;
+}
+
+message ListScopesResponse {
+  repeated Scope scopes = 1;
+  string next_page_token = 2;
+  ReadMetadata metadata = 3;
+}

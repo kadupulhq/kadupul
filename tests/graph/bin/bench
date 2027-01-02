@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Times graph reads end to end. See docs/graph/testing.md.
+
+    bench phase1 [--requests 200] [--warmup 20] [--runs 3]
+
+The budget is from docs/graph/ledger.md: GET /v1/graph/resources/{id} through
+Symfony on the PHP built-in server, single client, p95 under 300 ms. Exits 1
+when the median p95 misses it or any request answers unexpectedly.
+"""
+
+import argparse
+import datetime
+import itertools
+import json
+import math
+import os
+import pathlib
+import platform
+import signal
+import statistics
+import sys
+import time
+import urllib.parse
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "lib"))
+import kgassert as a
+import kgcommon as kg
+import kgstack
+from kgrun import EXPECTED, HERE, Stack
+
+# Latency is measured at the default log level, not the acceptance run's.
+kgstack.Daemon.log_level = "info"
+
+BUDGET_MS = 300.0
+BUDGET_ROUTE = "get by id"
+RESULT = HERE / "out/phase1-bench.json"
+# The API admits 300 requests a minute for each token (rate_limiter.yaml) and
+# an account may hold 20. The benchmark rotates tokens and leaves the limiter
+# in force; staying under this many per token keeps every request admitted.
+PER_TOKEN = 250
+MAX_TOKENS = 20
+PROBE = """<?php
+$opcache = function_exists('opcache_get_status') ? opcache_get_status(false) : false;
+echo json_encode([
+    'phpVersion' => PHP_VERSION,
+    'sapi' => PHP_SAPI,
+    'opcacheEnabled' => is_array($opcache) && $opcache['opcache_enabled'],
+    'jitEnabled' => is_array($opcache) && ($opcache['jit']['on'] ?? false),
+    'xdebug' => extension_loaded('xdebug'),
+]);
+"""
+
+
+def percentile(ordered, percent):
+    """Nearest rank: a time that was measured, never one interpolated."""
+    return ordered[max(0, math.ceil(percent / 100 * len(ordered)) - 1)]
+
+
+def summary(milliseconds):
+    ordered = sorted(milliseconds)
+    return {name: round(value, 2) for name, value in (
+        ("p50", percentile(ordered, 50)), ("p95", percentile(ordered, 95)),
+        ("p99", percentile(ordered, 99)), ("min", ordered[0]), ("max", ordered[-1]))}
+
+
+def expect(route, answer, status, needles):
+    """A timing of an error page, or of an empty answer, means nothing."""
+    actual, body = answer
+    missing = [n for n in needles if n.encode() not in body]
+    if actual != status or missing:
+        raise RuntimeError(
+            f"{route}: expected {status} holding {needles}, got {actual}: {body[:400]!r}")
+
+
+def machine():
+    facts = {"system": platform.platform(), "arch": platform.machine(), "cpus": os.cpu_count()}
+    if platform.system() == "Darwin":
+        for key, name in (("model", "hw.model"), ("cpu", "machdep.cpu.brand_string"),
+                          ("memoryBytes", "hw.memsize")):
+            facts[key] = kg.run(["sysctl", "-n", name]).stdout.strip()
+    return facts
+
+
+def prepare(stack):
+    for step in (stack.build, stack.database, stack.application, stack.accounts,
+                 stack.simulator, stack.start_daemon, stack.web, stack.configure):
+        print(f"-- {step.__name__}", flush=True)
+        step()
+    if stack.record.failed:
+        raise RuntimeError("the stack did not come up cleanly")
+    wanted = set(stack.expected["interfaces"])
+
+    def ingested():
+        found = stack.interfaces()
+        return found if wanted <= set(found) else None
+
+    return kg.wait_for("both interfaces", ingested, timeout=90, interval=1)
+
+
+def routes(stack, found):
+    name = "Ethernet1"
+    identifier = a.resource_id(found[name])
+    path = urllib.parse.quote(stack.expected["interfaces"][name]["path"], safe="")
+    every = [a.resource_id(r) for r in found.values()]
+    return [
+        (BUDGET_ROUTE, "operator-a", f"/v1/graph/resources/{identifier}", 200, [identifier]),
+        ("list, pageSize 50", "operator-a", "/v1/graph/resources?pageSize=50", 200, every),
+        ("resolve by path", "operator-a", f"/v1/graph/resources:resolve?path={path}",
+         200, [identifier]),
+        ("get, denied (404)", "operator-b", f"/v1/graph/resources/{identifier}",
+         404, ["NOT_FOUND"]),
+    ]
+
+
+def token_pool(stack, who, needed):
+    """Enough tokens of one account for `needed` requests, used in turn."""
+    count = math.ceil(needed / PER_TOKEN)
+    if count > MAX_TOKENS:
+        raise RuntimeError(f"{needed} requests need more than {MAX_TOKENS} tokens for {who};"
+                           " lower --requests or --runs")
+    user = stack.db.script("user-id", who)
+    extra = [stack.app.console("kadupul:user:api-token-create", user, f"bench-{number}",
+                               "--days=1").stdout.strip() for number in range(1, count)]
+    return itertools.cycle([stack.tokens[who], *extra])
+
+
+def measure(stack, route, tokens, requests, warmup):
+    label, who, url, status, needles = route
+    for _ in range(warmup):
+        expect(label, stack.app.get(url, next(tokens[who])), status, needles)
+    times = []
+    for _ in range(requests):
+        token = next(tokens[who])
+        started = time.perf_counter()
+        answer = stack.app.get(url, token)
+        times.append((time.perf_counter() - started) * 1000)
+        expect(label, answer, status, needles)
+    return summary(times)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("phase", choices=["phase1"])
+    parser.add_argument("--requests", type=int, default=200)
+    parser.add_argument("--warmup", type=int, default=20)
+    parser.add_argument("--runs", type=int, default=3)
+    arguments = parser.parse_args()
+    if arguments.requests < 1 or arguments.runs < 1 or arguments.warmup < 0:
+        parser.error("--requests and --runs must be positive, --warmup not negative")
+
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    stack = Stack(json.loads(EXPECTED.read_text()), partial=False)
+    finished = False
+    try:
+        found = prepare(stack)
+        probe = stack.app.root / "public/kg-probe.php"
+        probe.write_text(PROBE)
+        server = json.loads(stack.app.get("/kg-probe.php")[1])
+        probe.unlink()
+        server.update({
+            "server": "PHP built-in server (php -S), one worker",
+            "appEnv": stack.app.env["APP_ENV"], "appDebug": stack.app.env["APP_DEBUG"],
+            "workers": stack.app.env.get("PHP_CLI_SERVER_WORKERS", "1"),
+        })
+        every = routes(stack, found)
+        tokens = {who: token_pool(stack, who, arguments.runs * (
+            arguments.warmup + arguments.requests) * sum(r[1] == who for r in every))
+            for who in sorted({r[1] for r in every})}
+        runs = []
+        for number in range(1, arguments.runs + 1):
+            load_before = os.getloadavg()
+            measured = {}
+            for route in every:
+                measured[route[0]] = measure(
+                    stack, route, tokens, arguments.requests, arguments.warmup)
+            runs.append({"run": number, "loadBefore": load_before,
+                         "loadAfter": os.getloadavg(), "routes": measured})
+            print(f"\nrun {number}, load average {load_before[0]:.1f}")
+            print(f"{'route (ms)':<20}{'p50':>9}{'p95':>9}{'p99':>9}{'min':>9}{'max':>9}")
+            for label, values in measured.items():
+                print(f"{label:<20}" + "".join(f"{values[k]:>9.2f}" for k in values))
+        medians = {label: statistics.median(r["routes"][label]["p95"] for r in runs)
+                   for label in runs[0]["routes"]}
+        verdict = "pass" if medians[BUDGET_ROUTE] < BUDGET_MS else "fail"
+        print("\nmedian of the p95s: "
+              + ", ".join(f"{label} {value:.2f} ms" for label, value in medians.items()))
+        print(f"{verdict.upper()}: {BUDGET_ROUTE} p95 {medians[BUDGET_ROUTE]:.2f} ms, "
+              f"budget under {BUDGET_MS:.0f} ms")
+        RESULT.parent.mkdir(exist_ok=True)
+        RESULT.write_text(json.dumps({
+            "phase": 1,
+            "when": datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds"),
+            "commit": kg.run(["git", "-C", kg.ROOT, "rev-parse", "HEAD"]).stdout.strip(),
+            "uncommittedChanges": bool(kg.run(
+                ["git", "-C", kg.ROOT, "status", "--porcelain", "-uno"]).stdout),
+            "requests": arguments.requests, "warmup": arguments.warmup,
+            "machine": machine(), "server": server, "tools": stack.versions,
+            "runs": runs, "medianP95Ms": medians,
+            "budget": {"route": BUDGET_ROUTE, "p95UnderMs": BUDGET_MS, "verdict": verdict},
+        }, indent=2) + "\n")
+        print(f"result in {RESULT.relative_to(kg.ROOT)}")
+        finished = True
+    finally:
+        stack.close(keep=not finished)
+    return 0 if verdict == "pass" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

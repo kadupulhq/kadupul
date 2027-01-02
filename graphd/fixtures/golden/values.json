@@ -1,0 +1,27 @@
+{
+  "values": [
+    {"uintValue": "0"},
+    {"uintValue": "9007199254740993"},
+    {"uintValue": "9223372036854775808"},
+    {"uintValue": "18446744073709551615"},
+    {"uintValue": "9223372036854775807"},
+    {"intValue": "-1"},
+    {"intValue": "0"},
+    {"intValue": "-9223372036854775808"},
+    {"intValue": "9223372036854775807"},
+    {"decimalValue": "-12345678901234567890.000100"},
+    {"stringValue": "Ethernet1/2 ü 網"},
+    {"stringValue": ""},
+    {"boolValue": false},
+    {"boolValue": true},
+    {"doubleValue": -2.5},
+    {"bytesValue": "AP8QgA=="},
+    {"enumValue": "iana-if-type:ethernetCsmacd"},
+    {"timeValue": "1780315200000000001"},
+    {"timeValue": "-1"},
+    {"listValue": {"values": [
+      {"uintValue": "18446744073709551615"},
+      {"listValue": {"values": [{"stringValue": "nested"}, {"listValue": {}}]}}
+    ]}}
+  ]
+}

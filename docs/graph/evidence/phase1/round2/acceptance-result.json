@@ -1,0 +1,4351 @@
+{
+ "phase": 1,
+ "mode": "full",
+ "status": "pass",
+ "commit": "db622cd72bf0",
+ "uncommittedChanges": false,
+ "command": [
+  "tests/graph/bin/acceptance",
+  "phase1"
+ ],
+ "tools": {
+  "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+  "php": "8.4.25",
+  "python": "3.12.12"
+ },
+ "assertions": [
+  {
+   "id": "P1-BUILD",
+   "description": "release binaries are built",
+   "status": "pass",
+   "expected": "built",
+   "actual": "<scratch>/gate/p1/graphd/target/release/kadupul-gnmi-sim"
+  },
+  {
+   "id": "P1-DB",
+   "description": "cacti.sql is loaded into a disposable database",
+   "status": "pass",
+   "expected": "an admin account",
+   "actual": null
+  },
+  {
+   "id": "P1-ACCT",
+   "description": "operator-a has an account and an API token",
+   "status": "pass",
+   "expected": "a kadupul_ token",
+   "actual": "72 characters"
+  },
+  {
+   "id": "P1-ACCT",
+   "description": "operator-b has an account and an API token",
+   "status": "pass",
+   "expected": "a kadupul_ token",
+   "actual": "72 characters"
+  },
+  {
+   "id": "P1-SIM",
+   "description": "the simulator is listening with run-time TLS material",
+   "status": "pass",
+   "expected": "ca.pem and other-ca.pem",
+   "actual": "127.0.0.1:52799"
+  },
+  {
+   "id": "P1-SEC-MODE",
+   "description": "graphd.sock has mode 0660",
+   "status": "pass",
+   "expected": "0o660",
+   "actual": "0o660"
+  },
+  {
+   "id": "P1-SEC-MODE",
+   "description": "graphd-admin.sock has mode 0660",
+   "status": "pass",
+   "expected": "0o660",
+   "actual": "0o660"
+  },
+  {
+   "id": "P1-WEB",
+   "description": "the API answers an authenticated request with its description",
+   "status": "pass",
+   "expected": "200 and an OpenAPI document",
+   "actual": [
+    200,
+    "{\n    \"openapi\": \"3.1.0\",\n    \"info\": {\n        \"title\": \"Kadupul API\",\n        \"description\": \"\",\n        \"version\": \"1"
+   ]
+  },
+  {
+   "id": "P1-SEC-WEB",
+   "description": "the web server process has the read socket and not the administrative one",
+   "status": "pass",
+   "expected": [
+    "KADUPUL_GRAPH_SOCKET"
+   ],
+   "actual": [
+    "KADUPUL_GRAPH_SOCKET"
+   ]
+  },
+  {
+   "id": "P1-AUTHN",
+   "description": "a request without a token is refused",
+   "status": "pass",
+   "expected": [
+    401,
+    "UNAUTHENTICATED"
+   ],
+   "actual": [
+    401,
+    "UNAUTHENTICATED"
+   ]
+  },
+  {
+   "id": "P1-ADMIN",
+   "description": "kadupul:graph:status reports a ready daemon",
+   "status": "pass",
+   "expected": true,
+   "actual": {
+    "ready": true,
+    "position": "1",
+    "daemonVersion": "0.1.0",
+    "contractVersions": [
+     "v1"
+    ],
+    "resourceCount": "0",
+    "relationshipCount": "0",
+    "installationId": "4f0b0293f9bf9692d2685cfb4d061c2e",
+    "rootScopeId": "ks_01mbabdb9te1ra4bdnehk3cdmv",
+    "storeWritable": true,
+    "storeError": ""
+   }
+  },
+  {
+   "id": "P1-ADMIN",
+   "description": "scope site-a is created",
+   "status": "pass",
+   "expected": "a ks_ identifier",
+   "actual": {
+    "scope": {
+     "id": "ks_01mbabdcmtej6a61azehxfe9db",
+     "parentId": "ks_01mbabdb9te1ra4bdnehk3cdmv",
+     "name": "site-a",
+     "kind": "site",
+     "path": "site-a",
+     "revision": "1"
+    },
+    "position": "2",
+    "idempotencyKey": "[redacted]"
+   }
+  },
+  {
+   "id": "P1-ADMIN",
+   "description": "scope site-b is created",
+   "status": "pass",
+   "expected": "a ks_ identifier",
+   "actual": {
+    "scope": {
+     "id": "ks_01mbabdcr3ew2bdkc0hny8ef5y",
+     "parentId": "ks_01mbabdb9te1ra4bdnehk3cdmv",
+     "name": "site-b",
+     "kind": "site",
+     "path": "site-b",
+     "revision": "1"
+    },
+    "position": "3",
+    "idempotencyKey": "[redacted]"
+   }
+  },
+  {
+   "id": "P1-READ",
+   "description": "operator-a lists exactly the two interfaces",
+   "status": "pass",
+   "expected": [
+    "Ethernet1",
+    "Ethernet1/2"
+   ],
+   "actual": [
+    "Ethernet1",
+    "Ethernet1/2"
+   ]
+  },
+  {
+   "id": "P1-ID",
+   "description": "Ethernet1 has an opaque kr_ identifier",
+   "status": "pass",
+   "expected": "kr_ and 26 characters",
+   "actual": {
+    "name": "graph/resources/kr_01mbabdcwcecv9e79vxcwbc7db",
+    "id": "kr_01mbabdcwcecv9e79vxcwbc7db",
+    "type": "openconfig.interfaces/Interface",
+    "schemaVersion": "phase1",
+    "scope": "graph/scopes/ks_01mbabdcmtej6a61azehxfe9db",
+    "parent": "graph/resources/kr_01mbabdcwbeds8r9cs7rhg5gy6",
+    "displayName": "Ethernet1",
+    "path": "site-a:nodes/sw1/interfaces/Ethernet1",
+    "lifecycle": "ACTIVE",
+    "revision": "1",
+    "properties": [
+     {
+      "name": "description",
+      "facet": "REPORTED_CONFIG",
+      "state": "PRESENT",
+      "value": "Uplink to core-1",
+      "valueType": "string",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vx8y360wr",
+       "schemaPath": "/interfaces/interface/config/description",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "enabled",
+      "facet": "REPORTED_CONFIG",
+      "state": "PRESENT",
+      "value": true,
+      "valueType": "bool",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vx8y360wr",
+       "schemaPath": "/interfaces/interface/config/enabled",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "mtu",
+      "facet": "REPORTED_CONFIG",
+      "state": "PRESENT",
+      "value": "9214",
+      "valueType": "uint64",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vx8y360wr",
+       "schemaPath": "/interfaces/interface/config/mtu",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "name",
+      "facet": "REPORTED_CONFIG",
+      "state": "PRESENT",
+      "value": "Ethernet1",
+      "valueType": "string",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vx8y360wr",
+       "schemaPath": "/interfaces/interface/config/name",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "type",
+      "facet": "REPORTED_CONFIG",
+      "state": "PRESENT",
+      "value": "iana-if-type:ethernetCsmacd",
+      "valueType": "enum",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vx8y360wr",
+       "schemaPath": "/interfaces/interface/config/type",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "admin-status",
+      "facet": "OBSERVED_STATE",
+      "state": "PRESENT",
+      "value": "UP",
+      "valueType": "enum",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vx8y360wr",
+       "schemaPath": "/interfaces/interface/state/admin-status",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "description",
+      "facet": "OBSERVED_STATE",
+      "state": "PRESENT",
+      "value": "Uplink to core-1",
+      "valueType": "string",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vx8y360wr",
+       "schemaPath": "/interfaces/interface/state/description",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "enabled",
+      "facet": "OBSERVED_STATE",
+      "state": "PRESENT",
+      "value": true,
+      "valueType": "bool",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vx8y360wr",
+       "schemaPath": "/interfaces/interface/state/enabled",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "ifindex",
+      "facet": "OBSERVED_STATE",
+      "state": "PRESENT",
+      "value": "4294967295",
+      "valueType": "uint64",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vx8y360wr",
+       "schemaPath": "/interfaces/interface/state/ifindex",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "mtu",
+      "facet": "OBSERVED_STATE",
+      "state": "PRESENT",
+      "value": "9000",
+      "valueType": "uint64",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vx8y360wr",
+       "schemaPath": "/interfaces/interface/state/mtu",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "name",
+      "facet": "OBSERVED_STATE",
+      "state": "PRESENT",
+      "value": "Ethernet1",
+      "valueType": "string",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vx8y360wr",
+       "schemaPath": "/interfaces/interface/state/name",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "oper-status",
+      "facet": "OBSERVED_STATE",
+      "state": "PRESENT",
+      "value": "UP",
+      "valueType": "enum",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vx8y360wr",
+       "schemaPath": "/interfaces/interface/state/oper-status",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "type",
+      "facet": "OBSERVED_STATE",
+      "state": "PRESENT",
+      "value": "iana-if-type:ethernetCsmacd",
+      "valueType": "enum",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vx8y360wr",
+       "schemaPath": "/interfaces/interface/state/type",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     }
+    ],
+    "aliases": null
+   }
+  },
+  {
+   "id": "P1-READ",
+   "description": "Ethernet1 by id is the same resource",
+   "status": "pass",
+   "expected": "kr_01mbabdcwcecv9e79vxcwbc7db",
+   "actual": "kr_01mbabdcwcecv9e79vxcwbc7db"
+  },
+  {
+   "id": "P1-READ",
+   "description": "Ethernet1 type",
+   "status": "pass",
+   "expected": "openconfig.interfaces/Interface",
+   "actual": "openconfig.interfaces/Interface"
+  },
+  {
+   "id": "P1-READ",
+   "description": "Ethernet1 displayName",
+   "status": "pass",
+   "expected": "Ethernet1",
+   "actual": "Ethernet1"
+  },
+  {
+   "id": "P1-PATH",
+   "description": "Ethernet1 path",
+   "status": "pass",
+   "expected": "site-a:nodes/sw1/interfaces/Ethernet1",
+   "actual": "site-a:nodes/sw1/interfaces/Ethernet1"
+  },
+  {
+   "id": "P1-LIFE",
+   "description": "Ethernet1 lifecycle",
+   "status": "pass",
+   "expected": "ACTIVE",
+   "actual": "ACTIVE"
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1 name (OBSERVED_STATE)",
+   "status": "pass",
+   "expected": {
+    "name": "name",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "Ethernet1"
+   },
+   "actual": {
+    "name": "name",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "Ethernet1"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1 type (OBSERVED_STATE)",
+   "status": "pass",
+   "expected": {
+    "name": "type",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "iana-if-type:ethernetCsmacd"
+   },
+   "actual": {
+    "name": "type",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "iana-if-type:ethernetCsmacd"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1 name (REPORTED_CONFIG)",
+   "status": "pass",
+   "expected": {
+    "name": "name",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": "Ethernet1"
+   },
+   "actual": {
+    "name": "name",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": "Ethernet1"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1 type (REPORTED_CONFIG)",
+   "status": "pass",
+   "expected": {
+    "name": "type",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": "iana-if-type:ethernetCsmacd"
+   },
+   "actual": {
+    "name": "type",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": "iana-if-type:ethernetCsmacd"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1 oper-status (OBSERVED_STATE)",
+   "status": "pass",
+   "expected": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   },
+   "actual": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1 admin-status (OBSERVED_STATE)",
+   "status": "pass",
+   "expected": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   },
+   "actual": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1 mtu (OBSERVED_STATE)",
+   "status": "pass",
+   "expected": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "9000"
+   },
+   "actual": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "9000"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1 ifindex (OBSERVED_STATE)",
+   "status": "pass",
+   "expected": {
+    "name": "ifindex",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "4294967295"
+   },
+   "actual": {
+    "name": "ifindex",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "4294967295"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1 description (OBSERVED_STATE)",
+   "status": "pass",
+   "expected": {
+    "name": "description",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "Uplink to core-1"
+   },
+   "actual": {
+    "name": "description",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "Uplink to core-1"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1 enabled (OBSERVED_STATE)",
+   "status": "pass",
+   "expected": {
+    "name": "enabled",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": true
+   },
+   "actual": {
+    "name": "enabled",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": true
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1 mtu (REPORTED_CONFIG)",
+   "status": "pass",
+   "expected": {
+    "name": "mtu",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": "9214"
+   },
+   "actual": {
+    "name": "mtu",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": "9214"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1 description (REPORTED_CONFIG)",
+   "status": "pass",
+   "expected": {
+    "name": "description",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": "Uplink to core-1"
+   },
+   "actual": {
+    "name": "description",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": "Uplink to core-1"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1 enabled (REPORTED_CONFIG)",
+   "status": "pass",
+   "expected": {
+    "name": "enabled",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": true
+   },
+   "actual": {
+    "name": "enabled",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": true
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1 has no counter properties",
+   "status": "pass",
+   "expected": [],
+   "actual": []
+  },
+  {
+   "id": "P1-PATH",
+   "description": "Ethernet1 resolves by path to the same id",
+   "status": "pass",
+   "expected": "kr_01mbabdcwcecv9e79vxcwbc7db",
+   "actual": "kr_01mbabdcwcecv9e79vxcwbc7db"
+  },
+  {
+   "id": "P1-ID",
+   "description": "Ethernet1/2 has an opaque kr_ identifier",
+   "status": "pass",
+   "expected": "kr_ and 26 characters",
+   "actual": {
+    "name": "graph/resources/kr_01mbabdcwcecv9e79vxqqjftnx",
+    "id": "kr_01mbabdcwcecv9e79vxqqjftnx",
+    "type": "openconfig.interfaces/Interface",
+    "schemaVersion": "phase1",
+    "scope": "graph/scopes/ks_01mbabdcmtej6a61azehxfe9db",
+    "parent": "graph/resources/kr_01mbabdcwbeds8r9cs7rhg5gy6",
+    "displayName": "Ethernet1/2",
+    "path": "site-a:nodes/sw1/interfaces/Ethernet1%2F2",
+    "lifecycle": "ACTIVE",
+    "revision": "1",
+    "properties": [
+     {
+      "name": "description",
+      "facet": "REPORTED_CONFIG",
+      "state": "PRESENT",
+      "value": "Spare port",
+      "valueType": "string",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vxkstacet",
+       "schemaPath": "/interfaces/interface/config/description",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "enabled",
+      "facet": "REPORTED_CONFIG",
+      "state": "PRESENT",
+      "value": false,
+      "valueType": "bool",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vxkstacet",
+       "schemaPath": "/interfaces/interface/config/enabled",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "mtu",
+      "facet": "REPORTED_CONFIG",
+      "state": "PRESENT",
+      "value": "1500",
+      "valueType": "uint64",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vxkstacet",
+       "schemaPath": "/interfaces/interface/config/mtu",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "name",
+      "facet": "REPORTED_CONFIG",
+      "state": "PRESENT",
+      "value": "Ethernet1/2",
+      "valueType": "string",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vxkstacet",
+       "schemaPath": "/interfaces/interface/config/name",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "type",
+      "facet": "REPORTED_CONFIG",
+      "state": "PRESENT",
+      "value": "iana-if-type:ethernetCsmacd",
+      "valueType": "enum",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vxkstacet",
+       "schemaPath": "/interfaces/interface/config/type",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "admin-status",
+      "facet": "OBSERVED_STATE",
+      "state": "PRESENT",
+      "value": "DOWN",
+      "valueType": "enum",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vxkstacet",
+       "schemaPath": "/interfaces/interface/state/admin-status",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "description",
+      "facet": "OBSERVED_STATE",
+      "state": "PRESENT",
+      "value": "Spare port",
+      "valueType": "string",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vxkstacet",
+       "schemaPath": "/interfaces/interface/state/description",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "enabled",
+      "facet": "OBSERVED_STATE",
+      "state": "PRESENT",
+      "value": false,
+      "valueType": "bool",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vxkstacet",
+       "schemaPath": "/interfaces/interface/state/enabled",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "ifindex",
+      "facet": "OBSERVED_STATE",
+      "state": "PRESENT",
+      "value": "2",
+      "valueType": "uint64",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vxkstacet",
+       "schemaPath": "/interfaces/interface/state/ifindex",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "mtu",
+      "facet": "OBSERVED_STATE",
+      "state": "PRESENT",
+      "value": "1500",
+      "valueType": "uint64",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vxkstacet",
+       "schemaPath": "/interfaces/interface/state/mtu",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "name",
+      "facet": "OBSERVED_STATE",
+      "state": "PRESENT",
+      "value": "Ethernet1/2",
+      "valueType": "string",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vxkstacet",
+       "schemaPath": "/interfaces/interface/state/name",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "oper-status",
+      "facet": "OBSERVED_STATE",
+      "state": "PRESENT",
+      "value": "DOWN",
+      "valueType": "enum",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vxkstacet",
+       "schemaPath": "/interfaces/interface/state/oper-status",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     },
+     {
+      "name": "type",
+      "facet": "OBSERVED_STATE",
+      "state": "PRESENT",
+      "value": "iana-if-type:ethernetCsmacd",
+      "valueType": "enum",
+      "effectiveTime": "2026-06-01T12:00:00Z",
+      "recordTime": "2027-01-02T04:44:33.035879Z",
+      "provenance": {
+       "source": "kc_01mbabdcv3ecfte8b3w7nw87s3",
+       "observation": "ko_01mbabdcwcecv9e79vxkstacet",
+       "schemaPath": "/interfaces/interface/state/type",
+       "sourceTime": "2026-06-01T12:00:00Z"
+      }
+     }
+    ],
+    "aliases": null
+   }
+  },
+  {
+   "id": "P1-READ",
+   "description": "Ethernet1/2 by id is the same resource",
+   "status": "pass",
+   "expected": "kr_01mbabdcwcecv9e79vxqqjftnx",
+   "actual": "kr_01mbabdcwcecv9e79vxqqjftnx"
+  },
+  {
+   "id": "P1-READ",
+   "description": "Ethernet1/2 type",
+   "status": "pass",
+   "expected": "openconfig.interfaces/Interface",
+   "actual": "openconfig.interfaces/Interface"
+  },
+  {
+   "id": "P1-READ",
+   "description": "Ethernet1/2 displayName",
+   "status": "pass",
+   "expected": "Ethernet1/2",
+   "actual": "Ethernet1/2"
+  },
+  {
+   "id": "P1-PATH",
+   "description": "Ethernet1/2 path",
+   "status": "pass",
+   "expected": "site-a:nodes/sw1/interfaces/Ethernet1%2F2",
+   "actual": "site-a:nodes/sw1/interfaces/Ethernet1%2F2"
+  },
+  {
+   "id": "P1-LIFE",
+   "description": "Ethernet1/2 lifecycle",
+   "status": "pass",
+   "expected": "ACTIVE",
+   "actual": "ACTIVE"
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1/2 name (OBSERVED_STATE)",
+   "status": "pass",
+   "expected": {
+    "name": "name",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "Ethernet1/2"
+   },
+   "actual": {
+    "name": "name",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "Ethernet1/2"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1/2 type (OBSERVED_STATE)",
+   "status": "pass",
+   "expected": {
+    "name": "type",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "iana-if-type:ethernetCsmacd"
+   },
+   "actual": {
+    "name": "type",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "iana-if-type:ethernetCsmacd"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1/2 name (REPORTED_CONFIG)",
+   "status": "pass",
+   "expected": {
+    "name": "name",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": "Ethernet1/2"
+   },
+   "actual": {
+    "name": "name",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": "Ethernet1/2"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1/2 type (REPORTED_CONFIG)",
+   "status": "pass",
+   "expected": {
+    "name": "type",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": "iana-if-type:ethernetCsmacd"
+   },
+   "actual": {
+    "name": "type",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": "iana-if-type:ethernetCsmacd"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1/2 oper-status (OBSERVED_STATE)",
+   "status": "pass",
+   "expected": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "DOWN"
+   },
+   "actual": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "DOWN"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1/2 admin-status (OBSERVED_STATE)",
+   "status": "pass",
+   "expected": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "DOWN"
+   },
+   "actual": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "DOWN"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1/2 mtu (OBSERVED_STATE)",
+   "status": "pass",
+   "expected": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1500"
+   },
+   "actual": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1500"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1/2 ifindex (OBSERVED_STATE)",
+   "status": "pass",
+   "expected": {
+    "name": "ifindex",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "2"
+   },
+   "actual": {
+    "name": "ifindex",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "2"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1/2 description (OBSERVED_STATE)",
+   "status": "pass",
+   "expected": {
+    "name": "description",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "Spare port"
+   },
+   "actual": {
+    "name": "description",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "Spare port"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1/2 enabled (OBSERVED_STATE)",
+   "status": "pass",
+   "expected": {
+    "name": "enabled",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": false
+   },
+   "actual": {
+    "name": "enabled",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": false
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1/2 mtu (REPORTED_CONFIG)",
+   "status": "pass",
+   "expected": {
+    "name": "mtu",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": "1500"
+   },
+   "actual": {
+    "name": "mtu",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": "1500"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1/2 description (REPORTED_CONFIG)",
+   "status": "pass",
+   "expected": {
+    "name": "description",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": "Spare port"
+   },
+   "actual": {
+    "name": "description",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": "Spare port"
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1/2 enabled (REPORTED_CONFIG)",
+   "status": "pass",
+   "expected": {
+    "name": "enabled",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": false
+   },
+   "actual": {
+    "name": "enabled",
+    "facet": "REPORTED_CONFIG",
+    "state": "PRESENT",
+    "value": false
+   }
+  },
+  {
+   "id": "P1-PROP",
+   "description": "Ethernet1/2 has no counter properties",
+   "status": "pass",
+   "expected": [],
+   "actual": []
+  },
+  {
+   "id": "P1-PATH",
+   "description": "Ethernet1/2 resolves by path to the same id",
+   "status": "pass",
+   "expected": "kr_01mbabdcwcecv9e79vxqqjftnx",
+   "actual": "kr_01mbabdcwcecv9e79vxqqjftnx"
+  },
+  {
+   "id": "P1-READ",
+   "description": "both interfaces have one parent",
+   "status": "pass",
+   "expected": 1,
+   "actual": [
+    "kr_01mbabdcwbeds8r9cs7rhg5gy6"
+   ]
+  },
+  {
+   "id": "P1-READ",
+   "description": "the parent is the network node sw1",
+   "status": "pass",
+   "expected": [
+    "ietf.network/Node",
+    "sw1"
+   ],
+   "actual": [
+    "ietf.network/Node",
+    "sw1"
+   ]
+  },
+  {
+   "id": "P1-META",
+   "description": "resource list carries the read position and time selection",
+   "status": "pass",
+   "expected": "position, effectiveTime and knownAt",
+   "actual": [
+    200,
+    {
+     "position": "10",
+     "effectiveTime": "2027-01-02T04:44:34.075807Z",
+     "knownAt": "2027-01-02T04:44:33.035879Z",
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "id": "P1-META",
+   "description": "resource read carries the read position and time selection",
+   "status": "pass",
+   "expected": "position, effectiveTime and knownAt",
+   "actual": [
+    200,
+    {
+     "position": "10",
+     "effectiveTime": "2027-01-02T04:44:34.194116Z",
+     "knownAt": "2027-01-02T04:44:33.035879Z",
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "id": "P1-META",
+   "description": "resolve carries the read position and time selection",
+   "status": "pass",
+   "expected": "position, effectiveTime and knownAt",
+   "actual": [
+    200,
+    {
+     "position": "10",
+     "effectiveTime": "2027-01-02T04:44:34.311216Z",
+     "knownAt": "2027-01-02T04:44:33.035879Z",
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "id": "P1-META",
+   "description": "scope list carries the read position and time selection",
+   "status": "pass",
+   "expected": "position, effectiveTime and knownAt",
+   "actual": [
+    200,
+    {
+     "position": "10",
+     "effectiveTime": "2027-01-02T04:44:34.431675Z",
+     "knownAt": "2027-01-02T04:44:33.035879Z",
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "id": "P1-META",
+   "description": "scope read carries the read position and time selection",
+   "status": "pass",
+   "expected": "position, effectiveTime and knownAt",
+   "actual": [
+    200,
+    {
+     "position": "10",
+     "effectiveTime": "2027-01-02T04:44:34.564846Z",
+     "knownAt": "2027-01-02T04:44:33.035879Z",
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "id": "P1-META",
+   "description": "resource type list carries the read position and time selection",
+   "status": "pass",
+   "expected": "position, effectiveTime and knownAt",
+   "actual": [
+    200,
+    {
+     "position": "10",
+     "effectiveTime": "2027-01-02T04:44:34.698855Z",
+     "knownAt": "2027-01-02T04:44:33.035879Z",
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "id": "P1-READ",
+   "description": "the scope read of site-a is complete and names no parent",
+   "status": "pass",
+   "expected": [
+    200,
+    "ks_01mbabdcmtej6a61azehxfe9db",
+    "site-a",
+    "site",
+    "site-a",
+    null
+   ],
+   "actual": [
+    200,
+    "ks_01mbabdcmtej6a61azehxfe9db",
+    "site-a",
+    "site",
+    "site-a",
+    null
+   ]
+  },
+  {
+   "id": "P1-SEC-NET",
+   "description": "the socket list sees the simulator's listener (control)",
+   "status": "pass",
+   "expected": "1 listening sockets",
+   "actual": [
+    "tcp 127.0.0.1:52799"
+   ]
+  },
+  {
+   "id": "P1-SEC-NET",
+   "description": "the daemon holds no listening TCP socket and no UDP socket",
+   "status": "pass",
+   "expected": "0 listening sockets",
+   "actual": []
+  },
+  {
+   "id": "P1-ADVERT",
+   "description": "source status lists the advertised models while running",
+   "status": "pass",
+   "expected": [
+    [
+     [
+      "kadupul-unused-model",
+      "Kadupul test",
+      "9.9.9"
+     ],
+     [
+      "openconfig-interfaces",
+      "OpenConfig working group",
+      "3.11.1"
+     ]
+    ],
+    true
+   ],
+   "actual": [
+    [
+     [
+      "kadupul-unused-model",
+      "Kadupul test",
+      "9.9.9"
+     ],
+     [
+      "openconfig-interfaces",
+      "OpenConfig working group",
+      "3.11.1"
+     ]
+    ],
+    true
+   ]
+  },
+  {
+   "id": "P1-ADVERT",
+   "description": "nothing read from the graph names the unused model while running",
+   "status": "pass",
+   "expected": [],
+   "actual": []
+  },
+  {
+   "id": "P1-ACCESS",
+   "description": "operator-b gets for Ethernet1 what an absent id gets",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "P1-ACCESS",
+   "description": "operator-b gets for Ethernet1/2 what an absent id gets",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "P1-ACCESS",
+   "description": "operator-b gets for the node what an absent id gets",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "P1-ACCESS",
+   "description": "operator-b cannot resolve the path of Ethernet1",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "P1-ACCESS",
+   "description": "operator-b cannot resolve the path of Ethernet1/2",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "P1-ACCESS",
+   "description": "operator-b lists nothing",
+   "status": "pass",
+   "expected": [
+    200,
+    [],
+    ""
+   ],
+   "actual": [
+    200,
+    [],
+    ""
+   ]
+  },
+  {
+   "id": "P1-AUTHN",
+   "description": "a graph read without a token is refused",
+   "status": "pass",
+   "expected": [
+    401,
+    "UNAUTHENTICATED"
+   ],
+   "actual": [
+    401,
+    "UNAUTHENTICATED"
+   ]
+  },
+  {
+   "id": "P1-ACCT",
+   "description": "operator-e has an account and an API token",
+   "status": "pass",
+   "expected": "a kadupul_ token",
+   "actual": "72 characters"
+  },
+  {
+   "id": "P1-ACCT",
+   "description": "operator-f has an account and an API token",
+   "status": "pass",
+   "expected": "a kadupul_ token",
+   "actual": "72 characters"
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "a first snapshot with an unknown enumeration member is ingested",
+   "status": "pass",
+   "expected": [
+    "Ethernet1",
+    "Ethernet2",
+    "Ethernet3"
+   ],
+   "actual": [
+    "Ethernet1",
+    "Ethernet2",
+    "Ethernet3"
+   ]
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "before the kill, Ethernet1 mtu is exact",
+   "status": "pass",
+   "expected": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1501"
+   },
+   "actual": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1501"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "before the kill, Ethernet1 admin-status is exact",
+   "status": "pass",
+   "expected": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   },
+   "actual": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "before the kill, Ethernet1 oper-status is exact",
+   "status": "pass",
+   "expected": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "UNMODELED"
+   },
+   "actual": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "UNMODELED"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "before the kill, Ethernet1 last-change is exact",
+   "status": "pass",
+   "expected": {
+    "name": "last-change",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "9007199254740993"
+   },
+   "actual": {
+    "name": "last-change",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "9007199254740993"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "before the kill, Ethernet2 mtu is exact",
+   "status": "pass",
+   "expected": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1502"
+   },
+   "actual": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1502"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "before the kill, Ethernet2 admin-status is exact",
+   "status": "pass",
+   "expected": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   },
+   "actual": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "before the kill, Ethernet2 oper-status is exact",
+   "status": "pass",
+   "expected": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   },
+   "actual": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "before the kill, Ethernet2 last-change is exact",
+   "status": "pass",
+   "expected": {
+    "name": "last-change",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "9223372036854775808"
+   },
+   "actual": {
+    "name": "last-change",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "9223372036854775808"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "before the kill, Ethernet3 mtu is exact",
+   "status": "pass",
+   "expected": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1503"
+   },
+   "actual": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1503"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "before the kill, Ethernet3 admin-status is exact",
+   "status": "pass",
+   "expected": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   },
+   "actual": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "before the kill, Ethernet3 oper-status is exact",
+   "status": "pass",
+   "expected": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   },
+   "actual": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "before the kill, Ethernet3 last-change is exact",
+   "status": "pass",
+   "expected": {
+    "name": "last-change",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "18446744073709551615"
+   },
+   "actual": {
+    "name": "last-change",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "18446744073709551615"
+   }
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "after the first snapshot, the source counts 1 unmodeled",
+   "status": "pass",
+   "expected": 1,
+   "actual": "1"
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "after the first snapshot, the source stays LIVE",
+   "status": "pass",
+   "expected": "LIVE",
+   "actual": "LIVE"
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "after the first snapshot, the status names type and property, not value",
+   "status": "pass",
+   "expected": [
+    [
+     "openconfig.interfaces/Interface",
+     "oper-status"
+    ],
+    "without MAINTENANCE"
+   ],
+   "actual": {
+    "sourceId": "kc_01mbabdgd5es1tcgb3mjvystjy",
+    "phase": "LIVE",
+    "lastSuccessTime": "2027-01-02T04:44:36.665963Z",
+    "lastFullSyncTime": "2027-01-02T04:44:36.656587Z",
+    "lastAppliedPosition": "21",
+    "lastError": "",
+    "resourcesObserved": "4",
+    "unmodeledProperties": "1",
+    "lastRefusal": "openconfig.interfaces/Interface property \"oper-status\" was reported with a name its enumeration does not have",
+    "advertisedModels": [
+     {
+      "name": "openconfig-interfaces",
+      "organization": "OpenConfig working group",
+      "version": "3.11.1"
+     }
+    ],
+    "advertisedTime": "2027-01-02T04:44:36.65628Z"
+   }
+  },
+  {
+   "id": "P1-DENY",
+   "description": "the inherited allow alone shows the resource (control)",
+   "status": "pass",
+   "expected": 200,
+   "actual": 200
+  },
+  {
+   "id": "P1-DENY",
+   "description": "a deny beats the inherited allow",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "P1-DENY",
+   "description": "the denied account lists nothing",
+   "status": "pass",
+   "expected": [
+    200,
+    [],
+    ""
+   ],
+   "actual": [
+    200,
+    [],
+    ""
+   ]
+  },
+  {
+   "id": "P1-ACCT",
+   "description": "operator-n has an account and an API token",
+   "status": "pass",
+   "expected": "a kadupul_ token",
+   "actual": "72 characters"
+  },
+  {
+   "id": "P1-AUTHZ",
+   "description": "the account without the graph realm has a good token (control)",
+   "status": "pass",
+   "expected": 200,
+   "actual": 200
+  },
+  {
+   "id": "P1-AUTHZ",
+   "description": "without the graph realm /v1/graph/resources is refused",
+   "status": "pass",
+   "expected": [
+    403,
+    "PERMISSION_DENIED"
+   ],
+   "actual": [
+    403,
+    "PERMISSION_DENIED"
+   ]
+  },
+  {
+   "id": "P1-AUTHZ",
+   "description": "without the graph realm /v1/graph/resources/kr_01mbabdgdnewzttjabqp89fcpm is refused",
+   "status": "pass",
+   "expected": [
+    403,
+    "PERMISSION_DENIED"
+   ],
+   "actual": [
+    403,
+    "PERMISSION_DENIED"
+   ]
+  },
+  {
+   "id": "P1-AUTHZ",
+   "description": "without the graph realm /v1/graph/scopes is refused",
+   "status": "pass",
+   "expected": [
+    403,
+    "PERMISSION_DENIED"
+   ],
+   "actual": [
+    403,
+    "PERMISSION_DENIED"
+   ]
+  },
+  {
+   "id": "P1-AUTHZ",
+   "description": "without the graph realm /v1/graph/resourceTypes is refused",
+   "status": "pass",
+   "expected": [
+    403,
+    "PERMISSION_DENIED"
+   ],
+   "actual": [
+    403,
+    "PERMISSION_DENIED"
+   ]
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "becomesUnmodeled: oper-status of Ethernet2",
+   "status": "pass",
+   "expected": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "UNMODELED"
+   },
+   "actual": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "UNMODELED"
+   }
+  },
+  {
+   "id": "P1-REV",
+   "description": "becomesUnmodeled: the revision is newer",
+   "status": "pass",
+   "expected": "greater than 1",
+   "actual": 2
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "becomesUnmodeled: mtu is untouched",
+   "status": "pass",
+   "expected": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1502"
+   },
+   "actual": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1502"
+   }
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "becomesUnmodeled: admin-status is untouched",
+   "status": "pass",
+   "expected": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   },
+   "actual": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   }
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "becomesUnmodeled: last-change is untouched",
+   "status": "pass",
+   "expected": {
+    "name": "last-change",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "9223372036854775808"
+   },
+   "actual": {
+    "name": "last-change",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "9223372036854775808"
+   }
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "becomesUnmodeled, the source counts 2 unmodeled",
+   "status": "pass",
+   "expected": 2,
+   "actual": "2"
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "becomesUnmodeled, the source stays LIVE",
+   "status": "pass",
+   "expected": "LIVE",
+   "actual": "LIVE"
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "becomesUnmodeled, the status names type and property, not value",
+   "status": "pass",
+   "expected": [
+    [
+     "openconfig.interfaces/Interface",
+     "oper-status"
+    ],
+    "without MAINTENANCE"
+   ],
+   "actual": {
+    "sourceId": "kc_01mbabdgd5es1tcgb3mjvystjy",
+    "phase": "LIVE",
+    "lastSuccessTime": "2027-01-02T04:44:40.687195Z",
+    "lastFullSyncTime": "2027-01-02T04:44:36.656587Z",
+    "lastAppliedPosition": "22",
+    "lastError": "",
+    "resourcesObserved": "4",
+    "unmodeledProperties": "2",
+    "lastRefusal": "openconfig.interfaces/Interface property \"oper-status\" was reported with a name its enumeration does not have",
+    "advertisedModels": [
+     {
+      "name": "openconfig-interfaces",
+      "organization": "OpenConfig working group",
+      "version": "3.11.1"
+     }
+    ],
+    "advertisedTime": "2027-01-02T04:44:36.65628Z"
+   }
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "becomesValid: oper-status of Ethernet2",
+   "status": "pass",
+   "expected": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "DOWN"
+   },
+   "actual": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "DOWN"
+   }
+  },
+  {
+   "id": "P1-REV",
+   "description": "becomesValid: the revision is newer",
+   "status": "pass",
+   "expected": "greater than 2",
+   "actual": 3
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "becomesValid: mtu is untouched",
+   "status": "pass",
+   "expected": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1502"
+   },
+   "actual": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1502"
+   }
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "becomesValid: admin-status is untouched",
+   "status": "pass",
+   "expected": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   },
+   "actual": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   }
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "becomesValid: last-change is untouched",
+   "status": "pass",
+   "expected": {
+    "name": "last-change",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "9223372036854775808"
+   },
+   "actual": {
+    "name": "last-change",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "9223372036854775808"
+   }
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "becomesValid, the source counts 1 unmodeled",
+   "status": "pass",
+   "expected": 1,
+   "actual": "1"
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "becomesValid, the source stays LIVE",
+   "status": "pass",
+   "expected": "LIVE",
+   "actual": "LIVE"
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "becomesValid, the status names type and property, not value",
+   "status": "pass",
+   "expected": [
+    [
+     "openconfig.interfaces/Interface",
+     "oper-status"
+    ],
+    "without MAINTENANCE"
+   ],
+   "actual": {
+    "sourceId": "kc_01mbabdgd5es1tcgb3mjvystjy",
+    "phase": "LIVE",
+    "lastSuccessTime": "2027-01-02T04:44:41.006945Z",
+    "lastFullSyncTime": "2027-01-02T04:44:36.656587Z",
+    "lastAppliedPosition": "23",
+    "lastError": "",
+    "resourcesObserved": "4",
+    "unmodeledProperties": "1",
+    "lastRefusal": "openconfig.interfaces/Interface property \"oper-status\" was reported with a name its enumeration does not have",
+    "advertisedModels": [
+     {
+      "name": "openconfig-interfaces",
+      "organization": "OpenConfig working group",
+      "version": "3.11.1"
+     }
+    ],
+    "advertisedTime": "2027-01-02T04:44:36.65628Z"
+   }
+  },
+  {
+   "id": "P1-INGEST",
+   "description": "operDown: the new value is served",
+   "status": "pass",
+   "expected": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "DOWN"
+   },
+   "actual": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "DOWN"
+   }
+  },
+  {
+   "id": "P1-REV",
+   "description": "operDown: the revision is newer",
+   "status": "pass",
+   "expected": "greater than 1",
+   "actual": 2
+  },
+  {
+   "id": "P1-LIFE",
+   "description": "operDown: the resource stays ACTIVE",
+   "status": "pass",
+   "expected": "ACTIVE",
+   "actual": "ACTIVE"
+  },
+  {
+   "id": "P1-TIME",
+   "description": "operDown: effectiveTime is the source timestamp",
+   "status": "pass",
+   "expected": "2026-06-01T12:01:00Z",
+   "actual": "2026-06-01T12:01:00Z"
+  },
+  {
+   "id": "P1-NODELETE",
+   "description": "after a dropped stream: both interfaces keep their ids and stay ACTIVE",
+   "status": "pass",
+   "expected": {
+    "Ethernet1": [
+     "kr_01mbabdcwcecv9e79vxcwbc7db",
+     "ACTIVE"
+    ],
+    "Ethernet1/2": [
+     "kr_01mbabdcwcecv9e79vxqqjftnx",
+     "ACTIVE"
+    ]
+   },
+   "actual": {
+    "Ethernet1": [
+     "kr_01mbabdcwcecv9e79vxcwbc7db",
+     "ACTIVE"
+    ],
+    "Ethernet1/2": [
+     "kr_01mbabdcwcecv9e79vxqqjftnx",
+     "ACTIVE"
+    ]
+   }
+  },
+  {
+   "id": "P1-NODELETE",
+   "description": "the abandoned snapshot leaves the source DEGRADED",
+   "status": "pass",
+   "expected": "DEGRADED and a refused subscription",
+   "actual": true
+  },
+  {
+   "id": "P1-NODELETE",
+   "description": "the abandoned snapshot changes no lifecycle or revision",
+   "status": "pass",
+   "expected": {
+    "Ethernet1": [
+     "ACTIVE",
+     2
+    ],
+    "Ethernet1/2": [
+     "ACTIVE",
+     1
+    ]
+   },
+   "actual": {
+    "Ethernet1": [
+     "ACTIVE",
+     2
+    ],
+    "Ethernet1/2": [
+     "ACTIVE",
+     1
+    ]
+   }
+  },
+  {
+   "id": "P1-NODELETE",
+   "description": "the list still holds both interfaces",
+   "status": "pass",
+   "expected": [
+    "Ethernet1",
+    "Ethernet1/2"
+   ],
+   "actual": [
+    "Ethernet1",
+    "Ethernet1/2"
+   ]
+  },
+  {
+   "id": "P1-NODELETE",
+   "description": "after resynchronization: both interfaces keep their ids and stay ACTIVE",
+   "status": "pass",
+   "expected": {
+    "Ethernet1": [
+     "kr_01mbabdcwcecv9e79vxcwbc7db",
+     "ACTIVE"
+    ],
+    "Ethernet1/2": [
+     "kr_01mbabdcwcecv9e79vxqqjftnx",
+     "ACTIVE"
+    ]
+   },
+   "actual": {
+    "Ethernet1": [
+     "kr_01mbabdcwcecv9e79vxcwbc7db",
+     "ACTIVE"
+    ],
+    "Ethernet1/2": [
+     "kr_01mbabdcwcecv9e79vxqqjftnx",
+     "ACTIVE"
+    ]
+   }
+  },
+  {
+   "id": "P1-INGEST",
+   "description": "deleteLeaf: the new value is served",
+   "status": "pass",
+   "expected": {
+    "name": "description",
+    "facet": "REPORTED_CONFIG",
+    "state": "DELETED"
+   },
+   "actual": {
+    "name": "description",
+    "facet": "REPORTED_CONFIG",
+    "state": "DELETED"
+   }
+  },
+  {
+   "id": "P1-REV",
+   "description": "deleteLeaf: the revision is newer",
+   "status": "pass",
+   "expected": "greater than 2",
+   "actual": 3
+  },
+  {
+   "id": "P1-LIFE",
+   "description": "deleteLeaf: the resource stays ACTIVE",
+   "status": "pass",
+   "expected": "ACTIVE",
+   "actual": "ACTIVE"
+  },
+  {
+   "id": "P1-FACET",
+   "description": "deleting the configured leaf leaves the observed one",
+   "status": "pass",
+   "expected": {
+    "name": "description",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "Uplink to core-1"
+   },
+   "actual": {
+    "name": "description",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "Uplink to core-1"
+   }
+  },
+  {
+   "id": "P1-LIFE",
+   "description": "an explicitly deleted interface has lifecycle DELETED",
+   "status": "pass",
+   "expected": "DELETED",
+   "actual": "DELETED"
+  },
+  {
+   "id": "P1-REV",
+   "description": "deleteInterface: the revision is newer",
+   "status": "pass",
+   "expected": "greater than 1",
+   "actual": 2
+  },
+  {
+   "id": "P1-LIFE",
+   "description": "the list no longer includes the deleted interface",
+   "status": "pass",
+   "expected": [
+    "Ethernet1"
+   ],
+   "actual": [
+    "Ethernet1"
+   ]
+  },
+  {
+   "id": "P1-LIFE",
+   "description": "a change sent after the late deletes is served",
+   "status": "pass",
+   "expected": {
+    "name": "description",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "Uplink to core-2"
+   },
+   "actual": {
+    "name": "description",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "Uplink to core-2"
+   }
+  },
+  {
+   "id": "P1-LIFE",
+   "description": "a leaf delete leaves a deleted interface DELETED",
+   "status": "pass",
+   "expected": "DELETED",
+   "actual": "DELETED"
+  },
+  {
+   "id": "P1-LIFE",
+   "description": "the list still holds only Ethernet1",
+   "status": "pass",
+   "expected": [
+    "Ethernet1"
+   ],
+   "actual": [
+    "Ethernet1"
+   ]
+  },
+  {
+   "id": "P1-LIFE",
+   "description": "a leaf delete for an interface never reported creates nothing",
+   "status": "pass",
+   "expected": [
+    404,
+    "NOT_FOUND"
+   ],
+   "actual": [
+    404,
+    "NOT_FOUND"
+   ]
+  },
+  {
+   "id": "P1-LIFE",
+   "description": "the store holds no more resources than before",
+   "status": "pass",
+   "expected": "6",
+   "actual": "6"
+  },
+  {
+   "id": "P1-DUR",
+   "description": "a read reports its change position",
+   "status": "pass",
+   "expected": "a positive integer",
+   "actual": 27
+  },
+  {
+   "id": "P1-DUR",
+   "description": "after kill -9, Ethernet1 has the same id",
+   "status": "pass",
+   "expected": "kr_01mbabdcwcecv9e79vxcwbc7db",
+   "actual": "kr_01mbabdcwcecv9e79vxcwbc7db"
+  },
+  {
+   "id": "P1-DUR",
+   "description": "after kill -9, Ethernet1 has the same path",
+   "status": "pass",
+   "expected": "site-a:nodes/sw1/interfaces/Ethernet1",
+   "actual": "site-a:nodes/sw1/interfaces/Ethernet1"
+  },
+  {
+   "id": "P1-DUR",
+   "description": "after kill -9, Ethernet1 has the same lifecycle",
+   "status": "pass",
+   "expected": "ACTIVE",
+   "actual": "ACTIVE"
+  },
+  {
+   "id": "P1-DUR",
+   "description": "after kill -9, Ethernet1 has the same properties",
+   "status": "pass",
+   "expected": [
+    [
+     "admin-status",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"UP\""
+    ],
+    [
+     "description",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"Uplink to core-2\""
+    ],
+    [
+     "description",
+     "REPORTED_CONFIG",
+     "DELETED",
+     "null"
+    ],
+    [
+     "enabled",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "true"
+    ],
+    [
+     "enabled",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "true"
+    ],
+    [
+     "ifindex",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"4294967295\""
+    ],
+    [
+     "mtu",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"9000\""
+    ],
+    [
+     "mtu",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "\"9214\""
+    ],
+    [
+     "name",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"Ethernet1\""
+    ],
+    [
+     "name",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "\"Ethernet1\""
+    ],
+    [
+     "oper-status",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"DOWN\""
+    ],
+    [
+     "type",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"iana-if-type:ethernetCsmacd\""
+    ],
+    [
+     "type",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "\"iana-if-type:ethernetCsmacd\""
+    ]
+   ],
+   "actual": [
+    [
+     "admin-status",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"UP\""
+    ],
+    [
+     "description",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"Uplink to core-2\""
+    ],
+    [
+     "description",
+     "REPORTED_CONFIG",
+     "DELETED",
+     "null"
+    ],
+    [
+     "enabled",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "true"
+    ],
+    [
+     "enabled",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "true"
+    ],
+    [
+     "ifindex",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"4294967295\""
+    ],
+    [
+     "mtu",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"9000\""
+    ],
+    [
+     "mtu",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "\"9214\""
+    ],
+    [
+     "name",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"Ethernet1\""
+    ],
+    [
+     "name",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "\"Ethernet1\""
+    ],
+    [
+     "oper-status",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"DOWN\""
+    ],
+    [
+     "type",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"iana-if-type:ethernetCsmacd\""
+    ],
+    [
+     "type",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "\"iana-if-type:ethernetCsmacd\""
+    ]
+   ]
+  },
+  {
+   "id": "P1-DUR",
+   "description": "after kill -9, Ethernet1's revision did not go back",
+   "status": "pass",
+   "expected": 4,
+   "actual": 4
+  },
+  {
+   "id": "P1-DUR",
+   "description": "after kill -9, Ethernet1/2 has the same id",
+   "status": "pass",
+   "expected": "kr_01mbabdcwcecv9e79vxqqjftnx",
+   "actual": "kr_01mbabdcwcecv9e79vxqqjftnx"
+  },
+  {
+   "id": "P1-DUR",
+   "description": "after kill -9, Ethernet1/2 has the same path",
+   "status": "pass",
+   "expected": "site-a:nodes/sw1/interfaces/Ethernet1%2F2",
+   "actual": "site-a:nodes/sw1/interfaces/Ethernet1%2F2"
+  },
+  {
+   "id": "P1-DUR",
+   "description": "after kill -9, Ethernet1/2 has the same lifecycle",
+   "status": "pass",
+   "expected": "DELETED",
+   "actual": "DELETED"
+  },
+  {
+   "id": "P1-DUR",
+   "description": "after kill -9, Ethernet1/2 has the same properties",
+   "status": "pass",
+   "expected": [
+    [
+     "admin-status",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"DOWN\""
+    ],
+    [
+     "description",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"Spare port\""
+    ],
+    [
+     "description",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "\"Spare port\""
+    ],
+    [
+     "enabled",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "false"
+    ],
+    [
+     "enabled",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "false"
+    ],
+    [
+     "ifindex",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"2\""
+    ],
+    [
+     "mtu",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"1500\""
+    ],
+    [
+     "mtu",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "\"1500\""
+    ],
+    [
+     "name",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"Ethernet1/2\""
+    ],
+    [
+     "name",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "\"Ethernet1/2\""
+    ],
+    [
+     "oper-status",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"DOWN\""
+    ],
+    [
+     "type",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"iana-if-type:ethernetCsmacd\""
+    ],
+    [
+     "type",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "\"iana-if-type:ethernetCsmacd\""
+    ]
+   ],
+   "actual": [
+    [
+     "admin-status",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"DOWN\""
+    ],
+    [
+     "description",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"Spare port\""
+    ],
+    [
+     "description",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "\"Spare port\""
+    ],
+    [
+     "enabled",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "false"
+    ],
+    [
+     "enabled",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "false"
+    ],
+    [
+     "ifindex",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"2\""
+    ],
+    [
+     "mtu",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"1500\""
+    ],
+    [
+     "mtu",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "\"1500\""
+    ],
+    [
+     "name",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"Ethernet1/2\""
+    ],
+    [
+     "name",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "\"Ethernet1/2\""
+    ],
+    [
+     "oper-status",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"DOWN\""
+    ],
+    [
+     "type",
+     "OBSERVED_STATE",
+     "PRESENT",
+     "\"iana-if-type:ethernetCsmacd\""
+    ],
+    [
+     "type",
+     "REPORTED_CONFIG",
+     "PRESENT",
+     "\"iana-if-type:ethernetCsmacd\""
+    ]
+   ]
+  },
+  {
+   "id": "P1-DUR",
+   "description": "after kill -9, Ethernet1/2's revision did not go back",
+   "status": "pass",
+   "expected": 2,
+   "actual": 2
+  },
+  {
+   "id": "P1-DUR",
+   "description": "the read position did not go backwards",
+   "status": "pass",
+   "expected": 27,
+   "actual": 27
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "after kill -9, Ethernet1 mtu is exact",
+   "status": "pass",
+   "expected": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1501"
+   },
+   "actual": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1501"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "after kill -9, Ethernet1 admin-status is exact",
+   "status": "pass",
+   "expected": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   },
+   "actual": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "after kill -9, Ethernet1 oper-status is exact",
+   "status": "pass",
+   "expected": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "UNMODELED"
+   },
+   "actual": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "UNMODELED"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "after kill -9, Ethernet1 last-change is exact",
+   "status": "pass",
+   "expected": {
+    "name": "last-change",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "9007199254740993"
+   },
+   "actual": {
+    "name": "last-change",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "9007199254740993"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "after kill -9, Ethernet2 mtu is exact",
+   "status": "pass",
+   "expected": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1502"
+   },
+   "actual": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1502"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "after kill -9, Ethernet2 admin-status is exact",
+   "status": "pass",
+   "expected": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   },
+   "actual": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "after kill -9, Ethernet2 oper-status is exact",
+   "status": "pass",
+   "expected": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "DOWN"
+   },
+   "actual": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "DOWN"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "after kill -9, Ethernet2 last-change is exact",
+   "status": "pass",
+   "expected": {
+    "name": "last-change",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "9223372036854775808"
+   },
+   "actual": {
+    "name": "last-change",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "9223372036854775808"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "after kill -9, Ethernet3 mtu is exact",
+   "status": "pass",
+   "expected": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1503"
+   },
+   "actual": {
+    "name": "mtu",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "1503"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "after kill -9, Ethernet3 admin-status is exact",
+   "status": "pass",
+   "expected": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   },
+   "actual": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "after kill -9, Ethernet3 oper-status is exact",
+   "status": "pass",
+   "expected": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   },
+   "actual": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   }
+  },
+  {
+   "id": "P1-EDGE",
+   "description": "after kill -9, Ethernet3 last-change is exact",
+   "status": "pass",
+   "expected": {
+    "name": "last-change",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "18446744073709551615"
+   },
+   "actual": {
+    "name": "last-change",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "18446744073709551615"
+   }
+  },
+  {
+   "id": "P1-ADVERT",
+   "description": "source status lists the advertised models after kill -9",
+   "status": "pass",
+   "expected": [
+    [
+     [
+      "kadupul-unused-model",
+      "Kadupul test",
+      "9.9.9"
+     ],
+     [
+      "openconfig-interfaces",
+      "OpenConfig working group",
+      "3.11.1"
+     ]
+    ],
+    true
+   ],
+   "actual": [
+    [
+     [
+      "kadupul-unused-model",
+      "Kadupul test",
+      "9.9.9"
+     ],
+     [
+      "openconfig-interfaces",
+      "OpenConfig working group",
+      "3.11.1"
+     ]
+    ],
+    true
+   ]
+  },
+  {
+   "id": "P1-ADVERT",
+   "description": "nothing read from the graph names the unused model after kill -9",
+   "status": "pass",
+   "expected": [],
+   "actual": []
+  },
+  {
+   "id": "P1-INGEST",
+   "description": "afterRestart: the new value is served",
+   "status": "pass",
+   "expected": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   },
+   "actual": {
+    "name": "oper-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "UP"
+   }
+  },
+  {
+   "id": "P1-REV",
+   "description": "afterRestart: the revision is newer",
+   "status": "pass",
+   "expected": "greater than 4",
+   "actual": 5
+  },
+  {
+   "id": "P1-LIFE",
+   "description": "afterRestart: the resource stays ACTIVE",
+   "status": "pass",
+   "expected": "ACTIVE",
+   "actual": "ACTIVE"
+  },
+  {
+   "id": "P1-TIME",
+   "description": "afterRestart: effectiveTime is the source timestamp",
+   "status": "pass",
+   "expected": "2026-06-01T12:05:00Z",
+   "actual": "2026-06-01T12:05:00Z"
+  },
+  {
+   "id": "P1-STORE",
+   "description": "status reports the store not writable, with a class",
+   "status": "pass",
+   "expected": [
+    false,
+    "a class"
+   ],
+   "actual": [
+    false,
+    "locked"
+   ]
+  },
+  {
+   "id": "P1-STORE",
+   "description": "the daemon logged a warning about the store",
+   "status": "pass",
+   "expected": "a warning about the store",
+   "actual": 2
+  },
+  {
+   "id": "P1-STORE",
+   "description": "reads work while the lock is held",
+   "status": "pass",
+   "expected": 200,
+   "actual": 200
+  },
+  {
+   "id": "P1-STORE",
+   "description": "nothing is reported as applied",
+   "status": "pass",
+   "expected": 5,
+   "actual": 5
+  },
+  {
+   "id": "P1-STORE",
+   "description": "the change made during the lock is applied after it",
+   "status": "pass",
+   "expected": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "DOWN"
+   },
+   "actual": {
+    "name": "admin-status",
+    "facet": "OBSERVED_STATE",
+    "state": "PRESENT",
+    "value": "DOWN"
+   }
+  },
+  {
+   "id": "P1-STORE",
+   "description": "status recovers",
+   "status": "pass",
+   "expected": [
+    true,
+    "no class"
+   ],
+   "actual": [
+    true,
+    ""
+   ]
+  },
+  {
+   "id": "P1-SEC-ADMIN",
+   "description": "the admin socket serves GraphAdmin (control)",
+   "status": "pass",
+   "expected": 0,
+   "actual": 0
+  },
+  {
+   "id": "P1-SEC-ADMIN",
+   "description": "the read socket refuses GraphAdmin",
+   "status": "pass",
+   "expected": "UNIMPLEMENTED or PERMISSION_DENIED",
+   "actual": 12
+  },
+  {
+   "id": "P1-SEC-DIR",
+   "description": "the daemon refuses to start with a group-readable data_dir",
+   "status": "pass",
+   "expected": "a non-zero exit and no socket",
+   "actual": {
+    "exit": 1,
+    "answered": false
+   }
+  },
+  {
+   "id": "P1-SEC-DIR",
+   "description": "the daemon refuses to start with a data_dir others can enter",
+   "status": "pass",
+   "expected": "a non-zero exit and no socket",
+   "actual": {
+    "exit": 1,
+    "answered": false
+   }
+  },
+  {
+   "id": "P1-SEC-DIR",
+   "description": "the daemon refuses to start with a runtime_dir open to others",
+   "status": "pass",
+   "expected": "a non-zero exit and no socket",
+   "actual": {
+    "exit": 1,
+    "answered": false
+   }
+  },
+  {
+   "id": "P1-SEC-DIR",
+   "description": "a group-accessible runtime_dir is allowed (control)",
+   "status": "pass",
+   "expected": "running",
+   "actual": null
+  },
+  {
+   "id": "P1-ACCT",
+   "description": "operator-c has an account and an API token",
+   "status": "pass",
+   "expected": "a kadupul_ token",
+   "actual": "72 characters"
+  },
+  {
+   "id": "P1-ACCT",
+   "description": "operator-d has an account and an API token",
+   "status": "pass",
+   "expected": "a kadupul_ token",
+   "actual": "72 characters"
+  },
+  {
+   "id": "P1-ACCT",
+   "description": "operator-j has an account and an API token",
+   "status": "pass",
+   "expected": "a kadupul_ token",
+   "actual": "72 characters"
+  },
+  {
+   "id": "P1-ACCT",
+   "description": "operator-root has an account and an API token",
+   "status": "pass",
+   "expected": "a kadupul_ token",
+   "actual": "72 characters"
+  },
+  {
+   "id": "P1-HIDE-A",
+   "description": "operator-c's path starts at the granted scope (node)",
+   "status": "pass",
+   "expected": [
+    "kr_01mbabej9te54trkwm5c3r9fzc",
+    "zz-deep-52a4c7d2:nodes/sw2"
+   ],
+   "actual": [
+    "kr_01mbabej9te54trkwm5c3r9fzc",
+    "zz-deep-52a4c7d2:nodes/sw2"
+   ]
+  },
+  {
+   "id": "P1-HIDE-A",
+   "description": "operator-c's path starts at the granted scope /interfaces/Ethernet1",
+   "status": "pass",
+   "expected": [
+    "kr_01mbabej9te54trkwm5qr4jj1r",
+    "zz-deep-52a4c7d2:nodes/sw2/interfaces/Ethernet1"
+   ],
+   "actual": [
+    "kr_01mbabej9te54trkwm5qr4jj1r",
+    "zz-deep-52a4c7d2:nodes/sw2/interfaces/Ethernet1"
+   ]
+  },
+  {
+   "id": "P1-HIDE-A",
+   "description": "operator-c's list gives the same paths",
+   "status": "pass",
+   "expected": {
+    "kr_01mbabej9te54trkwm5c3r9fzc": "zz-deep-52a4c7d2:nodes/sw2",
+    "kr_01mbabej9te54trkwm5qr4jj1r": "zz-deep-52a4c7d2:nodes/sw2/interfaces/Ethernet1"
+   },
+   "actual": {
+    "kr_01mbabej9te54trkwm5c3r9fzc": "zz-deep-52a4c7d2:nodes/sw2",
+    "kr_01mbabej9te54trkwm5qr4jj1r": "zz-deep-52a4c7d2:nodes/sw2/interfaces/Ethernet1"
+   }
+  },
+  {
+   "id": "P1-HIDE-A",
+   "description": "operator-c sees only the granted scope, at path of its name",
+   "status": "pass",
+   "expected": [
+    [
+     "ks_01mbabefhsebf8gp4ahedayv5f",
+     "zz-deep-52a4c7d2",
+     null
+    ]
+   ],
+   "actual": [
+    [
+     "ks_01mbabefhsebf8gp4ahedayv5f",
+     "zz-deep-52a4c7d2",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "P1-HIDE-A",
+   "description": "operator-c's scope read is complete",
+   "status": "pass",
+   "expected": [
+    200,
+    "ks_01mbabefhsebf8gp4ahedayv5f",
+    "zz-deep-52a4c7d2",
+    "site",
+    "zz-deep-52a4c7d2",
+    null
+   ],
+   "actual": [
+    200,
+    "ks_01mbabefhsebf8gp4ahedayv5f",
+    "zz-deep-52a4c7d2",
+    "site",
+    "zz-deep-52a4c7d2",
+    null
+   ]
+  },
+  {
+   "id": "P1-HIDE-B",
+   "description": "operator-c resolves by apparent root name (node)",
+   "status": "pass",
+   "expected": [
+    200,
+    "kr_01mbabej9te54trkwm5c3r9fzc"
+   ],
+   "actual": [
+    200,
+    "kr_01mbabej9te54trkwm5c3r9fzc"
+   ]
+  },
+  {
+   "id": "P1-HIDE-B",
+   "description": "operator-c resolves by apparent root identifier (node)",
+   "status": "pass",
+   "expected": [
+    200,
+    "kr_01mbabej9te54trkwm5c3r9fzc"
+   ],
+   "actual": [
+    200,
+    "kr_01mbabej9te54trkwm5c3r9fzc"
+   ]
+  },
+  {
+   "id": "P1-HIDE-B",
+   "description": "operator-c resolves by apparent root name /interfaces/Ethernet1",
+   "status": "pass",
+   "expected": [
+    200,
+    "kr_01mbabej9te54trkwm5qr4jj1r"
+   ],
+   "actual": [
+    200,
+    "kr_01mbabej9te54trkwm5qr4jj1r"
+   ]
+  },
+  {
+   "id": "P1-HIDE-B",
+   "description": "operator-c resolves by apparent root identifier /interfaces/Ethernet1",
+   "status": "pass",
+   "expected": [
+    200,
+    "kr_01mbabej9te54trkwm5qr4jj1r"
+   ],
+   "actual": [
+    200,
+    "kr_01mbabej9te54trkwm5qr4jj1r"
+   ]
+  },
+  {
+   "id": "P1-HIDE-A",
+   "description": "no answer to operator-c holds a hidden ancestor's name or id",
+   "status": "pass",
+   "expected": [],
+   "actual": []
+  },
+  {
+   "id": "P1-HIDE-B",
+   "description": "a path with hidden names answers like nothing",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "P1-HIDE-B",
+   "description": "a path with hidden identifiers answers like nothing",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "P1-HIDE-B",
+   "description": "a path with hidden the parent's name answers like nothing",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "P1-HIDE-B",
+   "description": "a path with hidden the parent's identifier answers like nothing",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "P1-HIDE-C",
+   "description": "operator-root sees the full path (node)",
+   "status": "pass",
+   "expected": [
+    "kr_01mbabej9te54trkwm5c3r9fzc",
+    "zz-region-52a4c7d2/zz-campus-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2"
+   ],
+   "actual": [
+    "kr_01mbabej9te54trkwm5c3r9fzc",
+    "zz-region-52a4c7d2/zz-campus-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2"
+   ]
+  },
+  {
+   "id": "P1-HIDE-C",
+   "description": "the full path resolves to the same id (node)",
+   "status": "pass",
+   "expected": [
+    200,
+    "kr_01mbabej9te54trkwm5c3r9fzc"
+   ],
+   "actual": [
+    200,
+    "kr_01mbabej9te54trkwm5c3r9fzc"
+   ]
+  },
+  {
+   "id": "P1-HIDE-C",
+   "description": "operator-root sees the full path /interfaces/Ethernet1",
+   "status": "pass",
+   "expected": [
+    "kr_01mbabej9te54trkwm5qr4jj1r",
+    "zz-region-52a4c7d2/zz-campus-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2/interfaces/Ethernet1"
+   ],
+   "actual": [
+    "kr_01mbabej9te54trkwm5qr4jj1r",
+    "zz-region-52a4c7d2/zz-campus-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2/interfaces/Ethernet1"
+   ]
+  },
+  {
+   "id": "P1-HIDE-C",
+   "description": "the full path resolves to the same id /interfaces/Ethernet1",
+   "status": "pass",
+   "expected": [
+    200,
+    "kr_01mbabej9te54trkwm5qr4jj1r"
+   ],
+   "actual": [
+    200,
+    "kr_01mbabej9te54trkwm5qr4jj1r"
+   ]
+  },
+  {
+   "id": "P1-HIDE-E",
+   "description": "operator-c: resources?scope=<hidden> is empty, as for an absent id",
+   "status": "pass",
+   "expected": [
+    200,
+    {
+     "resources": [],
+     "nextPageToken": null,
+     "readMetadata": {
+      "warnings": []
+     }
+    }
+   ],
+   "actual": [
+    200,
+    {
+     "resources": [],
+     "nextPageToken": null,
+     "readMetadata": {
+      "warnings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "P1-HIDE-E",
+   "description": "operator-c: resources?scope=<hidden> is empty, as for an absent id",
+   "status": "pass",
+   "expected": [
+    200,
+    {
+     "resources": [],
+     "nextPageToken": null,
+     "readMetadata": {
+      "warnings": []
+     }
+    }
+   ],
+   "actual": [
+    200,
+    {
+     "resources": [],
+     "nextPageToken": null,
+     "readMetadata": {
+      "warnings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "P1-HIDE-E",
+   "description": "operator-c: resources?scope=<hidden> is empty, as for an absent id",
+   "status": "pass",
+   "expected": [
+    200,
+    {
+     "resources": [],
+     "nextPageToken": null,
+     "readMetadata": {
+      "warnings": []
+     }
+    }
+   ],
+   "actual": [
+    200,
+    {
+     "resources": [],
+     "nextPageToken": null,
+     "readMetadata": {
+      "warnings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "P1-HIDE-E",
+   "description": "operator-c: resources?parent=<hidden> is empty, as for an absent id",
+   "status": "pass",
+   "expected": [
+    200,
+    {
+     "resources": [],
+     "nextPageToken": null,
+     "readMetadata": {
+      "warnings": []
+     }
+    }
+   ],
+   "actual": [
+    200,
+    {
+     "resources": [],
+     "nextPageToken": null,
+     "readMetadata": {
+      "warnings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "P1-HIDE-E",
+   "description": "operator-c: scopes?parent=<hidden> is empty, as for an absent id",
+   "status": "pass",
+   "expected": [
+    200,
+    {
+     "scopes": [],
+     "nextPageToken": null,
+     "readMetadata": {
+      "warnings": []
+     }
+    }
+   ],
+   "actual": [
+    200,
+    {
+     "scopes": [],
+     "nextPageToken": null,
+     "readMetadata": {
+      "warnings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "P1-HIDE-E",
+   "description": "operator-c: scopes?parent=<hidden> is empty, as for an absent id",
+   "status": "pass",
+   "expected": [
+    200,
+    {
+     "scopes": [],
+     "nextPageToken": null,
+     "readMetadata": {
+      "warnings": []
+     }
+    }
+   ],
+   "actual": [
+    200,
+    {
+     "scopes": [],
+     "nextPageToken": null,
+     "readMetadata": {
+      "warnings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "P1-HIDE-D",
+   "description": "operator-d cannot see the resource before the move",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "V-08a",
+   "description": "operator-j, granted the old parent, can see it before the move",
+   "status": "pass",
+   "expected": "kr_01mbabej9te54trkwm5c3r9fzc",
+   "actual": "kr_01mbabej9te54trkwm5c3r9fzc"
+  },
+  {
+   "id": "P1-HIDE-D",
+   "description": "operator-d cannot see the resource before the move",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "V-08a",
+   "description": "operator-j, granted the old parent, can see it before the move",
+   "status": "pass",
+   "expected": "kr_01mbabej9te54trkwm5qr4jj1r",
+   "actual": "kr_01mbabej9te54trkwm5qr4jj1r"
+  },
+  {
+   "id": "P1-HIDE-D",
+   "description": "moved under a scope operator-d sees: same id ",
+   "status": "pass",
+   "expected": [
+    "kr_01mbabej9te54trkwm5c3r9fzc",
+    "zz-holding-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2"
+   ],
+   "actual": [
+    "kr_01mbabej9te54trkwm5c3r9fzc",
+    "zz-holding-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2"
+   ]
+  },
+  {
+   "id": "P1-HIDE-D",
+   "description": "operator-c keeps id and path ",
+   "status": "pass",
+   "expected": [
+    "kr_01mbabej9te54trkwm5c3r9fzc",
+    "zz-deep-52a4c7d2:nodes/sw2"
+   ],
+   "actual": [
+    "kr_01mbabej9te54trkwm5c3r9fzc",
+    "zz-deep-52a4c7d2:nodes/sw2"
+   ]
+  },
+  {
+   "id": "P1-HIDE-D",
+   "description": "operator-root sees the new path ",
+   "status": "pass",
+   "expected": [
+    "kr_01mbabej9te54trkwm5c3r9fzc",
+    "zz-holding-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2"
+   ],
+   "actual": [
+    "kr_01mbabej9te54trkwm5c3r9fzc",
+    "zz-holding-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2"
+   ]
+  },
+  {
+   "id": "V-08a",
+   "description": "an account granted only the old parent is refused ",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "V-08a",
+   "description": "effectiveTime before the move gives the old path, alias and id",
+   "status": "pass",
+   "expected": [
+    200,
+    "kr_01mbabej9te54trkwm5c3r9fzc",
+    "zz-region-52a4c7d2/zz-campus-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2",
+    [
+     {
+      "provider": "kadupul.gnmi",
+      "authority": "kc_01mbabej9de73ar5c31wsswsh2",
+      "scope": "graph/scopes/ks_01mbabefhsebf8gp4ahedayv5f",
+      "resourceType": "ietf.network/Node",
+      "kind": "target",
+      "value": "sw2",
+      "incarnation": "",
+      "validFrom": "2027-01-02T04:45:11.350374Z",
+      "validTo": null,
+      "recordTime": "2027-01-02T04:45:11.354087Z"
+     }
+    ]
+   ],
+   "actual": [
+    200,
+    "kr_01mbabej9te54trkwm5c3r9fzc",
+    "zz-region-52a4c7d2/zz-campus-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2",
+    [
+     {
+      "provider": "kadupul.gnmi",
+      "authority": "kc_01mbabej9de73ar5c31wsswsh2",
+      "scope": "graph/scopes/ks_01mbabefhsebf8gp4ahedayv5f",
+      "resourceType": "ietf.network/Node",
+      "kind": "target",
+      "value": "sw2",
+      "incarnation": "",
+      "validFrom": "2027-01-02T04:45:11.350374Z",
+      "validTo": null,
+      "recordTime": "2027-01-02T04:45:11.354087Z"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "V-08a",
+   "description": "knownAt before the move gives the old path, alias and id",
+   "status": "pass",
+   "expected": [
+    200,
+    "kr_01mbabej9te54trkwm5c3r9fzc",
+    "zz-region-52a4c7d2/zz-campus-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2",
+    [
+     {
+      "provider": "kadupul.gnmi",
+      "authority": "kc_01mbabej9de73ar5c31wsswsh2",
+      "scope": "graph/scopes/ks_01mbabefhsebf8gp4ahedayv5f",
+      "resourceType": "ietf.network/Node",
+      "kind": "target",
+      "value": "sw2",
+      "incarnation": "",
+      "validFrom": "2027-01-02T04:45:11.350374Z",
+      "validTo": null,
+      "recordTime": "2027-01-02T04:45:11.354087Z"
+     }
+    ]
+   ],
+   "actual": [
+    200,
+    "kr_01mbabej9te54trkwm5c3r9fzc",
+    "zz-region-52a4c7d2/zz-campus-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2",
+    [
+     {
+      "provider": "kadupul.gnmi",
+      "authority": "kc_01mbabej9de73ar5c31wsswsh2",
+      "scope": "graph/scopes/ks_01mbabefhsebf8gp4ahedayv5f",
+      "resourceType": "ietf.network/Node",
+      "kind": "target",
+      "value": "sw2",
+      "incarnation": "",
+      "validFrom": "2027-01-02T04:45:11.350374Z",
+      "validTo": null,
+      "recordTime": "2027-01-02T04:45:11.354087Z"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "P1-HIDE-D",
+   "description": "moved under a scope operator-d sees: same id /interfaces/Ethernet1",
+   "status": "pass",
+   "expected": [
+    "kr_01mbabej9te54trkwm5qr4jj1r",
+    "zz-holding-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2/interfaces/Ethernet1"
+   ],
+   "actual": [
+    "kr_01mbabej9te54trkwm5qr4jj1r",
+    "zz-holding-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2/interfaces/Ethernet1"
+   ]
+  },
+  {
+   "id": "P1-HIDE-D",
+   "description": "operator-c keeps id and path /interfaces/Ethernet1",
+   "status": "pass",
+   "expected": [
+    "kr_01mbabej9te54trkwm5qr4jj1r",
+    "zz-deep-52a4c7d2:nodes/sw2/interfaces/Ethernet1"
+   ],
+   "actual": [
+    "kr_01mbabej9te54trkwm5qr4jj1r",
+    "zz-deep-52a4c7d2:nodes/sw2/interfaces/Ethernet1"
+   ]
+  },
+  {
+   "id": "P1-HIDE-D",
+   "description": "operator-root sees the new path /interfaces/Ethernet1",
+   "status": "pass",
+   "expected": [
+    "kr_01mbabej9te54trkwm5qr4jj1r",
+    "zz-holding-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2/interfaces/Ethernet1"
+   ],
+   "actual": [
+    "kr_01mbabej9te54trkwm5qr4jj1r",
+    "zz-holding-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2/interfaces/Ethernet1"
+   ]
+  },
+  {
+   "id": "V-08a",
+   "description": "an account granted only the old parent is refused /interfaces/Ethernet1",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "V-08a",
+   "description": "effectiveTime before the move gives the old path, alias and id",
+   "status": "pass",
+   "expected": [
+    200,
+    "kr_01mbabej9te54trkwm5qr4jj1r",
+    "zz-region-52a4c7d2/zz-campus-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2/interfaces/Ethernet1",
+    [
+     {
+      "provider": "openconfig",
+      "authority": "kr_01mbabej9te54trkwm5c3r9fzc",
+      "scope": "graph/scopes/ks_01mbabefhsebf8gp4ahedayv5f",
+      "resourceType": "openconfig.interfaces/Interface",
+      "kind": "yang-key",
+      "value": "name=Ethernet1",
+      "incarnation": "",
+      "validFrom": "2026-06-01T12:00:00Z",
+      "validTo": null,
+      "recordTime": "2027-01-02T04:45:11.354087Z"
+     }
+    ]
+   ],
+   "actual": [
+    200,
+    "kr_01mbabej9te54trkwm5qr4jj1r",
+    "zz-region-52a4c7d2/zz-campus-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2/interfaces/Ethernet1",
+    [
+     {
+      "provider": "openconfig",
+      "authority": "kr_01mbabej9te54trkwm5c3r9fzc",
+      "scope": "graph/scopes/ks_01mbabefhsebf8gp4ahedayv5f",
+      "resourceType": "openconfig.interfaces/Interface",
+      "kind": "yang-key",
+      "value": "name=Ethernet1",
+      "incarnation": "",
+      "validFrom": "2026-06-01T12:00:00Z",
+      "validTo": null,
+      "recordTime": "2027-01-02T04:45:11.354087Z"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "V-08a",
+   "description": "knownAt before the move gives the old path, alias and id",
+   "status": "pass",
+   "expected": [
+    200,
+    "kr_01mbabej9te54trkwm5qr4jj1r",
+    "zz-region-52a4c7d2/zz-campus-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2/interfaces/Ethernet1",
+    [
+     {
+      "provider": "openconfig",
+      "authority": "kr_01mbabej9te54trkwm5c3r9fzc",
+      "scope": "graph/scopes/ks_01mbabefhsebf8gp4ahedayv5f",
+      "resourceType": "openconfig.interfaces/Interface",
+      "kind": "yang-key",
+      "value": "name=Ethernet1",
+      "incarnation": "",
+      "validFrom": "2026-06-01T12:00:00Z",
+      "validTo": null,
+      "recordTime": "2027-01-02T04:45:11.354087Z"
+     }
+    ]
+   ],
+   "actual": [
+    200,
+    "kr_01mbabej9te54trkwm5qr4jj1r",
+    "zz-region-52a4c7d2/zz-campus-52a4c7d2/zz-deep-52a4c7d2:nodes/sw2/interfaces/Ethernet1",
+    [
+     {
+      "provider": "openconfig",
+      "authority": "kr_01mbabej9te54trkwm5c3r9fzc",
+      "scope": "graph/scopes/ks_01mbabefhsebf8gp4ahedayv5f",
+      "resourceType": "openconfig.interfaces/Interface",
+      "kind": "yang-key",
+      "value": "name=Ethernet1",
+      "incarnation": "",
+      "validFrom": "2026-06-01T12:00:00Z",
+      "validTo": null,
+      "recordTime": "2027-01-02T04:45:11.354087Z"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "V-08a",
+   "description": "the interface has an alias to recover",
+   "status": "pass",
+   "expected": "one or more aliases",
+   "actual": [
+    {
+     "provider": "openconfig",
+     "authority": "kr_01mbabej9te54trkwm5c3r9fzc",
+     "scope": "graph/scopes/ks_01mbabefhsebf8gp4ahedayv5f",
+     "resourceType": "openconfig.interfaces/Interface",
+     "kind": "yang-key",
+     "value": "name=Ethernet1",
+     "incarnation": "",
+     "validFrom": "2026-06-01T12:00:00Z",
+     "validTo": null,
+     "recordTime": "2027-01-02T04:45:11.354087Z"
+    }
+   ]
+  },
+  {
+   "id": "P1-HIDE-D",
+   "description": "moved back out of sight: operator-d loses access at once",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "P1-HIDE-D",
+   "description": "moved back out of sight: operator-d loses access at once",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "P1-HIDE-D",
+   "description": "operator-d lists nothing again",
+   "status": "pass",
+   "expected": [
+    200,
+    [],
+    ""
+   ],
+   "actual": [
+    200,
+    [],
+    ""
+   ]
+  },
+  {
+   "id": "P1-HIDE-E",
+   "description": "a first page of one comes with a token",
+   "status": "pass",
+   "expected": "one resource and a token",
+   "actual": {
+    "resources": [
+     {
+      "name": "graph/resources/kr_01mbabej9te54trkwm5c3r9fzc",
+      "id": "kr_01mbabej9te54trkwm5c3r9fzc",
+      "type": "ietf.network/Node",
+      "schemaVersion": "phase1",
+      "scope": "graph/scopes/ks_01mbabefhsebf8gp4ahedayv5f",
+      "parent": null,
+      "displayName": "sw2",
+      "path": "zz-deep-52a4c7d2:nodes/sw2",
+      "lifecycle": "ACTIVE",
+      "revision": "1",
+      "properties": [],
+      "aliases": null
+     }
+    ],
+    "nextPageToken": "[redacted]",
+    "readMetadata": {
+     "position": "43",
+     "effectiveTime": "2027-01-02T04:45:19.838716Z",
+     "knownAt": "2027-01-02T04:45:19.341179Z",
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "P1-HIDE-E",
+   "description": "the token is refused to another principal",
+   "status": "pass",
+   "expected": [
+    400,
+    "INVALID_ARGUMENT",
+    "no resources"
+   ],
+   "actual": [
+    400,
+    "INVALID_ARGUMENT"
+   ]
+  },
+  {
+   "id": "P1-HIDE-E",
+   "description": "the token works before the grants change",
+   "status": "pass",
+   "expected": 200,
+   "actual": 200
+  },
+  {
+   "id": "P1-HIDE-E",
+   "description": "the token is refused after a grant change",
+   "status": "pass",
+   "expected": [
+    400,
+    "INVALID_ARGUMENT",
+    "no resources"
+   ],
+   "actual": [
+    400,
+    "INVALID_ARGUMENT"
+   ]
+  },
+  {
+   "id": "P1-HIDE-E",
+   "description": "starting again works",
+   "status": "pass",
+   "expected": 200,
+   "actual": 200
+  },
+  {
+   "id": "P1-ACCT",
+   "description": "operator-t has an account and an API token",
+   "status": "pass",
+   "expected": "a kadupul_ token",
+   "actual": "72 characters"
+  },
+  {
+   "id": "P1-ACCT",
+   "description": "operator-u has an account and an API token",
+   "status": "pass",
+   "expected": "a kadupul_ token",
+   "actual": "72 characters"
+  },
+  {
+   "id": "P1-HIDE-F",
+   "description": "one apparent root of that name is written by name",
+   "status": "pass",
+   "expected": [
+    "kr_01mbabex2ged8vx3raedxasvr2",
+    "zz-twin-52a4c7d2:nodes/sw3"
+   ],
+   "actual": [
+    "kr_01mbabex2ged8vx3raedxasvr2",
+    "zz-twin-52a4c7d2:nodes/sw3"
+   ]
+  },
+  {
+   "id": "P1-HIDE-F",
+   "description": "and resolves by name",
+   "status": "pass",
+   "expected": [
+    200,
+    "kr_01mbabex2ged8vx3raedxasvr2"
+   ],
+   "actual": [
+    200,
+    "kr_01mbabex2ged8vx3raedxasvr2"
+   ]
+  },
+  {
+   "id": "P1-HIDE-F",
+   "description": "with two of that name the path uses the identifier",
+   "status": "pass",
+   "expected": [
+    "kr_01mbabex2ged8vx3raedxasvr2",
+    "ks_01mbabevaxeezbgswbqz44pewb:nodes/sw3"
+   ],
+   "actual": [
+    "kr_01mbabex2ged8vx3raedxasvr2",
+    "ks_01mbabevaxeezbgswbqz44pewb:nodes/sw3"
+   ]
+  },
+  {
+   "id": "P1-HIDE-F",
+   "description": "each twin's scope path is its identifier",
+   "status": "pass",
+   "expected": [
+    [
+     "ks_01mbabevaxeezbgswbqz44pewb",
+     "ks_01mbabevaxeezbgswbqz44pewb"
+    ],
+    [
+     "ks_01mbabevh0ex0sdaczwezwf1xn",
+     "ks_01mbabevh0ex0sdaczwezwf1xn"
+    ]
+   ],
+   "actual": [
+    [
+     "ks_01mbabevaxeezbgswbqz44pewb",
+     "ks_01mbabevaxeezbgswbqz44pewb"
+    ],
+    [
+     "ks_01mbabevh0ex0sdaczwezwf1xn",
+     "ks_01mbabevh0ex0sdaczwezwf1xn"
+    ]
+   ]
+  },
+  {
+   "id": "P1-HIDE-F",
+   "description": "the shared name resolves to nothing",
+   "status": "pass",
+   "expected": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ],
+   "actual": [
+    404,
+    "{\"error\":{\"code\":404,\"message\":\"The resource was not found.\",\"status\":\"NOT_FOUND\"}}"
+   ]
+  },
+  {
+   "id": "P1-HIDE-F",
+   "description": "the identifier resolves",
+   "status": "pass",
+   "expected": [
+    200,
+    "kr_01mbabex2ged8vx3raedxasvr2"
+   ],
+   "actual": [
+    200,
+    "kr_01mbabex2ged8vx3raedxasvr2"
+   ]
+  },
+  {
+   "id": "P1-SEC-SET",
+   "description": "a setting named community is refused",
+   "status": "pass",
+   "expected": [
+    [
+     "INVALID_ARGUMENT"
+    ],
+    "community"
+   ],
+   "actual": [
+    1,
+    "INVALID_ARGUMENT",
+    "connector \"gnmi\" has no setting community; it has: target, node_name, origin"
+   ]
+  },
+  {
+   "id": "P1-SEC-SET",
+   "description": "the refusal of community does not echo the value",
+   "status": "pass",
+   "expected": [],
+   "actual": []
+  },
+  {
+   "id": "P1-SEC-SET",
+   "description": "a setting named passphrase is refused",
+   "status": "pass",
+   "expected": [
+    [
+     "INVALID_ARGUMENT"
+    ],
+    "passphrase"
+   ],
+   "actual": [
+    1,
+    "INVALID_ARGUMENT",
+    "connector \"gnmi\" has no setting passphrase; it has: target, node_name, origin"
+   ]
+  },
+  {
+   "id": "P1-SEC-SET",
+   "description": "the refusal of passphrase does not echo the value",
+   "status": "pass",
+   "expected": [],
+   "actual": []
+  },
+  {
+   "id": "P1-SEC-SET",
+   "description": "a setting named api_key is refused",
+   "status": "pass",
+   "expected": [
+    [
+     "INVALID_ARGUMENT"
+    ],
+    "api_key"
+   ],
+   "actual": [
+    1,
+    "INVALID_ARGUMENT",
+    "connector \"gnmi\" has no setting api_key; it has: target, node_name, origin"
+   ]
+  },
+  {
+   "id": "P1-SEC-SET",
+   "description": "the refusal of api_key does not echo the value",
+   "status": "pass",
+   "expected": [],
+   "actual": []
+  },
+  {
+   "id": "P1-SEC-SET",
+   "description": "a setting named credential is refused",
+   "status": "pass",
+   "expected": [
+    [
+     "INVALID_ARGUMENT"
+    ],
+    "credential"
+   ],
+   "actual": [
+    1,
+    "INVALID_ARGUMENT",
+    "connector \"gnmi\" has no setting credential; it has: target, node_name, origin"
+   ]
+  },
+  {
+   "id": "P1-SEC-SET",
+   "description": "the refusal of credential does not echo the value",
+   "status": "pass",
+   "expected": [],
+   "actual": []
+  },
+  {
+   "id": "P1-SEC-SET",
+   "description": "a setting named pwd is refused",
+   "status": "pass",
+   "expected": [
+    [
+     "INVALID_ARGUMENT"
+    ],
+    "pwd"
+   ],
+   "actual": [
+    1,
+    "INVALID_ARGUMENT",
+    "connector \"gnmi\" has no setting pwd; it has: target, node_name, origin"
+   ]
+  },
+  {
+   "id": "P1-SEC-SET",
+   "description": "the refusal of pwd does not echo the value",
+   "status": "pass",
+   "expected": [],
+   "actual": []
+  },
+  {
+   "id": "P1-SEC-SET",
+   "description": "the target of a source with resources cannot change",
+   "status": "pass",
+   "expected": [
+    [
+     "INVALID_ARGUMENT",
+     "FAILED_PRECONDITION"
+    ],
+    "target"
+   ],
+   "actual": [
+    1,
+    "FAILED_PRECONDITION",
+    "the source has reported resources, so setting \"target\", which identifies the device, cannot change"
+   ]
+  },
+  {
+   "id": "P1-SEC-CRED",
+   "description": "a reference that leaves credentials_dir is refused for that",
+   "status": "pass",
+   "expected": [
+    [
+     "INVALID_ARGUMENT"
+    ],
+    "credential_ref"
+   ],
+   "actual": [
+    1,
+    "INVALID_ARGUMENT",
+    "source.credential_ref must be file:<relative path>"
+   ]
+  },
+  {
+   "id": "P1-SEC-CRED",
+   "description": "source sw1 is DEGRADED",
+   "status": "pass",
+   "expected": "DEGRADED",
+   "actual": "DEGRADED"
+  },
+  {
+   "id": "P1-SEC-TLS",
+   "description": "the error class of an untrusted certificate is tls",
+   "status": "pass",
+   "expected": "tls",
+   "actual": "tls"
+  },
+  {
+   "id": "P1-SEC-CRED",
+   "description": "source escape-link is DEGRADED",
+   "status": "pass",
+   "expected": "DEGRADED",
+   "actual": "DEGRADED"
+  },
+  {
+   "id": "P1-SEC-CRED",
+   "description": "the error class of escape-link is credentials",
+   "status": "pass",
+   "expected": "credentials",
+   "actual": "credentials"
+  },
+  {
+   "id": "P1-SEC-CRED",
+   "description": "source open-file is DEGRADED",
+   "status": "pass",
+   "expected": "DEGRADED",
+   "actual": "DEGRADED"
+  },
+  {
+   "id": "P1-SEC-CRED",
+   "description": "the error class of open-file is credentials",
+   "status": "pass",
+   "expected": "credentials",
+   "actual": "credentials"
+  },
+  {
+   "id": "P1-SEC-CRED",
+   "description": "source open-ca is DEGRADED",
+   "status": "pass",
+   "expected": "DEGRADED",
+   "actual": "DEGRADED"
+  },
+  {
+   "id": "P1-SEC-CRED",
+   "description": "the error class of open-ca is credentials",
+   "status": "pass",
+   "expected": "credentials",
+   "actual": "credentials"
+  },
+  {
+   "id": "P1-SEC-TLS",
+   "description": "no capabilities RPC reached the simulator",
+   "status": "pass",
+   "expected": 8,
+   "actual": 8
+  },
+  {
+   "id": "P1-SEC-TLS",
+   "description": "no subscribe RPC reached the simulator",
+   "status": "pass",
+   "expected": 7,
+   "actual": 7
+  },
+  {
+   "id": "P1-SEC-TLS",
+   "description": "no get RPC reached the simulator",
+   "status": "pass",
+   "expected": 0,
+   "actual": 0
+  },
+  {
+   "id": "P1-SEC-TLS",
+   "description": "no auth_failures RPC reached the simulator",
+   "status": "pass",
+   "expected": 0,
+   "actual": 0
+  },
+  {
+   "id": "P1-SEC-TLS",
+   "description": "the daemon ingested nothing",
+   "status": "pass",
+   "expected": [
+    true,
+    0
+   ],
+   "actual": [
+    true,
+    0
+   ]
+  },
+  {
+   "id": "P1-UNMODELED",
+   "description": "no log, answer or command output holds the refused value",
+   "status": "pass",
+   "expected": [],
+   "actual": []
+  },
+  {
+   "id": "P1-SEC-LOG",
+   "description": "no log, data file, command output or answer holds a secret",
+   "status": "pass",
+   "expected": [],
+   "actual": []
+  },
+  {
+   "id": "P1-SEC-LOG",
+   "description": "the daemon log, command output and admin answers were scanned",
+   "status": "pass",
+   "expected": "all three",
+   "actual": null
+  },
+  {
+   "id": "P1-SEC-LOG",
+   "description": "the daemon logged at debug level",
+   "status": "pass",
+   "expected": "a DEBUG line",
+   "actual": [
+    "DEBUG",
+    "ERROR",
+    "INFO",
+    "WARN"
+   ]
+  }
+ ],
+ "notRun": [],
+ "sanitized": "Idempotency keys, page tokens and bearer tokens of the disposable run are redacted; local directories are shortened."
+}

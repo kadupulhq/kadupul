@@ -67,10 +67,15 @@ final readonly class KadupulOpenApi implements OpenApiFactoryInterface
             401 => $this->error('The token is missing or does not work.'),
             403 => $this->error('The account may not do this, or the request must use HTTPS.'),
         ];
-        if (str_contains($path, '{')) {
+        $id = (string) $operation->getOperationId();
+        if (str_contains($path, '{') || str_starts_with($id, 'resolve')) {
             $responses[404] = $this->error('There is no such resource, or the account may not see it.');
-        } elseif (str_starts_with((string) $operation->getOperationId(), 'list')) {
+        }
+        // Graph identifiers and times are validated on every operation, not only on lists.
+        if (str_starts_with($id, 'list') || str_starts_with($path, '/v1/graph/')) {
             $responses[400] = $this->error('A parameter is unknown or not valid.');
+        }
+        if (str_starts_with($id, 'list')) {
             $operation = $operation->withParameters([
                 ...($operation->getParameters() ?? []),
                 new Parameter('pageSize', 'query', sprintf('How many to return. 0 means %d. More than %d means %2$d.', PageWindow::DEFAULT_SIZE, PageWindow::MAX_SIZE), schema: ['type' => 'integer', 'minimum' => 0, 'default' => PageWindow::DEFAULT_SIZE]),

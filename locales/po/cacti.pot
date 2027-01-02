@@ -1922,6 +1922,10 @@ msgid "Alert Incidents"
 msgstr ""
 
 #: include/global_arrays.php
+msgid "Graph Resources"
+msgstr ""
+
+#: include/global_arrays.php
 msgid "Data Collection"
 msgstr ""
 

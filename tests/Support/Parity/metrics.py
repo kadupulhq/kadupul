@@ -39,6 +39,17 @@ def services(base):
             for p in paths if p.endswith(".php") and "/Domain/" in p}
 
 
+def nothing_to_measure(record):
+    """A file such as a pure enum: the report counts no executable line and no branch.
+
+    An enum loaded before coverage starts, for example one named in a Pest data set,
+    has no branch data and fails the gate. Use a plain value in the data set and
+    build the case inside the test.
+    """
+    return all(len(pair) == 2 and all(type(n) is int and n == 0 for n in pair)
+               for pair in (record["lines"], record["branches"]))
+
+
 def coverage(expected, evidence):
     if set(evidence) != set(expected):
         raise ValueError("coverage scope mismatch")
@@ -46,6 +57,8 @@ def coverage(expected, evidence):
         record = evidence[name]
         if record["sha256"] != digest or record["driver"] != "xdebug":
             raise ValueError(f"{name}: stale or incompatible branch coverage")
+        if nothing_to_measure(record):
+            continue
         ratio(*record["lines"], 95)
         ratio(*record["branches"], 90)
 
@@ -92,6 +105,8 @@ def measurements(index, expected):
         totals = item.find(namespace + "totals")
         lines = totals.find(namespace + "lines")
         branches = totals.find(namespace + "branches")
+        if lines is None or branches is None:
+            raise ValueError(f"{key}: no line or branch totals in the coverage report")
         results[key] = dict(sha256=expected[key], driver="xdebug",
                             lines=[int(lines.attrib["executed"]), int(lines.attrib["executable"])],
                             branches=[int(branches.attrib["tested"]), int(branches.attrib["count"])])
@@ -111,6 +126,12 @@ def service_configuration(expected):
         source = include.makeelement("file", {})
         source.text = path
         include.append(source)
+    # Ignored code reports no lines and no branches, which would read as nothing to measure.
+    report = config.find("coverage")
+    if report is None:
+        report = include.makeelement("coverage", {})
+        config.getroot().append(report)
+    report.set("disableCodeCoverageIgnore", "true")
     return config
 
 

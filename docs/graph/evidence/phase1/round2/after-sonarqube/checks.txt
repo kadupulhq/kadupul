@@ -1,0 +1,20 @@
+Checks at e5df5c8f572a in a clean clone, 2027-01-02, after the SonarQube fixes.
+macOS 27.3.1, Apple M3 Max, 14 cores, 36 GiB. Load average 8 to 28 from unrelated work.
+
+cargo fmt --all --check                                             exit 0
+cargo clippy --workspace --all-targets --locked -- -D warnings      exit 0
+cargo test --workspace --locked --no-fail-fast                      219 passed, 0 failed, 1 ignored
+cargo run --locked -p xtask -- gen-php --check                      graphd/gen/php matches graphd/proto (63 files)
+cargo build --release --locked --workspace                          exit 0
+tests/graph/bin/acceptance phase1 --self-test                       45 right answers, 52 negative controls, 0 wrong outcomes
+tests/graph/bin/acceptance phase1                                   PASS: 272 assertions, 0 failed, 0 steps not run
+tests/graph/bin/sim-interop                                         9 of 9, exit 0
+kadupul-graph-bench run (3 runs)                                    all four budgets pass in each run
+kadupul-graph-bench crash --rounds 10                               every acknowledged batch whole, none partial
+kadupul-graph-bench sources (1 run, 1,000 sources)                  both budgets pass
+tests/graph/bin/bench phase1                                        PASS: get by id p95 174.82 ms (median of three)
+
+Not rerun at this head: the Symfony suite with a database, PHPStan, deptrac,
+the style check and the entry-point inventory. No PHP file, and no file those
+checks read, changed after db622cd72 and 10997aefa; the GitHub jobs run them
+on the pushed head.

@@ -1,0 +1,47 @@
+-- build
+PASS [P1-BUILD] release binaries are built
+-- database
+PASS [P1-DB] cacti.sql is loaded into a disposable database
+-- application
+-- accounts
+PASS [P1-ACCT] operator-a has an account and an API token
+PASS [P1-ACCT] operator-b has an account and an API token
+-- simulator
+PASS [P1-SIM] the simulator is listening with run-time TLS material
+-- start_daemon
+PASS [P1-SEC-MODE] graphd.sock has mode 0660
+PASS [P1-SEC-MODE] graphd-admin.sock has mode 0660
+-- web
+PASS [P1-WEB] the API answers an authenticated request with its description
+PASS [P1-SEC-WEB] the web server process has the read socket and not the administrative one
+PASS [P1-AUTHN] a request without a token is refused
+-- configure
+PASS [P1-ADMIN] kadupul:graph:status reports a ready daemon
+PASS [P1-ADMIN] scope site-a is created
+PASS [P1-ADMIN] scope site-b is created
+
+run 1, load average 14.4
+route (ms)                p50      p95      p99      min      max
+get by id              154.83   206.20   236.70   133.69   271.49
+list, pageSize 50      162.16   217.30   238.86   115.22   253.10
+resolve by path        123.40   133.32   139.30   115.66   142.33
+get, denied (404)      116.12   133.51   175.63   107.84   214.90
+
+run 2, load average 12.9
+route (ms)                p50      p95      p99      min      max
+get by id              123.16   137.54   150.29   114.39   174.58
+list, pageSize 50      146.97   182.38   196.14   114.39   271.90
+resolve by path        133.32   155.70   183.82   121.55   208.35
+get, denied (404)      185.43   251.51   274.24   151.37   323.82
+
+run 3, load average 20.3
+route (ms)                p50      p95      p99      min      max
+get by id              183.25   292.06   412.18   119.72   615.35
+list, pageSize 50      202.03   347.41   501.80   150.52   619.59
+resolve by path        163.87   223.63   297.96   144.41   373.30
+get, denied (404)      154.04   195.19   229.24   131.55   267.73
+
+median of the p95s: get by id 206.20 ms, list, pageSize 50 217.30 ms, resolve by path 155.70 ms, get, denied (404) 195.19 ms
+PASS: get by id p95 206.20 ms, budget under 300 ms
+result in tests/graph/out/phase1-bench.json
+exit 0

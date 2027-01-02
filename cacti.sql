@@ -2123,6 +2123,21 @@ CREATE TABLE host_template_snmp_query (
 --
 
 --
+-- Table structure for table `kadupul_graph_grant`
+--
+
+CREATE TABLE kadupul_graph_grant (
+  principal_type varchar(5) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  principal_id int(10) unsigned NOT NULL,
+  scope_id char(29) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  effect varchar(5) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  inherit tinyint(3) unsigned NOT NULL,
+  created int(10) unsigned NOT NULL,
+  created_by mediumint(8) unsigned NOT NULL,
+  PRIMARY KEY (principal_type,principal_id,scope_id,effect)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=Dynamic;
+
+--
 -- Table structure for table `kadupul_messenger_messages`
 --
 
@@ -2966,6 +2981,7 @@ INSERT INTO user_auth_realm VALUES (27,1);
 INSERT INTO user_auth_realm VALUES (28,1);
 INSERT INTO user_auth_realm VALUES (29,1);
 INSERT INTO user_auth_realm VALUES (30,1);
+INSERT INTO user_auth_realm VALUES (31,1);
 INSERT INTO user_auth_realm VALUES (101,1);
 INSERT INTO user_auth_realm VALUES (1043,1);
 

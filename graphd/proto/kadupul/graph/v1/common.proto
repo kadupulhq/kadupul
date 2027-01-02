@@ -1,0 +1,162 @@
+// SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Kadupul Graph contract, version 1: values, time and read metadata.
+//
+// Compatibility rules for every file in this package:
+// - Field numbers and enum numbers are never reused or renumbered.
+// - A reader ignores fields it does not know. A writer never relies on a
+//   reader understanding a field added after the reader was built.
+// - A breaking change creates package kadupul.graph.v2; v1 keeps working for
+//   the deprecation period in docs/graph/contracts.md.
+// - Times are integer nanoseconds since the Unix epoch in UTC. Zero means
+//   "not set"; an open interval end is zero.
+syntax = "proto3";
+
+package kadupul.graph.v1;
+
+option php_namespace = "Kadupul\\Graph\\Rpc\\V1";
+option php_metadata_namespace = "Kadupul\\Graph\\Rpc\\V1\\Metadata";
+
+// A typed property value. Exactly one member is set.
+//
+// uint_value carries an exact unsigned 64-bit integer, such as a YANG
+// counter64 or an SNMP Counter64. JSON renders it as a decimal string because
+// values above 2^53 do not survive a JSON number. A PHP integer is signed, so
+// the PHP protobuf runtime hands back values above 2^63-1 as negative
+// integers; the PHP client converts every uint_value to an unsigned decimal
+// string in one place and never exposes the raw integer or a float. The
+// shared golden fixtures cover 2^53+1, 2^63 and 2^64-1 in both languages.
+message Value {
+  oneof kind {
+    string string_value = 1;
+    bool bool_value = 2;
+    sint64 int_value = 3;
+    uint64 uint_value = 4;
+    double double_value = 5;
+    // Canonical decimal text for YANG decimal64 and other exact decimals.
+    string decimal_value = 6;
+    bytes bytes_value = 7;
+    // A YANG enumeration name, or a module-qualified identity such as
+    // "iana-if-type:ethernetCsmacd".
+    string enum_value = 8;
+    // Nanoseconds since the Unix epoch.
+    sint64 time_value = 9;
+    ValueList list_value = 10;
+  }
+}
+
+message ValueList {
+  repeated Value values = 1;
+}
+
+// Which kind of statement a property makes. The four are stored separately
+// and are never merged: a desired value does not overwrite a reported one.
+enum Facet {
+  FACET_UNSPECIFIED = 0;
+  // Intent held by Kadupul or declared by an operator.
+  FACET_DESIRED_CONFIG = 1;
+  // Configuration as the device or provider reports it.
+  FACET_REPORTED_CONFIG = 2;
+  // Operational state as observed.
+  FACET_OBSERVED_STATE = 3;
+  // A conclusion Kadupul derived from other facts.
+  FACET_DERIVED = 4;
+}
+
+// Why a property has, or does not have, a value. These states are distinct
+// and a reader must not collapse them into "absent" or into zero.
+enum PropertyState {
+  PROPERTY_STATE_UNSPECIFIED = 0;
+  // A current value is present.
+  PROPERTY_STATE_PRESENT = 1;
+  // The source was asked and did not answer for this property.
+  PROPERTY_STATE_UNKNOWN = 2;
+  // A value exists but its evidence is older than the freshness window.
+  PROPERTY_STATE_STALE = 3;
+  // The source states that it does not implement this property.
+  PROPERTY_STATE_UNSUPPORTED = 4;
+  // The source explicitly deleted the value.
+  PROPERTY_STATE_DELETED = 5;
+  // The source reported a value the registered schema cannot represent, for
+  // example an enumeration member the model does not define. The value is
+  // not stored and no earlier value is presented as current.
+  PROPERTY_STATE_UNMODELED = 6;
+}
+
+// Lifecycle of a resource or relationship.
+enum Lifecycle {
+  LIFECYCLE_UNSPECIFIED = 0;
+  LIFECYCLE_ACTIVE = 1;
+  // The owning source explicitly deleted it.
+  LIFECYCLE_DELETED = 2;
+  // It was missing from a complete authoritative scan of its scope and
+  // type, or a new incarnation took over its alias.
+  LIFECYCLE_RETIRED = 3;
+  // Evidence conflicts and an operator decision is pending. The fact stays
+  // visible with its competing claims.
+  LIFECYCLE_CONTESTED = 4;
+}
+
+// Where a fact came from.
+message Provenance {
+  // The connector instance that reported it. Empty for operator statements.
+  string source_id = 1;
+  // The observation that carried it.
+  string observation_id = 2;
+  // Schema path within the provider's model, for example
+  // "/interfaces/interface/state/oper-status".
+  string schema_path = 3;
+  // The timestamp the source attached, when it attached one.
+  sint64 source_time_ns = 4;
+}
+
+// Two-dimensional time selection for a read.
+//
+// effective_time_ns answers "what was true at T according to the evidence
+// selected by known_at_ns". known_at_ns answers "what did Kadupul know at K".
+// Zero in either field means "now" and "everything recorded so far".
+message ReadOptions {
+  sint64 effective_time_ns = 1;
+  sint64 known_at_ns = 2;
+  // Wait until the store has applied at least this change position, then
+  // read. Zero reads the latest committed position.
+  uint64 min_position = 3;
+  // Include the aliases valid at the effective time.
+  bool include_aliases = 4;
+}
+
+// Returned with every read so a caller can repeat, compare or resume it.
+message ReadMetadata {
+  // The durable change position the answer reflects.
+  uint64 position = 1;
+  sint64 effective_time_ns = 2;
+  sint64 known_at_ns = 3;
+  repeated ReadWarning warnings = 4;
+}
+
+// A condition the caller should know about. A warning never names or counts
+// anything outside the caller's visible scope.
+message ReadWarning {
+  enum Code {
+    CODE_UNSPECIFIED = 0;
+    // The requested time is older than the retention boundary.
+    CODE_HISTORY_UNAVAILABLE = 1;
+    // The answer was cut at a work, size or depth limit.
+    CODE_TRUNCATED = 2;
+    // Evidence used by the answer is older than its freshness window.
+    CODE_STALE = 3;
+    // The analysis could not consider everything; no detail is given.
+    CODE_INCOMPLETE = 4;
+  }
+  Code code = 1;
+  string message = 2;
+}
+
+// Opaque page cursor, bound to the request that produced it and to the
+// access context. A token presented with a different filter or by a caller
+// whose access changed is refused.
+message PageRequest {
+  uint32 page_size = 1;
+  string page_token = 2;
+}

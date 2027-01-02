@@ -103,7 +103,7 @@ abstract class ApiTestCase extends NativeFirewallTestCase
     private function assertDocumented(string $path, mixed $body): void
     {
         $document = json_decode((string) file_get_contents(__DIR__ . '/../../../docs/api/openapi.json'), true, flags: JSON_THROW_ON_ERROR);
-        $template = preg_replace_callback('~^(/v1/([a-z]+)s)/[0-9]+$~', static fn(array $match): string => "$match[1]/{{$match[2]}}", $path);
+        $template = preg_replace_callback('~^(/v1/(?:graph/)?([a-z]+)s)/(?:[0-9]+|k[rs]_[0-9a-z]{26})$~', static fn(array $match): string => "$match[1]/{{$match[2]}}", $path);
         self::assertArrayHasKey((string) $template, $document['paths'], "docs/api/openapi.json has no $path.");
         $this->assertSchema($document['paths'][$template]['get']['responses'][200]['content']['application/json']['schema'], $body, $document['components']['schemas'], $path);
     }
@@ -127,7 +127,8 @@ abstract class ApiTestCase extends NativeFirewallTestCase
             return;
         }
         $type = match (true) {
-            is_array($value) => $schema['type'] === 'array' && array_is_list($value) ? 'array' : 'object',
+            // A nullable list has both 'array' and 'null' as its types.
+            is_array($value) => in_array('array', (array) $schema['type'], true) && array_is_list($value) ? 'array' : 'object',
             is_bool($value) => 'boolean',
             // JSON has one kind of number: 90.0 may be written as 90.
             is_int($value) => in_array('number', (array) $schema['type'], true) ? 'number' : 'integer',

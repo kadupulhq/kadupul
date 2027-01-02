@@ -1,0 +1,52 @@
+// SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Kadupul Graph contract, version 1: the access context.
+//
+// The Symfony application owns identity and permission policy. It derives an
+// AccessContext from the authenticated caller on every request and sends it
+// with every read. The daemon owns enforcement inside execution: it applies
+// the context before lookup, traversal, ranking, aggregation, caching and
+// pagination, so a result never depends on a fact the caller may not see.
+//
+// The daemon resolves inheritance against the scope hierarchy as it is now,
+// including for historical reads. A grant on a scope that has since moved
+// follows the scope to its present position.
+syntax = "proto3";
+
+package kadupul.graph.v1;
+
+option php_namespace = "Kadupul\\Graph\\Rpc\\V1";
+option php_metadata_namespace = "Kadupul\\Graph\\Rpc\\V1\\Metadata";
+
+enum Effect {
+  EFFECT_UNSPECIFIED = 0;
+  EFFECT_ALLOW = 1;
+  // A deny on a scope wins over every allow on that scope or any ancestor.
+  EFFECT_DENY = 2;
+}
+
+// One decision about one scope.
+message ScopeGrant {
+  string scope_id = 1;
+  Effect effect = 2;
+  // When true the decision covers every descendant scope. When false it
+  // covers only resources filed directly under scope_id.
+  bool inherit = 3;
+}
+
+// The caller's authority for one request. An empty grant list sees nothing.
+// A context without an allow that reaches a resource does not see it;
+// membership of a parent scope, connectivity and shared tags grant nothing.
+message AccessContext {
+  // Audit label such as "user:12". Never used to decide access.
+  string principal = 1;
+  repeated ScopeGrant grants = 2;
+  // Correlates the request across the application and the daemon.
+  string request_id = 3;
+  // A fingerprint of the principal's effective grants. It changes whenever
+  // they change and is not ordered. The daemon binds page tokens and change
+  // cursors to it, so a token issued before a revocation is refused
+  // afterwards.
+  uint64 policy_version = 4;
+}

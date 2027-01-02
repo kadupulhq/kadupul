@@ -1,0 +1,11 @@
+Full Symfony suite in a clean clone at db622cd72 with a disposable MariaDB 10.11, var/cache/test removed first.
+pest --test-directory=. --configuration phpunit-symfony.xml --fail-on-empty-test-suite
+
+  Tests:    5 failed, 56 skipped, 13761 passed (4257395 assertions)
+  Duration: 4920.49s
+
+Failed (all need the PCOV extension, absent on this machine; they fail at the baseline e6e0c8e34 too):
+   FAILED  Symfony\NativeCoverageCompositionTest > m…  ProcessFailedException   
+   FAILED  Symfony\NativeCoverageCompositionTest > o…  ProcessFailedException   
+   FAILED  Symfony\NativeCoverageCompositionTest > r…  ProcessFailedException   
+   FAILED  Symfony\NativeCoverageCompositionTest > t…  ProcessFailedException   

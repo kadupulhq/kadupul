@@ -1,0 +1,11 @@
+  Tests:    5 failed, 56 skipped, 13612 passed (4254703 assertions)
+  Duration: 2829.07s
+
+exit 2
+
+Failed tests:
+ FAILED Symfony\NativeCoverageCompositionTest > r… ProcessFailedException 
+ FAILED Symfony\NativeCoverageCompositionTest > o… ProcessFailedException 
+ FAILED Symfony\NativeCoverageCompositionTest > r… ProcessFailedException 
+ FAILED Symfony\NativeCoverageCompositionTest > m… ProcessFailedException 
+ FAILED Symfony\NativeCoverageCompositionTest > t… ProcessFailedException 

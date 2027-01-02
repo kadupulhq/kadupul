@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+[package]
+name = "kadupul-gnmi-sim"
+description = "Scriptable, deterministic local gNMI target used to test the collector"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kadupul-gnmi-proto.workspace = true
+tonic = { workspace = true, features = ["tls-ring"] }
+# Runtime, Unix and TCP sockets, timers and signals.
+tokio = { version = "1.49", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+# Adapts channels and the TCP listener to the streams tonic expects.
+tokio-stream = { version = "0.1.18", features = ["net"] }
+# Scenario files, control channel and JSON_IETF values.
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0"
+# Run-time CA and server certificate; no private key is ever committed.
+rcgen = "0.14"
+
+[dev-dependencies]
+tempfile = "3"
+tonic = { workspace = true, features = ["tls-ring", "channel"] }
+
+[lints]
+workspace = true

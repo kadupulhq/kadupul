@@ -45,6 +45,13 @@ The installer needs the same `APP_SECRET` for web and CLI
 
 - **API tokens:** Apache with PHP-FPM or CGI needs `CGIPassAuth On` before
   programs can use them ([details](docs/api-tokens.md#web-server)).
+- **Graph Resources permission:** the upgrade grants it to the `admin` account
+  only. It shows nothing without a scope grant
+  ([details](docs/graph/api.md)).
+- **Graph administration socket:** do not give the web process
+  `KADUPUL_GRAPH_ADMIN_SOCKET`. Run it as a different user from
+  `kadupul-graphd`, absent from the daemon's `admin_uids`
+  ([details](docs/graph/api.md#configuration)).
 
 ### Storage
 

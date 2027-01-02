@@ -1,0 +1,6 @@
+{
+  "values": "kadupul.graph.v1.ValueList",
+  "resource": "kadupul.graph.v1.Resource",
+  "access_context": "kadupul.graph.v1.AccessContext",
+  "list_resources_response": "kadupul.graph.v1.ListResourcesResponse"
+}

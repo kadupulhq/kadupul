@@ -1,0 +1,22 @@
+{
+  "$schema": "../../docs/schemas/graph-provider-manifest.v1.schema.json",
+  "provider": {
+    "namespace": "ietf.network",
+    "title": "IETF network topology",
+    "currentSchemaVersion": "phase1",
+    "supportedSchemaVersions": [
+      "phase1"
+    ]
+  },
+  "resourceTypes": [
+    {
+      "type": "ietf.network/Node",
+      "schemaVersion": "phase1",
+      "collection": "nodes",
+      "aliasKinds": [
+        "target"
+      ],
+      "description": "A network node as RFC 8345 defines it."
+    }
+  ]
+}

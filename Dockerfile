@@ -15,6 +15,8 @@ FROM ghcr.io/kadupulhq/kadupul-mirrors/composer@sha256:af98f42dfff7c68ba8d53c216
 WORKDIR /app
 COPY composer.json composer.lock ./
 COPY src ./src
+# The autoloader is authoritative, so the generated graph messages must be here.
+COPY graphd/gen ./graphd/gen
 COPY tools/dependencies ./tools/dependencies
 RUN composer install \
       --no-dev --no-interaction --no-progress --ignore-platform-req=ext-* \

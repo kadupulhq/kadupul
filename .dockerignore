@@ -31,6 +31,11 @@ cache/
 rra/
 *.log
 
+# The PHP image needs only the generated messages and the web deny from graphd/.
+graphd/*
+!graphd/gen
+!graphd/.htaccess
+
 # Built elsewhere, or rebuilt inside the image.
 node_modules/
 dist/

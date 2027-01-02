@@ -457,6 +457,11 @@ def route_fixtures(rig, rows, ids):
         ids['v1/devices'] = {'device': ids['devices']}
     if present('v1/graphs/'):
         ids['v1/graphs'] = {'graph': ids.get('graphing/graphs', {}).get('id', 1)}
+    # Graph ids live in the daemon. Every probe is refused at the firewall, before one is looked up.
+    if present('v1/graph/resources/'):
+        ids['v1/graph/resources'] = {'resource': 'kr_00000000000000000000000001'}
+    if present('v1/graph/scopes/'):
+        ids['v1/graph/scopes'] = {'scope': 'ks_00000000000000000000000001'}
     if present('graphing/data-sources/{id}'):
         # An inactive data source with one item: nothing polls it.
         source = int(rig.sql("INSERT INTO data_local (host_id) VALUES (%d); SET @entry_source = LAST_INSERT_ID(); INSERT INTO data_template_data (local_data_id,name,name_cache,active) VALUES (@entry_source,'entry-sweep','entry-sweep',''); SELECT @entry_source" % ids['devices']).strip())

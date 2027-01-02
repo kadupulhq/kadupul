@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed.
+Superseded by [0018](0018-rust-graph-daemon-and-symfony-application.md) on 2026-12-31.
 
 ## Context
 

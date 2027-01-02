@@ -455,7 +455,7 @@ test('the cli upgrade converts a memory assignment table and keeps its rows', fu
 
     $upgrade = $this->process(['cli/upgrade_database.php']);
     expect($upgrade->getExitCode())->toBe(0, $upgrade->getOutput() . $upgrade->getErrorOutput());
-    expect($this->db->query('SELECT cacti FROM version')->fetchColumn())->toBe('1.2.45');
+    expect($this->db->query('SELECT cacti FROM version')->fetchColumn())->toBe('1.2.46');
     expect($this->db->query("SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'poller_output_boost_local_data_ids'")->fetchAll(\PDO::FETCH_COLUMN))->toBe(['InnoDB']);
     expect($this->db->query("SELECT COLUMN_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'poller_output_boost_local_data_ids' AND INDEX_NAME = 'PRIMARY' ORDER BY SEQ_IN_INDEX")->fetchAll(\PDO::FETCH_COLUMN))->toBe(['process_handler', 'local_data_id']);
     expect($this->db->query('SELECT local_data_id, process_handler FROM poller_output_boost_local_data_ids ORDER BY local_data_id')->fetchAll(\PDO::FETCH_KEY_PAIR))->toBe(['7' => '1', '8' => '0', '9' => '2']);

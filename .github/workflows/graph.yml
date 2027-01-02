@@ -1,0 +1,157 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: Graph
+
+# Kadupul Graph: the Rust workspace in graphd/ and the contract it shares
+# with the Symfony application.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'graphd/**'
+      - 'src/ResourceGraph/**'
+      - 'tests/graph/**'
+      - 'tests/Symfony/GraphContract/**'
+      - 'src/IdentityAccess/**'
+      - 'config/**'
+      - 'composer.lock'
+      - '.github/workflows/graph.yml'
+  pull_request:
+    paths:
+      - 'graphd/**'
+      - 'src/ResourceGraph/**'
+      - 'tests/graph/**'
+      - 'tests/Symfony/GraphContract/**'
+      - 'src/IdentityAccess/**'
+      - 'config/**'
+      - 'composer.lock'
+      - '.github/workflows/graph.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: graph-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: '0'
+  # Keep in step with graphd/rust-toolchain.toml.
+  RUST_TOOLCHAIN: '1.98.0'
+
+jobs:
+  rust:
+    name: Rust workspace
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: graphd
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 gitleaks:allow
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Rust toolchain
+        run: |
+          set -euo pipefail
+          pinned="$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)"
+          if [ "$pinned" != "$RUST_TOOLCHAIN" ]; then
+            echo "::error::graphd/rust-toolchain.toml pins $pinned but this workflow expects $RUST_TOOLCHAIN"
+            exit 1
+          fi
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component rustfmt,clippy
+          rustc --version
+          cargo --version
+
+      - name: Cache Cargo downloads and build output
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0 gitleaks:allow
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            graphd/target
+          key: graph-cargo-${{ runner.os }}-${{ env.RUST_TOOLCHAIN }}-${{ hashFiles('graphd/Cargo.lock') }}
+
+      - name: Format
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      # A run that discovers no tests is a failure, not a pass.
+      - name: Test
+        run: |
+          set -euo pipefail
+          cargo test --workspace --locked 2>&1 | tee "$RUNNER_TEMP/cargo-test.log"
+          passed="$(awk '/^test result:/ { for (i = 1; i <= NF; i++) if ($i == "passed;") total += $(i - 1) } END { print total + 0 }' "$RUNNER_TEMP/cargo-test.log")"
+          echo "Rust tests passed: $passed" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$passed" -lt 1 ]; then
+            echo '::error::cargo test ran no tests'
+            exit 1
+          fi
+
+      # The PHP classes in graphd/gen/php are generated from graphd/proto and
+      # committed, so a PHP-only checkout needs no Rust toolchain.
+      - name: Generated PHP contract is current
+        run: cargo run --locked -p xtask -- gen-php --check
+
+  # One real interface from a local gNMI target, through the daemon's store,
+  # to an authorized Symfony API response, across a kill -9 of the daemon.
+  acceptance:
+    name: End-to-end scenario
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 gitleaks:allow
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+
+      - name: Cache Cargo downloads and build output
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0 gitleaks:allow
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            graphd/target
+          key: graph-cargo-release-${{ runner.os }}-${{ env.RUST_TOOLCHAIN }}-${{ hashFiles('graphd/Cargo.lock') }}
+
+      - uses: ./.github/actions/setup-php # zizmor: ignore[self-repository]
+        with:
+          php-version: '8.4'
+          extensions: curl, dom, gd, gmp, intl, ldap, mbstring, pcntl, pdo_mysql, posix, sockets, sqlite3, xml
+          coverage: none
+          tools: composer
+
+      - uses: ./.github/actions/setup-mise # zizmor: ignore[self-repository]
+        with:
+          install_args: python@3.12.12
+          add_shims_to_path: false
+
+      - uses: ./.github/actions/composer-cache # zizmor: ignore[self-repository]
+
+      - name: Install application dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Acceptance assertions can fail
+        run: mise exec python@3.12.12 -- python tests/graph/bin/acceptance phase1 --self-test
+
+      - name: Phase 1 scenario
+        run: |
+          KADUPUL_GRAPH_ACCEPT_PHP="$(command -v php)"
+          export KADUPUL_GRAPH_ACCEPT_PHP
+          mise exec python@3.12.12 -- python tests/graph/bin/acceptance phase1
+
+      - name: Keep the result
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 gitleaks:allow
+        with:
+          name: graph-acceptance-result
+          path: tests/graph/out/
+          if-no-files-found: error
+          retention-days: 14
