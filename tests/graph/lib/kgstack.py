@@ -203,6 +203,9 @@ class Application:
 class Daemon:
     """One kadupul-graphd with its own data, runtime and credentials."""
 
+    # The most verbose level, so the acceptance secret scan covers it.
+    log_level = "debug"
+
     def __init__(self, binary, directory, name="graphd", data_mode=0o700,
                  runtime_mode=0o700):
         self.binary = binary
@@ -228,8 +231,7 @@ class Daemon:
             f"providers_dir = {json.dumps(str(kg.GRAPHD / 'providers'))}\n"
             f"read_uids = [{uid}]\n"
             f"admin_uids = [{uid}]\n"
-            # The most verbose level, so the secret scan covers it.
-            '[log]\nlevel = "debug"\n')
+            f'[log]\nlevel = "{self.log_level}"\n')
 
     def credential(self, path, sim, ca):
         """A credential file that trusts `ca`, copied beside it."""

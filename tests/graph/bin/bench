@@ -27,7 +27,11 @@ import urllib.parse
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "lib"))
 import kgassert as a
 import kgcommon as kg
+import kgstack
 from kgrun import EXPECTED, HERE, Stack
+
+# Latency is measured at the default log level, not the acceptance run's.
+kgstack.Daemon.log_level = "info"
 
 BUDGET_MS = 300.0
 BUDGET_ROUTE = "get by id"
