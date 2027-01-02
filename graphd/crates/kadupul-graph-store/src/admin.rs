@@ -41,22 +41,24 @@ pub struct SettingRules<'a> {
 
 impl SettingRules<'_> {
     fn check_names(&self, source: &v1::Source) -> Result<()> {
-        if source
-            .settings
-            .keys()
-            .all(|k| self.names.contains(&k.as_str()))
-        {
+        let mut names = source.settings.keys().map(String::as_str);
+        let Some(unknown) = names.find(|name| !self.names.contains(name)) else {
             return Ok(());
-        }
-        // The unknown name is not repeated: it can be a secret that was typed
-        // into the wrong field.
+        };
+        // A name is repeated only when it looks like one. Anything else can be
+        // a secret that was typed into the wrong field.
+        let plain = unknown.len() <= 32
+            && unknown
+                .bytes()
+                .all(|b| b.is_ascii_lowercase() || b == b'_' || b == b'-');
+        let unknown = if plain { unknown } else { "(not shown)" };
         let allowed = if self.names.is_empty() {
             "none".into()
         } else {
             self.names.join(", ")
         };
         invalid(format!(
-            "source.settings has a name that connector {:?} does not know; it knows: {allowed}",
+            "connector {:?} has no setting {unknown}; it has: {allowed}",
             source.connector
         ))
     }

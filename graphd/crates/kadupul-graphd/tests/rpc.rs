@@ -545,13 +545,17 @@ async fn a_source_has_only_the_settings_its_connector_declares() -> TestResult {
     for (connector, name) in [
         ("fake", "hunter2"),
         ("fake", "Target"),
+        ("fake", "community"),
         ("plain", "target"),
         ("absent", "target"),
     ] {
-        let refused = upsert(connector, &[(name, "x")]).await;
+        let refused = upsert(connector, &[(name, "s3cret")]).await;
         let (code, message) = refused.err().ok_or("accepted")?;
         assert_eq!(code, Code::InvalidArgument, "{connector} {name}");
         assert!(!message.contains("hunter2"), "{message}");
+        assert!(!message.contains("s3cret"), "{message}");
+        // What looks like a name is given, so that the operator finds it.
+        assert_eq!(name == "community", message.contains("community"));
     }
     let accept = |r: Result<String, (Code, String)>| r.map_err(|e| format!("{e:?}"));
     let id = accept(upsert("fake", &[("target", "sw1"), ("label", "a")]).await)?;
@@ -569,6 +573,7 @@ async fn a_source_has_only_the_settings_its_connector_declares() -> TestResult {
         assert_eq!(code, Code::FailedPrecondition, "{message}");
         assert!(message.contains("has reported resources"), "{message}");
         assert!(!message.contains("sw3"), "{message}");
+        assert_eq!(connector == "fake", message.contains("target"));
     }
     f.stop(daemon).await
 }

@@ -83,6 +83,9 @@ impl Tree {
         let found = found.ok_or("the node is not listed")?;
         let path = format!("{scope_path}:nodes/sw1");
         assert_eq!(found.path, path);
+        // An alias is filed where its resource is, so it names no other scope.
+        assert!(!found.aliases.is_empty());
+        assert!(found.aliases.iter().all(|a| a.scope_id == scope));
         let got = store.get_resource(request, &found.id, &cancel)?;
         assert_eq!(got.resource.as_ref(), Some(found));
         let resolved = store.resolve_path(request, &path, &cancel)?;
