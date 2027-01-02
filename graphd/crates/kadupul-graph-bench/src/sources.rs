@@ -131,7 +131,11 @@ impl Simulator {
             serde_json::from_str(&line).map_err(|_| "the simulator did not start; see sim/log")?;
         simulator.address = ready["address"].as_str().ok_or("no address")?.into();
         simulator.control = ready["control"].as_str().ok_or("no control socket")?.into();
-        std::fs::copy(dir.join("ca.pem"), credentials.join("ca.pem"))?;
+        // The connector refuses a CA file that group or others can read.
+        private_file(
+            &credentials.join("ca.pem"),
+            &std::fs::read_to_string(dir.join("ca.pem"))?,
+        )?;
         private_file(
             &credentials.join("sim.toml"),
             &format!(
