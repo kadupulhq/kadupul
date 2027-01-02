@@ -27,6 +27,10 @@ const MAX_SCOPE_RANGES: usize = 64;
 /// Bounds the walk from a resource to its outermost container.
 const MAX_CONTAINMENT: usize = 32;
 
+const POSITION_AT: &str =
+    "SELECT position FROM journal WHERE recorded_at <= ?1 ORDER BY recorded_at DESC, position DESC
+     LIMIT 1";
+
 const ACTIVE: i32 = v1::Lifecycle::Active as i32;
 const CONTESTED: i32 = v1::Lifecycle::Contested as i32;
 
@@ -391,11 +395,15 @@ impl View<'_> {
         let (position, known) = if self.when.known == OPEN {
             (self.snapshot.position, self.snapshot.recorded_at)
         } else {
-            let position: Option<i64> = self
+            // Later entries have later times, so the last one in time is also
+            // the highest, and the index leads to it. MAX(position) would
+            // walk back from the newest entry to it.
+            let position = self
                 .snapshot
                 .db
-                .prepare_cached("SELECT MAX(position) FROM journal WHERE recorded_at <= ?1")?
-                .query_row([self.when.known], |row| row.get(0))?;
+                .prepare_cached(POSITION_AT)?
+                .query_row([self.when.known], |row| row.get(0))
+                .optional()?;
             (position.unwrap_or(0), self.when.known)
         };
         Ok(v1::ReadMetadata {
@@ -848,4 +856,33 @@ impl View<'_> {
 
 fn is_listed(lifecycle: i32) -> bool {
     lifecycle == ACTIVE || lifecycle == CONTESTED
+}
+
+#[cfg(test)]
+mod tests {
+    use rusqlite::StatementStatus;
+
+    use super::*;
+
+    #[test]
+    fn the_position_at_a_time_does_not_cost_the_history_after_it()
+    -> std::result::Result<(), Box<dyn std::error::Error>> {
+        let dir = tempfile::tempdir()?;
+        let db = crate::schema::open_writer(&dir.path().join("store"), true)?;
+        // Two entries to a commit.
+        db.execute_batch(
+            "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 20000)
+             INSERT INTO journal SELECT i, (i + 1) / 2 * 10, 'resource', '', '', 0, 1, '', '', '',
+                 NULL FROM n",
+        )?;
+        let mut statement = db.prepare(POSITION_AT)?;
+        for (known, expected) in [(9, None), (10, Some(2)), (99_999, Some(19_998))] {
+            let position: Option<i64> =
+                statement.query_row([known], |row| row.get(0)).optional()?;
+            assert_eq!(position, expected, "{known}");
+        }
+        let steps = statement.get_status(StatementStatus::VmStep);
+        assert!(steps < 200, "{steps} steps");
+        Ok(())
+    }
 }

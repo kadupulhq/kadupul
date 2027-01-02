@@ -281,6 +281,9 @@ fn safe_error_class(class: String) -> String {
 impl SourceStatusSink for Store {
     fn report(&self, source_id: &str, phase: SourcePhase, at_ns: i64) {
         use v1::source_status::Phase as Number;
+        if phase == SourcePhase::Connecting {
+            self.0.scan_opened(source_id);
+        }
         let (phase, error, live_at) = match phase {
             SourcePhase::Connecting => (Number::Connecting, None, 0),
             SourcePhase::Synchronizing => (Number::Synchronizing, None, 0),
@@ -303,11 +306,12 @@ impl SourceStatusSink for Store {
         );
     }
 
-    fn refused(&self, source_id: &str, reason: &str, at_ns: i64) {
+    fn refused(&self, source_id: &str, reason: &str, _at_ns: i64) {
+        let at = self.0.stamp();
         self.0.reports.add(
             source_id,
             Pending {
-                refused: Some((plain(reason), at_ns)),
+                refused: Some((plain(reason), at)),
                 ..Pending::default()
             },
         );

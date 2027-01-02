@@ -574,6 +574,43 @@ async fn a_source_has_only_the_settings_its_connector_declares() -> TestResult {
 }
 
 #[tokio::test]
+async fn a_connection_over_the_limit_is_closed() -> TestResult {
+    let mut f = Fixture::new()?;
+    f.config.limits.max_connections = 2;
+    let daemon = f.start().await?;
+    let closes = async |stream: &mut UnixStream| {
+        let mut byte = [0; 1];
+        let read = tokio::time::timeout(Duration::from_millis(300), stream.read(&mut byte));
+        read.await.is_ok_and(|r| !matches!(r, Ok(n) if n > 0))
+    };
+    let mut first = UnixStream::connect(f.read_socket()).await?;
+    let mut second = UnixStream::connect(f.read_socket()).await?;
+    assert!(!closes(&mut first).await && !closes(&mut second).await);
+    let mut third = UnixStream::connect(f.read_socket()).await?;
+    assert!(closes(&mut third).await);
+    // The other socket has places of its own.
+    let admin = f.admin().await?.get_status(v1::GetStatusRequest {}).await?;
+    assert!(admin.into_inner().ready);
+    // A place is free again when its connection ends.
+    drop(first);
+    eventually("a free place", || async {
+        let mut read = match f.reader().await {
+            Ok(read) => read,
+            Err(_) => return Ok(false),
+        };
+        let request = v1::GetScopeRequest {
+            access: allow("", 1),
+            ..Default::default()
+        };
+        let code = read.get_scope(request).await.err().map(|s| s.code());
+        Ok(code.is_some_and(|c| c != Code::Unavailable && c != Code::Unknown))
+    })
+    .await?;
+    drop(second);
+    f.stop(daemon).await
+}
+
+#[tokio::test]
 async fn a_directory_that_is_too_open_stops_the_start() -> TestResult {
     let mut f = Fixture::new()?;
     let (data, run) = (f.config.data_dir.clone(), f.config.runtime_dir.clone());

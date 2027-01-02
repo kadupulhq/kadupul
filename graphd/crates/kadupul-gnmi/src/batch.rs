@@ -242,6 +242,7 @@ fn observation(hash: &mut Sha256, resource: &ResourceObservation) {
                     PropertyValue::Unknown => number(hash, 1),
                     PropertyValue::Unsupported => number(hash, 2),
                     PropertyValue::Deleted => number(hash, 3),
+                    PropertyValue::Unmodeled => number(hash, 4),
                 }
             }
         }

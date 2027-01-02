@@ -23,8 +23,8 @@ mod timeline;
 
 use std::collections::HashMap;
 use std::path::PathBuf;
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::atomic::{AtomicBool, AtomicI64, AtomicUsize, Ordering};
+use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError};
 use std::thread::JoinHandle;
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -52,6 +52,49 @@ const MAX_WAITING_BATCHES: usize = 32;
 const MAX_IDLE_READERS: usize = 8;
 /// SQLite instructions between two looks at the cancellation flag.
 const CANCEL_CHECK_INSTRUCTIONS: i32 = 10_000;
+
+/// The scan a source is in, by times from [`Inner::stamp`].
+#[derive(Debug, Default)]
+struct Scan {
+    /// The scan the last batch belonged to, and when that scan began.
+    generation: Option<u64>,
+    began: i64,
+    /// When the connection began that the next new scan will come from. What
+    /// was refused since then belongs to that scan, although the refusal can
+    /// arrive before the scan's first batch.
+    opened: Option<i64>,
+}
+
+/// Serves writers in the order they came. A mutex alone promises no order, so
+/// one source could wait while others commit again and again.
+#[derive(Default)]
+struct Queue {
+    /// The next number to hand out, and the one whose turn it is.
+    numbers: Mutex<(u64, u64)>,
+    moved: Condvar,
+}
+
+struct Place<'a>(&'a Queue);
+
+impl Queue {
+    fn wait(&self) -> Place<'_> {
+        let mut numbers = lock(&self.numbers);
+        let own = numbers.0;
+        numbers.0 += 1;
+        let _served = self
+            .moved
+            .wait_while(numbers, |numbers| numbers.1 != own)
+            .unwrap_or_else(PoisonError::into_inner);
+        Place(self)
+    }
+}
+
+impl Drop for Place<'_> {
+    fn drop(&mut self) {
+        lock(&self.0.numbers).1 += 1;
+        self.0.moved.notify_all();
+    }
+}
 
 /// Tells a running operation that nobody waits for its answer any more.
 #[derive(Debug, Clone, Default)]
@@ -169,11 +212,13 @@ struct Inner {
     readers: Mutex<Vec<Connection>>,
     scopes: Mutex<Arc<Scopes>>,
     waiting: AtomicUsize,
+    queue: Queue,
     position: watch::Sender<u64>,
     reports: Reports,
     health: Mutex<Health>,
-    /// The scan each source is in, and when this process first saw it.
-    scans: Mutex<HashMap<String, (u64, i64)>>,
+    scans: Mutex<HashMap<String, Scan>>,
+    /// The last time [`Inner::stamp`] gave.
+    stamped: AtomicI64,
     commit_hook: Option<CommitHook>,
     installation_id: String,
     page_token_key: [u8; 32],
@@ -354,10 +399,12 @@ impl Store {
             readers: Mutex::new(Vec::new()),
             scopes: Mutex::new(Arc::new(scopes)),
             waiting: AtomicUsize::new(0),
+            queue: Queue::default(),
             position: watch::Sender::new(position.unsigned_abs()),
             reports: Reports::default(),
             health: Mutex::new(Health::default()),
             scans: Mutex::new(HashMap::new()),
+            stamped: AtomicI64::new(0),
             commit_hook: options.commit_hook,
             installation_id,
             page_token_key,
@@ -523,6 +570,40 @@ impl Store {
 }
 
 impl Inner {
+    /// The time now, later than every time given before. Refusals and the
+    /// beginnings of scans are ordered by it and not by what connectors
+    /// report, so a clock that steps back cannot put a refusal before the
+    /// scan it belongs to.
+    fn stamp(&self) -> i64 {
+        let now = now_ns();
+        let last = self.stamped.fetch_max(now, Ordering::Relaxed);
+        if now > last {
+            return now;
+        }
+        self.stamped.fetch_add(1, Ordering::Relaxed) + 1
+    }
+
+    /// A source connects, and its next scan begins.
+    fn scan_opened(&self, source_id: &str) {
+        if IdKind::Source.is_valid(source_id) {
+            let now = self.stamp();
+            lock(&self.scans)
+                .entry(source_id.to_owned())
+                .or_default()
+                .opened = Some(now);
+        }
+    }
+
+    /// A scan is complete. A further one on the same connection begins with
+    /// its first batch.
+    fn scan_ended(&self, source_id: &str, began: i64) {
+        if let Some(scan) = lock(&self.scans).get_mut(source_id)
+            && scan.opened == Some(began)
+        {
+            scan.opened = None;
+        }
+    }
+
     /// Runs `work` in one durable transaction and notes whether the store
     /// could commit.
     fn write<T>(
@@ -531,6 +612,7 @@ impl Inner {
         cancel: &Cancel,
         work: impl FnOnce(&mut Commit<'_>) -> Result<T>,
     ) -> Result<T> {
+        let _place = self.queue.wait();
         let mut writer = lock(&self.writer);
         let result = self.transact(&mut writer, cause, cancel, work);
         // Before the writer is free, so that outcomes are noted in order.

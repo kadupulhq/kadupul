@@ -54,6 +54,7 @@ pub(crate) fn encode_property(value: &PropertyValue) -> (i32, Option<Vec<u8>>) {
         PropertyValue::Unknown => (v1::PropertyState::Unknown, None),
         PropertyValue::Unsupported => (v1::PropertyState::Unsupported, None),
         PropertyValue::Deleted => (v1::PropertyState::Deleted, None),
+        PropertyValue::Unmodeled => (v1::PropertyState::Unmodeled, None),
     };
     (state as i32, value)
 }

@@ -42,6 +42,8 @@ pub struct Limits {
     pub default_page_size: u32,
     pub max_page_size: u32,
     pub max_deadline_ms: u64,
+    /// Open connections on each socket.
+    pub max_connections: usize,
 }
 
 impl Default for Limits {
@@ -51,6 +53,7 @@ impl Default for Limits {
             default_page_size: 50,
             max_page_size: CONTRACT_MAX_PAGE_SIZE,
             max_deadline_ms: 30_000,
+            max_connections: 256,
         }
     }
 }
@@ -145,6 +148,11 @@ impl Config {
                 "limits.max_deadline_ms must be between 1 and 3600000",
             ));
         }
+        if !(1..=65_536).contains(&limits.max_connections) {
+            return Err(Error::new(
+                "limits.max_connections must be between 1 and 65536",
+            ));
+        }
         Ok(())
     }
 
@@ -214,6 +222,7 @@ mod tests {
             "[limits]\ndefault_page_size = 0",
             "[limits]\nmax_message_bytes = 1",
             "[limits]\nmax_deadline_ms = 0",
+            "[limits]\nmax_connections = 0",
             "[log]\nlevel = 'loud'",
         ] {
             assert!(parse(bad).is_err(), "{bad}");

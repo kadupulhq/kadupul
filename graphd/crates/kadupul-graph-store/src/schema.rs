@@ -259,7 +259,7 @@ pub(crate) fn open_writer(path: &Path, sync: bool) -> Result<Connection> {
     // setting has no effect on other systems.
     db.pragma_update(None, "fullfsync", "ON")?;
     db.pragma_update(None, "checkpoint_fullfsync", "ON")?;
-    db.pragma_update(None, "cache_size", -65_536)?;
+    db.pragma_update(None, "cache_size", -16_384)?;
     db.pragma_update(None, "journal_size_limit", 64 << 20)?;
 
     let application: i32 = db.pragma_query_value(None, "application_id", |row| row.get(0))?;
@@ -318,6 +318,6 @@ pub(crate) fn durability(db: &Connection) -> Result<Durability> {
 pub(crate) fn open_reader(path: &Path) -> Result<Connection> {
     let db = open(path)?;
     db.pragma_update(None, "query_only", "ON")?;
-    db.pragma_update(None, "cache_size", -16_384)?;
+    db.pragma_update(None, "cache_size", -4_096)?;
     Ok(db)
 }

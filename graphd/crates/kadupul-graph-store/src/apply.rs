@@ -21,7 +21,7 @@ use rusqlite::{OptionalExtension, params};
 use crate::convert::{encode_property, facet_number};
 use crate::error::{Result, StoreError};
 use crate::timeline::{Covering, Interval, OPEN, Plan, Repeats, plan};
-use crate::{Cancel, Cause, Commit, Entry, MAX_WAITING_BATCHES, Store, lock, now_ns};
+use crate::{Cancel, Cause, Commit, Entry, MAX_WAITING_BATCHES, Store, lock};
 
 const MAX_OBSERVATIONS: usize = 100_000;
 const MAX_TEXT: usize = 1_024;
@@ -84,10 +84,17 @@ impl ObservationSink for Store {
             source_id: batch.source_id.clone(),
             ..Cause::default()
         };
-        self.write(cause, &Cancel::default(), |commit| {
-            apply(commit, &batch, self.registry(), skipped, scan_began)
-        })
-        .map_err(sink_error)
+        let applied = self
+            .write(cause, &Cancel::default(), |commit| {
+                let refused_at = self.0.stamp();
+                let scan = (scan_began, refused_at);
+                apply(commit, &batch, self.registry(), skipped, scan)
+            })
+            .map_err(sink_error)?;
+        if matches!(batch.scan, ScanMarker::SnapshotComplete { .. }) {
+            self.0.scan_ended(&batch.source_id, scan_began);
+        }
+        Ok(applied)
     }
 
     fn checkpoint(&self, source_id: &str) -> std::result::Result<Option<Vec<u8>>, SinkError> {
@@ -104,26 +111,26 @@ impl ObservationSink for Store {
 }
 
 impl Store {
-    /// When the scan this batch belongs to was first seen. Zero for a change
-    /// outside a scan.
+    /// When the scan this batch belongs to began. Zero for a change outside a
+    /// scan.
     fn scan_began(&self, batch: &ObservationBatch) -> i64 {
         let (ScanMarker::SnapshotPart { generation }
         | ScanMarker::SnapshotComplete { generation, .. }) = &batch.scan
         else {
             return 0;
         };
-        let mut scans = lock(&self.0.scans);
-        match scans.get(&batch.source_id) {
-            Some((known, began)) if known == generation => *began,
-            _ => {
-                let began = now_ns();
-                // An unknown source must not take memory.
-                if IdKind::Source.is_valid(&batch.source_id) {
-                    scans.insert(batch.source_id.clone(), (*generation, began));
-                }
-                began
-            }
+        // An unknown source must not take memory.
+        if !IdKind::Source.is_valid(&batch.source_id) {
+            return 0;
         }
+        let now = self.0.stamp();
+        let mut scans = lock(&self.0.scans);
+        let scan = scans.entry(batch.source_id.clone()).or_default();
+        if scan.generation != Some(*generation) {
+            scan.generation = Some(*generation);
+            scan.began = scan.opened.unwrap_or(now);
+        }
+        scan.began
     }
 }
 
@@ -307,7 +314,7 @@ fn apply(
     batch: &ObservationBatch,
     registry: &Registry,
     skipped: Option<String>,
-    scan_began: i64,
+    scan: (i64, i64),
 ) -> Result<Applied> {
     let source = commit
         .db
@@ -359,7 +366,7 @@ fn apply(
     applier.check_sibling_names()?;
     let (unmodeled, refusal) = (applier.unmodeled, applier.refusal);
     record_progress(commit, batch, received)?;
-    record_refusal(commit, batch, refusal, scan_began)?;
+    record_refusal(commit, batch, refusal, scan)?;
     Ok(Applied {
         position: commit.position().unsigned_abs(),
         duplicate: false,
@@ -420,12 +427,13 @@ fn record_progress(commit: &Commit<'_>, batch: &ObservationBatch, received: i64)
 }
 
 /// Notes a value the schema could not represent, or else forgets an older
-/// refusal when this batch completes a scan that began after it.
+/// refusal when this batch completes a scan that began after it. The times
+/// are the beginning of the scan and now, both from `Inner::stamp`.
 fn record_refusal(
     commit: &Commit<'_>,
     batch: &ObservationBatch,
     refusal: Option<String>,
-    scan_began: i64,
+    (scan_began, now): (i64, i64),
 ) -> Result<()> {
     if let Some(refusal) = refusal {
         commit
@@ -433,7 +441,7 @@ fn record_refusal(
             .prepare_cached(
                 "UPDATE source_status SET last_refusal = ?2, refused_at = ?3 WHERE source_id = ?1",
             )?
-            .execute(params![batch.source_id, refusal, commit.now])?;
+            .execute(params![batch.source_id, refusal, now])?;
     } else if matches!(batch.scan, ScanMarker::SnapshotComplete { .. }) {
         commit
             .db

@@ -5,17 +5,24 @@
 //! peer's user id.
 
 use std::fs::{DirBuilder, File, Permissions};
-use std::io::ErrorKind;
+use std::io::{ErrorKind, IoSlice};
 use std::os::unix::fs::{DirBuilderExt, FileTypeExt, PermissionsExt};
 use std::path::{Path, PathBuf};
-use std::time::Duration;
+use std::pin::Pin;
+use std::sync::Arc;
+use std::task::{Context, Poll};
+use std::time::{Duration, Instant};
 
+use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 use tokio::net::{UnixListener, UnixStream};
-use tokio::sync::mpsc;
+use tokio::sync::{OwnedSemaphorePermit, Semaphore, mpsc};
 use tokio_stream::wrappers::ReceiverStream;
 use tokio_util::sync::CancellationToken;
+use tonic::transport::server::Connected;
 
 use crate::Error;
+
+const REFUSAL_LOG_INTERVAL: Duration = Duration::from_secs(60);
 
 /// Holds a directory for this process until it is dropped or the process
 /// ends, however it ends.
@@ -155,16 +162,75 @@ pub(crate) fn own_uid() -> Result<u32, Error> {
         .uid())
 }
 
+/// A connection that counts towards the limit of its socket while it is open.
+#[derive(Debug)]
+pub(crate) struct Connection {
+    stream: UnixStream,
+    _place: OwnedSemaphorePermit,
+}
+
+impl Connected for Connection {
+    type ConnectInfo = <UnixStream as Connected>::ConnectInfo;
+
+    fn connect_info(&self) -> Self::ConnectInfo {
+        self.stream.connect_info()
+    }
+}
+
+impl AsyncRead for Connection {
+    fn poll_read(
+        mut self: Pin<&mut Self>,
+        cx: &mut Context<'_>,
+        buf: &mut ReadBuf<'_>,
+    ) -> Poll<std::io::Result<()>> {
+        Pin::new(&mut self.stream).poll_read(cx, buf)
+    }
+}
+
+impl AsyncWrite for Connection {
+    fn poll_write(
+        mut self: Pin<&mut Self>,
+        cx: &mut Context<'_>,
+        buf: &[u8],
+    ) -> Poll<std::io::Result<usize>> {
+        Pin::new(&mut self.stream).poll_write(cx, buf)
+    }
+
+    fn poll_write_vectored(
+        mut self: Pin<&mut Self>,
+        cx: &mut Context<'_>,
+        bufs: &[IoSlice<'_>],
+    ) -> Poll<std::io::Result<usize>> {
+        Pin::new(&mut self.stream).poll_write_vectored(cx, bufs)
+    }
+
+    fn is_write_vectored(&self) -> bool {
+        self.stream.is_write_vectored()
+    }
+
+    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<std::io::Result<()>> {
+        Pin::new(&mut self.stream).poll_flush(cx)
+    }
+
+    fn poll_shutdown(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<std::io::Result<()>> {
+        Pin::new(&mut self.stream).poll_shutdown(cx)
+    }
+}
+
 /// Accepts connections from the allowed users until `shutdown`. A connection
-/// from anybody else is closed before a byte of it is read.
+/// from anybody else, or one beyond `limit`, is closed before a byte of it is
+/// read.
 pub(crate) fn accept(
     listener: UnixListener,
     socket: &'static str,
     allowed: Vec<u32>,
+    limit: usize,
     shutdown: CancellationToken,
-) -> ReceiverStream<std::io::Result<UnixStream>> {
+) -> ReceiverStream<std::io::Result<Connection>> {
     let (sender, receiver) = mpsc::channel(1);
+    let places = Arc::new(Semaphore::new(limit));
     tokio::spawn(async move {
+        let (mut refused, mut logged) = (0_u64, None::<Instant>);
         loop {
             let accepted = tokio::select! {
                 () = shutdown.cancelled() => return,
@@ -183,7 +249,25 @@ pub(crate) fn accept(
             };
             match stream.peer_cred() {
                 Ok(peer) if allowed.contains(&peer.uid()) => {
-                    if sender.send(Ok(stream)).await.is_err() {
+                    let Ok(place) = places.clone().try_acquire_owned() else {
+                        refused += 1;
+                        // A client that keeps trying must not fill the log.
+                        if logged.is_none_or(|at| at.elapsed() >= REFUSAL_LOG_INTERVAL) {
+                            tracing::warn!(
+                                socket,
+                                limit,
+                                refused,
+                                "connections over limits.max_connections were closed"
+                            );
+                            (refused, logged) = (0, Some(Instant::now()));
+                        }
+                        continue;
+                    };
+                    let connection = Connection {
+                        stream,
+                        _place: place,
+                    };
+                    if sender.send(Ok(connection)).await.is_err() {
                         return;
                     }
                 }

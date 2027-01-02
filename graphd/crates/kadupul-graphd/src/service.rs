@@ -115,6 +115,10 @@ fn deadline(metadata: &MetadataMap, limits: &Limits) -> Duration {
     deadline - (deadline / 10).min(Duration::from_millis(20))
 }
 
+fn late() -> Status {
+    Status::deadline_exceeded("the deadline passed")
+}
+
 fn parse_timeout(text: &str) -> Option<Duration> {
     let (digits, unit) = text.split_at_checked(text.len().checked_sub(1)?)?;
     if digits.is_empty() || digits.len() > 8 || !digits.bytes().all(|b| b.is_ascii_digit()) {
@@ -219,7 +223,14 @@ impl GraphService {
         let _guard = CancelOnDrop(cancel.clone());
         let outcome = tokio::time::timeout(call.deadline, self.work(&call, cancel, work))
             .await
-            .unwrap_or_else(|_| Err(Status::deadline_exceeded("the deadline passed")));
+            .unwrap_or_else(|_| Err(late()));
+        // An answer that is ready when the timer is looked at wins over it,
+        // however late that is.
+        let outcome = if started.elapsed() > call.deadline {
+            Err(late())
+        } else {
+            outcome
+        };
         let code = outcome
             .as_ref()
             .map_or_else(Status::code, |_| tonic::Code::Ok);
@@ -721,5 +732,37 @@ mod tests {
         assert_eq!(with("10S"), Duration::from_millis(980));
         assert_eq!(with("nonsense"), Duration::from_millis(980));
         assert_eq!(with("100m"), Duration::from_millis(90));
+    }
+
+    /// The thread that runs the daemon's tasks is held while the work ends,
+    /// so the answer and the timer are both ready when it looks.
+    #[tokio::test(flavor = "current_thread")]
+    async fn an_answer_after_the_deadline_is_not_given() -> Result<(), Box<dyn std::error::Error>> {
+        let dir = tempfile::tempdir()?;
+        let registry = Arc::new(Registry::build(Vec::new())?);
+        let store = Store::open(kadupul_graph_store::StoreOptions::new(dir.path()), registry)?;
+        let service = GraphService::new(
+            store,
+            Limits::default(),
+            Connectors::default(),
+            Arc::new(Notify::new()),
+        );
+        let mut metadata = MetadataMap::new();
+        metadata.insert("grpc-timeout", "100m".parse()?);
+        let call = Call::read("Test", &metadata, None, None, &Limits::default());
+        let hold = tokio::spawn(async {
+            tokio::task::yield_now().await;
+            std::thread::sleep(Duration::from_millis(300));
+        });
+        let answer = service
+            .run(call, |_, _| {
+                std::thread::sleep(Duration::from_millis(30));
+                Ok(v1::ReadMetadata::default())
+            })
+            .await;
+        hold.await?;
+        let code = answer.map(|_| ()).map_err(|s| s.code());
+        assert_eq!(code, Err(tonic::Code::DeadlineExceeded));
+        Ok(())
     }
 }

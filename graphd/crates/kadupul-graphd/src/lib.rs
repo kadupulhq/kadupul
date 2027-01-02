@@ -180,7 +180,13 @@ fn serve(
 ) -> JoinHandle<Result<(), Error>> {
     let limit = config.limits.max_message_bytes;
     let name = if admin { "admin" } else { "read" };
-    let incoming = accept(listener, name, allowed, shutdown.clone());
+    let incoming = accept(
+        listener,
+        name,
+        allowed,
+        config.limits.max_connections,
+        shutdown.clone(),
+    );
     let mut router = Server::builder()
         // gRPC-Web arrives over HTTP/1.1; native gRPC uses HTTP/2.
         .accept_http1(true)

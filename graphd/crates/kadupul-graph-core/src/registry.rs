@@ -373,13 +373,17 @@ pub fn check_property(
             observed.facet
         )));
     };
-    let PropertyValue::Present(value) = &observed.value else {
-        return Ok(());
-    };
     let misfit = |why: &str| {
         Err(PropertyError::Misfit(format!(
             "{type_name} property {name:?} {why}"
         )))
+    };
+    let value = match &observed.value {
+        PropertyValue::Present(value) => value,
+        PropertyValue::Unmodeled => return misfit("could not be decoded"),
+        PropertyValue::Unknown | PropertyValue::Unsupported | PropertyValue::Deleted => {
+            return Ok(());
+        }
     };
     let actual = value_type(value);
     if actual != registered.value_type {

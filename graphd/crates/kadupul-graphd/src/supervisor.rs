@@ -29,6 +29,10 @@ const MAX_RESTART_DELAY: Duration = Duration::from_secs(60);
 /// A connector that ran this long had recovered, so its next failure starts
 /// with the shortest delay again.
 const HEALTHY_AFTER: Duration = Duration::from_secs(300);
+/// Between the starts of connectors that start together. After a restart of the
+/// daemon every source connects, and the handshakes and snapshots of a
+/// thousand at the same moment take memory and time from everything else.
+const START_INTERVAL: Duration = Duration::from_millis(3);
 /// How long a connector may take to end after it was told to.
 const STOP_GRACE: Duration = Duration::from_secs(10);
 
@@ -220,6 +224,7 @@ impl Supervisor {
         )
         .await;
 
+        let mut wait = Duration::ZERO;
         for (id, source) in wanted {
             if running.contains_key(id) {
                 continue;
@@ -234,7 +239,9 @@ impl Supervisor {
                 self.store.clone(),
                 self.credentials_dir.clone(),
                 stop.clone(),
+                wait,
             ));
+            wait += START_INTERVAL;
             running.insert(
                 id.to_owned(),
                 Running {
@@ -294,6 +301,7 @@ async fn keep_running(
     store: Store,
     credentials_dir: PathBuf,
     stop: CancellationToken,
+    wait: Duration,
 ) {
     let (source_id, connector) = (source.id.clone(), source.connector.clone());
     let Some(factory) = factory else {
@@ -301,9 +309,14 @@ async fn keep_running(
         report(&store, &source_id, degraded("unsupported"));
         return;
     };
+    // The last run may have ended as live; that is no longer true.
+    report(&store, &source_id, SourcePhase::Connecting);
+    tokio::select! {
+        () = stop.cancelled() => return,
+        () = tokio::time::sleep(wait) => {}
+    }
     let mut delay = FIRST_RESTART_DELAY;
     while !stop.is_cancelled() {
-        // The last run may have ended as live; that is no longer true.
         report(&store, &source_id, SourcePhase::Connecting);
         tracing::info!(source_id, connector, "connector starting");
         let started = tokio::time::Instant::now();

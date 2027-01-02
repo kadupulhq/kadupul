@@ -6,7 +6,7 @@
 
 mod common;
 
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, mpsc};
 use std::time::Duration;
 
@@ -262,45 +262,93 @@ fn a_refusal_stays_until_a_scan_that_began_after_it_is_complete() -> TestResult 
         assert!(f.store.flush_status());
         Ok(source(f)?.last_refusal)
     };
+    let connect = |f: &Fixture| {
+        f.store.report(&f.source, SourcePhase::Connecting, 1);
+        f.store.report(&f.source, SourcePhase::Synchronizing, 1);
+    };
+    // Skipped before the first batch of its scan was sent.
+    connect(&f);
+    f.store.refused(&f.source, "skipped", 1);
     f.store.apply(scan(&f, "1a", 1, false))?;
-    let now = f.store.changes_after(0, 100)?;
-    let after_first = now.last().ok_or("no change")?.recorded_at_ns + 1_000_000_000;
-    // Refused inside scan 1, which goes on all the same.
-    f.store.refused(&f.source, "the rule", after_first);
     f.store.apply(scan(&f, "1b", 1, true))?;
-    assert_eq!(refusal(&f)?, "the rule");
-    // A change that is accepted does not settle it, nor does a restart.
+    assert_eq!(refusal(&f)?, "skipped");
+
+    // A refusal says nothing about the connection, and a change that is
+    // accepted or a restart does not settle it.
+    f.store.report(&f.source, SourcePhase::Live, 7);
+    f.store.refused(&f.source, "while live", 1);
     f.apply("d1", vec![node("sw2", 100, vec![])])?;
     let f = f.reopen()?;
-    assert_eq!(refusal(&f)?, "the rule");
+    assert_eq!(refusal(&f)?, "while live");
+    assert_eq!(source(&f)?.phase(), v1::source_status::Phase::Live);
+    assert_eq!(source(&f)?.last_error, "");
 
-    // An hour back, the refusal is older than any scan from now on.
-    let db = rusqlite::Connection::open(f.dir.path().join(kadupul_graph_store::STORE_FILE))?;
-    db.execute("UPDATE source_status SET refused_at = 5", [])?;
+    // A scan that is not complete settles nothing, and neither does one with
+    // a refusal inside it.
+    connect(&f);
     f.store.apply(scan(&f, "2a", 2, false))?;
-    assert_eq!(refusal(&f)?, "the rule");
+    assert_eq!(refusal(&f)?, "while live");
+    f.store.refused(&f.source, "inside", 1);
     f.store.apply(scan(&f, "2b", 2, true))?;
-    assert_eq!(refusal(&f)?, "");
-    // A report of something already settled, written late.
-    f.store.refused(&f.source, "late", 6);
+    assert_eq!(refusal(&f)?, "inside");
+    // A clean one does, also as a second scan on one connection.
+    f.store.apply(scan(&f, "3", 3, true))?;
     assert_eq!(refusal(&f)?, "");
 
     // A complete scan with a value that does not fit is not one without a
     // refusal, and the next clean one is.
-    let mut partly = scan(&f, "3", 3, true);
+    connect(&f);
+    let mut partly = scan(&f, "4", 4, true);
     partly.resources = vec![node(
         "sw1",
         100,
-        vec![property(
-            "octets",
-            PropertyValue::Present(Value::Bool(true)),
-            0,
-        )],
+        vec![property("octets", PropertyValue::Unmodeled, 0)],
     )];
     f.store.apply(partly)?;
     assert!(refusal(&f)?.contains("octets"));
-    f.store.apply(scan(&f, "4", 4, true))?;
+    connect(&f);
+    f.store.apply(scan(&f, "5", 5, true))?;
     assert_eq!(refusal(&f)?, "");
+    Ok(())
+}
+
+#[test]
+fn a_value_that_could_not_be_decoded_is_unmodeled() -> TestResult {
+    let f = Fixture::new()?;
+    let node_with = |value| vec![node("sw1", 100, vec![property("octets", value, 0)])];
+    f.apply("b1", node_with(PropertyValue::Present(Value::Uint(7))))?;
+    let applied = f.apply("b2", node_with(PropertyValue::Unmodeled))?;
+    assert_eq!(applied.unmodeled, 1);
+    let stored = &f.list(NODE)?[0].properties[0];
+    assert_eq!(stored.state().as_str_name(), UNMODELED);
+    assert_eq!(stored.value, None);
+    let status = source(&f)?;
+    assert_eq!(status.unmodeled_properties, 1);
+    assert_eq!(
+        status.last_refusal,
+        format!("{NODE} property \"octets\" could not be decoded")
+    );
+    // The same again is the same state, and is counted again.
+    let position = f.store.position();
+    assert_eq!(
+        f.apply("b3", node_with(PropertyValue::Unmodeled))?
+            .unmodeled,
+        1
+    );
+    assert_eq!(f.store.position(), position);
+
+    f.apply("b4", node_with(PropertyValue::Present(Value::Uint(8))))?;
+    assert_eq!(source(&f)?.unmodeled_properties, 0);
+
+    let unknown = vec![node(
+        "sw1",
+        100,
+        vec![property("speed", PropertyValue::Unmodeled, 0)],
+    )];
+    assert!(matches!(
+        f.store.apply(f.batch("b5", unknown)),
+        Err(SinkError::Rejected { .. })
+    ));
     Ok(())
 }
 
@@ -431,5 +479,45 @@ fn the_class_of_a_store_fault_comes_from_sqlite() -> TestResult {
     other.execute_batch("ROLLBACK")?;
     f.apply("b1", vec![node("sw1", 100, vec![])])?;
     assert!(f.store.status(&Cancel::default())?.store_writable);
+    Ok(())
+}
+
+#[test]
+fn a_source_that_never_pauses_does_not_keep_another_waiting() -> TestResult {
+    let f = Fixture::new()?;
+    let other = create_source(&f.store, "other", &f.scope)?;
+    let stop = AtomicBool::new(false);
+    let (commits, mut overtaken) = (AtomicUsize::new(0), 0);
+    std::thread::scope(|threads| {
+        let busy = threads.spawn(|| {
+            let mut count = 0;
+            while !stop.load(Ordering::Relaxed) {
+                let nodes = vec![node("sw1", 100 + count, vec![])];
+                f.store
+                    .apply(f.batch(&format!("busy{count}"), nodes))
+                    .map_err(|e| e.to_string())?;
+                count += 1;
+                commits.fetch_add(1, Ordering::Relaxed);
+            }
+            Ok::<_, String>(())
+        });
+        while commits.load(Ordering::Relaxed) == 0 && !busy.is_finished() {
+            std::thread::yield_now();
+        }
+        for n in 0..20 {
+            let before = commits.load(Ordering::Relaxed);
+            let waiting = batch(&other, &format!("b{n}"), vec![node("sw2", 100, vec![])]);
+            let applied = f.store.apply(waiting);
+            overtaken = overtaken.max(commits.load(Ordering::Relaxed) - before);
+            if let Err(error) = applied {
+                stop.store(true, Ordering::Relaxed);
+                return Err(error.to_string());
+            }
+        }
+        stop.store(true, Ordering::Relaxed);
+        busy.join().map_err(|_| "the busy source failed")?
+    })?;
+    // The one that was committing, and one that came first.
+    assert!(overtaken <= 3, "{overtaken} commits went first");
     Ok(())
 }
