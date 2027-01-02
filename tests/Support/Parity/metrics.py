@@ -40,7 +40,12 @@ def services(base):
 
 
 def nothing_to_measure(record):
-    """A file such as a pure enum: the report counts no executable line and no branch."""
+    """A file such as a pure enum: the report counts no executable line and no branch.
+
+    An enum loaded before coverage starts, for example one named in a Pest data set,
+    has no branch data and fails the gate. Use a plain value in the data set and
+    build the case inside the test.
+    """
     return all(len(pair) == 2 and all(type(n) is int and n == 0 for n in pair)
                for pair in (record["lines"], record["branches"]))
 

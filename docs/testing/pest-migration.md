@@ -79,7 +79,9 @@ since the recorded start. It checks the source digest, HEAD, completion, Xdebug
 driver and independent line and branch totals. A file for which the report
 counts no executable line and no branch, such as an enum without methods, has
 nothing to measure and is not applicable. A file absent from the report or
-without both totals fails. The generated configuration turns coverage-ignore
+without both totals fails. That includes an enum loaded before coverage starts,
+for example one named in a Pest data set: use a plain value there and build the
+case inside the test. The generated configuration turns coverage-ignore
 annotations off, so excluded code is still counted. Controlled boundary tests cover exact and failing
 ratios. When a service is added the gate runs Pest
 with Xdebug branch coverage in a new directory. It reads XML line and branch
