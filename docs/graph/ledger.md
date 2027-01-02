@@ -144,11 +144,19 @@ SSD, macOS 27.3; the performance reviewer records the exact model.
 | 2027-01-01 | Benchmarks added: `kadupul-graph-bench` (real store and daemon) and `tests/graph/bin/bench phase1` (through Symfony) | **run** by the lead for the daemon benchmark; see the results below. The end-to-end figure is the test agent's |
 | 2027-01-01 | PHPStan, deptrac, PER-CS style on the integrated tree | **run**: no PHPStan errors; deptrac 0 violations; style clean on 148 changed files. The dependency analyser reports `ext-ldap` unused here and at the baseline commit alike, because the local PHP has no LDAP extension |
 | 2027-01-01 | CI workflow `graph.yml`: Rust checks, contract drift, end-to-end scenario | Linted with actionlint and zizmor. Not yet run on GitHub: nothing has been pushed |
+| 2027-01-01 | Round 1 review of `af02a4f77` | six verdicts, all CHANGES REQUESTED; see the round 1 table below |
+| 2027-01-01 | Contract tightened after round 1 (`9a9ee8173`, `685a230f0`); requirement mapping extended to 163 rows (`48d888e6d`) | **run**: workspace builds, 158 tests still pass with placeholders for the new fields |
+| 2027-01-01 | Fix round by the four owners, each in its own worktree, then merged: PHP (`efe58784a`), store and daemon (`aa95939ed`), connector (`be189f434`, `5cdc94435`), harness (`e4cacd8fd`) | owners' reports; **run** by the lead on the merged tree: see "Integrated checks before the second freeze" |
+| 2027-01-01 | Two mismatches between owners found at integration | the source benchmark copied a CA file readable by others, which the connector now refuses (`2ea51bd57`); the harness read the advertised time under a name the console does not use (`daa5ce49f`). Both fixed by the lead |
+| 2027-01-01 | Owner approved publication; branch pushed and draft pull request 1838 opened so that `graph.yml` runs | **run** on GitHub (Linux): Rust workspace and the end-to-end scenario passed on the first run. Three other jobs failed on checks the local gate had not included: compiled gettext catalogs, the Pest discovery check, `composer validate --strict`. Returned to a PHP implementer |
 
 The lead wrote three small changes directly instead of returning them to an
 implementer: the gNMI origin placement (`ef136bc2b`), the registration of the
-connector in the daemon (`40de38b80`), and the harness's CI tool lookup
-(`cc5379f96`). Reviewers treat them like any other part of the candidate.
+connector in the daemon (`40de38b80`), the harness's CI tool lookup
+(`cc5379f96`), the benchmark's owner-only CA file (`2ea51bd57`) and the
+harness's field name for the advertised time (`daa5ce49f`). The lead also
+wrote the contract and document changes of `9a9ee8173` and `685a230f0`.
+Reviewers treat them like any other part of the candidate.
 
 Contract changes proposed by the reference-design research, scheduled for
 phase 2 because they concern retirement and cloud relationships:
