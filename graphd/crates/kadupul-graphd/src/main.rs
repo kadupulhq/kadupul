@@ -13,7 +13,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use kadupul_gnmi::{Backoff, GnmiSourceConfig, run_source};
-use kadupul_graphd::{Config, ConnectorContext, ConnectorFuture, Connectors, start};
+use kadupul_graphd::{Config, ConnectorContext, ConnectorFuture, Connectors, SettingRules, start};
 use tokio::signal::unix::{SignalKind, signal};
 use tokio_util::sync::CancellationToken;
 use tracing_subscriber::filter::{LevelFilter, Targets};
@@ -24,8 +24,18 @@ const USAGE: &str = "usage: kadupul-graphd [check-config] --config <file>";
 
 /// The connector kinds this build can run. A connector crate is added here.
 fn connectors() -> Connectors {
-    Connectors::default().with("gnmi", gnmi)
+    Connectors::default().with_settings("gnmi", GNMI_SETTINGS, gnmi)
 }
+
+/// Waiting batches (32), calls (20) and the files connectors read. The default
+/// of 512 would all be used when many sources connect at once, each thread
+/// with a database connection of its own.
+const BLOCKING_THREADS: usize = 64;
+
+const GNMI_SETTINGS: SettingRules<'static> = SettingRules {
+    names: &["target", "node_name", "origin"],
+    identifying: &["target"],
+};
 
 /// A `gnmi` source. Settings: `target` (the gNMI prefix target and the
 /// node's alias), `origin` (empty means `openconfig`) and `node_name` (the
@@ -124,6 +134,7 @@ fn run(path: &Path) -> Result<(), Box<dyn std::error::Error>> {
 
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
+        .max_blocking_threads(BLOCKING_THREADS)
         .build()?;
     let outcome: Result<(), Box<dyn std::error::Error>> = runtime.block_on(async {
         // Installed before the sockets appear, so that a stop request right

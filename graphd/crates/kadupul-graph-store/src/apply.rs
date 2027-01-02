@@ -11,17 +11,17 @@ use kadupul_graph_core::ids::IdKind;
 use kadupul_graph_core::observation::{
     AliasKey, Applied, Authority, ObservationBatch, ObservationSink, PropertyObservation,
     RelationshipChange, RelationshipObservation, ResourceChange, ResourceObservation, ScanMarker,
-    SinkError, SourcePhase, SourceStatusSink,
+    SinkError,
 };
-use kadupul_graph_core::registry::{PropertyType, Registry, check_property};
+use kadupul_graph_core::registry::{PropertyError, PropertyType, Registry, check_property};
 use kadupul_graph_proto::v1;
 use prost::Message;
 use rusqlite::{OptionalExtension, params};
 
 use crate::convert::{encode_property, facet_number};
 use crate::error::{Result, StoreError};
-use crate::timeline::{Covering, Interval, OPEN, Plan, plan};
-use crate::{Cancel, Cause, Commit, Entry, MAX_WAITING_BATCHES, Store};
+use crate::timeline::{Covering, Interval, OPEN, Plan, Repeats, plan};
+use crate::{Cancel, Cause, Commit, Entry, MAX_WAITING_BATCHES, Store, lock};
 
 const MAX_OBSERVATIONS: usize = 100_000;
 const MAX_TEXT: usize = 1_024;
@@ -31,8 +31,11 @@ const MAX_ALIAS_DEPTH: usize = 16;
 
 const ACTIVE: i32 = v1::Lifecycle::Active as i32;
 const DELETED: i32 = v1::Lifecycle::Deleted as i32;
+/// The facet number of a header's repeats; no facet has it.
+const HEADER: i32 = v1::Facet::Unspecified as i32;
 const RETIRED: i32 = v1::Lifecycle::Retired as i32;
 const PROPERTY_DELETED: i32 = v1::PropertyState::Deleted as i32;
+const UNMODELED: i32 = v1::PropertyState::Unmodeled as i32;
 
 fn reject<T>(reason: impl Into<String>) -> Result<T> {
     Err(StoreError::Invalid(reason.into()))
@@ -40,7 +43,11 @@ fn reject<T>(reason: impl Into<String>) -> Result<T> {
 
 fn sink_error(error: StoreError) -> SinkError {
     match error {
-        StoreError::Unavailable(reason) => SinkError::Unavailable { reason },
+        error @ (StoreError::Unavailable(_) | StoreError::Storage { .. }) => {
+            SinkError::Unavailable {
+                reason: error.to_string(),
+            }
+        }
         StoreError::Cancelled => SinkError::Unavailable {
             reason: "the engine is stopping".into(),
         },
@@ -67,15 +74,27 @@ impl Drop for Turn<'_> {
 }
 
 impl ObservationSink for Store {
-    fn apply(&self, batch: ObservationBatch) -> std::result::Result<Applied, SinkError> {
+    fn apply(&self, mut batch: ObservationBatch) -> std::result::Result<Applied, SinkError> {
+        // Before validation: a scan whose first batch is refused has begun.
+        let scan_began = self.scan_began(&batch);
+        let skipped = skip_long_keys(&mut batch, self.registry());
         validate(&batch, self.registry()).map_err(sink_error)?;
         let _turn = Turn::take(&self.0.waiting).ok_or(SinkError::Backpressure)?;
         let cause = Cause {
             source_id: batch.source_id.clone(),
             ..Cause::default()
         };
-        self.write(cause, &Cancel::default(), |commit| apply(commit, &batch))
-            .map_err(sink_error)
+        let applied = self
+            .write(cause, &Cancel::default(), |commit| {
+                let refused_at = self.0.stamp();
+                let scan = (scan_began, refused_at);
+                apply(commit, &batch, self.registry(), skipped, scan)
+            })
+            .map_err(sink_error)?;
+        if matches!(batch.scan, ScanMarker::SnapshotComplete { .. }) {
+            self.0.scan_ended(&batch.source_id, scan_began);
+        }
+        Ok(applied)
     }
 
     fn checkpoint(&self, source_id: &str) -> std::result::Result<Option<Vec<u8>>, SinkError> {
@@ -91,52 +110,77 @@ impl ObservationSink for Store {
     }
 }
 
-impl SourceStatusSink for Store {
-    fn report(&self, source_id: &str, phase: SourcePhase, at_ns: i64) {
-        let (number, error) = match phase {
-            SourcePhase::Connecting => (v1::source_status::Phase::Connecting, None),
-            SourcePhase::Synchronizing => (v1::source_status::Phase::Synchronizing, None),
-            SourcePhase::Live => (v1::source_status::Phase::Live, Some(String::new())),
-            SourcePhase::Degraded { error_class } => (
-                v1::source_status::Phase::Degraded,
-                Some(safe_error_class(error_class)),
-            ),
+impl Store {
+    /// When the scan this batch belongs to began. Zero for a change outside a
+    /// scan.
+    fn scan_began(&self, batch: &ObservationBatch) -> i64 {
+        let (ScanMarker::SnapshotPart { generation }
+        | ScanMarker::SnapshotComplete { generation, .. }) = &batch.scan
+        else {
+            return 0;
         };
-        let live = number == v1::source_status::Phase::Live;
-        let outcome = self.write(Cause::default(), &Cancel::default(), |commit| {
-            // A report for a source that does not exist has nowhere to go.
-            commit
-                .db
-                .prepare_cached(
-                    "INSERT INTO source_status(source_id, phase, last_success, last_error)
-                     SELECT id, ?2, ?3, COALESCE(?4, '') FROM source WHERE id = ?1
-                     ON CONFLICT(source_id) DO UPDATE SET
-                         phase = excluded.phase,
-                         last_success = MAX(last_success, excluded.last_success),
-                         last_error = COALESCE(?4, last_error)",
-                )?
-                .execute(params![
-                    source_id,
-                    number as i32,
-                    if live { at_ns } else { 0 },
-                    error
-                ])?;
-            Ok(())
-        });
-        if let Err(error) = outcome {
-            tracing::warn!(source_id, %error, "source status was not recorded");
+        // An unknown source must not take memory.
+        if !IdKind::Source.is_valid(&batch.source_id) {
+            return 0;
         }
+        let now = self.0.stamp();
+        let mut scans = lock(&self.0.scans);
+        let scan = scans.entry(batch.source_id.clone()).or_default();
+        if scan.generation != Some(*generation) {
+            scan.generation = Some(*generation);
+            scan.began = scan.opened.unwrap_or(now);
+        }
+        scan.began
     }
 }
 
-/// An error class is a fixed word. Anything else might carry an address or a
-/// credential, so it is not stored.
-fn safe_error_class(class: String) -> String {
-    let fixed_word = (1..=32).contains(&class.len())
-        && class
-            .bytes()
-            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-' || b == b'_');
-    if fixed_word { class } else { "other".into() }
+/// Takes out the observations that name something by a key too long to be
+/// stored, and says why for the last of them. Such a key can name nothing
+/// that exists, and everything inside what it names has it in its own key, so
+/// what remains does not depend on what was taken out. A type that is not
+/// registered is left for [`validate`] to refuse.
+fn skip_long_keys(batch: &mut ObservationBatch, registry: &Registry) -> Option<String> {
+    let mut why = None;
+    let mut keep = |type_name: &str, known: bool, long: bool| {
+        if known && long {
+            why = Some(format!(
+                "a {type_name} was skipped: a key it is named by is longer than {MAX_TEXT} bytes"
+            ));
+        }
+        !(known && long)
+    };
+    batch.resources.retain(|observed| {
+        let name = &observed.key.resource_type;
+        let long = std::iter::once(&observed.key)
+            .chain(&observed.other_aliases)
+            .chain(&observed.parent)
+            .any(is_long);
+        keep(name, registry.resource_type(name).is_ok(), long)
+    });
+    batch.relationships.retain(|observed| {
+        let name = &observed.key.relationship_type;
+        let long = is_long(&observed.key.source) || is_long(&observed.key.target);
+        keep(name, registry.relationship_type(name).is_ok(), long)
+    });
+    why
+}
+
+/// Whether an alias, or one that it is scoped by, exceeds the limit.
+fn is_long(alias: &AliasKey) -> bool {
+    let mut next = Some(alias);
+    while let Some(alias) = next {
+        if [&alias.provider, &alias.value, &alias.incarnation]
+            .iter()
+            .any(|text| text.len() > MAX_TEXT)
+        {
+            return true;
+        }
+        next = match &alias.authority {
+            Authority::Source => None,
+            Authority::Resource(parent) => Some(parent),
+        };
+    }
+    false
 }
 
 /// Everything that can be decided without the stored state.
@@ -150,14 +194,14 @@ fn validate(batch: &ObservationBatch, registry: &Registry) -> Result<()> {
     if batch.resources.len() + batch.relationships.len() > MAX_OBSERVATIONS {
         return reject("the batch has too many observations");
     }
-    check_time(batch.received_at_ns)?;
+    check_time("a batch", batch.received_at_ns)?;
     for observed in &batch.resources {
         let name = &observed.key.resource_type;
         let registered = registry.resource_type(name).map_err(invalid)?;
         registry
             .check_schema_version(name, &observed.schema_version)
             .map_err(invalid)?;
-        check_time(observed.observed_at_ns)?;
+        check_time(name, observed.observed_at_ns)?;
         check_alias(&observed.key, registry, 0)?;
         for alias in &observed.other_aliases {
             if alias.resource_type != *name {
@@ -192,7 +236,7 @@ fn validate(batch: &ObservationBatch, registry: &Registry) -> Result<()> {
         registry
             .check_schema_version(name, &observed.schema_version)
             .map_err(invalid)?;
-        check_time(observed.observed_at_ns)?;
+        check_time(name, observed.observed_at_ns)?;
         if key.discriminator.len() > MAX_TEXT {
             return reject(format!("the discriminator of a {name} is too long"));
         }
@@ -216,9 +260,9 @@ fn invalid(error: kadupul_graph_core::registry::RegistryError) -> StoreError {
     StoreError::Invalid(error.to_string())
 }
 
-fn check_time(time: i64) -> Result<()> {
+fn check_time(what: &str, time: i64) -> Result<()> {
     if time < 0 {
-        return reject("a time lies before the Unix epoch");
+        return reject(format!("the time of {what} lies before the Unix epoch"));
     }
     Ok(())
 }
@@ -236,12 +280,6 @@ fn check_alias(alias: &AliasKey, registry: &Registry, depth: usize) -> Result<()
     if alias.provider.is_empty() || alias.value.is_empty() {
         return reject("an alias has no provider or no value");
     }
-    if [&alias.provider, &alias.value, &alias.incarnation]
-        .iter()
-        .any(|text| text.len() > MAX_TEXT)
-    {
-        return reject("an alias is too long");
-    }
     match &alias.authority {
         Authority::Source => Ok(()),
         Authority::Resource(_) if depth >= MAX_ALIAS_DEPTH => reject("an alias is nested too deep"),
@@ -249,23 +287,35 @@ fn check_alias(alias: &AliasKey, registry: &Registry, depth: usize) -> Result<()
     }
 }
 
+/// Refuses what no value could make right. A value that does not fit its
+/// property is not such a case; it is dropped when the property is stored.
 fn check_properties(
     owner: &str,
     registered: &[PropertyType],
     observed: &[PropertyObservation],
 ) -> Result<()> {
     for property in observed {
-        check_time(property.source_time_ns)?;
-        check_property(owner, registered, property).map_err(invalid)?;
-        let (_, value) = encode_property(&property.value);
-        if value.is_some_and(|v| v.len() > MAX_VALUE) || property.schema_path.len() > MAX_TEXT {
-            return reject(format!("{owner} property {:?} is too large", property.name));
+        let what = || format!("{owner} property {:?}", property.name);
+        if property.source_time_ns < 0 {
+            check_time(&what(), property.source_time_ns)?;
+        }
+        if property.schema_path.len() > MAX_TEXT {
+            return reject(format!("the schema path of {} is too long", what()));
+        }
+        if let Err(PropertyError::Structural(why)) = check_property(owner, registered, property) {
+            return reject(why);
         }
     }
     Ok(())
 }
 
-fn apply(commit: &mut Commit<'_>, batch: &ObservationBatch) -> Result<Applied> {
+fn apply(
+    commit: &mut Commit<'_>,
+    batch: &ObservationBatch,
+    registry: &Registry,
+    skipped: Option<String>,
+    scan: (i64, i64),
+) -> Result<Applied> {
     let source = commit
         .db
         .prepare_cached("SELECT scope_id, enabled FROM source WHERE id = ?1")?
@@ -301,21 +351,26 @@ fn apply(commit: &mut Commit<'_>, batch: &ObservationBatch) -> Result<Applied> {
     };
     let mut applier = Applier {
         commit,
+        registry,
         source_id: &batch.source_id,
         scope_id: &scope_id,
         received,
         touched: BTreeSet::new(),
+        unmodeled: 0,
+        refusal: skipped,
     };
     applier.resources(&batch.resources)?;
     for observed in &batch.relationships {
         applier.relationship(observed)?;
     }
     applier.check_sibling_names()?;
+    let (unmodeled, refusal) = (applier.unmodeled, applier.refusal);
     record_progress(commit, batch, received)?;
+    record_refusal(commit, batch, refusal, scan)?;
     Ok(Applied {
         position: commit.position().unsigned_abs(),
         duplicate: false,
-        unmodeled: 0,
+        unmodeled,
     })
 }
 
@@ -371,6 +426,34 @@ fn record_progress(commit: &Commit<'_>, batch: &ObservationBatch, received: i64)
     Ok(())
 }
 
+/// Notes a value the schema could not represent, or else forgets an older
+/// refusal when this batch completes a scan that began after it. The times
+/// are the beginning of the scan and now, both from `Inner::stamp`.
+fn record_refusal(
+    commit: &Commit<'_>,
+    batch: &ObservationBatch,
+    refusal: Option<String>,
+    (scan_began, now): (i64, i64),
+) -> Result<()> {
+    if let Some(refusal) = refusal {
+        commit
+            .db
+            .prepare_cached(
+                "UPDATE source_status SET last_refusal = ?2, refused_at = ?3 WHERE source_id = ?1",
+            )?
+            .execute(params![batch.source_id, refusal, now])?;
+    } else if matches!(batch.scan, ScanMarker::SnapshotComplete { .. }) {
+        commit
+            .db
+            .prepare_cached(
+                "UPDATE source_status SET last_refusal = '', clean_since = ?2
+                 WHERE source_id = ?1 AND refused_at < ?2",
+            )?
+            .execute(params![batch.source_id, scan_began])?;
+    }
+    Ok(())
+}
+
 /// An alias row that names a resource at, or next after, some time.
 struct AliasMatch {
     rowid: i64,
@@ -413,11 +496,17 @@ struct FactRow {
 
 struct Applier<'c, 'a> {
     commit: &'c mut Commit<'a>,
+    registry: &'c Registry,
     source_id: &'c str,
     scope_id: &'c str,
     received: i64,
     /// Resources whose name or lifecycle may have changed.
     touched: BTreeSet<String>,
+    /// Values the registered schema cannot represent.
+    unmodeled: u64,
+    /// What was wrong with the last of them, or why an observation was
+    /// skipped.
+    refusal: Option<String>,
 }
 
 impl Applier<'_, '_> {
@@ -549,8 +638,12 @@ impl Applier<'_, '_> {
         let position = self.commit.next_position();
         let mut changed = self.revive(&id, at, origin, position)?;
         changed |= self.record_header(&id, at, header, origin, position)?;
+        let type_name = &observed.key.resource_type;
+        let registry = self.registry;
+        let registered = registry.resource_type(type_name).map_err(invalid)?;
         for property in properties {
-            changed |= self.record_property(&id, at, property, origin, position)?;
+            let statement = self.statement(type_name, &registered.properties, property);
+            changed |= self.record_property(&id, at, property, &statement, origin, position)?;
         }
         if changed {
             self.finish("resource", "resource", &id)?;
@@ -709,8 +802,13 @@ impl Applier<'_, '_> {
         }
         changed |= self.record_header(&id, at, &header, &origin, position)?;
         if let RelationshipChange::Upsert { properties } = &observed.change {
+            let type_name = &key.relationship_type;
+            let registry = self.registry;
+            let registered = registry.relationship_type(type_name).map_err(invalid)?;
             for property in properties {
-                changed |= self.record_property(&id, at, property, &origin, position)?;
+                let statement = self.statement(type_name, &registered.properties, property);
+                changed |=
+                    self.record_property(&id, at, property, &statement, &origin, position)?;
             }
         }
         if changed {
@@ -1058,7 +1156,9 @@ impl Applier<'_, '_> {
             interval: r.interval,
             confirmed: r.confirmed,
             same: r.header == *header,
+            repeats: Repeats::default(),
         });
+        let covering = self.with_repeats(covering, (id, HEADER, ""), at)?;
         let next = if row.is_some() {
             None
         } else {
@@ -1069,9 +1169,8 @@ impl Applier<'_, '_> {
             .query_row(params![id, at], |row| row.get(0))?
         };
         let (before, new, after) = match plan(at, covering, next) {
-            Plan::Confirm(None) => return Ok(false),
-            Plan::Confirm(Some(confirmed)) => {
-                if let Some(row) = row {
+            Plan::Confirm { latest, remember } => {
+                if let (Some(row), Some(confirmed)) = (row, latest) {
                     db.prepare_cached(&format!(
                         "UPDATE version SET confirmed = ?4 WHERE subject = ?1
                          AND recorded_to = {OPEN} AND effective_to = ?2 AND effective_from = ?3"
@@ -1083,6 +1182,7 @@ impl Applier<'_, '_> {
                         confirmed
                     ])?;
                 }
+                self.remember((id, HEADER, ""), remember)?;
                 return Ok(false);
             }
             Plan::Record { before, new, after } => (before, new, after),
@@ -1124,15 +1224,95 @@ impl Applier<'_, '_> {
                 db.prepare_cached(sql)?
                     .execute(params![id, to, from, now, OPEN])?;
             }
-            if let Some(interval) = before {
-                insert(interval, interval.0, &row.header, &row.origin)?;
-            }
-            if let Some(interval) = after {
-                insert(interval, row.confirmed, &row.header, &row.origin)?;
+            for part in [before, after].into_iter().flatten() {
+                insert(part.interval, part.confirmed, &row.header, &row.origin)?;
             }
         }
         insert(new, at, header, origin)?;
         Ok(true)
+    }
+
+    /// The repeats that decide how long a late statement holds. A repeat at
+    /// the time of the statement itself is contradicted by it and forgotten.
+    fn with_repeats(
+        &self,
+        covering: Option<Covering>,
+        (id, facet, name): (&str, i32, &str),
+        at: i64,
+    ) -> Result<Option<Covering>> {
+        let Some(mut covering) = covering.filter(|c| c.needs_repeats(at)) else {
+            return Ok(covering);
+        };
+        let nearest = |sql: &str| -> Result<Option<i64>> {
+            Ok(self
+                .commit
+                .db
+                .prepare_cached(sql)?
+                .query_row(params![id, facet, name, at], |row| row.get(0))?)
+        };
+        covering.repeats = Repeats {
+            before: nearest(
+                "SELECT MAX(at) FROM confirmation
+                 WHERE subject = ?1 AND facet = ?2 AND name = ?3 AND at < ?4",
+            )?,
+            after: nearest(
+                "SELECT MIN(at) FROM confirmation
+                 WHERE subject = ?1 AND facet = ?2 AND name = ?3 AND at > ?4",
+            )?,
+        };
+        self.commit
+            .db
+            .prepare_cached(
+                "DELETE FROM confirmation
+                 WHERE subject = ?1 AND facet = ?2 AND name = ?3 AND at = ?4",
+            )?
+            .execute(params![id, facet, name, at])?;
+        Ok(Some(covering))
+    }
+
+    fn remember(&self, (id, facet, name): (&str, i32, &str), repeat: Option<i64>) -> Result<()> {
+        if let Some(at) = repeat {
+            self.commit
+                .db
+                .prepare_cached(
+                    "INSERT OR IGNORE INTO confirmation(subject, facet, name, at)
+                     VALUES (?1, ?2, ?3, ?4)",
+                )?
+                .execute(params![id, facet, name, at])?;
+        }
+        Ok(())
+    }
+
+    /// What is stored for an observed property. A value the schema cannot
+    /// represent is dropped and noted.
+    fn statement<'p>(
+        &mut self,
+        owner: &str,
+        registered: &[PropertyType],
+        property: &'p PropertyObservation,
+    ) -> Statement<'p> {
+        let (mut state, mut value) = encode_property(&property.value);
+        let fits = if value.as_ref().is_some_and(|v| v.len() > MAX_VALUE) {
+            Err(PropertyError::Misfit(format!(
+                "{owner} property {:?} is larger than the value limit",
+                property.name
+            )))
+        } else {
+            check_property(owner, registered, property)
+        };
+        // Structural errors were refused before anything was written.
+        if let Err(why) = fits {
+            (state, value) = (UNMODELED, None);
+            self.unmodeled += 1;
+            self.refusal = Some(why.to_string());
+        }
+        Statement {
+            facet: facet_number(property.facet),
+            name: &property.name,
+            state,
+            value,
+            schema_path: &property.schema_path,
+        }
     }
 
     fn record_property(
@@ -1140,23 +1320,16 @@ impl Applier<'_, '_> {
         id: &str,
         observed_at: i64,
         property: &PropertyObservation,
+        statement: &Statement<'_>,
         origin: &Origin,
         position: i64,
     ) -> Result<bool> {
-        let (state, value) = encode_property(&property.value);
-        let statement = Statement {
-            facet: facet_number(property.facet),
-            name: &property.name,
-            state,
-            value,
-            schema_path: &property.schema_path,
-        };
         let origin = Origin {
             source_time: property.source_time_ns,
             ..origin.clone()
         };
         let at = self.effective(property.source_time_ns, observed_at);
-        self.record_fact(id, at, &statement, &origin, position)
+        self.record_fact(id, at, statement, &origin, position)
     }
 
     fn record_fact(
@@ -1196,7 +1369,9 @@ impl Applier<'_, '_> {
             interval: r.interval,
             confirmed: r.confirmed,
             same: r.state == statement.state && r.value == statement.value,
+            repeats: Repeats::default(),
         });
+        let covering = self.with_repeats(covering, (id, facet, name), at)?;
         let next = if row.is_some() {
             None
         } else {
@@ -1207,9 +1382,8 @@ impl Applier<'_, '_> {
             .query_row(params![id, at, facet, name], |row| row.get(0))?
         };
         let (before, new, after) = match plan(at, covering, next) {
-            Plan::Confirm(None) => return Ok(false),
-            Plan::Confirm(Some(confirmed)) => {
-                if let Some(row) = row {
+            Plan::Confirm { latest, remember } => {
+                if let (Some(row), Some(confirmed)) = (row, latest) {
                     db.prepare_cached(&format!(
                         "UPDATE fact SET confirmed = ?6 WHERE subject = ?1
                          AND recorded_to = {OPEN} AND effective_to = ?2 AND facet = ?3
@@ -1224,6 +1398,7 @@ impl Applier<'_, '_> {
                         confirmed
                     ])?;
                 }
+                self.remember((id, facet, name), remember)?;
                 return Ok(false);
             }
             Plan::Record { before, new, after } => (before, new, after),
@@ -1266,13 +1441,8 @@ impl Applier<'_, '_> {
                 db.prepare_cached(sql)?
                     .execute(params![id, to, facet, name, from, now, OPEN])?;
             }
-            if let Some(interval) = after {
-                row.interval = interval;
-                insert(&row)?;
-            }
-            if let Some(interval) = before {
-                row.interval = interval;
-                row.confirmed = interval.0;
+            for part in [before, after].into_iter().flatten() {
+                (row.interval, row.confirmed) = (part.interval, part.confirmed);
                 insert(&row)?;
             }
         }

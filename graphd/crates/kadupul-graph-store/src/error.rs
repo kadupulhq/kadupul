@@ -20,8 +20,50 @@ pub enum StoreError {
     Exhausted(String),
     /// The store cannot be read or written now. Nothing was applied.
     Unavailable(String),
+    /// The same, when SQLite said why. `code` is the name of its error code.
+    Storage {
+        code: String,
+        fault: Option<Fault>,
+    },
     /// The caller stopped waiting.
     Cancelled,
+}
+
+/// A condition outside what was being written that keeps the store from
+/// committing.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Fault {
+    Locked,
+    Full,
+    ReadOnly,
+    Damaged,
+    Io,
+}
+
+impl Fault {
+    /// The word `GetStatus` and the log use.
+    #[must_use]
+    pub fn class(self) -> &'static str {
+        match self {
+            Self::Locked => "locked",
+            Self::Full => "full",
+            Self::ReadOnly => "readonly",
+            Self::Damaged => "damaged",
+            Self::Io => "io",
+        }
+    }
+}
+
+impl StoreError {
+    /// What keeps the store from committing, if this error says that
+    /// something does. A refused or cancelled change says nothing about it.
+    pub(crate) fn fault(&self) -> Option<Fault> {
+        match self {
+            Self::Storage { fault, .. } => *fault,
+            Self::Unavailable(_) => Some(Fault::Io),
+            _ => None,
+        }
+    }
 }
 
 impl std::fmt::Display for StoreError {
@@ -29,6 +71,7 @@ impl std::fmt::Display for StoreError {
         match self {
             Self::NotFound => f.write_str("not found"),
             Self::Cancelled => f.write_str("cancelled"),
+            Self::Storage { code, .. } => write!(f, "storage failure: {code}"),
             Self::Invalid(why)
             | Self::Precondition(why)
             | Self::Conflict(why)
@@ -45,10 +88,25 @@ impl From<rusqlite::Error> for StoreError {
     fn from(error: rusqlite::Error) -> Self {
         // SQLite's own text can quote SQL or a path, so only the error class
         // leaves this function.
-        match error.sqlite_error_code() {
-            Some(ErrorCode::OperationInterrupted) => Self::Cancelled,
-            Some(code) => Self::Unavailable(format!("storage failure: {code:?}")),
-            None => Self::Unavailable("storage failure: a stored row is malformed".into()),
+        let Some(code) = error.sqlite_error_code() else {
+            return Self::Storage {
+                code: "a stored row is malformed".into(),
+                fault: Some(Fault::Damaged),
+            };
+        };
+        let fault = match code {
+            ErrorCode::OperationInterrupted => return Self::Cancelled,
+            ErrorCode::DatabaseBusy | ErrorCode::DatabaseLocked => Some(Fault::Locked),
+            ErrorCode::DiskFull => Some(Fault::Full),
+            ErrorCode::ReadOnly => Some(Fault::ReadOnly),
+            ErrorCode::DatabaseCorrupt | ErrorCode::NotADatabase => Some(Fault::Damaged),
+            // These depend on the change itself, not on the device.
+            ErrorCode::ConstraintViolation | ErrorCode::TooBig | ErrorCode::TypeMismatch => None,
+            _ => Some(Fault::Io),
+        };
+        Self::Storage {
+            code: format!("{code:?}"),
+            fault,
         }
     }
 }

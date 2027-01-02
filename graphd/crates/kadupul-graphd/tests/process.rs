@@ -134,6 +134,30 @@ async fn acknowledged_changes_survive_sigkill() -> TestResult {
     Ok(())
 }
 
+#[tokio::test]
+async fn a_gnmi_source_has_only_its_three_settings() -> TestResult {
+    let dir = tempfile::tempdir()?;
+    let config = write_config(dir.path())?;
+    let (_process, channel) = start(dir.path(), &config).await?;
+    let mut admin = GraphAdminClient::new(channel);
+    let scope = admin.create_scope(scope_request("", "lab")).await?;
+    let scope = scope.into_inner().scope.ok_or("no scope")?.id;
+    let mut define = async |key: &str, names: &[&str]| {
+        let mut definition = source("src", "gnmi", &scope, false);
+        definition.settings = names
+            .iter()
+            .map(|n| ((*n).to_owned(), "x".to_owned()))
+            .collect();
+        let change = admin.upsert_source(source_request(key, definition)).await;
+        change.map(|_| ()).map_err(|s| s.code())
+    };
+    let all = ["target", "node_name", "origin"];
+    assert_eq!(define("1", &all).await, Ok(()));
+    let refused = define("2", &["target", "community"]).await;
+    assert_eq!(refused, Err(tonic::Code::InvalidArgument));
+    Ok(())
+}
+
 #[test]
 fn a_configuration_can_be_checked_without_running() -> TestResult {
     let dir = tempfile::tempdir()?;

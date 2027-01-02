@@ -20,6 +20,7 @@ use kadupul_graph_proto::v1;
 use kadupul_graph_proto::v1::graph_admin_client::GraphAdminClient;
 use kadupul_graph_proto::v1::schema_registry_client::SchemaRegistryClient;
 use kadupul_graph_store::StoreError;
+use kadupul_graphd::{ConnectorContext, ConnectorFuture, Connectors, SettingRules};
 use prost::Message;
 use tokio::io::AsyncReadExt;
 use tokio::net::UnixStream;
@@ -128,6 +129,9 @@ async fn every_service_answers_on_its_socket() -> TestResult {
             .await?
             .into_inner();
         assert_eq!(types.resource_types[0].r#type, INTERFACE);
+        let metadata = types.read_metadata.ok_or("no read metadata")?;
+        assert_eq!(metadata.position, daemon.store().position());
+        assert!(metadata.effective_time_ns > 0 && metadata.known_at_ns > 0);
         schema
             .list_relationship_types(v1::ListRelationshipTypesRequest::default())
             .await?;
@@ -267,7 +271,12 @@ async fn page_tokens_are_bound_to_the_request_and_the_policy() -> TestResult {
         include_inactive: true,
         ..listing(&scope, 1, 2, &first)
     };
+    let mut other_principal = listing(&scope, 1, 2, &first);
+    if let Some(access) = &mut other_principal.access {
+        access.principal = "user:2".into();
+    }
     for (request, expected) in [
+        (other_principal, Code::FailedPrecondition),
         (listing(&scope, 2, 2, &first), Code::FailedPrecondition),
         (other_filter, Code::FailedPrecondition),
         (listing(&scope, 1, 2, "nonsense"), Code::InvalidArgument),
@@ -455,6 +464,185 @@ async fn a_store_failure_is_unavailable_and_a_retry_succeeds() -> TestResult {
     };
     let result = admin.rename_scope(stale).await;
     assert_eq!(result.map_err(|s| s.code()).err(), Some(Code::Aborted));
+    f.stop(daemon).await
+}
+
+#[tokio::test]
+async fn the_status_says_whether_the_store_commits() -> TestResult {
+    let mut f = Fixture::new()?;
+    let failing = Arc::new(AtomicBool::new(false));
+    let fail = failing.clone();
+    f.options.commit_hook = Some(Arc::new(move || {
+        if fail.load(Ordering::Relaxed) {
+            return Err(StoreError::Unavailable("disk detail".into()));
+        }
+        Ok(())
+    }));
+    let daemon = f.start().await?;
+    let admin = f.admin().await?;
+    let health = || {
+        let mut admin = admin.clone();
+        async move {
+            let status = admin.get_status(v1::GetStatusRequest {}).await?;
+            let status = status.into_inner();
+            TestResult::Ok((status.ready, status.store_writable, status.store_error))
+        }
+    };
+    let create = |name: &str| {
+        let (mut admin, request) = (admin.clone(), scope_request("", name));
+        async move { admin.create_scope(request).await.map_err(|s| s.code()) }
+    };
+    create("lab").await.map_err(|c| format!("{c:?}"))?;
+    // A refused change says nothing about the store.
+    assert_eq!(create("").await.err(), Some(Code::InvalidArgument));
+    assert_eq!(health().await?, (true, true, String::new()));
+
+    failing.store(true, Ordering::Relaxed);
+    assert_eq!(create("new").await.err(), Some(Code::Unavailable));
+    assert_eq!(health().await?, (true, false, "io".into()));
+
+    failing.store(false, Ordering::Relaxed);
+    create("new").await.map_err(|c| format!("{c:?}"))?;
+    assert_eq!(health().await?, (true, true, String::new()));
+    f.stop(daemon).await
+}
+
+#[tokio::test]
+async fn a_source_has_only_the_settings_its_connector_declares() -> TestResult {
+    let mut f = Fixture::new()?;
+    let rules = SettingRules {
+        names: &["label", "target"],
+        identifying: &["target"],
+    };
+    let idle = |context: ConnectorContext| -> ConnectorFuture {
+        Box::pin(async move { context.shutdown.cancelled().await })
+    };
+    f.connectors = Connectors::default()
+        .with_settings("fake", rules, idle)
+        .with("plain", idle);
+    let daemon = f.start().await?;
+    let mut admin = f.admin().await?;
+    let scope = admin.create_scope(scope_request("", "lab")).await?;
+    let scope = scope.into_inner().scope.ok_or("no scope")?.id;
+    let mut calls = 0;
+    let mut upsert = |connector: &str, settings: &[(&str, &str)]| {
+        calls += 1;
+        let mut definition = source("src", connector, &scope, true);
+        definition.settings = settings
+            .iter()
+            .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
+            .collect();
+        let request = source_request(&calls.to_string(), definition);
+        let mut admin = admin.clone();
+        async move {
+            let change = admin.upsert_source(request).await;
+            change
+                .map(|c| c.into_inner().source.unwrap_or_default().id)
+                .map_err(|s| (s.code(), s.message().to_owned()))
+        }
+    };
+
+    for (connector, name) in [
+        ("fake", "hunter2"),
+        ("fake", "Target"),
+        ("fake", "community"),
+        ("plain", "target"),
+        ("absent", "target"),
+    ] {
+        let refused = upsert(connector, &[(name, "s3cret")]).await;
+        let (code, message) = refused.err().ok_or("accepted")?;
+        assert_eq!(code, Code::InvalidArgument, "{connector} {name}");
+        assert!(!message.contains("hunter2"), "{message}");
+        assert!(!message.contains("s3cret"), "{message}");
+        // What looks like a name is given, so that the operator finds it.
+        assert_eq!(name == "community", message.contains("community"));
+    }
+    let accept = |r: Result<String, (Code, String)>| r.map_err(|e| format!("{e:?}"));
+    let id = accept(upsert("fake", &[("target", "sw1"), ("label", "a")]).await)?;
+    // Nothing has been reported yet, so a wrong target can be corrected.
+    accept(upsert("fake", &[("target", "sw2"), ("label", "a")]).await)?;
+    daemon.store().apply(interfaces(&id, "b1", &[1]))?;
+    accept(upsert("fake", &[("target", "sw2"), ("label", "b")]).await)?;
+    for (connector, settings) in [
+        ("fake", vec![("target", "sw3")]),
+        ("fake", vec![]),
+        ("plain", vec![]),
+    ] {
+        let refused = upsert(connector, &settings).await;
+        let (code, message) = refused.err().ok_or("accepted")?;
+        assert_eq!(code, Code::FailedPrecondition, "{message}");
+        assert!(message.contains("has reported resources"), "{message}");
+        assert!(!message.contains("sw3"), "{message}");
+        assert_eq!(connector == "fake", message.contains("target"));
+    }
+    f.stop(daemon).await
+}
+
+#[tokio::test]
+async fn a_connection_over_the_limit_is_closed() -> TestResult {
+    let mut f = Fixture::new()?;
+    f.config.limits.max_connections = 2;
+    let daemon = f.start().await?;
+    let closes = async |stream: &mut UnixStream| {
+        let mut byte = [0; 1];
+        let read = tokio::time::timeout(Duration::from_millis(300), stream.read(&mut byte));
+        read.await.is_ok_and(|r| !matches!(r, Ok(n) if n > 0))
+    };
+    let mut first = UnixStream::connect(f.read_socket()).await?;
+    let mut second = UnixStream::connect(f.read_socket()).await?;
+    assert!(!closes(&mut first).await && !closes(&mut second).await);
+    let mut third = UnixStream::connect(f.read_socket()).await?;
+    assert!(closes(&mut third).await);
+    // The other socket has places of its own.
+    let admin = f.admin().await?.get_status(v1::GetStatusRequest {}).await?;
+    assert!(admin.into_inner().ready);
+    // A place is free again when its connection ends.
+    drop(first);
+    eventually("a free place", || async {
+        let mut read = match f.reader().await {
+            Ok(read) => read,
+            Err(_) => return Ok(false),
+        };
+        let request = v1::GetScopeRequest {
+            access: allow("", 1),
+            ..Default::default()
+        };
+        let code = read.get_scope(request).await.err().map(|s| s.code());
+        Ok(code.is_some_and(|c| c != Code::Unavailable && c != Code::Unknown))
+    })
+    .await?;
+    drop(second);
+    f.stop(daemon).await
+}
+
+#[tokio::test]
+async fn a_directory_that_is_too_open_stops_the_start() -> TestResult {
+    let mut f = Fixture::new()?;
+    let (data, run) = (f.config.data_dir.clone(), f.config.runtime_dir.clone());
+    let daemon = f.start().await?;
+    f.stop(daemon).await?;
+    let mode = std::fs::metadata(&run)?.permissions().mode();
+    assert_eq!(mode & 0o777, 0o750);
+
+    for (dir, mode, key, who, fixed) in [
+        (&data, 0o750, "data_dir", "its group", "0700"),
+        (&data, 0o701, "data_dir", "others", "0700"),
+        (&data, 0o755, "data_dir", "its group and others", "0700"),
+        (&run, 0o755, "runtime_dir", "others", "0750"),
+        (&run, 0o771, "runtime_dir", "others", "0770"),
+    ] {
+        let before = std::fs::metadata(dir)?.permissions();
+        std::fs::set_permissions(dir, std::fs::Permissions::from_mode(mode))?;
+        let error = f.start().await.err().ok_or("the daemon started")?;
+        let error = error.to_string();
+        let path = dir.display().to_string();
+        let found = format!("{mode:04o}");
+        for part in [key, who, &path, &found, &format!("chmod {fixed}")] {
+            assert!(error.contains(part), "{part} is not in: {error}");
+        }
+        std::fs::set_permissions(dir, before)?;
+    }
+    let daemon = f.start().await?;
     f.stop(daemon).await
 }
 
@@ -648,7 +836,7 @@ async fn a_guessed_name_of_a_hidden_ancestor_is_not_confirmed() -> TestResult {
     };
 
     let mut refusals = Vec::new();
-    for name in ["acme", "nosuch"] {
+    for name in ["acme", &acme, "nosuch", "ks_00000000000000000000000000"] {
         let got = resolve(&lab, format!("{name}/lab:nodes/sw1")).await;
         let status = got.err().ok_or("the path resolved")?;
         let mut headers = status.metadata().clone().into_headers();
@@ -658,9 +846,10 @@ async fn a_guessed_name_of_a_hidden_ancestor_is_not_confirmed() -> TestResult {
         refusals.push((status.code(), status.message().to_owned(), details, headers));
     }
     assert_eq!(refusals[0].0, Code::NotFound);
-    assert_eq!(refusals[0], refusals[1]);
+    assert!(refusals.iter().all(|r| *r == refusals[0]), "{refusals:?}");
 
-    let path = format!("{acme}/lab:nodes/sw1");
+    // The path starts at what this caller sees.
+    let path = "lab:nodes/sw1".to_owned();
     let found = resolve(&lab, path.clone()).await?.into_inner();
     let found = found.resource.ok_or("no resource")?;
     assert_eq!(found.path, path);

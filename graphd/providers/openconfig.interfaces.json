@@ -44,6 +44,7 @@
             "REPORTED_CONFIG"
           ],
           "unit": "octets",
+          "maximum": 65535,
           "schemaPath": "/interfaces/interface/config/mtu",
           "binding": "exact",
           "description": "The maximum transmission unit. uint16 in the model."
@@ -114,6 +115,7 @@
             "OBSERVED_STATE"
           ],
           "unit": "octets",
+          "maximum": 65535,
           "schemaPath": "/interfaces/interface/state/mtu",
           "binding": "exact",
           "description": "The maximum transmission unit. uint16 in the model."
@@ -163,6 +165,7 @@
           "facets": [
             "OBSERVED_STATE"
           ],
+          "maximum": 4294967295,
           "schemaPath": "/interfaces/interface/state/ifindex",
           "binding": "exact",
           "description": "The system-assigned number of the interface, which corresponds to ifIndex. uint32 in the model."

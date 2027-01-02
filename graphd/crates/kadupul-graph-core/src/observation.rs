@@ -63,6 +63,10 @@ pub enum PropertyValue {
     Unsupported,
     /// The source explicitly deleted the value.
     Deleted,
+    /// The source reported a value for this property and the connector
+    /// could not decode it. The engine records the property as `UNMODELED`
+    /// without a value, counts it, and applies the rest of the batch.
+    Unmodeled,
 }
 
 #[derive(Debug, Clone, PartialEq)]

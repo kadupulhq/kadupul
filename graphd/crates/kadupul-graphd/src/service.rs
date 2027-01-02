@@ -22,10 +22,14 @@ use tonic::metadata::MetadataMap;
 use tonic::{Request, Response, Status};
 
 use crate::config::Limits;
+use crate::supervisor::Connectors;
 use crate::token;
 
 /// Store calls that run at once. Further calls wait within their deadline.
 const MAX_CONCURRENT_CALLS: usize = 16;
+/// Changes among them have places of their own, so that changes which wait for
+/// the store to commit never keep a read from running.
+const MAX_CONCURRENT_CHANGES: usize = 4;
 /// Room for the parts of a list response that are not items.
 const RESPONSE_OVERHEAD: usize = 4 << 10;
 
@@ -35,7 +39,9 @@ pub(crate) struct GraphService(Arc<Shared>);
 struct Shared {
     store: Store,
     limits: Limits,
-    calls: Arc<Semaphore>,
+    reads: Arc<Semaphore>,
+    changes: Arc<Semaphore>,
+    connectors: Connectors,
     /// Signalled after a source definition changed.
     sources_changed: Arc<Notify>,
 }
@@ -109,6 +115,10 @@ fn deadline(metadata: &MetadataMap, limits: &Limits) -> Duration {
     deadline - (deadline / 10).min(Duration::from_millis(20))
 }
 
+fn late() -> Status {
+    Status::deadline_exceeded("the deadline passed")
+}
+
 fn parse_timeout(text: &str) -> Option<Duration> {
     let (digits, unit) = text.split_at_checked(text.len().checked_sub(1)?)?;
     if digits.is_empty() || digits.len() > 8 || !digits.bytes().all(|b| b.is_ascii_digit()) {
@@ -134,8 +144,8 @@ fn status(error: StoreError) -> Status {
         StoreError::Conflict(why) => Status::aborted(why),
         StoreError::AlreadyExists(why) => Status::already_exists(why),
         StoreError::Exhausted(why) => Status::resource_exhausted(why),
-        StoreError::Unavailable(why) => {
-            tracing::error!(error = why, "the store failed");
+        error @ (StoreError::Unavailable(_) | StoreError::Storage { .. }) => {
+            tracing::error!(%error, "the store failed");
             Status::unavailable("the graph store is unavailable")
         }
         StoreError::Cancelled => Status::cancelled("cancelled"),
@@ -186,11 +196,18 @@ fn without_position(options: Option<v1::ReadOptions>) -> Option<v1::ReadOptions>
 }
 
 impl GraphService {
-    pub fn new(store: Store, limits: Limits, sources_changed: Arc<Notify>) -> Self {
+    pub fn new(
+        store: Store,
+        limits: Limits,
+        connectors: Connectors,
+        sources_changed: Arc<Notify>,
+    ) -> Self {
         Self(Arc::new(Shared {
             store,
             limits,
-            calls: Arc::new(Semaphore::new(MAX_CONCURRENT_CALLS)),
+            reads: Arc::new(Semaphore::new(MAX_CONCURRENT_CALLS)),
+            changes: Arc::new(Semaphore::new(MAX_CONCURRENT_CHANGES)),
+            connectors,
             sources_changed,
         }))
     }
@@ -206,7 +223,14 @@ impl GraphService {
         let _guard = CancelOnDrop(cancel.clone());
         let outcome = tokio::time::timeout(call.deadline, self.work(&call, cancel, work))
             .await
-            .unwrap_or_else(|_| Err(Status::deadline_exceeded("the deadline passed")));
+            .unwrap_or_else(|_| Err(late()));
+        // An answer that is ready when the timer is looked at wins over it,
+        // however late that is.
+        let outcome = if started.elapsed() > call.deadline {
+            Err(late())
+        } else {
+            outcome
+        };
         let code = outcome
             .as_ref()
             .map_or_else(Status::code, |_| tonic::Code::Ok);
@@ -247,7 +271,12 @@ impl GraphService {
                 .await
                 .map_err(|_| Status::unavailable("the daemon is stopping"))?;
         }
-        let permit = self.0.calls.clone().acquire_owned().await.map_err(closed)?;
+        let places = if call.mutation {
+            &self.0.changes
+        } else {
+            &self.0.reads
+        };
+        let permit = places.clone().acquire_owned().await.map_err(closed)?;
         let result = tokio::task::spawn_blocking(move || {
             // Held until the thread is done, which can be later than the
             // call: cancelled work still occupies it until it notices.
@@ -510,8 +539,10 @@ impl GraphAdmin for GraphService {
         let actor = request.actor.get_or_insert_default();
         let call = Call::admin("UpsertSource", &metadata, Some(actor), &self.0.limits);
         let changed = self.0.sources_changed.clone();
+        let kind = request.source.as_ref().map_or("", |s| &s.connector);
+        let rules = self.0.connectors.settings(kind);
         self.run(call, move |store, cancel| {
-            let change = store.upsert_source(request, cancel)?;
+            let change = store.upsert_source_with(request, rules, cancel)?;
             // From inside the work, so that a change whose caller stopped
             // waiting still reaches the supervisor.
             changed.notify_one();
@@ -576,7 +607,11 @@ fn providers(registry: &Registry) -> v1::ListProvidersResponse {
     }
 }
 
-fn resource_types(registry: &Registry, provider: &str) -> v1::ListResourceTypesResponse {
+fn resource_types(
+    registry: &Registry,
+    provider: &str,
+    metadata: v1::ReadMetadata,
+) -> v1::ListResourceTypesResponse {
     v1::ListResourceTypesResponse {
         resource_types: registry
             .resource_types(provider)
@@ -591,7 +626,7 @@ fn resource_types(registry: &Registry, provider: &str) -> v1::ListResourceTypesR
                 deprecated: t.deprecated,
             })
             .collect(),
-        read_metadata: None,
+        read_metadata: Some(metadata),
     }
 }
 
@@ -615,8 +650,9 @@ fn relationship_types(registry: &Registry, provider: &str) -> v1::ListRelationsh
     }
 }
 
-/// The registry is in memory and never changes while the daemon runs, so its
-/// calls need neither a blocking thread nor a deadline.
+/// The registry is in memory and never changes while the daemon runs, so a
+/// call that returns nothing else needs neither a blocking thread nor a
+/// deadline.
 #[tonic::async_trait]
 impl SchemaRegistry for GraphService {
     async fn list_providers(
@@ -630,11 +666,17 @@ impl SchemaRegistry for GraphService {
         &self,
         request: Request<v1::ListResourceTypesRequest>,
     ) -> Result<Response<v1::ListResourceTypesResponse>, Status> {
-        let provider = &request.get_ref().provider;
-        Ok(Response::new(resource_types(
-            self.0.store.registry(),
-            provider,
-        )))
+        let (metadata, _, request) = request.into_parts();
+        let call = Call::read("ListResourceTypes", &metadata, None, None, &self.0.limits);
+        self.run(call, move |store, cancel| {
+            let metadata = store.read_metadata(cancel)?;
+            Ok(resource_types(
+                store.registry(),
+                &request.provider,
+                metadata,
+            ))
+        })
+        .await
     }
 
     async fn list_relationship_types(
@@ -690,5 +732,37 @@ mod tests {
         assert_eq!(with("10S"), Duration::from_millis(980));
         assert_eq!(with("nonsense"), Duration::from_millis(980));
         assert_eq!(with("100m"), Duration::from_millis(90));
+    }
+
+    /// The thread that runs the daemon's tasks is held while the work ends,
+    /// so the answer and the timer are both ready when it looks.
+    #[tokio::test(flavor = "current_thread")]
+    async fn an_answer_after_the_deadline_is_not_given() -> Result<(), Box<dyn std::error::Error>> {
+        let dir = tempfile::tempdir()?;
+        let registry = Arc::new(Registry::build(Vec::new())?);
+        let store = Store::open(kadupul_graph_store::StoreOptions::new(dir.path()), registry)?;
+        let service = GraphService::new(
+            store,
+            Limits::default(),
+            Connectors::default(),
+            Arc::new(Notify::new()),
+        );
+        let mut metadata = MetadataMap::new();
+        metadata.insert("grpc-timeout", "100m".parse()?);
+        let call = Call::read("Test", &metadata, None, None, &Limits::default());
+        let hold = tokio::spawn(async {
+            tokio::task::yield_now().await;
+            std::thread::sleep(Duration::from_millis(300));
+        });
+        let answer = service
+            .run(call, |_, _| {
+                std::thread::sleep(Duration::from_millis(30));
+                Ok(v1::ReadMetadata::default())
+            })
+            .await;
+        hold.await?;
+        let code = answer.map(|_| ()).map_err(|s| s.code());
+        assert_eq!(code, Err(tonic::Code::DeadlineExceeded));
+        Ok(())
     }
 }

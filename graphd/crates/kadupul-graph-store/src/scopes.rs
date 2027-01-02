@@ -9,7 +9,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use kadupul_graph_core::access::ScopeTree;
+use kadupul_graph_core::access::{Access, ScopeTree};
 use kadupul_graph_core::ids::IdKind;
 use kadupul_graph_core::path::encode_scope_path;
 use kadupul_graph_proto::v1;
@@ -37,6 +37,17 @@ pub(crate) struct Scopes {
     /// The hierarchy as it is now, which decides access.
     pub tree: ScopeTree,
     versions: BTreeMap<String, Vec<ScopeVersion>>,
+}
+
+/// The part of the hierarchy one caller sees at one selected time.
+#[derive(Debug)]
+pub(crate) struct Sight<'s> {
+    /// Every scope the caller reaches.
+    pub visible: BTreeSet<String>,
+    /// The scopes a path of this caller can start with, by name. `None` when
+    /// several have the name: it then stands for none of them, and each is
+    /// written by its identifier.
+    tops: BTreeMap<&'s str, Option<&'s str>>,
 }
 
 /// The position of the last scope change, which tags the in-memory copy.
@@ -103,62 +114,110 @@ impl Scopes {
 
     /// Path segments from the child of the root down. Empty for the root.
     ///
-    /// A segment is the scope's name. With `visible`, a scope the caller may
-    /// not see is given by its identifier, because its name is not disclosed.
-    pub fn segments(
-        &self,
-        id: &str,
-        when: Selection,
-        visible: Option<&BTreeSet<String>>,
-    ) -> Vec<String> {
+    /// With `sight`, they start at the caller's apparent root instead: the
+    /// walk up ends at the first scope whose parent is hidden. Nothing above
+    /// it leaves a trace in the result, not even the number of scopes.
+    fn segments(&self, id: &str, when: Selection, sight: Option<&Sight<'_>>) -> Vec<String> {
         let mut segments = Vec::new();
-        let mut current = id.to_owned();
-        while let Some(version) = self.at_or_first(&current, when) {
+        let mut current = id;
+        while let Some(version) = self.at_or_first(current, when) {
             if version.parent.is_empty() || segments.len() > self.versions.len() {
                 break;
             }
-            segments.push(if visible.is_none_or(|v| v.contains(&current)) {
-                version.name.clone()
-            } else {
-                current.clone()
-            });
-            current.clone_from(&version.parent);
+            let Some(sight) = sight.filter(|s| self.is_top(version, &s.visible)) else {
+                segments.push(version.name.clone());
+                current = &version.parent;
+                continue;
+            };
+            let unique = sight.tops.get(version.name.as_str()) == Some(&Some(current));
+            segments.push(if unique { &version.name } else { current }.to_owned());
+            break;
         }
         segments.reverse();
         segments
     }
 
-    /// The scope that `segments` led to at the selected time. Each segment is
-    /// an identifier or the name of a visible scope; no scope has a name that
-    /// looks like an identifier.
+    /// The path of a scope as the caller sees it.
+    pub fn path(&self, id: &str, when: Selection, sight: &Sight<'_>) -> String {
+        encode_scope_path(&self.segments(id, when, Some(sight)))
+    }
+
+    /// Whether a path can start with a visible scope: its parent is hidden,
+    /// or is the installation root, which no path names.
+    fn is_top(&self, version: &ScopeVersion, visible: &BTreeSet<String>) -> bool {
+        version.parent == self.root || !visible.contains(&version.parent)
+    }
+
+    /// What one caller sees. Access is decided by the hierarchy as it is now;
+    /// names and parents are those of the selected time.
+    pub fn sight(&self, access: &Access, when: Selection) -> Sight<'_> {
+        let visible = self.tree.visible(access);
+        let mut tops = BTreeMap::new();
+        // A scope that did not exist yet at the selected time does not take a
+        // name from one that did.
+        for existed in [true, false] {
+            let mut found: BTreeMap<&str, Option<&str>> = BTreeMap::new();
+            for (id, versions) in &self.versions {
+                if !visible.contains(id) || self.at(id, when).is_some() != existed {
+                    continue;
+                }
+                let version = self.at(id, when).or_else(|| versions.first());
+                if let Some(version) = version.filter(|v| !v.parent.is_empty())
+                    && self.is_top(version, &visible)
+                {
+                    found
+                        .entry(&version.name)
+                        .and_modify(|other| *other = None)
+                        .or_insert(Some(id));
+                }
+            }
+            for (name, id) in found {
+                tops.entry(name).or_insert(id);
+            }
+        }
+        Sight { visible, tops }
+    }
+
+    /// The scope that `segments` led to at the selected time, if the caller
+    /// may see it. Each segment is an identifier or a name; no scope has a
+    /// name that looks like an identifier.
     ///
-    /// The name of a hidden scope is never compared, so a caller who guesses
-    /// it takes the same path, to the same answer, as with any wrong name.
+    /// Only visible scopes are compared, so the name or identifier of a
+    /// hidden one takes the same way, to the same answer, as any wrong one.
     pub fn resolve(
         &self,
         segments: &[String],
         when: Selection,
-        visible: &BTreeSet<String>,
+        sight: &Sight<'_>,
     ) -> Option<String> {
-        let mut current = self.root.clone();
-        for segment in segments {
+        let Some((first, below)) = segments.split_first() else {
+            return Some(self.root.clone()).filter(|root| sight.visible.contains(root));
+        };
+        let mut current = if IdKind::Scope.is_valid(first) {
+            let version = self.at_or_first(first, when)?;
+            let top = !version.parent.is_empty() && self.is_top(version, &sight.visible);
+            Some(first.as_str()).filter(|id| top && sight.visible.contains(*id))?
+        } else {
+            (*sight.tops.get(first.as_str())?)?
+        };
+        for segment in below {
             let by_id = IdKind::Scope.is_valid(segment);
-            current = self
-                .versions
-                .keys()
-                .find(|id| {
-                    self.at_or_first(id, when).is_some_and(|v| {
-                        let matches = if by_id {
-                            *id == segment
-                        } else {
-                            visible.contains(*id) && v.name == *segment
-                        };
-                        matches && v.parent == current
-                    })
-                })?
-                .clone();
+            let child = |existed: bool| {
+                self.versions.keys().find(|id| {
+                    let version = if existed {
+                        self.at(id, when)
+                    } else {
+                        self.at_or_first(id, when)
+                    };
+                    sight.visible.contains(*id)
+                        && version.is_some_and(|v| {
+                            v.parent == current && (if by_id { *id } else { &v.name }) == segment
+                        })
+                })
+            };
+            current = child(true).or_else(|| child(false))?;
         }
-        Some(current)
+        Some(current.to_owned())
     }
 
     /// Scopes at the selected time, ordered by id.
@@ -177,16 +236,16 @@ impl Scopes {
         })
     }
 
-    /// Renders a scope. With `visible`, the scope is the top of what the
+    /// Renders a scope. With `sight`, the scope is the top of what the
     /// caller sees when its parent is hidden, and `parent_id` is then empty.
     pub fn message(
         &self,
         id: &str,
         version: &ScopeVersion,
         when: Selection,
-        visible: Option<&BTreeSet<String>>,
+        sight: Option<&Sight<'_>>,
     ) -> v1::Scope {
-        let show_parent = visible.is_none_or(|v| v.contains(&version.parent));
+        let show_parent = sight.is_none_or(|s| s.visible.contains(&version.parent));
         v1::Scope {
             id: id.to_owned(),
             parent_id: if show_parent {
@@ -199,7 +258,7 @@ impl Scopes {
             revision: version.revision,
             effective_from_ns: version.recorded_at,
             recorded_at_ns: version.recorded_at,
-            path: encode_scope_path(&self.segments(id, when, visible)),
+            path: encode_scope_path(&self.segments(id, when, sight)),
         }
     }
 }

@@ -8,13 +8,14 @@ use std::collections::BTreeSet;
 
 use kadupul_graph_core::access::Access;
 use kadupul_graph_core::ids::IdKind;
-use kadupul_graph_core::path::{ScopedPath, encode_scope_path, encode_segment};
+use kadupul_graph_core::path::{ScopedPath, encode_segment};
 use kadupul_graph_proto::v1;
 use prost::Message;
 use rusqlite::{OptionalExtension, Row, params};
 
 use crate::convert::decode;
 use crate::error::{Result, StoreError};
+use crate::scopes::Sight;
 use crate::timeline::OPEN;
 use crate::{Cancel, Snapshot, Store, now_ns};
 
@@ -25,6 +26,10 @@ const CHUNK: usize = 256;
 const MAX_SCOPE_RANGES: usize = 64;
 /// Bounds the walk from a resource to its outermost container.
 const MAX_CONTAINMENT: usize = 32;
+
+const POSITION_AT: &str =
+    "SELECT position FROM journal WHERE recorded_at <= ?1 ORDER BY recorded_at DESC, position DESC
+     LIMIT 1";
 
 const ACTIVE: i32 = v1::Lifecycle::Active as i32;
 const CONTESTED: i32 = v1::Lifecycle::Contested as i32;
@@ -171,8 +176,7 @@ struct View<'s> {
     snapshot: &'s Snapshot<'s>,
     when: Selection,
     include_aliases: bool,
-    /// Every scope the caller reaches, in the hierarchy as it is now.
-    visible: BTreeSet<String>,
+    sight: Sight<'s>,
 }
 
 impl Store {
@@ -188,11 +192,17 @@ impl Store {
                 snapshot,
                 when,
                 include_aliases: request.options.include_aliases,
-                visible: snapshot.scopes.tree.visible(&request.access),
+                sight: snapshot.scopes.sight(&request.access, when),
             };
             let result = work(&view)?;
             Ok((result, view.metadata()?))
         })
+    }
+
+    /// The metadata of an answer that holds nothing from the graph itself.
+    pub fn read_metadata(&self, cancel: &Cancel) -> Result<v1::ReadMetadata> {
+        let (_, metadata) = self.view(&ReadRequest::default(), cancel, |_| Ok(()))?;
+        Ok(metadata)
     }
 
     pub fn get_resource(
@@ -275,12 +285,12 @@ impl Store {
     ) -> Result<v1::GetScopeResponse> {
         check_id(IdKind::Scope, "id", id)?;
         let (scope, metadata) = self.view(request, cancel, |view| {
-            if !view.visible.contains(id) {
+            if !view.sight.visible.contains(id) {
                 return Err(StoreError::NotFound);
             }
             let scopes = &view.snapshot.scopes;
             let version = scopes.at(id, view.when).ok_or(StoreError::NotFound)?;
-            Ok(scopes.message(id, version, view.when, Some(&view.visible)))
+            Ok(scopes.message(id, version, view.when, Some(&view.sight)))
         })?;
         Ok(v1::GetScopeResponse {
             scope: Some(scope),
@@ -305,15 +315,15 @@ impl Store {
             let mut filling = Filling::new(page);
             for (id, version) in scopes.all_at(view.when) {
                 let listed = if parent_id.is_empty() {
-                    !view.visible.contains(&version.parent)
+                    !view.sight.visible.contains(&version.parent)
                 } else {
-                    version.parent == parent_id && view.visible.contains(parent_id)
+                    version.parent == parent_id && view.sight.visible.contains(parent_id)
                 };
                 if id > page.after.as_str()
                     && listed
-                    && view.visible.contains(id)
+                    && view.sight.visible.contains(id)
                     && !filling.add(id, || {
-                        Ok(scopes.message(id, version, view.when, Some(&view.visible)))
+                        Ok(scopes.message(id, version, view.when, Some(&view.sight)))
                     })?
                 {
                     break;
@@ -385,11 +395,15 @@ impl View<'_> {
         let (position, known) = if self.when.known == OPEN {
             (self.snapshot.position, self.snapshot.recorded_at)
         } else {
-            let position: Option<i64> = self
+            // Later entries have later times, so the last one in time is also
+            // the highest, and the index leads to it. MAX(position) would
+            // walk back from the newest entry to it.
+            let position = self
                 .snapshot
                 .db
-                .prepare_cached("SELECT MAX(position) FROM journal WHERE recorded_at <= ?1")?
-                .query_row([self.when.known], |row| row.get(0))?;
+                .prepare_cached(POSITION_AT)?
+                .query_row([self.when.known], |row| row.get(0))
+                .optional()?;
             (position.unwrap_or(0), self.when.known)
         };
         Ok(v1::ReadMetadata {
@@ -418,7 +432,7 @@ impl View<'_> {
                 })
             })
             .optional()?;
-        Ok(base.filter(|b| self.visible.contains(&b.scope_id)))
+        Ok(base.filter(|b| self.sight.visible.contains(&b.scope_id)))
     }
 
     fn version(&self, id: &str) -> Result<Option<Version>> {
@@ -586,29 +600,19 @@ impl View<'_> {
             parent = next;
         }
         segments.reverse();
-        let scopes = self
+        let scope = self
             .snapshot
             .scopes
-            .segments(&base.scope_id, self.when, Some(&self.visible));
-        Ok(format!(
-            "{}:{}",
-            encode_scope_path(&scopes),
-            segments.join("/")
-        ))
+            .path(&base.scope_id, self.when, &self.sight);
+        Ok(format!("{scope}:{}", segments.join("/")))
     }
 
     /// The visible resource a path named at the selected time.
     fn resolve(&self, path: &ScopedPath) -> Result<Option<String>> {
-        let Some(scope) = self
-            .snapshot
-            .scopes
-            .resolve(&path.scopes, self.when, &self.visible)
-        else {
+        let scopes = &self.snapshot.scopes;
+        let Some(scope) = scopes.resolve(&path.scopes, self.when, &self.sight) else {
             return Ok(None);
         };
-        if !self.visible.contains(&scope) {
-            return Ok(None);
-        }
         let (mut parent_id, mut parent_type) = (String::new(), String::new());
         for (collection, name) in &path.resources {
             let registry = self.snapshot.registry;
@@ -653,12 +657,18 @@ impl View<'_> {
     ) -> Result<(Vec<v1::Resource>, Option<String>)> {
         let mut filling = Filling::new(page);
         let scopes: BTreeSet<&String> = if filter.scope_id.is_empty() {
-            self.visible.iter().collect()
-        } else if filter.include_descendant_scopes && self.visible.contains(&filter.scope_id) {
+            self.sight.visible.iter().collect()
+        } else if filter.include_descendant_scopes && self.sight.visible.contains(&filter.scope_id)
+        {
             let below = self.snapshot.scopes.tree.subtree(&filter.scope_id);
-            self.visible.iter().filter(|s| below.contains(*s)).collect()
+            self.sight
+                .visible
+                .iter()
+                .filter(|s| below.contains(*s))
+                .collect()
         } else {
-            self.visible
+            self.sight
+                .visible
                 .iter()
                 .filter(|s| **s == filter.scope_id)
                 .collect()
@@ -846,4 +856,33 @@ impl View<'_> {
 
 fn is_listed(lifecycle: i32) -> bool {
     lifecycle == ACTIVE || lifecycle == CONTESTED
+}
+
+#[cfg(test)]
+mod tests {
+    use rusqlite::StatementStatus;
+
+    use super::*;
+
+    #[test]
+    fn the_position_at_a_time_does_not_cost_the_history_after_it()
+    -> std::result::Result<(), Box<dyn std::error::Error>> {
+        let dir = tempfile::tempdir()?;
+        let db = crate::schema::open_writer(&dir.path().join("store"), true)?;
+        // Two entries to a commit.
+        db.execute_batch(
+            "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 20000)
+             INSERT INTO journal SELECT i, (i + 1) / 2 * 10, 'resource', '', '', 0, 1, '', '', '',
+                 NULL FROM n",
+        )?;
+        let mut statement = db.prepare(POSITION_AT)?;
+        for (known, expected) in [(9, None), (10, Some(2)), (99_999, Some(19_998))] {
+            let position: Option<i64> =
+                statement.query_row([known], |row| row.get(0)).optional()?;
+            assert_eq!(position, expected, "{known}");
+        }
+        let steps = statement.get_status(StatementStatus::VmStep);
+        assert!(steps < 200, "{steps} steps");
+        Ok(())
+    }
 }
