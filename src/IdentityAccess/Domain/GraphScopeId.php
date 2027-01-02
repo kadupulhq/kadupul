@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Kadupul\IdentityAccess\Domain;
 
+use function preg_match;
+
 /** The shape of a Kadupul Graph scope identifier. The daemon decides whether one exists. */
 final class GraphScopeId
 {
@@ -16,6 +18,4 @@ final class GraphScopeId
     {
         return preg_match('/\Aks_[0-9a-hjkmnp-tv-z]{26}\z/D', $id) === 1;
     }
-
-    private function __construct() {}
 }

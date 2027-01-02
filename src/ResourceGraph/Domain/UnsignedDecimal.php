@@ -28,6 +28,4 @@ final class UnsignedDecimal
 
         return gmp_strval($value);
     }
-
-    private function __construct() {}
 }

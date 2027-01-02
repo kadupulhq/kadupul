@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Kadupul\ResourceGraph\Domain;
 
+use function preg_match;
+
 /** The shapes of graph identifiers. They are opaque; only the daemon knows which exist. */
 enum GraphId: string
 {

@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Kadupul\IdentityAccess\Domain;
 
+use function max;
+
 /**
  * The version the daemon binds page tokens to. It is a fingerprint of what the
  * account is granted now, not a counter, so no writer of group membership or
@@ -28,6 +30,4 @@ final class GraphPolicyVersion
         // 60 bits stay a positive PHP integer, and zero is what the daemon reads as unset.
         return max(1, (int) hexdec(substr($hash, 0, 15)));
     }
-
-    private function __construct() {}
 }
