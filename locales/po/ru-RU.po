@@ -13505,3 +13505,7 @@ msgstr "ДПО [новые]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Используемые VDEF не могут быть удалены. Используемый определяется как ссылка на используемый график или шаблон графика."
+
+#: include/global_arrays.php
+msgid "Graph Resources"
+msgstr ""

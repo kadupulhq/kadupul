@@ -13471,3 +13471,7 @@ msgstr "VDEF [nauji]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Naudojamų VDEF ištrinti negalima. Naudojama reiškia, kad į jį daroma nuoroda grafike arba grafiko šablone."
+
+#: include/global_arrays.php
+msgid "Graph Resources"
+msgstr ""

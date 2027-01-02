@@ -13457,3 +13457,7 @@ msgstr "VDEF:er [ny]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEF:er som är i bruk kan inte raderas. Används definieras som att den refereras av en Graph eller en Graph Template."
+
+#: include/global_arrays.php
+msgid "Graph Resources"
+msgstr ""

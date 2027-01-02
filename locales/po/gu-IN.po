@@ -13459,3 +13459,7 @@ msgstr "VDEFs [નવું]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "ઉપયોગમાં રહેલા VDEFs કાઢી શકાતા નથી. ઉપયોગમાં હોવું એટલે ગ્રાફ અથવા ગ્રાફ ટેમ્પ્લેટ દ્વારા સંદર્ભિત હોવું."
+
+#: include/global_arrays.php
+msgid "Graph Resources"
+msgstr ""
