@@ -2,12 +2,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! Credential files. Every path is resolved, symlinks included, and must stay
-//! inside the credentials directory.
+//! inside the credentials directory. A file is opened one component at a time
+//! without following links, and its type and mode are checked on the open
+//! descriptor before anything is read.
 
 use std::fmt;
+use std::fs::File;
 use std::io::Read;
+use std::os::unix::fs::PermissionsExt;
 use std::path::{Component, Path, PathBuf};
 
+use rustix::fs::{Mode, OFlags};
 use rustls::pki_types::CertificateDer;
 use rustls::pki_types::pem::PemObject;
 use serde::Deserialize;
@@ -121,16 +126,47 @@ fn read_contained(root: &Path, relative: &str) -> Result<Vec<u8>, ClientError> {
     if !resolved.starts_with(root) {
         return Err(refused("credential path leaves the credentials directory"));
     }
-    // A FIFO or device would block or never end.
-    let metadata = resolved
+    let beneath = resolved
+        .strip_prefix(root)
+        .map_err(|_| refused("credential path leaves the credentials directory"))?;
+    let file = open_beneath(root, beneath)?;
+    let metadata = file
         .metadata()
         .map_err(|_| refused("credential file cannot be opened"))?;
     if !metadata.is_file() || metadata.len() > MAX_FILE_BYTES {
         return Err(refused("credential path is not a small regular file"));
     }
+    // Write access would let another user choose the CA.
+    if metadata.permissions().mode() & 0o077 != 0 {
+        return Err(refused("credential file is accessible to group or others"));
+    }
     let mut bytes = Vec::new();
-    std::fs::File::open(&resolved)
-        .and_then(|file| file.take(MAX_FILE_BYTES).read_to_end(&mut bytes))
+    file.take(MAX_FILE_BYTES)
+        .read_to_end(&mut bytes)
         .map_err(|_| refused("credential file cannot be read"))?;
     Ok(bytes)
+}
+
+/// Opens `relative`, which has no links, one component at a time. A component
+/// replaced by a link after it was resolved is refused instead of followed, so
+/// the open file is inside `root`.
+pub(crate) fn open_beneath(root: &Path, relative: &Path) -> Result<File, ClientError> {
+    let failed = |_| refused("credential file cannot be opened");
+    let flags = OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::CLOEXEC;
+    let mut fd =
+        rustix::fs::open(root, flags | OFlags::DIRECTORY, Mode::empty()).map_err(failed)?;
+    let mut components = relative.components().peekable();
+    while let Some(component) = components.next() {
+        let Component::Normal(name) = component else {
+            return Err(refused("credential path is not a plain path"));
+        };
+        // NONBLOCK: opening a FIFO must not wait for a writer.
+        let kind = if components.peek().is_some() {
+            OFlags::DIRECTORY
+        } else {
+            OFlags::NONBLOCK
+        };
+        fd = rustix::fs::openat(&fd, name, flags | kind, Mode::empty()).map_err(failed)?;
+    }
+    Ok(File::from(fd))
 }

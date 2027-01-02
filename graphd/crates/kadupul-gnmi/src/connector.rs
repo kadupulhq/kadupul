@@ -7,12 +7,12 @@
 use std::convert::Infallible;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use kadupul_gnmi_proto::gnmi;
 use kadupul_gnmi_proto::gnmi::subscribe_response::Response;
 use kadupul_graph_core::observation::{
-    ObservationBatch, ObservationSink, ScanMarker, SinkError, SourcePhase, SourceStatusSink,
+    AdvertisedModel, ObservationBatch, ObservationSink, SinkError, SourcePhase, SourceStatusSink,
 };
 use tokio::sync::mpsc;
 use tokio_util::sync::CancellationToken;
@@ -21,8 +21,8 @@ use crate::batch::{Batcher, decode_checkpoint, now_ns};
 use crate::client::{GnmiClient, Timeouts};
 use crate::credentials::Credentials;
 use crate::error::{ClientError, ErrorClass};
-use crate::project::Projection;
-use crate::{DEFAULT_ORIGIN, GnmiSourceConfig};
+use crate::project::{LONG_KEY_REASON, Projection};
+use crate::{Backoff, DEFAULT_ORIGIN, GnmiSourceConfig};
 
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct Limits {
@@ -62,9 +62,58 @@ pub async fn run_source(
     source.run(shutdown).await;
 }
 
+/// How often a source that cannot reach its engine says so.
+const WARN_EVERY: Duration = Duration::from_secs(60);
+/// Bounds what a target's own statement about itself can make us keep.
+/// Delay while the engine is busy with other batches. It is short and apart
+/// from the reconnect and outage backoffs: the engine is healthy and a turn
+/// comes soon.
+pub(crate) const BACKPRESSURE: Backoff = Backoff {
+    initial: Duration::from_millis(20),
+    max: Duration::from_millis(200),
+};
+/// Part of what the target sent could not be used.
+const INCOMPLETE: ClientError = ClientError::new(
+    ErrorClass::Protocol,
+    "data from the target could not be used",
+);
+const MAX_MODELS: usize = 4_096;
+const MAX_MODEL_TEXT: usize = 256;
+
+fn clipped(mut text: String) -> String {
+    let mut end = MAX_MODEL_TEXT.min(text.len());
+    while !text.is_char_boundary(end) {
+        end -= 1;
+    }
+    text.truncate(end);
+    text
+}
+
+/// At most one warning in `WARN_EVERY`.
+#[derive(Default)]
+struct Warnings(Option<Instant>);
+
+impl Warnings {
+    fn due(&mut self) -> bool {
+        let due = self.0.is_none_or(|at| at.elapsed() >= WARN_EVERY);
+        if due {
+            self.0 = Some(Instant::now());
+        }
+        due
+    }
+}
+
+enum Delivery {
+    Applied,
+    /// The engine will never take this batch.
+    Refused(String),
+    /// The engine panicked on it.
+    Failed,
+}
+
 struct Job {
     batch: ObservationBatch,
-    /// The source is live once this one is applied.
+    /// A complete snapshot: the source is live once this one is applied.
     closes_snapshot: bool,
 }
 
@@ -99,12 +148,20 @@ impl Source {
 
     async fn stored_generation(&self) -> u64 {
         let mut attempt = 0;
+        let mut warnings = Warnings::default();
         loop {
             let sink = Arc::clone(&self.sink);
             let source_id = self.config.source_id.clone();
             match tokio::task::spawn_blocking(move || sink.checkpoint(&source_id)).await {
                 Ok(Ok(checkpoint)) => return checkpoint.map_or(0, |c| decode_checkpoint(&c)),
                 _ => {
+                    if warnings.due() {
+                        tracing::warn!(
+                            source_id = %self.config.source_id,
+                            class = "unavailable",
+                            "engine cannot return the checkpoint; retrying"
+                        );
+                    }
                     self.report(SourcePhase::Connecting);
                     tokio::time::sleep(self.config.backoff.delay(attempt)).await;
                     attempt = attempt.saturating_add(1);
@@ -123,13 +180,16 @@ impl Source {
         });
     }
 
-    /// One connection. Returns whether it reached `Live`.
+    /// One connection. Returns whether the backoff may start again: it may
+    /// when the source was live and nothing was discarded.
     async fn session(&self, generation: u64) -> bool {
         let (queue, jobs) = mpsc::channel(self.limits.queue);
         let failed = AtomicBool::new(false);
+        let discarded = AtomicBool::new(false);
         let read = async {
             let Err(error) = self.read(generation, queue).await;
             failed.store(true, Ordering::SeqCst);
+            discarded.store(error == INCOMPLETE, Ordering::SeqCst);
             tracing::warn!(
                 source_id = %self.config.source_id,
                 error = %error,
@@ -137,9 +197,16 @@ impl Source {
             );
             self.degraded(error.class);
         };
-        // Data already received is still delivered after the stream fails.
-        let (_, live) = tokio::join!(read, self.write(jobs, &failed));
-        live
+        let write = self.write(jobs, &failed);
+        tokio::pin!(write);
+        let live = tokio::select! {
+            // The writer ends first only when it gave up, and dropping the
+            // reader then cancels the subscription.
+            healthy = &mut write => healthy,
+            // Data already received is still delivered after the stream fails.
+            () = read => write.await,
+        };
+        live && !discarded.load(Ordering::SeqCst)
     }
 
     async fn read(
@@ -163,6 +230,18 @@ impl Source {
             GnmiClient::connect_with(&self.config.endpoint, &credentials, self.limits.timeouts)
                 .await?;
         let capabilities = client.capabilities().await?;
+        let models = capabilities
+            .models
+            .iter()
+            .take(MAX_MODELS)
+            .map(|model| AdvertisedModel {
+                name: clipped(model.name.clone()),
+                organization: clipped(model.organization.clone()),
+                version: clipped(model.version.clone()),
+            })
+            .collect();
+        self.status
+            .advertised(&self.config.source_id, models, now_ns());
         tracing::info!(
             source_id = %self.config.source_id,
             models = capabilities.models.len(),
@@ -181,6 +260,7 @@ impl Source {
         let mut projection = Projection::new(&self.config);
         let mut batcher = Batcher::new(&self.config, generation, self.limits.batch);
         let mut synced = false;
+        let mut reported_long_key = false;
         loop {
             let message = if synced {
                 stream.message().await
@@ -197,12 +277,23 @@ impl Source {
             match message.response {
                 Some(Response::Update(notification)) => {
                     let observations = projection.apply(&notification)?;
-                    for batch in batcher.push(observations, notification.timestamp) {
+                    if projection.long_keys > 0 && !reported_long_key {
+                        reported_long_key = true;
+                        self.status
+                            .refused(&self.config.source_id, LONG_KEY_REASON, now_ns());
+                    }
+                    for batch in batcher.push(observations) {
                         let job = Job {
                             batch,
                             closes_snapshot: false,
                         };
                         queue.send(job).await.map_err(|_| STOPPED)?;
+                    }
+                    // A change that was lost is only recovered by reading
+                    // everything again. During the snapshot this waits for
+                    // its end, so that the rest of it is delivered.
+                    if synced && projection.invalid > 0 {
+                        return Err(INCOMPLETE);
                     }
                 }
                 Some(Response::SyncResponse(true)) if !synced => {
@@ -213,11 +304,16 @@ impl Source {
                         invalid = projection.invalid,
                         "gNMI initial synchronization received"
                     );
+                    let complete = projection.invalid == 0;
                     let job = Job {
-                        batch: batcher.sync(projection.invalid == 0),
-                        closes_snapshot: true,
+                        batch: batcher.sync(complete),
+                        closes_snapshot: complete,
                     };
                     queue.send(job).await.map_err(|_| STOPPED)?;
+                    // A partial snapshot: degraded, reconnect and resync.
+                    if !complete {
+                        return Err(INCOMPLETE);
+                    }
                 }
                 #[allow(deprecated)]
                 Some(Response::Error(_)) => {
@@ -231,59 +327,79 @@ impl Source {
         }
     }
 
+    /// Delivers until the reader is done, or until data has to be discarded.
+    /// Only an accepted complete snapshot makes the source live.
     async fn write(&self, mut jobs: mpsc::Receiver<Job>, failed: &AtomicBool) -> bool {
         let mut live = false;
-        let mut rejected_in_snapshot = false;
-        let mut report_recovery = false;
-        while let Some(mut job) = jobs.recv().await {
-            // A snapshot with a rejected part must not be declared complete:
-            // the engine would retire what it never stored.
-            if rejected_in_snapshot
-                && let ScanMarker::SnapshotComplete { generation, .. } = job.batch.scan
-            {
-                job.batch.scan = ScanMarker::SnapshotPart { generation };
-                job.batch.idempotency_key.push_str("-partial");
-            }
-            if self.deliver(job.batch).await {
-                live |= job.closes_snapshot;
-                if (job.closes_snapshot || (live && report_recovery))
-                    && !failed.load(Ordering::SeqCst)
-                {
-                    self.report(SourcePhase::Live);
-                    report_recovery = false;
+        let mut warnings = Warnings::default();
+        while let Some(job) = jobs.recv().await {
+            match self.deliver(job.batch, &mut warnings).await {
+                Delivery::Applied => {}
+                Delivery::Refused(reason) => {
+                    self.status
+                        .refused(&self.config.source_id, &reason, now_ns());
+                    self.degraded(ErrorClass::Protocol);
+                    return false;
                 }
-            } else {
-                rejected_in_snapshot |= !live;
-                live |= job.closes_snapshot;
-                report_recovery = true;
-                self.degraded(ErrorClass::Protocol);
+                Delivery::Failed => {
+                    self.degraded(ErrorClass::Internal);
+                    return false;
+                }
+            }
+            if job.closes_snapshot && !failed.load(Ordering::SeqCst) {
+                live = true;
+                self.report(SourcePhase::Live);
             }
         }
         live
     }
 
-    /// Applies one batch, retrying it unchanged until the engine accepts or
-    /// rejects it. False means rejected.
-    async fn deliver(&self, batch: ObservationBatch) -> bool {
-        let mut attempt = 0;
+    /// Applies one batch, keeping it and retrying it unchanged for as long as
+    /// the engine cannot commit.
+    async fn deliver(&self, batch: ObservationBatch, warnings: &mut Warnings) -> Delivery {
+        let (mut outages, mut pushbacks) = (0, 0);
         loop {
             let sink = Arc::clone(&self.sink);
             let next = batch.clone();
-            match tokio::task::spawn_blocking(move || sink.apply(next)).await {
-                Ok(Ok(_)) => return true,
-                Ok(Err(SinkError::Rejected { .. })) => {
+            let (class, delay) = match tokio::task::spawn_blocking(move || sink.apply(next)).await {
+                Ok(Ok(_)) => return Delivery::Applied,
+                Ok(Err(SinkError::Rejected { reason })) => {
+                    // The contract keeps values, keys and addresses out of
+                    // the reason.
                     tracing::error!(
                         source_id = %self.config.source_id,
-                        idempotency_key = %batch.idempotency_key,
-                        "engine rejected a batch"
+                        reason = %reason,
+                        "engine refused a batch; resynchronizing"
                     );
-                    return false;
+                    return Delivery::Refused(reason);
                 }
-                Ok(Err(SinkError::Unavailable { .. } | SinkError::Backpressure)) | Err(_) => {
-                    tokio::time::sleep(self.config.backoff.delay(attempt)).await;
-                    attempt = attempt.saturating_add(1);
+                Err(_) => {
+                    tracing::error!(
+                        source_id = %self.config.source_id,
+                        class = "internal",
+                        "applying a batch panicked; resynchronizing"
+                    );
+                    return Delivery::Failed;
                 }
+                Ok(Err(SinkError::Unavailable { .. })) => {
+                    let delay = self.config.backoff.delay(outages);
+                    outages = u32::saturating_add(outages, 1);
+                    ("unavailable", delay)
+                }
+                Ok(Err(SinkError::Backpressure)) => {
+                    let delay = BACKPRESSURE.delay(pushbacks);
+                    pushbacks = u32::saturating_add(pushbacks, 1);
+                    ("backpressure", delay)
+                }
+            };
+            if warnings.due() {
+                tracing::warn!(
+                    source_id = %self.config.source_id,
+                    class,
+                    "engine cannot commit; keeping the batch and retrying"
+                );
             }
+            tokio::time::sleep(delay).await;
         }
     }
 }

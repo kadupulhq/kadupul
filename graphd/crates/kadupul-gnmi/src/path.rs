@@ -114,6 +114,16 @@ fn local_name(name: &str) -> Option<&str> {
 }
 
 impl Position {
+    /// The list key, for a position inside one entry.
+    pub(crate) fn key(&self) -> Option<&str> {
+        match self {
+            Self::Entry(key) | Self::Key(key) | Self::Container(key, _) | Self::Leaf(key, _, _) => {
+                Some(key)
+            }
+            Self::Root | Self::Interfaces | Self::List | Self::Outside => None,
+        }
+    }
+
     /// The position of child `name`, where `key` is the `name` list key if the
     /// path element carried one.
     pub(crate) fn child(&self, name: &str, key: Option<&str>) -> Self {

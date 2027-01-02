@@ -47,6 +47,9 @@ pub(crate) struct Batcher {
     limit: usize,
     synced: bool,
     node_sent: bool,
+    /// The node's label is Kadupul configuration, so it holds from when the
+    /// session began, not from any time the device states.
+    started_ns: i64,
     pending: Vec<ResourceObservation>,
     /// Over every part of the snapshot, so that the closing batch of two
     /// different snapshots never has the same key.
@@ -56,6 +59,7 @@ pub(crate) struct Batcher {
 impl Batcher {
     pub(crate) fn new(config: &GnmiSourceConfig, generation: u64, limit: usize) -> Self {
         Self {
+            started_ns: now_ns(),
             source_id: config.source_id.clone(),
             node: node_alias(config),
             node_name: config.node_name.clone(),
@@ -68,7 +72,7 @@ impl Batcher {
         }
     }
 
-    fn add_node(&mut self, observed_at_ns: i64) {
+    fn add_node(&mut self) {
         if self.node_sent {
             return;
         }
@@ -78,7 +82,7 @@ impl Batcher {
             other_aliases: Vec::new(),
             schema_version: SCHEMA_VERSION.to_owned(),
             parent: None,
-            observed_at_ns,
+            observed_at_ns: self.started_ns,
             change: ResourceChange::Upsert {
                 name: self.node_name.clone(),
                 properties: Vec::new(),
@@ -88,15 +92,11 @@ impl Batcher {
 
     /// Returns the batches that are ready. During the snapshot only full ones
     /// are; afterwards every notification is delivered at once.
-    pub(crate) fn push(
-        &mut self,
-        observations: Vec<ResourceObservation>,
-        time: i64,
-    ) -> Vec<ObservationBatch> {
+    pub(crate) fn push(&mut self, observations: Vec<ResourceObservation>) -> Vec<ObservationBatch> {
         if observations.is_empty() {
             return Vec::new();
         }
-        self.add_node(time);
+        self.add_node();
         self.pending.extend(observations);
         let mut ready = Vec::new();
         while self.pending.len() >= self.limit || (self.synced && !self.pending.is_empty()) {
@@ -117,7 +117,7 @@ impl Batcher {
     /// Closes the snapshot. `complete` is false when some of it could not be
     /// decoded, and then nothing may be retired from it.
     pub(crate) fn sync(&mut self, complete: bool) -> ObservationBatch {
-        self.add_node(0);
+        self.add_node();
         let resources = std::mem::take(&mut self.pending);
         let marker = if complete {
             ScanMarker::SnapshotComplete {

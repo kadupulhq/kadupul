@@ -14,11 +14,22 @@ use serde_json::Value as Json;
 
 use crate::error::{ClientError, ErrorClass};
 use crate::path::{Container, Leaf, Position};
-use crate::value::{decode, type_leaf};
+use crate::value::{document, from_json, leaf_value};
 use crate::{DEFAULT_ORIGIN, GnmiSourceConfig, SCHEMA_VERSION};
 
 pub(crate) const NODE_TYPE: &str = "ietf.network/Node";
 pub(crate) const INTERFACE_TYPE: &str = "openconfig.interfaces/Interface";
+
+/// An alias is at most 1024 bytes, and an interface's is `name=<key>`.
+const MAX_KEY_BYTES: usize = 1_024 - "name=".len();
+
+/// Why an interface was left out. Fixed text: the key is not repeated.
+pub(crate) const LONG_KEY_REASON: &str =
+    "openconfig.interfaces/Interface: a list key is longer than an alias may be";
+
+fn usable(key: &str) -> bool {
+    !key.is_empty() && key.len() <= MAX_KEY_BYTES
+}
 
 /// Bounds the memory a target can make the connector hold.
 const MAX_INTERFACES: usize = 100_000;
@@ -51,9 +62,11 @@ pub(crate) struct Projection {
     known: BTreeSet<String>,
     /// Paths and members outside the supported profile.
     pub ignored: u64,
-    /// Supported data that could not be decoded. A snapshot with any is not
+    /// Supported data that could not be used. A snapshot with any is not
     /// complete.
     pub invalid: u64,
+    /// Interfaces left out because their key cannot be stored.
+    pub long_keys: u64,
 }
 
 impl Projection {
@@ -70,6 +83,7 @@ impl Projection {
             known: BTreeSet::new(),
             ignored: 0,
             invalid: 0,
+            long_keys: 0,
         }
     }
 
@@ -99,9 +113,31 @@ impl Projection {
                 self.ignored += 1;
                 continue;
             }
-            match update.val.as_ref().and_then(decode) {
-                Some(json) => self.walk(position, &json, time, &mut changes),
-                None => self.invalid += 1,
+            if self.too_long(&position) {
+                continue;
+            }
+            let Some(value) = update.val.as_ref() else {
+                self.invalid += 1;
+                continue;
+            };
+            match position {
+                Position::Leaf(key, container, leaf) if usable(&key) => {
+                    match leaf_value(leaf, value) {
+                        Some(value) => {
+                            let value = PropertyValue::Present(value);
+                            set(&mut changes, &key, container, leaf, value, time);
+                        }
+                        None => self.invalid += 1,
+                    }
+                }
+                // The key leaf says only that the entry exists.
+                Position::Key(key) if usable(&key) => {
+                    changes.upserted.entry(key).or_default();
+                }
+                position => match document(value) {
+                    Some(json) => self.walk(position, &json, time, &mut changes),
+                    None => self.invalid += 1,
+                },
             }
         }
 
@@ -186,10 +222,12 @@ impl Projection {
             Position::Root | Position::Interfaces | Position::List => {
                 changes.deleted.extend(self.known.iter().cloned());
             }
-            Position::Entry(key) if !key.is_empty() => {
+            Position::Entry(key) if usable(&key) => {
                 changes.deleted.insert(key);
             }
-            Position::Container(key, container) if !key.is_empty() => {
+            // A leaf or container delete changes an entry that exists. It
+            // never creates one and never brings a deleted one back.
+            Position::Container(key, container) if self.exists(&key, changes) => {
                 for leaf in container.leaves() {
                     set(
                         changes,
@@ -201,14 +239,32 @@ impl Projection {
                     );
                 }
             }
-            Position::Leaf(key, container, leaf) if !key.is_empty() => {
+            Position::Leaf(key, container, leaf) if self.exists(&key, changes) => {
                 set(changes, &key, container, leaf, PropertyValue::Deleted, time);
             }
             _ => self.ignored += 1,
         }
     }
 
+    /// Reported on this connection and not deleted since.
+    fn exists(&self, key: &str, changes: &Changes) -> bool {
+        self.known.contains(key) && !changes.deleted.contains(key)
+    }
+
+    /// Counts a position whose interface has to be left out.
+    fn too_long(&mut self, position: &Position) -> bool {
+        let long = position.key().is_some_and(|k| k.len() > MAX_KEY_BYTES);
+        if long {
+            self.long_keys += 1;
+            self.invalid += 1;
+        }
+        long
+    }
+
     fn walk(&mut self, position: Position, json: &Json, time: i64, changes: &mut Changes) {
+        if self.too_long(&position) {
+            return;
+        }
         match position {
             Position::Root | Position::Interfaces => self.members(&position, json, time, changes),
             Position::List => {
@@ -230,27 +286,22 @@ impl Projection {
                 }
             }
             Position::Entry(ref key) => {
-                if key.is_empty() || !json.is_object() {
+                if !usable(key) || !json.is_object() {
                     self.invalid += 1;
                     return;
                 }
                 changes.upserted.entry(key.clone()).or_default();
                 self.members(&position, json, time, changes);
             }
-            Position::Key(key) if !key.is_empty() => {
+            Position::Key(key) if usable(&key) => {
                 changes.upserted.entry(key).or_default();
             }
-            Position::Container(ref key, _) if !key.is_empty() => {
+            Position::Container(ref key, _) if usable(key) => {
                 self.members(&position, json, time, changes);
             }
-            Position::Leaf(key, container, leaf) if !key.is_empty() => {
-                match type_leaf(leaf, json) {
-                    Some(value) => {
-                        let value = PropertyValue::Present(value);
-                        set(changes, &key, container, leaf, value, time);
-                    }
-                    None => self.invalid += 1,
-                }
+            Position::Leaf(key, container, leaf) if usable(&key) => {
+                let value = PropertyValue::Present(from_json(leaf, json));
+                set(changes, &key, container, leaf, value, time);
             }
             Position::Outside => self.ignored += 1,
             Position::Key(_) | Position::Container(..) | Position::Leaf(..) => self.invalid += 1,

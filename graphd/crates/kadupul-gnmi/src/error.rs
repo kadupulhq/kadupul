@@ -18,6 +18,8 @@ pub enum ErrorClass {
     Protocol,
     Timeout,
     Credentials,
+    /// A fault in this process, not in the target.
+    Internal,
 }
 
 impl ErrorClass {
@@ -29,6 +31,7 @@ impl ErrorClass {
             Self::Protocol => "protocol",
             Self::Timeout => "timeout",
             Self::Credentials => "credentials",
+            Self::Internal => "internal",
         }
     }
 }
