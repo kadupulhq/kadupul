@@ -4,6 +4,7 @@
 //! Keeps one source synchronized: connect, subscribe, deliver, and on any
 //! failure back off and start again. A failure never produces a deletion.
 
+use std::collections::BTreeMap;
 use std::convert::Infallible;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -21,7 +22,7 @@ use crate::batch::{Batcher, decode_checkpoint, now_ns};
 use crate::client::{GnmiClient, Timeouts};
 use crate::credentials::Credentials;
 use crate::error::{ClientError, ErrorClass};
-use crate::project::{LONG_KEY_REASON, Projection};
+use crate::project::Projection;
 use crate::{Backoff, DEFAULT_ORIGIN, GnmiSourceConfig};
 
 #[derive(Debug, Clone, Copy)]
@@ -72,11 +73,6 @@ pub(crate) const BACKPRESSURE: Backoff = Backoff {
     initial: Duration::from_millis(20),
     max: Duration::from_millis(200),
 };
-/// Part of what the target sent could not be used.
-const INCOMPLETE: ClientError = ClientError::new(
-    ErrorClass::Protocol,
-    "data from the target could not be used",
-);
 const MAX_MODELS: usize = 4_096;
 const MAX_MODEL_TEXT: usize = 256;
 
@@ -87,6 +83,21 @@ fn clipped(mut text: String) -> String {
     }
     text.truncate(end);
     text
+}
+
+/// Which rules have recently been reported for this connection. A new
+/// connection reports again: its snapshot must not look clean to the engine.
+#[derive(Default)]
+struct Skips(BTreeMap<&'static str, Instant>);
+
+impl Skips {
+    fn due(&mut self, rule: &'static str) -> bool {
+        let due = self.0.get(rule).is_none_or(|at| at.elapsed() >= WARN_EVERY);
+        if due {
+            self.0.insert(rule, Instant::now());
+        }
+        due
+    }
 }
 
 /// At most one warning in `WARN_EVERY`.
@@ -113,7 +124,7 @@ enum Delivery {
 
 struct Job {
     batch: ObservationBatch,
-    /// A complete snapshot: the source is live once this one is applied.
+    /// The end of a snapshot: the source is live once this one is applied.
     closes_snapshot: bool,
 }
 
@@ -180,16 +191,13 @@ impl Source {
         });
     }
 
-    /// One connection. Returns whether the backoff may start again: it may
-    /// when the source was live and nothing was discarded.
+    /// One connection. Returns whether the backoff may start again.
     async fn session(&self, generation: u64) -> bool {
         let (queue, jobs) = mpsc::channel(self.limits.queue);
         let failed = AtomicBool::new(false);
-        let discarded = AtomicBool::new(false);
         let read = async {
             let Err(error) = self.read(generation, queue).await;
             failed.store(true, Ordering::SeqCst);
-            discarded.store(error == INCOMPLETE, Ordering::SeqCst);
             tracing::warn!(
                 source_id = %self.config.source_id,
                 error = %error,
@@ -199,14 +207,13 @@ impl Source {
         };
         let write = self.write(jobs, &failed);
         tokio::pin!(write);
-        let live = tokio::select! {
+        tokio::select! {
             // The writer ends first only when it gave up, and dropping the
             // reader then cancels the subscription.
             healthy = &mut write => healthy,
             // Data already received is still delivered after the stream fails.
             () = read => write.await,
-        };
-        live && !discarded.load(Ordering::SeqCst)
+        }
     }
 
     async fn read(
@@ -260,7 +267,7 @@ impl Source {
         let mut projection = Projection::new(&self.config);
         let mut batcher = Batcher::new(&self.config, generation, self.limits.batch);
         let mut synced = false;
-        let mut reported_long_key = false;
+        let mut skips = Skips::default();
         loop {
             let message = if synced {
                 stream.message().await
@@ -277,10 +284,18 @@ impl Source {
             match message.response {
                 Some(Response::Update(notification)) => {
                     let observations = projection.apply(&notification)?;
-                    if projection.long_keys > 0 && !reported_long_key {
-                        reported_long_key = true;
-                        self.status
-                            .refused(&self.config.source_id, LONG_KEY_REASON, now_ns());
+                    // Reported at the time of the skip: the engine keeps a
+                    // refusal that arrives during a scan past its end.
+                    for rule in std::mem::take(&mut projection.rules) {
+                        if skips.due(rule) {
+                            self.status.refused(&self.config.source_id, rule, now_ns());
+                            tracing::warn!(
+                                source_id = %self.config.source_id,
+                                rule,
+                                skipped = projection.skipped,
+                                "gNMI updates skipped"
+                            );
+                        }
                     }
                     for batch in batcher.push(observations) {
                         let job = Job {
@@ -289,31 +304,20 @@ impl Source {
                         };
                         queue.send(job).await.map_err(|_| STOPPED)?;
                     }
-                    // A change that was lost is only recovered by reading
-                    // everything again. During the snapshot this waits for
-                    // its end, so that the rest of it is delivered.
-                    if synced && projection.invalid > 0 {
-                        return Err(INCOMPLETE);
-                    }
                 }
                 Some(Response::SyncResponse(true)) if !synced => {
                     synced = true;
                     tracing::info!(
                         source_id = %self.config.source_id,
                         ignored = projection.ignored,
-                        invalid = projection.invalid,
+                        skipped = projection.skipped,
                         "gNMI initial synchronization received"
                     );
-                    let complete = projection.invalid == 0;
                     let job = Job {
-                        batch: batcher.sync(complete),
-                        closes_snapshot: complete,
+                        batch: batcher.sync(),
+                        closes_snapshot: true,
                     };
                     queue.send(job).await.map_err(|_| STOPPED)?;
-                    // A partial snapshot: degraded, reconnect and resync.
-                    if !complete {
-                        return Err(INCOMPLETE);
-                    }
                 }
                 #[allow(deprecated)]
                 Some(Response::Error(_)) => {

@@ -223,8 +223,11 @@ async fn a_busy_engine_gets_the_same_batch_again() {
     assert_eq!(batches[0], batches[2]);
 }
 
+// contracts.md, "Collection: gNMI": "A snapshot is partial when the stream
+// ended or `sync_response` did not arrive, not because one update in it could
+// not be used."
 #[tokio::test(flavor = "multi_thread")]
-async fn undecodable_data_prevents_snapshot_complete() {
+async fn undecodable_data_leaves_the_snapshot_complete() {
     let steps = vec![
         send(update(1, vec![json(interface("eth0", &[]), "{not json")])),
         sync(),
@@ -232,7 +235,10 @@ async fn undecodable_data_prevents_snapshot_complete() {
     let fixture = Fixture::new(vec![steps]).await;
     let running = start(fixture.config(), limits(), Sink::default());
     let batches = batches(&running, 1).await;
-    assert_eq!(batches[0].scan, ScanMarker::SnapshotPart { generation: 1 });
+    assert!(matches!(
+        batches[0].scan,
+        ScanMarker::SnapshotComplete { generation: 1, .. }
+    ));
 }
 
 #[tokio::test(flavor = "multi_thread")]

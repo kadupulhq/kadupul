@@ -114,20 +114,14 @@ impl Batcher {
         ready
     }
 
-    /// Closes the snapshot. `complete` is false when some of it could not be
-    /// decoded, and then nothing may be retired from it.
-    pub(crate) fn sync(&mut self, complete: bool) -> ObservationBatch {
+    /// Closes the snapshot. It is complete once `sync_response` has arrived,
+    /// also when an update in it could not be used.
+    pub(crate) fn sync(&mut self) -> ObservationBatch {
         self.add_node();
         let resources = std::mem::take(&mut self.pending);
-        let marker = if complete {
-            ScanMarker::SnapshotComplete {
-                generation: self.generation,
-                resource_types: vec![INTERFACE_TYPE.to_owned(), NODE_TYPE.to_owned()],
-            }
-        } else {
-            ScanMarker::SnapshotPart {
-                generation: self.generation,
-            }
+        let marker = ScanMarker::SnapshotComplete {
+            generation: self.generation,
+            resource_types: vec![INTERFACE_TYPE.to_owned(), NODE_TYPE.to_owned()],
         };
         let batch = self.batch(marker, resources);
         self.synced = true;

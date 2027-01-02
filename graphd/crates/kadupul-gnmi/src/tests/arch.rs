@@ -391,3 +391,47 @@ async fn a1_a_number_above_the_registered_maximum_is_unmodeled() {
 async fn b1_a_value_over_the_size_limit_is_unmodeled() {
     one_bad_value("description", &format!("\"{}\"", "x".repeat(70_000))).await;
 }
+
+// contracts.md, "Collection: gNMI": "When the property is known and its value
+// cannot be decoded, the connector reports the property as `UNMODELED`."
+#[tokio::test(flavor = "multi_thread")]
+async fn c1_an_undecodable_leaf_value_reads_unmodeled() {
+    let w = world();
+    let steps = vec![
+        send(update(100, vec![oper("eth0", "UP")])),
+        send(update(
+            100,
+            vec![json(interface("eth0", &["state", "mtu"]), "{not json")],
+        )),
+        sync(),
+    ];
+    w.run("Leaf One", vec![steps], || w.phase().0 == "PHASE_LIVE")
+        .await;
+    let unmodeled = v1::PropertyState::Unmodeled as i32;
+    assert_eq!(state_of(&w, "eth0", "mtu"), (unmodeled, false));
+}
+
+// "The source can be `LIVE` with that refusal shown; the refusal stays until a
+// complete snapshot has none."
+#[tokio::test(flavor = "multi_thread")]
+async fn c2_a_long_key_leaves_the_rest_streaming_and_the_refusal_shown() {
+    let w = world();
+    let long = "k".repeat(1_020);
+    let steps = vec![
+        send(update(100, vec![oper(&long, "UP"), oper("eth0", "UP")])),
+        sync(),
+        send(update(200, vec![oper("eth0", "DOWN")])),
+    ];
+    w.run("Leaf One", vec![steps], || {
+        w.prop("eth0", "oper-status").contains("DOWN")
+    })
+    .await;
+    assert!(w.store.flush_status());
+    let status = w
+        .store
+        .source_status(&w.source, &Cancel::default())
+        .unwrap();
+    assert_eq!(status.phase().as_str_name(), "PHASE_LIVE");
+    assert_eq!(status.last_refusal, crate::project::LONG_KEY);
+    assert_eq!(w.all().len(), 2);
+}
