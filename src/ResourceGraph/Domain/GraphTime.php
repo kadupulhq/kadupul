@@ -38,15 +38,22 @@ final class GraphTime
             return null;
         }
         [, $year, $month, $day, $hour, $minute, $second] = array_map(intval(...), array_slice($part, 0, 7));
-        // 2261 keeps seconds times 10^9 inside a signed 64-bit integer.
-        if ($year < 1970 || $year > 2261 || !checkdate($month, $day, $year) || $hour > 23 || $minute > 59 || $second > 59) {
+        // An offset can put the local date one year outside the UTC range checked below.
+        if ($year < 1969 || $year > 2262 || !checkdate($month, $day, $year) || $hour > 23 || $minute > 59 || $second > 59) {
             return null;
         }
         $offset = 0;
         if (strtoupper($part[8]) !== 'Z') {
             $offset = ($part[8][0] === '-' ? -1 : 1) * ((int) substr($part[8], 1, 2) * 3600 + (int) substr($part[8], 4, 2) * 60);
         }
-        $nanos = ((int) gmmktime($hour, $minute, $second, $month, $day, $year) - $offset) * self::NANOS + (int) str_pad($part[7], 9, '0');
+        $seconds = (int) gmmktime($hour, $minute, $second, $month, $day, $year) - $offset;
+        $fraction = (int) str_pad($part[7], 9, '0');
+        // The wire is a signed 64-bit count of nanoseconds. Compare before multiplying, which would overflow.
+        $last = intdiv(PHP_INT_MAX, self::NANOS);
+        if ($seconds < 0 || $seconds > $last || ($seconds === $last && $fraction > PHP_INT_MAX % self::NANOS)) {
+            return null;
+        }
+        $nanos = $seconds * self::NANOS + $fraction;
 
         return $nanos > 0 ? $nanos : null;
     }

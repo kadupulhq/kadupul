@@ -78,7 +78,7 @@ test('times round trip and reject what is not RFC 3339', function (): void {
         ->and(GraphTime::format(1_798_761_600_500_000_000))->toBe('2027-01-01T00:00:00.5Z')
         ->and(GraphTime::format(-1))->toBe('1969-12-31T23:59:59.999999999Z')
         ->and(GraphTime::format(0))->toBeNull();
-    foreach (['2027-02-30T00:00:00Z', '2027-01-01', '2027-01-01T24:00:00Z', '1969-12-31T23:59:59Z', '2262-01-01T00:00:00Z', "2027-01-01T00:00:00Z\n"] as $text) {
+    foreach (['2027-02-30T00:00:00Z', '2027-01-01', '2027-01-01T24:00:00Z', '1969-12-31T23:59:59Z', '2262-04-11T23:47:16.854775808Z', "2027-01-01T00:00:00Z\n"] as $text) {
         expect(GraphTime::parse($text))->toBeNull($text);
     }
 });

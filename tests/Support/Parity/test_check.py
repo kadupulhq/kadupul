@@ -128,6 +128,8 @@ class MetricTest(unittest.TestCase):
         self.assertEqual(ET.tostring(config.find("php")), ET.tostring(original.find("php")))
         self.assertEqual([(item.tag, item.text) for item in config.find("source/include")],
                          [("file", path) for path in sorted(expected)])
+        # Ignored code would otherwise report nothing to measure and be not applicable.
+        self.assertEqual(config.find("coverage").get("disableCodeCoverageIgnore"), "true")
         with self.assertRaisesRegex(ValueError, "missing domain coverage scope"):
             service_configuration({})
 
@@ -156,6 +158,66 @@ class MetricTest(unittest.TestCase):
             for bad in (xml.replace("Xdebug", "PCOV"), xml.replace("success", "skipped"),
                         xml.replace(digest, "0"*40), xml.replace('tested="9"', 'tested="8"'),
                         xml.replace("true", "false"), xml.replace("Example.php", "Other.php")):
+                report.write_text(bad)
+                with self.assertRaises(ValueError):
+                    coverage(expected, measurements(report, expected))
+
+    def test_file_with_nothing_to_measure_is_not_applicable(self):
+        from metrics import coverage
+        empty = {"sha256": "v1", "driver": "xdebug", "lines": [0, 0], "branches": [0, 0]}
+        expected = {"src/X/Domain/E.php": "v1"}
+        coverage(expected, dict.fromkeys(expected, empty))
+        # Not applicable is per file: a later file below the threshold still fails.
+        both = expected | {"src/X/Domain/S.php": "v2"}
+        low = {"sha256": "v2", "driver": "xdebug", "lines": [0, 1], "branches": [0, 1]}
+        with self.assertRaises(ValueError):
+            coverage(both, {"src/X/Domain/E.php": empty, "src/X/Domain/S.php": low})
+
+    def test_only_a_matching_record_of_integer_zeros_is_not_applicable(self):
+        from metrics import coverage
+        empty = {"sha256": "v1", "driver": "xdebug", "lines": [0, 0], "branches": [0, 0]}
+        expected = {"src/X/Domain/E.php": "v1"}
+        for patch in [{"sha256": "v0"}, {"driver": "pcov"},
+                      {"lines": [0, 10]}, {"branches": [0, 4]}, {"lines": [10, 10]}, {"branches": [4, 4]},
+                      {"lines": [1, 0]}, {"branches": [1, 0]}, {"lines": [0, -1]},
+                      {"lines": [False, False]}, {"lines": [0.0, 0.0]}, {"branches": ["0", "0"]},
+                      {"lines": [None, None]}, {"lines": []}, {"branches": [0]}, {"branches": [0, 0, 0]}]:
+            with self.subTest(patch=patch), self.assertRaises((ValueError, TypeError)):
+                coverage(expected, dict.fromkeys(expected, empty | patch))
+        with self.assertRaises(ValueError):
+            coverage(expected, {})
+
+    def test_report_entries_without_data_never_pass(self):
+        import hashlib
+        import tempfile
+        from pathlib import Path
+        from metrics import ROOT, measurements, coverage
+        with tempfile.TemporaryDirectory(dir=ROOT / "tests") as directory:
+            folder = Path(directory)
+            source = folder / "Example.php"
+            source.write_text("<?php enum Example { case A; }")
+            key = source.relative_to(ROOT).as_posix()
+            expected = {key: hashlib.sha256(source.read_bytes()).hexdigest()}
+            # File identifier emitted by php-code-coverage for the exact fixture above.
+            digest = "1d7b12850d9b2f9e856a16795536b36aa339e029"
+            report = folder / "index.xml"
+            xml = f"""<phpunit xmlns="https://schema.phpunit.de/coverage/1.0">
+                <build branchCoverage="true"><driver name="Xdebug"/></build>
+                <project source="{folder}"><tests><test status="success"/></tests>
+                <file href="Example.php.xml" hash="{digest}"><totals>
+                <lines executable="0" executed="0"/><branches count="0" tested="0"/>
+                </totals></file></project></phpunit>"""
+            report.write_text(xml)
+            coverage(expected, measurements(report, expected))
+            unmeasured = '<branches count="0" tested="0"/>'
+            for bad in (xml.replace(unmeasured, ""),
+                        xml.replace(unmeasured, "").replace('executable="0"', 'executable="3"'),
+                        xml.replace('<lines executable="0" executed="0"/>', "")):
+                report.write_text(bad)
+                with self.assertRaisesRegex(ValueError, "Example.php"):
+                    measurements(report, expected)
+            for bad in (xml.replace("Example.php", "Other.php"), xml.replace(digest, "0" * 40),
+                        xml.replace('executable="0"', 'executable="3"')):
                 report.write_text(bad)
                 with self.assertRaises(ValueError):
                     coverage(expected, measurements(report, expected))
